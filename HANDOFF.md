@@ -23,3 +23,5 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 ## 完了ログ
 
 - 2026-12-03: 連携フロー v1 を作成（BERGER）
+- 2026-12-03: berger/collab-flow を main にマージ完了（52f2d76、BERGER）。運用方針：API課金は使わない（ハルマ決定）。連携はGitフロー、生成系はGemini無料枠で回す。
+- 2026-12-03: Supabase agent-yell が再度 paused（公開キーでREST確認、応答なし）。復旧はハルマ本人のダッシュボード操作が必要。
