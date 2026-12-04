@@ -523,6 +523,7 @@
   gtag('config', 'G-1JHXRYR3V4');
 </script>
 <link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/revamp.css">
 </head>
 <body data-section="area-top">
     <!-- Header -->
@@ -594,6 +595,22 @@
             </a>
         </section>
         
+        <!-- District price ranking -->
+        <section id="ranking" data-section="district-ranking" style="max-width:900px;margin:0 auto 44px;padding:0 5%">
+            <h2 style="font-size:24px;color:var(--navy-d);margin-bottom:8px">地区別 坪単価ランキング</h2>
+            <p style="font-size:14.5px;color:var(--muted);line-height:1.8;margin-bottom:18px">国土交通省の取引データから集計した、地区ごとの坪単価ランキングです。市を切り替えて、ご自宅のある地区が何位か探してみてください。順位は「取引価格の中央値（真ん中の値）」の高い順で、取引5件以上の地区が対象です。</p>
+            <div class="rank-app" data-ranking-app>
+              <div class="rank-controls">
+                <select class="rank-city" aria-label="市を選ぶ"></select>
+                <input class="rank-search" type="search" placeholder="地区名で検索（例：火打）">
+              </div>
+              <div class="rank-hit" aria-live="polite"></div>
+              <ol class="rank-list"></ol>
+              <p class="rank-note"></p>
+            </div>
+            <p style="font-size:14.5px;margin-top:14px">地区ごとの中央値・価格レンジ・簡易計算は、各エリアページの「地区別相場」で見られます。気になる地区があれば、<a href="/form/">無料のAI査定</a>でご自宅の概算も確認できます。</p>
+        </section>
+
         <!-- CTA Section -->
         <section class="cta-section" data-section="cta-ai-inquiry">
             <h2>物件を査定してみませんか？</h2>
@@ -651,6 +668,8 @@
     <p style="margin-bottom:6px">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
     <p style="margin-bottom:6px">宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
     <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
+    <p style="margin-bottom:6px">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489" style="color:inherit">090-8161-6489</a></p>
+    <p style="margin-bottom:6px">当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
     <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a></p>
     <p style="margin-bottom:10px"><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">公式Instagram（@agentyell）</a></p>
     <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a></p>
@@ -678,5 +697,6 @@
             });
         });
     </script>
+<script src="/assets/revamp.js" defer></script>
 </body>
 </html>

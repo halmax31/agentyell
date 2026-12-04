@@ -27,6 +27,9 @@
       "name":"合同会社エージェントエール",
       "alternateName":"AGEnt-YeLL",
       "url":"https://agentyell.jp/",
+      "logo":"https://agentyell.jp/assets/apple-touch-icon.png",
+      "image":"https://agentyell.jp/assets/og.png",
+      "areaServed":["川西市","猪名川町","宝塚市","伊丹市","尼崎市","西宮市","寝屋川市","神戸市","大阪市","京都市"],
       "telephone":"+81-72-702-8043",
       "faxNumber":"+81-72-702-8726",
       "email":"hello@agentyell.jp",
@@ -199,6 +202,7 @@ footer a{color:rgba(255,255,255,.5)}
   gtag('config', 'G-1JHXRYR3V4');
 </script>
 <link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/revamp.css">
 </head>
 <body>
 
@@ -255,8 +259,7 @@ footer a{color:rgba(255,255,255,.5)}
 </section>
 
 <figure class="photo-band">
-  <img src="/assets/img/hero-residential-street.jpg" alt="住宅街のイメージ写真" loading="lazy">
-  <figcaption class="photo-cap">※写真はイメージです</figcaption>
+  <picture><source srcset="/assets/img/hero-residential-street-1080.webp 1080w, /assets/img/hero-residential-street.webp 1400w" sizes="100vw" type="image/webp"><img src="/assets/img/hero-residential-street.jpg" alt="住宅街のイメージ写真" width="1400" height="1050" fetchpriority="high"></picture>
 </figure>
 <div class="strip" data-section="strip">
   <div class="wrap">
@@ -280,6 +283,24 @@ footer a{color:rgba(255,255,255,.5)}
     </div>
   </div>
 </div>
+
+<section class="data-sec" data-section="district-data" style="background:var(--warm);padding:56px 0">
+  <div class="wrap">
+    <p class="lead rv" style="color:var(--pink);font-weight:700;margin:0">地区別の相場データ</p>
+    <h2 class="h2 rv">あなたの地区の価格、<br><span style="color:var(--pink)">データで分かります。</span></h2>
+    <p class="rv" style="font-size:15.5px;line-height:1.9;max-width:760px">国土交通省の実取引データを集計し、対応エリア10市・2,115地区の相場（中央値・坪単価・取引件数）を公開しています。「川西市 清和台東」のような地区単位で確認でき、そのまま簡易計算や無料査定にも進めます。大手ポータルにはない細かさで、地域の相場をお伝えします。</p>
+    <div class="rv" style="display:flex;gap:30px;flex-wrap:wrap;margin:22px 0 6px">
+      <div><span style="font-size:27px;font-weight:900;color:var(--navy-d);font-family:var(--disp)" data-countup="2115">0</span><span style="font-weight:700"> 地区分のデータ</span></div>
+      <div><span style="font-size:27px;font-weight:900;color:var(--navy-d);font-family:var(--disp)" data-countup="17808">0</span><span style="font-weight:700"> 件の取引事例</span></div>
+      <div><span style="font-size:27px;font-weight:900;color:var(--navy-d);font-family:var(--disp)" data-countup="10">0</span><span style="font-weight:700"> 市のエリアページ</span></div>
+    </div>
+    <div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
+      <a href="/area/#ranking" class="btn-lg" data-track="top-to-ranking">地区別 坪単価ランキングを見る</a>
+      <a href="/area/kawanishi/#calc" class="btn-lg" style="background:var(--navy)" data-track="top-to-kawanishi-data">川西市の地区別相場を見る</a>
+    </div>
+    <p class="revamp-note" style="margin-top:14px">出典：国土交通省「不動産情報ライブラリ」不動産取引価格情報を集計（2026年11月30日時点）。</p>
+  </div>
+</section>
 
 <section class="svc-sec" id="services" data-section="services">
   <div class="wrap">
@@ -377,6 +398,8 @@ footer a{color:rgba(255,255,255,.5)}
     <p style="margin-bottom:6px">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
     <p style="margin-bottom:6px">宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
     <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
+    <p style="margin-bottom:6px">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489" style="color:inherit">090-8161-6489</a></p>
+    <p style="margin-bottom:6px">当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
     <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a></p>
     <p style="margin-bottom:10px"><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">公式Instagram（@agentyell）</a></p>
     <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a></p>
@@ -411,5 +434,6 @@ document.querySelectorAll('[data-track]').forEach(el=>{
   });
 });
 </script>
+<script src="/assets/revamp.js" defer></script>
 </body>
 </html>

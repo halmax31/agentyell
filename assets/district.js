@@ -1,0 +1,134 @@
+/* 地区別相場（簡易計算＋地区別単価一覧）
+ * データ: /assets/data/district-stats.json（国土交通省「不動産情報ライブラリ」の取引価格情報を集計した統計キャッシュの焼き込み）
+ * 使い方: 計算カードに data-district-calc data-city="<slug>"、一覧の section に data-district-table data-city="<slug>" を付ける。
+ */
+(function () {
+  'use strict';
+
+  var calcRoot = document.querySelector('[data-district-calc]');
+  var tableRoot = document.querySelector('[data-district-table]');
+  if (!calcRoot && !tableRoot) return;
+
+  var slug = (calcRoot || tableRoot).getAttribute('data-city');
+  var fmt = function (n) { return Math.round(n).toLocaleString('ja-JP'); };
+  var man = function (yen) {
+    var v = Math.round((yen / 10000) * 10) / 10;
+    return v.toLocaleString('ja-JP', { minimumFractionDigits: (v % 1 === 0 ? 0 : 1), maximumFractionDigits: 1 }) + '万円';
+  };
+
+  fetch('/assets/data/district-stats.json')
+    .then(function (r) { if (!r.ok) throw new Error('district-stats: HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      var city = data && data.cities ? data.cities[slug] : null;
+      if (!city) return;
+      if (calcRoot) { try { initCalc(calcRoot, city.districts, fmt, man); } catch (e) { /* 他の機能を止めない */ } }
+      if (tableRoot) { try { initTable(tableRoot, city.districts, fmt); } catch (e) { /* 同上 */ } }
+    })
+    .catch(function () {
+      var note = document.querySelector('.dist-count');
+      if (note) note.textContent = '地区データの読み込みに失敗しました。時間をおいて、もう一度ご覧ください。';
+    });
+
+  function initCalc(root, districts, fmt, man) {
+    var sel = root.querySelector('.dist-select');
+    var areaInput = root.querySelector('.dist-area');
+    var elMedian = root.querySelector('.dist-median');
+    var elTsubo = root.querySelector('.dist-tsubo');
+    var elCount = root.querySelector('.dist-count');
+    var elRange = root.querySelector('.dist-range');
+    var result = root.querySelector('.dist-result');
+    var elEstimate = root.querySelector('.dist-estimate');
+    var elEstNote = root.querySelector('.dist-est-note');
+    var cta = root.querySelector('.dist-cta');
+    if (!sel) return;
+
+    var byName = {};
+    districts.forEach(function (d) { byName[d.name] = d; });
+    districts.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'ja'); }).forEach(function (d) {
+      var opt = document.createElement('option');
+      opt.value = d.name;
+      opt.textContent = d.name;
+      sel.appendChild(opt);
+    });
+
+    function update() {
+      var d = byName[sel.value];
+      var area = parseFloat(areaInput ? areaInput.value : '');
+      if (!d) {
+        if (result) result.classList.remove('show');
+        return;
+      }
+      if (elMedian) elMedian.textContent = fmt(d.median) + '円/㎡';
+      if (elTsubo) elTsubo.textContent = fmt(d.tsubo) + '円/坪';
+      if (elCount) elCount.textContent = d.n + '件' + (d.n < 5 ? '（参考値）' : '');
+      if (elRange) elRange.textContent = fmt(d.q25) + '〜' + fmt(d.q75) + '円/㎡';
+      if (!area || area <= 0) {
+        if (result) result.classList.remove('show');
+        return;
+      }
+      var est = d.median * area;
+      if (elEstimate) elEstimate.textContent = '約' + man(est);
+      if (elEstNote) {
+        elEstNote.textContent = '中央値で計算した概算です。同じ地区の取引の中央の約半数は ' +
+          man(d.q25 * area) + '〜' + man(d.q75 * area) + ' の範囲に収まります。' +
+          (d.n < 5 ? 'この地区は取引事例が少ないため、参考値としてご覧ください。' : '');
+      }
+      if (cta) cta.href = '/form/?area=' + encodeURIComponent(area) + '&estimate=' + Math.round(est);
+      if (result) result.classList.add('show');
+    }
+    sel.addEventListener('change', update);
+    if (areaInput) areaInput.addEventListener('input', update);
+  }
+
+  function initTable(root, districts, fmt) {
+    var tbody = root.querySelector('.dist-tbody');
+    var search = root.querySelector('.dist-search');
+    var count = root.querySelector('.dist-count');
+    if (!tbody) return;
+
+    var maxMedian = districts.reduce(function (m, d) { return Math.max(m, d.median); }, 0);
+    var sorted = districts.slice().sort(function (a, b) { return b.median - a.median; });
+
+    function render(list) {
+      tbody.textContent = '';
+      list.forEach(function (d) {
+        var tr = document.createElement('tr');
+        var tdName = document.createElement('td');
+        tdName.textContent = d.name;
+        if (d.n < 5) {
+          var badge = document.createElement('span');
+          badge.textContent = '参考値';
+          badge.style.cssText = 'display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--pink);color:var(--pink);border-radius:99px;font-size:12.5px;font-weight:700;';
+          tdName.appendChild(badge);
+        }
+        var tdMedian = document.createElement('td');
+        tdMedian.textContent = fmt(d.median);
+        var bar = document.createElement('span');
+        bar.className = 'med-bar';
+        bar.style.setProperty('--med-ratio', maxMedian ? (d.median / maxMedian).toFixed(3) : '0');
+        bar.appendChild(document.createElement('i'));
+        tdMedian.appendChild(bar);
+        var tdTsubo = document.createElement('td');
+        tdTsubo.textContent = fmt(d.tsubo);
+        var tdN = document.createElement('td');
+        tdN.textContent = d.n + '件';
+        var tdRange = document.createElement('td');
+        tdRange.textContent = fmt(d.q25) + '〜' + fmt(d.q75);
+        tr.appendChild(tdName); tr.appendChild(tdMedian); tr.appendChild(tdTsubo); tr.appendChild(tdN); tr.appendChild(tdRange);
+        tbody.appendChild(tr);
+      });
+      if (count) {
+        count.textContent = list.length === sorted.length
+          ? '全' + sorted.length + '地区（中央値の高い順）。取引件数が5件未満の地区は「参考値」と表示しています。'
+          : sorted.length + '地区中 ' + list.length + '件を表示中。';
+      }
+    }
+    render(sorted);
+    if (search) {
+      search.addEventListener('input', function () {
+        var q = search.value.trim();
+        render(q ? sorted.filter(function (d) { return d.name.indexOf(q) >= 0; }) : sorted);
+      });
+    }
+  }
+})();

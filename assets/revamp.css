@@ -1,0 +1,526 @@
+/* ============================================================
+   agentyell.jp 全面刷新 — 追加コンポーネント用スタイル
+   assets/revamp.css
+
+   前提: 各ページ側で定義済みの CSS 変数を使う。
+     --navy:#1C3B8C; --navy-d:#0F2660; --navy-deep:#071d4d;
+     --pink:#E84080; --pink-l:#F0558A;
+     --warm:#FFFCF8; --cream:#F8F5F0;
+     --text:#1a1a2e; --muted:#5a5a6a; --border:#E0DDD5;
+     --r:8px; --ease:cubic-bezier(.22,1,.36,1)（ページ側定義時）
+   方針:
+     - 動かすのは transform / opacity のみ（バーの伸長は transform: scaleX）
+     - 状態変化 150〜250ms、入場は ease-out 系
+     - .rv（既存のスクロールフェード）とは競合しない
+     - prefers-reduced-motion では動きを止める
+   ============================================================ */
+
+/* ---------- 共通 ---------- */
+
+.revamp-note {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* 数字カウントアップ対象（[data-countup]）の見た目補助のみ。
+   既存クラス（.strip-num 等）と併用する想定なので、追加は最小限にする。 */
+[data-countup] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   1. 地区別ランキング .rank-app
+   ============================================================ */
+
+.rank-app {
+  background: var(--warm);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px 20px 20px;
+}
+
+.rank-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.rank-controls select.rank-city,
+.rank-controls input.rank-search {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  min-height: 44px;
+  padding: 8px 12px;
+  transition: border-color .2s var(--ease, cubic-bezier(.22, 1, .36, 1));
+}
+
+.rank-controls select.rank-city {
+  flex: 0 1 180px;
+  cursor: pointer;
+}
+
+.rank-controls input.rank-search {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.rank-controls select.rank-city:focus,
+.rank-controls input.rank-search:focus {
+  outline: none;
+  border-color: var(--navy);
+}
+
+.rank-controls select.rank-city:focus-visible,
+.rank-controls input.rank-search:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+/* 順位リスト */
+ol.rank-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ol.rank-list > li.rank-item {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  column-gap: 12px;
+  padding: 10px 4px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+ol.rank-list > li.rank-item:last-child {
+  border-bottom: none;
+}
+
+.rank-no {
+  font-family: 'DM Serif Display', 'Noto Serif JP', serif;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-align: right;
+}
+
+.rank-name {
+  font-weight: 700;
+  font-size: 15.5px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.rank-price {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 15.5px;
+  color: var(--navy-d);
+  white-space: nowrap;
+}
+
+.rank-n {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* バー: li の2行目に全幅で配置 */
+.rank-bar {
+  grid-column: 1 / -1;
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  background: var(--cream);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.rank-bar > i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--navy);
+  border-radius: 3px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* JS が描画後に付ける .on でバーを伸ばす */
+.rank-item.on .rank-bar > i,
+.rank-hit-row.on .rank-bar > i {
+  transform: scaleX(var(--rank-ratio, 0));
+}
+
+/* 上位3件: 控えめな強調（色文字＋左ボーダーのみ。ベタ塗りはしない） */
+ol.rank-list > li.rank-item:nth-child(1),
+ol.rank-list > li.rank-item:nth-child(2),
+ol.rank-list > li.rank-item:nth-child(3) {
+  border-left: 3px solid var(--navy);
+  padding-left: 10px;
+}
+
+ol.rank-list > li.rank-item:nth-child(1) .rank-no { color: #96700f; } /* 金系（暗め） */
+ol.rank-list > li.rank-item:nth-child(2) .rank-no { color: #6e6e7a; } /* 銀系（暗め） */
+ol.rank-list > li.rank-item:nth-child(3) .rank-no { color: #9a5a2e; } /* 銅系 */
+
+ol.rank-list > li.rank-item:nth-child(-n+3) .rank-name {
+  color: var(--navy-d);
+}
+
+/* 検索ヒット領域（上位20件リストとは別枠） */
+.rank-hit {
+  margin-bottom: 16px;
+}
+
+.rank-hit:empty {
+  display: none;
+}
+
+.rank-hit-row {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  column-gap: 12px;
+  padding: 10px 12px 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--pink);
+  border-radius: var(--r);
+  margin-bottom: 8px;
+}
+
+.rank-hit-none {
+  font-size: 14px;
+  color: var(--muted);
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+
+/* 出典注記 */
+.rank-note {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+/* 読み込み中・取得失敗などの小さな状態表示（JS が必要時に使う） */
+.rank-status {
+  font-size: 14px;
+  color: var(--muted);
+  padding: 8px 0;
+}
+
+/* ============================================================
+   2. 固定資産税リスクチェッカー .tax-checker
+   ============================================================ */
+
+.tax-checker {
+  background: var(--warm);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px 20px 20px;
+}
+
+.tc-q {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+  padding: 18px 0 6px;
+  min-width: 0; /* fieldset の既定 min-width 対策 */
+}
+
+.tc-q:first-of-type {
+  border-top: none;
+  padding-top: 4px;
+}
+
+.tc-q legend {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--navy-d);
+  padding: 0;
+  margin-bottom: 10px;
+  float: left; /* legend を通常フローに近づける */
+  width: 100%;
+}
+
+.tc-q legend + * {
+  clear: both;
+}
+
+/* 選択肢ラベル: タップしやすい大きさ（最小44px） */
+.tc-q label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .2s var(--ease, cubic-bezier(.22, 1, .36, 1)),
+              background-color .2s var(--ease, cubic-bezier(.22, 1, .36, 1));
+}
+
+.tc-q label:hover {
+  border-color: var(--navy);
+}
+
+.tc-q label:has(input:checked) {
+  border-color: var(--navy);
+  background: var(--cream);
+}
+
+.tc-q label:has(input:focus-visible) {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.tc-q input[type="radio"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--navy);
+  cursor: pointer;
+}
+
+/* 未回答の質問（JS が付ける） */
+.tc-q.tc-q-error {
+  border-top-color: #c0392b;
+}
+
+.tc-q.tc-q-error legend {
+  color: #c0392b;
+}
+
+/* 未回答メッセージ（JS が生成・表示する） */
+.tc-alert {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #c0392b;
+  margin: 12px 0;
+}
+
+/* 判定ボタン */
+.tc-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 28px;
+  margin-top: 16px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--pink);
+  border: none;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: background-color .2s var(--ease, cubic-bezier(.22, 1, .36, 1)),
+              opacity .2s var(--ease, cubic-bezier(.22, 1, .36, 1));
+}
+
+.tc-submit:hover {
+  background: var(--pink-l);
+}
+
+/* 結果 */
+.tc-result {
+  margin-top: 24px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy);
+  border-radius: var(--r);
+}
+
+.tc-result[hidden] {
+  display: none;
+}
+
+.tc-result[data-level="mid"] {
+  border-left-color: #d97706;
+}
+
+.tc-result[data-level="high"] {
+  border-left-color: #c0392b;
+}
+
+.tc-level {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--navy-d);
+  margin-bottom: 12px;
+}
+
+.tc-level[data-level="mid"] {
+  color: #b45309;
+}
+
+.tc-level[data-level="high"] {
+  color: #c0392b;
+}
+
+/* スコアバー */
+.tc-bar {
+  display: block;
+  height: 8px;
+  background: var(--cream);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.tc-bar > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--navy);
+  border-radius: 4px;
+  transition: width .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+.tc-result[data-level="mid"] .tc-bar > i {
+  background: #d97706;
+}
+
+.tc-result[data-level="high"] .tc-bar > i {
+  background: #c0392b;
+}
+
+.tc-desc {
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.tc-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 24px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--navy);
+  border-radius: var(--r);
+  text-decoration: none;
+  transition: background-color .2s var(--ease, cubic-bezier(.22, 1, .36, 1));
+}
+
+.tc-cta:hover {
+  background: var(--navy-d);
+}
+
+/* ============================================================
+   4. 地区表（エリアページ側の補助スタイル）
+   ============================================================ */
+
+/* 横スクロール可能な表ラッパー */
+.dist-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dist-table-wrap table {
+  min-width: 560px;
+}
+
+/* 行内の中央値バー */
+.med-bar {
+  display: inline-block;
+  vertical-align: middle;
+  width: 72px;
+  height: 6px;
+  margin-left: 10px;
+  background: var(--cream);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.med-bar > i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--navy);
+  border-radius: 3px;
+  transform-origin: left center;
+  transform: scaleX(var(--med-ratio, 0));
+}
+
+/* ============================================================
+   レスポンシブ（スマホで詰める）
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .rank-app,
+  .tax-checker {
+    padding: 20px 14px 16px;
+  }
+
+  ol.rank-list > li.rank-item,
+  .rank-hit-row {
+    grid-template-columns: 1.8em minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+
+  .rank-n {
+    display: none; /* 狭幅では件数を省略し、価格を優先する */
+  }
+
+  .rank-price {
+    font-size: 14.5px;
+  }
+
+  .tc-result {
+    padding: 16px 14px;
+  }
+
+  .tc-submit,
+  .tc-cta {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   prefers-reduced-motion: 動きを止める
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .rank-bar > i,
+  .tc-bar > i {
+    transition: none;
+  }
+
+  .rank-controls select.rank-city,
+  .rank-controls input.rank-search,
+  .tc-q label,
+  .tc-submit,
+  .tc-cta {
+    transition: none;
+  }
+}
