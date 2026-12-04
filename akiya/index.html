@@ -207,6 +207,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:non
   gtag('config', 'G-1JHXRYR3V4');
 </script>
 <link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/impact.css">
 </head>
 <body>
 
@@ -215,7 +216,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:non
     <a href="/" class="hlogo"><img src="/assets/apple-touch-icon.png" alt="" class="logo-mark" width="36" height="36">AGEnt-<span>YeLL</span></a>
     <nav class="hnav">
       <a href="/akiya/" aria-current="page">空き家売却</a>
-      <a href="/area/">対応エリア</a><a href="/blog/">コラム</a>
+      <a href="/area/">対応エリア</a><a href="/#needs">目的で選ぶ</a><a href="/blog/">コラム</a>
       <a href="/buyer/">物件探し</a>
       <a href="/about/">会社概要</a>
     </nav>
@@ -245,7 +246,8 @@ img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:non
   </div>
 </nav>
 
-<section class="hero" data-section="hero">
+<section class="hero hero-photo hero-photo-sm" data-section="hero">
+  <picture class="hero-bg" aria-hidden="true"><source srcset="/assets/img/akiya-overgrown.webp" type="image/webp"><img src="/assets/img/akiya-overgrown.webp" alt="" width="1000" height="1498"></picture>
   <div class="hero-deco" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-badge"><span class="hero-badge-dot"></span><span>川西市・兵庫・大阪・奈良・京都の空き家売却・相続不動産</span></div>
@@ -259,6 +261,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:non
   </div>
 </section>
 
+<div class="aud-bar seg-care"><div class="aud-in"><span class="aud-badge">困っている方へ</span><span class="aud-text">このページは「相続した実家・空き家で困っている方」向けです</span><span class="aud-links"><a href="/form/">無料AI査定</a><a href="/tools/tax-check/">固定資産税リスクチェック</a></span></div></div>
 <div class="strip" data-section="strip">
   <div class="strip-in">
     <div class="strip-item rv"><div class="strip-num">公的<span class="u">データ</span></div><div class="strip-lbl">国土交通省の実取引データを使用<br>（兵庫・大阪・奈良・京都など）</div></div>
@@ -268,11 +271,35 @@ img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:non
   </div>
 </div>
 
+<p style="max-width:1080px;margin:10px auto 0;padding:0 5%;font-size:12.5px;color:#666;text-align:right">※取引データは国土交通省「不動産情報ライブラリ」の実取引情報を集計（2026年11月時点）</p>
 <!-- 空き家を放置するリスク -->
 
-<figure class="photo-band">
-  <picture><source srcset="/assets/img/akiya-old-wooden-house-1080.webp 1080w, /assets/img/akiya-old-wooden-house.webp 1400w" sizes="100vw" type="image/webp"><img src="/assets/img/akiya-old-wooden-house.jpg" alt="古い日本家屋の外観イメージ写真" width="1400" height="2100"></picture>
-</figure>
+
+<section style="padding:34px 0 6px">
+  <div class="wrap">
+    <span class="sec-tag rv">こんな家でも</span>
+    <h2 class="h2 rv" style="margin-top:10px">状態に不安があっても、<span class="pk">まず相談できます。</span></h2>
+    <div class="trouble-grid">
+      <figure class="trouble-item rv">
+        <div class="t-photo"><img src="/assets/img/akiya-old-wooden-house-1080.webp" alt="古い日本家屋の外観イメージ" width="1080" height="1620" loading="lazy"></div>
+        <figcaption><b>かなりの古家</b><span>傷みや築年数が進んでいても、現況引き渡しで進められる場合があります。</span></figcaption>
+      </figure>
+      <figure class="trouble-item rv" data-d="1">
+        <div class="t-photo"><img src="/assets/img/akiya-interior.webp" alt="古い日本家屋の室内イメージ" width="1080" height="1512" loading="lazy"></div>
+        <figcaption><b>家の中の荷物がそのまま</b><span>残置物の整理・処分も含めて相談できます。片付け前でも大丈夫です。</span></figcaption>
+      </figure>
+      <figure class="trouble-item rv" data-d="2">
+        <div class="t-photo"><img src="/assets/img/area-residential-street-1080.webp" alt="住宅街のイメージ" width="1080" height="1439" loading="lazy"></div>
+        <figcaption><b>遠方で通えない実家</b><span>相続した実家が遠い方。まず地区の相場と進め方から確認できます。</span></figcaption>
+      </figure>
+      <figure class="trouble-item rv" data-d="3">
+        <div class="t-photo"><img src="/assets/img/area-kawanishi.webp" alt="住宅街のイメージ" width="1080" height="1440" loading="lazy"></div>
+        <figcaption><b>接道・立地に不安がある家</b><span>旗竿地・変形地など、売りにくい条件の物件も扱います。</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="risk-sec" id="risks" data-section="risks">
   <div class="wrap">
     <div class="lbl rv">放置するリスク</div>
@@ -542,5 +569,10 @@ window.addEventListener('scroll',()=>{document.getElementById('float').classList
 document.querySelectorAll('.faq-q').forEach(q=>{q.addEventListener('click',()=>{q.classList.toggle('open');q.nextElementSibling.classList.toggle('show');});});
 document.querySelectorAll('[data-track]').forEach(el=>{el.addEventListener('click',()=>{const t=el.dataset.track;if(typeof window.clarity==='function')window.clarity('event',t);if(window.gtag)window.gtag('event','click',{event_category:'cta',event_label:t});});});
 </script>
+<nav class="m-cta" aria-label="スマホ用クイック連絡">
+  <a href="tel:0727028043"><span class="ic" aria-hidden="true">📞</span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span>LINE相談</a>
+  <a href="/form/" class="primary"><span class="ic" aria-hidden="true">🏠</span>AI査定</a>
+</nav>
 </body>
 </html>

@@ -82,13 +82,17 @@ for (const p of PAGES) {
   else fail(`${p}: 不正なtel値 ${invalid.join(', ')}`);
 }
 // 090/070 restricted to specific pages
+// ※2026-12-05更新(berger/hp-impact-1): 電話の出し分け設計（計画2-14）の確定により、
+//   090は「全ページのフッター分離注記行に1回」＋「about/for-agent の営業電話枠」が正規の掲載形。
+//   それ以外のページで2回以上出たら想定外として検出する。
 {
-  const files090 = PAGES.filter(p => readPage(p).includes('tel:09081616489'));
-  const expected090 = ['about/index.html', 'for-agent/index.html'];
-  if (files090.length === expected090.length && expected090.every(f => files090.includes(f))) {
-    pass(`090番号の掲載範囲が正しい (${files090.join(', ')})`);
+  const count090 = (p) => (readPage(p).match(/tel:09081616489/g) || []).length;
+  const dedicated090 = ['about/index.html', 'for-agent/index.html'];
+  const bad090 = PAGES.filter(p => dedicated090.includes(p) ? count090(p) < 1 : count090(p) > 1);
+  if (bad090.length === 0) {
+    pass('090番号の掲載範囲が正しい (フッター注記1回＋about/for-agentの営業電話枠)');
   } else {
-    fail(`090番号の掲載範囲が想定と異なる: ${files090.join(', ')}`);
+    fail(`090番号の掲載範囲が想定と異なる: ${bad090.join(', ')}`);
   }
   const files070 = PAGES.filter(p => readPage(p).includes('tel:07085821364'));
   if (files070.length === 1 && files070[0] === 'staff/koji/index.html') {
@@ -124,7 +128,10 @@ for (const slug of AREA_PAGES) {
 section('4. 「248」の一律架空件数表記が排除されていること');
 for (const slug of AREA_PAGES) {
   const rel = `area/${slug}/index.html`;
-  const text = readPage(rel);
+  // ※2026-12-05更新(berger/hp-impact-1): 地区別相場表を静的HTMLに焼き込んだため、
+  //   実データの価格（例: 248,806円/㎡）に "248" が含まれうる。架空件数表記は本文側に
+  //   出るものなので、表（tbody）の中身を除いてから検査する。
+  const text = readPage(rel).replace(/<tbody class="dist-tbody">[\s\S]*?<\/tbody>/g, '');
   if (!text.includes('248')) pass(`${rel}: "248"表記なし`);
   else fail(`${rel}: "248"がまだ残っている`);
 }

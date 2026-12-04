@@ -147,6 +147,7 @@ footer a{color:rgba(255,255,255,.5)}
   gtag('config', 'G-1JHXRYR3V4');
 </script>
 <link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/impact.css">
 </head>
 <body>
 
@@ -168,7 +169,8 @@ footer a{color:rgba(255,255,255,.5)}
   </div>
 </nav>
 
-<section class="hero" data-section="hero">
+<section class="hero hero-photo" data-section="hero">
+  <picture class="hero-bg" aria-hidden="true"><source srcset="/assets/img/form-documents.webp" type="image/webp"><img src="/assets/img/form-documents.webp" alt="" width="1080" height="810"></picture>
   <div class="wrap hero-in">
     <div class="hero-target">
       <span>🏢 不動産会社・士業の方へ — この業界で生きている皆さんへ</span>
@@ -182,6 +184,7 @@ footer a{color:rgba(255,255,255,.5)}
   </div>
 </section>
 
+<div class="aud-bar seg-agent"><div class="aud-in"><span class="aud-badge">業者・提携の方へ</span><span class="aud-text">営業・提携のご連絡はこちらから（お客様向け窓口とは別です）</span><span class="aud-links"><a href="mailto:hello@agentyell.jp">メールで連絡</a><a href="/about/">会社概要</a></span></div></div>
 <!-- WHO WE WELCOME -->
 <section class="welcome-sec" data-section="welcome">
   <div class="wrap">
@@ -405,5 +408,10 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 window.addEventListener('scroll',()=>{document.getElementById('float').classList.toggle('show',scrollY>400);},{passive:true});
 document.querySelectorAll('[data-track]').forEach(el=>{el.addEventListener('click',()=>{const t=el.dataset.track;if(typeof window.clarity==='function')window.clarity('event',t);if(window.gtag)window.gtag('event','click',{event_category:'cta',event_label:t});});});
 </script>
+<nav class="m-cta" aria-label="スマホ用クイック連絡">
+  <a href="tel:0727028043"><span class="ic" aria-hidden="true">📞</span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span>LINE相談</a>
+  <a href="/form/" class="primary"><span class="ic" aria-hidden="true">🏠</span>AI査定</a>
+</nav>
 </body>
 </html>
