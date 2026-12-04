@@ -249,6 +249,7 @@ td strong{color:var(--navy-d);font-weight:700}
 </script>
 <link rel="stylesheet" href="/assets/mobile.css">
 <link rel="stylesheet" href="/assets/revamp.css">
+<link rel="stylesheet" href="/assets/impact.css">
 </head>
 <body>
 
@@ -267,7 +268,7 @@ td strong{color:var(--navy-d);font-weight:700}
       <a href="/">ホーム</a>
       <a href="/area/">対応エリア</a>
       <a href="/about/">会社概要</a>
-    </nav>
+    <a href="/#needs">目的で選ぶ</a></nav>
     <div class="htel-wrap">
       <span class="htel">072-702-8043</span>
       <span class="htel-note">平日・土 10:00-19:00</span>
@@ -277,7 +278,7 @@ td strong{color:var(--navy-d);font-weight:700}
 <!-- Breadcrumb -->
 <nav class="breadcrumb">
   <div class="breadcrumb-inner">
-    <a href="/">ホーム</a> / <a href="//area/">対応エリア</a> / 猪名川町
+    <a href="/">ホーム</a> / <a href="/area/">対応エリア</a> / 猪名川町
   </div>
 </nav>
 
@@ -295,7 +296,8 @@ td strong{color:var(--navy-d);font-weight:700}
   </div>
 </div>
 
-<section class="hero" data-section="hero">
+<section class="hero hero-photo hero-photo-sm" data-section="hero">
+  <picture class="hero-bg" aria-hidden="true"><source srcset="/assets/img/area-inagawa.webp" type="image/webp"><img src="/assets/img/area-inagawa.webp" alt="" width="1080" height="720"></picture>
   <div class="wrap hero-in">
     <div class="hero-badge">
       <span class="hero-badge-dot"></span>
@@ -410,10 +412,21 @@ td strong{color:var(--navy-d);font-weight:700}
           </tr>
         </thead>
         <tbody class="dist-tbody">
-        </tbody>
+<tr><td>若葉<span style="display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--pink);color:var(--pink);border-radius:99px;font-size:12.5px;font-weight:700;">参考値</span></td><td>66,667<span class="med-bar" style="--med-ratio:1.000"><i></i></span></td><td>220,387</td><td>3件</td><td>23,862〜82,609</td></tr>
+<tr><td>白金</td><td>63,121<span class="med-bar" style="--med-ratio:0.947"><i></i></span></td><td>208,664</td><td>10件</td><td>25,000〜80,000</td></tr>
+<tr><td>松尾台</td><td>56,667<span class="med-bar" style="--med-ratio:0.850"><i></i></span></td><td>187,329</td><td>6件</td><td>55,556〜88,035</td></tr>
+<tr><td>伏見台</td><td>56,410<span class="med-bar" style="--med-ratio:0.846"><i></i></span></td><td>186,479</td><td>16件</td><td>54,167〜95,238</td></tr>
+<tr><td>つつじが丘</td><td>54,160<span class="med-bar" style="--med-ratio:0.812"><i></i></span></td><td>179,041</td><td>8件</td><td>22,778〜56,497</td></tr>
+<tr><td>猪名川台<span style="display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--pink);color:var(--pink);border-radius:99px;font-size:12.5px;font-weight:700;">参考値</span></td><td>45,946<span class="med-bar" style="--med-ratio:0.689"><i></i></span></td><td>151,888</td><td>4件</td><td>15,385〜73,099</td></tr>
+<tr><td>清水</td><td>23,352<span class="med-bar" style="--med-ratio:0.350"><i></i></span></td><td>77,197</td><td>5件</td><td>21,250〜25,714</td></tr>
+<tr><td>杉生<span style="display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--pink);color:var(--pink);border-radius:99px;font-size:12.5px;font-weight:700;">参考値</span></td><td>8,333<span class="med-bar" style="--med-ratio:0.125"><i></i></span></td><td>27,547</td><td>3件</td><td>4,000〜54,392</td></tr>
+<tr><td>旭ケ丘<span style="display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--pink);color:var(--pink);border-radius:99px;font-size:12.5px;font-weight:700;">参考値</span></td><td>4,286<span class="med-bar" style="--med-ratio:0.064"><i></i></span></td><td>14,169</td><td>4件</td><td>3,810〜4,286</td></tr>
+<tr><td>木津<span style="display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--pink);color:var(--pink);border-radius:99px;font-size:12.5px;font-weight:700;">参考値</span></td><td>1,919<span class="med-bar" style="--med-ratio:0.029"><i></i></span></td><td>6,344</td><td>4件</td><td>1,429〜7,500</td></tr>
+<tr><td>林田</td><td>842<span class="med-bar" style="--med-ratio:0.013"><i></i></span></td><td>2,783</td><td>6件</td><td>833〜846</td></tr>
+</tbody>
       </table>
     </div>
-    <p class="dist-count revamp-note"></p>
+    <p class="dist-count revamp-note">全11地区（中央値の高い順）。取引件数が5件未満の地区は「参考値」と表示しています。</p>
     <p class="revamp-note">市ごとの坪単価ランキングは、<a href="/area/#ranking">対応エリア一覧のランキング</a>で切り替えて見られます。</p>
   </div>
 </section>
@@ -585,5 +598,10 @@ td strong{color:var(--navy-d);font-weight:700}
 
 <script src="/assets/district.js" defer></script>
 <script src="/assets/revamp.js" defer></script>
+<nav class="m-cta" aria-label="スマホ用クイック連絡">
+  <a href="tel:0727028043"><span class="ic" aria-hidden="true">📞</span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span>LINE相談</a>
+  <a href="/form/" class="primary"><span class="ic" aria-hidden="true">🏠</span>AI査定</a>
+</nav>
 </body>
 </html>

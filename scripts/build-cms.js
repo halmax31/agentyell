@@ -105,8 +105,15 @@ function page({ title, desc, path: p, image, ld, main, noindex, type }) {
     '<link rel="stylesheet" href="/assets/cms.css">',
     (ld || []).map(jld).join('\n'),
   ].filter(Boolean).join('\n');
-  return `${TPL.head}\n${meta}\n</head>\n${TPL.bodyTag}\n${TPL.header}\n<main>\n${main}\n</main>\n${TPL.footer}\n${TPL.script}\n</body>\n</html>\n`;
+  return `${TPL.head}\n${meta}\n</head>\n${TPL.bodyTag}\n${TPL.header}\n<main>\n${main}\n</main>\n${TPL.footer}\n${MCTA_HTML}\n${TPL.script}\n</body>\n</html>\n`;
 }
+
+// スマホ固定CTAバー（berger/hp-impact-1で全ページ共通化。生成ページにも付ける）
+const MCTA_HTML = `<nav class="m-cta" aria-label="スマホ用クイック連絡">
+  <a href="tel:0727028043"><span class="ic" aria-hidden="true">📞</span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span>LINE相談</a>
+  <a href="/form/" class="primary"><span class="ic" aria-hidden="true">🏠</span>AI査定</a>
+</nav>`;
 
 const crumbLd = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: SITE + x[1] })) });
@@ -373,5 +380,6 @@ function updateSitemap(props, posts, cats, areas) {
     log.push(`口コミ ${reviews.length}件`);
   }
   if (props || posts) updateSitemap(props || [], posts || [], cats, areas);
+  try { require('./bake-district').bakeAll(OUT).forEach((m) => log.push(m)); } catch (e) { log.push('地区データの焼き込みをスキップ: ' + e.message); }
   console.log('[build-cms] ' + (log.join(' / ') || '変更なし') + '  → ' + path.relative(process.cwd(), OUT || '.'));
 })().catch((e) => { console.error('[build-cms] エラー(サイトの公開は続行):', e); process.exit(0); });

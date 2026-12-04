@@ -203,6 +203,7 @@ footer a{color:rgba(255,255,255,.5)}
 </script>
 <link rel="stylesheet" href="/assets/mobile.css">
 <link rel="stylesheet" href="/assets/revamp.css">
+<link rel="stylesheet" href="/assets/impact.css">
 </head>
 <body>
 
@@ -212,7 +213,7 @@ footer a{color:rgba(255,255,255,.5)}
     <nav class="hnav" aria-label="メインナビゲーション">
       <a href="/akiya/">空き家売却</a>
       <a href="/form/">AI査定</a>
-      <a href="/area/">対応エリア</a><a href="/blog/">コラム</a>
+      <a href="/area/">対応エリア</a><a href="/#needs">目的で選ぶ</a><a href="/blog/">コラム</a>
     </nav>
     <div class="hact">
       <div>
@@ -226,10 +227,12 @@ footer a{color:rgba(255,255,255,.5)}
 
 <main id="main">
 
-<section class="hero" id="hero" data-section="hero">
+<section class="hero hero-photo" id="hero" data-section="hero">
+  <picture class="hero-bg" aria-hidden="true"><source srcset="/assets/img/hero-residential-street-1080.webp 1080w, /assets/img/hero-residential-street.webp 1400w" sizes="100vw" type="image/webp"><img src="/assets/img/hero-residential-street.jpg" alt="" width="1400" height="1050" fetchpriority="high"></picture>
   <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="hero-inner">
     <div>
+      <div class="hero-bar" aria-hidden="true"></div>
       <div class="hero-badge">
         <span>空き家・相続物件・不動産売却の専門エージェント</span>
       </div>
@@ -254,13 +257,76 @@ footer a{color:rgba(255,255,255,.5)}
           </div>
         </a>
       </div>
+      <div class="hero-lookup">
+        <p>まず、地区の相場だけ見る（個人情報は不要です）</p>
+        <div class="hero-lookup-row">
+          <select id="heroCitySel" aria-label="相場を見たい市を選ぶ">
+            <option value="kawanishi">川西市</option>
+            <option value="inagawa">猪名川町</option>
+            <option value="takarazuka">宝塚市</option>
+            <option value="itami">伊丹市</option>
+            <option value="amagasaki">尼崎市</option>
+            <option value="nishinomiya">西宮市</option>
+            <option value="neyagawa">寝屋川市</option>
+            <option value="kobe">神戸市</option>
+            <option value="osaka">大阪市</option>
+            <option value="kyoto">京都市</option>
+          </select>
+          <button type="button" id="heroCityBtn">相場を見る</button>
+        </div>
+      </div>
+      <script>document.getElementById('heroCityBtn').addEventListener('click',function(){location.href='/area/'+document.getElementById('heroCitySel').value+'/';});</script>
     </div>
   </div>
 </section>
 
-<figure class="photo-band">
-  <picture><source srcset="/assets/img/hero-residential-street-1080.webp 1080w, /assets/img/hero-residential-street.webp 1400w" sizes="100vw" type="image/webp"><img src="/assets/img/hero-residential-street.jpg" alt="住宅街のイメージ写真" width="1400" height="1050" fetchpriority="high"></picture>
-</figure>
+<section class="needs-sec" id="needs" data-section="needs">
+  <div class="needs-head rv">
+    <span class="needs-eyebrow">目的で選ぶ</span>
+    <h2 class="needs-title">今日は、どんな用件ですか？</h2>
+    <p class="needs-sub">あてはまる入口を選んでください。それぞれのページで、次にできることをご案内します。</p>
+  </div>
+  <div class="needs-grid">
+    <a href="/form/" class="need-card seg-sell rv">
+      <span class="need-photo"><img src="/assets/img/sell-house-exterior-1080.webp" alt="住宅の外観イメージ" width="1080" height="720" loading="lazy"></span>
+      <span class="need-body">
+        <span class="need-badge">売りたい方へ</span>
+        <span class="need-title">家・土地を売りたい</span>
+        <span class="need-text">相続した実家や空き家も。まず無料AI査定で、価格の目安を知ることから。</span>
+        <span class="need-go">無料AI査定へ <span class="arr">→</span></span>
+      </span>
+    </a>
+    <a href="/akiya/" class="need-card seg-care rv" data-d="1">
+      <span class="need-photo"><img src="/assets/img/akiya-overgrown.webp" alt="草木に覆われた空き家のイメージ" width="1000" height="1498" loading="lazy"></span>
+      <span class="need-body">
+        <span class="need-badge">困っている方へ</span>
+        <span class="need-title">相続・空き家で困っている</span>
+        <span class="need-text">登記・税金・残置物・解体の判断。何から始めるか、一緒に整理します。</span>
+        <span class="need-go">空き家・相続の進め方 <span class="arr">→</span></span>
+      </span>
+    </a>
+    <a href="/buyer/" class="need-card seg-buy rv" data-d="2">
+      <span class="need-photo"><img src="/assets/img/buyer-house-bright.webp" alt="明るい一戸建てのイメージ" width="1080" height="718" loading="lazy"></span>
+      <span class="need-body">
+        <span class="need-badge">買いたい方へ</span>
+        <span class="need-title">家・土地を買いたい</span>
+        <span class="need-text">川西市・阪神北エリアの物件探し。ポータルに出ていない物件の相談も。</span>
+        <span class="need-go">物件探しの相談へ <span class="arr">→</span></span>
+      </span>
+    </a>
+    <a href="/for-agent/" class="need-card seg-agent rv" data-d="3">
+      <span class="need-photo"><img src="/assets/img/about-meeting.webp" alt="打ち合わせのイメージ" width="1080" height="720" loading="lazy"></span>
+      <span class="need-body">
+        <span class="need-badge">業者・提携の方へ</span>
+        <span class="need-title">営業・提携のご連絡</span>
+        <span class="need-text">不動産会社・士業の方へ。提携や営業のご連絡は、専用ページから。</span>
+        <span class="need-go">業者・提携ページへ <span class="arr">→</span></span>
+      </span>
+    </a>
+  </div>
+</section>
+
+
 <div class="strip" data-section="strip">
   <div class="wrap">
     <div class="strip-inner">
@@ -299,6 +365,22 @@ footer a{color:rgba(255,255,255,.5)}
       <a href="/area/kawanishi/#calc" class="btn-lg" style="background:var(--navy)" data-track="top-to-kawanishi-data">川西市の地区別相場を見る</a>
     </div>
     <p class="revamp-note" style="margin-top:14px">出典：国土交通省「不動産情報ライブラリ」不動産取引価格情報を集計（2026年11月30日時点）。</p>
+  </div>
+</section>
+
+
+<section class="worry-sec" data-section="worries">
+  <div class="wrap">
+    <p class="lead rv" style="color:var(--pink);font-weight:700;margin:0">お悩みチェック</p>
+    <h2 class="h2 rv">こんなことで、<span style="color:var(--pink)">困っていませんか。</span></h2>
+    <div class="worry-grid">
+      <a href="/akiya/" class="worry-item rv"><span class="worry-check">✓</span><span><b>相続登記が終わっていない</b><span>義務化で過料の対象にも。売却と並行して進められます。</span></span></a>
+      <a href="/akiya/" class="worry-item rv" data-d="1"><span class="worry-check">✓</span><span><b>遠方に住んでいて現地に行けない</b><span>相続した実家が遠い方。まず相場と進め方の確認から。</span></span></a>
+      <a href="/akiya/" class="worry-item rv" data-d="2"><span class="worry-check">✓</span><span><b>家の中の荷物がそのまま</b><span>残置物の整理・処分も含めて相談できます。</span></span></a>
+      <a href="/akiya/" class="worry-item rv"><span class="worry-check">✓</span><span><b>他社で断られた・売りにくいと言われた</b><span>形状不利・接道条件が悪い物件も扱ってきました。</span></span></a>
+      <a href="/akiya/" class="worry-item rv" data-d="1"><span class="worry-check">✓</span><span><b>解体すべきか分からない</b><span>解体すると税金や特例が変わる場合も。先に確認を。</span></span></a>
+      <a href="/tools/tax-check/" class="worry-item rv" data-d="2"><span class="worry-check">✓</span><span><b>固定資産税の通知が来て焦っている</b><span>最大6倍になる条件を、5つの質問で簡易チェック。</span></span></a>
+    </div>
   </div>
 </section>
 
@@ -352,7 +434,7 @@ footer a{color:rgba(255,255,255,.5)}
   </div>
 </section>
 
-<section class="phil-sec" id="philosophy" data-section="philosophy">
+<section class="phil-sec band-navy" id="philosophy" data-section="philosophy">
   <div class="wrap">
     <p class="lead white rv" style="color:rgba(255,255,255,.55);font-weight:700;margin:0">AGEnt-YeLLの価値観</p>
     <h2 class="h2 white rv">誠実に動いて、<br><span style="color:var(--pink);">信頼して使っていただく。</span></h2>
@@ -377,7 +459,8 @@ footer a{color:rgba(255,255,255,.5)}
   </div>
 </section>
 
-<section class="cta-sec" id="cta" data-section="cta">
+<section class="cta-sec band-photo" id="cta" data-section="cta">
+  <picture class="band-bg" aria-hidden="true"><source srcset="/assets/img/area-residential-street-1080.webp" type="image/webp"><img src="/assets/img/area-residential-street.jpg" alt="" width="1080" height="1439" loading="lazy"></picture>
   <div class="cta-inner">
     <h2 class="cta-h2">まず、<span style="color:var(--pink)">価格を知ってから。</span><br>査定は無料・売却義務なし。</h2>
     <p class="cta-sub">売るかどうかは、査定を見てから決めてください。<br>相談だけ、他社と比較、もちろん大歓迎です。</p>
@@ -435,5 +518,10 @@ document.querySelectorAll('[data-track]').forEach(el=>{
 });
 </script>
 <script src="/assets/revamp.js" defer></script>
+<nav class="m-cta" aria-label="スマホ用クイック連絡">
+  <a href="tel:0727028043"><span class="ic" aria-hidden="true">📞</span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span>LINE相談</a>
+  <a href="/form/" class="primary"><span class="ic" aria-hidden="true">🏠</span>AI査定</a>
+</nav>
 </body>
 </html>
