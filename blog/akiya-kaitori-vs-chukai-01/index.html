@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <script async src="https://www.clarity.ms/tag/x9e7w60u34"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #1C3B8C;
+            --navy-d: #0F2660;
+            --navy-deep: #071d4d;
+            --pink: #E84080;
+            --pink-l: #F0558A;
+            --cream: #F8F5F0;
+            --gray-light: #F0EEE8;
+            --gray-text: #5a5a6a;
+            --gray-disabled: #D0D0D0;
+            --text-dark: #1a1a2e;
+            --border-gray: #E0DDD5;
+            --serif: 'Noto Serif JP', serif;
+            --sans: 'Noto Sans JP', sans-serif;
+            --disp: 'DM Serif Display', serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--sans);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+        
+        /* Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-gray);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        
+        .header-contact {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .header-tel {
+            font-size: 14px;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            font-size: 12px;
+        }
+        
+        .lang-switcher a {
+            color: var(--gray-text);
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+        
+        .lang-switcher a:hover {
+            background-color: var(--gray-light);
+            color: var(--navy);
+        }
+        
+        nav {
+            display: flex;
+            gap: 24px;
+            margin-left: 40px;
+        }
+        
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--pink);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        
+        h1 {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy-d);
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--gray-text);
+            margin-bottom: 32px;
+        }
+        
+        /* Notice Banner */
+        .notice-banner {
+            background-color: var(--cream);
+            border: 1px solid #E0C6B0;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        
+        .notice-banner p {
+            font-size: 15px;
+            color: var(--navy);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Property Cards Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .property-card {
+            background-color: var(--gray-light);
+            border: 2px solid var(--gray-disabled);
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--gray-light) 0%, #E8E8E8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-disabled);
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .property-details {
+            padding: 20px;
+        }
+        
+        .property-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        
+        .property-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--gray-text);
+            margin-bottom: 16px;
+        }
+        
+        .property-specs span {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .property-cta {
+            display: block;
+            text-align: center;
+            background-color: var(--gray-disabled);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: not-allowed;
+        }
+        
+        /* CTA Section: LINE Update */
+        .cta-line-section {
+            background: linear-gradient(135deg, var(--navy) 0%, #142850 100%);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+        
+        .cta-line-section h2 {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .cta-line-section p {
+            font-size: 15px;
+            margin-bottom: 24px;
+            opacity: 0.95;
+        }
+        
+        .cta-line-button {
+            display: inline-block;
+            background-color: #00B900;
+            color: #ffffff;
+            padding: 14px 36px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-line-button:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        /* Buyer Page Link Section */
+        .buyer-section {
+            background-color: var(--gray-light);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .buyer-section h2 {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-d);
+            margin-bottom: 12px;
+        }
+        
+        .buyer-section p {
+            font-size: 15px;
+            color: var(--gray-text);
+            margin-bottom: 24px;
+        }
+        
+        .buyer-button {
+            display: inline-block;
+            background-color: var(--pink);
+            color: #ffffff;
+            padding: 12px 32px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .buyer-button:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Float Button */
+        .float-btn-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 999;
+        }
+        
+        body.scroll-down .float-btn-container {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .float-btn-line {
+            background-color: #00B900;
+        }
+        
+        .float-btn-line:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        .float-btn-inquiry {
+            background-color: var(--pink);
+        }
+        
+        .float-btn-inquiry:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border-gray);
+            margin-top: 60px;
+        }
+        
+        footer p {
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        
+        footer a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Data Attributes */
+        [data-section] {
+            /* For analytics tracking */
+        }
+        
+        [data-track] {
+            /* For analytics tracking */
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 12px 16px;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .header-contact {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            main {
+                padding: 24px 16px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size: 14px;
+            }
+            
+            .notice-banner {
+                padding: 16px 12px;
+            }
+            
+            .notice-banner p {
+                font-size: 14px;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .cta-line-section {
+                padding: 24px 16px;
+            }
+            
+            .cta-line-section h2 {
+                font-size: 18px;
+            }
+            
+            .cta-line-section p {
+                font-size: 13px;
+            }
+            
+            .buyer-section {
+                padding: 24px 16px;
+            }
+            
+            .float-btn-container {
+                bottom: 16px;
+                right: 16px;
+            }
+            
+            .float-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 10px;
+            }
+        }
+    
+/* Breadcrumb (added 2026-12-05) */
+.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size: 12px; color: var(--muted, #777); }
+.breadcrumb-inner { max-width: 1080px; margin: 0 auto; }
+.breadcrumb a { color: inherit; text-decoration: underline; }
+</style>
+    
+    <!-- JSON-LD: BreadcrumbList -->
+    
+    
+    <!-- JSON-LD: ItemList (Empty) -->
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1JHXRYR3V4');
+</script>
+<link rel="stylesheet" href="/assets/mobile.css">
+
+<title>空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】｜AGEnt-YeLL エージェントエール</title>
+<meta name="description" content="空き家売却は買取と仲介どちらが得？ブランド品買取とメルカリの例えで損得を徹底比較。2027年期限の相続登記義務化や3000万円特別控除の罠まで、兵庫県川西市・北摂・京阪・東大阪の不動産専門家が分かりやすく解説します。">
+<link rel="canonical" href="https://agentyell.jp/blog/akiya-kaitori-vs-chukai-01/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://agentyell.jp/blog/akiya-kaitori-vs-chukai-01/">
+<meta property="og:title" content="空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】｜AGEnt-YeLL エージェントエール">
+<meta property="og:description" content="空き家売却は買取と仲介どちらが得？ブランド品買取とメルカリの例えで損得を徹底比較。2027年期限の相続登記義務化や3000万円特別控除の罠まで、兵庫県川西市・北摂・京阪・東大阪の不動産専門家が分かりやすく解説します。">
+<meta property="og:image" content="https://drive.google.com/thumbnail?id=1Yoa30v60VpPifSUEpUvfzixhUkmEYpxl&amp;sz=w1280">
+<meta property="og:site_name" content="AGEnt-YeLL エージェントエール">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】｜AGEnt-YeLL エージェントエール">
+<meta name="twitter:description" content="空き家売却は買取と仲介どちらが得？ブランド品買取とメルカリの例えで損得を徹底比較。2027年期限の相続登記義務化や3000万円特別控除の罠まで、兵庫県川西市・北摂・京阪・東大阪の不動産専門家が分かりやすく解説します。">
+<meta name="twitter:image" content="https://drive.google.com/thumbnail?id=1Yoa30v60VpPifSUEpUvfzixhUkmEYpxl&amp;sz=w1280">
+<link rel="stylesheet" href="/assets/cms.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGEnt-YeLL","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://agentyell.jp/blog/"},{"@type":"ListItem","position":3,"name":"空き家・相続","item":"https://agentyell.jp/blog/c/akiya/"},{"@type":"ListItem","position":4,"name":"空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】","item":"https://agentyell.jp/blog/akiya-kaitori-vs-chukai-01/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】","description":"空き家売却は買取と仲介どちらが得？ブランド品買取とメルカリの例えで損得を徹底比較。2027年期限の相続登記義務化や3000万円特別控除の罠まで、兵庫県川西市・北摂・京阪・東大阪の不動産専門家が分かりやすく解説します。","datePublished":"2026-12-04","dateModified":"2026-12-03","mainEntityOfPage":"https://agentyell.jp/blog/akiya-kaitori-vs-chukai-01/","image":["https://drive.google.com/thumbnail?id=1Yoa30v60VpPifSUEpUvfzixhUkmEYpxl&sz=w1280"],"articleSection":"空き家・相続","keywords":"空き家売却,買取vs仲介,3000万円特別控除","author":{"@type":"Person","name":"瀧 幸治（宅地建物取引士）"},"publisher":{"@type":"Organization","name":"AGEnt-YeLL エージェントエール","logo":{"@type":"ImageObject","url":"https://agentyell.jp/assets/apple-touch-icon.png"}}}</script>
+</head>
+<body>
+<header>
+        <a href="/" class="logo">AGEnt-YeLL</a>
+        <nav>
+            <a href="/">トップ</a>
+            <a href="/area/">対応エリア</a>
+            <a href="/buyer/">買いたい方</a>
+            <a href="/blog/">コラム</a>
+            <a href="/about/">会社概要</a>
+        </nav>
+        <div class="header-contact">
+            <a href="tel:0727028043" class="header-tel">072-702-8043</a>
+        </div>
+    </header>
+<main>
+<article class="cms-article">
+  <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/blog/">コラム</a> ＞ <a href="/blog/c/akiya/">空き家・相続</a> ＞ 空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】</p>
+  <div class="cms-post-meta"><span class="cms-cat">空き家・相続 / 活用と処分</span>
+    <time datetime="2026-12-04">2026年12月4日</time>
+    <span>更新 <time datetime="2026-12-03">2026年12月3日</time></span>
+    <span>執筆：瀧 幸治（宅地建物取引士）</span></div>
+  <h1>空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】</h1>
+  <img class="cms-eyecatch" src="https://drive.google.com/thumbnail?id=1Yoa30v60VpPifSUEpUvfzixhUkmEYpxl&amp;sz=w1280" alt="空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】" referrerpolicy="no-referrer">
+  <div>
+<p>「実家が空き家のままになっているけれど、何から手をつければいいのか分からない…」<br>「不動産会社に相談したいけれど、押し売りされたり安く買い叩かれたりしないか不安…」</p>
+<p>兵庫県川西市をはじめ、北摂・京阪・東大阪エリアでも、こうしたお悩みを抱えたまま時間だけが過ぎてしまうご家族が増えています。</p>
+</div>
+
+<p>空き家の売却を考え始めたとき、ほとんどの方が最初にぶつかるのが<strong>「不動産会社に直接『買取』してもらうべきか、それとも『仲介』で一般の買主を探すほうが得なのか？」</strong>という疑問です。</p>
+
+<p>しかし、これまで近畿一円で数多くの空き家売却をお手伝いしてきた現場からお伝えしたい結論は、少し意外かもしれません。</p>
+
+<p>空き家売却で手取り額が数百万円単位で変わる分かれ道は、「買取か仲介か（出口）」を選ぶ前段階――すなわち、売れる状態・売りやすいカタチに整える「入口のコンサルティング」にあります。</p>
+
+<p>本記事（前編）では、空き家を放置することで生じるリスクと見落としがちな<strong>「空き家3,000万円特別控除」の注意点</strong>、そして<strong>「買取 vs 仲介」の仕組みと損得の違い</strong>を分かりやすく比較レポートとして解説します。</p>
+
+<figure><img src="https://drive.google.com/thumbnail?id=1Yoa30v60VpPifSUEpUvfzixhUkmEYpxl&amp;sz=w1280" alt="" loading="lazy"></figure>
+
+<div>
+<p>前編でわかること</p>
+<ul>
+<li>空き家を放置する3つのリスクと、迫る「2027年」2つの法定期限</li>
+<li>見落としがちな「空き家3,000万円特別控除」3つの罠</li>
+<li>【徹底比較レポート】買取業者 vs 仲介業者（ブランド品買取とメルカリの違いで解説）</li>
+<li>ひと目でわかる比較表と「契約不適合責任」のポイント</li>
+</ul>
+</div>
+
+## 1. 空き家の放置リスクと、知っておきたい「2027年」2つの期限
+
+<p>「今はまだ誰も困っていないし、思い出の詰まった実家だからもう少し様子を見よう」――。空き家の管理に不安を感じながらも、売却の決断を先送りしてしまうのはとても自然なことです。</p>
+
+<p>ただ、近年の法改正と税制ルールによって、空き家をそのまま持ち続けるコストとリスクは以前よりも確実に大きくなっています。特に押さえておきたいのが次の3点です。</p>
+
+<h3>① 「管理不全空家」指定による固定資産税の増額リスク</h3>
+
+<p>かつて固定資産税が跳ね上がるのは、倒壊寸前の「特定空家」だけでした。しかし法改正により、その一歩手前の<strong>「管理不全空家」</strong>（窓ガラスの破損、雑草の繁茂、外壁の劣化など）に指定され自治体から勧告を受けると、土地の固定資産税の軽減特例が外れ、<strong>税額が最大6倍相当まで増える</strong>仕組みになっています。定期的な草刈りや換気の負担も、高齢になるほど重荷になっていきます。</p>
+
+<h3>② 相続登記の義務化と、既存物件の期限（2027年3月末）</h3>
+
+<p>2024年4月から、相続した不動産の名義変更（相続登記）が義務化されました。法改正より前に相続して名義が親のままになっている空き家についても、猶予期限は<strong>2027年3月31日</strong>と目前に迫っています。正当な理由なく放置すると10万円以下の過料（罰金のようなもの）の対象となるほか、相続人の高齢化で認知症やさらなる相続（数次相続）が重なると、売却手続き自体が凍結してしまいます。</p>
+
+<h3>③ 空き家売却「3,000万円特別控除」の現行期限と落とし穴</h3>
+
+<p>相続した実家を売却する際、一定要件を満たすと売却益（譲渡所得）から最大3,000万円まで非課税になる<strong>「被相続人の居住用財産（空き家）に係る譲渡所得の特別控除」</strong>があります。この特例の現行期限は<strong>2027年12月31日</strong>までです。</p>
+
+<div>
+<p>【ここが罠】3,000万円控除で失敗しやすい3つのポイント</p>
+<ul>
+<li><strong>相続から3年目の年末まで：</strong>相続開始日から3年を経過する日の属する年の12月31日までに売却する必要があります。</li>
+<li><strong>相続人が3人以上は上限2,000万円：</strong>2024年以降の売却では、取得した相続人が3人以上の場合、1人あたりの控除上限が2,000万円に引き下げられています。</li>
+<li><strong>一度でも貸すと対象外＆解体期限に注意：</strong>「売れるまで誰かに貸そう」と賃貸に出すと特例が使えなくなります。また2024年以降は買主側での解体も認められるようになりましたが、翌年2月15日までの完了要件など契約書への厳密な盛り込みが不可欠です。</li>
+</ul>
+</div>
+
+<div>
+<p>まずは「今の価値」と「控除の対象か」だけ確認してみませんか？</p>
+<p>しつこい営業電話は一切ありません。お気軽にご利用ください。</p>
+<div>
+<a href="https://www.agentyell.jp/form/" rel="noopener">無料AI査定を試す</a>
+<a href="https://lin.ee/lTGIkc2" rel="noopener">公式LINEで気軽に相談</a>
+<a href="https://www.agentyell.jp/contact/" rel="noopener">Webからお問い合わせ</a>
+</div>
+</div>
+
+## 2. 徹底比較レポート：空き家売却は「買取業者」vs「仲介業者」どっちが得？
+
+<p>空き家を売る方法には、大きく分けて<strong>「買取（不動産会社に直接買ってもらう）」</strong>と<strong>「仲介（不動産会社に間に入ってもらい、一般の個人へ売る）」</strong>の2つがあります。</p>
+
+<p>不動産の専門用語を使うと難しく聞こえますが、身近なものに例えると一瞬で仕組みが分かります。それは、<strong>「使わなくなった高級ブランドバッグを、街の買取専門店に持ち込むのか、それともメルカリで欲しい人に直接売るのか」</strong>という違いとまったく同じです。</p>
+
+<div>
+<p>高級ブランド品の売却で例える「買取」と「仲介」</p>
+<p><strong>■ 買取業者に売る ＝ 街のブランド買取専門店に持ち込む</strong><br>その場ですぐ査定してくれ、傷や汚れがあっても現状のまま現金化できます。手間はゼロですが、お店側も「あとで綺麗にして別のお客さんに転売し、利益を出す」必要があるため、<strong>買取価格は相場の6〜7割程度</strong>に抑えられます。</p>
+<p><strong>■ 仲介業者に頼む ＝ メルカリで一般の買主を探す</strong><br>「そのバッグを自分で使いたい人」に直接届くため、<strong>相場どおり（あるいは相場以上）の高値</strong>で売れる可能性が高まります。ただし、綺麗に写真を撮って説明文を整え、買い手がつくまで少し待つ時間と工夫が必要です。</p>
+</div>
+
+<figure><img src="https://drive.google.com/thumbnail?id=15Mv1io2CLLTb2GXC4TC-EhjZXru9pxOC&amp;sz=w1280" alt="" loading="lazy"></figure>
+
+<p>両者のメリット・デメリットを一覧表に整理しました。ご自身の状況に照らし合わせてご覧ください。</p>
+
+<div>
+<table>
+<tr><th>比較項目</th><th>買取業者（直接買取）</th><th>仲介業者（一般売却）</th></tr>
+<tr><td>売却価格の目安</td><td>相場の<strong>60〜75%前後</strong>になりやすい</td><td>相場の<strong>95〜100%前後</strong>を狙える</td></tr>
+<tr><td>現金化スピード</td><td>最短数週間〜1ヶ月程度で早い</td><td>通常3ヶ月〜6ヶ月程度かかる</td></tr>
+<tr><td>仲介手数料</td><td>不要（業者が直接買主のため）</td><td>必要（売買価格に応じた法定上限内）</td></tr>
+<tr><td>荷物・修繕</td><td>残置物そのまま・雨漏り等も現状渡し可</td><td>原則は片付けや状況整理が必要（例外あり）</td></tr>
+<tr><td>売却後の責任<br>(契約不適合責任)</td><td>免責（売主の責任なし）になるのが一般的</td><td>原則あり（※古家では特約で免責にすることも可能）</td></tr>
+<tr><td>向いているケース</td><td>極端に急ぐ場合／再建築不可や深刻な老朽化など一般市場で売りにくい物件</td><td>少しでも高く売りたい場合／立地や条件を活かして手取りを最大化したい場合</td></tr>
+</table>
+</div>
+
+<p>※表にある<strong>「契約不適合責任」</strong>とは、引き渡し後にシロアリ被害や雨漏りなどの不具合が見つかった場合、売主が補修や代金減額の責任を負うルールのことです。ただし、仲介であっても「現状有姿・契約不適合責任免責」の条件で丁寧に募集すれば、売主様の不安をなくしながら買取よりずっと高い価格で成約するケースは珍しくありません。</p>
+
+<div>
+<p>【後編へ続きます】手取りを最大化する「入口のコンサルティング」とは？</p>
+<p>後編では、買取か仲介かを選ぶ前に行うべき「入口の4大対策」、市役所相談の落とし穴、川西市・北摂・京阪・東大阪の売却実績12件とFAQをご紹介します。</p>
+<a>▶ 後編の記事を読む</a>
+</div>
+
+<div>
+<p>合同会社エージェントエール（お電話相談：072-702-8043）</p>
+<p>兵庫県知事 (1) 第300618号 ／ 〒666-0017 兵庫県川西市火打1丁目20番10 ／ FAX：070-702-8726 ／ <a href="https://www.agentyell.jp" rel="noopener">公式サイト</a></p>
+</div>
+  <div class="cms-tags"><span>#空き家売却</span><span>#買取vs仲介</span><span>#3000万円特別控除</span></div>
+  <div class="cms-cta">
+    <p style="margin-bottom:8px;font-weight:700">不動産のご相談は、お気軽に</p>
+    <a href="/form/">無料でAI査定</a>
+    <a class="alt" href="tel:0727028043">072-702-8043</a>
+  </div>
+  <h2 class="cms-h2">あわせて読みたい</h2><div class="cms-grid"><article class="cms-card">
+  <a class="cms-card-img" href="/blog/akiya-kaitori-vs-chukai-02/"><img src="https://drive.google.com/thumbnail?id=1uFXGi8CZUcTpwY20Xdtjs45FQgulHpRB&amp;sz=w1280" alt="空き家売却は入口が9割！北摂・京阪・東大阪の実績と失敗しない相談先【後編】" loading="lazy" referrerpolicy="no-referrer"></a>
+  <div class="cms-card-body">
+    <div class="cms-post-meta"><span class="cms-cat">空き家・相続 / 活用と処分</span><time datetime="2026-12-05">2026年12月5日</time></div>
+    <h3><a href="/blog/akiya-kaitori-vs-chukai-02/">空き家売却は入口が9割！北摂・京阪・東大阪の実績と失敗しない相談先【後編】</a></h3>
+    <p class="cms-note" style="margin:0">空き家売却は出口より「入口の整え方」が9割。解体判断や市役所相談の限界、囲い込みゼロの売却法を解説。川西市・北摂・京阪・東大阪の12地域実績とFAQも公開。</p>
+    <a class="cms-btn" href="/blog/akiya-kaitori-vs-chukai-02/">続きを読む</a>
+  </div>
+</article></div>
+</article>
+</main>
+<!-- Float Button Container -->
+    <div class="float-btn-container">
+        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="float-btn float-btn-line" data-track="float-line" title="LINEで相談">LINE<br>相談</a>
+        <a href="/form/" class="float-btn float-btn-inquiry" data-track="float-inquiry" title="無料査定">無料<br>査定</a>
+    </div>
+    
+    <!-- Footer -->
+    <footer style="background:#0f2456;color:rgba(255,255,255,.55);padding:32px 5% 20px;font-size:12px;line-height:1.9;text-align:center">
+  <div style="max-width:900px;margin:0 auto">
+    <p style="margin-bottom:6px">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
+    <p style="margin-bottom:6px">宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
+    <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
+    <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a></p>
+    <p style="margin-bottom:10px"><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">公式Instagram（@agentyell）</a></p>
+    <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a></p>
+    <p style="color:rgba(255,255,255,.3);font-size:11px">&copy; 2026 合同会社エージェントエール. All rights reserved.</p>
+  </div>
+</footer>
+<script>
+        // Float Button: Show/Hide on Scroll
+        window.addEventListener('scroll', () => {
+            const container = document.querySelector('.float-btn-container');
+            if (window.scrollY >= 400) {
+                document.body.classList.add('scroll-down');
+            } else {
+                document.body.classList.remove('scroll-down');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -144,6 +144,11 @@ footer a{color:rgba(255,255,255,.5)}
 .float-ln{background:#06C755;color:#fff}
 .float-ln:hover{background:#05A94D}
 @media(max-width:800px){.voice-grid{grid-template-columns:1fr}.field-row{grid-template-columns:1fr}.case-card{grid-template-columns:1fr}.good-grid{grid-template-columns:1fr 1fr}nav,.lang-sw{display:none}}
+
+/* Breadcrumb (added 2026-12-05) */
+.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size: 12px; color: var(--muted, #777); }
+.breadcrumb-inner { max-width: 1080px; margin: 0 auto; }
+.breadcrumb a { color: inherit; text-decoration: underline; }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
@@ -171,6 +176,12 @@ footer a{color:rgba(255,255,255,.5)}
     <a href="/form/" class="btn-hdr">査定する</a>
   </div>
 </header>
+<!-- Breadcrumb -->
+<nav class="breadcrumb">
+  <div class="breadcrumb-inner">
+    <a href="/">ホーム</a> / お客様の声
+  </div>
+</nav>
 
 <section class="hero" data-section="hero-testimonials">
   <div class="hero-in">
@@ -206,6 +217,7 @@ footer a{color:rgba(255,255,255,.5)}
         </div>
       </article>
 <!--CMS:REVIEWS-->
+
 <!--/CMS:REVIEWS-->
     </div>
   </div>
