@@ -156,6 +156,32 @@ a{color:inherit;text-decoration:none}
 .cta-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
 .cta-note{font-size:13px;color:rgba(255,255,255,.62);margin-top:16px}
 
+/* Instagram最新投稿（berger/hp-ig-contact・画像はビルド時に静的焼き込み） */
+.ig-sec{padding:88px 0;background:var(--cream)}
+.ig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.ig-card{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:var(--light)}
+.ig-card img{width:100%;height:100%;object-fit:cover;transition:transform .45s var(--ease)}
+.ig-card:hover img,.ig-card:focus-visible img{transform:scale(1.045)}
+.ig-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7px;background:rgba(15,38,96,.55);color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em;opacity:0;transition:opacity .25s}
+.ig-card:hover .ig-ov,.ig-card:focus-visible .ig-ov{opacity:1}
+.ig-badge{position:absolute;top:8px;right:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;background:rgba(7,29,77,.72);color:#fff;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:99px}
+.ig-more{margin-top:32px;text-align:center}
+@media(max-width:640px){.ig-grid{grid-template-columns:repeat(2,1fr);gap:8px}}
+
+/* ワンプッシュ問い合わせ（空メール／電話番号コールバック） */
+.qc{margin:34px auto 0;max-width:560px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:24px 22px;backdrop-filter:blur(6px)}
+.qc-title{color:#fff;font-weight:700;font-size:16.5px;margin-bottom:6px}
+.qc-sub{color:rgba(255,255,255,.75);font-size:13.5px;line-height:1.9;margin-bottom:16px}
+.qc-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.cb-form{display:flex;gap:8px}
+.cb-form input{flex:1;min-width:0;padding:13px 14px;font-size:16px;font-family:inherit;border:1px solid rgba(255,255,255,.4);border-radius:var(--r);background:#fff;color:var(--text)}
+.cb-form button{flex:none;padding:13px 18px;font-size:14.5px;font-weight:700;font-family:inherit;background:var(--pink);color:#fff;border:none;border-radius:var(--r);cursor:pointer;transition:background .2s}
+.cb-form button:hover{background:var(--pink-l)}
+.cb-form button:disabled{background:#999;cursor:not-allowed}
+.cb-note{color:rgba(255,255,255,.62);font-size:12.5px;margin-top:10px;line-height:1.8}
+.cb-done{background:rgba(46,125,50,.35);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:var(--r);padding:13px;font-size:14.5px;font-weight:700}
+@media(max-width:640px){.cb-form{flex-direction:column}.cb-form button{width:100%}}
+
 footer{background:#020810;color:rgba(255,255,255,.5);padding:52px 5%;text-align:center;font-size:13.5px;line-height:2.2}
 footer a{color:rgba(255,255,255,.5)}
 
@@ -459,6 +485,25 @@ footer a{color:rgba(255,255,255,.5)}
   </div>
 </section>
 
+<section class="ig-sec" id="instagram" data-section="instagram">
+  <div class="wrap">
+    <p class="lead rv" style="color:var(--pink);font-weight:700;margin:0">Instagram</p>
+    <h2 class="h2 rv">Instagramの最新投稿</h2>
+    <p class="lead rv">相続・空き家・売却に役立つ情報を発信しています。気になる投稿はタップでInstagramへ。</p>
+    <div class="ig-grid">
+<!--CMS:IGPOSTS-->
+<a class="ig-card" href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" aria-label="Instagramで見る：相続した実家を売る前に見て｜相続空き家の特例" data-track="top-ig-post"><img src="/assets/img/ig/post-01-slide1.webp" alt="相続空き家の特例（1/6）実家を売ったら税金400万円！？" width="1080" height="1080" loading="lazy"><span class="ig-badge">1 / 6</span><span class="ig-ov"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>Instagramで見る</span></a>
+<a class="ig-card" href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" aria-label="Instagramで見る：相続した実家を売る前に見て｜相続空き家の特例" data-track="top-ig-post"><img src="/assets/img/ig/post-01-slide2.webp" alt="相続空き家の特例（2/6）" width="1080" height="1080" loading="lazy"><span class="ig-badge">2 / 6</span><span class="ig-ov"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>Instagramで見る</span></a>
+<a class="ig-card" href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" aria-label="Instagramで見る：相続した実家を売る前に見て｜相続空き家の特例" data-track="top-ig-post"><img src="/assets/img/ig/post-01-slide3.webp" alt="相続空き家の特例（3/6）" width="1080" height="1080" loading="lazy"><span class="ig-badge">3 / 6</span><span class="ig-ov"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>Instagramで見る</span></a>
+<a class="ig-card" href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" aria-label="Instagramで見る：相続した実家を売る前に見て｜相続空き家の特例" data-track="top-ig-post"><img src="/assets/img/ig/post-01-slide4.webp" alt="相続空き家の特例（4/6）" width="1080" height="1080" loading="lazy"><span class="ig-badge">4 / 6</span><span class="ig-ov"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>Instagramで見る</span></a>
+<a class="ig-card" href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" aria-label="Instagramで見る：相続した実家を売る前に見て｜相続空き家の特例" data-track="top-ig-post"><img src="/assets/img/ig/post-01-slide5.webp" alt="相続空き家の特例（5/6）" width="1080" height="1080" loading="lazy"><span class="ig-badge">5 / 6</span><span class="ig-ov"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>Instagramで見る</span></a>
+<a class="ig-card" href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" aria-label="Instagramで見る：相続した実家を売る前に見て｜相続空き家の特例" data-track="top-ig-post"><img src="/assets/img/ig/post-01-slide6.webp" alt="相続空き家の特例（6/6）" width="1080" height="1080" loading="lazy"><span class="ig-badge">6 / 6</span><span class="ig-ov"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>Instagramで見る</span></a>
+<!--/CMS:IGPOSTS-->
+    </div>
+    <p class="ig-more rv"><a href="https://www.instagram.com/agentyell/" class="btn-lg" target="_blank" rel="noopener" data-track="top-ig-profile">Instagramを見る（@agentyell）</a></p>
+  </div>
+</section>
+
 <section class="cta-sec band-photo" id="cta" data-section="cta">
   <picture class="band-bg" aria-hidden="true"><source srcset="/assets/img/area-residential-street-1080.webp" type="image/webp"><img src="/assets/img/area-residential-street.jpg" alt="" width="1080" height="1439" loading="lazy"></picture>
   <div class="cta-inner">
@@ -467,6 +512,21 @@ footer a{color:rgba(255,255,255,.5)}
     <div class="cta-btns">
       <a href="/form/" class="btn-lg" data-track="cta-primary">AI査定フォームへ</a>
       <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="btn-lg" style="background:#555" target="_blank" rel="noopener" data-track="cta-line">LINEで相談</a>
+    </div>
+    <div class="qc rv">
+      <p class="qc-title">入力が面倒な方は、ワンプッシュでどうぞ</p>
+      <p class="qc-sub">メールは宛先・件名・ひな型が入った状態で開きます。書いて送るだけです。<br>電話は番号を入れるだけ。こちらから折り返します。</p>
+      <div class="qc-btns">
+        <a href="mailto:hello@agentyell.jp?subject=HP%E3%81%8B%E3%82%89%E3%81%AE%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B&amp;body=%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E9%9B%BB%E8%A9%B1%E7%95%AA%E5%8F%B7%EF%BC%9A%0A%E3%81%94%E7%9B%B8%E8%AB%87%E5%86%85%E5%AE%B9%EF%BC%9A%0A%0A%EF%BC%88%E3%81%93%E3%81%AE%E3%81%BE%E3%81%BE%E6%9B%B8%E3%81%8D%E8%B6%B3%E3%81%97%E3%81%A6%E9%80%81%E4%BF%A1%E3%81%97%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%EF%BC%89" class="btn-lg" style="background:var(--navy)" data-track="cta-mailto">✉ メールで問い合わせ</a>
+        <a href="tel:0727028043" class="btn-lg" style="background:#555" data-track="cta-tel">📞 072-702-8043</a>
+      </div>
+      <form class="cb-form" id="cb-form-top" novalidate>
+        <input type="tel" id="cb-tel-top" inputmode="tel" autocomplete="tel" placeholder="電話番号（例：090-1234-5678）" aria-label="折り返し希望の電話番号">
+        <span style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" id="cb-website-top" tabindex="-1" autocomplete="off"></label></span>
+        <button type="submit" data-track="cta-callback">折り返しを依頼する</button>
+      </form>
+      <p class="cb-done" id="cb-done-top" hidden>✓ 受け付けました。営業時間内に折り返しご連絡します。</p>
+      <p class="cb-note">折り返しは営業時間（10:00〜19:00／日曜・祝日除く）にお電話します。しつこい営業はしません。</p>
     </div>
     <p class="cta-note">宅地建物取引士が免許を持って対応。しつこい営業はしません。</p>
     <p class="cta-note" style="margin-top:6px">※AI査定は、国土交通省「不動産情報ライブラリ」の実取引データをもとにした机上査定（現地を確認しない査定）の概算値です。不動産鑑定士による不動産鑑定評価書ではなく、実際の成約価格を保証するものではありません。</p>
@@ -516,6 +576,35 @@ document.querySelectorAll('[data-track]').forEach(el=>{
     if(typeof window.clarity==='function')window.clarity('event',el.dataset.track);
   });
 });
+
+// 電話番号だけコールバック（berger/hp-ig-contact）
+// GAS受け口（type:'callback'）の対応が入るまでは、送信してもサーバー側に記録されない。
+// そのため電話CTA（tel:）を必ず併記している。GAS対応後に有効化される前提の実装。
+(function(){
+  var GAS_URL='https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
+  var loaded=Date.now();
+  var form=document.getElementById('cb-form-top');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var tel=(document.getElementById('cb-tel-top').value||'').replace(/[^0-9]/g,'');
+    if(tel.length<10||tel.length>11){alert('電話番号を正しく入力してください。');return;}
+    var btn=form.querySelector('button');
+    btn.disabled=true;btn.textContent='送信中...';
+    fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({type:'callback',phone:tel,page:'top',
+        website:(document.getElementById('cb-website-top')||{}).value||'',elapsed:Date.now()-loaded})})
+    .then(function(){
+      form.style.display='none';
+      document.getElementById('cb-done-top').hidden=false;
+      if(typeof window.clarity==='function')window.clarity('event','callback-top');
+    })
+    .catch(function(){
+      alert('送信できませんでした。お手数ですが、お電話（072-702-8043）でご連絡ください。');
+      btn.disabled=false;btn.textContent='折り返しを依頼する';
+    });
+  });
+})();
 </script>
 <script src="/assets/revamp.js" defer></script>
 <nav class="m-cta" aria-label="スマホ用クイック連絡">
