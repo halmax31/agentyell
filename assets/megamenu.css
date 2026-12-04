@@ -1,0 +1,217 @@
+/* ============================================================
+   AGEnt-YeLL メガメニュー（PCヘッダー用・全ページ共通）
+   - 表示は PC幅（1100px以上）のみ。スマホは従来の導線のまま。
+   - PC幅では従来の簡易ナビを隠し、このメニューに置き換える。
+   - パネルはホバー／フォーカス／クリック（JS）で開く。
+   ============================================================ */
+.mm-nav { display: none; }
+
+@media (min-width: 1100px) {
+  /* ---- 従来ナビを隠す（メガメニューに一本化） ---- */
+  .hnav { display: none !important; }
+  header > nav:not(.mm-nav) { display: none !important; }
+  .header .nav-links { display: none !important; }
+
+  /* ---- メニュー本体 ---- */
+  .mm-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .mm-group { position: relative; }
+  .mm-top {
+    appearance: none;
+    -webkit-appearance: none;
+    background: none;
+    border: 0;
+    margin: 0;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--navy, #1C3B8C);
+    padding: 10px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    position: relative;
+    transition: background .18s, color .18s;
+  }
+  .mm-top:hover,
+  .mm-group:hover .mm-top,
+  .mm-group:focus-within .mm-top,
+  .mm-group.mm-open .mm-top {
+    background: rgba(28, 59, 140, .07);
+    color: var(--navy-d, #0F2660);
+  }
+  .mm-top:focus-visible {
+    outline: 2px solid var(--pink, #E84080);
+    outline-offset: 2px;
+  }
+  .mm-caret {
+    width: 11px;
+    height: 11px;
+    flex: 0 0 auto;
+    transition: transform .18s;
+  }
+  .mm-group:hover .mm-caret,
+  .mm-group:focus-within .mm-caret,
+  .mm-group.mm-open .mm-caret { transform: rotate(180deg); }
+  /* 現在地の分類 */
+  .mm-top.mm-active { color: var(--pink, #E84080); }
+  .mm-top.mm-active::after {
+    content: '';
+    position: absolute;
+    left: 13px;
+    right: 13px;
+    bottom: 4px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--pink, #E84080);
+  }
+
+  /* ---- ドロップダウンパネル ---- */
+  .mm-panel {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translate(-50%, 8px);
+    min-width: 308px;
+    background: #fff;
+    border: 1px solid rgba(28, 59, 140, .13);
+    border-radius: 14px;
+    box-shadow: 0 20px 46px rgba(15, 38, 96, .20);
+    padding: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .18s ease, transform .18s ease, visibility .18s;
+    z-index: 720;
+  }
+  /* ボタン→パネル間のホバーブリッジ */
+  .mm-panel::before {
+    content: '';
+    position: absolute;
+    top: -16px;
+    left: 0;
+    right: 0;
+    height: 16px;
+  }
+  .mm-group:hover .mm-panel,
+  .mm-group:focus-within .mm-panel,
+  .mm-group.mm-open .mm-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+  /* 右端の分類はパネルを右寄せにして画面外へのはみ出しを防ぐ */
+  .mm-group:last-child .mm-panel {
+    left: auto;
+    right: -10px;
+    transform: translate(0, 8px);
+  }
+  .mm-group:last-child:hover .mm-panel,
+  .mm-group:last-child:focus-within .mm-panel,
+  .mm-group:last-child.mm-open .mm-panel { transform: translate(0, 0); }
+
+  /* ---- パネル内の項目 ---- */
+  .mm-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+  .mm-item:hover,
+  .mm-item:focus-visible { background: rgba(232, 64, 128, .06); }
+  .mm-item:focus-visible {
+    outline: 2px solid var(--pink, #E84080);
+    outline-offset: -2px;
+  }
+  .mm-ic {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(28, 59, 140, .07);
+    color: var(--navy, #1C3B8C);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mm-ic svg { width: 21px; height: 21px; display: block; }
+  .mm-ti {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1a1a2e;
+    line-height: 1.4;
+  }
+  .mm-de {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: #5a5a6a;
+    line-height: 1.55;
+    margin-top: 2px;
+  }
+
+  /* ---- 相場パネル（ワイド版：ランキング＋10市グリッド） ---- */
+  .mm-panel-wide { width: 604px; max-width: 94vw; }
+  .mm-sec {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--navy, #1C3B8C);
+    margin: 10px 12px 6px;
+  }
+  .mm-cities {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    padding: 0 4px;
+  }
+  .mm-cities a {
+    display: block;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #1a1a2e;
+    text-decoration: none;
+    padding: 8px 2px;
+    border-radius: 8px;
+    background: rgba(28, 59, 140, .045);
+    transition: background .15s, color .15s;
+  }
+  .mm-cities a:hover,
+  .mm-cities a:focus-visible {
+    background: var(--navy, #1C3B8C);
+    color: #fff;
+  }
+  .mm-more {
+    display: block;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--pink, #E84080);
+    text-decoration: none;
+    padding: 10px 12px 4px;
+  }
+  .mm-more:hover { text-decoration: underline; }
+
+  /* ---- ダークヘッダー用（会社概要ページ） ---- */
+  .mm-nav.mm-on-dark .mm-top { color: #fff; }
+  .mm-nav.mm-on-dark .mm-top:hover,
+  .mm-nav.mm-on-dark .mm-group:hover .mm-top,
+  .mm-nav.mm-on-dark .mm-group:focus-within .mm-top,
+  .mm-nav.mm-on-dark .mm-group.mm-open .mm-top {
+    background: rgba(255, 255, 255, .13);
+    color: #fff;
+  }
+  .mm-nav.mm-on-dark .mm-top.mm-active { color: var(--pink-l, #F0558A); }
+  .mm-nav.mm-on-dark .mm-top.mm-active::after { background: var(--pink-l, #F0558A); }
+}
