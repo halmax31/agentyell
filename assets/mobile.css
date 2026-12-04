@@ -9,5 +9,5 @@ footer a{display:inline-block}            /* リンク文字の途中で折り�
   .header-inner{flex-wrap:nowrap !important;gap:10px !important}
   .nav-group{width:auto !important;flex-direction:row !important;gap:10px !important;justify-content:flex-end}
   .nav-group .htel{font-size:13px;white-space:nowrap}
-  .nav-group .cta-primary{padding:8px 12px !important;font-size:12px !important;white-space:nowrap}
+  .nav-group .cta-primary{padding:8px 12px !important;font-size:13px !important;white-space:nowrap}
 }
