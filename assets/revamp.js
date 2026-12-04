@@ -1,0 +1,488 @@
+/* ============================================================
+   agentyell.jp 全面刷新 — 追加コンポーネント用スクリプト
+   assets/revamp.js （バニラJS / ライブラリ不使用）
+
+   機能:
+     1. [data-countup]        数字カウントアップ
+     2. [data-ranking-app]    地区別ランキング（坪単価）
+     3. [data-tax-checker]    固定資産税リスクチェッカー
+   データ:
+     /assets/data/district-stats.json を複数アプリで1回だけ fetch し共有する。
+     構造: { source, updated, unit,
+             cities: { slug: { city, districts:
+               [{ name, n, q10, q25, median, q75, q90, tsubo }] } } }
+   対象要素が無いページでは何もしない。各初期化は try/catch で分離する。
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var REDUCED_MOTION =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var DATA_URL = '/assets/data/district-stats.json';
+  var statsPromise = null;
+
+  /* データ取得（1回だけ fetch し、Promise を共有する） */
+  function loadDistrictStats() {
+    if (statsPromise) return statsPromise;
+    statsPromise = fetch(DATA_URL)
+      .then(function (res) {
+        if (!res.ok) throw new Error('district-stats: HTTP ' + res.status);
+        return res.json();
+      })
+      .catch(function (err) {
+        statsPromise = null; /* 失敗時は次回リトライできるよう戻す */
+        throw err;
+      });
+    return statsPromise;
+  }
+
+  function formatNumber(value, decimals) {
+    return value.toLocaleString('ja-JP', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+  }
+
+  function scrollToElement(el) {
+    if (!el) return;
+    if (REDUCED_MOTION) {
+      el.scrollIntoView(); /* 通常ジャンプ */
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  /* ------------------------------------------------------------
+     1. カウントアップ [data-countup]
+     使い方:
+       <span data-countup="1200" data-prefix="¥" data-suffix="件"></span>
+       data-countup : 目標値（数値）
+       data-prefix / data-suffix : 任意
+       小数を含む値は小数桁数を保持して表示する。
+     ------------------------------------------------------------ */
+  function initCountup() {
+    var targets = document.querySelectorAll('[data-countup]');
+    if (!targets.length) return;
+
+    var DURATION = 900;
+
+    function render(el, value) {
+      var raw = el.getAttribute('data-countup') || '0';
+      var decimals = raw.indexOf('.') >= 0 ? (raw.split('.')[1] || '').length : 0;
+      var prefix = el.getAttribute('data-prefix') || '';
+      var suffix = el.getAttribute('data-suffix') || '';
+      el.textContent = prefix + formatNumber(value, decimals) + suffix;
+    }
+
+    function animate(el) {
+      var goal = parseFloat(el.getAttribute('data-countup'));
+      if (isNaN(goal)) return;
+      if (REDUCED_MOTION || typeof window.requestAnimationFrame !== 'function') {
+        render(el, goal); /* 即時表示 */
+        return;
+      }
+      var start = null;
+      function step(timestamp) {
+        if (start === null) start = timestamp;
+        var t = Math.min((timestamp - start) / DURATION, 1);
+        var eased = 1 - Math.pow(1 - t, 3); /* easeOutCubic */
+        render(el, goal * eased);
+        if (t < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          render(el, goal);
+        }
+      }
+      window.requestAnimationFrame(step);
+    }
+
+    if (typeof window.IntersectionObserver !== 'function') {
+      targets.forEach(animate);
+      return;
+    }
+    var io = new window.IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animate(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ------------------------------------------------------------
+     2. 地区別ランキング [data-ranking-app]
+     HTML 契約:
+       <div class="rank-app" data-ranking-app>
+         <div class="rank-controls">
+           <select class="rank-city" aria-label="市を選ぶ"></select>
+           <input class="rank-search" type="search" placeholder="地区名で検索">
+         </div>
+         <div class="rank-hit" aria-live="polite"></div>
+         <ol class="rank-list"></ol>
+         <p class="rank-note"></p>
+       </div>
+     .rank-hit / ol.rank-list / .rank-note が無い場合は JS が生成する。
+     表示ルール:
+       - 取引5件以上（n >= 5）の地区を坪単価（tsubo）降順に上位20件
+       - バーは1位=100%（transform: scaleX の比率を --rank-ratio に渡す）
+       - 検索は選択中の市の全地区（件数条件なし）から部分一致。
+         順位は同市の全地区を坪単価降順に並べたときの順位。
+     ------------------------------------------------------------ */
+  var CITY_ORDER = [
+    'kawanishi', 'inagawa', 'takarazuka', 'itami', 'amagasaki',
+    'nishinomiya', 'kobe', 'osaka', 'neyagawa', 'kyoto'
+  ];
+  var DEFAULT_CITY = 'kawanishi';
+  var MIN_N = 5;
+  var TOP_N = 20;
+
+  function sortedByTsubo(districts) {
+    return districts.slice().sort(function (a, b) {
+      return (b.tsubo || 0) - (a.tsubo || 0);
+    });
+  }
+
+  function buildRankItem(rank, district, topTsubo) {
+    var li = document.createElement('li');
+    li.className = 'rank-item';
+
+    var no = document.createElement('span');
+    no.className = 'rank-no';
+    no.textContent = String(rank);
+
+    var name = document.createElement('span');
+    name.className = 'rank-name';
+    name.textContent = district.name;
+
+    var price = document.createElement('span');
+    price.className = 'rank-price';
+    price.textContent = formatNumber(Math.round(district.tsubo || 0), 0) + '円/坪';
+
+    var n = document.createElement('span');
+    n.className = 'rank-n';
+    n.textContent = (district.n || 0) + '件';
+
+    var bar = document.createElement('span');
+    bar.className = 'rank-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    var ratio = topTsubo > 0 ? (district.tsubo || 0) / topTsubo : 0;
+    bar.style.setProperty('--rank-ratio', String(Math.max(0, Math.min(1, ratio))));
+    bar.appendChild(document.createElement('i'));
+
+    li.appendChild(no);
+    li.appendChild(name);
+    li.appendChild(price);
+    li.appendChild(n);
+    li.appendChild(bar);
+    return li;
+  }
+
+  /* 描画直後に .on を付けてバーを伸ばす（reduced-motion では CSS 側で無効化） */
+  function revealBars(container) {
+    var items = container.querySelectorAll('.rank-item, .rank-hit-row');
+    if (REDUCED_MOTION || typeof window.requestAnimationFrame !== 'function') {
+      items.forEach(function (item) { item.classList.add('on'); });
+      return;
+    }
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        items.forEach(function (item) { item.classList.add('on'); });
+      });
+    });
+  }
+
+  function initRankingApp(app) {
+    var select = app.querySelector('select.rank-city');
+    var search = app.querySelector('input.rank-search');
+    var list = app.querySelector('ol.rank-list');
+    var hit = app.querySelector('.rank-hit');
+    var note = app.querySelector('.rank-note');
+    if (!select) return;
+    if (!list) {
+      list = document.createElement('ol');
+      list.className = 'rank-list';
+      app.appendChild(list);
+    }
+    if (!hit) {
+      hit = document.createElement('div');
+      hit.className = 'rank-hit';
+      hit.setAttribute('aria-live', 'polite');
+      list.parentNode.insertBefore(hit, list);
+    }
+
+    var data = null;
+    var currentSlug = DEFAULT_CITY;
+
+    function currentDistricts() {
+      if (!data || !data.cities || !data.cities[currentSlug]) return [];
+      return data.cities[currentSlug].districts || [];
+    }
+
+    function renderList() {
+      var ranked = sortedByTsubo(currentDistricts().filter(function (d) {
+        return (d.n || 0) >= MIN_N;
+      })).slice(0, TOP_N);
+      list.textContent = '';
+      var topTsubo = ranked.length ? (ranked[0].tsubo || 0) : 0;
+      ranked.forEach(function (district, i) {
+        list.appendChild(buildRankItem(i + 1, district, topTsubo));
+      });
+      revealBars(list);
+    }
+
+    function renderSearch() {
+      hit.textContent = '';
+      if (!search) return;
+      var query = search.value.trim();
+      if (!query) return;
+      var all = sortedByTsubo(currentDistricts());
+      var topTsubo = all.length ? (all[0].tsubo || 0) : 0;
+      /* 順位はランキング本体と同じ母集団（取引MIN_N件以上）で数える。
+         対象外の地区は順位を出さず「対象外」と表示する（本体と食い違わせない）。 */
+      var rankOf = {};
+      sortedByTsubo(currentDistricts().filter(function (d) {
+        return (d.n || 0) >= MIN_N;
+      })).forEach(function (d, i) { rankOf[d.name] = i + 1; });
+      var matched = [];
+      all.forEach(function (district) {
+        if (district.name.indexOf(query) >= 0) {
+          matched.push({ rank: rankOf[district.name] || '対象外', district: district });
+        }
+      });
+      if (!matched.length) {
+        var none = document.createElement('p');
+        none.className = 'rank-hit-none';
+        none.textContent = '見つかりませんでした';
+        hit.appendChild(none);
+        return;
+      }
+      matched.forEach(function (m) {
+        /* li 用ビルダーの子要素を div.rank-hit-row へ移して流用する */
+        var row = buildRankItem(m.rank, m.district, topTsubo);
+        var div = document.createElement('div');
+        div.className = 'rank-hit-row';
+        while (row.firstChild) div.appendChild(row.firstChild);
+        hit.appendChild(div);
+      });
+      revealBars(hit);
+    }
+
+    function renderAll() {
+      renderList();
+      renderSearch();
+    }
+
+    select.addEventListener('change', function () {
+      currentSlug = select.value;
+      renderAll();
+    });
+
+    if (search) {
+      var timer = null;
+      search.addEventListener('input', function () {
+        if (timer) window.clearTimeout(timer);
+        timer = window.setTimeout(renderSearch, 120);
+      });
+    }
+
+    loadDistrictStats()
+      .then(function (json) {
+        data = json;
+        var slugs = CITY_ORDER.filter(function (slug) {
+          return data.cities && data.cities[slug];
+        });
+        Object.keys(data.cities || {}).forEach(function (slug) {
+          if (slugs.indexOf(slug) < 0) slugs.push(slug);
+        });
+        select.textContent = '';
+        slugs.forEach(function (slug) {
+          var opt = document.createElement('option');
+          opt.value = slug;
+          opt.textContent = data.cities[slug].city || slug;
+          select.appendChild(opt);
+        });
+        if (slugs.indexOf(currentSlug) < 0 && slugs.length) {
+          currentSlug = slugs[0];
+        }
+        select.value = currentSlug;
+        if (note) {
+          var source = data.source || '';
+          var updated = data.updated || '';
+          note.textContent =
+            (source ? '出典：' + source : '') +
+            (updated ? '（' + updated + '時点）' : '') +
+            '。坪単価は取引価格からの換算値で、個別の査定額とは異なります。' +
+            'ランキングは取引' + MIN_N + '件以上の地区を対象にしています。';
+        }
+        renderAll();
+      })
+      .catch(function () {
+        list.textContent = '';
+        var status = document.createElement('li');
+        status.className = 'rank-status';
+        status.textContent = 'データを読み込めませんでした。時間をおいて再度お試しください。';
+        list.appendChild(status);
+      });
+  }
+
+  function initRanking() {
+    document.querySelectorAll('[data-ranking-app]').forEach(function (app) {
+      try {
+        initRankingApp(app);
+      } catch (e) {
+        /* 1つのアプリの失敗で他を止めない */
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------
+     3. 固定資産税リスクチェッカー [data-tax-checker]
+     HTML 契約:
+       <div class="tax-checker" data-tax-checker>
+         <fieldset class="tc-q">
+           <legend>質問文</legend>
+           <label><input type="radio" name="tc-q1" value="0"> 選択肢</label>
+           <label><input type="radio" name="tc-q1" value="2"
+                         data-critical="1"> 危険な選択肢</label>
+         </fieldset>
+         ... 質問を繰り返す ...
+         <button type="button" class="tc-submit">結果を見る</button>
+         <div class="tc-result" hidden>
+           <p class="tc-level"></p>
+           <span class="tc-bar"><i></i></span>
+           <p class="tc-desc"></p>
+           <a class="tc-cta" href="/form/">無料で相談する</a>
+         </div>
+       </div>
+     data-critical="1" は input 自体、または内包する label のどちらでも可。
+     スコア: 選択 radio の value 合計。critical 選択時は無条件で「高」。
+     レベル: 0〜2=低(low) / 3〜5=中(mid) / 6以上=高(high)
+     バー幅: 低=25% / 中=60% / 高=100%
+     ------------------------------------------------------------ */
+  var TC_TEXTS = {
+    low: {
+      label: 'リスク：低',
+      desc: '現時点では、固定資産税が大きく上がる兆しは小さいと考えられます。ただし、これは簡易チェックであり、建物の状態や管理状況は時間とともに変わります。空き家を放置すると老朽化が進み、将来「特定空家等」に指定されるおそれがあります。特定空家等に指定され勧告を受けると、住宅用地の特例が適用されなくなり、固定資産税が最大で約6倍になる場合があります。定期的な換気・清掃や庭木の手入れなど、無理のない範囲での管理を続けることが予防になります。'
+    },
+    mid: {
+      label: 'リスク：中',
+      desc: 'いくつか気になる点があります。このまま管理が行き届かない状態が続くと、空家等対策特別措置法に基づく指導・助言の対象になったり、将来的に「特定空家等」に指定されたりする可能性があります。特定空家等に指定され勧告を受けると、住宅用地の特例が適用されなくなり、固定資産税が最大で約6倍になる場合があります。今のうちに、修繕・管理の再開・売却や活用など、進め方を整理しておくと安心です。これは簡易チェックのため、実際の判断は物件の状況によって異なります。'
+    },
+    high: {
+      label: 'リスク：高',
+      desc: '固定資産税が上がるリスクが高い状態と考えられます。特定空家等に指定され勧告を受けると、住宅用地の特例が適用されなくなり、固定資産税が最大で約6倍になる場合があります。すでに自治体から通知や指導が届いている場合は、期限への対応も含めて早めの行動が大切です。売却・買取・管理など、状況に合った選択肢を一度整理してみてください。これは簡易チェックであり、指定の有無や税額を断定するものではありません。個別の状況は専門家への相談をおすすめします。'
+    }
+  };
+  var TC_BAR_WIDTH = { low: '25%', mid: '60%', high: '100%' };
+
+  function initTaxChecker(root) {
+    var submit = root.querySelector('.tc-submit');
+    var result = root.querySelector('.tc-result');
+    if (!submit || !result) return;
+    var levelEl = result.querySelector('.tc-level');
+    var barFill = result.querySelector('.tc-bar > i');
+    var descEl = result.querySelector('.tc-desc');
+
+    var alertEl = root.querySelector('.tc-alert');
+    if (!alertEl) {
+      alertEl = document.createElement('p');
+      alertEl.className = 'tc-alert';
+      alertEl.setAttribute('role', 'alert');
+      alertEl.hidden = true;
+      submit.parentNode.insertBefore(alertEl, submit);
+    }
+
+    function isCritical(input) {
+      if (input.getAttribute('data-critical') === '1') return true;
+      var label = input.closest ? input.closest('label') : null;
+      return !!(label && label.getAttribute('data-critical') === '1');
+    }
+
+    submit.addEventListener('click', function () {
+      var questions = root.querySelectorAll('.tc-q');
+      var total = 0;
+      var hasCritical = false;
+      var firstUnanswered = null;
+
+      questions.forEach(function (q) {
+        q.classList.remove('tc-q-error');
+        var checked = q.querySelector('input[type="radio"]:checked');
+        if (!checked) {
+          if (!firstUnanswered) firstUnanswered = q;
+          return;
+        }
+        var value = parseInt(checked.value, 10);
+        if (!isNaN(value)) total += value;
+        if (isCritical(checked)) hasCritical = true;
+      });
+
+      if (firstUnanswered) {
+        firstUnanswered.classList.add('tc-q-error');
+        alertEl.textContent = '未回答の質問があります。すべての質問にお答えください。';
+        alertEl.hidden = false;
+        scrollToElement(firstUnanswered);
+        return;
+      }
+      alertEl.hidden = true;
+      alertEl.textContent = '';
+
+      var level = 'low';
+      if (hasCritical || total >= 6) {
+        level = 'high';
+      } else if (total >= 3) {
+        level = 'mid';
+      }
+
+      var text = TC_TEXTS[level];
+      if (levelEl) {
+        levelEl.textContent = text.label;
+        levelEl.setAttribute('data-level', level);
+      }
+      result.setAttribute('data-level', level);
+      if (descEl) descEl.textContent = text.desc;
+      result.hidden = false;
+      if (barFill) {
+        if (REDUCED_MOTION) {
+          barFill.style.width = TC_BAR_WIDTH[level];
+        } else {
+          barFill.style.width = '0';
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              barFill.style.width = TC_BAR_WIDTH[level];
+            });
+          });
+        }
+      }
+      scrollToElement(result);
+    });
+  }
+
+  function initTaxCheckers() {
+    document.querySelectorAll('[data-tax-checker]').forEach(function (root) {
+      try {
+        initTaxChecker(root);
+      } catch (e) {
+        /* 1つのチェッカーの失敗で他を止めない */
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------
+     初期化（各機能を分離し、1つの失敗で他を止めない）
+     ------------------------------------------------------------ */
+  function init() {
+    try { initCountup(); } catch (e) { /* noop */ }
+    try { initRanking(); } catch (e) { /* noop */ }
+    try { initTaxCheckers(); } catch (e) { /* noop */ }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

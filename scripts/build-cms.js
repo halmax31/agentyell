@@ -265,6 +265,14 @@ function relatedPosts(p, posts) {
   return posts.filter((x) => x.id !== p.id && score(x) > 0).sort((a, b) => score(b) - score(a) || (a.date < b.date ? 1 : -1)).slice(0, 4);
 }
 
+// GAS側の本文変換で見出し化されずに残った Markdown 見出し(## / ###)を、ビルド時に見出しタグへ変換する。
+// 根本対応は CmsContent.gs 側の変換修正(GASデプロイが必要)。それまでの間、表示側で吸収する。
+function fixBodyHtml(html) {
+  return String(html || '')
+    .replace(/(^|\n)[ \t]*###[ \t]+([^\n]+)/g, '$1<h3>$2</h3>')
+    .replace(/(^|\n)[ \t]*##[ \t]+([^\n]+)/g, '$1<h2>$2</h2>');
+}
+
 function blogPost(p, posts, cats) {
   const url = `/blog/${encodeURIComponent(p.id)}/`;
   const catLink = catOf(p) ? (() => { const c = cats.find((x) => x.name === catOf(p)); return c && c.count > 0 ? `<a href="/blog/c/${esc(c.slug)}/">${esc(catOf(p))}</a>` : esc(catOf(p)); })() : '';
@@ -277,7 +285,7 @@ function blogPost(p, posts, cats) {
     ${p.author ? `<span>執筆：${esc(p.author)}</span>` : ''}</div>
   <h1>${esc(p.title)}</h1>
   ${p.image ? `<img class="cms-eyecatch" src="${esc(p.image)}" alt="${esc(p.title)}" referrerpolicy="no-referrer">` : ''}
-  ${p.bodyHtml}
+  ${fixBodyHtml(p.bodyHtml)}
   ${(p.tags || []).length ? `<div class="cms-tags">${p.tags.map((t) => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
   <div class="cms-cta">
     <p style="margin-bottom:8px;font-weight:700">不動産のご相談は、お気軽に</p>
@@ -298,10 +306,7 @@ function blogPost(p, posts, cats) {
       author: p.author ? { '@type': 'Person', name: p.author } : { '@type': 'Organization', name: ORG },
       publisher: { '@type': 'Organization', name: ORG, logo: { '@type': 'ImageObject', url: SITE + '/assets/apple-touch-icon.png' } } },
   ];
-  // よくある質問(Q&A)があれば、検索結果用の構造化データも付ける
-  const faq = [...String(p.bodyHtml).matchAll(/<div class="cms-faq"><p class="q">([\s\S]*?)<\/p><p class="a">([\s\S]*?)<\/p><\/div>/g)]
-    .map((m) => ({ '@type': 'Question', name: m[1].replace(/<[^>]+>/g, '').replace(/^Q\.\s*/, ''), acceptedAnswer: { '@type': 'Answer', text: m[2].replace(/<[^>]+>/g, '') } }));
-  if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq });
+  // FAQのリッチリザルトは Google が2026年5月に廃止したため、FAQPage の自動付与は行わない(Q&A本文自体は読者向けに残る)。
   return page({ title: `${p.title}｜${ORG}`, desc: p.seoDescription, path: url, image: p.image, ld, main, type: 'article' });
 }
 

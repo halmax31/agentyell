@@ -30,7 +30,7 @@
 "areaServed":{"@type":"City","name":"宝塚市","containedIn":{"@type":"Prefecture","name":"兵庫県"}}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"宝塚市で売りにくい土地でも査定してもらえますか？","acceptedAnswer":{"@type":"Answer","text":"はい。形状不利、接道条件が悪い、空き家問題がある物件も対応しています。現況引き渡しで買い取る実績も多数あります。"}},
-{"@type":"Question","name":"宝塚市で相談だけでも受け付けてもらえますか？","acceptedAnswer":{"@type":"Answer","text":"はい、ぜひ。来訪されるお客様の約8割は「まず話を聞きたい」という段階です。査定や売却の意思は不要です。"}},
+{"@type":"Question","name":"宝塚市で相談だけでも受け付けてもらえますか？","acceptedAnswer":{"@type":"Answer","text":"はい、ぜひ。ご相談いただく方の中には、「まだ売ると決めたわけではないけれど、まず話を聞いてみたい」という段階の方も多くいらっしゃいます。査定や売却の意思は不要です。"}},
 {"@type":"Question","name":"他社と媒介契約中ですが、相談できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。法律・宅建業法の範囲内でご相談をお受けしています。"}},
 {"@type":"Question","name":"相続対応・古家買取はできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。相続登記からの相談対応、古家の現況買取実績があります。税制優遇措置の提案もしています。"}}
 ]}
@@ -248,6 +248,7 @@ td strong{color:var(--navy-d);font-weight:700}
   gtag('config', 'G-1JHXRYR3V4');
 </script>
 <link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/revamp.css">
 </head>
 <body>
 
@@ -333,89 +334,89 @@ td strong{color:var(--navy-d);font-weight:700}
   </div>
 </section>
 
-<!-- v1非公開: 地区別査定ツール・地区別単価一覧(GAS API実装後にPhase 6で有効化)
-
 <section class="calc-sec" id="calc" data-section="calculator">
   <div class="wrap">
-    <div class="lbl rv">地区別査定ツール</div>
-    <h2 class="h2 rv">あなたの土地は<span class="pk">いくら？</span></h2>
-    <div class="calc-card rv">
-      <h3 class="calc-h3">60秒の簡単計算</h3>
-      <p class="calc-sub">宝塚市内の地区を選んで、土地面積を入力。参考査定額をお知らせします。<br>そのまま査定申込にも進めます。</p>
-      
+    <div class="lbl rv">地区別相場と簡易計算</div>
+    <h2 class="h2 rv">宝塚市の<span class="pk">地区別相場</span></h2>
+    <div class="dist-stats rv" style="display:flex;gap:30px;flex-wrap:wrap;margin:20px 0 4px">
+      <div><span style="font-size:27px;font-weight:900;color:var(--navy-d);font-family:var(--disp)" data-countup="82">0</span><span style="font-weight:700"> 地区のデータ</span></div>
+      <div><span style="font-size:27px;font-weight:900;color:var(--navy-d);font-family:var(--disp)" data-countup="694">0</span><span style="font-weight:700"> 件の取引事例</span></div>
+      <div><span style="font-size:27px;font-weight:900;color:var(--navy-d);font-family:var(--disp)" data-countup="189039">0</span><span style="font-weight:700"> 円/㎡（地区中央値の真ん中）</span></div>
+    </div>
+    <p class="rv" style="font-size:15.5px;line-height:1.9;margin-top:10px">宝塚市では82地区・694件の土地取引を集計しました。地区中央値の真ん中は189,039円/㎡ですが、地区によって3,636円から482,213円/㎡まで開きがあります。最も高い長尾町は482,213円/㎡（8件）で真ん中の約2.6倍、山本西318,017円/㎡、仁川北313,043円/㎡、中州302,255円/㎡と30万円台の地区も複数あります。地区ごとの差が大きい市なので、市全体の平均像ではなく地区単位で見ることが欠かせません。</p>
+    <div class="calc-card rv" data-district-calc data-city="takarazuka" style="margin-top:26px">
+      <h3 class="calc-h3">地区を選んで簡易計算</h3>
+      <p class="calc-sub">地区を選んで土地面積を入力すると、その地区の取引中央値から参考価格を計算します。<br>そのまま査定申込にも進めます。</p>
       <div class="form-group">
         <label class="form-label">📍 地区を選択</label>
-        <select id="districtSelect" class="form-select">
+        <select class="form-select dist-select">
           <option value="">地区を選んでください</option>
         </select>
       </div>
-
       <div class="form-group">
-        <label class="form-label">📏 土地面積（m²）</label>
-        <input type="number" id="areaInput" class="form-input" placeholder="例：100" min="1">
+        <label class="form-label">📏 土地面積（㎡）</label>
+        <input type="number" class="form-input dist-area" placeholder="例：100" min="1">
       </div>
-
-      <div class="api-strip" id="apiStripData">
+      <div class="api-strip">
         <h4>📊 選択地区のデータ</h4>
         <div class="api-data">
           <div class="api-data-item">
-            <div class="api-data-label">参考単価</div>
-            <div class="api-data-value" id="apiPrice">-</div>
+            <div class="api-data-label">中央値（㎡単価）</div>
+            <div class="api-data-value dist-median">-</div>
+          </div>
+          <div class="api-data-item">
+            <div class="api-data-label">坪単価</div>
+            <div class="api-data-value dist-tsubo">-</div>
           </div>
           <div class="api-data-item">
             <div class="api-data-label">取引件数</div>
-            <div class="api-data-value" id="apiCount">-</div>
+            <div class="api-data-value dist-count">-</div>
           </div>
           <div class="api-data-item">
-            <div class="api-data-label">需要推移</div>
-            <div class="api-data-value" id="apiTrend">-</div>
-          </div>
-          <div class="api-data-item">
-            <div class="api-data-label">直近成約</div>
-            <div class="api-data-value" id="apiRecent">-</div>
+            <div class="api-data-label">価格レンジ（中央の約半数）</div>
+            <div class="api-data-value dist-range">-</div>
           </div>
         </div>
       </div>
-
-      <div class="calc-result" id="calcResult">
-        <div class="calc-result-lbl">📌 参考査定額</div>
-        <div class="calc-result-val" id="resultValue">-</div>
+      <div class="calc-result dist-result">
+        <div class="calc-result-lbl">📌 参考価格（土地）</div>
+        <div class="calc-result-val dist-estimate">-</div>
+        <div class="calc-result-note dist-est-note"></div>
         <div class="calc-result-note">※ 国土交通省「不動産情報ライブラリ」の実取引データをもとにした統計的概算値です。実際の査定額とは異なる場合があります。</div>
       </div>
-
-      <a href="/form/?fromCalc=true" id="calcBtn" class="btn btn-pk calc-btn" data-track="calc-submit">この条件で査定申込へ</a>
+      <a href="/form/" class="btn btn-pk calc-btn dist-cta" data-track="calc-submit">この条件で査定申込へ</a>
+      <p class="revamp-note" style="margin-top:16px">出典：国土交通省「不動産情報ライブラリ」不動産取引価格情報を集計（2026年11月30日時点）。中央値は、地区内の取引事例を安い順に並べたときの真ん中の値です。</p>
     </div>
   </div>
 </section>
 
-<section class="table-sec" data-section="district-data">
+<section class="table-sec" data-section="district-data" data-district-table data-city="takarazuka">
   <div class="wrap">
     <div class="lbl rv">地区別単価一覧</div>
-    <h2 class="h2 rv">宝塚市の<span class="pk">参考成約単価推移</span></h2>
-    <p style="font-size:14.5px;color:var(--muted);margin-top:8px">過去取引 vs 直近成約の比較で需要推移を算出。毎週、不動産情報ライブラリのデータをもとに自動更新。</p>
-    
+    <h2 class="h2 rv">宝塚市の<span class="pk">地区別単価一覧</span></h2>
+    <p class="rv" style="font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.8">以下、宝塚市の82地区について、地区ごとの中央値と取引件数を掲載しています。気になる地区はもちろん、隣接する地区の水準もあわせて確認すると、相場の位置づけがつかみやすくなります。</p>
     <div class="search-wrap">
-      <input type="text" id="districtSearch" placeholder="地区名で検索（例：火打、向陽台）">
+      <input type="text" class="dist-search" placeholder="地区名で検索" style="width:100%;max-width:400px;padding:11px 14px;font-size:14.5px;border:1.5px solid var(--border);border-radius:var(--r);font-family:var(--sans)">
     </div>
-
-    <div class="table-wrap">
+    <div class="dist-table-wrap">
       <table>
         <thead>
           <tr>
             <th>地区名</th>
-            <th>参考単価</th>
+            <th>中央値（円/㎡）</th>
+            <th>坪単価（円/坪）</th>
             <th>取引件数</th>
-            <th>需要推移</th>
+            <th>価格レンジ（円/㎡）</th>
           </tr>
         </thead>
-        <tbody id="district-tbody">
+        <tbody class="dist-tbody">
         </tbody>
       </table>
     </div>
+    <p class="dist-count revamp-note"></p>
+    <p class="revamp-note">市ごとの坪単価ランキングは、<a href="/area/#ranking">対応エリア一覧のランキング</a>で切り替えて見られます。</p>
   </div>
 </section>
-
--->
 
 <!-- FAQ - 結論ファースト -->
 <section class="faq-sec" data-section="faq">
@@ -443,7 +444,7 @@ td strong{color:var(--navy-d);font-weight:700}
         </div>
         <div class="faq-a show">
           <strong>はい。相談だけでも大歓迎です。</strong>
-          <p>来訪されるお客様の約8割は「まず話を聞きたい」という段階です。査定義務や売却予定の申告は不要。「どうしようか悩んでいる」という段階からのご相談をお待ちしています。</p>
+          <p>ご相談いただく方の中には、「まだ売ると決めたわけではないけれど、まず話を聞いてみたい」という段階の方も多くいらっしゃいます。査定義務や売却予定の申告は不要。「どうしようか悩んでいる」という段階からのご相談をお待ちしています。</p>
         </div>
       </div>
 
@@ -506,7 +507,7 @@ td strong{color:var(--navy-d);font-weight:700}
 <section class="cta-sec" id="cta" data-section="cta">
   <div class="cta-in">
     <h2 class="cta-h2">宝塚市の不動産、<br>まず<span class="pk">価格を知ってから。</span></h2>
-    <p class="cta-sub">相談だけでも大歓迎。査定は60秒・無料・売却義務なし。<br><strong style="color:rgba(255,255,255,.8)">約8割の方が情報収集からのご連絡です。</strong></p>
+    <p class="cta-sub">相談だけでも大歓迎。査定は60秒・無料・売却義務なし。<br><strong style="color:rgba(255,255,255,.8)">売却を決めていない段階のご相談も多くいただいています。</strong></p>
     <div class="cta-btns">
       <a href="/form/" class="btn btn-pk" data-track="cta-calc">AI査定を試す →</a>
       <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="btn btn-gw" target="_blank" rel="noopener" data-track="cta-line">LINEで相談</a>
@@ -563,6 +564,8 @@ td strong{color:var(--navy-d);font-weight:700}
     <p style="margin-bottom:6px">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
     <p style="margin-bottom:6px">宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
     <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
+    <p style="margin-bottom:6px">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489" style="color:inherit">090-8161-6489</a></p>
+    <p style="margin-bottom:6px">当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
     <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a></p>
     <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a></p>
     <p style="color:rgba(255,255,255,.62);font-size:13px">&copy; 2026 合同会社エージェントエール. All rights reserved.</p>
@@ -581,152 +584,8 @@ td strong{color:var(--navy-d);font-weight:700}
   </a>
 </div>
 
-<script>
-if (false) { // v1非公開: 地区別査定ツール(GAS API実装後にPhase 6で有効化)
-/* ===== API DATA INTEGRATION ===== */
-const DISTRICTS = [
-  {d:"宮の台",m:245000,n:9,recent:"R5年6月"},
-  {d:"栄本町",m:218000,n:7,recent:"R5年5月"},
-  {d:"大塚台",m:195000,n:8,recent:"R5年4月"},
-  {d:"中山寺",m:142000,n:5,recent:"R5年3月"},
-  {d:"山本東",m:158000,n:6,recent:"R5年2月"}
-];
 
-/* 【API連携】毎週更新が理想 */
-async function fetchDistrictData() {
-  try {
-    /* 本番では以下のエンドポイント使用 */
-    /* const res = await fetch('[REINFOLIB_API_ENDPOINT]?municipality=宝塚市'); */
-    /* const data = await res.json(); */
-    return DISTRICTS; // ローカル版
-  } catch (e) {
-    console.error('API fetch error:', e);
-    return DISTRICTS;
-  }
-}
-
-/* ===== DISTRICT SELECT & CALCULATOR ===== */
-const selectEl = document.getElementById('districtSelect');
-const areaInput = document.getElementById('areaInput');
-const calcResult = document.getElementById('calcResult');
-const resultValue = document.getElementById('resultValue');
-const calcBtn = document.getElementById('calcBtn');
-const apiPrice = document.getElementById('apiPrice');
-const apiCount = document.getElementById('apiCount');
-const apiTrend = document.getElementById('apiTrend');
-const apiRecent = document.getElementById('apiRecent');
-
-// プルダウン初期化
-function initDistricts(data) {
-  data.forEach(d => {
-    const opt = document.createElement('option');
-    opt.value = d.d;
-    opt.textContent = d.d;
-    selectEl.appendChild(opt);
-  });
-}
-
-// 地区選択 & エリア入力で計算
-function calculate() {
-  const district = selectEl.value;
-  const area = parseFloat(areaInput.value);
-  
-  if (!district || !area || area <= 0) {
-    calcResult.classList.remove('show');
-    return;
-  }
-
-  const d = DISTRICTS.find(x => x.d === district);
-  if (!d) return;
-
-  const totalPrice = (d.m * area);
-  const trend = d.m > 160000 ? '↑ 需要高' : d.m > 140000 ? '→ 安定' : '↓ 低調';
-
-  // 結果表示
-  resultValue.textContent = `¥${(totalPrice/10000).toFixed(1)}万`;
-  apiPrice.textContent = `¥${(d.m/10000).toFixed(1)}万/㎡`;
-  apiCount.textContent = `${d.n}件`;
-  apiTrend.textContent = trend;
-  apiRecent.textContent = d.recent;
-
-  calcResult.classList.add('show');
-
-  // 査定ボタンのクエリ更新
-  calcBtn.href = `/form/?district=${encodeURIComponent(district)}&area=${area}&estimate=${Math.floor(totalPrice)}`;
-}
-
-selectEl.addEventListener('change', calculate);
-areaInput.addEventListener('input', calculate);
-
-// 初期化
-fetchDistrictData().then(initDistricts);
-
-/* ===== DISTRICT TABLE ===== */
-const tbody = document.getElementById('district-tbody');
-const searchInput = document.getElementById('districtSearch');
-
-function renderTable(data) {
-  tbody.innerHTML = data.map(r => {
-    const m = (r.m/10000).toFixed(1);
-    const trend = r.m > 160000 ? '<span class="trend-up">↑ 需要高</span>' : r.m > 140000 ? '<span class="trend-stable">→ 安定</span>' : '<span class="trend-stable">↓ 低調</span>';
-    return `<tr><td><strong>${r.d}</strong></td><td class="hi">¥${m}万/㎡</td><td>${r.n}件</td><td>${trend}</td></tr>`;
-  }).join('');
-}
-
-searchInput.addEventListener('input', (e) => {
-  const q = e.target.value.toLowerCase();
-  const filtered = q ? DISTRICTS.filter(r => r.d.includes(q)) : DISTRICTS;
-  renderTable(filtered);
-});
-
-renderTable(DISTRICTS);
-
-}
-
-/* ===== FAQ TOGGLE ===== */
-document.querySelectorAll('.faq-q').forEach(q => {
-  q.addEventListener('click', () => {
-    const item = q.parentElement;
-    const isOpen = item.querySelector('.faq-a').classList.contains('show');
-    
-    // すべて閉じる
-    document.querySelectorAll('.faq-q').forEach(x => {
-      x.classList.remove('open');
-      x.parentElement.querySelector('.faq-a').classList.remove('show');
-    });
-
-    // 選択したものを開く
-    if (!isOpen) {
-      q.classList.add('open');
-      item.querySelector('.faq-a').classList.add('show');
-    }
-  });
-});
-
-// 初期状態で全て開く
-document.querySelectorAll('.faq-q').forEach((q, i) => {
-  q.classList.add('open');
-  q.parentElement.querySelector('.faq-a').classList.add('show');
-});
-
-/* ===== FLOAT BTN VISIBILITY ===== */
-window.addEventListener('scroll', () => {
-  document.getElementById('float').classList.toggle('show', scrollY > 400);
-}, {passive: true});
-
-/* ===== REVEAL ANIMATION ===== */
-const io = new IntersectionObserver(e => e.forEach(x => {
-  if(x.isIntersecting) x.target.classList.add('on');
-}), {threshold: .1});
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
-
-/* ===== TRACKING ===== */
-document.querySelectorAll('[data-track]').forEach(el => {
-  el.addEventListener('click', () => {
-    const t = el.dataset.track;
-    if(typeof window.clarity === 'function') window.clarity('event', t);
-  });
-});
-</script>
+<script src="/assets/district.js" defer></script>
+<script src="/assets/revamp.js" defer></script>
 </body>
 </html>

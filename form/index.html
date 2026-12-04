@@ -8,18 +8,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI不動産査定(無料) | 川西市・猪名川町ほか兵庫・大阪・京都・奈良対応 | AGEnt-YeLL</title>
-<meta name="description" content="川西市・猪名川町・大阪市淀川区の不動産をAIが即時査定。土地面積を入れると概算額を表示（出せない場合は担当者が個別にご連絡）。売却義務なし・完全無料。入力情報が多いほど精度が上がります。">
+<meta name="description" content="川西市・猪名川町・大阪市淀川区の不動産をAIが即時査定。土地面積を入れると概算額を表示（出せない場合は担当者が個別に査定します）。売却義務なし・完全無料。入力情報が多いほど精度が上がります。">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://agentyell.jp/form/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agentyell.jp/form/">
 <meta property="og:title" content="AI不動産査定(無料) | 川西市・猪名川町ほか兵庫・大阪・京都・奈良対応 | AGEnt-YeLL">
-<meta property="og:description" content="川西市・猪名川町・大阪市淀川区の不動産をAIが即時査定。土地面積を入れると概算額を表示（出せない場合は担当者が個別にご連絡）。売却義務なし・完全無料。入力情報が多いほど精度が上がります。">
+<meta property="og:description" content="川西市・猪名川町・大阪市淀川区の不動産をAIが即時査定。土地面積を入れると概算額を表示（出せない場合は担当者が個別に査定します）。売却義務なし・完全無料。入力情報が多いほど精度が上がります。">
 <meta property="og:image" content="https://agentyell.jp/assets/og.png">
 <meta property="og:site_name" content="AGEnt-YeLL エージェントエール">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI不動産査定(無料) | 川西市・猪名川町ほか兵庫・大阪・京都・奈良対応 | AGEnt-YeLL">
-<meta name="twitter:description" content="川西市・猪名川町・大阪市淀川区の不動産をAIが即時査定。土地面積を入れると概算額を表示（出せない場合は担当者が個別にご連絡）。売却義務なし・完全無料。入力情報が多いほど精度が上がります。">
+<meta name="twitter:description" content="川西市・猪名川町・大阪市淀川区の不動産をAIが即時査定。土地面積を入れると概算額を表示（出せない場合は担当者が個別に査定します）。売却義務なし・完全無料。入力情報が多いほど精度が上がります。">
 <meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -259,7 +259,7 @@ select{
 
   <div class="page-head">
     <h1 class="page-title">AI不動産査定</h1>
-    <p class="page-sub">川西市・猪名川町・大阪市淀川区<br>10秒でカンタン査定</p>
+    <p class="page-sub">川西市・猪名川町・大阪市淀川区<br>入力は約1分・無料査定</p>
     <div class="tags">
       <span class="tag">完全無料</span>
       <span class="tag">売却義務なし</span>
@@ -356,24 +356,24 @@ select{
         <label><span class="opt">任意</span> 土地面積</label>
         <div class="two">
           <input type="number" id="f-land" placeholder="100" min="0" step="0.1" onchange="updatePrec()">
-          <select id="f-land-unit" onchange="updatePrec()">
+          <select id="f-land-unit" onchange="convertUnit('f-land',this)">
             <option value="m2">m²</option>
             <option value="tsubo">坪</option>
           </select>
         </div>
-        <div class="hint">単位を選択してから数値を入力してください</div>
+        <div class="hint">単位を切り替えると、入力した数値は自動で換算されます</div>
       </div>
 
       <div class="field">
         <label><span class="opt">任意</span> 建物面積</label>
         <div class="two">
           <input type="number" id="f-bldg" placeholder="50" min="0" step="0.1" onchange="updatePrec()">
-          <select id="f-bldg-unit" onchange="updatePrec()">
+          <select id="f-bldg-unit" onchange="convertUnit('f-bldg',this)">
             <option value="m2">m²</option>
             <option value="tsubo">坪</option>
           </select>
         </div>
-        <div class="hint">単位を選択してから数値を入力してください</div>
+        <div class="hint">単位を切り替えると、入力した数値は自動で換算されます</div>
       </div>
 
       <div class="field">
@@ -449,7 +449,7 @@ select{
     <div class="consent-note">「査定結果を表示」を押すと、<a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとして扱います。</div>
 
     <button type="button" id="assess-submit-btn" class="btn-submit" onclick="doAssess()">査定結果を表示</button>
-    <div class="submit-note">※土地面積を入れると概算額が表示されます<br>入力がない場合は、担当者が個別にご連絡します</div>
+    <div class="submit-note">※土地面積を入れると概算額が表示されます<br>金額が出せない場合は、メールで受け取る設定のときに限り、担当者が個別にご連絡します</div>
 
   </div>
 
@@ -576,7 +576,7 @@ function updatePrec(){
   if(document.getElementById('f-bldg').value) pts+=25;
   
   // 築年数（プルダウン）
-  if(document.getElementById('f-age-era').value) pts+=25;
+  if(document.getElementById('f-age-era').value&&document.getElementById('f-age-year').value) pts+=25;
   
   precScore=pts;
   document.getElementById('prec-pct').textContent=pts+'%';
@@ -586,7 +586,7 @@ function updatePrec(){
   document.getElementById('pi-addr').className='pi'+(document.getElementById('f-city').value?' done':'');
   document.getElementById('pi-land').className='pi'+(document.getElementById('f-land').value?' done':'');
   document.getElementById('pi-bldg').className='pi'+(document.getElementById('f-bldg').value?' done':'');
-  document.getElementById('pi-age').className='pi'+(document.getElementById('f-age-era').value?' done':'');
+  document.getElementById('pi-age').className='pi'+((document.getElementById('f-age-era').value&&document.getElementById('f-age-year').value)?' done':'');
 }
 
 // 郵便番号検索
@@ -665,6 +665,17 @@ function buildAge(){
   return String(Math.max(0,Math.round(y))); // 築年数を年数で返す（数字のみ）
 }
 
+// 単位を切り替えたら、入力中の数値を自動で換算する（㎡⇔坪）
+function convertUnit(inputId, sel){
+  var inp=document.getElementById(inputId);
+  var v=parseFloat(inp.value);
+  if(!isNaN(v)&&v>0){
+    var nv = sel.value==='tsubo' ? v/3.306 : v*3.306;
+    inp.value = Math.round(nv*10)/10;
+  }
+  updatePrec();
+}
+
 // 面積単位変換（m²に統一 → 数字のみで転送）
 function convertArea(val,unit){
   if(!val||isNaN(val)) return '';
@@ -674,8 +685,14 @@ function convertArea(val,unit){
   return String(Math.round(n)); // m²の数字のみ返す
 }
 
+// 査定の状態管理（二重送信・二重記録の防止）
+var assessPhase='idle'; // idle | loading | fallback | done
+var supaLogged=false;
+var supaLogTimer=null;
+
 // 査定実行
 function doAssess(){
+  if(assessPhase==='loading') return;
   var type=document.getElementById('f-type').value;
   if(!type){alert('物件種別を選択してください');return;}
   
@@ -735,29 +752,47 @@ function doAssess(){
     params.addr=addr;
   }
   
+  assessPhase='loading';
+  supaLogged=false;
+  var submitBtn=document.getElementById('assess-submit-btn');
+  if(submitBtn){submitBtn.disabled=true;submitBtn.textContent='査定中…';}
   document.getElementById('form-section').style.display='none';
   document.getElementById('loading').className='loading show';
-  
+
   var qs=Object.keys(params).map(k=>k+'='+encodeURIComponent(params[k])).join('&');
   var s=document.createElement('script');
   s.src=GAS_URL+'?'+qs+'&callback=showResult';
   document.head.appendChild(s);
-  
+
+  // 査定APIは応答に時間がかかることがあるため、制限時間は30秒に設定。
+  // 時間切れの表示を出しても、本物の応答が遅れて届いたらそちらを正とする。
   setTimeout(()=>{
-    if(document.getElementById('loading').className.indexOf('show')>=0){
+    if(assessPhase==='loading'){
+      assessPhase='fallback';
       showResult({success:false,error:'timeout',fallback:true,cityDistrict:params.cityDistrict});
+      // 記録は、本物の応答が届く可能性を見て少し待ってから1回だけ行う（二重記録の防止）
+      supaLogTimer=setTimeout(()=>{ logAssessmentToSupabase({success:false,error:'timeout',fallback:true}); },20000);
     }
-  },15000);
+  },30000);
 }
 
 // 結果表示
 function showResult(data){
+  var isFallback=!!(data&&data.fallback);
+  if(assessPhase==='done') return; // 本物の結果を表示済みなら、二重応答は無視する
+  if(!isFallback){
+    assessPhase='done';
+    if(supaLogTimer){clearTimeout(supaLogTimer);supaLogTimer=null;}
+  }
   document.getElementById('loading').className='loading';
   document.getElementById('result-section').className='result-wrap show';
-  
+  var inquiry=!!(lastAssessProps&&lastAssessProps.is_inquiry);
+
   var fmt=n=>n&&!isNaN(n)?Math.round(n).toLocaleString():'-';
   
   if(data&&data.success&&data.aiAmount&&data.aiAmount>0){
+    document.querySelector('.ac-label').textContent='査定額（中央値）';
+    document.querySelector('.ac-value small').style.display='';
     document.getElementById('r-amount').textContent=fmt(data.aiAmount);
     document.getElementById('r-lower').textContent=fmt(data.aiLower)+'円';
     document.getElementById('r-upper').textContent=fmt(data.aiUpper)+'円';
@@ -774,18 +809,61 @@ function showResult(data){
     
     var meta='参照事例：'+data.samples+'件　/　地区：'+(data.district||'市区町村平均')+
       (data.unitPrice?'<br>㎡単価の目安：'+fmt(data.unitPrice)+'円/㎡（坪単価に換算すると約'+fmt(Math.round(data.unitPrice*3.30579))+'円/坪）':'');
+    // 参照事例が少ないときは、金額の弱さを正直に添える
+    if(data.samples&&data.samples<10){
+      meta+='<br><span style="color:#c0392b;font-weight:700;">※参照事例が'+data.samples+'件と少ないため、この金額は参考値としてご覧ください。</span>';
+    }
+    // 土地の統計で計算している種別は、その旨を明示する
+    var ptype=lastAssessProps?lastAssessProps.property_type:'';
+    if(['マンション','アパート','ビル','駐車場'].indexOf(ptype)>=0){
+      meta+='<br>※この金額は土地取引の統計をもとにした概算です。'+ptype+'は専有面積や土地の持分などで評価が変わるため、正式な査定は担当者が個別に確認します。';
+    }
+    // 対応エリア外は、参考値であることを明示する
+    var cd=lastAssessProps?String(lastAssessProps.city_district||''):'';
+    if(cd&&!/^(兵庫県|大阪府|京都府|奈良県)/.test(cd)){
+      meta+='<br>※対応エリア（兵庫・大阪・京都・奈良）の外のため、この金額は参考値です。個別のご相談はお電話でお受けしています。';
+    }
     document.getElementById('r-meta').innerHTML=meta;
-  } else {
-    document.getElementById('r-amount').textContent='査定中';
+  } else if(isFallback){
+    // 時間切れ表示。連絡先を渡していない人に「ご連絡します」とは言わない
+    document.querySelector('.ac-label').textContent='査定結果';
+    document.querySelector('.ac-value small').style.display='none';
     document.getElementById('r-lower').textContent='─';
     document.getElementById('r-upper').textContent='─';
     document.getElementById('r-bar').style.width='50%';
     document.getElementById('r-prec-fill').style.width='10%';
-    document.getElementById('r-prec-note').textContent='データベース接続中です。担当者より個別にご連絡します。';
-    document.getElementById('r-meta').innerHTML=
-      'ご入力いただいた物件情報を受け付けました。<br>'+
-      '担当の宅建士より査定結果をご連絡いたします。<br>'+
-      '<strong style="color:var(--navy);">TEL: 072-702-8043</strong>';
+    if(inquiry){
+      document.getElementById('r-amount').textContent='受け付けました';
+      document.getElementById('r-prec-note').textContent='計算に時間がかかっています。担当の宅建士より、メールで査定結果をご連絡いたします。';
+      document.getElementById('r-meta').innerHTML=
+        'ご入力いただいた物件情報を受け付けました。<br>'+
+        '<strong style="color:var(--navy);">お急ぎの場合は TEL: 072-702-8043</strong>';
+    } else {
+      document.getElementById('r-amount').textContent='表示できませんでした';
+      document.getElementById('r-prec-note').textContent='通信に時間がかかり、金額を表示できませんでした。時間をおいて再度お試しいただくか、お電話でご相談ください。';
+      document.getElementById('r-meta').innerHTML=
+        'お電話でのご相談：<strong style="color:var(--navy);">TEL: 072-702-8043</strong>（平日・土 10:00〜19:00）';
+    }
+    return; // 記録は doAssess 側の遅延タイマーに任せる
+  } else {
+    document.querySelector('.ac-label').textContent='査定結果';
+    document.querySelector('.ac-value small').style.display='none';
+    document.getElementById('r-amount').textContent='個別に査定します';
+    document.getElementById('r-lower').textContent='─';
+    document.getElementById('r-upper').textContent='─';
+    document.getElementById('r-bar').style.width='50%';
+    document.getElementById('r-prec-fill').style.width='10%';
+    if(inquiry){
+      document.getElementById('r-prec-note').textContent='担当の宅建士より査定結果をご連絡いたします。';
+      document.getElementById('r-meta').innerHTML=
+        'ご入力いただいた物件情報を受け付けました。<br>'+
+        '担当の宅建士より査定結果をご連絡いたします。<br>'+
+        '<strong style="color:var(--navy);">TEL: 072-702-8043</strong>';
+    } else {
+      document.getElementById('r-prec-note').textContent='この条件では自動で金額を出せませんでした。詳しい査定をご希望の場合は、お電話またはLINEでご相談ください。';
+      document.getElementById('r-meta').innerHTML=
+        'お電話でのご相談：<strong style="color:var(--navy);">TEL: 072-702-8043</strong>（平日・土 10:00〜19:00）';
+    }
   }
   
   if(data&&data.emailSent){
@@ -797,7 +875,8 @@ function showResult(data){
 
 // 査定結果をSupabaseに記録（フォーム操作をブロックしない非同期・失敗は無視）
 function logAssessmentToSupabase(data){
-  if(!lastAssessProps) return;
+  if(!lastAssessProps||supaLogged) return;
+  supaLogged=true;
   var ok=!!(data&&data.success&&data.aiAmount&&data.aiAmount>0);
   var amount=ok?Math.round(data.aiAmount):null;
   var lower=ok?Math.round(data.aiLower):null;
@@ -844,6 +923,13 @@ function logAssessmentToSupabase(data){
 }
 
 function resetForm(){
+  assessPhase='idle';
+  supaLogged=false;
+  if(supaLogTimer){clearTimeout(supaLogTimer);supaLogTimer=null;}
+  var submitBtn=document.getElementById('assess-submit-btn');
+  if(submitBtn){submitBtn.disabled=false;submitBtn.textContent='査定結果を表示';}
+  document.querySelector('.ac-label').textContent='査定額（中央値）';
+  document.querySelector('.ac-value small').style.display='';
   document.getElementById('form-section').style.display='';
   document.getElementById('result-section').className='result-wrap';
   document.getElementById('email-sent').style.display='none';
@@ -890,6 +976,8 @@ function sendViaLine(){
     <p style="margin-bottom:6px">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
     <p style="margin-bottom:6px">宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
     <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
+    <p style="margin-bottom:6px">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489" style="color:inherit">090-8161-6489</a></p>
+    <p style="margin-bottom:6px">当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
     <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a><a href="/blog/">コラム</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a></p>
     <p style="margin-bottom:10px"><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">公式Instagram（@agentyell）</a></p>
     <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a></p>
