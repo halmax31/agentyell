@@ -113,6 +113,9 @@ for (const slug of AREA_PAGES) {
   // before checking for contamination.
   text = text.replace(/<div class="related-btns[^>]*>[\s\S]*?<\/div>/, '');
   text = text.replace(/<div class="info-td">[^<]*(?:隣接|中間)[^<]*<\/div>/, '');
+  // The site-wide mega menu (PC header) lists all 10 area names as navigation
+  // on every page - same category as the cross-nav links above, strip it too.
+  text = text.replace(/<nav class="mm-nav[^>]*>[\s\S]*?<\/nav>/, '');
   let contaminated = [];
   for (const [otherSlug, otherName] of Object.entries(AREA_NAMES)) {
     if (otherSlug === slug) continue;

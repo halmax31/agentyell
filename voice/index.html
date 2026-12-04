@@ -114,6 +114,10 @@ textarea{resize:vertical;min-height:110px}
 .form-note{font-size:13px;color:var(--muted);margin-top:10px;text-align:center;line-height:1.8}
 .success-box{display:none;background:rgba(34,197,94,.08);border:2px solid rgba(34,197,94,.3);border-radius:12px;padding:28px 24px;text-align:center;margin-top:0}
 .success-box.show{display:block}
+.gmap-box{margin-top:20px;border-top:1px dashed rgba(28,59,140,.25);padding-top:18px}
+.btn-gmap{display:inline-block;background:#fff;border:2px solid var(--navy);color:var(--navy);font-weight:700;font-size:14.5px;padding:12px 26px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s;font-family:inherit}
+.btn-gmap:hover{background:var(--navy);color:#fff}
+#gmap-msg{margin-top:10px;min-height:1.5em}
 .success-icon{font-size:40px;margin-bottom:12px}
 .success-title{font-family:var(--serif);font-size:20px;font-weight:700;color:#15803d;margin-bottom:8px}
 .success-text{font-size:15.5px;color:var(--muted);margin-bottom:20px;line-height:1.8}
@@ -169,6 +173,8 @@ footer a{color:rgba(255,255,255,.5)}
 <link rel="stylesheet" href="/assets/cms.css">
 <link rel="stylesheet" href="/assets/mobile.css">
 <link rel="stylesheet" href="/assets/impact.css">
+<link rel="stylesheet" href="/assets/megamenu.css">
+<script src="/assets/megamenu.js" defer></script>
 </head>
 <body>
 
@@ -180,6 +186,41 @@ footer a{color:rgba(255,255,255,.5)}
     <a href="/area/">対応エリア</a><a href="/blog/">コラム</a>
     <a href="/voice/" aria-current="page">お客様の声</a>
   </nav>
+    <nav class="mm-nav" aria-label="サイトメニュー">
+      <div class="mm-group" data-mm="sell">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">売る・相談する<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/form/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="mm-tx"><span class="mm-ti">AI査定</span><span class="mm-de">実取引データから概算価格を無料で算出</span></span></a>
+          <a class="mm-item" href="/akiya/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span><span class="mm-tx"><span class="mm-ti">空き家・相続の売却</span><span class="mm-de">売りにくい空き家・相続物件こそご相談を</span></span></a>
+          <a class="mm-item" href="/tools/tax-check/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h12V21l-2-1.4-2 1.4-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9.2 8h5.6M9.2 12h5.6"/></svg></span><span class="mm-tx"><span class="mm-ti">固定資産税チェッカー</span><span class="mm-de">空き家の税負担リスクをかんたん診断</span></span></a>
+          <a class="mm-item" href="/voice/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16V16H9.5L4 19.8z"/><path d="M7.8 8.8h8.4M7.8 12h5"/></svg></span><span class="mm-tx"><span class="mm-ti">お客様の声</span><span class="mm-de">成約者・相談者のありのままの感想</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="market">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">相場を知る<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel mm-panel-wide">
+          <a class="mm-item" href="/area/#ranking"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-5.5M11 20.5V7M16 20.5v-8.5"/></svg></span><span class="mm-tx"><span class="mm-ti">坪単価ランキング</span><span class="mm-de">10エリア・地区別の最新相場ランキング</span></span></a>
+          <div class="mm-sec">エリア別の相場を見る</div>
+          <div class="mm-cities"><a href="/area/kawanishi/">川西市</a><a href="/area/inagawa/">猪名川町</a><a href="/area/takarazuka/">宝塚市</a><a href="/area/itami/">伊丹市</a><a href="/area/amagasaki/">尼崎市</a><a href="/area/kobe/">神戸市</a><a href="/area/osaka/">大阪市</a><a href="/area/nishinomiya/">西宮市</a><a href="/area/neyagawa/">寝屋川市</a><a href="/area/kyoto/">京都市</a></div>
+          <a class="mm-more" href="/area/">対応エリア一覧を見る →</a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="buy">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">買う<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/buyer/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M15.8 15.8L21 21"/></svg></span><span class="mm-tx"><span class="mm-ti">買いたい方へ</span><span class="mm-de">物件探しの支援と購入のご相談</span></span></a>
+          <a class="mm-item" href="/sell/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.5"/></svg></span><span class="mm-tx"><span class="mm-ti">売物件一覧</span><span class="mm-de">現在販売中・買取中の物件一覧</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="know">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">知る・会社<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/blog/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5c1.5-.7 3.8-.7 6 1 2.2-1.7 4.5-1.7 6-1v13.7c-1.5-.7-3.8-.7-6 1-2.2-1.7-4.5-1.7-6-1z"/><path d="M12 4.5v13.7"/></svg></span><span class="mm-tx"><span class="mm-ti">コラム</span><span class="mm-de">売却・相続・空き家の基礎知識を解説</span></span></a>
+          <a class="mm-item" href="/about/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2"/><path d="M10.5 21v-3.5h3V21"/></svg></span><span class="mm-tx"><span class="mm-ti">会社概要</span><span class="mm-de">会社情報・所在地・代表者について</span></span></a>
+          <a class="mm-item" href="/for-agent/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.2A2.2 2.2 0 0 1 11.2 4h1.6A2.2 2.2 0 0 1 15 6.2V8"/><path d="M3 13h18"/></svg></span><span class="mm-tx"><span class="mm-ti">業者の方へ</span><span class="mm-de">不動産会社・士業の方との連携窓口</span></span></a>
+        </div>
+      </div>
+    </nav>
   <div class="hact">
     <a href="tel:0727028043" class="htel">072-702-8043</a>
     <a href="/form/" class="btn-hdr">査定する</a>
@@ -261,12 +302,12 @@ footer a{color:rgba(255,255,255,.5)}
         </div>
         <div class="field-row">
           <div class="field">
-            <label for="r-area">お住まいの地域 <span style="color:var(--pink)">*</span></label>
-            <input type="text" name="area" id="r-area" maxlength="30" placeholder="例：川西市" required>
+            <label for="r-area">お住まいの地域 <span style="color:var(--muted);font-size:12px">（任意）</span></label>
+            <input type="text" name="area" id="r-area" maxlength="30" placeholder="例：川西市">
           </div>
           <div class="field">
-            <label for="r-age">年代 <span style="color:var(--pink)">*</span></label>
-            <select name="age" id="r-age" required>
+            <label for="r-age">年代 <span style="color:var(--muted);font-size:12px">（任意）</span></label>
+            <select name="age" id="r-age">
               <option value="">選択してください</option>
               <option>10代</option><option>20代</option><option>30代</option><option>40代</option>
               <option>50代</option><option>60代</option><option>70代</option><option>80代以上</option>
@@ -306,6 +347,11 @@ footer a{color:rgba(255,255,255,.5)}
         <div class="success-icon" aria-hidden="true">🎉</div>
         <div class="success-title">ありがとうございます！</div>
         <p class="success-text">ご感想を受け付けました。確認後にホームページに掲載します。</p>
+        <div class="gmap-box">
+          <p class="success-text">よろしければ、Googleマップにも同じご感想を投稿いただけると励みになります。<br>ボタンを押すと、ご感想の文面をコピーしてGoogleマップを開きます。</p>
+          <button type="button" class="btn-gmap" id="gmap-post-btn">Googleマップでも投稿する</button>
+          <p class="form-note" id="gmap-msg" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </div>
   </div>
@@ -368,6 +414,7 @@ window.addEventListener('scroll',()=>{
 
 const REVIEW_API='https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
 const PAGE_LOADED=Date.now();
+let submittedText='';
 document.getElementById('review-form-el').addEventListener('submit',async(e)=>{
   e.preventDefault();
   const f=e.target,btn=f.querySelector('.btn-submit');
@@ -376,8 +423,6 @@ document.getElementById('review-form-el').addEventListener('submit',async(e)=>{
   const miss=[];
   if(!v('r-type'))miss.push('あなたはどちらですか');
   if(!stars)miss.push('評価');
-  if(!v('r-area'))miss.push('お住まいの地域');
-  if(!v('r-age'))miss.push('年代');
   if(v('r-comment').length<10)miss.push('ご感想（10文字以上）');
   if(miss.length){alert('次の項目を入力してください：\n・'+miss.join('\n・'));return;}
   btn.disabled=true;btn.innerHTML='送信中...';
@@ -385,6 +430,7 @@ document.getElementById('review-form-el').addEventListener('submit',async(e)=>{
     await fetch(REVIEW_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify({type:'review',kind:v('r-type'),rating:stars,area:v('r-area'),age:v('r-age'),name:v('r-name'),
         text:v('r-comment'),website:v('r-website'),elapsed:Date.now()-PAGE_LOADED})});
+    submittedText=v('r-comment');
     f.style.display='none';
     document.getElementById('success-box').classList.add('show');
     if(typeof window.clarity==='function')window.clarity('event','voice-submitted');
@@ -392,6 +438,32 @@ document.getElementById('review-form-el').addEventListener('submit',async(e)=>{
     alert('送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。');
   }
   btn.disabled=false;btn.innerHTML='声を投稿する';
+});
+
+// 投稿完了後：感想文をコピーして Googleマップ（当社検索結果）を開く
+const GMAP_URL='https://www.google.com/maps/search/?api=1&query=%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%82%A8%E3%83%BC%E3%83%AB%20%E5%B7%9D%E8%A5%BF%E5%B8%82';
+document.getElementById('gmap-post-btn').addEventListener('click',async()=>{
+  const msg=document.getElementById('gmap-msg');
+  let copied=false;
+  if(submittedText){
+    try{
+      await navigator.clipboard.writeText(submittedText);
+      copied=true;
+    }catch(e){
+      const ta=document.createElement('textarea');
+      ta.value=submittedText;
+      ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{copied=document.execCommand('copy');}catch(_){copied=false;}
+      ta.remove();
+    }
+  }
+  msg.textContent=copied
+    ? 'ご感想をコピーしました。開いたGoogleマップの「クチコミ」から貼り付けて投稿してください。'
+    : 'コピーできませんでした。お手数ですが、ご感想の文面をコピーしてGoogleマップに貼り付けてください。';
+  window.open(GMAP_URL,'_blank','noopener');
+  if(typeof window.clarity==='function')window.clarity('event','voice-gmap-click');
 });
 
 document.querySelectorAll('[data-track]').forEach(el=>{
