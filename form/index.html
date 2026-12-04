@@ -820,10 +820,10 @@ function showResult(data){
     if(['マンション','アパート','ビル','駐車場'].indexOf(ptype)>=0){
       meta+='<br>※この金額は土地取引の統計をもとにした概算です。'+ptype+'は専有面積や土地の持分などで評価が変わるため、正式な査定は担当者が個別に確認します。';
     }
-    // 対応エリア外は、参考値であることを明示する
+    // 中心エリア外は、目安であることを添える（対応は関西一円・エリア外でも相談可）
     var cd=lastAssessProps?String(lastAssessProps.city_district||''):'';
     if(cd&&!/^(兵庫県|大阪府|京都府|奈良県)/.test(cd)){
-      meta+='<br>※対応エリア（兵庫・大阪・京都・奈良）の外のため、この金額は参考値です。個別のご相談はお電話でお受けしています。';
+      meta+='<br>※中心エリア（兵庫・大阪・京都・奈良）の外のため、この金額は目安としてご覧ください。対応エリアは関西一円ですので、そのままお気軽にご相談ください。';
     }
     document.getElementById('r-meta').innerHTML=meta;
   } else if(isFallback){
