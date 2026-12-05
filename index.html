@@ -82,7 +82,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);color:var(--text);background:var(--white);line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 5%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 5%}
 .sec{padding:88px 0}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .rv.on{opacity:1;transform:none}
@@ -108,7 +108,7 @@ a{color:inherit;text-decoration:none}
 /* HERO */
 .hero{background:var(--navy-deep);min-height:100svh;padding-top:90px;position:relative;overflow:hidden;display:flex;align-items:center}
 .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
-.hero-inner{max-width:1080px;margin:0 auto;width:100%;padding:0 5%;position:relative;z-index:2}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;padding:0 5%;position:relative;z-index:2}
 .hero-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(232,64,128,.12);border:1px solid rgba(232,64,128,.3);padding:5px 14px;border-radius:20px;margin-bottom:24px;font-size:13px;font-weight:700;color:var(--pink)}
 .hero-h1{font-family:var(--serif);font-size:clamp(28px,3.4vw,50px);font-weight:700;color:#fff;line-height:1.45;margin-bottom:22px}
 .hero-lead{font-size:15.5px;color:rgba(255,255,255,.72);line-height:2.25;margin-bottom:32px;max-width:440px}
@@ -211,13 +211,85 @@ footer a{color:rgba(255,255,255,.5)}
   .hnav{display:none}
 }
 
-.photo-band{max-width:1080px;margin:0 auto;padding:30px 5% 4px}
+.photo-band{max-width:1200px;margin:0 auto;padding:30px 5% 4px}
 .photo-band img{width:100%;height:320px;object-fit:cover;border-radius:14px;display:block}
 .photo-cap{font-size:12.5px;color:#666;margin:6px 2px 0;text-align:right}
 @media(max-width:800px){.photo-band img{height:210px}}
 
 .logo,.hlogo{display:inline-flex;align-items:center;gap:10px}
 .logo-mark{width:36px;height:36px;border-radius:8px;display:block;flex:none}
+
+/* ===== トップ離脱対策（berger/top-bounce-fix） ===== */
+/* ヒーローの写真・グリッドはクリック対象に見せない（デッドクリック対策） */
+.hero-bg,.hero-grid-bg{pointer-events:none}
+.hero-h1{cursor:default}
+
+/* 目的ボタン（ヒーロー内） */
+.hero-purpose-label{font-size:13.5px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.06em;margin-bottom:2px}
+button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
+.hero-cta-card .hcta-arr{margin-left:auto;font-size:18px;color:rgba(255,255,255,.5);flex-shrink:0}
+
+/* かんたん質問（「売る」から展開） */
+.quiz{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:18px 18px 14px}
+.quiz[hidden]{display:none}
+.quiz-q{margin-bottom:15px}
+.quiz-q p{color:#fff;font-weight:700;font-size:14.5px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.quiz-step{font-size:11.5px;font-weight:900;color:#fff;background:var(--pink);border-radius:50px;padding:2px 9px;letter-spacing:.05em}
+.quiz-chips{display:flex;flex-wrap:wrap;gap:8px}
+.quiz-chip{padding:9px 16px;border-radius:50px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.04);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .18s}
+.quiz-chip:hover{border-color:var(--pink-l)}
+.quiz-chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.quiz-cta{display:block;text-align:center;background:var(--pink);color:#fff;font-weight:700;font-size:15px;padding:14px;border-radius:var(--r);margin-top:4px;opacity:.45;pointer-events:none;transition:opacity .2s}
+.quiz-cta.ready{opacity:1;pointer-events:auto}
+.quiz-cta.ready:hover{background:var(--pink-l)}
+.quiz-skip{display:block;text-align:center;color:rgba(255,255,255,.7);font-size:13px;margin-top:11px;text-decoration:underline}
+.quiz-note{color:rgba(255,255,255,.5);font-size:12px;margin-top:9px;text-align:center}
+
+/* PC追従コンタクトカード（1100px以上。スマホ固定バー・既存フローティングと出し分け） */
+.pc-rail{display:none}
+@media(min-width:1100px){
+  .float{display:none!important}
+  .pc-rail{display:flex;flex-direction:column;position:fixed;right:20px;bottom:20px;z-index:450;width:200px;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 12px 32px rgba(15,38,96,.2);padding:14px 12px 10px}
+  .pc-rail-title{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.05em;text-align:center;margin-bottom:10px}
+  .pc-rail-btn{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:10px;transition:background .18s}
+  .pc-rail-btn:hover{background:var(--cream)}
+  .pc-rail-ic{font-size:20px;flex-shrink:0;width:26px;text-align:center}
+  .pc-rail-tx{display:flex;flex-direction:column;line-height:1.35}
+  .pc-rail-tx b{font-size:14.5px;color:var(--navy-d)}
+  .pc-rail-tx small{font-size:11.5px;color:var(--muted)}
+  .pc-rail-btn.is-form .pc-rail-tx b{color:var(--pink)}
+  .pc-rail-note{font-size:11px;color:var(--muted);text-align:center;margin-top:8px}
+}
+@media(min-width:1600px){
+  /* 広い画面では右余白の中央に縦レールとして置く */
+  .pc-rail{bottom:auto;top:50%;transform:translateY(-50%);right:22px;width:106px;padding:14px 8px 10px}
+  .pc-rail-btn{flex-direction:column;gap:3px;padding:10px 4px;text-align:center}
+  .pc-rail-tx{align-items:center}
+  .pc-rail-tx small{display:none}
+  .pc-rail-note{display:none}
+}
+
+/* 成約実績ストリップ（ヒーロー直下・ビルド時にCMSから注入） */
+.trs{background:var(--cream);border-bottom:1px solid var(--border);padding:40px 0 36px}
+.trs-in{max-width:1200px;margin:0 auto;padding:0 5%;display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:30px;align-items:start}
+.trs-eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--pink);margin-bottom:8px}
+.trs-nums{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--text);margin-bottom:14px}
+.trs-nums b{font-family:var(--disp);font-size:32px;color:var(--navy-d);margin-right:2px}
+.trs-more{font-size:14.5px;font-weight:700;color:var(--navy)}
+.trs-more:hover{color:var(--pink)}
+.trs-items{display:flex;flex-direction:column;gap:12px}
+.trs-item{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.trs-item-place{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--navy-d)}
+.trs-item-type{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;color:#fff;background:var(--navy);border-radius:50px;padding:2px 10px;margin-left:8px;vertical-align:2px}
+.trs-item-price{font-size:15px;color:var(--text);margin-top:4px}
+.trs-item-price span{color:var(--muted);font-size:13px;margin-right:6px}
+.trs-item-price strong{font-size:19px;color:var(--pink);font-weight:900}
+.trs-item-date{font-size:12.5px;color:var(--muted);margin-top:2px}
+.trs-voice{background:#fff;border:1px solid var(--border);border-left:4px solid var(--pink);border-radius:12px;padding:16px 18px;margin:0}
+.trs-voice-stars{color:#F5A623;font-size:15px;letter-spacing:2px;margin-bottom:6px}
+.trs-voice-text{font-size:14.5px;line-height:1.9;color:var(--text)}
+.trs-voice-who{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:8px;text-align:right}
+@media(max-width:980px){.trs-in{grid-template-columns:1fr}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
@@ -308,20 +380,68 @@ footer a{color:rgba(255,255,255,.5)}
         <span style="color:var(--pink)">まずご相談ください。</span>
       </h1>
       <p class="hero-lead">まず価格を知ってから決めたい。査定は了解してから動きます。取引データから相場を正直にお伝えし、売却するかどうかは査定を見てから決めてください。</p>
-      <div class="hero-ctas">
-        <a href="/form/" class="hero-cta-card primary" data-track="hero-cta-primary">
+      <div class="hero-ctas" id="needs">
+        <p class="hero-purpose-label">当てはまるものを選んでください</p>
+        <button type="button" class="hero-cta-card primary" id="quizOpen" aria-expanded="false" aria-controls="quizPanel" data-track="purpose-sell">
           <div class="hcta-icon" aria-hidden="true">🏠</div>
           <div>
-            <div class="hcta-title">不動産売却・査定を相談したい</div>
-            <div class="hcta-sub">AIが実取引データから概算価格を算出。</div>
+            <div class="hcta-title">売る</div>
+            <div class="hcta-sub">家・土地を売りたい方。3つの質問に答えるとAI査定に進めます。</div>
           </div>
-        </a>
-        <a href="/buyer/" class="hero-cta-card" data-track="hero-cta-buyer">
+          <span class="hcta-arr" aria-hidden="true">＋</span>
+        </button>
+        <div class="quiz" id="quizPanel" hidden>
+          <div class="quiz-q" data-q="type">
+            <p><span class="quiz-step">Q1</span>物件の種類は？</p>
+            <div class="quiz-chips">
+              <button type="button" class="quiz-chip" data-v="一戸建">戸建</button>
+              <button type="button" class="quiz-chip" data-v="マンション">マンション</button>
+              <button type="button" class="quiz-chip" data-v="土地">土地</button>
+            </div>
+          </div>
+          <div class="quiz-q" data-q="state">
+            <p><span class="quiz-step">Q2</span>いまの状態は？</p>
+            <div class="quiz-chips">
+              <button type="button" class="quiz-chip" data-v="空き家">空き家</button>
+              <button type="button" class="quiz-chip" data-v="住んでいる">住んでいる</button>
+              <button type="button" class="quiz-chip" data-v="相続した">相続した</button>
+            </div>
+          </div>
+          <div class="quiz-q" data-q="speed">
+            <p><span class="quiz-step">Q3</span>急ぎ度は？</p>
+            <div class="quiz-chips">
+              <button type="button" class="quiz-chip" data-v="すぐ">すぐ</button>
+              <button type="button" class="quiz-chip" data-v="半年以内">半年以内</button>
+              <button type="button" class="quiz-chip" data-v="まだ先">まだ先</button>
+            </div>
+          </div>
+          <a href="/form/" class="quiz-cta" id="quizGo" data-track="quiz-to-form">3つの質問に答えてください</a>
+          <a href="/form/" class="quiz-skip" data-track="quiz-skip">質問なしでAI査定する →</a>
+          <p class="quiz-note">物件の種類は、査定フォームに自動で入ります。</p>
+        </div>
+        <a href="/buyer/" class="hero-cta-card" data-track="purpose-buy">
           <div class="hcta-icon" aria-hidden="true">🔍</div>
           <div>
-            <div class="hcta-title">物件を探している</div>
-            <div class="hcta-sub">英語・中国語・韓国語対応。</div>
+            <div class="hcta-title">買う</div>
+            <div class="hcta-sub">家・土地を買いたい方。物件探しの支援と購入のご相談。</div>
           </div>
+          <span class="hcta-arr" aria-hidden="true">→</span>
+        </a>
+        <a href="/akiya/" class="hero-cta-card" data-track="purpose-akiya">
+          <div class="hcta-icon" aria-hidden="true">🏚</div>
+          <div>
+            <div class="hcta-title">空き家で困っている</div>
+            <div class="hcta-sub">相続した実家・空き家の進め方を整理します。</div>
+          </div>
+          <span class="hcta-arr" aria-hidden="true">→</span>
+        </a>
+        <a href="/for-agent/" class="hero-cta-card" data-track="purpose-agent">
+          <div class="hcta-icon" aria-hidden="true">💼</div>
+          <div>
+            <div class="hcta-title">業者・商談はこちら</div>
+            <div class="hcta-sub">不動産会社・士業の方の提携・営業の窓口。</div>
+          </div>
+          <span class="hcta-arr" aria-hidden="true">→</span>
         </a>
       </div>
       <div class="hero-lookup">
@@ -347,53 +467,8 @@ footer a{color:rgba(255,255,255,.5)}
   </div>
 </section>
 
-<section class="needs-sec" id="needs" data-section="needs">
-  <div class="needs-head rv">
-    <span class="needs-eyebrow">目的で選ぶ</span>
-    <h2 class="needs-title">今日は、どんな用件ですか？</h2>
-    <p class="needs-sub">あてはまる入口を選んでください。それぞれのページで、次にできることをご案内します。</p>
-  </div>
-  <div class="needs-grid">
-    <a href="/form/" class="need-card seg-sell rv">
-      <span class="need-photo"><img src="/assets/img/sell-house-exterior-1080.webp" alt="住宅の外観イメージ" width="1080" height="720" loading="lazy"></span>
-      <span class="need-body">
-        <span class="need-badge">売りたい方へ</span>
-        <span class="need-title">家・土地を売りたい</span>
-        <span class="need-text">相続した実家や空き家も。まず無料AI査定で、価格の目安を知ることから。</span>
-        <span class="need-go">無料AI査定へ <span class="arr">→</span></span>
-      </span>
-    </a>
-    <a href="/akiya/" class="need-card seg-care rv" data-d="1">
-      <span class="need-photo"><img src="/assets/img/akiya-overgrown.webp" alt="草木に覆われた空き家のイメージ" width="1000" height="1498" loading="lazy"></span>
-      <span class="need-body">
-        <span class="need-badge">困っている方へ</span>
-        <span class="need-title">相続・空き家で困っている</span>
-        <span class="need-text">登記・税金・残置物・解体の判断。何から始めるか、一緒に整理します。</span>
-        <span class="need-go">空き家・相続の進め方 <span class="arr">→</span></span>
-      </span>
-    </a>
-    <a href="/buyer/" class="need-card seg-buy rv" data-d="2">
-      <span class="need-photo"><img src="/assets/img/buyer-house-bright.webp" alt="明るい一戸建てのイメージ" width="1080" height="718" loading="lazy"></span>
-      <span class="need-body">
-        <span class="need-badge">買いたい方へ</span>
-        <span class="need-title">家・土地を買いたい</span>
-        <span class="need-text">川西市・阪神北エリアの物件探し。ポータルに出ていない物件の相談も。</span>
-        <span class="need-go">物件探しの相談へ <span class="arr">→</span></span>
-      </span>
-    </a>
-    <a href="/for-agent/" class="need-card seg-agent rv" data-d="3">
-      <span class="need-photo"><img src="/assets/img/about-meeting.webp" alt="打ち合わせのイメージ" width="1080" height="720" loading="lazy"></span>
-      <span class="need-body">
-        <span class="need-badge">業者・提携の方へ</span>
-        <span class="need-title">営業・提携のご連絡</span>
-        <span class="need-text">不動産会社・士業の方へ。提携や営業のご連絡は、専用ページから。</span>
-        <span class="need-go">業者・提携ページへ <span class="arr">→</span></span>
-      </span>
-    </a>
-  </div>
-</section>
-
-
+<!--CMS:TOPRESULTS-->
+<!--/CMS:TOPRESULTS-->
 <div class="strip" data-section="strip">
   <div class="wrap">
     <div class="strip-inner">
@@ -611,6 +686,16 @@ footer a{color:rgba(255,255,255,.5)}
   </a>
 </div>
 
+<!-- PC追従コンタクトカード（1100px以上のみ表示。スマホは下部固定バー、タブレット帯は上のフローティング） -->
+<aside class="pc-rail" aria-label="お問い合わせ">
+  <p class="pc-rail-title">ご相談・お問い合わせ</p>
+  <a class="pc-rail-btn is-tel" href="tel:0727028043" data-track="rail-tel"><span class="pc-rail-ic" aria-hidden="true">📞</span><span class="pc-rail-tx"><b>電話する</b><small>072-702-8043</small></span></a>
+  <a class="pc-rail-btn is-form" href="/form/" data-track="rail-form"><span class="pc-rail-ic" aria-hidden="true">📊</span><span class="pc-rail-tx"><b>AI査定</b><small>無料・売却義務なし</small></span></a>
+  <a class="pc-rail-btn is-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="rail-line"><span class="pc-rail-ic" aria-hidden="true">💬</span><span class="pc-rail-tx"><b>LINE相談</b><small>友だち追加で相談</small></span></a>
+  <a class="pc-rail-btn is-cb" href="/#cta" data-track="rail-callback"><span class="pc-rail-ic" aria-hidden="true">☎️</span><span class="pc-rail-tx"><b>折り返し依頼</b><small>番号を入れるだけ</small></span></a>
+  <p class="pc-rail-note">平日・土 10:00〜19:00</p>
+</aside>
+
 <script>
 // ✅ 改善版：スクロール600px で表示 + transform アニメーション
 window.addEventListener('scroll',()=>{
@@ -654,6 +739,41 @@ document.querySelectorAll('[data-track]').forEach(el=>{
     .catch(function(){
       alert('送信できませんでした。お手数ですが、お電話（072-702-8043）でご連絡ください。');
       btn.disabled=false;btn.textContent='折り返しを依頼する';
+    });
+  });
+})();
+</script>
+<script>
+// かんたん質問（ヒーローの「売る」ボタンから展開。Q1の種類だけ査定フォームに引き継ぐ）
+(function(){
+  var open=document.getElementById('quizOpen'), panel=document.getElementById('quizPanel'), go=document.getElementById('quizGo');
+  if(!open||!panel||!go)return;
+  var ans={};
+  open.addEventListener('click',function(){
+    var willOpen=panel.hidden;
+    panel.hidden=!willOpen;
+    open.setAttribute('aria-expanded',willOpen?'true':'false');
+    var arr=open.querySelector('.hcta-arr');
+    if(arr)arr.textContent=willOpen?'－':'＋';
+    if(willOpen)setTimeout(function(){panel.scrollIntoView({block:'nearest',behavior:'smooth'});},60);
+  });
+  panel.querySelectorAll('.quiz-q').forEach(function(q){
+    var key=q.getAttribute('data-q');
+    q.querySelectorAll('.quiz-chip').forEach(function(chip){
+      chip.addEventListener('click',function(){
+        q.querySelectorAll('.quiz-chip').forEach(function(c){c.classList.remove('on')});
+        chip.classList.add('on');
+        ans[key]=chip.getAttribute('data-v');
+        var done=Object.keys(ans).length;
+        if(done>=3){
+          go.href='/form/?quiz=1&type='+encodeURIComponent(ans.type);
+          go.textContent='この内容でAI査定する →';
+          go.classList.add('ready');
+        }else{
+          go.textContent='あと'+(3-done)+'つ答えてください';
+        }
+        if(typeof window.clarity==='function')window.clarity('event','quiz-answer');
+      });
     });
   });
 })();
