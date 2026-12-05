@@ -111,6 +111,54 @@
     if (areaIn) areaIn.addEventListener('input', show);
   });
 
+  // ---------- 5. 数字のカウントアップ＋スクロールでふわり ----------
+  // HTMLには最終値が書いてあるので、JSが動かなくても数字は読める（装飾は上乗せだけ）
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function countUp(el) {
+    var target = parseFloat(el.getAttribute('data-countup'));
+    if (!isFinite(target) || reduceMotion) return;
+    var dur = 1100, t0 = null;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = v.toLocaleString('ja-JP');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var revealTargets = [];
+  if (!reduceMotion) {
+    Array.prototype.forEach.call(document.querySelectorAll('.lp-sec > .lp-in'), function (box) {
+      Array.prototype.forEach.call(box.children, function (el, i) {
+        if (el.classList.contains('lp-fig-hero')) return;
+        el.classList.add('lp-rv');
+        el.style.transitionDelay = (i % 4) * 60 + 'ms';
+        revealTargets.push(el);
+      });
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('on');
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.1 });
+    revealTargets.forEach(function (el) { io.observe(el); });
+    var ioNum = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        countUp(en.target);
+        ioNum.unobserve(en.target);
+      });
+    }, { threshold: 0.4 });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-countup]'), function (el) { ioNum.observe(el); });
+  } else {
+    revealTargets.forEach(function (el) { el.classList.add('on'); });
+  }
+
   // ---------- 4. 地域の取引事例 ----------
   Array.prototype.forEach.call(document.querySelectorAll('[data-lp-ac]'), function (root) {
     var sel = root.querySelector('.lp-ac-city');
