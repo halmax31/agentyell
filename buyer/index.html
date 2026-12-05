@@ -439,6 +439,41 @@ img {
   background: #D62A5A;
 }
 
+.lang-lp {
+  text-align: center;
+  margin: 8px 0 16px;
+}
+
+.lang-lp-lead {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.lang-lp-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.lang-lp-links a {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 2px solid var(--pink);
+  color: var(--pink);
+  border-radius: 4px;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.lang-lp-links a:hover {
+  background: var(--pink);
+  color: var(--white);
+}
+
 /* FAQ Section */
 .faq {
   margin: 40px 0;
@@ -887,6 +922,14 @@ footer {
         <h4>Español</h4>
         <p>Siéntete libre de contactarnos en español. Apoyamos compras de residentes extranjeros.</p>
         <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener">LINE</a>
+      </div>
+    </div>
+    <div class="lang-lp">
+      <p class="lang-lp-lead">購入の流れや費用を、各言語の専用ページで詳しくご案内しています。</p>
+      <div class="lang-lp-links">
+        <a href="/lp/buy-japan/" hreflang="en" data-track="lang-lp-en">English — Buying property in Japan</a>
+        <a href="/lp/buy-japan/zh/" hreflang="zh-Hans" data-track="lang-lp-zh">中文 — 在日本买房指南</a>
+        <a href="/lp/buy-japan/ko/" hreflang="ko" data-track="lang-lp-ko">한국어 — 일본 부동산 구매 안내</a>
       </div>
     </div>
   </div>
