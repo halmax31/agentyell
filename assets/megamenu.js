@@ -13,7 +13,7 @@
     /* 現在地の分類にアクティブ色 */
     var path = location.pathname;
     var rules = [
-      ['sell', ['/form/', '/akiya/', '/tools/', '/voice/']],
+      ['sell', ['/form/', '/akiya/', '/tools/', '/voice/', '/results/']],
       ['market', ['/area/']],
       ['buy', ['/buyer/', '/sell/']],
       ['know', ['/blog/', '/about/', '/for-agent/', '/staff/']]

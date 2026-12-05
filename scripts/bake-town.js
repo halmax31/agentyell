@@ -62,6 +62,7 @@ function sectionHtml(item, results, reviewsByCase) {
       const voice = rv ? '<div style="margin-top:10px;padding:10px 12px;background:#fdf3f7;border-radius:10px">お客様の声（★' + esc(String(rv.rating || '')) + '）：「' + esc(String(rv.text || '').slice(0, 90)) + '」<span style="color:#666"> ― ' + esc(rv.label || '') + '</span></div>' : '';
       parts.push('<div class="town-case"><b>' + esc(r.title) + '</b><br>' + esc(r.desc) + '<br>成約価格：<b>' + esc(r.price) + '</b>' + voice + '<br><a href="/voice/">お客様の声を見る →</a></div>');
     });
+    parts.push('<p style="margin:14px 0 0"><a href="/results/" style="font-weight:700">すべての成約実績を見る →</a></p>');
   }
   if (item.count > 0) {
     parts.push('<p style="margin:16px 0 0"><a href="/blog/area/' + esc(item.slug) + '/" style="font-weight:700">' + esc(city) + 'の不動産コラム一覧を見る →</a></p>');
