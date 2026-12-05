@@ -382,5 +382,6 @@ function updateSitemap(props, posts, cats, areas) {
   if (props || posts) updateSitemap(props || [], posts || [], cats, areas);
   try { require('./bake-district').bakeAll(OUT).forEach((m) => log.push(m)); } catch (e) { log.push('地区データの焼き込みをスキップ: ' + e.message); }
   try { require('./bake-ig').bakeAll(OUT).forEach((m) => log.push(m)); } catch (e) { log.push('IG焼き込みをスキップ: ' + e.message); }
+  try { require('./bake-town').bakeAll(OUT, areas).forEach((m) => log.push(m)); } catch (e) { log.push('街セクションの焼き込みをスキップ: ' + e.message); }
   console.log('[build-cms] ' + (log.join(' / ') || '変更なし') + '  → ' + path.relative(process.cwd(), OUT || '.'));
 })().catch((e) => { console.error('[build-cms] エラー(サイトの公開は続行):', e); process.exit(0); });
