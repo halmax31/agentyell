@@ -232,6 +232,7 @@ footer a{color:rgba(255,255,255,.5)}
 <link rel="stylesheet" href="/assets/impact.css">
 <link rel="stylesheet" href="/assets/megamenu.css">
 <script src="/assets/megamenu.js" defer></script>
+<script src="/assets/track.js" defer></script>
 <link rel="stylesheet" href="/assets/geo-area.css">
 <script src="/assets/geo-area.js" defer></script>
 </head>
@@ -647,6 +648,7 @@ document.querySelectorAll('[data-track]').forEach(el=>{
       form.style.display='none';
       document.getElementById('cb-done-top').hidden=false;
       if(typeof window.clarity==='function')window.clarity('event','callback-top');
+      if(typeof gtag==='function')gtag('event','callback_submit',{page:location.pathname});
     })
     .catch(function(){
       alert('送信できませんでした。お手数ですが、お電話（072-702-8043）でご連絡ください。');
