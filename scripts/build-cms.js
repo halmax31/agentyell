@@ -565,6 +565,14 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
     wr('results/index.html', resultsPage(allResults, reviewsByCase));
     log.push('成約実績一覧 ' + allResults.length + '件');
   }
-  try { require('./bake-town').bakeAll(OUT, areas, resultsMap, reviewsByCase).forEach((m) => log.push(m)); } catch (e) { log.push('街セクションの焼き込みをスキップ: ' + e.message); }
+  // 地域の取引事例(国土交通省「不動産取引価格情報」から「訳あり」事例。他社含む)をエリアごとに取得
+  const casesMap = {};
+  for (const a of areas) {
+    try { casesMap[a.slug] = (await getJson('areaCases', '&city=' + encodeURIComponent(a.city))).items || []; }
+    catch (e) { casesMap[a.slug] = []; log.push('取引事例の取得に失敗(' + a.city + '): ' + e.message); }
+  }
+  const casesTotal = Object.values(casesMap).reduce((n, arr) => n + arr.length, 0);
+  if (casesTotal) log.push('地域の取引事例 ' + casesTotal + '件');
+  try { require('./bake-town').bakeAll(OUT, areas, resultsMap, reviewsByCase, casesMap).forEach((m) => log.push(m)); } catch (e) { log.push('街セクションの焼き込みをスキップ: ' + e.message); }
   console.log('[build-cms] ' + (log.join(' / ') || '変更なし') + '  → ' + path.relative(process.cwd(), OUT || '.'));
 })().catch((e) => { console.error('[build-cms] エラー(サイトの公開は続行):', e); process.exit(0); });

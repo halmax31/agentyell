@@ -112,6 +112,9 @@ for (const slug of AREA_PAGES) {
   // (e.g. "大阪市に隣接"), legitimately name neighboring cities - strip both
   // before checking for contamination.
   text = text.replace(/<div class="related-btns[^>]*>[\s\S]*?<\/div>/, '');
+  // The baked "次に見る" nav (bake-town) is also cross-navigation and
+  // legitimately names neighboring cities - strip it for the same reason.
+  text = text.replace(/<nav class="town-next"[^>]*>[\s\S]*?<\/nav>/, '');
   text = text.replace(/<div class="info-td">[^<]*(?:隣接|中間)[^<]*<\/div>/, '');
   // The site-wide mega menu (PC header) lists all 10 area names as navigation
   // on every page - same category as the cross-nav links above, strip it too.

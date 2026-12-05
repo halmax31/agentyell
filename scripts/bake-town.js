@@ -1,6 +1,7 @@
 // エリアページ末尾に「街について」セクションを焼き込む。
 // データ源: GAS 公開API ?api=areas（エリアタブの 最寄り駅/学区/地域の特徴）
 //         + assets/data/results.json（成約実績。市に実績がある場合だけ表示）
+//         + GAS 公開API ?api=areaCases（国土交通省の実取引から「訳あり」事例。他社含む）
 // 配置: FAQ の後・公的情報リンク（local-info）の前 = ページ末尾ゾーン
 const fs = require('fs');
 const path = require('path');
@@ -33,13 +34,53 @@ function soften(text, ownCity) {
   return t;
 }
 
-function sectionHtml(item, results, reviewsByCase) {
+// 隣接エリア（「次に見る」導線用。地理的に隣り合う市だけ）
+const ADJACENT = {
+  kawanishi: ['inagawa', 'takarazuka', 'itami'],
+  inagawa: ['kawanishi', 'takarazuka'],
+  takarazuka: ['kawanishi', 'inagawa', 'nishinomiya'],
+  itami: ['kawanishi', 'amagasaki', 'osaka'],
+  amagasaki: ['itami', 'nishinomiya', 'osaka'],
+  nishinomiya: ['amagasaki', 'kobe', 'takarazuka'],
+  kobe: ['nishinomiya', 'amagasaki'],
+  osaka: ['amagasaki', 'neyagawa', 'itami'],
+  neyagawa: ['osaka', 'kyoto'],
+  kyoto: ['osaka', 'neyagawa']
+};
+
+// 国土交通省データの事例カード（地区名・タグ・価格・面積・築年・構造・幅員・取引時期）
+function caseCard(c) {
+  const kind = String(c.kind || '').replace(/^宅地\((.*)\)$/, '$1');
+  const specs = ['取引価格：<b>' + Number(c.priceMan || 0).toLocaleString('ja-JP') + '万円</b>'];
+  if (c.area) specs.push('面積 ' + c.area + '㎡');
+  if (c.builtYear) specs.push(c.builtYear + '年築');
+  if (c.structure) specs.push(esc(c.structure));
+  if (c.roadWidth) specs.push('幅員 ' + c.roadWidth + 'm');
+  const tags = (c.tags || []).map((t) => '<span class="town-tag">' + esc(t) + '</span>').join('');
+  return '<div class="town-case">' + (tags ? '<div class="town-tags">' + tags + '</div>' : '')
+    + '<b>' + esc(c.district) + '</b>' + (kind ? '（' + esc(kind) + '）' : '') + '<br>' + specs.join(' / ')
+    + (c.period ? '<br><span style="color:#666">' + esc(c.period) + 'の取引</span>' : '') + '</div>';
+}
+
+// ページ末尾の回遊導線（実績・声・コラム・査定・隣接エリア）
+function nextNavHtml(item, neighbors) {
+  const links = [];
+  links.push('<a href="/results/">成約実績の一覧</a>');
+  links.push('<a href="/voice/">お客様の声</a>');
+  if (item.count > 0) links.push('<a href="/blog/area/' + esc(item.slug) + '/">' + esc(item.city) + 'のコラム</a>');
+  links.push('<a href="/form/">AI査定（無料）</a>');
+  (neighbors || []).forEach((n) => links.push('<a href="/area/' + esc(n.slug) + '/">' + esc(n.city) + '</a>'));
+  return '<h3 style="font-size:16.5px;color:var(--navy-d);margin:22px 0 6px">次に見る</h3>'
+    + '<nav class="town-next">' + links.join('') + '</nav>';
+}
+
+function sectionHtml(item, results, reviewsByCase, cases, neighbors) {
   const city = item.city;
   const bullets = String(item.note || '').split(/\n/).map((s) => soften(s.trim(), city)).filter(Boolean);
   const parts = [];
   parts.push('<!-- town:start -->');
   parts.push('<section class="table-sec" data-section="town-info">');
-  parts.push('<style>.town-list{list-style:none;padding:0;margin:14px 0}.town-list li{position:relative;padding:7px 0 7px 20px;font-size:14.5px;line-height:1.85;border-bottom:1px dashed var(--border)}.town-list li:before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--pink)}.town-dl{display:grid;grid-template-columns:86px 1fr;gap:8px 14px;font-size:14.5px;line-height:1.85;margin:14px 0}.town-dl dt{font-weight:800;color:var(--navy-d)}.town-dl dd{margin:0}.town-case{border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;margin:10px 0;font-size:14.5px;line-height:1.8}.town-case b{color:var(--navy-d)}</style>');
+  parts.push('<style>.town-list{list-style:none;padding:0;margin:14px 0}.town-list li{position:relative;padding:7px 0 7px 20px;font-size:14.5px;line-height:1.85;border-bottom:1px dashed var(--border)}.town-list li:before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--pink)}.town-dl{display:grid;grid-template-columns:86px 1fr;gap:8px 14px;font-size:14.5px;line-height:1.85;margin:14px 0}.town-dl dt{font-weight:800;color:var(--navy-d)}.town-dl dd{margin:0}.town-case{border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;margin:10px 0;font-size:14.5px;line-height:1.8}.town-case b{color:var(--navy-d)}.town-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.town-tag{background:var(--navy-d);color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px}.town-src{font-size:12.5px;color:#666;margin:8px 0 0}.town-next{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}.town-next a{border:1.5px solid var(--border);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;text-decoration:none;color:var(--navy-d);background:#fff}</style>');
   parts.push('<div class="wrap">');
   parts.push('<div class="lbl rv">街について</div>');
   parts.push('<h2 class="h2 rv">' + esc(city) + 'について</h2>');
@@ -56,24 +97,29 @@ function sectionHtml(item, results, reviewsByCase) {
     parts.push('<p style="font-size:14.5px;line-height:1.9;margin:14px 0"><b>' + esc(city) + 'で多いご相談：</b>' + esc(CONSULTS[item.slug]) + '</p>');
   }
   if (results && results.length) {
-    parts.push('<h3 style="font-size:16.5px;color:var(--navy-d);margin:18px 0 6px">' + esc(city) + 'の売却実績</h3>');
+    // 市場の取引事例も出すときは、エールの実績だと分かる見出しに分ける
+    const resHead = (cases && cases.length) ? 'AGEnt-YeLLの成約実績' : esc(city) + 'の売却実績';
+    parts.push('<h3 style="font-size:16.5px;color:var(--navy-d);margin:18px 0 6px">' + resHead + '</h3>');
     results.forEach((r) => {
       const rv = r.caseNo && reviewsByCase ? reviewsByCase[r.caseNo] : null;
       const voice = rv ? '<div style="margin-top:10px;padding:10px 12px;background:#fdf3f7;border-radius:10px">お客様の声（★' + esc(String(rv.rating || '')) + '）：「' + esc(String(rv.text || '').slice(0, 90)) + '」<span style="color:#666"> ― ' + esc(rv.label || '') + '</span></div>' : '';
       parts.push('<div class="town-case"><b>' + esc(r.title) + '</b><br>' + esc(r.desc) + '<br>成約価格：<b>' + esc(r.price) + '</b>' + voice + '<br><a href="/voice/">お客様の声を見る →</a></div>');
     });
-    parts.push('<p style="margin:14px 0 0"><a href="/results/" style="font-weight:700">すべての成約実績を見る →</a></p>');
   }
-  if (item.count > 0) {
-    parts.push('<p style="margin:16px 0 0"><a href="/blog/area/' + esc(item.slug) + '/" style="font-weight:700">' + esc(city) + 'の不動産コラム一覧を見る →</a></p>');
+  if (cases && cases.length) {
+    parts.push('<h3 style="font-size:16.5px;color:var(--navy-d);margin:22px 0 6px">この地域で売れた「訳あり」事例</h3>');
+    parts.push('<p style="font-size:14px;line-height:1.85;margin:6px 0">築古・狭小・接道など、条件のある物件が実際に売れた事例です。「売れないかも」と思う家でも、市場ではこうした取引が成立しています。</p>');
+    cases.forEach((c) => parts.push(caseCard(c)));
+    parts.push('<p class="town-src">出典：国土交通省「不動産取引価格情報」（他社の取引を含みます）</p>');
   }
+  parts.push(nextNavHtml(item, neighbors));
   parts.push('</div>');
   parts.push('</section>');
   parts.push('<!-- town:end -->');
   return parts.join('\n');
 }
 
-function bakeAll(outDir, areas, resultsOverride, reviewsByCase) {
+function bakeAll(outDir, areas, resultsOverride, reviewsByCase, casesMap) {
   const log = [];
   let resultsAll = {};
   if (resultsOverride) {
@@ -83,12 +129,15 @@ function bakeAll(outDir, areas, resultsOverride, reviewsByCase) {
       resultsAll = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'data', 'results.json'), 'utf8'));
     } catch (e) { /* 実績ファイルなし = 実績ブロックなし */ }
   }
+  const cityOfSlug = {};
+  (areas || []).forEach((a) => { if (a.slug) cityOfSlug[a.slug] = a.city; });
   (areas || []).forEach((item) => {
     if (!/^[A-Za-z0-9-]+$/.test(item.slug || '')) return;
     const file = path.join(outDir, 'area', item.slug, 'index.html');
     if (!fs.existsSync(file)) return;
     let html = fs.readFileSync(file, 'utf8');
-    const block = sectionHtml(item, resultsAll[item.slug] || [], reviewsByCase);
+    const neighbors = (ADJACENT[item.slug] || []).filter((s) => cityOfSlug[s]).map((s) => ({ slug: s, city: cityOfSlug[s] }));
+    const block = sectionHtml(item, resultsAll[item.slug] || [], reviewsByCase, casesMap ? (casesMap[item.slug] || []) : [], neighbors);
     if (/<!-- town:start -->[\s\S]*?<!-- town:end -->/.test(html)) {
       html = html.replace(/<!-- town:start -->[\s\S]*?<!-- town:end -->/, block);
     } else {
