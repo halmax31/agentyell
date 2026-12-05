@@ -33,7 +33,7 @@ function soften(text, ownCity) {
   return t;
 }
 
-function sectionHtml(item, results) {
+function sectionHtml(item, results, reviewsByCase) {
   const city = item.city;
   const bullets = String(item.note || '').split(/\n/).map((s) => soften(s.trim(), city)).filter(Boolean);
   const parts = [];
@@ -58,7 +58,9 @@ function sectionHtml(item, results) {
   if (results && results.length) {
     parts.push('<h3 style="font-size:16.5px;color:var(--navy-d);margin:18px 0 6px">' + esc(city) + 'の売却実績</h3>');
     results.forEach((r) => {
-      parts.push('<div class="town-case"><b>' + esc(r.title) + '</b><br>' + esc(r.desc) + '<br>成約価格：<b>' + esc(r.price) + '</b>　<a href="/voice/">実際の売却事例を見る →</a></div>');
+      const rv = r.caseNo && reviewsByCase ? reviewsByCase[r.caseNo] : null;
+      const voice = rv ? '<div style="margin-top:10px;padding:10px 12px;background:#fdf3f7;border-radius:10px">お客様の声（★' + esc(String(rv.rating || '')) + '）：「' + esc(String(rv.text || '').slice(0, 90)) + '」<span style="color:#666"> ― ' + esc(rv.label || '') + '</span></div>' : '';
+      parts.push('<div class="town-case"><b>' + esc(r.title) + '</b><br>' + esc(r.desc) + '<br>成約価格：<b>' + esc(r.price) + '</b>' + voice + '<br><a href="/voice/">お客様の声を見る →</a></div>');
     });
   }
   if (item.count > 0) {
@@ -70,7 +72,7 @@ function sectionHtml(item, results) {
   return parts.join('\n');
 }
 
-function bakeAll(outDir, areas, resultsOverride) {
+function bakeAll(outDir, areas, resultsOverride, reviewsByCase) {
   const log = [];
   let resultsAll = {};
   if (resultsOverride) {
@@ -85,7 +87,7 @@ function bakeAll(outDir, areas, resultsOverride) {
     const file = path.join(outDir, 'area', item.slug, 'index.html');
     if (!fs.existsSync(file)) return;
     let html = fs.readFileSync(file, 'utf8');
-    const block = sectionHtml(item, resultsAll[item.slug] || []);
+    const block = sectionHtml(item, resultsAll[item.slug] || [], reviewsByCase);
     if (/<!-- town:start -->[\s\S]*?<!-- town:end -->/.test(html)) {
       html = html.replace(/<!-- town:start -->[\s\S]*?<!-- town:end -->/, block);
     } else {

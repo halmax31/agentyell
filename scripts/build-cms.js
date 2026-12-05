@@ -356,13 +356,15 @@ function blogPost(p, posts, cats, comments) {
 
 // ---------- 口コミ ----------
 const stars = (n) => n >= 1 && n <= 5 ? '★'.repeat(n) + '☆'.repeat(5 - n) : '';
-function reviewHtml(r) {
+function reviewHtml(r, dealByCase) {
+  const deal = r.caseId && dealByCase ? dealByCase[r.caseId] : null;
   return `<article class="vc rv">
   ${r.kind ? `<span class="vc-kind">${esc(r.kind)}</span>` : ''}
   ${stars(r.rating) ? `<div class="vc-stars" aria-hidden="true">${stars(r.rating)}</div>` : ''}
   <p class="vc-text">${esc(r.text).replace(/\n/g, '<br>')}</p>
   <div class="vc-meta"><div class="vc-who">${esc(r.label)}${r.date ? `<span>${jpDate(r.date)} 投稿</span>` : ''}</div></div>
   ${r.reply ? `<div class="vc-reply"><b>AGEnt-YeLLより：</b>${esc(r.reply).replace(/\n/g, '<br>')}</div>` : ''}
+  ${deal ? `<div style="margin-top:10px;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px">成約事例：${esc(deal.city)}${esc(deal.town)}・${esc(deal.type)}・成約価格 <b>${Number(deal.priceMan || 0).toLocaleString('ja-JP')}万円</b></div>` : ''}
 </article>`;
 }
 
@@ -419,8 +421,12 @@ function updateSitemap(props, posts, cats, areas) {
     posts.forEach((p) => wr(`blog/${p.id}/index.html`, blogPost(p, posts, cats, commentsByPost[p.id])));
     log.push(`ブログ ${posts.length}件`);
   }
+  // 成約実績×お客様の声のリンク(案件番号でひも付け)
+  const dealByCase = {}, reviewsByCase = {};
+  (resultsApi || []).forEach((r) => { if (r.caseNo) dealByCase[r.caseNo] = r; });
+  (reviews || []).forEach((r) => { if (r.caseId) reviewsByCase[r.caseId] = r; });
   if (reviews) {
-    wr('voice/index.html', inject(rd('voice/index.html'), 'REVIEWS', reviews.map(reviewHtml).join('\n')));
+    wr('voice/index.html', inject(rd('voice/index.html'), 'REVIEWS', reviews.map((r) => reviewHtml(r, dealByCase)).join('\n')));
     log.push(`口コミ ${reviews.length}件`);
   }
   if (props || posts) updateSitemap(props || [], posts || [], cats, areas);
@@ -439,12 +445,12 @@ function updateSitemap(props, posts, cats, areas) {
       const title = typeDisp + (r.town ? '（' + r.town + '）' : '') + (r.land ? ' / ' + r.land + '㎡' : '');
       const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
       const desc = r.note || (ym ? ym[1] + '年' + parseInt(ym[2], 10) + '月に成約しました。' : '成約しました。');
-      const entry = { title: title, desc: desc, price: Number(r.priceMan || 0).toLocaleString('ja-JP') + '万円' };
+      const entry = { title: title, desc: desc, price: Number(r.priceMan || 0).toLocaleString('ja-JP') + '万円', caseNo: r.caseNo || '' };
       resultsMap[slug] = resultsMap[slug] || [];
       if (!resultsMap[slug].some((x) => x.price === entry.price && x.title === entry.title)) resultsMap[slug].push(entry);
     });
     log.push('成約実績(API) ' + resultsApi.length + '件');
   }
-  try { require('./bake-town').bakeAll(OUT, areas, resultsMap).forEach((m) => log.push(m)); } catch (e) { log.push('街セクションの焼き込みをスキップ: ' + e.message); }
+  try { require('./bake-town').bakeAll(OUT, areas, resultsMap, reviewsByCase).forEach((m) => log.push(m)); } catch (e) { log.push('街セクションの焼き込みをスキップ: ' + e.message); }
   console.log('[build-cms] ' + (log.join(' / ') || '変更なし') + '  → ' + path.relative(process.cwd(), OUT || '.'));
 })().catch((e) => { console.error('[build-cms] エラー(サイトの公開は続行):', e); process.exit(0); });
