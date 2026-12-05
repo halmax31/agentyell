@@ -27,7 +27,10 @@ const PAGES = [
   'area/neyagawa/index.html', 'area/nishinomiya/index.html', 'area/osaka/index.html',
   'area/takarazuka/index.html', 'buyer/index.html', 'for-agent/index.html',
   'form/index.html', 'privacy/index.html', 'sell/index.html', 'staff/koji/index.html',
-  'voice/index.html', 'terms/index.html', 'blog/index.html'
+  'voice/index.html', 'terms/index.html', 'blog/index.html',
+  // 集客用LP（scripts/build-lp.js が生成。2026-12-06 追加）
+  'lp/kaitori/index.html', 'lp/zeikin/index.html', 'lp/urenai/index.html',
+  'lp/sozoku/index.html', 'lp/satei/index.html', 'lp/kawanishi/index.html'
 ];
 
 const AREA_PAGES = [
