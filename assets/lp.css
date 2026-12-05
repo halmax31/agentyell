@@ -1,0 +1,227 @@
+/* 集客用LP（/lp/<slug>/）— scripts/build-lp.js が生成するページ専用。
+   色・書体はサイト共通（--navy / --pink / Noto Sans・Serif JP / DM Serif Display）を使う。
+   スマホ基準で組み、PCは幅を広げるだけ。1セクション＝1メッセージ、余白は広め。 */
+main.lp{max-width:none!important;padding:0!important;margin:0!important}
+.lp{--lp-ink:var(--text-dark,#1a1a2e);--lp-muted:var(--gray-text,#5a5a6a);--lp-line:var(--border-gray,#E0DDD5);--lp-warm:var(--cream,#F8F5F0);font-size:16px;line-height:1.9;color:var(--lp-ink)}
+.lp a{color:var(--navy,#1C3B8C)}
+.lp-sec{padding:56px 0 40px;scroll-margin-top:70px}
+.lp-sec-warm{background:var(--lp-warm)}
+.lp-sec-navy{background:var(--navy-deep,#071d4d);color:#fff}
+.lp-sec-navy a{color:#fff}
+.lp-in{max-width:880px;margin:0 auto;padding:0 20px}
+.lp-kicker{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--pink,#E84080);margin-bottom:10px}
+.lp-h1{font-family:var(--serif,'Noto Serif JP',serif);font-size:32px;line-height:1.45;font-weight:700;color:var(--navy-d,#0F2660);margin-bottom:18px;letter-spacing:.01em}
+.lp-h1 em,.lp-h2 em{font-style:normal;color:var(--pink,#E84080)}
+.lp-h2{font-family:var(--serif,'Noto Serif JP',serif);font-size:24px;line-height:1.55;font-weight:700;color:var(--navy-d,#0F2660);margin-bottom:20px}
+.lp-sec-navy .lp-h2{color:#fff;text-align:center}
+.lp-h3{font-size:18px;font-weight:700;color:var(--navy,#1C3B8C);margin:34px 0 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.lp-h3 span{font-size:13.5px;font-weight:700;color:var(--pink,#E84080)}
+.lp-lead{font-size:16.5px;color:var(--lp-ink);margin-bottom:22px}
+.lp-lead b,.lp-body b{color:var(--navy-d,#0F2660);font-size:1.1em}
+.lp-body{margin:14px 0}
+.lp-note{font-size:13px;line-height:1.8;color:var(--lp-muted);margin-top:12px}
+.lp-sec-navy .lp-note{color:rgba(255,255,255,.7)}
+.lp-more{margin-top:14px;font-weight:700}
+.lp-links{margin-top:22px;font-size:14px;text-align:center;color:rgba(255,255,255,.8)}
+
+/* 写真（サイト既存プールからのイメージ写真のみ。新規の外部写真は使わない） */
+.lp-fig{margin:24px 0}
+.lp-fig img{width:100%;height:auto;display:block;border-radius:12px}
+.lp-fig-hero img{aspect-ratio:16/9;object-fit:cover}
+.lp-fig figcaption{font-size:12px;color:var(--lp-muted);text-align:right;margin-top:6px}
+
+/* FV */
+.lp-fv{padding:44px 0 36px;background:linear-gradient(180deg,#fff 0%,var(--lp-warm) 100%);border-bottom:1px solid var(--lp-line)}
+.lp-fv .lp-h1{font-size:34px}
+.lp-fv-urenai{background:#fff;border-top:6px solid var(--pink,#E84080)}
+
+/* つなぎ（次の話へ） */
+.lp-next{margin-top:34px;text-align:center}
+.lp-next a{display:inline-block;font-size:15px;font-weight:700;color:var(--navy,#1C3B8C);text-decoration:none;border-bottom:2px solid var(--pink,#E84080);padding-bottom:2px}
+.lp-sec-navy .lp-next a{color:#fff}
+
+/* CTA */
+.lp-cta{margin:24px 0 6px}
+.lp-cta-lead{font-weight:700;margin-bottom:12px}
+.lp-sec-navy .lp-cta-lead{text-align:center}
+.lp-cta-btns{display:flex;flex-direction:column;gap:10px}
+.lp-btn{display:block;text-decoration:none;border-radius:10px;padding:14px 18px;border:2px solid var(--navy,#1C3B8C);background:#fff;color:var(--navy,#1C3B8C)!important;text-align:center;transition:transform .15s,box-shadow .15s}
+.lp-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,38,96,.12)}
+.lp-btn-main{display:block;font-size:17px;font-weight:700;line-height:1.5}
+.lp-btn-sub{display:block;font-size:12.5px;font-weight:500;opacity:.85;line-height:1.5;margin-top:2px}
+.lp-btn.is-primary{background:var(--pink,#E84080);border-color:var(--pink,#E84080);color:#fff!important}
+.lp-btn-line.is-primary{background:#06C755;border-color:#06C755}
+.lp-btn-line:not(.is-primary){border-color:#06C755;color:#06703a!important}
+.lp-sec-navy .lp-btn:not(.is-primary){background:transparent;border-color:rgba(255,255,255,.7);color:#fff!important}
+.lp-sub-cta{margin-top:12px}
+.lp-sub-cta .lp-btn{border-width:1px;padding:10px 14px}
+.lp-sub-cta .lp-btn-main{font-size:15px}
+
+/* 折り返し依頼 */
+.lp-cb{margin-top:18px;padding:18px;border:1px solid rgba(255,255,255,.35);border-radius:10px}
+.lp-cb-h{font-weight:700;margin-bottom:10px}
+.lp-cb-form{display:flex;flex-direction:column;gap:8px}
+.lp-cb-form input{padding:13px 14px;font-size:16px;font-family:inherit;border:1px solid var(--lp-line);border-radius:8px;color:var(--lp-ink)}
+.lp-cb-form button{padding:13px 18px;font-size:15px;font-weight:700;font-family:inherit;background:var(--pink,#E84080);color:#fff;border:none;border-radius:8px;cursor:pointer}
+.lp-cb-form button:disabled{background:#999}
+.lp-cb-note{font-size:12.5px;margin-top:8px;opacity:.8}
+.lp-cb-done{font-weight:700;padding:12px;border-radius:8px;background:rgba(46,125,50,.35)}
+.lp-hp{position:absolute;left:-9999px;top:-9999px}
+
+/* 比較表・台帳・小さな表 */
+.lp-ledger-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px -20px;padding:0 20px}
+.lp-compare,.lp-ledger,.lp-mini{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6;background:#fff}
+.lp-compare{min-width:560px}
+.lp-compare th,.lp-compare td{border-bottom:1px solid var(--lp-line);padding:12px 10px;vertical-align:top;text-align:left}
+.lp-compare thead th{background:var(--navy,#1C3B8C);color:#fff;font-size:15px}
+.lp-compare thead th small,.lp-compare tbody th small{display:block;font-size:11.5px;font-weight:500;opacity:.85}
+.lp-compare tbody th{width:24%;color:var(--navy-d,#0F2660);background:var(--lp-warm);font-size:14px}
+.lp-ledger{min-width:620px}
+.lp-ledger th{background:var(--lp-warm);color:var(--navy-d,#0F2660);font-size:13px;padding:10px 8px;text-align:left;border-bottom:2px solid var(--navy,#1C3B8C);white-space:nowrap}
+.lp-ledger td{padding:10px 8px;border-bottom:1px solid var(--lp-line);vertical-align:top}
+.lp-ledger td.num,.lp-mini td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lp-mini th{font-size:12.5px;color:var(--lp-muted);text-align:left;padding:6px 6px;border-bottom:1px solid var(--lp-line)}
+.lp-mini td{padding:7px 6px;border-bottom:1px dashed var(--lp-line)}
+.lp-ref{display:inline-block;margin-left:6px;font-size:11.5px;color:var(--pink,#E84080);font-weight:700}
+
+/* 成約事例カード（同じ型を機械的に並べないよう、1件目は大きく・2列は控えめに） */
+.lp-cases{display:grid;gap:16px;margin-top:18px}
+.lp-case{background:#fff;border:1px solid var(--lp-line);border-radius:12px;padding:18px 18px 14px;scroll-margin-top:80px}
+.lp-case.is-big{border:2px solid var(--navy,#1C3B8C);padding:22px}
+.lp-case-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px;border-bottom:1px dashed var(--lp-line);padding-bottom:10px}
+.lp-case-place{font-weight:700;color:var(--navy-d,#0F2660)}
+.lp-case-place span{margin-left:8px;font-size:12.5px;font-weight:700;color:var(--lp-muted)}
+.lp-case-price{font-family:var(--disp,'DM Serif Display',serif);font-size:26px;line-height:1.1;color:var(--navy,#1C3B8C)}
+.lp-case.is-big .lp-case-price{font-size:34px}
+.lp-case-price small{font-family:var(--sans,'Noto Sans JP',sans-serif);font-size:12px;color:var(--lp-muted);margin-right:6px}
+.lp-case-title{font-weight:700;margin-top:10px;color:var(--pink,#E84080)}
+.lp-case-specs{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 4px;font-size:13.5px}
+.lp-case-specs div{display:flex;gap:6px}
+.lp-case-specs dt{color:var(--lp-muted)}
+.lp-case-reason{margin-top:10px;background:var(--lp-warm);border-left:4px solid var(--pink,#E84080);padding:10px 12px;border-radius:0 8px 8px 0;font-size:15px}
+.lp-case-reason b{display:block;font-size:12px;letter-spacing:.08em;color:var(--pink,#E84080)}
+.lp-case-tags{margin-top:8px;font-size:12.5px;color:var(--lp-muted)}
+.lp-case-tags span+span::before{content:"・"}
+
+/* 件数バッジ（クリックで代表事例へ） */
+.lp-badges{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+.lp-badge{display:flex;align-items:baseline;gap:4px;text-decoration:none;background:#fff;border:1px solid var(--navy,#1C3B8C);border-radius:10px;padding:8px 12px;color:var(--navy-d,#0F2660)!important;font-size:13px;font-weight:700}
+.lp-badge span{margin-right:4px}
+.lp-badge b{font-family:var(--disp,'DM Serif Display',serif);font-size:24px;line-height:1;color:var(--pink,#E84080)}
+.lp-badge.is-plain{border-color:transparent;background:transparent;padding-left:4px;padding-right:4px}
+.lp-tag-group{margin-top:8px}
+
+/* 類型 */
+.lp-types{display:grid;gap:14px}
+.lp-type{border-top:3px solid var(--navy,#1C3B8C);padding:12px 2px 4px}
+.lp-type-h{font-weight:700;color:var(--navy-d,#0F2660);font-size:16.5px}
+.lp-type p:not(.lp-type-h){font-size:14.5px;color:var(--lp-muted)}
+.lp-type a{font-size:14px;font-weight:700}
+
+/* 向くケース */
+.lp-fit{list-style:none;counter-reset:fit;margin:0;padding:0}
+.lp-fit li{counter-increment:fit;display:flex;flex-direction:column;gap:6px;padding:16px 0 16px 44px;border-bottom:1px solid var(--lp-line);position:relative}
+.lp-fit li::before{content:counter(fit);position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy,#1C3B8C);color:#fff;font-weight:700;text-align:center;line-height:30px;font-size:14px}
+.lp-fit-h{font-weight:700;color:var(--navy-d,#0F2660)}
+.lp-fit p:not(.lp-fit-h){font-size:14.5px;color:var(--lp-muted)}
+.lp-fit-n{align-self:flex-start;font-size:13.5px;font-weight:700;color:var(--pink,#E84080)!important}
+.lp-fit-n b{font-size:18px}
+
+/* チェックリスト */
+.lp-checks{list-style:none;padding:0;margin:14px 0}
+.lp-checks li{position:relative;padding:12px 0 12px 32px;border-bottom:1px dashed var(--lp-line)}
+.lp-checks li::before{content:"";position:absolute;left:4px;top:20px;width:14px;height:8px;border-left:3px solid var(--pink,#E84080);border-bottom:3px solid var(--pink,#E84080);transform:rotate(-45deg)}
+.lp-checks b{display:block;color:var(--navy-d,#0F2660)}
+
+/* 手順 */
+.lp-steps{list-style:none;padding:0;margin:14px 0;counter-reset:st}
+.lp-steps li{counter-increment:st;position:relative;padding:10px 0 14px 48px;border-left:2px solid var(--lp-line);margin-left:16px}
+.lp-steps li::before{content:counter(st);position:absolute;left:-17px;top:6px;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--navy,#1C3B8C);color:var(--navy,#1C3B8C);text-align:center;line-height:28px;font-weight:700;font-size:14px}
+.lp-steps li b{display:block;color:var(--navy-d,#0F2660)}
+.lp-steps li span{display:block;font-size:14.5px;color:var(--lp-muted)}
+.lp-steps li.is-hot{border-left-color:var(--pink,#E84080)}
+.lp-steps li.is-hot::before{background:var(--pink,#E84080);border-color:var(--pink,#E84080);color:#fff}
+.lp-steps li.is-hot span{color:var(--pink,#E84080);font-weight:700}
+
+/* 事実の箱 */
+.lp-facts{display:grid;gap:14px;margin-top:20px}
+.lp-facts>div{background:var(--lp-warm);border-radius:10px;padding:16px}
+.lp-facts-h{font-weight:700;color:var(--navy-d,#0F2660);margin-bottom:4px}
+.lp-facts p:not(.lp-facts-h){font-size:14.5px}
+
+/* 時系列（定義リスト） */
+.lp-timeline{margin:10px 0}
+.lp-timeline>div{display:grid;grid-template-columns:1fr;gap:2px;padding:14px 0;border-bottom:1px solid var(--lp-line)}
+.lp-timeline dt{font-weight:700;color:var(--pink,#E84080);font-size:14px;letter-spacing:.06em}
+.lp-timeline dd{margin:0;font-size:15px}
+
+/* 期限の強調 */
+.lp-limit{border:2px solid var(--pink,#E84080);border-radius:12px;padding:18px;background:#fff;text-align:center;margin:18px 0}
+.lp-limit-h{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--pink,#E84080)}
+.lp-limit-v{font-family:var(--serif,'Noto Serif JP',serif);font-size:20px;font-weight:700;color:var(--navy-d,#0F2660);line-height:1.6}
+.lp-limit-v em{font-style:normal;color:var(--pink,#E84080)}
+.lp-limit-s{font-size:13.5px;color:var(--lp-muted)}
+
+/* 数字の一行 */
+.lp-stat-line{margin:14px 0;padding:14px 16px;background:var(--navy,#1C3B8C);color:#fff;border-radius:10px}
+.lp-stat-line b{font-family:var(--disp,'DM Serif Display',serif);font-size:28px;color:#fff}
+
+/* 街 */
+.lp-town{margin:0 0 10px;padding-left:1.2em}
+.lp-town li{margin:6px 0}
+
+/* 地区相場ウィジェット */
+.lp-dist{background:#fff;border:1px solid var(--lp-line);border-radius:12px;padding:16px;margin-top:14px}
+.lp-dist-pick{display:grid;gap:10px}
+.lp-dist-pick label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--navy-d,#0F2660);position:relative}
+.lp-dist-pick select,.lp-dist-pick input{font-size:16px;font-family:inherit;padding:12px;border:1px solid var(--lp-line);border-radius:8px;background:#fff;color:var(--lp-ink);width:100%}
+.lp-dist-pick em{position:absolute;right:12px;bottom:12px;font-style:normal;color:var(--lp-muted)}
+.lp-dist-out{margin-top:14px}
+.lp-dist-cap{font-size:13px;color:var(--lp-muted);margin-bottom:4px}
+.lp-dist-title{font-weight:700;color:var(--navy-d,#0F2660);font-size:17px;margin-bottom:8px}
+.lp-dist-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lp-dist-nums div{background:var(--lp-warm);border-radius:8px;padding:10px}
+.lp-dist-nums span{display:block;font-size:12px;color:var(--lp-muted)}
+.lp-dist-nums b{font-size:17px;color:var(--navy,#1C3B8C)}
+.lp-dist-est{margin-top:12px;padding:12px;border-left:4px solid var(--pink,#E84080);background:#fff7fa;font-size:15px}
+.lp-dist-warn{margin-top:8px;font-size:13px;color:var(--pink,#E84080);font-weight:700}
+.lp-dist-go{margin-top:14px}
+
+/* 取引事例 */
+.lp-ac-pick{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--navy-d,#0F2660);margin-bottom:10px;max-width:320px}
+.lp-ac-pick select{font-size:16px;font-family:inherit;padding:10px;border:1px solid var(--lp-line);border-radius:8px}
+
+/* 相場と成約の並置 */
+.lp-vs{display:grid;gap:16px;margin-top:16px}
+.lp-vs-row{background:#fff;border:1px solid var(--lp-line);border-radius:12px;padding:16px}
+.lp-vs-place{font-weight:700;color:var(--navy-d,#0F2660)}
+.lp-vs-place span{display:block;font-size:13px;font-weight:500;color:var(--lp-muted)}
+.lp-vs-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.lp-vs-cols>div{border-radius:8px;padding:10px;background:var(--lp-warm)}
+.lp-vs-cols span{display:block;font-size:12px;color:var(--lp-muted)}
+.lp-vs-cols b{display:block;font-family:var(--disp,'DM Serif Display',serif);font-size:24px;color:var(--lp-muted);line-height:1.3}
+.lp-vs-cols small{display:block;font-size:12px;color:var(--lp-muted);line-height:1.5}
+.lp-vs-cols .is-real{background:#fff7fa;border:1px solid var(--pink,#E84080)}
+.lp-vs-cols .is-real b{color:var(--pink,#E84080)}
+
+/* 記事末 → LP（cms.css 側にも同名定義あり） */
+
+@media (min-width:760px){
+  .lp-sec{padding:84px 0 56px}
+  .lp-h1,.lp-fv .lp-h1{font-size:46px}
+  .lp-h2{font-size:30px}
+  .lp-cta-btns{flex-direction:row}
+  .lp-cta-btns .lp-btn{flex:1}
+  .lp-sec-navy .lp-cta-btns{max-width:720px;margin:0 auto}
+  .lp-cases-2{grid-template-columns:1fr 1fr}
+  .lp-types{grid-template-columns:1fr 1fr 1fr;gap:22px}
+  .lp-facts{grid-template-columns:1fr 1fr}
+  .lp-fit li{flex-direction:row;justify-content:space-between;align-items:center}
+  .lp-fit li>div{max-width:72%}
+  .lp-timeline>div{grid-template-columns:160px 1fr;gap:18px}
+  .lp-dist-pick{grid-template-columns:repeat(3,1fr)}
+  .lp-dist-nums{grid-template-columns:repeat(4,1fr)}
+  .lp-cb-form{flex-direction:row}
+  .lp-cb-form input{flex:1}
+  .lp-ledger-wrap{margin:8px 0;padding:0}
+}

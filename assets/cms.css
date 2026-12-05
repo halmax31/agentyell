@@ -125,3 +125,9 @@
 .rs-voice{padding:10px 12px;background:#fdf3f7;border-radius:10px;font-size:13.5px;line-height:1.8}
 .rs-voice span{color:#666}
 @media(max-width:600px){.rs-hero{padding:52px 16px 44px}.rs-hero h1{font-size:30px}.rs-hero-sub{font-size:15px}.rs-stat{flex:1 1 40%;border-left:none}.rs-stat-num{font-size:26px}.rs-price-num{font-size:29px}}
+/* 記事末 → 集客用LP への本文リンク（build-cms.js postLpLink） */
+.cms-lp-link{display:block;margin:28px 0 8px;padding:16px 18px;border:2px solid var(--navy,#1C3B8C);border-radius:12px;text-decoration:none;color:var(--navy-d,#0F2660);background:#fff}
+.cms-lp-link span{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--pink,#E84080)}
+.cms-lp-link b{display:block;font-size:17px;line-height:1.6;margin:2px 0}
+.cms-lp-link small{display:block;font-size:13.5px;color:#5a5a6a}
+.cms-lp-link:hover{background:#F8F5F0}
