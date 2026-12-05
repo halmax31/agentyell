@@ -151,7 +151,14 @@ function sellListHtml(items) {
   const sold = items.filter((p) => p.status === '成約済');
   let h = '';
   if (active.length) h += `<div class="cms-grid">${active.map(propCard).join('\n')}</div>`;
-  else h += '<div class="cms-empty">現在公開中の物件はありません。随時更新します。</div>';
+  else h += `<div class="cms-empty">現在、公開中の物件はありません。</div>
+<div class="cms-cta">
+  <p style="margin-bottom:8px;font-weight:700">物件をお探しの方へ</p>
+  <p style="margin-bottom:8px">気になる条件の物件が出たら、まずはこちらからご相談ください。</p>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener">LINEで相談</a>
+  <a class="alt" href="tel:0727028043">072-702-8043</a>
+  <p style="margin-top:14px"><a href="/results/" style="background:none;color:var(--navy,#1C3B8C);padding:0;margin:0">成約実績を見る →</a>　<a href="/buyer/" style="background:none;color:var(--navy,#1C3B8C);padding:0;margin:0">買いたい方の相談について →</a></p>
+</div>`;
   if (sold.length) {
     h += `<h2 class="cms-h2">成約実績</h2><div class="cms-grid">${sold.map(propCard).join('\n')}</div>
 <p class="cms-note">成約済の物件です。現在は販売しておりません。成約価格は、売主様・買主様の同意が得られたものだけ掲載しています。</p>`;
@@ -316,7 +323,19 @@ function commentsSection(p, comments) {
 }
 
 
-function blogPost(p, posts, cats, comments) {
+// 記事末尾の証拠ブロック: その記事のエリアの成約実績(声の引用は resultCard 内に含む)を最大2件＋実績一覧・エリアページへの導線。
+// そのエリアの実績が無ければブロック自体を出さない
+function postEvidenceHtml(p, allResults, reviewsByCase, areas) {
+  if (!p.areaCity || !allResults || !allResults.length) return '';
+  const mine = allResults.filter((r) => r.city === p.areaCity).slice(0, 2);
+  if (!mine.length) return '';
+  const area = (areas || []).find((a) => a.city === p.areaCity);
+  return `<h2 class="cms-h2">${esc(p.areaCity)}の成約実績・お客様の声</h2>
+<div class="cms-grid">${mine.map((r) => resultCard(r, reviewsByCase)).join('\n')}</div>
+<p class="cms-note"><a href="/results/">成約実績一覧を見る →</a>${area ? `　<a href="/area/${esc(area.slug)}/">${esc(p.areaCity)}のエリア情報を見る →</a>` : ''}</p>`;
+}
+
+function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   const url = `/blog/${encodeURIComponent(p.id)}/`;
   const catLink = catOf(p) ? (() => { const c = cats.find((x) => x.name === catOf(p)); return c && c.count > 0 ? `<a href="/blog/c/${esc(c.slug)}/">${esc(catOf(p))}</a>` : esc(catOf(p)); })() : '';
   const rel = relatedPosts(p, posts);
@@ -335,6 +354,7 @@ function blogPost(p, posts, cats, comments) {
     <a href="/form/">無料でAI査定</a>
     <a class="alt" href="tel:0727028043">072-702-8043</a>
   </div>
+  ${postEvidenceHtml(p, allResults, reviewsByCase, areas)}
   ${commentsSection(p, comments)}
   ${rel.length ? `<h2 class="cms-h2">あわせて読みたい</h2><div class="cms-grid">${rel.map(postCard).join('\n')}</div>` : ''}
 </article>`;
@@ -348,7 +368,7 @@ function blogPost(p, posts, cats, comments) {
       datePublished: p.date, dateModified: p.updatedAt || p.date, mainEntityOfPage: SITE + url,
       ...(p.image ? { image: [p.image] } : {}), ...(catOf(p) ? { articleSection: catOf(p) } : {}), ...((p.tags || []).length ? { keywords: p.tags.join(',') } : {}),
       author: p.author ? { '@type': 'Person', name: p.author } : { '@type': 'Organization', name: ORG },
-      publisher: { '@type': 'Organization', name: ORG, logo: { '@type': 'ImageObject', url: SITE + '/assets/apple-touch-icon.png' } } },
+      publisher: { '@type': 'Organization', name: ORG, logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo.png' } } },
   ];
   // FAQのリッチリザルトは Google が2026年5月に廃止したため、FAQPage の自動付与は行わない(Q&A本文自体は読者向けに残る)。
   return page({ title: `${p.title}｜${ORG}`, desc: p.seoDescription, path: url, image: p.image, ld, main, type: 'article' });
@@ -364,7 +384,7 @@ function reviewHtml(r, dealByCase) {
   <p class="vc-text">${esc(r.text).replace(/\n/g, '<br>')}</p>
   <div class="vc-meta"><div class="vc-who">${esc(r.label)}${r.date ? `<span>${jpDate(r.date)} 投稿</span>` : ''}</div></div>
   ${r.reply ? `<div class="vc-reply"><b>AGEnt-YeLLより：</b>${esc(r.reply).replace(/\n/g, '<br>')}</div>` : ''}
-  ${deal ? `<div style="margin-top:10px;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px">成約事例：${esc(deal.city)}${esc(deal.town)}・${esc(deal.type)}・成約価格 <b>${Number(deal.priceMan || 0).toLocaleString('ja-JP')}万円</b></div>` : ''}
+  ${deal ? `<a href="/results/" style="display:block;margin-top:10px;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px;text-decoration:none;color:inherit">成約事例：${esc(deal.city)}${esc(deal.town)}・${esc(deal.type)}・成約価格 <b>${Number(deal.priceMan || 0).toLocaleString('ja-JP')}万円</b></a>` : ''}
 </article>`;
 }
 
@@ -522,6 +542,59 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
   try { resultsApi = (await getJson('results')).items; } catch (e) { log.push('成約実績の取得に失敗: ' + e.message); }
   try { reviews = (await getJson('reviews')).items; } catch (e) { log.push('口コミの取得に失敗(今のページを使用): ' + e.message); }
 
+  // 成約実績×お客様の声のリンク(案件番号でひも付け)。ブログ記事の証拠ブロックでも使うため、記事生成より前に構築する
+  const dealByCase = {}, reviewsByCase = {};
+  (resultsApi || []).forEach((r) => { if (r.caseNo) dealByCase[r.caseNo] = r; });
+  (reviews || []).forEach((r) => { if (r.caseId) reviewsByCase[r.caseId] = r; });
+  // 成約実績の手動シード(市別)。一覧ページとエリアページで共用する
+  let seedMap = {};
+  try { seedMap = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'data', 'results.json'), 'utf8')); } catch (e) { seedMap = {}; }
+  const seedCount = Object.values(seedMap).reduce((n, a) => n + (Array.isArray(a) ? a.length : 0), 0);
+  // 成約実績: 手動ファイル(results.json)を土台に、APIのHP公開分をマージする
+  let resultsMap = null, allResults = null;
+  if (resultsApi) {
+    resultsMap = JSON.parse(JSON.stringify(seedMap));
+    const slugOf = {};
+    areas.forEach((a) => { slugOf[a.city] = a.slug; });
+    const apiEntryOf = (r) => {
+      const typeDisp = String(r.type || '').replace(/[（(]土地と建物[）)]/, '');
+      const title = typeDisp + (r.town ? '（' + r.town + '）' : '') + (r.land ? ' / ' + r.land + '㎡' : '');
+      return { typeDisp, title, price: Number(r.priceMan || 0).toLocaleString('ja-JP') + '万円' };
+    };
+    resultsApi.forEach((r) => {
+      const slug = slugOf[r.city];
+      if (!slug) return;
+      const { title, price } = apiEntryOf(r);
+      const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
+      const desc = r.note || (ym ? ym[1] + '年' + parseInt(ym[2], 10) + '月に成約しました。' : '成約しました。');
+      const entry = { title: title, desc: desc, price: price, caseNo: r.caseNo || '' };
+      resultsMap[slug] = resultsMap[slug] || [];
+      if (!resultsMap[slug].some((x) => x.price === entry.price && x.title === entry.title)) resultsMap[slug].push(entry);
+    });
+    log.push('成約実績(API) ' + resultsApi.length + '件');
+    // 成約実績一覧ページ用(エリア外の実績も含め全件。シードと重なるAPI分はAPI側を優先)
+    const cityOfSlug = {};
+    areas.forEach((a) => { cityOfSlug[a.slug] = a.city; });
+    allResults = resultsApi.map((r) => {
+      const { typeDisp } = apiEntryOf(r);
+      return { city: r.city || '', town: r.town || '', date: r.date || '', priceText: Number(r.priceMan || 0).toLocaleString('ja-JP') + '万円',
+        priceMan: Number(r.priceMan || 0), slug: slugOf[r.city] || '',
+        type: typeDisp, land: r.land, bldg: r.bldg, note: r.note || '', caseNo: r.caseNo || '', hitokoto: r.hitokoto || '', voice: null, image: '',
+        title: [r.city, r.town].filter(Boolean).join(' ') + (typeDisp ? 'の' + typeDisp : '') };
+    });
+    Object.keys(seedMap).forEach((slug) => {
+      (seedMap[slug] || []).forEach((s) => {
+        const dup = resultsApi.some((r) => slugOf[r.city] === slug && (() => { const e = apiEntryOf(r); return e.price === s.price && e.title === s.title; })());
+        if (dup) return;
+        allResults.push({ city: cityOfSlug[slug] || '', town: '', date: '', priceText: s.price || '',
+          priceMan: Number(String(s.price || '').replace(/[^\d]/g, '')) || 0, slug,
+          type: '', land: null, bldg: null,
+          note: s.desc || '', caseNo: s.caseNo || '', title: s.title || '', voice: s.voice || null, image: s.image || '' });
+      });
+    });
+    allResults.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  }
+
   if (props) {
     wr('sell/index.html', inject(rd('sell/index.html'), 'PROPERTIES', sellListHtml(props)));
     props.filter((p) => p.status !== '成約済').forEach((p) => wr(`sell/${p.id}/index.html`, propDetail(p)));
@@ -543,67 +616,17 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
       try { commentsByPost[p.id] = (await getJson('comments', '&post=' + encodeURIComponent(p.id))).items; }
       catch (e) { commentsByPost[p.id] = []; log.push('コメント取得に失敗(' + p.id + '): ' + e.message); }
     }
-    posts.forEach((p) => wr(`blog/${p.id}/index.html`, blogPost(p, posts, cats, commentsByPost[p.id])));
+    posts.forEach((p) => wr(`blog/${p.id}/index.html`, blogPost(p, posts, cats, commentsByPost[p.id], allResults, reviewsByCase, areas)));
     log.push(`ブログ ${posts.length}件`);
   }
-  // 成約実績×お客様の声のリンク(案件番号でひも付け)
-  const dealByCase = {}, reviewsByCase = {};
-  (resultsApi || []).forEach((r) => { if (r.caseNo) dealByCase[r.caseNo] = r; });
-  (reviews || []).forEach((r) => { if (r.caseId) reviewsByCase[r.caseId] = r; });
   if (reviews) {
     wr('voice/index.html', inject(rd('voice/index.html'), 'REVIEWS', reviews.map((r) => reviewHtml(r, dealByCase)).join('\n')));
     log.push(`口コミ ${reviews.length}件`);
   }
-  // 成約実績の手動シード(市別)。一覧ページとエリアページで共用する
-  let seedMap = {};
-  try { seedMap = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'data', 'results.json'), 'utf8')); } catch (e) { seedMap = {}; }
-  const seedCount = Object.values(seedMap).reduce((n, a) => n + (Array.isArray(a) ? a.length : 0), 0);
   if (props || posts) updateSitemap(props || [], posts || [], cats, areas, !!((resultsApi && resultsApi.length) || seedCount));
   try { require('./bake-district').bakeAll(OUT).forEach((m) => log.push(m)); } catch (e) { log.push('地区データの焼き込みをスキップ: ' + e.message); }
   try { require('./bake-ig').bakeAll(OUT).forEach((m) => log.push(m)); } catch (e) { log.push('IG焼き込みをスキップ: ' + e.message); }
-  // 成約実績: 手動ファイル(results.json)を土台に、APIのHP公開分をマージする
-  let resultsMap = null;
   if (resultsApi) {
-    resultsMap = JSON.parse(JSON.stringify(seedMap));
-    const slugOf = {};
-    areas.forEach((a) => { slugOf[a.city] = a.slug; });
-    const apiEntryOf = (r) => {
-      const typeDisp = String(r.type || '').replace(/[（(]土地と建物[）)]/, '');
-      const title = typeDisp + (r.town ? '（' + r.town + '）' : '') + (r.land ? ' / ' + r.land + '㎡' : '');
-      return { typeDisp, title, price: Number(r.priceMan || 0).toLocaleString('ja-JP') + '万円' };
-    };
-    resultsApi.forEach((r) => {
-      const slug = slugOf[r.city];
-      if (!slug) return;
-      const { title, price } = apiEntryOf(r);
-      const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
-      const desc = r.note || (ym ? ym[1] + '年' + parseInt(ym[2], 10) + '月に成約しました。' : '成約しました。');
-      const entry = { title: title, desc: desc, price: price, caseNo: r.caseNo || '' };
-      resultsMap[slug] = resultsMap[slug] || [];
-      if (!resultsMap[slug].some((x) => x.price === entry.price && x.title === entry.title)) resultsMap[slug].push(entry);
-    });
-    log.push('成約実績(API) ' + resultsApi.length + '件');
-    // 成約実績一覧ページ(エリア外の実績も含め全件。シードと重なるAPI分はAPI側を優先)
-    const cityOfSlug = {};
-    areas.forEach((a) => { cityOfSlug[a.slug] = a.city; });
-    const allResults = resultsApi.map((r) => {
-      const { typeDisp } = apiEntryOf(r);
-      return { city: r.city || '', town: r.town || '', date: r.date || '', priceText: Number(r.priceMan || 0).toLocaleString('ja-JP') + '万円',
-        priceMan: Number(r.priceMan || 0), slug: slugOf[r.city] || '',
-        type: typeDisp, land: r.land, bldg: r.bldg, note: r.note || '', caseNo: r.caseNo || '', hitokoto: r.hitokoto || '', voice: null, image: '',
-        title: [r.city, r.town].filter(Boolean).join(' ') + (typeDisp ? 'の' + typeDisp : '') };
-    });
-    Object.keys(seedMap).forEach((slug) => {
-      (seedMap[slug] || []).forEach((s) => {
-        const dup = resultsApi.some((r) => slugOf[r.city] === slug && (() => { const e = apiEntryOf(r); return e.price === s.price && e.title === s.title; })());
-        if (dup) return;
-        allResults.push({ city: cityOfSlug[slug] || '', town: '', date: '', priceText: s.price || '',
-          priceMan: Number(String(s.price || '').replace(/[^\d]/g, '')) || 0, slug,
-          type: '', land: null, bldg: null,
-          note: s.desc || '', caseNo: s.caseNo || '', title: s.title || '', voice: s.voice || null, image: s.image || '' });
-      });
-    });
-    allResults.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
     wr('results/index.html', resultsPage(allResults, reviewsByCase));
     log.push('成約実績一覧 ' + allResults.length + '件');
     // トップページのヒーロー直下に実績ストリップを差し込む（マーカーが無い旧ファイルでは失敗するので握りつぶす）
@@ -613,6 +636,14 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
       log.push('トップ実績ストリップ ' + (strip ? allResults.length + '件から生成' : 'なし（実績0件）'));
     } catch (e) { log.push('トップ実績ストリップをスキップ: ' + e.message); }
   }
-  try { require('./bake-town').bakeAll(OUT, areas, resultsMap, reviewsByCase).forEach((m) => log.push(m)); } catch (e) { log.push('街セクションの焼き込みをスキップ: ' + e.message); }
+  // 地域の取引事例(国土交通省「不動産取引価格情報」から「訳あり」事例。他社含む)をエリアごとに取得
+  const casesMap = {};
+  for (const a of areas) {
+    try { casesMap[a.slug] = (await getJson('areaCases', '&city=' + encodeURIComponent(a.city))).items || []; }
+    catch (e) { casesMap[a.slug] = []; log.push('取引事例の取得に失敗(' + a.city + '): ' + e.message); }
+  }
+  const casesTotal = Object.values(casesMap).reduce((n, arr) => n + arr.length, 0);
+  if (casesTotal) log.push('地域の取引事例 ' + casesTotal + '件');
+  try { require('./bake-town').bakeAll(OUT, areas, resultsMap, reviewsByCase, casesMap).forEach((m) => log.push(m)); } catch (e) { log.push('街セクションの焼き込みをスキップ: ' + e.message); }
   console.log('[build-cms] ' + (log.join(' / ') || '変更なし') + '  → ' + path.relative(process.cwd(), OUT || '.'));
 })().catch((e) => { console.error('[build-cms] エラー(サイトの公開は続行):', e); process.exit(0); });
