@@ -348,7 +348,7 @@ function blogPost(p, posts, cats, comments) {
       datePublished: p.date, dateModified: p.updatedAt || p.date, mainEntityOfPage: SITE + url,
       ...(p.image ? { image: [p.image] } : {}), ...(catOf(p) ? { articleSection: catOf(p) } : {}), ...((p.tags || []).length ? { keywords: p.tags.join(',') } : {}),
       author: p.author ? { '@type': 'Person', name: p.author } : { '@type': 'Organization', name: ORG },
-      publisher: { '@type': 'Organization', name: ORG, logo: { '@type': 'ImageObject', url: SITE + '/assets/apple-touch-icon.png' } } },
+      publisher: { '@type': 'Organization', name: ORG, logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo.png' } } },
   ];
   // FAQのリッチリザルトは Google が2026年5月に廃止したため、FAQPage の自動付与は行わない(Q&A本文自体は読者向けに残る)。
   return page({ title: `${p.title}｜${ORG}`, desc: p.seoDescription, path: url, image: p.image, ld, main, type: 'article' });
@@ -613,6 +613,14 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
       log.push('トップ実績ストリップ ' + (strip ? allResults.length + '件から生成' : 'なし（実績0件）'));
     } catch (e) { log.push('トップ実績ストリップをスキップ: ' + e.message); }
   }
-  try { require('./bake-town').bakeAll(OUT, areas, resultsMap, reviewsByCase).forEach((m) => log.push(m)); } catch (e) { log.push('街セクションの焼き込みをスキップ: ' + e.message); }
+  // 地域の取引事例(国土交通省「不動産取引価格情報」から「訳あり」事例。他社含む)をエリアごとに取得
+  const casesMap = {};
+  for (const a of areas) {
+    try { casesMap[a.slug] = (await getJson('areaCases', '&city=' + encodeURIComponent(a.city))).items || []; }
+    catch (e) { casesMap[a.slug] = []; log.push('取引事例の取得に失敗(' + a.city + '): ' + e.message); }
+  }
+  const casesTotal = Object.values(casesMap).reduce((n, arr) => n + arr.length, 0);
+  if (casesTotal) log.push('地域の取引事例 ' + casesTotal + '件');
+  try { require('./bake-town').bakeAll(OUT, areas, resultsMap, reviewsByCase, casesMap).forEach((m) => log.push(m)); } catch (e) { log.push('街セクションの焼き込みをスキップ: ' + e.message); }
   console.log('[build-cms] ' + (log.join(' / ') || '変更なし') + '  → ' + path.relative(process.cwd(), OUT || '.'));
 })().catch((e) => { console.error('[build-cms] エラー(サイトの公開は続行):', e); process.exit(0); });
