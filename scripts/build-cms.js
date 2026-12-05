@@ -391,11 +391,13 @@ function resultCard(r, reviewsByCase) {
   const voice = v ? `<div class="rs-voice">お客様の声（${esc(stars(v.rating))}）：「${esc(String(v.text || '').slice(0, 90))}」<span> ― ${esc(v.label || '')}</span><br><a href="/voice/">お客様の声を見る →</a></div>` : '';
   const tags = resultTags(r.note);
   const tagsHtml = tags.length ? `<div class="rs-tags">${tags.map((t) => `<span class="rs-tag">${esc(t)}</span>`).join('')}</div>` : '';
+  const hitokoto = r.hitokoto ? `<p class="rs-hitokoto">「${esc(r.hitokoto)}」</p>` : '';
   return `<article class="cms-card rs-card">
   <div class="cms-card-body">
     <div class="rs-badges"><span class="cms-badge sold">成約済</span>${r.type ? `<span class="rs-badge">${esc(r.type)}</span>` : ''}${ymText ? `<span class="rs-badge">${ymText}成約</span>` : ''}</div>
     ${tagsHtml}
     <h3>${esc(r.title || place)}</h3>
+    ${hitokoto}
     <div class="rs-price"><span class="rs-price-label">成約価格</span>${priceHtml}</div>
     <ul class="cms-specs">${specs}</ul>
     ${r.note ? `<div class="rs-point"><b>ポイント</b>${esc(r.note)}</div>` : ''}
@@ -546,7 +548,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
       const { typeDisp } = apiEntryOf(r);
       return { city: r.city || '', town: r.town || '', date: r.date || '', priceText: Number(r.priceMan || 0).toLocaleString('ja-JP') + '万円',
         priceMan: Number(r.priceMan || 0), slug: slugOf[r.city] || '',
-        type: typeDisp, land: r.land, bldg: r.bldg, note: r.note || '', caseNo: r.caseNo || '', voice: null, image: '',
+        type: typeDisp, land: r.land, bldg: r.bldg, note: r.note || '', caseNo: r.caseNo || '', hitokoto: r.hitokoto || '', voice: null, image: '',
         title: [r.city, r.town].filter(Boolean).join(' ') + (typeDisp ? 'の' + typeDisp : '') };
     });
     Object.keys(seedMap).forEach((slug) => {
