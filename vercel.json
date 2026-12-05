@@ -54,6 +54,11 @@
       "permanent": true
     },
     {
+      "source": "/pg-akiya/",
+      "destination": "/akiya",
+      "permanent": true
+    },
+    {
       "source": "/pg-akiya/:path*",
       "destination": "/akiya",
       "permanent": true
