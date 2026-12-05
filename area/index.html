@@ -527,6 +527,8 @@
 <link rel="stylesheet" href="/assets/impact.css">
 <link rel="stylesheet" href="/assets/megamenu.css">
 <script src="/assets/megamenu.js" defer></script>
+<link rel="stylesheet" href="/assets/geo-area.css">
+<script src="/assets/geo-area.js" defer></script>
 </head>
 <body data-section="area-top">
     <!-- Header -->
@@ -588,6 +590,16 @@
     <main data-track="area-content">
         <h1>対応エリア一覧</h1>
         <p class="subtitle">兵庫県・大阪府・京都府の不動産売却に幅広く対応しています。</p>
+        <div class="geo-area" data-geo-area>
+      <div class="geo-card">
+        <p class="geo-title">現在地から地区相場を見る</p>
+        <p class="geo-desc">いま居る場所の地区相場を、その場で表示します。対応10エリア内なら地区単位の相場がすぐ出ます。</p>
+        <button type="button" class="geo-btn" data-geo-btn>現在地の相場を見る</button>
+        <p class="geo-note">位置情報は地区名への変換（国土地理院のAPI）にのみ使い、保存はしません。許可しない場合は、このページの一覧・検索から選べます。</p>
+        <div class="geo-result" data-geo-result hidden></div>
+      </div>
+    </div>
+    
         
         <!-- Areas Grid -->
         <section class="areas-grid" data-section="area-cards">

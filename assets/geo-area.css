@@ -1,0 +1,19 @@
+/* 現在地から地区相場（geo-area） */
+.geo-area{margin-top:20px}
+.geo-card{background:#fff;border:1.5px solid var(--border,#e3ddd2);border-radius:16px;padding:20px 22px;max-width:760px}
+.geo-title{font-weight:900;font-size:17px;color:var(--navy-d,#12284b);margin:0 0 6px}
+.geo-desc{font-size:14px;line-height:1.8;color:var(--muted,#5c6672);margin:0 0 14px}
+.geo-btn{display:inline-block;background:var(--pink,#e5447a);color:#fff;font-weight:800;font-size:15.5px;border:none;border-radius:99px;padding:13px 28px;cursor:pointer;font-family:inherit}
+.geo-btn[disabled]{opacity:.55;cursor:wait}
+.geo-note{font-size:12px;color:var(--muted,#5c6672);margin:10px 0 0;line-height:1.7}
+.geo-result{margin-top:16px;border-top:1px dashed var(--border,#e3ddd2);padding-top:14px}
+.geo-badge{display:inline-block;background:#e8f6ee;color:#157347;font-weight:800;font-size:13.5px;border:1.5px solid #157347;border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.geo-place{font-size:19px;font-weight:900;color:var(--navy-d,#12284b);margin:0 0 8px}
+.geo-stats{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 12px}
+.geo-stats div{font-size:13px;color:var(--muted,#5c6672)}
+.geo-stats b{display:block;font-size:17px;color:var(--navy-d,#12284b);font-weight:900}
+.geo-links{display:flex;gap:10px;flex-wrap:wrap}
+.geo-links a{display:inline-block;border:1.5px solid var(--navy,#1d3a5f);color:var(--navy,#1d3a5f);font-weight:700;font-size:14px;border-radius:99px;padding:9px 18px;text-decoration:none}
+.geo-links a.geo-cta{background:var(--navy,#1d3a5f);color:#fff}
+.geo-msg{font-size:14.5px;line-height:1.8;color:var(--navy-d,#12284b);margin:0 0 10px}
+.geo-top3{margin:0 0 12px;padding-left:18px;font-size:14px;line-height:1.9;color:var(--navy-d,#12284b)}
