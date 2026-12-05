@@ -128,6 +128,7 @@ input, select{
   outline:none; transition:border-color .15s; -webkit-appearance:none; 
 }
 input:focus, select:focus{ border-color:var(--navy); box-shadow:0 0 0 3px rgba(28,59,140,.07); }
+input.miss, select.miss{ border:2px solid var(--pink); background:#FFF7FA; }
 /* チェックボックス・ラジオは全幅指定の対象外(長方形になるのを防ぐ) */
 input[type=checkbox], input[type=radio]{ width:18px; height:18px; flex:none; padding:0; margin:2px 0 0; -webkit-appearance:auto; appearance:auto; accent-color:var(--navy); }
 
@@ -616,7 +617,46 @@ window.addEventListener('load',function(){
     banner.innerHTML = estHTML;
     document.getElementById('form-section').insertBefore(banner, document.getElementById('form-section').firstChild);
   }
-  
+
+  // ◆ 再査定の引き継ぎ（受付メールのボタンから。入力済みを引き継ぎ、不足分だけ目立たせる）
+  if(params.get('refill')==='1'){
+    var setV=function(id,v){ if(v) document.getElementById(id).value=v; };
+    setV('f-name', params.get('name'));
+    setV('f-email', params.get('email'));
+    setV('f-tel', params.get('tel'));
+    setV('f-addr', params.get('addr'));
+    setV('f-city', params.get('city'));
+    setV('f-type', params.get('type'));
+    setV('f-struct', params.get('struct'));
+    setV('f-cond', params.get('cond'));
+    if(params.get('land')){ document.getElementById('f-land').value=params.get('land'); document.getElementById('f-land-unit').value='m2'; }
+    if(params.get('bldg')){ document.getElementById('f-bldg').value=params.get('bldg'); document.getElementById('f-bldg-unit').value='m2'; }
+    var ageY=parseInt(params.get('age')||'',10);
+    if(!isNaN(ageY)&&ageY>0){
+      document.getElementById('f-age-era').value='w';
+      var yIn=document.getElementById('f-age-year');
+      yIn.style.display='';
+      yIn.placeholder='西暦（例：1985）';
+      yIn.value=new Date().getFullYear()-ageY;
+    }
+    var miss=[];
+    var checkM=function(id,label){ var el=document.getElementById(id); if(el&&!el.value){ el.classList.add('miss'); miss.push({el:el,label:label}); } };
+    checkM('f-city','住所');
+    checkM('f-land','土地面積');
+    checkM('f-bldg','建物面積');
+    if(!document.getElementById('f-age-era').value){ document.getElementById('f-age-era').classList.add('miss'); miss.push({el:document.getElementById('f-age-era'),label:'築年数'}); }
+    checkM('f-email','メールアドレス');
+    var rb=document.createElement('div');
+    rb.style.cssText='background:#FFF4F7;border:1.5px solid #E84080;border-radius:8px;padding:12px 14px;font-size:13.5px;color:#333;margin-bottom:12px;line-height:1.7';
+    rb.innerHTML='前回の入力を引き継いでいます。'+(miss.length?('あとは <b>'+miss.map(function(m){return m.label;}).join('・')+'</b> を入力してください。ピンクの枠が不足分です。'):'不足分はすべて入力済みです。そのまま送信してください。');
+    var fsec=document.getElementById('form-section');
+    fsec.insertBefore(rb, fsec.firstChild);
+    if(miss.length){
+      var firstMiss=miss[0].el;
+      setTimeout(function(){ try{ firstMiss.focus({preventScroll:true}); }catch(e){} firstMiss.scrollIntoView({block:'center',behavior:'smooth'}); },400);
+    }
+  }
+
   updatePrec();
 });
 
