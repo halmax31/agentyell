@@ -148,6 +148,16 @@ const kicker = (t) => `<p class="lp-kicker">${t}</p>`;
 // 物件そのものではないので、慣例どおり「イメージ写真」のキャプションを付ける
 const lpFig = (src, alt, hero) => `<figure class="lp-fig${hero ? ' lp-fig-hero' : ''}"><img src="${src}" alt="${esc(alt)}"${hero ? '' : ' loading="lazy"'}><figcaption>イメージ写真</figcaption></figure>`;
 
+// FVの数字バンド：すべて実データの自動計算。0件の項目は出さない（推測で埋めない原則どおり）。
+// 数字は最終値をHTMLに書き、assets/lp.js が表示時にカウントアップさせる（JSなしでも数字は読める）
+function statBand(items) {
+  const list = (items || []).filter((x) => x && Number(x.n) > 0);
+  if (!list.length) return '';
+  return `<div class="lp-stats">${list.map((x) => `<div class="lp-stat"><b class="lp-stat-n"><span data-countup="${Number(x.n)}">${num(Number(x.n), 0)}</span><small>${esc(x.unit || '')}</small></b><span class="lp-stat-l">${esc(x.label)}</span></div>`).join('')}</div>`;
+}
+// 地区相場データの総地区数（全LP共通の実データ）
+const totalDistricts = (D) => Object.values(D.stats.cities).reduce((n, c) => n + c.districts.length, 0);
+
 // ---------- 成約実績の表示 ----------
 // 「売れた理由」= ひとこと（hitokoto）があればそれ、無ければ個別の事情（note）をそのまま（/results/ と同じ分岐）
 function reasonOf(r) {
@@ -284,6 +294,7 @@ function lpKaitori(D) {
   const R = D.results;
   const tc = D.tagCount;
   const cnt = (id) => (tc.find((t) => t.id === id) || { count: 0 }).count;
+  const wake = R.filter((r) => isWakeari(r)).length;
   const used = new Set();
   const ev = [
     ...pickCases(R, 'saikenchiku', [{ city: '尼崎市', priceMan: 280 }], 1, used),
@@ -298,8 +309,9 @@ function lpKaitori(D) {
     ['残置物が多い／遠方で通えない', null, '片付けや立ち会いの回数を減らしたい、早く手放したい場合。'],
   ];
   const main = `
-${sec('fv', 'lp-fv', `${kicker('空き家の買取を検討中の方へ')}
+${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker('空き家の買取を検討中の方へ')}
 <h1 class="lp-h1">空き家の買取、<br>仲介との違いは<br><em>“手残り”</em>で比べる</h1>
+${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: wake, unit: '件', label: 'うち訳あり条件の成約' }, { n: totalDistricts(D), unit: '地区', label: '地区相場データ' }])}
 <p class="lp-lead">「買取は安い」「仲介は時間がかかる」――どちらも半分だけ正解です。売却価格から手数料・片付け・修繕・待つ期間のコストを引いた<strong>最終的な手残り</strong>で並べると、選ぶべき方が見えてきます。</p>
 ${lpFig('/assets/img/akiya-old-wooden-house-1080.webp', '空き家になった古い木造住宅', true)}
 ${ctaBlock('fv', '買取の相談は、話した方が早く進みます。', [ctaLink('phone', 'fv', { primary: true, label: '電話で買取の相談をする' }), ctaLink('line', 'fv')])}
@@ -388,8 +400,10 @@ function lpZeikin(D) {
     ? `<p class="lp-stat-line">当社の戸建ての成約実績${withYear.length}件のうち、<b>${old.length}件</b>は1985年以前に建てられた家でした。</p>`
     : '';
   const main = `
-${sec('fv', 'lp-fv', `${kicker('空き家の固定資産税が気になる方へ')}
+${sec('fv', 'lp-fv lp-hero lp-hero-photo lp-hero-zeikin', `${kicker('空き家の固定資産税が気になる方へ')}
+<p class="lp-bignum" aria-hidden="true">6<em>倍</em></p>
 <h1 class="lp-h1">固定資産税が<br><em>“6倍”</em>になるのは、<br>どんな家か</h1>
+${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: old.length, unit: '件', label: '1985年以前の家の成約' }, { n: totalDistricts(D), unit: '地区', label: '地区相場データ' }])}
 <p class="lp-lead">空き家になった瞬間に6倍になるわけではありません。上がる条件と時期、上がる前にできることを、まず事実として整理します。ご自宅が対象になりそうかは、5つの質問で目安が分かります。</p>
 ${lpFig('/assets/img/akiya-overgrown.webp', '草木に覆われた空き家', true)}
 ${ctaBlock('fv', 'まず30秒で、ご自宅のリスクの目安を。', [ctaLink('checker', 'fv', { primary: true }), ctaLink('phone', 'fv', { label: '電話で聞いてみる' })])}
@@ -494,8 +508,9 @@ ${casesLedger(R.filter((r) => r.note || r.hitokoto).slice(0, 10))}`;
   const marketPick = [];
   Object.keys(D.casesMap || {}).forEach((s) => (D.casesMap[s] || []).forEach((x) => { if ((x.tags || []).some((t) => t === '接道難' || t === '狭小')) marketPick.push(Object.assign({ city: ((D.areas || []).find((a) => a.slug === s) || {}).city }, x)); }));
   const main = `
-${sec('fv', 'lp-fv lp-fv-urenai', `${kicker('他社で断られた方・長く売れていない方へ')}
+${sec('fv', 'lp-fv lp-fv-urenai lp-hero lp-hero-photo', `${kicker('他社で断られた方・長く売れていない方へ')}
 <h1 class="lp-h1"><em>“売れません”</em>と<br>言われた家こそ、<br>見せてください</h1>
+${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: wake, unit: '件', label: '訳あり条件の成約' }, { n: tc.length, unit: '種類', label: '条件の内訳' }])}
 <p class="lp-lead">最後にたどり着く相談先でありたい。当社の成約実績<b>${R.length}件</b>のうち<b>${wake}件</b>は、再建築不可・私道負担・相続した空き家など、売りにくい条件を抱えた家と土地でした（条件別の内訳は下の「証拠」で全件分を紹介しています）。</p>
 ${lpFig('/assets/img/area-residential-street-1080.webp', '住宅が並ぶ街並み', true)}
 ${ctaBlock('fv', '', [ctaLink('phone', 'fv', { primary: true, label: '断られた家のことを電話で相談する' }), ctaLink('assess', 'fv')])}
@@ -564,8 +579,9 @@ function lpSozoku(D) {
   const subTags = Array.from(new Set(sub.flatMap((r) => tagsOf(r).filter((t) => t.wakeari && t.id !== 'sozoku').map((t) => t.label)))).slice(0, 3);
   const subTitle = withYear.length ? '築40年を超える家でも売れた実績' : `${subTags.join('・') || '条件のある家'}でも売れた実績`;
   const main = `
-${sec('fv', 'lp-fv', `${kicker('親の家を相続した方へ')}
+${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker('親の家を相続した方へ')}
 <h1 class="lp-h1">相続した実家、<br><em>置いたまま</em>が<br>一番高くつく</h1>
+${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: sozoku.length, unit: '件', label: '相続と記録された成約' }, { n: totalDistricts(D), unit: '地区', label: '地区相場データ' }])}
 <p class="lp-lead">特例の期限・固定資産税・管理の手間。売るかどうかは、相場と条件を知ってから決められます。</p>
 ${lpFig('/assets/img/akiya-old-wooden-house.webp', '相続した実家の古い木造住宅', true)}
 ${ctaBlock('fv', '', [ctaLink('assess', 'fv', { primary: true, label: 'まず実家の価格を知る（無料AI査定）' }), ctaLink('phone', 'fv')])}
@@ -669,9 +685,10 @@ ${near.map((x) => `<tr><td>${esc(placeOf(x.r))}</td><td class="num">${man(x.r.ai
 </tbody></table></div>`
     : '';
   const main = `
-${sec('fv', 'lp-fv lp-fv-satei', `${kicker(`${cityKeys.length}市町・${totalDist.toLocaleString('ja-JP')}地区の取引データ`)}
+${sec('fv', 'lp-fv lp-fv-satei lp-hero lp-hero-data', `${kicker(`${cityKeys.length}市町・${totalDist.toLocaleString('ja-JP')}地区の取引データ`)}
 <h1 class="lp-h1">あなたの地区の相場、<br><em>実取引データ</em>で出ます</h1>
 <p class="lp-lead">売るかどうか決めていなくても大丈夫です。市と地区を選ぶだけで、その地区で実際に取引された価格の中央値と幅が分かります。</p>
+${statBand([{ n: cityKeys.length, unit: '市町', label: '対応エリア' }, { n: totalDist, unit: '地区', label: '実取引データ' }, { n: diffs.length, unit: '件', label: 'AI査定と成約価格の記録' }])}
 ${districtWidget(D, { city: 'kawanishi', withArea: true, position: 'fv', staticRows: 6 })}
 <p class="lp-sub-cta">${ctaLink('phone', 'fv', { label: '電話で相場を聞く' })}</p>
 ${next('相場は「点」ではなく「幅」で見てください', 'range')}`)}
@@ -756,8 +773,9 @@ ${next(hasCases ? `${esc(cfg.cityName)}で取引された、古い家・小さ�
 ${ctaBlock('middle', '', [ctaLink('phone', 'middle', { primary: true })])}
 ${next(hasCases ? `${esc(cfg.cityName)}で取引された、古い家・小さい土地` : 'ご相談の進め方', hasCases ? 'market' : 'safe')}`);
   const main = `
-${sec('fv', 'lp-fv', `${kicker(`${esc(cfg.cityName)}で家・土地を売りたい方へ`)}
+${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker(`${esc(cfg.cityName)}で家・土地を売りたい方へ`)}
 <h1 class="lp-h1">${esc(cfg.cityName)}の家、<br>いま売ると<em>いくらか</em></h1>
+${statBand([{ n: R.length, unit: '件', label: `${cfg.cityName}での成約実績` }, { n: dists.length, unit: '地区', label: '市内の地区相場' }, { n: cases.length, unit: '件', label: '地域の訳あり取引事例' }])}
 <p class="lp-lead">${R.length ? `${esc(cfg.cityName)}での当社の成約実績は<b>${R.length}件</b>。` : ''}${st ? `市内<b>${dists.length}地区</b>の実取引データから、地区ごとの相場をお見せします。` : ''}</p>
 ${lpFig(`/assets/img/area-${cfg.slug}.webp`, `${cfg.cityName}の街並み`, true)}
 ${ctaBlock('fv', '', [ctaLink('assess', 'fv', { primary: true, label: `${cfg.cityName}の家を無料でAI査定`, href: '/form/' }), ctaLink('phone', 'fv')])}
