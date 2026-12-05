@@ -391,6 +391,8 @@ function updateSitemap(props, posts, cats, areas) {
   try { posts = (await getJson('posts', '&full=1')).items.filter(safeId); } catch (e) { log.push('ブログの取得に失敗(今のページを使用): ' + e.message); }
   try { cats = (await getJson('categories')).items.filter((c) => /^[A-Za-z0-9-]+$/.test(c.slug)); } catch (e) { log.push('カテゴリの取得に失敗(分類ページなし): ' + e.message); }
   try { areas = (await getJson('areas')).items.filter((a) => /^[A-Za-z0-9-]+$/.test(a.slug)); } catch (e) { log.push('エリアの取得に失敗(エリアページなし): ' + e.message); }
+  let resultsApi = null;
+  try { resultsApi = (await getJson('results')).items; } catch (e) { log.push('成約実績の取得に失敗: ' + e.message); }
   try { reviews = (await getJson('reviews')).items; } catch (e) { log.push('口コミの取得に失敗(今のページを使用): ' + e.message); }
 
   if (props) {
@@ -424,6 +426,25 @@ function updateSitemap(props, posts, cats, areas) {
   if (props || posts) updateSitemap(props || [], posts || [], cats, areas);
   try { require('./bake-district').bakeAll(OUT).forEach((m) => log.push(m)); } catch (e) { log.push('地区データの焼き込みをスキップ: ' + e.message); }
   try { require('./bake-ig').bakeAll(OUT).forEach((m) => log.push(m)); } catch (e) { log.push('IG焼き込みをスキップ: ' + e.message); }
-  try { require('./bake-town').bakeAll(OUT, areas).forEach((m) => log.push(m)); } catch (e) { log.push('街セクションの焼き込みをスキップ: ' + e.message); }
+  // 成約実績: 手動ファイル(results.json)を土台に、APIのHP公開分をマージする
+  let resultsMap = null;
+  if (resultsApi) {
+    try { resultsMap = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'data', 'results.json'), 'utf8')); } catch (e) { resultsMap = {}; }
+    const slugOf = {};
+    areas.forEach((a) => { slugOf[a.city] = a.slug; });
+    resultsApi.forEach((r) => {
+      const slug = slugOf[r.city];
+      if (!slug) return;
+      const typeDisp = String(r.type || '').replace(/[（(]土地と建物[）)]/, '');
+      const title = typeDisp + (r.town ? '（' + r.town + '）' : '') + (r.land ? ' / ' + r.land + '㎡' : '');
+      const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
+      const desc = r.note || (ym ? ym[1] + '年' + parseInt(ym[2], 10) + '月に成約しました。' : '成約しました。');
+      const entry = { title: title, desc: desc, price: Number(r.priceMan || 0).toLocaleString('ja-JP') + '万円' };
+      resultsMap[slug] = resultsMap[slug] || [];
+      if (!resultsMap[slug].some((x) => x.price === entry.price && x.title === entry.title)) resultsMap[slug].push(entry);
+    });
+    log.push('成約実績(API) ' + resultsApi.length + '件');
+  }
+  try { require('./bake-town').bakeAll(OUT, areas, resultsMap).forEach((m) => log.push(m)); } catch (e) { log.push('街セクションの焼き込みをスキップ: ' + e.message); }
   console.log('[build-cms] ' + (log.join(' / ') || '変更なし') + '  → ' + path.relative(process.cwd(), OUT || '.'));
 })().catch((e) => { console.error('[build-cms] エラー(サイトの公開は続行):', e); process.exit(0); });

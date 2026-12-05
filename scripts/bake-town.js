@@ -70,12 +70,16 @@ function sectionHtml(item, results) {
   return parts.join('\n');
 }
 
-function bakeAll(outDir, areas) {
+function bakeAll(outDir, areas, resultsOverride) {
   const log = [];
   let resultsAll = {};
-  try {
-    resultsAll = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'data', 'results.json'), 'utf8'));
-  } catch (e) { /* 実績ファイルなし = 実績ブロックなし */ }
+  if (resultsOverride) {
+    resultsAll = resultsOverride;
+  } else {
+    try {
+      resultsAll = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'data', 'results.json'), 'utf8'));
+    } catch (e) { /* 実績ファイルなし = 実績ブロックなし */ }
+  }
   (areas || []).forEach((item) => {
     if (!/^[A-Za-z0-9-]+$/.test(item.slug || '')) return;
     const file = path.join(outDir, 'area', item.slug, 'index.html');
