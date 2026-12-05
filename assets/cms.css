@@ -79,3 +79,21 @@
 /* 静的コラム記事などの本文可読性(行長と本文サイズ) */
 .cms-wrap>p,.cms-wrap>h2,.cms-wrap>h3{max-width:760px}
 .cms-wrap>p{font-size:15.5px;line-height:1.95}
+
+/* コラムのコメント */
+.cms-comments{margin:40px 0}
+.cms-comment{border:1px solid #e5e0d8;border-radius:8px;padding:14px 16px;margin:12px 0;background:#fff}
+.cms-comment-head{margin:0 0 6px;font-size:14px}
+.cms-comment-head span{color:#8a8a96;font-size:12.5px;margin-left:6px}
+.cms-comment-body{margin:0;line-height:1.7}
+.cms-comment-reply{background:#F8F5F0;border-radius:6px;padding:10px 12px;margin-top:10px}
+.cms-comment-reply p{margin:0;line-height:1.7}
+.cms-comment-reply-label{font-weight:700;font-size:13px;color:var(--navy,#1C3B8C);margin-bottom:4px}
+.cms-comments-none{color:#5a5a6a}
+.cms-comment-form{background:#F8F5F0;border-radius:8px;padding:20px;margin-top:20px}
+.cms-comment-note{margin:0 0 12px;font-size:13.5px;color:#5a5a6a;line-height:1.6}
+.cms-comment-form label{display:block;font-weight:700;font-size:14px;margin:12px 0}
+.cms-comment-form input[type=text],.cms-comment-form textarea{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #cfc9bd;border-radius:6px;font-size:15px;font-weight:400;background:#fff;box-sizing:border-box}
+.cms-comment-btn{display:inline-block;padding:12px 28px;border:none;border-radius:6px;background:var(--pink,#E84080);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.cms-comment-done{color:#1C7A3D;font-weight:700;margin:12px 0 0}
+.cms-comment-err{color:#B3261E;font-weight:700;margin:12px 0 0}
