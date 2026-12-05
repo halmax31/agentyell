@@ -626,6 +626,7 @@ window.addEventListener('load',function(){
     setV('f-tel', params.get('tel'));
     setV('f-addr', params.get('addr'));
     setV('f-city', params.get('city'));
+    if(params.get('city')){ document.getElementById('city-f').style.display=''; document.getElementById('addr-f').style.display=''; }
     setV('f-type', params.get('type'));
     setV('f-struct', params.get('struct'));
     setV('f-cond', params.get('cond'));
