@@ -348,7 +348,7 @@ function blogPost(p, posts, cats, comments) {
       datePublished: p.date, dateModified: p.updatedAt || p.date, mainEntityOfPage: SITE + url,
       ...(p.image ? { image: [p.image] } : {}), ...(catOf(p) ? { articleSection: catOf(p) } : {}), ...((p.tags || []).length ? { keywords: p.tags.join(',') } : {}),
       author: p.author ? { '@type': 'Person', name: p.author } : { '@type': 'Organization', name: ORG },
-      publisher: { '@type': 'Organization', name: ORG, logo: { '@type': 'ImageObject', url: SITE + '/assets/apple-touch-icon.png' } } },
+      publisher: { '@type': 'Organization', name: ORG, logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo.png' } } },
   ];
   // FAQのリッチリザルトは Google が2026年5月に廃止したため、FAQPage の自動付与は行わない(Q&A本文自体は読者向けに残る)。
   return page({ title: `${p.title}｜${ORG}`, desc: p.seoDescription, path: url, image: p.image, ld, main, type: 'article' });

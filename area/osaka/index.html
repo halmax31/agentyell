@@ -71,7 +71,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:non
 /* HEADER */
 .hdr{position:fixed;top:3px;left:0;right:0;z-index:500}
 .hdr-in{max-width:1200px;margin:0 auto;padding:0 4%;height:60px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-radius:12px;box-shadow:0 2px 16px rgba(28,59,140,.1)}
-.hlogo{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-size:18px;color:var(--navy-d);height:40px}
+.hlogo{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-size:18px;color:var(--navy-d);height:40px}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
 .hlogo img{height:100%;width:auto}
 .hlogo span{color:var(--pink)}
 .htel-wrap{text-align:right}.htel{font-size:15.5px;font-weight:700;color:var(--navy-d);letter-spacing:.04em;display:block}
@@ -252,15 +252,7 @@ td strong{color:var(--navy-d);font-weight:700}
 
 <header class="hdr" role="banner">
   <div class="hdr-in">
-    <div class="hlogo">
-      <svg width="28" height="28" viewBox="0 0 34 34" fill="none" aria-hidden="true">
-        <rect width="34" height="34" rx="4" fill="#1C3B8C"/>
-        <path d="M7 27V12L17 7L27 12V27" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
-        <path d="M13 27V19H21V27" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
-        <circle cx="17" cy="13" r="2" fill="#E84080"/>
-      </svg>
-      <span>AGEnt-YeLL</span>
-    </div>
+    <a href="/" class="hlogo"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" class="logo-img" width="1000" height="287"></picture></a>
     <nav class="hnav">
       <a href="/">ホーム</a>
       <a href="/area/">対応エリア</a>
@@ -756,7 +748,7 @@ td strong{color:var(--navy-d);font-weight:700}
 
 <footer style="background:#0f2456;color:rgba(255,255,255,.55);padding:32px 5% 20px;font-size:13.5px;line-height:1.9;text-align:center">
   <div style="max-width:900px;margin:0 auto">
-    <p style="margin-bottom:12px"><img src="/assets/apple-touch-icon.png" alt="AGEnt-YeLL ロゴマーク" width="28" height="28" style="border-radius:6px;vertical-align:-8px"> <span style="color:#fff;font-weight:700;font-size:15px">AGEnt-YeLL</span></p>
+    <p style="margin-bottom:12px"><span style="display:inline-block;background:#fff;border-radius:10px;padding:10px 18px;line-height:0"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" style="display:block"></picture></span></p>
     <p style="margin-bottom:6px">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
     <p style="margin-bottom:6px">宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
     <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
