@@ -59,6 +59,11 @@
       "permanent": true
     },
     {
+      "source": "/pg-inheritance/",
+      "destination": "/akiya",
+      "permanent": true
+    },
+    {
       "source": "/pg-inheritance",
       "destination": "/akiya",
       "permanent": true
