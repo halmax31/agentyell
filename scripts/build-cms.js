@@ -369,33 +369,80 @@ function reviewHtml(r, dealByCase) {
 }
 
 // ---------- 成約実績一覧 ----------
-function resultCard(r, reviewsByCase) {
+// 写真は「良すぎる物件」に見えないよう、築古の家・普通の住宅街の既存素材だけを使う(ピカピカの新築風素材は使わない)
+const RESULT_IMG_POOL = ['akiya-old-wooden-house.webp', 'akiya-overgrown.webp', 'area-residential-street.webp'];
+function resultImgPicker() {
+  let last = '', gi = 0;
+  return (r) => {
+    let img = r.image || '';
+    if (!img && r.slug && fs.existsSync(path.join(ROOT, 'assets', 'img', `area-${r.slug}.webp`))) img = `/assets/img/area-${r.slug}.webp`;
+    if (!img || img === last) img = '/assets/img/' + RESULT_IMG_POOL[gi++ % RESULT_IMG_POOL.length];
+    last = img;
+    return img;
+  };
+}
+// 万円の合計を「1億877万円」形式にする
+const manFormat = (man) => {
+  const t = Math.round(Number(man) || 0);
+  if (t >= 10000) { const o = Math.floor(t / 10000), rest = t % 10000; return rest ? `${o}億${rest.toLocaleString('ja-JP')}万円` : `${o}億円`; }
+  return t.toLocaleString('ja-JP') + '万円';
+};
+
+function resultCard(r, reviewsByCase, img) {
   const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
+  const ymText = ym ? `${ym[1]}年${parseInt(ym[2], 10)}月` : '';
   const place = [r.city, r.town].filter(Boolean).join(' ');
   const specs = [
-    ['所在地', place], ['種別', r.type], ['成約年月', ym ? `${ym[1]}年${parseInt(ym[2], 10)}月` : ''],
+    ['所在地', place],
     ['土地面積', r.land ? `${num(r.land)}㎡` : ''], ['建物面積', r.bldg ? `${num(r.bldg)}㎡` : ''],
   ].filter((x) => x[1]).map((x) => `<li><b>${x[0]}</b>${esc(x[1])}</li>`).join('');
+  const pm = String(r.priceText || '').match(/^([\d,]+)(.*)$/);
+  const priceHtml = pm ? `<span class="rs-price-num">${esc(pm[1])}</span><span class="rs-price-unit">${esc(pm[2])}</span>` : esc(r.priceText);
   const rv = r.caseNo && reviewsByCase ? reviewsByCase[r.caseNo] : null;
-  const voice = rv ? `<div style="margin-top:10px;padding:10px 12px;background:#fdf3f7;border-radius:10px;font-size:13.5px;line-height:1.8">お客様の声（${esc(stars(rv.rating))}）：「${esc(String(rv.text || '').slice(0, 90))}」<span style="color:#666"> ― ${esc(rv.label || '')}</span><br><a href="/voice/">お客様の声を見る →</a></div>` : '';
-  return `<article class="cms-card">
+  const v = rv ? { rating: rv.rating, text: rv.text, label: rv.label } : r.voice;
+  const voice = v ? `<div class="rs-voice">お客様の声（${esc(stars(v.rating))}）：「${esc(String(v.text || '').slice(0, 90))}」<span> ― ${esc(v.label || '')}</span><br><a href="/voice/">お客様の声を見る →</a></div>` : '';
+  return `<article class="cms-card rs-card">
+  <div class="cms-card-img"><img src="${esc(img)}" alt="${esc(place || r.title || '')}のイメージ写真" loading="lazy"><span class="rs-cap">イメージ写真</span></div>
   <div class="cms-card-body">
-    <span class="cms-badge sold">成約済</span>
+    <div class="rs-badges"><span class="cms-badge sold">成約済</span>${r.type ? `<span class="rs-badge">${esc(r.type)}</span>` : ''}${ymText ? `<span class="rs-badge">${ymText}成約</span>` : ''}</div>
     <h3>${esc(r.title || place)}</h3>
-    <div class="cms-price">成約価格 ${esc(r.priceText)}</div>
+    <div class="rs-price"><span class="rs-price-label">成約価格</span>${priceHtml}</div>
     <ul class="cms-specs">${specs}</ul>
-    ${r.note ? `<p class="cms-note" style="margin:0">${esc(r.note)}</p>` : ''}
+    ${r.note ? `<div class="rs-point"><b>ポイント</b>${esc(r.note)}</div>` : ''}
     ${voice}
   </div>
 </article>`;
 }
 
+// 数字の帯: すべて実績データから自動計算する(ハードコードしない)
+function resultsStats(list) {
+  const total = list.reduce((s, r) => s + (Number(r.priceMan) || 0), 0);
+  const cities = new Set(list.map((r) => r.city).filter(Boolean));
+  const years = list.map((r) => String(r.date || '').slice(0, 4)).filter((y) => /^\d{4}$/.test(y)).sort();
+  const period = years.length ? (years[0] === years[years.length - 1] ? `${years[0]}年` : `${years[0]}年〜${years[years.length - 1]}年`) : '';
+  const items = [
+    ['成約実績', `${list.length}<small>件</small>`],
+    ['成約価格の合計', manFormat(total)],
+    ['成約した市・町', `${cities.size}<small>市町</small>`],
+  ];
+  if (period) items.push(['実績の期間', period]);
+  return `<div class="rs-stats">${items.map((x) => `<div class="rs-stat"><div class="rs-stat-num">${x[1]}</div><div class="rs-stat-label">${x[0]}</div></div>`).join('')}</div>`;
+}
+
 function resultsPage(list, reviewsByCase) {
-  const main = `<div class="cms-wrap">
+  const pick = resultImgPicker();
+  const main = `<section class="rs-hero">
+  <div class="rs-hero-in">
+    <p class="rs-hero-label">Track Record</p>
+    <h1>成約実績</h1>
+    <p class="rs-hero-sub">売れないと言われた家も、理由が分かれば売れる。<br>AGEnt-YeLLがお手伝いした成約実績の一部をご紹介します。</p>
+    <p class="rs-hero-note">※掲載は売主様・買主様の同意をいただいたもののみ。所在地は町名までとし、番地は掲載していません。写真はすべてイメージです。</p>
+  </div>
+</section>
+${list.length ? resultsStats(list) : ''}
+<div class="cms-wrap">
   <p class="cms-crumb"><a href="/">トップ</a> ＞ 成約実績</p>
-  <h1 style="font-size:26px;margin:8px 0 6px">成約実績</h1>
-  <p class="cms-note">AGEnt-YeLLがこれまでにお手伝いした成約実績の一覧です。掲載しているのは、売主様・買主様の同意が得られたものだけです。所在地は町名までとし、番地は掲載していません。</p>
-  ${list.length ? `<div class="cms-grid">${list.map((r) => resultCard(r, reviewsByCase)).join('\n')}</div>` : '<div class="cms-empty">成約実績は準備中です。</div>'}
+  ${list.length ? `<div class="cms-grid">${list.map((r) => resultCard(r, reviewsByCase, pick(r))).join('\n')}</div>` : '<div class="cms-empty">成約実績は準備中です。</div>'}
   <div class="cms-cta">
     <p style="margin-bottom:8px;font-weight:700">あなたの家も、まずは無料で概算価格を</p>
     <a href="/form/">無料でAI査定</a>
@@ -508,15 +555,18 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
     const allResults = resultsApi.map((r) => {
       const { typeDisp } = apiEntryOf(r);
       return { city: r.city || '', town: r.town || '', date: r.date || '', priceText: Number(r.priceMan || 0).toLocaleString('ja-JP') + '万円',
-        type: typeDisp, land: r.land, bldg: r.bldg, note: r.note || '', caseNo: r.caseNo || '',
+        priceMan: Number(r.priceMan || 0), slug: slugOf[r.city] || '',
+        type: typeDisp, land: r.land, bldg: r.bldg, note: r.note || '', caseNo: r.caseNo || '', voice: null, image: '',
         title: [r.city, r.town].filter(Boolean).join(' ') + (typeDisp ? 'の' + typeDisp : '') };
     });
     Object.keys(seedMap).forEach((slug) => {
       (seedMap[slug] || []).forEach((s) => {
         const dup = resultsApi.some((r) => slugOf[r.city] === slug && (() => { const e = apiEntryOf(r); return e.price === s.price && e.title === s.title; })());
         if (dup) return;
-        allResults.push({ city: cityOfSlug[slug] || '', town: '', date: '', priceText: s.price || '', type: '', land: null, bldg: null,
-          note: s.desc || '', caseNo: s.caseNo || '', title: s.title || '' });
+        allResults.push({ city: cityOfSlug[slug] || '', town: '', date: '', priceText: s.price || '',
+          priceMan: Number(String(s.price || '').replace(/[^\d]/g, '')) || 0, slug,
+          type: '', land: null, bldg: null,
+          note: s.desc || '', caseNo: s.caseNo || '', title: s.title || '', voice: s.voice || null, image: s.image || '' });
       });
     });
     allResults.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));

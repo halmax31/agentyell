@@ -97,3 +97,30 @@
 .cms-comment-btn{display:inline-block;padding:12px 28px;border:none;border-radius:6px;background:var(--pink,#E84080);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 .cms-comment-done{color:#1C7A3D;font-weight:700;margin:12px 0 0}
 .cms-comment-err{color:#B3261E;font-weight:700;margin:12px 0 0}
+/* 成約実績ページ(ヒーロー・数字の帯・豪華カード) */
+.rs-hero{background:linear-gradient(rgba(13,27,66,.78),rgba(13,27,66,.78)),url('/assets/img/hero-residential-street.webp') center 38%/cover;color:#fff;padding:72px 20px 64px;text-align:center}
+.rs-hero-in{max-width:820px;margin:0 auto}
+.rs-hero-label{font-size:13px;letter-spacing:.28em;font-weight:700;color:#F5A8C0;margin:0 0 10px;text-transform:uppercase}
+.rs-hero h1{font-size:38px;margin:0 0 16px;letter-spacing:.06em}
+.rs-hero-sub{font-size:17px;line-height:2;margin:0 0 14px}
+.rs-hero-note{font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.85);margin:0}
+.rs-stats{background:var(--navy,#1C3B8C);color:#fff;display:flex;flex-wrap:wrap;justify-content:center}
+.rs-stat{flex:1 1 180px;max-width:280px;text-align:center;padding:22px 12px 20px;border-left:1px solid rgba(255,255,255,.18)}
+.rs-stat:first-child{border-left:none}
+.rs-stat-num{font-size:32px;font-weight:800;line-height:1.25}
+.rs-stat-num small{font-size:16px;font-weight:700;margin-left:2px}
+.rs-stat-label{font-size:13px;color:rgba(255,255,255,.85);margin-top:2px}
+.rs-card .cms-card-img{position:relative}
+.rs-cap{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;letter-spacing:.05em}
+.rs-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rs-badges .cms-badge{align-self:auto}
+.rs-badge{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:20px;background:rgba(28,59,140,.08);color:var(--navy,#1C3B8C);border:1px solid rgba(28,59,140,.18)}
+.rs-price{display:flex;align-items:baseline;gap:8px;color:var(--navy,#1C3B8C);border-top:1px dashed #E0DDD5;border-bottom:1px dashed #E0DDD5;padding:8px 0}
+.rs-price-label{font-size:13px;font-weight:700;color:#5a5a6a}
+.rs-price-num{font-size:34px;font-weight:800;line-height:1.1}
+.rs-price-unit{font-size:16px;font-weight:700}
+.rs-point{background:#F8F5F0;border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.8;color:#444}
+.rs-point b{display:block;color:var(--navy,#1C3B8C);font-size:12.5px;letter-spacing:.08em;margin-bottom:2px}
+.rs-voice{padding:10px 12px;background:#fdf3f7;border-radius:10px;font-size:13.5px;line-height:1.8}
+.rs-voice span{color:#666}
+@media(max-width:600px){.rs-hero{padding:52px 16px 44px}.rs-hero h1{font-size:30px}.rs-hero-sub{font-size:15px}.rs-stat{flex:1 1 40%;border-left:none}.rs-stat-num{font-size:26px}.rs-price-num{font-size:29px}}
