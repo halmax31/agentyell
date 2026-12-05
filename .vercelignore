@@ -1,0 +1,9 @@
+# 制作素材（Instagram動画・スライドの作業ファイル）はサイトの表示に使わないため、
+# Vercel デプロイから除外する。リポジトリには残す（制作マスター）。
+# 除外前はデプロイ1回あたり約240MBだった（Deployment Storage 肥大の主因）。
+sample/
+sample2/
+post-01/
+sample-reel-01.mp4
+sample-reel-02.mp4
+aelegance-opening-clip.mp3
