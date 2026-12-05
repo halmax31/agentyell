@@ -119,6 +119,7 @@
 .rs-price-label{font-size:13px;font-weight:700;color:#5a5a6a}
 .rs-price-num{font-size:34px;font-weight:800;line-height:1.1}
 .rs-price-unit{font-size:16px;font-weight:700}
+.rs-hitokoto{border-left:4px solid var(--navy,#1C3B8C);background:#F2F5FB;border-radius:0 8px 8px 0;padding:10px 14px;margin:10px 0 2px;font-size:16.5px;font-weight:700;line-height:1.8;color:var(--navy,#1C3B8C)}
 .rs-point{background:#F8F5F0;border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.8;color:#444}
 .rs-point b{display:block;color:var(--navy,#1C3B8C);font-size:12.5px;letter-spacing:.08em;margin-bottom:2px}
 .rs-voice{padding:10px 12px;background:#fdf3f7;border-radius:10px;font-size:13.5px;line-height:1.8}
