@@ -280,7 +280,43 @@ function fixBodyHtml(html) {
     .replace(/(^|\n)[ \t]*##[ \t]+([^\n]+)/g, '$1<h2>$2</h2>');
 }
 
-function blogPost(p, posts, cats) {
+// ---------- コラムのコメント（承認済みのみ表示＋投稿フォーム） ----------
+function commentsSection(p, comments) {
+  const list = (comments || []).map((c) => `<div class="cms-comment">
+    <p class="cms-comment-head"><b>${esc(c.name || '匿名')}</b> <span>${esc(c.date || '')}</span></p>
+    <p class="cms-comment-body">${esc(c.text).replace(/\n/g, '<br>')}</p>
+    ${c.reply ? `<div class="cms-comment-reply"><p class="cms-comment-reply-label">AGEnt-YeLLからの返信</p><p>${esc(c.reply).replace(/\n/g, '<br>')}</p></div>` : ''}
+  </div>`).join('\n');
+  return `<section class="cms-comments" id="comments">
+  <h2 class="cms-h2">コメント</h2>
+  ${list || '<p class="cms-comments-none">まだコメントはありません。最初のコメントをお待ちしています。</p>'}
+  <form class="cms-comment-form" id="cmtForm" novalidate>
+    <p class="cms-comment-note">感想や質問をどうぞ。コメントは確認後に表示されます。個人情報（住所・電話番号など）は書かないでください。</p>
+    <label>お名前（任意）<input type="text" id="cmtName" maxlength="20" placeholder="ニックネーム可"></label>
+    <label>コメント<textarea id="cmtText" rows="4" maxlength="1000" required placeholder="この記事についての感想・質問"></textarea></label>
+    <input type="text" id="cmtWebsite" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="cms-comment-btn">コメントを送る</button>
+    <p class="cms-comment-done" id="cmtDone" hidden>ありがとうございます。コメントを受け付けました。確認後にこのページへ表示されます。</p>
+    <p class="cms-comment-err" id="cmtErr" hidden>送信できませんでした。少し時間をおいてもう一度お試しください。</p>
+  </form>
+  <script>
+  (function(){var t0=Date.now();var f=document.getElementById('cmtForm');if(!f)return;
+  f.addEventListener('submit',function(ev){ev.preventDefault();
+    var name=document.getElementById('cmtName').value.trim();
+    var text=document.getElementById('cmtText').value.trim();
+    var web=document.getElementById('cmtWebsite').value;
+    var err=document.getElementById('cmtErr');
+    if(!text){err.hidden=false;return;}
+    fetch('${API}',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'comment',post:'${p.id}',name:name,text:text,website:web,elapsed:Date.now()-t0})})
+    .then(function(){f.querySelectorAll('input,textarea,button').forEach(function(el){el.disabled=true;});document.getElementById('cmtDone').hidden=false;err.hidden=true;})
+    .catch(function(){err.hidden=false;});
+  });})();
+  </scr` + `ipt>
+</section>`;
+}
+
+
+function blogPost(p, posts, cats, comments) {
   const url = `/blog/${encodeURIComponent(p.id)}/`;
   const catLink = catOf(p) ? (() => { const c = cats.find((x) => x.name === catOf(p)); return c && c.count > 0 ? `<a href="/blog/c/${esc(c.slug)}/">${esc(catOf(p))}</a>` : esc(catOf(p)); })() : '';
   const rel = relatedPosts(p, posts);
@@ -299,6 +335,7 @@ function blogPost(p, posts, cats) {
     <a href="/form/">無料でAI査定</a>
     <a class="alt" href="tel:0727028043">072-702-8043</a>
   </div>
+  ${commentsSection(p, comments)}
   ${rel.length ? `<h2 class="cms-h2">あわせて読みたい</h2><div class="cms-grid">${rel.map(postCard).join('\n')}</div>` : ''}
 </article>`;
   const crumbs = [['AGEnt-YeLL', '/'], ['コラム', '/blog/']];
@@ -372,7 +409,12 @@ function updateSitemap(props, posts, cats, areas) {
     areas.filter((a) => a.count > 0).forEach((a) => wr(`blog/area/${a.slug}/index.html`, blogListPage({
       title: `${a.city}の不動産コラム`, h1: `${a.city}の不動産コラム`, lead: `${a.city}の不動産(売却・購入・空き家・相続・暮らし)に関するコラムの一覧です。`, path: `/blog/area/${a.slug}/`,
       posts: posts.filter((p) => p.areaCity === a.city), cats, areas, current: 'a:' + a.slug, crumb: `<a href="/blog/">コラム</a> ＞ ${esc(a.city)}` })));
-    posts.forEach((p) => wr(`blog/${p.id}/index.html`, blogPost(p, posts, cats)));
+    const commentsByPost = {};
+    for (const p of posts) {
+      try { commentsByPost[p.id] = (await getJson('comments', '&post=' + encodeURIComponent(p.id))).items; }
+      catch (e) { commentsByPost[p.id] = []; log.push('コメント取得に失敗(' + p.id + '): ' + e.message); }
+    }
+    posts.forEach((p) => wr(`blog/${p.id}/index.html`, blogPost(p, posts, cats, commentsByPost[p.id])));
     log.push(`ブログ ${posts.length}件`);
   }
   if (reviews) {
