@@ -659,6 +659,22 @@ window.addEventListener('load',function(){
     }
   }
 
+  // ◆ トップページのかんたん質問からの引き継ぎ（物件の種類だけ自動入力）
+  if(params.get('quiz')==='1'){
+    var qType=params.get('type');
+    var ft=document.getElementById('f-type');
+    var qMatch=false;
+    if(qType&&ft){ for(var qi=0;qi<ft.options.length;qi++){ if(ft.options[qi].value===qType){ qMatch=true; break; } } }
+    if(qMatch){
+      ft.value=qType;
+      var qb=document.createElement('div');
+      qb.style.cssText='background:#EEF2FB;border-radius:8px;padding:11px;font-size:13px;color:#1C3B8C;margin-bottom:10px;border-left:3px solid #E84080;';
+      qb.textContent='✓ トップページの質問で選んだ「物件の種類：'+qType+'」を引き継ぎました。あとは住所や面積を入れると、より正確な査定になります。';
+      var qsec=document.getElementById('form-section');
+      qsec.insertBefore(qb, qsec.firstChild);
+    }
+  }
+
   updatePrec();
 });
 

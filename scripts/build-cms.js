@@ -450,6 +450,48 @@ ${list.length ? resultsStats(list) : ''}
   });
 }
 
+// ---------- トップページ用・成約実績ストリップ（ヒーロー直下） ----------
+// 数字は /results/ と同じ実績データから自動計算する。実績が無ければ空文字（ストリップ自体を出さない）
+function topResultsStrip(list, reviewsByCase, reviews) {
+  if (!list || !list.length) return '';
+  const total = list.length;
+  const wake = list.filter((r) => isWakeari(r.note)).length;
+  const pickHtml = list.slice(0, 2).map((r) => {
+    const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
+    const ymText = ym ? `${ym[1]}年${parseInt(ym[2], 10)}月成約` : '';
+    const place = [r.city, r.town].filter(Boolean).join(' ');
+    return `<div class="trs-item">
+      <p class="trs-item-place">${esc(place)}${r.type ? `<span class="trs-item-type">${esc(r.type)}</span>` : ''}</p>
+      <p class="trs-item-price"><span>成約価格</span><strong>${esc(r.priceText)}</strong></p>
+      ${ymText ? `<p class="trs-item-date">${ymText}</p>` : ''}
+    </div>`;
+  }).join('');
+  // 声は「実績にひも付く声 → シードの声 → 口コミの先頭」の順で1件だけ
+  let v = null;
+  for (const r of list) {
+    const rv = r.caseNo && reviewsByCase ? reviewsByCase[r.caseNo] : null;
+    if (rv && rv.text) { v = { rating: rv.rating, text: rv.text, label: rv.label }; break; }
+    if (r.voice && r.voice.text) { v = r.voice; break; }
+  }
+  if (!v && reviews) { const rv = reviews.find((x) => x.text); if (rv) v = { rating: rv.rating, text: rv.text, label: rv.label }; }
+  const voiceHtml = v ? `<blockquote class="trs-voice">
+      ${stars(v.rating) ? `<p class="trs-voice-stars" aria-hidden="true">${stars(v.rating)}</p>` : ''}
+      <p class="trs-voice-text">「${esc(String(v.text || '').slice(0, 90))}」</p>
+      ${v.label ? `<cite class="trs-voice-who">${esc(v.label)}</cite>` : ''}
+    </blockquote>` : '';
+  return `<section class="trs" aria-label="成約実績">
+  <div class="trs-in">
+    <div class="trs-stats">
+      <p class="trs-eyebrow">成約実績</p>
+      <p class="trs-nums"><span><b>${total}</b>件の成約実績</span><span><b>${wake}</b>件は訳あり・売りにくい条件</span></p>
+      <a class="trs-more" href="/results/">成約実績を見る →</a>
+    </div>
+    <div class="trs-items">${pickHtml}</div>
+    ${voiceHtml}
+  </div>
+</section>`;
+}
+
 // ---------- sitemap ----------
 function updateSitemap(props, posts, cats, areas, hasResults) {
   const f = 'sitemap.xml';
@@ -564,6 +606,12 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
     allResults.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
     wr('results/index.html', resultsPage(allResults, reviewsByCase));
     log.push('成約実績一覧 ' + allResults.length + '件');
+    // トップページのヒーロー直下に実績ストリップを差し込む（マーカーが無い旧ファイルでは失敗するので握りつぶす）
+    try {
+      const strip = topResultsStrip(allResults, reviewsByCase, reviews);
+      wr('index.html', inject(rd('index.html'), 'TOPRESULTS', strip));
+      log.push('トップ実績ストリップ ' + (strip ? allResults.length + '件から生成' : 'なし（実績0件）'));
+    } catch (e) { log.push('トップ実績ストリップをスキップ: ' + e.message); }
   }
   try { require('./bake-town').bakeAll(OUT, areas, resultsMap, reviewsByCase).forEach((m) => log.push(m)); } catch (e) { log.push('街セクションの焼き込みをスキップ: ' + e.message); }
   console.log('[build-cms] ' + (log.join(' / ') || '変更なし') + '  → ' + path.relative(process.cwd(), OUT || '.'));
