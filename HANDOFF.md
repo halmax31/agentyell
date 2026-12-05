@@ -14,6 +14,10 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 次にやること
 
+- 【LP】ブランチ `claude/lp-6` をハルマ確認のうえ main へマージ（/lp/ 6本・記事→LP導線・/results/ のタグ判定共通化）。
+- 【LP・GAS側】`?api=results` に 建築年 `builtYear`・売出価格 `listPriceMan`・AI査定額 `aiPriceMan` を追加すると、LP の「築古◯件」「値下げなしで成約」「AI査定と成約価格の差」が自動で表示される（今は該当表示を出していない）。
+- 【LP】GA4 でカスタムイベント `lp_cta`（パラメータ lp / position / kind）と `lp_district_select` をカスタムディメンション登録する。
+
 - Instagram @agentyell リニューアル: プロフィール刷新・旧投稿アーカイブ・リール週3本体制（計画は BERGER 側で保持。サイト側の受け皿が必要になったらここに起票する）
 
 ## 注意・ブロッカー
@@ -31,3 +35,14 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 - blog/index.html に記事カード追加。あわせて blog の noindex,follow を外す提案を含む（コラムを検索に出すため）。Claude Code側で意図があれば戻してほしい。
 - sitemap.xml に /blog/ と記事URLを追加。
 - 注意：Supabaseプロジェクト停止中のため、サイト内フォームのSupabase保存は現在失敗している（2026-11-30〜、復旧はダッシュボードでRestoreが必要）。
+
+## 2026-12-06 (Claude Code): 集客用LP 6本 ブランチ claude/lp-6
+- LP作成指示書(2026-12-05)に沿って /lp/kaitori/・/lp/zeikin/・/lp/urenai/・/lp/sozoku/・/lp/satei/・/lp/kawanishi/ を新設。生成は scripts/build-lp.js（build-cms.js から毎ビルド呼ぶ。実績が取れない時は今のLPを使う）。
+- 数値はすべてデータ源から自動計算（成約実績API＋シード／district-stats.json／areaCases／areas）。手書きの件数・金額なし。合計金額は出さない。
+- 実績の事情タグ判定を scripts/result-tags.js に集約し、/results/・トップ実績ストリップ・LP で共通化。これに伴いトップの「訳あり件数」が 5件→16件（17件中）に変わる（調整区域・無道路地・狭小地<50㎡なども数えるようになったため）。
+- API に建築年・売出価格・AI査定額が無いため、築古件数・売出=成約・査定差の表示は省略（API が返せば自動表示）。
+- 地区相場を市ごとに分割した assets/data/district/<市>.json を追加（LP はこれを読む）。
+- 導線: 記事4本の末尾→LP、/akiya/→各LP、/area/各市・/area/→/lp/satei/、/area/kawanishi/→/lp/kawanishi/、/tools/tax-check/ 結果→/lp/zeikin/、トップ実績ストリップ→/lp/urenai/。sitemap に追加。
+- verify-site に LP 6ページを追加: 145/146（失敗1件は既存の「ビルド時生成ページへのリンク」で従来どおり）。
+- LP4 の他市展開は build-lp.js の LP_CITIES に1行足すだけ（LP_CITY_DEMO=1 で猪名川町の試作を生成して確認済み・コミットはしていない）。
+

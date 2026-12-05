@@ -349,6 +349,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   ${p.image ? `<img class="cms-eyecatch" src="${esc(p.image)}" alt="${esc(p.title)}" referrerpolicy="no-referrer">` : ''}
   ${fixBodyHtml(p.bodyHtml)}
   ${(p.tags || []).length ? `<div class="cms-tags">${p.tags.map((t) => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
+  ${postLpLink(p)}
   <div class="cms-cta">
     <p style="margin-bottom:8px;font-weight:700">不動産のご相談は、お気軽に</p>
     <a href="/form/">無料でAI査定</a>
@@ -388,13 +389,24 @@ function reviewHtml(r, dealByCase) {
 </article>`;
 }
 
+// ---------- 記事 → 集客用LP への本文リンク（導線マップの穴「ブログ記事→LPへの本文リンクなし」の解消） ----------
+const POST_LP = {
+  'sozoku-akiya-tokurei': ['/lp/sozoku/', '相続した実家、置いたままが一番高くつく', '特例の期限・相続人が遠方の場合の進め方・相続した家の成約事例をまとめています。'],
+  'akiya-kaitori-vs-chukai-01': ['/lp/kaitori/', '空き家の買取、仲介との違いは“手残り”で比べる', '買取が向く条件と、当社が成約させてきた訳あり物件の実績を見る。'],
+  'akiya-kaitori-vs-chukai-02': ['/lp/kaitori/', '空き家の買取、仲介との違いは“手残り”で比べる', '買取が向く条件と、当社が成約させてきた訳あり物件の実績を見る。'],
+  'akiya-koteishisanzei-6bai': ['/lp/zeikin/', '固定資産税が“6倍”になるのは、どんな家か', 'リスクチェック・持ち続けるコスト・地区相場・成約実績で、判断材料をまとめています。'],
+};
+function postLpLink(p) {
+  const x = POST_LP[p.id];
+  if (!x) return '';
+  return `<a class="cms-lp-link" href="${x[0]}" data-track="post-to-lp"><span>この記事を読んだ方へ</span><b>${esc(x[1])} →</b><small>${esc(x[2])}</small></a>`;
+}
+
 // ---------- 成約実績一覧 ----------
-// タグチップ: note(個別の事情)に実際に含まれるキーワードだけを抜き出す(文中に無い事情は付けない)
-const RESULT_TAGS = ['再建築不可', '相続', '空き家', 'リフォームあり', '私道負担', '狭小地', '借地', '事故物件', '遠方在住'];
-// 「訳あり」集計用キーワード(売りにくい事情を表すもの。リフォームあり・遠方在住は事情そのものではないので除く)
-const RESULT_WAKEARI = ['再建築不可', '相続', '空き家', '私道負担', '狭小地', '借地', '事故物件'];
-const resultTags = (note) => RESULT_TAGS.filter((k) => String(note || '').includes(k));
-const isWakeari = (note) => RESULT_WAKEARI.some((k) => String(note || '').includes(k));
+// タグチップ・訳あり集計は scripts/result-tags.js に集約（/results/・トップ・LP で同じ判定を使い、件数をずらさない）
+// 判定は note(個別の事情)に実在するキーワードと、数値で定義できる条件(土地50㎡未満など)だけ。文中に無い事情は付けない
+const { tagLabels, isWakeari } = require('./result-tags');
+const resultTags = (r) => tagLabels(r);
 
 function resultCard(r, reviewsByCase) {
   const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
@@ -409,7 +421,7 @@ function resultCard(r, reviewsByCase) {
   const rv = r.caseNo && reviewsByCase ? reviewsByCase[r.caseNo] : null;
   const v = rv ? { rating: rv.rating, text: rv.text, label: rv.label } : r.voice;
   const voice = v ? `<div class="rs-voice">お客様の声（${esc(stars(v.rating))}）：「${esc(String(v.text || '').slice(0, 90))}」<span> ― ${esc(v.label || '')}</span><br><a href="/voice/">お客様の声を見る →</a></div>` : '';
-  const tags = resultTags(r.note);
+  const tags = resultTags(r);
   const tagsHtml = tags.length ? `<div class="rs-tags">${tags.map((t) => `<span class="rs-tag">${esc(t)}</span>`).join('')}</div>` : '';
   const hitokoto = r.hitokoto ? `<p class="rs-hitokoto">「${esc(r.hitokoto)}」</p>` : '';
   return `<article class="cms-card rs-card">
@@ -429,7 +441,7 @@ function resultCard(r, reviewsByCase) {
 // 数字の帯: すべて実績データから自動計算する(ハードコードしない)
 // 金額の合計は出さない。強みは「売りにくい条件でも売れた件数」で示す(根拠は note 内のキーワード実在のみ)
 function resultsStats(list) {
-  const wakeari = list.filter((r) => isWakeari(r.note)).length;
+  const wakeari = list.filter((r) => isWakeari(r)).length;
   const cities = new Set(list.map((r) => r.city).filter(Boolean));
   const years = list.map((r) => String(r.date || '').slice(0, 4)).filter((y) => /^\d{4}$/.test(y)).sort();
   const period = years.length ? (years[0] === years[years.length - 1] ? `${years[0]}年` : `${years[0]}年〜${years[years.length - 1]}年`) : '';
@@ -475,7 +487,7 @@ ${list.length ? resultsStats(list) : ''}
 function topResultsStrip(list, reviewsByCase, reviews) {
   if (!list || !list.length) return '';
   const total = list.length;
-  const wake = list.filter((r) => isWakeari(r.note)).length;
+  const wake = list.filter((r) => isWakeari(r)).length;
   const pickHtml = list.slice(0, 2).map((r) => {
     const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
     const ymText = ym ? `${ym[1]}年${parseInt(ym[2], 10)}月成約` : '';
@@ -505,6 +517,7 @@ function topResultsStrip(list, reviewsByCase, reviews) {
       <p class="trs-eyebrow">成約実績</p>
       <p class="trs-nums"><span><b>${total}</b>件の成約実績</span><span><b>${wake}</b>件は訳あり・売りにくい条件</span></p>
       <a class="trs-more" href="/results/">成約実績を見る →</a>
+      <a class="trs-more" href="/lp/urenai/">売れないと言われた家の相談 →</a>
     </div>
     <div class="trs-items">${pickHtml}</div>
     ${voiceHtml}
@@ -520,6 +533,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = (posts.length ? [`<url><loc>${SITE}/blog/</loc><lastmod>${today}</lastmod><priority>0.7</priority></url>`] : [])
     .concat(hasResults ? [`<url><loc>${SITE}/results/</loc><lastmod>${today}</lastmod><priority>0.6</priority></url>`] : [])
+    .concat(require('./build-lp').lpPaths().map((p) => `<url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod><priority>0.7</priority></url>`))
     .concat((cats || []).filter((c) => c.count > 0).map((c) => `<url><loc>${SITE}/blog/c/${c.slug}/</loc><lastmod>${today}</lastmod><priority>0.5</priority></url>`))
     .concat((areas || []).filter((a) => a.count > 0).map((a) => `<url><loc>${SITE}/blog/area/${a.slug}/</loc><lastmod>${today}</lastmod><priority>0.5</priority></url>`))
     .concat(posts.map((p) => `<url><loc>${SITE}/blog/${encodeURIComponent(p.id)}/</loc><lastmod>${p.updatedAt || p.date}</lastmod><priority>0.6</priority></url>`))
@@ -579,7 +593,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
       const { typeDisp } = apiEntryOf(r);
       return { city: r.city || '', town: r.town || '', date: r.date || '', priceText: Number(r.priceMan || 0).toLocaleString('ja-JP') + '万円',
         priceMan: Number(r.priceMan || 0), slug: slugOf[r.city] || '',
-        type: typeDisp, land: r.land, bldg: r.bldg, note: r.note || '', caseNo: r.caseNo || '', hitokoto: r.hitokoto || '', voice: null, image: '',
+        type: typeDisp, land: r.land, bldg: r.bldg, builtYear: r.builtYear || null, note: r.note || '', caseNo: r.caseNo || '', hitokoto: r.hitokoto || '', voice: null, image: '',
         title: [r.city, r.town].filter(Boolean).join(' ') + (typeDisp ? 'の' + typeDisp : '') };
     });
     Object.keys(seedMap).forEach((slug) => {
@@ -645,5 +659,11 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
   const casesTotal = Object.values(casesMap).reduce((n, arr) => n + arr.length, 0);
   if (casesTotal) log.push('地域の取引事例 ' + casesTotal + '件');
   try { require('./bake-town').bakeAll(OUT, areas, resultsMap, reviewsByCase, casesMap).forEach((m) => log.push(m)); } catch (e) { log.push('街セクションの焼き込みをスキップ: ' + e.message); }
+  // 集客用LP（/lp/<slug>/）: 成約実績・地区相場・取引事例・エリア情報から毎回作り直す。実績が取れないときは今のLPをそのまま使う
+  try {
+    const lp = require('./build-lp');
+    const lpResults = resultsApi ? lp.normalizeResults(resultsApi, seedMap, areas) : null;
+    lp.buildAll(OUT, { results: lpResults, areas, casesMap }).forEach((m) => log.push(m));
+  } catch (e) { log.push('LPの生成をスキップ: ' + e.message); }
   console.log('[build-cms] ' + (log.join(' / ') || '変更なし') + '  → ' + path.relative(process.cwd(), OUT || '.'));
 })().catch((e) => { console.error('[build-cms] エラー(サイトの公開は続行):', e); process.exit(0); });
