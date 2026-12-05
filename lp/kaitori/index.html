@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <script async src="https://www.clarity.ms/tag/x9e7w60u34"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #1C3B8C;
+            --navy-d: #0F2660;
+            --navy-deep: #071d4d;
+            --pink: #E84080;
+            --pink-l: #F0558A;
+            --cream: #F8F5F0;
+            --gray-light: #F0EEE8;
+            --gray-text: #5a5a6a;
+            --gray-disabled: #D0D0D0;
+            --text-dark: #1a1a2e;
+            --border-gray: #E0DDD5;
+            --serif: 'Noto Serif JP', serif;
+            --sans: 'Noto Sans JP', sans-serif;
+            --disp: 'DM Serif Display', serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--sans);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+        
+        /* Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-gray);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        
+        .header-contact {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .header-tel {
+            font-size:15.5px;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            font-size:13.5px;
+        }
+        
+        .lang-switcher a {
+            color: var(--gray-text);
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+        
+        .lang-switcher a:hover {
+            background-color: var(--gray-light);
+            color: var(--navy);
+        }
+        
+        nav {
+            display: flex;
+            gap: 24px;
+            margin-left: 40px;
+        }
+        
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size:15.5px;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--pink);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        
+        h1 {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy-d);
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--gray-text);
+            margin-bottom: 32px;
+        }
+        
+        /* Notice Banner */
+        .notice-banner {
+            background-color: var(--cream);
+            border: 1px solid #E0C6B0;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        
+        .notice-banner p {
+            font-size: 15px;
+            color: var(--navy);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Property Cards Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .property-card {
+            background-color: var(--gray-light);
+            border: 2px solid var(--gray-disabled);
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--gray-light) 0%, #E8E8E8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-disabled);
+            font-size:15.5px;
+            font-weight: 500;
+        }
+        
+        .property-details {
+            padding: 20px;
+        }
+        
+        .property-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        
+        .property-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size:14.5px;
+            color: var(--gray-text);
+            margin-bottom: 16px;
+        }
+        
+        .property-specs span {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .property-cta {
+            display: block;
+            text-align: center;
+            background-color: var(--gray-disabled);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size:14.5px;
+            font-weight: 600;
+            cursor: not-allowed;
+        }
+        
+        /* CTA Section: LINE Update */
+        .cta-line-section {
+            background: linear-gradient(135deg, var(--navy) 0%, #142850 100%);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+        
+        .cta-line-section h2 {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .cta-line-section p {
+            font-size: 15px;
+            margin-bottom: 24px;
+            opacity: 0.95;
+        }
+        
+        .cta-line-button {
+            display: inline-block;
+            background-color: #00B900;
+            color: #ffffff;
+            padding: 14px 36px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-line-button:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        /* Buyer Page Link Section */
+        .buyer-section {
+            background-color: var(--gray-light);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .buyer-section h2 {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-d);
+            margin-bottom: 12px;
+        }
+        
+        .buyer-section p {
+            font-size: 15px;
+            color: var(--gray-text);
+            margin-bottom: 24px;
+        }
+        
+        .buyer-button {
+            display: inline-block;
+            background-color: var(--pink);
+            color: #ffffff;
+            padding: 12px 32px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size:15.5px;
+            transition: all 0.3s;
+        }
+        
+        .buyer-button:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Float Button */
+        .float-btn-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 999;
+        }
+        
+        body.scroll-down .float-btn-container {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size:13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .float-btn-line {
+            background-color: #00B900;
+        }
+        
+        .float-btn-line:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        .float-btn-inquiry {
+            background-color: var(--pink);
+        }
+        
+        .float-btn-inquiry:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border-gray);
+            margin-top: 60px;
+        }
+        
+        footer p {
+            font-size:13.5px;
+            margin-bottom: 8px;
+        }
+        
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        
+        footer a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Data Attributes */
+        [data-section] {
+            /* For analytics tracking */
+        }
+        
+        [data-track] {
+            /* For analytics tracking */
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 12px 16px;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .header-contact {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            main {
+                padding: 24px 16px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size:15.5px;
+            }
+            
+            .notice-banner {
+                padding: 16px 12px;
+            }
+            
+            .notice-banner p {
+                font-size:15.5px;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .cta-line-section {
+                padding: 24px 16px;
+            }
+            
+            .cta-line-section h2 {
+                font-size: 18px;
+            }
+            
+            .cta-line-section p {
+                font-size:14.5px;
+            }
+            
+            .buyer-section {
+                padding: 24px 16px;
+            }
+            
+            .float-btn-container {
+                bottom: 16px;
+                right: 16px;
+            }
+            
+            .float-btn {
+                width: 45px;
+                height: 45px;
+                font-size:12.5px;
+            }
+        }
+    
+/* Breadcrumb (added 2026-12-05) */
+.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size:13.5px; color: var(--muted, #717171); }
+.breadcrumb-inner { max-width: 1080px; margin: 0 auto; }
+.breadcrumb a { color: inherit; text-decoration: underline; }
+
+.photo-band{max-width:1080px;margin:0 auto;padding:30px 5% 4px}
+.photo-band img{width:100%;height:320px;object-fit:cover;border-radius:14px;display:block}
+.photo-cap{font-size:12.5px;color:#666;margin:6px 2px 0;text-align:right}
+@media(max-width:800px){.photo-band img{height:210px}}
+
+.logo,.hlogo{display:inline-flex;align-items:center;gap:10px}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
+.logo-mark{width:36px;height:36px;border-radius:8px;display:block;flex:none}
+</style>
+    
+    <!-- JSON-LD: BreadcrumbList -->
+    
+    
+    <!-- JSON-LD: ItemList (Empty) -->
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1JHXRYR3V4');
+</script>
+<link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/impact.css">
+<link rel="stylesheet" href="/assets/megamenu.css">
+<script src="/assets/megamenu.js" defer></script>
+<script src="/assets/track.js" defer></script>
+
+<title>空き家買取と仲介の違いを「手残り」で比較｜訳あり空き家の売却相談 AGEnt-YeLL</title>
+<meta name="description" content="空き家の買取と仲介を、価格・期間・手数料・残置物・売却後の責任で比較。再建築不可・無道路地・市街化調整区域など、当社が成約させてきた条件の実績と、地域の実取引データを掲載しています。相談・査定無料。">
+<link rel="canonical" href="https://agentyell.jp/lp/kaitori/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentyell.jp/lp/kaitori/">
+<meta property="og:title" content="空き家買取と仲介の違いを「手残り」で比較｜訳あり空き家の売却相談 AGEnt-YeLL">
+<meta property="og:description" content="空き家の買取と仲介を、価格・期間・手数料・残置物・売却後の責任で比較。再建築不可・無道路地・市街化調整区域など、当社が成約させてきた条件の実績と、地域の実取引データを掲載しています。相談・査定無料。">
+<meta property="og:image" content="https://agentyell.jp/assets/og.png">
+<meta property="og:site_name" content="AGEnt-YeLL エージェントエール">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="空き家買取と仲介の違いを「手残り」で比較｜訳あり空き家の売却相談 AGEnt-YeLL">
+<meta name="twitter:description" content="空き家の買取と仲介を、価格・期間・手数料・残置物・売却後の責任で比較。再建築不可・無道路地・市街化調整区域など、当社が成約させてきた条件の実績と、地域の実取引データを掲載しています。相談・査定無料。">
+<meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
+<link rel="stylesheet" href="/assets/cms.css">
+<link rel="stylesheet" href="/assets/lp.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGEnt-YeLL","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"空き家買取の相談","item":"https://agentyell.jp/lp/kaitori/"}]}</script>
+</head>
+<body data-lp="kaitori">
+<header>
+        <a href="/" class="logo"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" class="logo-img" width="1000" height="287"></picture></a>
+        <nav>
+            <a href="/">トップ</a>
+            <a href="/area/">対応エリア</a>
+            <a href="/buyer/">買いたい方</a>
+            <a href="/blog/">コラム</a>
+            <a href="/about/">会社概要</a>
+        </nav>
+    <nav class="mm-nav" aria-label="サイトメニュー">
+      <div class="mm-group" data-mm="sell">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">売る・相談する<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/form/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="mm-tx"><span class="mm-ti">AI査定</span><span class="mm-de">実取引データから概算価格を無料で算出</span></span></a>
+          <a class="mm-item" href="/akiya/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span><span class="mm-tx"><span class="mm-ti">空き家・相続の売却</span><span class="mm-de">売りにくい空き家・相続物件こそご相談を</span></span></a>
+          <a class="mm-item" href="/tools/tax-check/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h12V21l-2-1.4-2 1.4-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9.2 8h5.6M9.2 12h5.6"/></svg></span><span class="mm-tx"><span class="mm-ti">固定資産税チェッカー</span><span class="mm-de">空き家の税負担リスクをかんたん診断</span></span></a>
+          <a class="mm-item" href="/voice/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16V16H9.5L4 19.8z"/><path d="M7.8 8.8h8.4M7.8 12h5"/></svg></span><span class="mm-tx"><span class="mm-ti">お客様の声</span><span class="mm-de">成約者・相談者のありのままの感想</span></span></a>
+          <a class="mm-item" href="/results/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.3 14.6l2 2 3.6-3.8"/></svg></span><span class="mm-tx"><span class="mm-ti">成約実績</span><span class="mm-de">これまでに成約した物件の一覧です</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="market">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">相場を知る<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel mm-panel-wide">
+          <a class="mm-item" href="/area/#ranking"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-5.5M11 20.5V7M16 20.5v-8.5"/></svg></span><span class="mm-tx"><span class="mm-ti">坪単価ランキング</span><span class="mm-de">10エリア・地区別の最新相場ランキング</span></span></a>
+          <div class="mm-sec">エリア別の相場を見る</div>
+          <div class="mm-cities"><a href="/area/kawanishi/">川西市</a><a href="/area/inagawa/">猪名川町</a><a href="/area/takarazuka/">宝塚市</a><a href="/area/itami/">伊丹市</a><a href="/area/amagasaki/">尼崎市</a><a href="/area/kobe/">神戸市</a><a href="/area/osaka/">大阪市</a><a href="/area/nishinomiya/">西宮市</a><a href="/area/neyagawa/">寝屋川市</a><a href="/area/kyoto/">京都市</a></div>
+          <a class="mm-more" href="/area/">対応エリア一覧を見る →</a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="buy">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">買う<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/buyer/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M15.8 15.8L21 21"/></svg></span><span class="mm-tx"><span class="mm-ti">買いたい方へ</span><span class="mm-de">物件探しの支援と購入のご相談</span></span></a>
+          <a class="mm-item" href="/sell/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.5"/></svg></span><span class="mm-tx"><span class="mm-ti">売物件一覧</span><span class="mm-de">現在販売中・買取中の物件一覧</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="know">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">知る・会社<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/blog/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5c1.5-.7 3.8-.7 6 1 2.2-1.7 4.5-1.7 6-1v13.7c-1.5-.7-3.8-.7-6 1-2.2-1.7-4.5-1.7-6-1z"/><path d="M12 4.5v13.7"/></svg></span><span class="mm-tx"><span class="mm-ti">コラム</span><span class="mm-de">売却・相続・空き家の基礎知識を解説</span></span></a>
+          <a class="mm-item" href="/about/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2"/><path d="M10.5 21v-3.5h3V21"/></svg></span><span class="mm-tx"><span class="mm-ti">会社概要</span><span class="mm-de">会社情報・所在地・代表者について</span></span></a>
+          <a class="mm-item" href="/for-agent/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.2A2.2 2.2 0 0 1 11.2 4h1.6A2.2 2.2 0 0 1 15 6.2V8"/><path d="M3 13h18"/></svg></span><span class="mm-tx"><span class="mm-ti">業者の方へ</span><span class="mm-de">不動産会社・士業の方との連携窓口</span></span></a>
+        </div>
+      </div>
+    </nav>
+        <div class="header-contact">
+            <a href="tel:0727028043" class="header-tel">072-702-8043</a>
+        </div>
+    </header>
+<main class="lp">
+
+<section id="fv" class="lp-sec lp-fv"><div class="lp-in">
+<p class="lp-kicker">空き家の買取を検討中の方へ</p>
+<h1 class="lp-h1">空き家の買取、<br>仲介との違いは<br><em>“手残り”</em>で比べる</h1>
+<p class="lp-lead">「買取は安い」「仲介は時間がかかる」――どちらも半分だけ正解です。売却価格から手数料・片付け・修繕・待つ期間のコストを引いた<strong>最終的な手残り</strong>で並べると、選ぶべき方が見えてきます。</p>
+<figure class="lp-fig lp-fig-hero"><img src="/assets/img/akiya-old-wooden-house-1080.webp" alt="空き家になった古い木造住宅"><figcaption>イメージ写真</figcaption></figure>
+<div class="lp-cta lp-cta-fv">
+  <p class="lp-cta-lead">買取の相談は、話した方が早く進みます。</p>
+  <div class="lp-cta-btns"><a class="lp-btn lp-btn-phone is-primary" href="tel:0727028043" data-lp-cta="fv" data-kind="phone"><span class="lp-btn-main">電話で買取の相談をする</span><span class="lp-btn-sub">072-702-8043（10:00〜19:00／日曜・祝日休み）</span></a>
+<a class="lp-btn lp-btn-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-lp-cta="fv" data-kind="line"><span class="lp-btn-main">LINEで相談する</span><span class="lp-btn-sub">写真を送るだけでもOK</span></a></div>
+  
+</div>
+<p class="lp-next"><a href="#diff">まず、買取と仲介で何が違うのか<span aria-hidden="true"> ↓</span></a></p>
+</div></section>
+
+<section id="diff" class="lp-sec "><div class="lp-in">
+<p class="lp-kicker">違いを並べる</p>
+<h2 class="lp-h2">買取と仲介、6つの項目で比べると</h2>
+<div class="lp-ledger-wrap"><table class="lp-compare">
+  <thead><tr><th></th><th>買取<small>不動産会社が直接買う</small></th><th>仲介<small>一般の買主を探す</small></th></tr></thead>
+  <tbody>
+    <tr><th>売却価格の目安</th><td>相場の60〜75%前後になりやすい</td><td>相場の95〜100%前後を狙える</td></tr>
+    <tr><th>現金化までの期間</th><td>最短数週間〜1ヶ月程度</td><td>通常3〜6ヶ月程度</td></tr>
+    <tr><th>仲介手数料</th><td>不要</td><td>必要（法定上限内）</td></tr>
+    <tr><th>荷物・修繕</th><td>残置物そのまま・現状渡しが可能</td><td>原則は片付け・状況整理が必要（例外あり）</td></tr>
+    <tr><th>売却後の責任<small>契約不適合責任</small></th><td>免責が一般的</td><td>原則あり（古家は特約で免責も可）</td></tr>
+    <tr><th>向いているケース</th><td>急ぐ／再建築不可や深刻な老朽化など一般市場で売りにくい</td><td>少しでも高く／立地や条件を活かして手取りを最大化したい</td></tr>
+  </tbody>
+</table></div>
+<p class="lp-note">※ 目安は一般的な傾向で、物件・地域・時期によって変わります。詳しい解説はコラム<a href="/blog/akiya-kaitori-vs-chukai-01/">【前編】空き家売却は買取vs仲介どっちが得？</a>と<a href="/blog/akiya-kaitori-vs-chukai-02/">【後編】空き家売却は入口が9割！</a>で。</p>
+<p class="lp-body">ポイントは、<strong>価格だけを比べないこと</strong>。仲介で高く売れても、片付け費用や売れるまでの固定資産税・管理の手間がかかれば、手残りの差は縮みます。逆に、条件の良い家を買取に出すと、本来受け取れたはずの差額を手放すことになります。</p>
+<p class="lp-next"><a href="#fit">では、買取が向くのはどんな家か<span aria-hidden="true"> ↓</span></a></p>
+</div></section>
+
+<section id="fit" class="lp-sec lp-sec-warm"><div class="lp-in">
+<p class="lp-kicker">買取が向くケース</p>
+<h2 class="lp-h2">一般の買主が付きにくい条件ほど、<br>買取が選択肢になる</h2>
+<ol class="lp-fit">
+<li><div><p class="lp-fit-h">再建築不可</p><p>建て替えができないため住宅ローンが使いにくく、一般の買主が付きにくい家。</p></div><a class="lp-fit-n" href="#ev">この条件の当社成約 <b>3</b>件</a></li>
+<li><div><p class="lp-fit-h">道路に接していない土地（無道路地）</p><p>接道がないと建築ができず、仲介で買主を待つと長期化しやすい土地。</p></div><a class="lp-fit-n" href="#ev">この条件の当社成約 <b>2</b>件</a></li>
+<li><div><p class="lp-fit-h">市街化調整区域</p><p>原則として建築が制限される区域。買主が限られる。</p></div><a class="lp-fit-n" href="#ev">この条件の当社成約 <b>3</b>件</a></li>
+<li><div><p class="lp-fit-h">ライフラインが来ていない</p><p>電気・水道などの引き込みから考える必要がある物件。</p></div><a class="lp-fit-n" href="#ev">この条件の当社成約 <b>2</b>件</a></li>
+<li><div><p class="lp-fit-h">残置物が多い／遠方で通えない</p><p>片付けや立ち会いの回数を減らしたい、早く手放したい場合。</p></div></li>
+</ol>
+<p class="lp-note">※ 件数は当社の成約実績（仲介・買取の別は区別していません）のうち、記録上その条件があった件数です。</p>
+<p class="lp-next"><a href="#ev">実際に、こうした条件の家を成約させてきました<span aria-hidden="true"> ↓</span></a></p>
+</div></section>
+
+<section id="ev" class="lp-sec "><div class="lp-in">
+<p class="lp-kicker">証拠</p>
+<h2 class="lp-h2">このような条件の家を、<br>成約させてきた実績</h2>
+<p class="lp-body">下の事例は「買取実績」ではありません。売り方（仲介・買取）を問わず、当社が成約までお手伝いした実績から、買取の相談が多い条件のものを選んでいます。</p>
+<div class="lp-cases"><article class="lp-case is-big">
+  <div class="lp-case-top">
+    <p class="lp-case-place">尼崎市 大庄西町四<span>戸建</span></p>
+    <p class="lp-case-price"><small>成約価格</small>280万円</p>
+  </div>
+  
+  <dl class="lp-case-specs"><div><dt>土地</dt><dd>37.6㎡</dd></div><div><dt>建物</dt><dd>20.92㎡</dd></div><div><dt>建築年</dt><dd>1963年</dd></div><div><dt>成約</dt><dd>2023年8月</dd></div></dl>
+  <p class="lp-case-reason"><b>個別の事情</b>再建築不可</p>
+  <p class="lp-case-tags"><span>再建築不可</span><span>築古</span></p>
+</article>
+<article class="lp-case">
+  <div class="lp-case-top">
+    <p class="lp-case-place">富田林市 大字龍泉<span>戸建</span></p>
+    <p class="lp-case-price"><small>成約価格</small>498万円</p>
+  </div>
+  
+  <dl class="lp-case-specs"><div><dt>土地</dt><dd>54.92㎡</dd></div><div><dt>建物</dt><dd>117.9㎡</dd></div><div><dt>建築年</dt><dd>1991年</dd></div><div><dt>成約</dt><dd>2024年3月</dd></div></dl>
+  <p class="lp-case-reason"><b>個別の事情</b>リフォーム済・市街化調整区域</p>
+  <p class="lp-case-tags"><span>市街化調整区域</span><span>リフォームあり</span></p>
+</article>
+<article class="lp-case">
+  <div class="lp-case-top">
+    <p class="lp-case-place">川西市 南花屋敷二<span>土地</span></p>
+    <p class="lp-case-price"><small>成約価格</small>70万円</p>
+  </div>
+  
+  <dl class="lp-case-specs"><div><dt>土地</dt><dd>171㎡</dd></div><div><dt>成約</dt><dd>2024年4月</dd></div></dl>
+  <p class="lp-case-reason"><b>個別の事情</b>雑種地・無道路地・ライフラインなし</p>
+  <p class="lp-case-tags"><span>無道路地</span><span>ライフラインなし</span></p>
+</article></div>
+<p class="lp-note">※ 成約実績は、売主様・買主様の同意を得たものだけを掲載しています。所在地は町名までとし、番地は載せていません。「個別の事情」は社内の記録をそのまま表示しています。</p>
+<p class="lp-more"><a href="/results/">すべての成約実績を見る →</a></p>
+<div class="lp-cta lp-cta-middle">
+  <p class="lp-cta-lead">「うちの家はどっちが向く？」写真を送るだけで相談できます。</p>
+  <div class="lp-cta-btns"><a class="lp-btn lp-btn-line is-primary" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-lp-cta="middle" data-kind="line"><span class="lp-btn-main">LINEで相談する</span><span class="lp-btn-sub">写真を送るだけでもOK</span></a></div>
+  
+</div>
+<p class="lp-next"><a href="#market">買取価格の目安は、地域の実取引から出します<span aria-hidden="true"> ↓</span></a></p>
+</div></section>
+
+<section id="market" class="lp-sec lp-sec-warm"><div class="lp-in">
+<p class="lp-kicker">地域の取引データ</p>
+<h2 class="lp-h2">その地域で実際に取引された、<br>古い家・小さい土地</h2>
+<p class="lp-body">買取価格は「業者の言い値」ではなく、同じ地域で実際に取引された価格が土台になります。国土交通省が公開している取引データから、築年数が古いもの・面積が小さいもの・前面道路が狭いものを抜き出しました。</p>
+<div class="lp-ac" data-lp-ac data-city="kawanishi">
+  <label class="lp-ac-pick"><span>市・町を選ぶ</span><select class="lp-ac-city"><option value="kawanishi" selected>川西市</option><option value="inagawa">猪名川町</option><option value="takarazuka">宝塚市</option><option value="itami">伊丹市</option><option value="amagasaki">尼崎市</option><option value="kobe">神戸市</option><option value="osaka">大阪市</option><option value="nishinomiya">西宮市</option><option value="neyagawa">寝屋川市</option><option value="kyoto">京都市</option></select></label>
+  <div class="lp-ledger-wrap"><table class="lp-ledger lp-ac-table">
+    <thead><tr><th>地区</th><th>取引価格</th><th>面積</th><th>建築年・構造</th><th>条件</th><th>時期</th></tr></thead>
+    <tbody><tr><td>東多田</td><td class="num">860万円</td><td class="num">50㎡</td><td>1977年・木造</td><td>築古・狭小・接道難・格安</td><td>2026年第2四半期</td></tr>
+<tr><td>加茂</td><td class="num">370万円</td><td class="num">35㎡</td><td>1969年・木造</td><td>築古・狭小・格安</td><td>2026年第2四半期</td></tr>
+<tr><td>平野</td><td class="num">350万円</td><td class="num">270㎡</td><td>1968年・木造</td><td>築古・格安</td><td>2026年第2四半期</td></tr>
+<tr><td>錦松台</td><td class="num">550万円</td><td class="num">190㎡</td><td>1984年・木造</td><td>築古・格安</td><td>2026年第2四半期</td></tr>
+<tr><td>鼓が滝</td><td class="num">860万円</td><td class="num">200㎡</td><td>1971年・軽量鉄骨造</td><td>築古・格安</td><td>2026年第2四半期</td></tr>
+<tr><td>水明台</td><td class="num">980万円</td><td class="num">200㎡</td><td>1976年・木造</td><td>築古・格安</td><td>2026年第2四半期</td></tr></tbody>
+  </table></div>
+  <p class="lp-note">出典：国土交通省 不動産取引価格情報より（当社以外の取引を含みます）。「条件」は取引データの項目（築年・面積・前面道路の幅など）から機械的に付けた目安です。</p>
+  <script type="application/json" class="lp-ac-data">{"kawanishi":{"city":"川西市","items":[{"district":"東多田","kind":"宅地(土地と建物)","priceMan":860,"area":50,"builtYear":1977,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"加茂","kind":"宅地(土地と建物)","priceMan":370,"area":35,"builtYear":1969,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","格安"]},{"district":"平野","kind":"宅地(土地と建物)","priceMan":350,"area":270,"builtYear":1968,"structure":"木造","period":"2026年第2四半期","tags":["築古","格安"]},{"district":"錦松台","kind":"宅地(土地と建物)","priceMan":550,"area":190,"builtYear":1984,"structure":"木造","period":"2026年第2四半期","tags":["築古","格安"]},{"district":"鼓が滝","kind":"宅地(土地と建物)","priceMan":860,"area":200,"builtYear":1971,"structure":"軽量鉄骨造","period":"2026年第2四半期","tags":["築古","格安"]},{"district":"水明台","kind":"宅地(土地と建物)","priceMan":980,"area":200,"builtYear":1976,"structure":"木造","period":"2026年第2四半期","tags":["築古","格安"]}]},"inagawa":{"city":"猪名川町","items":[{"district":"清水","kind":"宅地(土地と建物)","priceMan":450,"area":175,"builtYear":1993,"structure":"木造","period":"2026年第2四半期","tags":["接道難","格安"]},{"district":"木津","kind":"宅地(土地と建物)","priceMan":450,"area":600,"builtYear":1988,"structure":"木造","period":"2026年第2四半期","tags":["格安"]},{"district":"仁頂寺","kind":"宅地(土地と建物)","priceMan":200,"area":155,"builtYear":1994,"structure":"木造","period":"2026年第1四半期","tags":["格安"]},{"district":"伏見台","kind":"宅地(土地と建物)","priceMan":1100,"area":195,"builtYear":1985,"structure":"木造","period":"2026年第1四半期","tags":["築古"]},{"district":"広根","kind":"宅地(土地と建物)","priceMan":100,"area":155,"builtYear":1973,"structure":"木造","period":"2025年第4四半期","tags":["築古","格安"]},{"district":"上野","kind":"宅地(土地と建物)","priceMan":250,"area":450,"builtYear":1968,"structure":"木造","period":"2025年第4四半期","tags":["築古","格安"]}]},"takarazuka":{"city":"宝塚市","items":[{"district":"安倉西","kind":"宅地(土地と建物)","priceMan":300,"area":60,"builtYear":1976,"structure":"ＲＣ","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"口谷西","kind":"宅地(土地と建物)","priceMan":840,"area":55,"builtYear":1971,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"中州","kind":"宅地(土地と建物)","priceMan":400,"area":75,"builtYear":1968,"structure":"木造","period":"2026年第2四半期","tags":["築古","接道難","格安"]},{"district":"長尾台","kind":"宅地(土地と建物)","priceMan":50,"area":155,"builtYear":1974,"structure":"木造","period":"2026年第2四半期","tags":["築古","格安"]},{"district":"野上","kind":"宅地(土地)","priceMan":680,"area":55,"builtYear":null,"structure":"","period":"2026年第2四半期","tags":["狭小","格安"]},{"district":"青葉台","kind":"宅地(土地と建物)","priceMan":800,"area":190,"builtYear":1972,"structure":"ＲＣ","period":"2026年第2四半期","tags":["築古","格安"]}]},"itami":{"city":"伊丹市","items":[{"district":"西野","kind":"宅地(土地と建物)","priceMan":570,"area":45,"builtYear":1972,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"昆陽","kind":"宅地(土地)","priceMan":1800,"area":115,"builtYear":null,"structure":"","period":"2026年第2四半期","tags":["接道難","格安"]},{"district":"北野","kind":"宅地(土地)","priceMan":1200,"area":70,"builtYear":null,"structure":"","period":"2026年第2四半期","tags":["格安"]},{"district":"池尻","kind":"宅地(土地と建物)","priceMan":3800,"area":100,"builtYear":2026,"structure":"木造","period":"2026年第2四半期","tags":["接道難"]},{"district":"船原","kind":"宅地(土地と建物)","priceMan":4400,"area":135,"builtYear":1969,"structure":"木造","period":"2026年第2四半期","tags":["築古"]},{"district":"西台","kind":"宅地(土地と建物)","priceMan":4700,"area":145,"builtYear":1986,"structure":"木造","period":"2026年第2四半期","tags":["接道難"]}]},"amagasaki":{"city":"尼崎市","items":[{"district":"杭瀬北新町","kind":"宅地(土地と建物)","priceMan":300,"area":40,"builtYear":1980,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"南清水","kind":"宅地(土地と建物)","priceMan":300,"area":40,"builtYear":1968,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"七松町","kind":"宅地(土地と建物)","priceMan":370,"area":55,"builtYear":1958,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"田能","kind":"宅地(土地と建物)","priceMan":390,"area":50,"builtYear":1966,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"西立花町","kind":"宅地(土地と建物)","priceMan":500,"area":60,"builtYear":1965,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"西昆陽","kind":"宅地(土地と建物)","priceMan":100,"area":65,"builtYear":1970,"structure":"木造","period":"2026年第2四半期","tags":["築古","接道難","格安"]}]},"kobe":{"city":"神戸市","items":[{"district":"水道筋","kind":"宅地(土地と建物)","priceMan":200,"area":45,"builtYear":1946,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"五色山","kind":"宅地(土地と建物)","priceMan":300,"area":50,"builtYear":1967,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"湊山町","kind":"宅地(土地と建物)","priceMan":400,"area":45,"builtYear":1971,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"須磨浦通","kind":"宅地(土地と建物)","priceMan":500,"area":50,"builtYear":1973,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"下祇園町","kind":"宅地(土地と建物)","priceMan":880,"area":55,"builtYear":1956,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"城が山","kind":"宅地(土地と建物)","priceMan":80,"area":95,"builtYear":1972,"structure":"木造","period":"2026年第2四半期","tags":["築古","接道難","格安"]}]},"osaka":{"city":"大阪市","items":[{"district":"上住吉","kind":"宅地(土地と建物)","priceMan":50,"area":35,"builtYear":1968,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"阿倍野筋","kind":"宅地(土地と建物)","priceMan":150,"area":40,"builtYear":1968,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"杭全","kind":"宅地(土地と建物)","priceMan":150,"area":35,"builtYear":1975,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"瓜破西","kind":"宅地(土地と建物)","priceMan":280,"area":35,"builtYear":1970,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"天下茶屋","kind":"宅地(土地と建物)","priceMan":350,"area":35,"builtYear":1979,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"鶴橋","kind":"宅地(土地と建物)","priceMan":420,"area":55,"builtYear":1975,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]}]},"nishinomiya":{"city":"西宮市","items":[{"district":"浜甲子園","kind":"宅地(土地と建物)","priceMan":400,"area":40,"builtYear":1977,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"松園町","kind":"宅地(土地と建物)","priceMan":1300,"area":45,"builtYear":1996,"structure":"木造","period":"2026年第2四半期","tags":["狭小","接道難","格安"]},{"district":"甲子園二番町","kind":"宅地(土地と建物)","priceMan":1500,"area":55,"builtYear":1977,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","格安"]},{"district":"甲子園浦風町","kind":"宅地(土地と建物)","priceMan":1800,"area":50,"builtYear":1978,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","格安"]},{"district":"平木町","kind":"宅地(土地と建物)","priceMan":1800,"area":60,"builtYear":1974,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","格安"]},{"district":"仁川町","kind":"宅地(土地と建物)","priceMan":500,"area":90,"builtYear":1972,"structure":"木造","period":"2026年第2四半期","tags":["築古","格安"]}]},"neyagawa":{"city":"寝屋川市","items":[{"district":"石津南町","kind":"宅地(土地と建物)","priceMan":160,"area":50,"builtYear":1973,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"川勝町","kind":"宅地(土地と建物)","priceMan":180,"area":45,"builtYear":1972,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"高柳","kind":"宅地(土地と建物)","priceMan":210,"area":50,"builtYear":1966,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"春日町","kind":"宅地(土地と建物)","priceMan":240,"area":35,"builtYear":1978,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"石津南町","kind":"宅地(土地と建物)","priceMan":280,"area":40,"builtYear":1973,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"高柳","kind":"宅地(土地と建物)","priceMan":330,"area":45,"builtYear":1968,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]}]},"kyoto":{"city":"京都市","items":[{"district":"修学院坪江町","kind":"宅地(土地と建物)","priceMan":230,"area":60,"builtYear":1972,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"淀美豆町","kind":"宅地(土地と建物)","priceMan":250,"area":45,"builtYear":1971,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"勧修寺西金ケ崎","kind":"宅地(土地と建物)","priceMan":250,"area":40,"builtYear":1983,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"山田北ノ町","kind":"宅地(土地と建物)","priceMan":280,"area":55,"builtYear":1966,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"西九条東島町","kind":"宅地(土地と建物)","priceMan":300,"area":60,"builtYear":1955,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]},{"district":"深草下川原町","kind":"宅地(土地と建物)","priceMan":400,"area":45,"builtYear":1965,"structure":"木造","period":"2026年第2四半期","tags":["築古","狭小","接道難","格安"]}]}}</script>
+</div>
+<p class="lp-next"><a href="#safe">価格の根拠を示したうえで、選んでいただきます<span aria-hidden="true"> ↓</span></a></p>
+</div></section>
+
+<section id="safe" class="lp-sec "><div class="lp-in">
+<p class="lp-kicker">安心して相談いただくために</p>
+<h2 class="lp-h2">買取に決める前に、<br>手残りを並べてお見せします</h2>
+<figure class="lp-fig"><img src="/assets/img/blog-key-handover.webp" alt="成約後の引き渡しで鍵を受け渡す様子" loading="lazy"><figcaption>イメージ写真</figcaption></figure>
+<ul class="lp-checks">
+  <li><b>買取価格には根拠を付けます。</b>地域の取引データと物件の条件から、なぜその金額なのかを説明します。</li>
+  <li><b>仲介で売った場合の手残りと並べます。</b>買取ありきで話を進めません。両方を比べてから選んでください。</li>
+  <li><b>断っても費用はかかりません。</b>相談・査定は無料で、売却の義務もありません。</li>
+  <li><b>残置物があるまま・遠方からでも相談できます。</b>片付ける前の段階でのご相談の方が、無駄な費用をかけずに済むことが多いです。</li>
+</ul>
+<p class="lp-next"><a href="#end">まずは電話で、状況をお聞かせください<span aria-hidden="true"> ↓</span></a></p>
+</div></section>
+
+<section id="end" class="lp-sec lp-sec-navy"><div class="lp-in">
+<h2 class="lp-h2">空き家の買取相談は、<br>電話がいちばん早く進みます</h2>
+<div class="lp-cta lp-cta-end">
+  
+  <div class="lp-cta-btns"><a class="lp-btn lp-btn-phone is-primary" href="tel:0727028043" data-lp-cta="end" data-kind="phone"><span class="lp-btn-main">電話で相談する</span><span class="lp-btn-sub">072-702-8043（10:00〜19:00／日曜・祝日休み）</span></a>
+<a class="lp-btn lp-btn-assess" href="/form/" data-lp-cta="end" data-kind="assess"><span class="lp-btn-main">まず金額だけ知りたい（AI査定）</span><span class="lp-btn-sub">相談・査定は無料／売却の義務はありません</span></a></div>
+  
+</div>
+<p class="lp-links">あわせて見る：<a href="/results/">成約実績</a>／<a href="/area/">地区別の相場</a>／<a href="/akiya/">空き家売却の総合ページ</a></p>
+</div></section>
+
+</main>
+<!-- Float Button Container -->
+    <div class="float-btn-container">
+        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="float-btn float-btn-line" data-track="float-line" title="LINEで相談">LINE<br>相談</a>
+        <a href="/form/" class="float-btn float-btn-inquiry" data-track="float-inquiry" title="無料査定">無料<br>査定</a>
+    </div>
+    
+    <!-- Footer -->
+    <footer style="background:#0f2456;color:rgba(255,255,255,.55);padding:32px 5% 20px;font-size:13.5px;line-height:1.9;text-align:center">
+  <div style="max-width:900px;margin:0 auto">
+    <p style="margin-bottom:12px"><span style="display:inline-block;background:#fff;border-radius:10px;padding:10px 18px;line-height:0"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" style="display:block"></picture></span></p>
+    <p style="margin-bottom:6px">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
+    <p style="margin-bottom:6px">宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
+    <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
+    <p style="margin-bottom:6px">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489" style="color:inherit">090-8161-6489</a></p>
+    <p style="margin-bottom:6px">当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
+    <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a></p>
+    <p style="margin-bottom:10px"><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">公式Instagram（@agentyell）</a></p>
+    <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a></p>
+    <p style="color:rgba(255,255,255,.62);font-size:13px">&copy; 2026 合同会社エージェントエール. All rights reserved.</p>
+  </div>
+</footer>
+<nav class="m-cta" aria-label="スマホ用クイック連絡">
+  <a href="tel:0727028043"><span class="ic" aria-hidden="true">📞</span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span>LINE相談</a>
+  <a href="/form/" class="primary"><span class="ic" aria-hidden="true">🏠</span>AI査定</a>
+</nav>
+<script>
+        // Float Button: Show/Hide on Scroll
+        window.addEventListener('scroll', () => {
+            const container = document.querySelector('.float-btn-container');
+            if (window.scrollY >= 400) {
+                document.body.classList.add('scroll-down');
+            } else {
+                document.body.classList.remove('scroll-down');
+            }
+        });
+    </script>
+<script src="/assets/lp.js" defer></script>
+</body>
+</html>

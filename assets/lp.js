@@ -1,0 +1,130 @@
+/* 集客用LP（/lp/<slug>/）のクライアント処理 — scripts/build-lp.js とセット
+ *  1. GA4 lp_cta（lp / position / kind）… data-lp-cta を持つ要素のクリックで送る
+ *     ※ phone_tap / mail_tap は assets/track.js、assess_complete はフォーム側、callback_submit は下の折り返し送信で発火
+ *  2. 折り返し依頼（電話番号だけ）… トップページと同じ GAS 受け口（type:'callback'）
+ *  3. 地区相場ウィジェット … /assets/data/district/<市>.json を、選ばれた市の分だけ読む
+ *  4. 地域の取引事例の市切り替え … ページに焼き込んだ JSON から描画
+ */
+(function () {
+  'use strict';
+  var LP = (document.body && document.body.getAttribute('data-lp')) || '';
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var yen = function (n) { return Math.round(n).toLocaleString('ja-JP'); };
+  var man = function (y) { return Math.round(y / 10000).toLocaleString('ja-JP') + '万円'; };
+
+  // ---------- 1. lp_cta ----------
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-lp-cta]') : null;
+    if (!el) return;
+    var params = { lp: LP, position: el.getAttribute('data-lp-cta'), kind: el.getAttribute('data-kind') };
+    if (typeof gtag === 'function') gtag('event', 'lp_cta', params);
+    if (typeof window.clarity === 'function') window.clarity('event', 'lp_cta_' + params.kind + '_' + params.position);
+  }, true);
+
+  // ---------- 2. 折り返し依頼 ----------
+  var loaded = Date.now();
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-lp-cb]'), function (form) {
+    var box = form.closest('.lp-cb');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var telEl = form.querySelector('input[type="tel"]');
+      var hp = form.querySelector('.lp-hp input');
+      var tel = (telEl.value || '').replace(/[^0-9]/g, '');
+      if (tel.length < 10 || tel.length > 11) { telEl.focus(); telEl.setCustomValidity('電話番号を正しく入力してください。'); telEl.reportValidity(); telEl.setCustomValidity(''); return; }
+      var btn = form.querySelector('button');
+      btn.disabled = true; btn.textContent = '送信中...';
+      fetch(GAS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ type: 'callback', phone: tel, page: 'lp-' + LP, website: hp ? hp.value : '', elapsed: Date.now() - loaded }) })
+        .then(function () {
+          form.style.display = 'none';
+          var done = box && box.querySelector('.lp-cb-done'); if (done) done.hidden = false;
+          if (typeof gtag === 'function') gtag('event', 'callback_submit', { page: location.pathname });
+        })
+        .catch(function () {
+          btn.disabled = false; btn.textContent = '折り返しを依頼する';
+          var note = box && box.querySelector('.lp-cb-note');
+          if (note) note.textContent = '送信できませんでした。お手数ですが、お電話（072-702-8043）でご連絡ください。';
+        });
+    });
+  });
+
+  // ---------- 3. 地区相場 ----------
+  var cache = {};
+  function loadCity(slug) {
+    if (cache[slug]) return cache[slug];
+    cache[slug] = fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json').then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
+    });
+    return cache[slug];
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lp-dist]'), function (root) {
+    var citySel = root.querySelector('.lp-dist-city');
+    var nameSel = root.querySelector('.lp-dist-name');
+    var areaIn = root.querySelector('.lp-dist-area');
+    var card = root.querySelector('.lp-dist-card');
+    var stat = root.querySelector('.lp-dist-static');
+    var go = root.querySelector('.lp-dist-go a');
+    var current = null;
+    function fillNames(slug) {
+      nameSel.innerHTML = '<option value="">読み込み中…</option>';
+      loadCity(slug).then(function (c) {
+        current = c;
+        var opts = c.districts.slice().sort(function (a, b) { return a.name.localeCompare(b.name, 'ja'); })
+          .map(function (d) { return '<option value="' + esc(d.name) + '">' + esc(d.name) + '（' + d.n + '件）</option>'; });
+        nameSel.innerHTML = '<option value="">地区を選んでください（' + c.districts.length + '地区）</option>' + opts.join('');
+      }).catch(function () {
+        nameSel.innerHTML = '<option value="">地区データを読み込めませんでした</option>';
+      });
+    }
+    function show() {
+      if (!current) return;
+      var d = null;
+      for (var i = 0; i < current.districts.length; i++) if (current.districts[i].name === nameSel.value) d = current.districts[i];
+      if (!d) { card.hidden = true; if (stat) stat.hidden = false; return; }
+      if (stat) stat.hidden = true;
+      card.hidden = false;
+      card.querySelector('.lp-dist-title').textContent = current.city + ' ' + d.name;
+      card.querySelector('.v-median').textContent = yen(d.median) + '円/㎡';
+      card.querySelector('.v-tsubo').textContent = yen(d.tsubo) + '円/坪';
+      card.querySelector('.v-range').textContent = yen(d.q25) + '〜' + yen(d.q75) + '円/㎡';
+      card.querySelector('.v-n').textContent = d.n + '件';
+      card.querySelector('.lp-dist-warn').hidden = d.n >= 5;
+      var est = card.querySelector('.lp-dist-est');
+      var area = areaIn ? parseFloat(areaIn.value) : NaN;
+      var href = '/form/?district=' + encodeURIComponent(d.name);
+      if (area > 0) {
+        est.hidden = false;
+        est.innerHTML = '土地' + esc(area) + '㎡の場合、地区の中央値で計算すると <b>約' + man(d.median * area) + '</b>。中央の約半数は ' +
+          man(d.q25 * area) + '〜' + man(d.q75 * area) + ' の幅に入ります（土地の参考価格。建物の状態・道路・形などで実際の価格は変わります）。';
+        href += '&area=' + encodeURIComponent(area) + '&estimate=' + Math.round(d.median * area);
+      } else { est.hidden = true; }
+      if (go) go.setAttribute('href', href);
+    }
+    var slug = citySel ? citySel.value : root.getAttribute('data-city');
+    fillNames(slug);
+    if (citySel && citySel.tagName === 'SELECT') citySel.addEventListener('change', function () { card.hidden = true; if (stat) stat.hidden = true; current = null; fillNames(citySel.value); });
+    nameSel.addEventListener('change', function () {
+      show();
+      if (nameSel.value && typeof gtag === 'function') gtag('event', 'lp_district_select', { lp: LP });
+    });
+    if (areaIn) areaIn.addEventListener('input', show);
+  });
+
+  // ---------- 4. 地域の取引事例 ----------
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lp-ac]'), function (root) {
+    var sel = root.querySelector('.lp-ac-city');
+    var dataEl = root.querySelector('.lp-ac-data');
+    if (!sel || !dataEl) return;
+    var data; try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    var tbody = root.querySelector('tbody');
+    sel.addEventListener('change', function () {
+      var c = data[sel.value]; if (!c) return;
+      tbody.innerHTML = c.items.map(function (x) {
+        return '<tr><td>' + esc(x.district) + '</td><td class="num">' + Number(x.priceMan).toLocaleString('ja-JP') + '万円</td><td class="num">' +
+          (x.area ? Number(x.area).toLocaleString('ja-JP') + '㎡' : '—') + '</td><td>' + (x.builtYear ? x.builtYear + '年' : '—') + (x.structure ? '・' + esc(x.structure) : '') +
+          '</td><td>' + esc((x.tags || []).join('・')) + '</td><td>' + esc(x.period || '') + '</td></tr>';
+      }).join('');
+    });
+  });
+})();
