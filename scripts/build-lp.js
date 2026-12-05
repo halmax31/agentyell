@@ -841,9 +841,436 @@ function writeDistrictSplit(outDir, stats) {
   });
 }
 
+// =====================================================================
+// 外国人買主向けLP（3言語） /lp/buy-japan/(英語) /lp/buy-japan/zh/(簡体中文) /lp/buy-japan/ko/(한국어)
+//   同じ内容の翻訳ではなく、各市場の需要動向（報道・公的統計・仲介大手の公開情報）に基づいて
+//   訴求の軸と順序を言語ごとに変えている。根拠メモ: research/foreign-buyer-lp-2026-12-06.md
+//   数字は日本語LPと同じく実データ（D.results / D.stats）から自動計算し、手書きしない。
+//   価格は円建てが正。外貨は「参考換算（2025年12月時点の目安）」としてだけ添える。
+//   主導線はメール（hello@agentyell.jp）。電話コールバックと日本語フォームは主導線にしない。
+// =====================================================================
+const FX_RATE = { usd: 150, cny: 21.5, krw100: 950 }; // 参考換算レート（2025年12月時点の目安）
+const jpy = (manVal) => '¥' + Math.round(Number(manVal) * 10000).toLocaleString('en-US');
+const fxRef = (manVal, lang) => {
+  const v = Number(manVal) * 10000;
+  if (lang === 'zh') return '≈ 人民币' + Math.round(v / FX_RATE.cny).toLocaleString('en-US') + '元';
+  if (lang === 'ko') return '≈ ' + Math.round(v / 100 * FX_RATE.krw100).toLocaleString('en-US') + '원';
+  return '≈ US$' + Math.round(v / FX_RATE.usd).toLocaleString('en-US');
+};
+function intlStats(D) {
+  const R = D.results || [];
+  const prices = R.map((r) => Number(r.priceMan)).filter((x) => x > 0);
+  const houses = R.filter((r) => r.type === '戸建');
+  const hp = houses.map((r) => Number(r.priceMan)).filter((x) => x > 0);
+  return { total: R.length, houses: houses.length, minAll: Math.min.apply(null, prices), minHouse: Math.min.apply(null, hp), wake: R.filter(isWakeari).length };
+}
+const IX_TAGS = {
+  en: { saikenchiku: 'Non-rebuildable lot', chosei: 'Urbanization-control area', mudoro: 'No road access', shido: 'Private-road share', kyosho: 'Narrow lot', chikko: 'Built in or before 1985', lifeline: 'Utilities not connected', kuikigai: 'Outside city-planning area', henkei: 'Irregular-shaped lot', kokuchi: 'Disclosure items apply', sozoku: 'Inherited property', akiya: 'Vacant house (akiya)', shakuchi: 'Leased land', jiko: 'Stigmatized property', reform: 'Renovated' },
+  zh: { saikenchiku: '不可重建', chosei: '市街化调整区域', mudoro: '无道路接壤', shido: '含私道负担', kyosho: '狭小地块', chikko: '1985年以前建造', lifeline: '水电等未接通', kuikigai: '城市规划区域外', henkei: '不规则地块', kokuchi: '有告知事项', sozoku: '继承房产', akiya: '空置房', shakuchi: '借地（租赁土地）', jiko: '事故房', reform: '已翻新' },
+  ko: { saikenchiku: '재건축 불가', chosei: '시가화조정구역', mudoro: '도로 접합 없음', shido: '사도 부담 있음', kyosho: '협소한 토지', chikko: '1985년 이전 건축', lifeline: '라이프라인 미연결', kuikigai: '도시계획구역 외', henkei: '부정형 토지', kokuchi: '고지사항 있음', sozoku: '상속 부동산', akiya: '빈집(아키야)', shakuchi: '차지(借地)', jiko: '사고 물건', reform: '리폼 완료' },
+};
+const IX_TYPE = {
+  en: { '戸建': 'Detached house', '土地': 'Land', 'マンション': 'Condominium' },
+  zh: { '戸建': '独栋住宅', '土地': '土地', 'マンション': '公寓' },
+  ko: { '戸建': '단독주택', '土地': '토지', 'マンション': '콘도미니엄' },
+};
+function ymIntl(d, lang) {
+  const m = String(d || '').match(/^(\d{4})-(\d{2})/);
+  if (!m) return '';
+  const mo = parseInt(m[2], 10);
+  if (lang === 'zh') return `${m[1]}年${mo}月`;
+  if (lang === 'ko') return `${m[1]}년 ${mo}월`;
+  return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][mo - 1] + ' ' + m[1];
+}
+function ixCase(r, lang, L) {
+  const tags = tagsOf(r).map((t) => IX_TAGS[lang][t.id]).filter(Boolean).slice(0, 4);
+  const specs = [
+    [L.cases.land, r.land ? num(r.land) + ' m²' : ''],
+    [L.cases.building, r.bldg ? num(r.bldg) + ' m²' : ''],
+    [L.cases.built, r.builtYear ? String(r.builtYear) : ''],
+    [L.cases.sold, ymIntl(r.date, lang)],
+  ].filter((x) => x[1]);
+  return `<article class="ix-case">
+  <div class="ix-case-top">
+    <p class="ix-case-place">${esc(placeOf(r) || r.city)}${r.type ? `<span>${esc(IX_TYPE[lang][r.type] || r.type)}</span>` : ''}</p>
+    <p class="ix-case-price"><small>${esc(L.cases.soldPrice)}</small>${esc(jpy(r.priceMan))}</p>
+  </div>
+  <dl class="ix-case-specs">${specs.map((x) => `<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>
+  ${tags.length ? `<p class="ix-case-tags">${tags.map((t) => `<span>${esc(t)}</span>`).join('')}</p>` : ''}
+</article>`;
+}
+
+// ---------- 外国人LPの枠（日本語サイトのヘッダー/フッターは使わず、言語ごとの最小クロームにする） ----------
+const INTL_PATH_OF = { en: '/lp/buy-japan/', zh: '/lp/buy-japan/zh/', ko: '/lp/buy-japan/ko/' };
+const INTL_BUILDERS = [
+  { lang: 'en', path: 'buy-japan' },
+  { lang: 'zh', path: 'buy-japan/zh' },
+  { lang: 'ko', path: 'buy-japan/ko' },
+];
+const ixMailHref = (L) => 'mailto:hello@agentyell.jp?subject=' + encodeURIComponent(L.subject);
+function ixMailBtn(L, position, primary) {
+  return `<a class="ix-btn${primary ? ' is-primary' : ''}" href="${ixMailHref(L)}" data-lp-cta="${position}" data-kind="mail"><span class="ix-btn-main">${L.mailMain}</span><span class="ix-btn-sub">${L.mailSub}</span></a>`;
+}
+function ixFormBtn(L, position) {
+  return `<a class="ix-btn" href="/form/" data-lp-cta="${position}" data-kind="assess"><span class="ix-btn-main">${L.formMain}</span><span class="ix-btn-sub">${L.formSub}</span></a>`;
+}
+function pageIntl(lang, L, main) {
+  const p = INTL_PATH_OF[lang];
+  const url = SITE + p;
+  const head = TPL.head.replace('<html lang="ja">', `<html lang="${L.htmlLang}">`);
+  const hreflang = [['en', INTL_PATH_OF.en], ['zh-Hans', INTL_PATH_OF.zh], ['ko', INTL_PATH_OF.ko], ['x-default', INTL_PATH_OF.en]]
+    .map(([hl, hp]) => `<link rel="alternate" hreflang="${hl}" href="${SITE}${hp}">`).join('\n');
+  const meta = [
+    `<title>${esc(L.title)}</title>`,
+    `<meta name="description" content="${esc(L.desc)}">`,
+    `<link rel="canonical" href="${url}">`,
+    '<meta property="og:type" content="website">',
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:title" content="${esc(L.title)}">`,
+    `<meta property="og:description" content="${esc(L.desc)}">`,
+    `<meta property="og:image" content="${SITE}/assets/og.png">`,
+    '<meta property="og:site_name" content="AGEnt-YeLL">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${esc(L.title)}">`,
+    `<meta name="twitter:description" content="${esc(L.desc)}">`,
+    `<meta name="twitter:image" content="${SITE}/assets/og.png">`,
+    hreflang,
+    L.font ? `<link href="${L.font}" rel="stylesheet">` : '',
+    '<link rel="stylesheet" href="/assets/lp-intl.css">',
+    jld(crumbLd([['AGEnt-YeLL', '/'], [L.crumb, p]])),
+  ].filter(Boolean).join('\n');
+  const langNav = [['en', 'English'], ['zh', '简体中文'], ['ko', '한국어']]
+    .map(([k, label]) => `<a href="${INTL_PATH_OF[k]}"${k === lang ? ' class="on" aria-current="page"' : ''}>${label}</a>`).join('');
+  const header = `<header class="ix-head"><div class="ix-head-in">
+<a href="/" class="ix-logo"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL" width="1000" height="287"></picture></a>
+<nav class="ix-lang" aria-label="Language">${langNav}</nav>
+<a class="ix-head-mail" href="${ixMailHref(L)}" data-lp-cta="header" data-kind="mail">${L.headMail}</a>
+</div></header>`;
+  const footer = `<footer class="ix-foot"><div class="ix-in">
+<p class="ix-foot-name">AGEnt-YeLL LLC（合同会社エージェントエール）</p>
+<p>${L.foot.license}</p>
+<p>${L.foot.address}</p>
+<p>${L.foot.contact}</p>
+<p class="ix-foot-note">${L.foot.note}</p>
+</div></footer>`;
+  const bar = `<nav class="ix-bar" aria-label="Contact">
+<a class="ix-bar-mail" href="${ixMailHref(L)}" data-lp-cta="bar" data-kind="mail">${L.barMail}</a>
+<a class="ix-bar-form" href="/form/" data-lp-cta="bar" data-kind="assess">${L.barForm}</a>
+</nav>`;
+  return `${head}\n${meta}\n</head>\n<body data-lp="buy-japan-${lang}">\n${header}\n<main class="ix">\n${main}\n</main>\n${footer}\n${bar}\n<script src="/assets/track.js" defer></script>\n<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
+}
+
+// ---------- 外国人LPのセクション部品 ----------
+const ixSec = (id, cls, inner) => `<section id="${id}" class="ix-sec ${cls || ''}"><div class="ix-in">\n${inner}\n</div></section>`;
+const ixKick = (t) => `<p class="ix-kicker">${t}</p>`;
+function ixHero(L) {
+  return `<section class="ix-hero">
+<figure class="ix-hero-fig"><img src="${L.heroImg}" alt="${esc(L.heroAlt)}"><figcaption>${esc(L.imgNote)}</figcaption></figure>
+<div class="ix-hero-body"><div class="ix-in">
+${ixKick(L.kicker)}
+<h1 class="ix-h1">${L.h1}</h1>
+<p class="ix-lead">${L.lead}</p>
+<div class="ix-cta-row">${ixMailBtn(L, 'fv', true)}${ixFormBtn(L, 'fv')}</div>
+<p class="ix-form-note">${L.formNote}</p>
+</div></div>
+<div class="ix-stats"><div class="ix-in ix-stats-grid">
+${L.stats.map((s) => `<div class="ix-stat"><b>${s.n}</b><span>${s.t}</span></div>`).join('')}
+</div><p class="ix-fx">${L.fxNote}</p></div>
+</section>`;
+}
+function ixCards(id, cls, head, cards) {
+  return ixSec(id, cls, `${ixKick(head.kicker)}<h2 class="ix-h2">${head.h2}</h2>${head.lead ? `<p class="ix-body">${head.lead}</p>` : ''}
+${head.img ? `<figure class="ix-fig"><img src="${head.img}" alt="${esc(head.imgAlt || '')}" loading="lazy"><figcaption>${esc(head.imgNote || '')}</figcaption></figure>` : ''}
+<div class="ix-cards">${cards.map((c) => `<article class="ix-card"><h3>${c.h}</h3><p>${c.p}</p></article>`).join('')}</div>`);
+}
+function ixPrices(D, lang, L, cls) {
+  const st = D.stats.cities[L.priceCity];
+  if (!st) return '';
+  const top = st.districts.slice().sort((a, b) => b.n - a.n).slice(0, 6);
+  return ixSec('prices', cls, `${ixKick(L.prices.kicker)}<h2 class="ix-h2">${L.prices.h2}</h2><p class="ix-body">${L.prices.lead}</p>
+<div class="ix-table-wrap"><table class="ix-table"><thead><tr><th>${L.prices.colD}</th><th>${L.prices.colM}</th><th>${L.prices.colT}</th><th>${L.prices.colN}</th></tr></thead>
+<tbody>${top.map((d) => `<tr><td>${esc(st.city)} ${esc(d.name)}</td><td class="num">${yen(d.median)}</td><td class="num">${yen(d.tsubo)}</td><td class="num">${d.n}</td></tr>`).join('')}</tbody></table></div>
+<p class="ix-note">${L.prices.src.replace('{updated}', esc(D.stats.updated))}</p>`);
+}
+function ixCases(D, lang, L, cls) {
+  const R = D.results;
+  const houses = R.filter((r) => r.type === '戸建');
+  const picks = houses.slice(0, 3);
+  const cheapest = R.reduce((a, r) => (Number(r.priceMan) > 0 && (!a || Number(r.priceMan) < Number(a.priceMan)) ? r : a), null);
+  if (cheapest && !picks.includes(cheapest)) picks.push(cheapest);
+  if (!picks.length) return '';
+  return ixSec('cases', cls, `${ixKick(L.cases.kicker)}<h2 class="ix-h2">${L.cases.h2}</h2><p class="ix-body">${L.cases.lead}</p>
+<div class="ix-cases">${picks.map((r) => ixCase(r, lang, L)).join('')}</div>
+<p class="ix-note">${L.cases.note}</p>
+<p class="ix-more"><a href="/results/">${L.cases.allLink} →</a></p>
+<div class="ix-cta-row">${ixMailBtn(L, 'middle', true)}</div>`);
+}
+function ixMinpaku(L, cls) {
+  if (!L.minpaku) return '';
+  return ixSec('minpaku', cls, `${ixKick(L.minpaku.kicker)}<h2 class="ix-h2">${L.minpaku.h2}</h2>${L.minpaku.paras.map((p) => `<p class="ix-body">${p}</p>`).join('')}`);
+}
+function ixSteps(L, cls) {
+  return ixSec('steps', cls, `${ixKick(L.steps.kicker)}<h2 class="ix-h2">${L.steps.h2}</h2>
+<ol class="ix-steps">${L.steps.items.map((s, i) => `<li><span class="ix-step-n">${i + 1}</span><div><h3>${s.h}</h3><p>${s.p}</p></div></li>`).join('')}</ol>`);
+}
+function ixNotes(L, cls) {
+  return ixSec('notes', cls, `${ixKick(L.notes.kicker)}<h2 class="ix-h2">${L.notes.h2}</h2>
+<div class="ix-notes">${L.notes.items.map((n) => `<div class="ix-note-item"><h3>${n.h}</h3><p>${n.p}</p></div>`).join('')}</div>`);
+}
+function ixEnd(L) {
+  return `<section class="ix-end"><div class="ix-in"><h2 class="ix-h2">${L.end.h2}</h2><p class="ix-body">${L.end.lead}</p>
+<div class="ix-cta-row">${ixMailBtn(L, 'end', true)}${ixFormBtn(L, 'end')}</div>
+<p class="ix-form-note">${L.formNote}</p>
+<p class="ix-phone">${L.phoneLine}</p></div></section>`;
+}
+
+// ---------- 外国人LPの文面（言語ごとに訴求を変える。S = 実データ集計） ----------
+const IX_COPY = {};
+IX_COPY.en = (S) => ({
+  htmlLang: 'en', font: '', priceCity: 'kawanishi',
+  title: 'Buy a House in Japan from Overseas | Akiya & Off-Market Homes near Osaka — AGEnt-YeLL',
+  desc: 'Japan has about 9 million empty homes. AGEnt-YeLL sells the houses local buyers pass over — akiya, inherited homes, non-rebuildable lots — around Osaka, Kobe and Kyoto, with support in English from first email to registration.',
+  crumb: 'Buy a House in Japan',
+  subject: 'Inquiry: buying property in Japan',
+  headMail: 'Email us',
+  heroImg: '/assets/img/akiya-old-wooden-house-1080.webp', heroAlt: 'An old wooden vacant house in Japan',
+  imgNote: 'Representative image',
+  kicker: 'FOR BUYERS OUTSIDE JAPAN — OSAKA · KOBE · KYOTO',
+  h1: 'Japan’s “unsellable” houses are <em>the world’s opportunity</em>.',
+  lead: 'About <b>9 million homes</b> in Japan stand empty — 13.8% of all housing (Ministry of Internal Affairs and Communications, 2023 survey). In the suburbs of Osaka, Kobe and Kyoto, solid houses are passed over by local buyers because they are old, oddly shaped, or hard to finance. Selling exactly those houses is our specialty — and everything is disclosed up front, in English.',
+  stats: [
+    { n: '9,000,000', t: 'empty homes (akiya) across Japan — 13.8% of all housing (MIC, 2023)' },
+    { n: String(S.total), t: 'properties sold by AGEnt-YeLL so far — houses and land' },
+    { n: jpy(S.minHouse), t: `the lowest price a detached house has sold for through us (${fxRef(S.minHouse, 'en')}*)` },
+    { n: String(S.wake), t: 'of our sales carried “difficult” conditions — and closed anyway' },
+  ],
+  fxNote: '* Reference conversion at approximate December 2025 rates (US$1 ≈ ¥150). All prices are in Japanese yen.',
+  mailMain: 'Email us — free, no obligation', mailSub: 'hello@agentyell.jp — we reply in English',
+  formMain: 'Free AI valuation', formSub: 'Online form (in Japanese)',
+  formNote: 'The valuation form is in Japanese. Email is the easiest way to reach us in English.',
+  phoneLine: 'Office phone (Japanese only): +81-72-702-8043, 10:00–19:00 JST (closed Sundays & holidays)',
+  barMail: 'Email us', barForm: 'AI valuation (JA form)',
+  why: { kicker: 'WHY SO CHEAP', h2: 'Why these houses are cheap — and why now', cards: [
+    { h: 'A shrinking population', p: 'Japan’s population peaked in 2008. Houses outlived their owners, and heirs often live in distant cities — so homes sit empty for years.' },
+    { h: 'A new-build culture', p: 'Japanese buyers overwhelmingly prefer brand-new homes, so older houses lose market value fast — even when they are structurally sound.' },
+    { h: 'A historically weak yen', p: 'The yen has traded near multi-decade lows. A house priced in yen costs far less in dollars, pounds or euros than it did five years ago.' },
+    { h: 'No nationality rules', p: 'Anyone can buy and own Japanese real estate, whatever their nationality or residency. There is no foreign-buyer surcharge and no ownership restriction.' },
+  ] },
+  edge: { kicker: 'WHAT WE DO DIFFERENTLY', h2: 'Access and honesty that listing sites can’t give you',
+    img: '/assets/img/blog-key-handover.webp', imgAlt: 'Handing over the keys after a completed purchase', imgNote: 'Representative image',
+    cards: [
+      { h: 'Off-market properties', p: 'Japanese agents share listings on REINS, a professionals-only network. Many properties — including ones whose owners want a quiet sale — never appear on public portals. We search REINS and our local network on your behalf.' },
+      { h: 'Specialists in “difficult” houses', p: 'Non-rebuildable lots, landlocked plots, urbanization-control areas, inherited homes with the belongings still inside: these are the properties other agencies turn away — and where the price gaps are.' },
+      { h: 'Problems stated up front', p: 'Conditions, defects and legal restrictions are explained before you commit. If a house is wrong for your purpose, we tell you that instead.' },
+    ] },
+  prices: { kicker: 'REAL TRANSACTION DATA', h2: 'What land actually trades for near our office',
+    lead: 'Our office is in Kawanishi, Hyogo — a residential city within commuting range of Osaka. These are the districts with the most recorded transactions, at median prices per square metre.',
+    colD: 'District', colM: 'Median (¥/m²)', colT: 'Per tsubo (¥)', colN: 'Deals',
+    src: 'Source: Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Real Estate Transaction Price Information (compiled {updated}). Medians of actual transactions — not asking prices.' },
+  cases: { kicker: 'PROOF, NOT PROMISES', h2: 'Houses and land we have actually sold',
+    lead: 'Not mock-ups and not other companies’ deals — properties we actually took from listing to closing.',
+    note: 'Real transactions handled by AGEnt-YeLL, published with the parties’ consent. Locations are shown to district level only; condition tags come from our own records.',
+    allLink: 'See all results (Japanese page)',
+    land: 'Land', building: 'Building', built: 'Built', sold: 'Sold', soldPrice: 'Sold for' },
+  minpaku: null,
+  steps: { kicker: 'HOW IT WORKS', h2: 'Buying from overseas, step by step', items: [
+    { h: 'Email us', p: 'Tell us your budget, preferred area and purpose — living in it, a second home, or renting it out. We reply in English with a frank first read on what is realistic.' },
+    { h: 'Property proposals', p: 'We search REINS and our local network, including off-market properties, and send candidates with prices, conditions and known issues.' },
+    { h: 'Viewing and questions', p: 'Come and see the property, or review photos, video and documents from home. Ask us anything — if a house has a defect, we name it.' },
+    { h: 'Contract', p: 'A licensed agent gives the statutory explanation of important matters and walks you through the purchase agreement, with the key terms explained in English. You pay the deposit and sign.' },
+    { h: 'Registration and handover', p: 'A judicial scrivener (shihō-shoshi) registers the ownership transfer in your name. For non-residents, we also support the Foreign Exchange Act report (due within 20 days of acquisition) and the appointment of a tax representative. Then the keys are yours.' },
+  ] },
+  notes: { kicker: 'READ THIS FIRST', h2: 'Honest notes before you buy', items: [
+    { h: 'A house does not come with a visa', p: 'Buying property in Japan does not grant any residency status. If you plan to live in Japan, check your visa options separately — never buy on the assumption that ownership lets you stay.' },
+    { h: 'Most overseas buyers pay cash', p: 'Mortgages for non-residents are very limited in Japan. Please plan on a cash purchase unless you live and work in Japan.' },
+    { h: 'Paperwork after purchase', p: 'Non-resident buyers must file a report under the Foreign Exchange and Foreign Trade Act within 20 days of acquisition, and appoint a tax representative in Japan for property-tax notices. We handle both with the judicial scrivener.' },
+    { h: 'Cheap to buy is not cheap to own', p: 'An older house may need renovation costing more than the purchase price, and property tax is billed every year. We disclose the known condition of every property before you buy.' },
+    { h: 'Farmland and forest land are different', p: 'Some rural properties include land registered as farmland or forest, which follows separate transfer rules. We check the registry for every property before you commit.' },
+    { h: 'Short-term rentals are regulated', p: 'Letting a house to tourists requires registration under the Residential Lodging Business Act (max. 180 operating days a year) or a special-zone licence where available, and rules differ by city. Never assume rental income until we confirm the property can legally operate.' },
+  ] },
+  end: { h2: 'Tell us what you are looking for.', lead: 'Budget, area, purpose — three lines in an email is enough to start. If we cannot find a fit, we will tell you that too.' },
+  foot: {
+    license: 'Licensed real estate agency — Hyogo Governor (1) No. 300618（宅地建物取引業者 兵庫県知事（1）第300618号）',
+    address: '1-20-10-1105 Hiuchi, Kawanishi, Hyogo 669-1521, Japan',
+    contact: 'Email: hello@agentyell.jp / Tel: +81-72-702-8043 (Japanese only)',
+    note: 'Prices on this page are in Japanese yen; foreign-currency figures are reference conversions at approximate December 2025 rates. This page is general information, not an offer of any specific property.',
+  },
+});
+
+IX_COPY.zh = (S) => ({
+  htmlLang: 'zh-Hans', font: 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap', priceCity: 'osaka',
+  title: '在日本买房｜大阪·神户·京都都市圈的非公开房源与空置房 — AGEnt-YeLL',
+  desc: '日元处于历史低位，海外买家正在买入日本房产。AGEnt-YeLL 专营日本本地市场难以出售的房产——空置房、继承房、不可重建地块，并可介绍未在公开门户发布的非公开房源。中文咨询，价格以日元为准。',
+  crumb: '在日本买房',
+  subject: '咨询：在日本购买房产',
+  headMail: '邮件咨询',
+  heroImg: '/assets/img/area-osaka.webp', heroAlt: '大阪的住宅区街景',
+  imgNote: '示意图片',
+  kicker: '面向海外买家 · 大阪—神户—京都都市圈',
+  h1: '被日本本地买家跳过的房子，<em>正是价格洼地</em>。',
+  lead: '2025年上半年，海外投资者在日本购买房地产的金额<b>超过1万亿日元</b>，创下历史新高。原因很直接：日元便宜、利率低，而且日本对外国买家几乎没有限制。而真正有价格空间的，是本地买家不愿接手的房子——空置多年的老房、无法重建的地块、继承后无人居住的住宅。这正是我们的专长。',
+  stats: [
+    { n: '超1万亿日元', t: '2025年上半年海外投资者在日本的购房金额（历史新高）' },
+    { n: S.total + '件', t: '本公司已成交房产（住宅与土地）' },
+    { n: jpy(S.minHouse), t: `本公司成交独栋住宅的最低价（${fxRef(S.minHouse, 'zh')}*）` },
+    { n: S.wake + '件', t: '带有“难题”（不可重建、继承、长期空置等）的成交' },
+  ],
+  fxNote: '* 参考换算：按2025年12月的大致汇率（1元人民币 ≈ 21.5日元）。所有价格均以日元为准。',
+  mailMain: '发邮件咨询（免费）', mailSub: 'hello@agentyell.jp — 我们用中文回复',
+  formMain: '免费AI估价', formSub: '在线表格（日文页面）',
+  formNote: '估价表为日文页面。用中文咨询，请直接给我们发邮件。',
+  phoneLine: '公司电话（仅日语）：+81-72-702-8043（日本时间10:00–19:00，周日及节假日休息）',
+  barMail: '邮件咨询', barForm: 'AI估价（日文）',
+  why: { kicker: '为什么是现在', h2: '为什么海外买家都在看日本', cards: [
+    { h: '日元的历史性低位', p: '日元兑美元、人民币长期处于低位。同一套房子，换算成人民币的实际支出比五年前低了一大截——这是全球资金流入日本房产的首要原因。' },
+    { h: '资产分散的天然选项', p: '当国内房地产市场调整时，把一部分资产配置到制度稳定、产权清晰的市场，是许多买家的共同选择。日本的产权登记制度成熟，外国人与日本人享有同等的物权保护。' },
+    { h: '没有针对外国人的限制', p: '无论国籍与居住地，都可以购买并持有日本的土地与建筑物，也没有针对外国买家的附加税。这一点在全球主要市场中并不常见。' },
+    { h: '大阪都市圈的价格带', p: '东京核心区已被全球资金推高。大阪—神户—京都都市圈是日本第二大都市经济圈，租赁需求有真实的人口与访日游客支撑，而价格仍有空间。' },
+  ] },
+  edge: { kicker: '我们的不同之处', h2: '公开门户上找不到的房源，和不加掩饰的说明',
+    img: '/assets/img/blog-key-handover.webp', imgAlt: '成交后交付钥匙', imgNote: '示意图片',
+    cards: [
+      { h: '非公开房源', p: '日本房产中介之间通过 REINS（业内专用网络）共享房源。许多房源——尤其是希望低调出售的——不会出现在公开门户上。我们可以从 REINS 和本地网络中为您寻找。' },
+      { h: '专做“难卖”的房子', p: '不可重建、无道路接壤、市街化调整区域内、带残留物的继承房……其他公司回避的房产，正是价格空间所在。' },
+      { h: '问题全部摊开说', p: '房产的状况、缺陷与法律限制在签约前全部说明。如果这套房不适合您的用途，我们会直接告诉您，而不是促成一笔后悔的交易。' },
+    ] },
+  prices: { kicker: '实际成交数据', h2: '先看价格：大阪市内的实际成交中间价',
+    lead: '以下为大阪市内交易件数较多的地区，按每平方米的实际成交中间价排列。请注意：这是成交价，不是挂牌价。',
+    colD: '地区', colM: '中间价（日元/㎡）', colT: '坪单价（日元）', colN: '成交件数',
+    src: '数据来源：日本国土交通省房地产交易价格信息（{updated}汇总）。为各地区实际成交价格的中间值，非挂牌价。' },
+  cases: { kicker: '真实记录', h2: '我们实际成交的房产',
+    lead: '不是样板，也不是别家的交易——以下是我们实际经手、完成过户的房产。',
+    note: '以上为本公司真实成交记录，经当事人同意后公开。地址仅显示到町名一级，条件标签来自本公司的内部记录。',
+    allLink: '查看全部成交记录（日文页面）',
+    land: '土地', building: '建筑', built: '建于', sold: '成交', soldPrice: '成交价' },
+  minpaku: { kicker: '民宿运营', h2: '关于民宿：先讲规则，再谈可能', paras: [
+    '大阪是访日游客住宿需求最旺盛的城市之一，确实有买家将房产用于民宿运营。但请先了解规则，再做决定：',
+    '依据《住宅宿泊事业法》运营，须向自治体申报，全年营业天数上限为180天。大阪市内部分区域另有国家战略特区民宿制度（需取得认定，最短住宿天数等条件不同），各自治体还可能有额外条例。',
+    '能否运营、适用哪种制度，必须逐栋确认。在确认之前，请不要以民宿收入为前提做购买决定——我们会在您购买前，为目标房产确认适用的规则。',
+  ] },
+  steps: { kicker: '购买流程', h2: '从海外购买的流程', items: [
+    { h: '发邮件咨询', p: '告诉我们您的预算、意向区域和用途（自住、度假屋、出租或民宿）。我们会用中文回复，并坦率说明这个预算在当地能买到什么样的房产。' },
+    { h: '房源提案', p: '我们从 REINS 和本地渠道中筛选，包括未在公开门户发布的非公开房源，并把价格、状况和已知问题一并告知。' },
+    { h: '看房与确认', p: '您可以亲自来日本看房，也可以先通过照片、视频和文件远程确认。有任何疑问都可以问——房子有缺陷，我们会直说。' },
+    { h: '签约', p: '由持牌的宅地建物取引士进行重要事项说明并签订买卖合同，关键条款我们会用中文为您讲解。支付定金后签约。' },
+    { h: '过户与交付', p: '由司法书士办理所有权转移登记。非居民买家还需办理外汇法报告（取得后20天内）和纳税管理人的指定，我们会协助完成。之后，钥匙就交给您。' },
+  ] },
+  notes: { kicker: '购买前请先了解', h2: '这些话，我们先说在前面', items: [
+    { h: '买房不会带来签证', p: '购买房产不会带来日本的在留资格（签证）。如需长期居住，请另行确认签证途径，切勿把购房当作移居的前提。' },
+    { h: '请以全款购买为前提', p: '非居民在日本获得住房贷款的渠道非常有限。除非您在日本居住和工作，请以全款购买为前提做资金计划。' },
+    { h: '购后的手续', p: '非居民买家在取得房产后20天内，须依据《外汇法》向财务大臣提交报告（经由日本银行）；同时须指定纳税管理人，接收固定资产税等税务文件。两项手续我们都会协助办理。' },
+    { h: '买得便宜，不等于养得便宜', p: '老房子的翻新费用可能高于购房价本身，此外每年还要缴纳固定资产税。每套房的已知状况，我们都会在购买前如实说明。' },
+    { h: '农地与山林另有规则', p: '部分房产附带登记为农地或山林的土地，这类土地有单独的转让规则与许可要求。我们会在购买前逐栋核查登记信息。' },
+  ] },
+  end: { h2: '把您的需求发给我们。', lead: '预算、区域、用途——一封邮件三行就够了。如果找不到合适的房源，我们也会如实告诉您。' },
+  foot: {
+    license: '持牌房地产中介 — 兵库县知事（1）第300618号（宅地建物取引業者 兵庫県知事（1）第300618号）',
+    address: '日本兵库县川西市火打1-20-10-1105（邮编669-1521）',
+    contact: '邮箱：hello@agentyell.jp / 电话：+81-72-702-8043（仅日语）',
+    note: '本页价格均为日元标价，外币金额为按2025年12月大致汇率的参考换算。本页为一般性信息介绍，不构成对任何具体房产的要约。',
+  },
+});
+IX_COPY.ko = (S) => ({
+  htmlLang: 'ko', font: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap', priceCity: 'osaka',
+  title: '일본 부동산 구매｜오사카·고베·교토의 비공개 매물과 빈집 — AGEnt-YeLL',
+  desc: '서울 집값과 엔저를 배경으로 일본 부동산을 찾는 한국인 구매자가 늘고 있습니다. AGEnt-YeLL은 일본 현지에서 팔기 어려운 집—빈집, 상속 주택, 재건축 불가 토지—을 전문으로 하며, 비공개 매물도 찾아드립니다. 한국어 문의 가능.',
+  crumb: '일본에서 집 사기',
+  subject: '일본 부동산 구매 문의',
+  headMail: '이메일 문의',
+  heroImg: '/assets/img/hero-residential-street-1080.webp', heroAlt: '일본 교외의 주택가',
+  imgNote: '이미지 사진',
+  kicker: '한국인 구매자를 위한 안내 · 오사카—고베—교토',
+  h1: '서울에서는 부담, <em>오사카에서는 기회</em>입니다.',
+  lead: '한국인의 일본 부동산 구매 송금액은 2023년 1,310만 달러에서 2024년 <b>3,920만 달러</b>로 약 3배 늘었습니다(기획재정부 자료). 서울의 높은 집값과 다주택 규제, 그리고 엔저가 배경입니다. 당사는 일본 현지 구매자들이 지나치는 집—오래된 빈집, 상속 주택, 재건축이 안 되는 토지—을 전문으로 취급합니다. 그런 집에 가격의 기회가 있습니다.',
+  stats: [
+    { n: '약 3배', t: '한국인의 일본 부동산 구매 송금액 증가 (2023년 → 2024년, 기획재정부 자료)' },
+    { n: S.total + '건', t: '당사 성약 실적 (주택·토지)' },
+    { n: jpy(S.minHouse), t: `당사에서 성약된 단독주택 최저가 (${fxRef(S.minHouse, 'ko')}*)` },
+    { n: '약 2시간', t: '서울(인천공항)에서 오사카(간사이공항)까지 비행 시간' },
+  ],
+  fxNote: '* 참고 환산: 2025년 12월 기준 대략적인 환율(100엔 ≈ 950원)을 적용했습니다. 모든 가격은 엔화 기준입니다.',
+  mailMain: '이메일 문의 (무료)', mailSub: 'hello@agentyell.jp — 한국어로 답장합니다',
+  formMain: '무료 AI 시세', formSub: '온라인 폼 (일본어 페이지)',
+  formNote: '시세 폼은 일본어 페이지입니다. 한국어로 문의하시려면 이메일을 이용해 주세요.',
+  phoneLine: '회사 전화 (일본어만 가능): +81-72-702-8043 (일본 시간 10:00–19:00, 일요일·공휴일 휴무)',
+  barMail: '이메일 문의', barForm: 'AI 시세 (일본어)',
+  why: { kicker: '왜 지금인가', h2: '한국인 구매자가 일본을 보는 이유', cards: [
+    { h: '서울과의 가격 차이', p: '서울에서는 교통·상권·병원이 가까운 입지의 아파트를 찾으려면 10억 원으로도 쉽지 않다는 것이 현지 전문가들의 공통된 평가입니다. 같은 예산으로 일본 대도시권에서는 선택지가 크게 넓어집니다.' },
+    { h: '엔저가 만드는 할인', p: '엔화는 원화에 대해서도 수년간의 기준이던 100엔=1,000원보다 낮은 수준에서 거래되어 왔습니다. 같은 집을 더 싸게 살 수 있는 구간이 이어지고 있습니다.' },
+    { h: '예측 가능한 제도', p: '일본은 부동산 정책이 갑자기 바뀌는 일이 드물고, 다주택자에 대한 과도한 중과세도 없습니다. 한국 자산가들이 일본을 찾는 이유로 은행 전문가들이 공통으로 꼽는 지점입니다.' },
+    { h: '가까운 거리', p: '오사카는 서울에서 비행기로 약 2시간. 세컨드하우스로 직접 쓰면서, 쓰지 않는 기간의 활용을 검토하기에도 무리가 없는 거리입니다.' },
+  ] },
+  edge: { kicker: '당사가 다른 점', h2: '공개 포털에 없는 매물, 숨기지 않는 설명',
+    img: '/assets/img/blog-key-handover.webp', imgAlt: '성약 후 열쇠를 인도하는 모습', imgNote: '이미지 사진',
+    cards: [
+      { h: '비공개 매물', p: '일본 중개사들은 REINS라는 업계 전용 네트워크로 매물을 공유합니다. 조용한 매각을 원하는 매물 등 상당수는 공개 포털에 오르지 않습니다. REINS와 현지 네트워크에서 찾아드립니다.' },
+      { h: '‘팔기 어려운 집’ 전문', p: '재건축 불가, 도로에 접하지 않은 토지, 시가화조정구역, 잔존물이 남은 상속 주택. 다른 회사가 피하는 매물에 가격 차이가 있습니다.' },
+      { h: '문제는 먼저 말씀드립니다', p: '매물의 상태, 하자, 법적 제한은 계약 전에 모두 설명합니다. 용도에 맞지 않는 매물이면 그렇다고 말씀드립니다.' },
+    ] },
+  prices: { kicker: '실제 거래 데이터', h2: '먼저 가격부터: 오사카 시내 실제 거래 중간값',
+    lead: '오사카시 안에서 거래 건수가 많은 지구의, 실제 거래가격 중간값(㎡당)입니다. 호가가 아니라 성사된 가격입니다.',
+    colD: '지구', colM: '중간값 (엔/㎡)', colT: '평단가 (엔)', colN: '거래 건수',
+    src: '출처: 일본 국토교통성 부동산 거래가격 정보({updated} 집계). 각 지구 실제 거래가격의 중간값이며, 호가가 아닙니다.' },
+  cases: { kicker: '실제 기록', h2: '당사가 실제로 성약한 매물',
+    lead: '샘플이나 타사 거래가 아니라, 당사가 중개해 소유권 이전까지 마친 매물입니다.',
+    note: '당사의 실제 성약 기록으로, 당사자 동의 하에 공개합니다. 주소는 정(町) 단위까지만 표시하며, 조건 태그는 당사 기록에 근거합니다.',
+    allLink: '전체 성약 실적 보기 (일본어 페이지)',
+    land: '토지', building: '건물', built: '건축', sold: '성약', soldPrice: '성약가' },
+  minpaku: { kicker: '민박 운영', h2: '민박은 규칙 확인이 먼저입니다', paras: [
+    '오사카는 방일 관광객의 숙박 수요가 큰 도시라, 민박 운영을 전제로 한 문의도 많습니다. 다만 규칙 확인이 먼저입니다.',
+    '주택숙박사업법으로 운영하려면 지자체에 신고해야 하고, 연간 영업일수 상한은 180일입니다. 오사카시 일부 지역에는 국가전략특구 민박 제도(인정 필요, 최소 숙박일수 등 조건이 다름)도 있고, 지자체 조례가 추가로 적용될 수 있습니다.',
+    '운영 가능 여부와 적용 제도는 매물마다 확인이 필요합니다. 확인 전에 민박 수입을 전제로 구매를 결정하지 마세요. 구매 전에 대상 매물에 적용되는 규칙을 확인해 드립니다.',
+  ] },
+  steps: { kicker: '구매 절차', h2: '해외에서 구매하는 절차', items: [
+    { h: '이메일 문의', p: '예산, 희망 지역, 용도(거주·세컨드하우스·임대)를 알려주세요. 한국어로 답장하며, 그 예산으로 현지에서 무엇을 살 수 있는지 솔직하게 알려드립니다.' },
+    { h: '매물 제안', p: 'REINS와 현지 네트워크에서, 공개 포털에 오르지 않은 비공개 매물을 포함해 찾고, 가격·상태·알려진 문제를 함께 보내드립니다.' },
+    { h: '방문 또는 원격 확인', p: '직접 오셔서 보셔도 되고, 사진·영상·서류로 원격 확인도 가능합니다. 매물에 하자가 있으면 숨기지 않고 말씀드립니다.' },
+    { h: '계약', p: '자격 있는 거래사가 중요사항 설명과 매매계약을 진행하고, 핵심 조건은 한국어로 설명해 드립니다. 계약금을 지급하고 계약서에 서명합니다.' },
+    { h: '등기와 인도', p: '법무사(司法書士)가 소유권 이전 등기를 합니다. 비거주자는 외환법 보고(취득 후 20일 이내)와 납세관리인 지정이 필요한데, 법무사와 함께 절차를 지원합니다. 이후 열쇠를 인도합니다.' },
+  ] },
+  notes: { kicker: '구매 전에 확인', h2: '먼저 말씀드리는 것들', items: [
+    { h: '집이 비자를 주지는 않습니다', p: '부동산을 산다고 일본 체류 자격(비자)이 생기지 않습니다. 장기 체류를 원하시면 비자 경로를 별도로 확인하세요. 소유를 체류의 전제로 삼지 마세요.' },
+    { h: '현금 구매를 전제로', p: '비거주자가 일본에서 주택담보대출을 받기는 매우 제한적입니다. 일본에 거주하며 일하는 경우가 아니라면 현금 구매로 자금 계획을 세우세요.' },
+    { h: '구매 후 절차', p: '비거주자 구매자는 취득 후 20일 이내에 외국환관리법에 따른 보고(일본은행 경유, 재무대신 앞)를 해야 하고, 고정자산세 등 세무 서류를 받을 납세관리인을 지정해야 합니다. 두 절차 모두 지원합니다.' },
+    { h: '싸게 사도 유지비는 듭니다', p: '오래된 집은 구매가보다 리모델링 비용이 더 들 수 있고, 고정자산세는 매년 부과됩니다. 매물의 알려진 상태는 구매 전에 알려드립니다.' },
+    { h: '농지·산림은 별도 규칙', p: '농지나 산림으로 등기된 토지가 딸린 매물은 이전 규칙과 허가가 별도로 적용됩니다. 구매 전에 등기를 확인합니다.' },
+  ] },
+  end: { h2: '찾으시는 조건을 알려주세요.', lead: '예산, 지역, 용도 — 이메일 세 줄이면 시작할 수 있습니다. 맞는 매물이 없으면 없다고 말씀드립니다.' },
+  foot: {
+    license: '공인 부동산 중개업 — 효고현 지사 (1) 제300618호（宅地建物取引業者 兵庫県知事（1）第300618号）',
+    address: '일본 효고현 가와니시시 히우치 1-20-10-1105 (우편번호 669-1521)',
+    contact: '이메일: hello@agentyell.jp / 전화: +81-72-702-8043 (일본어만 가능)',
+    note: '이 페이지의 가격은 모두 엔화 기준이며, 외화 금액은 2025년 12월 기준 대략적인 환율로 환산한 참고값입니다. 이 페이지는 일반 정보 안내이며, 특정 매물에 대한 청약이 아닙니다.',
+  },
+});
+
+// ---------- 外国人LPの組み立て ----------
+function lpBuyIntl(D, lang) {
+  if (!TPL) loadTemplate();
+  const S = intlStats(D);
+  const L = IX_COPY[lang](S);
+  const order = {
+    en: ['why', 'edge', 'cases', 'prices', 'steps', 'notes'],
+    zh: ['why', 'prices', 'edge', 'cases', 'minpaku', 'steps', 'notes'],
+    ko: ['why', 'prices', 'edge', 'cases', 'minpaku', 'steps', 'notes'],
+  }[lang];
+  const render = {
+    why: (cls) => ixCards('why', cls, L.why, L.why.cards),
+    prices: (cls) => ixPrices(D, lang, L, cls),
+    edge: (cls) => ixCards('edge', cls, L.edge, L.edge.cards),
+    cases: (cls) => ixCases(D, lang, L, cls),
+    minpaku: (cls) => ixMinpaku(L, cls),
+    steps: (cls) => ixSteps(L, cls),
+    notes: (cls) => ixNotes(L, cls),
+  };
+  const main = ixHero(L) + '\n' + order.map((k, i) => render[k](i % 2 ? 'ix-sec-warm' : '')).join('\n') + '\n' + ixEnd(L);
+  return pageIntl(lang, L, main);
+}
+
 // ---------- 実行 ----------
 const LP_ORDER = ['kaitori', 'zeikin', 'urenai', 'sozoku', 'satei'];
-const lpPaths = () => LP_ORDER.concat(LP_CITIES.map((c) => c.slug)).map((s) => `/lp/${s}/`);
+const INTL_PATHS = ['buy-japan', 'buy-japan/zh', 'buy-japan/ko'];
+const lpPaths = () => LP_ORDER.concat(LP_CITIES.map((c) => c.slug)).concat(INTL_PATHS).map((s) => `/lp/${s}/`);
 
 // data: { results (成約実績の一覧。/results/ と同じ形), areas, casesMap {slug:[...]} }
 function buildAll(outDir, data) {
@@ -859,6 +1286,7 @@ function buildAll(outDir, data) {
   LP_ORDER.forEach((s) => { try { wr(s, builders[s](D)); } catch (e) { log.push(`LP ${s} 生成失敗: ${e.message}`); } });
   const cities = LP_CITIES.concat(process.env.LP_CITY_DEMO ? LP_CITY_DEMO : []);
   cities.forEach((c) => { try { wr(c.slug, lpCity(D, c)); } catch (e) { log.push(`LP ${c.slug} 生成失敗: ${e.message}`); } });
+  INTL_BUILDERS.forEach((b) => { try { wr(b.path, lpBuyIntl(D, b.lang)); } catch (e) { log.push(`LP ${b.path} 生成失敗: ${e.message}`); } });
   const missing = ['builtYear', 'listPriceMan', 'aiPriceMan'].filter((k) => !D.results.some((r) => r[k] != null && r[k] !== ''));
   log.push(`LP ${LP_ORDER.length + cities.length}本を生成` + (missing.length ? `（APIに未収録の項目: ${missing.join(', ')} → 該当表示は省略）` : ''));
   return log;
