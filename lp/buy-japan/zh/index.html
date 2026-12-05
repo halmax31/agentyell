@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <script async src="https://www.clarity.ms/tag/x9e7w60u34"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #1C3B8C;
+            --navy-d: #0F2660;
+            --navy-deep: #071d4d;
+            --pink: #E84080;
+            --pink-l: #F0558A;
+            --cream: #F8F5F0;
+            --gray-light: #F0EEE8;
+            --gray-text: #5a5a6a;
+            --gray-disabled: #D0D0D0;
+            --text-dark: #1a1a2e;
+            --border-gray: #E0DDD5;
+            --serif: 'Noto Serif JP', serif;
+            --sans: 'Noto Sans JP', sans-serif;
+            --disp: 'DM Serif Display', serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--sans);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+        
+        /* Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-gray);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        
+        .header-contact {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .header-tel {
+            font-size:15.5px;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            font-size:13.5px;
+        }
+        
+        .lang-switcher a {
+            color: var(--gray-text);
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+        
+        .lang-switcher a:hover {
+            background-color: var(--gray-light);
+            color: var(--navy);
+        }
+        
+        nav {
+            display: flex;
+            gap: 24px;
+            margin-left: 40px;
+        }
+        
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size:15.5px;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--pink);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        
+        h1 {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy-d);
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--gray-text);
+            margin-bottom: 32px;
+        }
+        
+        /* Notice Banner */
+        .notice-banner {
+            background-color: var(--cream);
+            border: 1px solid #E0C6B0;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        
+        .notice-banner p {
+            font-size: 15px;
+            color: var(--navy);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Property Cards Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .property-card {
+            background-color: var(--gray-light);
+            border: 2px solid var(--gray-disabled);
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--gray-light) 0%, #E8E8E8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-disabled);
+            font-size:15.5px;
+            font-weight: 500;
+        }
+        
+        .property-details {
+            padding: 20px;
+        }
+        
+        .property-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        
+        .property-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size:14.5px;
+            color: var(--gray-text);
+            margin-bottom: 16px;
+        }
+        
+        .property-specs span {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .property-cta {
+            display: block;
+            text-align: center;
+            background-color: var(--gray-disabled);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size:14.5px;
+            font-weight: 600;
+            cursor: not-allowed;
+        }
+        
+        /* CTA Section: LINE Update */
+        .cta-line-section {
+            background: linear-gradient(135deg, var(--navy) 0%, #142850 100%);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+        
+        .cta-line-section h2 {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .cta-line-section p {
+            font-size: 15px;
+            margin-bottom: 24px;
+            opacity: 0.95;
+        }
+        
+        .cta-line-button {
+            display: inline-block;
+            background-color: #00B900;
+            color: #ffffff;
+            padding: 14px 36px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-line-button:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        /* Buyer Page Link Section */
+        .buyer-section {
+            background-color: var(--gray-light);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .buyer-section h2 {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-d);
+            margin-bottom: 12px;
+        }
+        
+        .buyer-section p {
+            font-size: 15px;
+            color: var(--gray-text);
+            margin-bottom: 24px;
+        }
+        
+        .buyer-button {
+            display: inline-block;
+            background-color: var(--pink);
+            color: #ffffff;
+            padding: 12px 32px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size:15.5px;
+            transition: all 0.3s;
+        }
+        
+        .buyer-button:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Float Button */
+        .float-btn-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 999;
+        }
+        
+        body.scroll-down .float-btn-container {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size:13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .float-btn-line {
+            background-color: #00B900;
+        }
+        
+        .float-btn-line:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        .float-btn-inquiry {
+            background-color: var(--pink);
+        }
+        
+        .float-btn-inquiry:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border-gray);
+            margin-top: 60px;
+        }
+        
+        footer p {
+            font-size:13.5px;
+            margin-bottom: 8px;
+        }
+        
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        
+        footer a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Data Attributes */
+        [data-section] {
+            /* For analytics tracking */
+        }
+        
+        [data-track] {
+            /* For analytics tracking */
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 12px 16px;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .header-contact {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            main {
+                padding: 24px 16px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size:15.5px;
+            }
+            
+            .notice-banner {
+                padding: 16px 12px;
+            }
+            
+            .notice-banner p {
+                font-size:15.5px;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .cta-line-section {
+                padding: 24px 16px;
+            }
+            
+            .cta-line-section h2 {
+                font-size: 18px;
+            }
+            
+            .cta-line-section p {
+                font-size:14.5px;
+            }
+            
+            .buyer-section {
+                padding: 24px 16px;
+            }
+            
+            .float-btn-container {
+                bottom: 16px;
+                right: 16px;
+            }
+            
+            .float-btn {
+                width: 45px;
+                height: 45px;
+                font-size:12.5px;
+            }
+        }
+    
+/* Breadcrumb (added 2026-12-05) */
+.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size:13.5px; color: var(--muted, #717171); }
+.breadcrumb-inner { max-width: 1080px; margin: 0 auto; }
+.breadcrumb a { color: inherit; text-decoration: underline; }
+
+.photo-band{max-width:1080px;margin:0 auto;padding:30px 5% 4px}
+.photo-band img{width:100%;height:320px;object-fit:cover;border-radius:14px;display:block}
+.photo-cap{font-size:12.5px;color:#666;margin:6px 2px 0;text-align:right}
+@media(max-width:800px){.photo-band img{height:210px}}
+
+.logo,.hlogo{display:inline-flex;align-items:center;gap:10px}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
+.logo-mark{width:36px;height:36px;border-radius:8px;display:block;flex:none}
+</style>
+    
+    <!-- JSON-LD: BreadcrumbList -->
+    
+    
+    <!-- JSON-LD: ItemList (Empty) -->
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1JHXRYR3V4');
+</script>
+<link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/impact.css">
+<link rel="stylesheet" href="/assets/megamenu.css">
+<script src="/assets/megamenu.js" defer></script>
+<script src="/assets/track.js" defer></script>
+
+<title>在日本买房｜大阪·神户·京都都市圈的非公开房源与空置房 — AGEnt-YeLL</title>
+<meta name="description" content="日元处于历史低位，海外买家正在买入日本房产。AGEnt-YeLL 专营日本本地市场难以出售的房产——空置房、继承房、不可重建地块，并可介绍未在公开门户发布的非公开房源。中文咨询，价格以日元为准。">
+<link rel="canonical" href="https://agentyell.jp/lp/buy-japan/zh/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentyell.jp/lp/buy-japan/zh/">
+<meta property="og:title" content="在日本买房｜大阪·神户·京都都市圈的非公开房源与空置房 — AGEnt-YeLL">
+<meta property="og:description" content="日元处于历史低位，海外买家正在买入日本房产。AGEnt-YeLL 专营日本本地市场难以出售的房产——空置房、继承房、不可重建地块，并可介绍未在公开门户发布的非公开房源。中文咨询，价格以日元为准。">
+<meta property="og:image" content="https://agentyell.jp/assets/og.png">
+<meta property="og:site_name" content="AGEnt-YeLL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="在日本买房｜大阪·神户·京都都市圈的非公开房源与空置房 — AGEnt-YeLL">
+<meta name="twitter:description" content="日元处于历史低位，海外买家正在买入日本房产。AGEnt-YeLL 专营日本本地市场难以出售的房产——空置房、继承房、不可重建地块，并可介绍未在公开门户发布的非公开房源。中文咨询，价格以日元为准。">
+<meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
+<link rel="alternate" hreflang="en" href="https://agentyell.jp/lp/buy-japan/">
+<link rel="alternate" hreflang="zh-Hans" href="https://agentyell.jp/lp/buy-japan/zh/">
+<link rel="alternate" hreflang="ko" href="https://agentyell.jp/lp/buy-japan/ko/">
+<link rel="alternate" hreflang="x-default" href="https://agentyell.jp/lp/buy-japan/">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/lp-intl.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGEnt-YeLL","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"在日本买房","item":"https://agentyell.jp/lp/buy-japan/zh/"}]}</script>
+</head>
+<body data-lp="buy-japan-zh">
+<header class="ix-head"><div class="ix-head-in">
+<a href="/" class="ix-logo"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL" width="1000" height="287"></picture></a>
+<nav class="ix-lang" aria-label="Language"><a href="/lp/buy-japan/">English</a><a href="/lp/buy-japan/zh/" class="on" aria-current="page">简体中文</a><a href="/lp/buy-japan/ko/">한국어</a></nav>
+<a class="ix-head-mail" href="mailto:hello@agentyell.jp?subject=%E5%92%A8%E8%AF%A2%EF%BC%9A%E5%9C%A8%E6%97%A5%E6%9C%AC%E8%B4%AD%E4%B9%B0%E6%88%BF%E4%BA%A7" data-lp-cta="header" data-kind="mail">邮件咨询</a>
+</div></header>
+<main class="ix">
+<section class="ix-hero">
+<figure class="ix-hero-fig"><img src="/assets/img/area-osaka.webp" alt="大阪的住宅区街景"><figcaption>示意图片</figcaption></figure>
+<div class="ix-hero-body"><div class="ix-in">
+<p class="ix-kicker">面向海外买家 · 大阪—神户—京都都市圈</p>
+<h1 class="ix-h1">被日本本地买家跳过的房子，<em>正是价格洼地</em>。</h1>
+<p class="ix-lead">2025年上半年，海外投资者在日本购买房地产的金额<b>超过1万亿日元</b>，创下历史新高。原因很直接：日元便宜、利率低，而且日本对外国买家几乎没有限制。而真正有价格空间的，是本地买家不愿接手的房子——空置多年的老房、无法重建的地块、继承后无人居住的住宅。这正是我们的专长。</p>
+<div class="ix-cta-row"><a class="ix-btn is-primary" href="mailto:hello@agentyell.jp?subject=%E5%92%A8%E8%AF%A2%EF%BC%9A%E5%9C%A8%E6%97%A5%E6%9C%AC%E8%B4%AD%E4%B9%B0%E6%88%BF%E4%BA%A7" data-lp-cta="fv" data-kind="mail"><span class="ix-btn-main">发邮件咨询（免费）</span><span class="ix-btn-sub">hello@agentyell.jp — 我们用中文回复</span></a><a class="ix-btn" href="/form/" data-lp-cta="fv" data-kind="assess"><span class="ix-btn-main">免费AI估价</span><span class="ix-btn-sub">在线表格（日文页面）</span></a></div>
+<p class="ix-form-note">估价表为日文页面。用中文咨询，请直接给我们发邮件。</p>
+</div></div>
+<div class="ix-stats"><div class="ix-in ix-stats-grid">
+<div class="ix-stat"><b>超1万亿日元</b><span>2025年上半年海外投资者在日本的购房金额（历史新高）</span></div><div class="ix-stat"><b>17件</b><span>本公司已成交房产（住宅与土地）</span></div><div class="ix-stat"><b>¥1,000,000</b><span>本公司成交独栋住宅的最低价（≈ 人民币46,512元*）</span></div><div class="ix-stat"><b>6件</b><span>带有“难题”（不可重建、继承、长期空置等）的成交</span></div>
+</div><p class="ix-fx">* 参考换算：按2025年12月的大致汇率（1元人民币 ≈ 21.5日元）。所有价格均以日元为准。</p></div>
+</section>
+<section id="why" class="ix-sec "><div class="ix-in">
+<p class="ix-kicker">为什么是现在</p><h2 class="ix-h2">为什么海外买家都在看日本</h2>
+
+<div class="ix-cards"><article class="ix-card"><h3>日元的历史性低位</h3><p>日元兑美元、人民币长期处于低位。同一套房子，换算成人民币的实际支出比五年前低了一大截——这是全球资金流入日本房产的首要原因。</p></article><article class="ix-card"><h3>资产分散的天然选项</h3><p>当国内房地产市场调整时，把一部分资产配置到制度稳定、产权清晰的市场，是许多买家的共同选择。日本的产权登记制度成熟，外国人与日本人享有同等的物权保护。</p></article><article class="ix-card"><h3>没有针对外国人的限制</h3><p>无论国籍与居住地，都可以购买并持有日本的土地与建筑物，也没有针对外国买家的附加税。这一点在全球主要市场中并不常见。</p></article><article class="ix-card"><h3>大阪都市圈的价格带</h3><p>东京核心区已被全球资金推高。大阪—神户—京都都市圈是日本第二大都市经济圈，租赁需求有真实的人口与访日游客支撑，而价格仍有空间。</p></article></div>
+</div></section>
+<section id="prices" class="ix-sec ix-sec-warm"><div class="ix-in">
+<p class="ix-kicker">实际成交数据</p><h2 class="ix-h2">先看价格：大阪市内的实际成交中间价</h2><p class="ix-body">以下为大阪市内交易件数较多的地区，按每平方米的实际成交中间价排列。请注意：这是成交价，不是挂牌价。</p>
+<div class="ix-table-wrap"><table class="ix-table"><thead><tr><th>地区</th><th>中间价（日元/㎡）</th><th>坪单价（日元）</th><th>成交件数</th></tr></thead>
+<tbody><tr><td>大阪市 東住吉区 湯里</td><td class="num">282,609</td><td class="num">934,245</td><td class="num">45</td></tr><tr><td>大阪市 住之江区 御崎</td><td class="num">302,703</td><td class="num">1,000,671</td><td class="num">43</td></tr><tr><td>大阪市 港区 市岡</td><td class="num">336,829</td><td class="num">1,113,484</td><td class="num">42</td></tr><tr><td>大阪市 平野区 喜連</td><td class="num">294,505</td><td class="num">973,570</td><td class="num">38</td></tr><tr><td>大阪市 生野区 新今里</td><td class="num">280,952</td><td class="num">928,767</td><td class="num">36</td></tr><tr><td>大阪市 生野区 田島</td><td class="num">212,903</td><td class="num">703,812</td><td class="num">36</td></tr></tbody></table></div>
+<p class="ix-note">数据来源：日本国土交通省房地产交易价格信息（2026-11-30汇总）。为各地区实际成交价格的中间值，非挂牌价。</p>
+</div></section>
+<section id="edge" class="ix-sec "><div class="ix-in">
+<p class="ix-kicker">我们的不同之处</p><h2 class="ix-h2">公开门户上找不到的房源，和不加掩饰的说明</h2>
+<figure class="ix-fig"><img src="/assets/img/blog-key-handover.webp" alt="成交后交付钥匙" loading="lazy"><figcaption>示意图片</figcaption></figure>
+<div class="ix-cards"><article class="ix-card"><h3>非公开房源</h3><p>日本房产中介之间通过 REINS（业内专用网络）共享房源。许多房源——尤其是希望低调出售的——不会出现在公开门户上。我们可以从 REINS 和本地网络中为您寻找。</p></article><article class="ix-card"><h3>专做“难卖”的房子</h3><p>不可重建、无道路接壤、市街化调整区域内、带残留物的继承房……其他公司回避的房产，正是价格空间所在。</p></article><article class="ix-card"><h3>问题全部摊开说</h3><p>房产的状况、缺陷与法律限制在签约前全部说明。如果这套房不适合您的用途，我们会直接告诉您，而不是促成一笔后悔的交易。</p></article></div>
+</div></section>
+<section id="cases" class="ix-sec ix-sec-warm"><div class="ix-in">
+<p class="ix-kicker">真实记录</p><h2 class="ix-h2">我们实际成交的房产</h2><p class="ix-body">不是样板，也不是别家的交易——以下是我们实际经手、完成过户的房产。</p>
+<div class="ix-cases"><article class="ix-case">
+  <div class="ix-case-top">
+    <p class="ix-case-place">門真市 宮野町<span>独栋住宅</span></p>
+    <p class="ix-case-price"><small>成交价</small>¥3,880,000</p>
+  </div>
+  <dl class="ix-case-specs"><div><dt>土地</dt><dd>22.07 m²</dd></div><div><dt>建筑</dt><dd>34.04 m²</dd></div><div><dt>建于</dt><dd>1983</dd></div><div><dt>成交</dt><dd>2025年5月</dd></div></dl>
+  <p class="ix-case-tags"><span>含私道负担</span><span>1985年以前建造</span><span>已翻新</span></p>
+</article><article class="ix-case">
+  <div class="ix-case-top">
+    <p class="ix-case-place">生駒市 中菜畑二<span>独栋住宅</span></p>
+    <p class="ix-case-price"><small>成交价</small>¥3,420,000</p>
+  </div>
+  <dl class="ix-case-specs"><div><dt>土地</dt><dd>61.24 m²</dd></div><div><dt>建筑</dt><dd>65.25 m²</dd></div><div><dt>建于</dt><dd>1977</dd></div><div><dt>成交</dt><dd>2024年12月</dd></div></dl>
+  <p class="ix-case-tags"><span>不可重建</span><span>1985年以前建造</span><span>已翻新</span></p>
+</article><article class="ix-case">
+  <div class="ix-case-top">
+    <p class="ix-case-place">東大阪市 日下町二<span>独栋住宅</span></p>
+    <p class="ix-case-price"><small>成交价</small>¥4,200,000</p>
+  </div>
+  <dl class="ix-case-specs"><div><dt>土地</dt><dd>38.03 m²</dd></div><div><dt>建筑</dt><dd>44.77 m²</dd></div><div><dt>建于</dt><dd>1981</dd></div><div><dt>成交</dt><dd>2024年10月</dd></div></dl>
+  <p class="ix-case-tags"><span>1985年以前建造</span><span>已翻新</span></p>
+</article><article class="ix-case">
+  <div class="ix-case-top">
+    <p class="ix-case-place">川西市 南花屋敷二<span>土地</span></p>
+    <p class="ix-case-price"><small>成交价</small>¥700,000</p>
+  </div>
+  <dl class="ix-case-specs"><div><dt>土地</dt><dd>171 m²</dd></div><div><dt>成交</dt><dd>2024年4月</dd></div></dl>
+  <p class="ix-case-tags"><span>无道路接壤</span><span>水电等未接通</span></p>
+</article></div>
+<p class="ix-note">以上为本公司真实成交记录，经当事人同意后公开。地址仅显示到町名一级，条件标签来自本公司的内部记录。</p>
+<p class="ix-more"><a href="/results/">查看全部成交记录（日文页面） →</a></p>
+<div class="ix-cta-row"><a class="ix-btn is-primary" href="mailto:hello@agentyell.jp?subject=%E5%92%A8%E8%AF%A2%EF%BC%9A%E5%9C%A8%E6%97%A5%E6%9C%AC%E8%B4%AD%E4%B9%B0%E6%88%BF%E4%BA%A7" data-lp-cta="middle" data-kind="mail"><span class="ix-btn-main">发邮件咨询（免费）</span><span class="ix-btn-sub">hello@agentyell.jp — 我们用中文回复</span></a></div>
+</div></section>
+<section id="minpaku" class="ix-sec "><div class="ix-in">
+<p class="ix-kicker">民宿运营</p><h2 class="ix-h2">关于民宿：先讲规则，再谈可能</h2><p class="ix-body">大阪是访日游客住宿需求最旺盛的城市之一，确实有买家将房产用于民宿运营。但请先了解规则，再做决定：</p><p class="ix-body">依据《住宅宿泊事业法》运营，须向自治体申报，全年营业天数上限为180天。大阪市内部分区域另有国家战略特区民宿制度（需取得认定，最短住宿天数等条件不同），各自治体还可能有额外条例。</p><p class="ix-body">能否运营、适用哪种制度，必须逐栋确认。在确认之前，请不要以民宿收入为前提做购买决定——我们会在您购买前，为目标房产确认适用的规则。</p>
+</div></section>
+<section id="steps" class="ix-sec ix-sec-warm"><div class="ix-in">
+<p class="ix-kicker">购买流程</p><h2 class="ix-h2">从海外购买的流程</h2>
+<ol class="ix-steps"><li><span class="ix-step-n">1</span><div><h3>发邮件咨询</h3><p>告诉我们您的预算、意向区域和用途（自住、度假屋、出租或民宿）。我们会用中文回复，并坦率说明这个预算在当地能买到什么样的房产。</p></div></li><li><span class="ix-step-n">2</span><div><h3>房源提案</h3><p>我们从 REINS 和本地渠道中筛选，包括未在公开门户发布的非公开房源，并把价格、状况和已知问题一并告知。</p></div></li><li><span class="ix-step-n">3</span><div><h3>看房与确认</h3><p>您可以亲自来日本看房，也可以先通过照片、视频和文件远程确认。有任何疑问都可以问——房子有缺陷，我们会直说。</p></div></li><li><span class="ix-step-n">4</span><div><h3>签约</h3><p>由持牌的宅地建物取引士进行重要事项说明并签订买卖合同，关键条款我们会用中文为您讲解。支付定金后签约。</p></div></li><li><span class="ix-step-n">5</span><div><h3>过户与交付</h3><p>由司法书士办理所有权转移登记。非居民买家还需办理外汇法报告（取得后20天内）和纳税管理人的指定，我们会协助完成。之后，钥匙就交给您。</p></div></li></ol>
+</div></section>
+<section id="notes" class="ix-sec "><div class="ix-in">
+<p class="ix-kicker">购买前请先了解</p><h2 class="ix-h2">这些话，我们先说在前面</h2>
+<div class="ix-notes"><div class="ix-note-item"><h3>买房不会带来签证</h3><p>购买房产不会带来日本的在留资格（签证）。如需长期居住，请另行确认签证途径，切勿把购房当作移居的前提。</p></div><div class="ix-note-item"><h3>请以全款购买为前提</h3><p>非居民在日本获得住房贷款的渠道非常有限。除非您在日本居住和工作，请以全款购买为前提做资金计划。</p></div><div class="ix-note-item"><h3>购后的手续</h3><p>非居民买家在取得房产后20天内，须依据《外汇法》向财务大臣提交报告（经由日本银行）；同时须指定纳税管理人，接收固定资产税等税务文件。两项手续我们都会协助办理。</p></div><div class="ix-note-item"><h3>买得便宜，不等于养得便宜</h3><p>老房子的翻新费用可能高于购房价本身，此外每年还要缴纳固定资产税。每套房的已知状况，我们都会在购买前如实说明。</p></div><div class="ix-note-item"><h3>农地与山林另有规则</h3><p>部分房产附带登记为农地或山林的土地，这类土地有单独的转让规则与许可要求。我们会在购买前逐栋核查登记信息。</p></div></div>
+</div></section>
+<section class="ix-end"><div class="ix-in"><h2 class="ix-h2">把您的需求发给我们。</h2><p class="ix-body">预算、区域、用途——一封邮件三行就够了。如果找不到合适的房源，我们也会如实告诉您。</p>
+<div class="ix-cta-row"><a class="ix-btn is-primary" href="mailto:hello@agentyell.jp?subject=%E5%92%A8%E8%AF%A2%EF%BC%9A%E5%9C%A8%E6%97%A5%E6%9C%AC%E8%B4%AD%E4%B9%B0%E6%88%BF%E4%BA%A7" data-lp-cta="end" data-kind="mail"><span class="ix-btn-main">发邮件咨询（免费）</span><span class="ix-btn-sub">hello@agentyell.jp — 我们用中文回复</span></a><a class="ix-btn" href="/form/" data-lp-cta="end" data-kind="assess"><span class="ix-btn-main">免费AI估价</span><span class="ix-btn-sub">在线表格（日文页面）</span></a></div>
+<p class="ix-form-note">估价表为日文页面。用中文咨询，请直接给我们发邮件。</p>
+<p class="ix-phone">公司电话（仅日语）：+81-72-702-8043（日本时间10:00–19:00，周日及节假日休息）</p></div></section>
+</main>
+<footer class="ix-foot"><div class="ix-in">
+<p class="ix-foot-name">AGEnt-YeLL LLC（合同会社エージェントエール）</p>
+<p>持牌房地产中介 — 兵库县知事（1）第300618号（宅地建物取引業者 兵庫県知事（1）第300618号）</p>
+<p>日本兵库县川西市火打1-20-10-1105（邮编669-1521）</p>
+<p>邮箱：hello@agentyell.jp / 电话：+81-72-702-8043（仅日语）</p>
+<p class="ix-foot-note">本页价格均为日元标价，外币金额为按2025年12月大致汇率的参考换算。本页为一般性信息介绍，不构成对任何具体房产的要约。</p>
+</div></footer>
+<nav class="ix-bar" aria-label="Contact">
+<a class="ix-bar-mail" href="mailto:hello@agentyell.jp?subject=%E5%92%A8%E8%AF%A2%EF%BC%9A%E5%9C%A8%E6%97%A5%E6%9C%AC%E8%B4%AD%E4%B9%B0%E6%88%BF%E4%BA%A7" data-lp-cta="bar" data-kind="mail">邮件咨询</a>
+<a class="ix-bar-form" href="/form/" data-lp-cta="bar" data-kind="assess">AI估价（日文）</a>
+</nav>
+<script src="/assets/track.js" defer></script>
+<script src="/assets/lp.js" defer></script>
+</body>
+</html>

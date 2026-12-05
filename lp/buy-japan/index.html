@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <script async src="https://www.clarity.ms/tag/x9e7w60u34"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #1C3B8C;
+            --navy-d: #0F2660;
+            --navy-deep: #071d4d;
+            --pink: #E84080;
+            --pink-l: #F0558A;
+            --cream: #F8F5F0;
+            --gray-light: #F0EEE8;
+            --gray-text: #5a5a6a;
+            --gray-disabled: #D0D0D0;
+            --text-dark: #1a1a2e;
+            --border-gray: #E0DDD5;
+            --serif: 'Noto Serif JP', serif;
+            --sans: 'Noto Sans JP', sans-serif;
+            --disp: 'DM Serif Display', serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--sans);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+        
+        /* Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-gray);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        
+        .header-contact {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .header-tel {
+            font-size:15.5px;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            font-size:13.5px;
+        }
+        
+        .lang-switcher a {
+            color: var(--gray-text);
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+        
+        .lang-switcher a:hover {
+            background-color: var(--gray-light);
+            color: var(--navy);
+        }
+        
+        nav {
+            display: flex;
+            gap: 24px;
+            margin-left: 40px;
+        }
+        
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size:15.5px;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--pink);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        
+        h1 {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy-d);
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--gray-text);
+            margin-bottom: 32px;
+        }
+        
+        /* Notice Banner */
+        .notice-banner {
+            background-color: var(--cream);
+            border: 1px solid #E0C6B0;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        
+        .notice-banner p {
+            font-size: 15px;
+            color: var(--navy);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Property Cards Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .property-card {
+            background-color: var(--gray-light);
+            border: 2px solid var(--gray-disabled);
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--gray-light) 0%, #E8E8E8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-disabled);
+            font-size:15.5px;
+            font-weight: 500;
+        }
+        
+        .property-details {
+            padding: 20px;
+        }
+        
+        .property-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        
+        .property-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size:14.5px;
+            color: var(--gray-text);
+            margin-bottom: 16px;
+        }
+        
+        .property-specs span {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .property-cta {
+            display: block;
+            text-align: center;
+            background-color: var(--gray-disabled);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size:14.5px;
+            font-weight: 600;
+            cursor: not-allowed;
+        }
+        
+        /* CTA Section: LINE Update */
+        .cta-line-section {
+            background: linear-gradient(135deg, var(--navy) 0%, #142850 100%);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+        
+        .cta-line-section h2 {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .cta-line-section p {
+            font-size: 15px;
+            margin-bottom: 24px;
+            opacity: 0.95;
+        }
+        
+        .cta-line-button {
+            display: inline-block;
+            background-color: #00B900;
+            color: #ffffff;
+            padding: 14px 36px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-line-button:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        /* Buyer Page Link Section */
+        .buyer-section {
+            background-color: var(--gray-light);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .buyer-section h2 {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-d);
+            margin-bottom: 12px;
+        }
+        
+        .buyer-section p {
+            font-size: 15px;
+            color: var(--gray-text);
+            margin-bottom: 24px;
+        }
+        
+        .buyer-button {
+            display: inline-block;
+            background-color: var(--pink);
+            color: #ffffff;
+            padding: 12px 32px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size:15.5px;
+            transition: all 0.3s;
+        }
+        
+        .buyer-button:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Float Button */
+        .float-btn-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 999;
+        }
+        
+        body.scroll-down .float-btn-container {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size:13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .float-btn-line {
+            background-color: #00B900;
+        }
+        
+        .float-btn-line:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        .float-btn-inquiry {
+            background-color: var(--pink);
+        }
+        
+        .float-btn-inquiry:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border-gray);
+            margin-top: 60px;
+        }
+        
+        footer p {
+            font-size:13.5px;
+            margin-bottom: 8px;
+        }
+        
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        
+        footer a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Data Attributes */
+        [data-section] {
+            /* For analytics tracking */
+        }
+        
+        [data-track] {
+            /* For analytics tracking */
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 12px 16px;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .header-contact {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            main {
+                padding: 24px 16px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size:15.5px;
+            }
+            
+            .notice-banner {
+                padding: 16px 12px;
+            }
+            
+            .notice-banner p {
+                font-size:15.5px;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .cta-line-section {
+                padding: 24px 16px;
+            }
+            
+            .cta-line-section h2 {
+                font-size: 18px;
+            }
+            
+            .cta-line-section p {
+                font-size:14.5px;
+            }
+            
+            .buyer-section {
+                padding: 24px 16px;
+            }
+            
+            .float-btn-container {
+                bottom: 16px;
+                right: 16px;
+            }
+            
+            .float-btn {
+                width: 45px;
+                height: 45px;
+                font-size:12.5px;
+            }
+        }
+    
+/* Breadcrumb (added 2026-12-05) */
+.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size:13.5px; color: var(--muted, #717171); }
+.breadcrumb-inner { max-width: 1080px; margin: 0 auto; }
+.breadcrumb a { color: inherit; text-decoration: underline; }
+
+.photo-band{max-width:1080px;margin:0 auto;padding:30px 5% 4px}
+.photo-band img{width:100%;height:320px;object-fit:cover;border-radius:14px;display:block}
+.photo-cap{font-size:12.5px;color:#666;margin:6px 2px 0;text-align:right}
+@media(max-width:800px){.photo-band img{height:210px}}
+
+.logo,.hlogo{display:inline-flex;align-items:center;gap:10px}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
+.logo-mark{width:36px;height:36px;border-radius:8px;display:block;flex:none}
+</style>
+    
+    <!-- JSON-LD: BreadcrumbList -->
+    
+    
+    <!-- JSON-LD: ItemList (Empty) -->
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1JHXRYR3V4');
+</script>
+<link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/impact.css">
+<link rel="stylesheet" href="/assets/megamenu.css">
+<script src="/assets/megamenu.js" defer></script>
+<script src="/assets/track.js" defer></script>
+
+<title>Buy a House in Japan from Overseas | Akiya &amp; Off-Market Homes near Osaka — AGEnt-YeLL</title>
+<meta name="description" content="Japan has about 9 million empty homes. AGEnt-YeLL sells the houses local buyers pass over — akiya, inherited homes, non-rebuildable lots — around Osaka, Kobe and Kyoto, with support in English from first email to registration.">
+<link rel="canonical" href="https://agentyell.jp/lp/buy-japan/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentyell.jp/lp/buy-japan/">
+<meta property="og:title" content="Buy a House in Japan from Overseas | Akiya &amp; Off-Market Homes near Osaka — AGEnt-YeLL">
+<meta property="og:description" content="Japan has about 9 million empty homes. AGEnt-YeLL sells the houses local buyers pass over — akiya, inherited homes, non-rebuildable lots — around Osaka, Kobe and Kyoto, with support in English from first email to registration.">
+<meta property="og:image" content="https://agentyell.jp/assets/og.png">
+<meta property="og:site_name" content="AGEnt-YeLL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Buy a House in Japan from Overseas | Akiya &amp; Off-Market Homes near Osaka — AGEnt-YeLL">
+<meta name="twitter:description" content="Japan has about 9 million empty homes. AGEnt-YeLL sells the houses local buyers pass over — akiya, inherited homes, non-rebuildable lots — around Osaka, Kobe and Kyoto, with support in English from first email to registration.">
+<meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
+<link rel="alternate" hreflang="en" href="https://agentyell.jp/lp/buy-japan/">
+<link rel="alternate" hreflang="zh-Hans" href="https://agentyell.jp/lp/buy-japan/zh/">
+<link rel="alternate" hreflang="ko" href="https://agentyell.jp/lp/buy-japan/ko/">
+<link rel="alternate" hreflang="x-default" href="https://agentyell.jp/lp/buy-japan/">
+<link rel="stylesheet" href="/assets/lp-intl.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGEnt-YeLL","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"Buy a House in Japan","item":"https://agentyell.jp/lp/buy-japan/"}]}</script>
+</head>
+<body data-lp="buy-japan-en">
+<header class="ix-head"><div class="ix-head-in">
+<a href="/" class="ix-logo"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL" width="1000" height="287"></picture></a>
+<nav class="ix-lang" aria-label="Language"><a href="/lp/buy-japan/" class="on" aria-current="page">English</a><a href="/lp/buy-japan/zh/">简体中文</a><a href="/lp/buy-japan/ko/">한국어</a></nav>
+<a class="ix-head-mail" href="mailto:hello@agentyell.jp?subject=Inquiry%3A%20buying%20property%20in%20Japan" data-lp-cta="header" data-kind="mail">Email us</a>
+</div></header>
+<main class="ix">
+<section class="ix-hero">
+<figure class="ix-hero-fig"><img src="/assets/img/akiya-old-wooden-house-1080.webp" alt="An old wooden vacant house in Japan"><figcaption>Representative image</figcaption></figure>
+<div class="ix-hero-body"><div class="ix-in">
+<p class="ix-kicker">FOR BUYERS OUTSIDE JAPAN — OSAKA · KOBE · KYOTO</p>
+<h1 class="ix-h1">Japan’s “unsellable” houses are <em>the world’s opportunity</em>.</h1>
+<p class="ix-lead">About <b>9 million homes</b> in Japan stand empty — 13.8% of all housing (Ministry of Internal Affairs and Communications, 2023 survey). In the suburbs of Osaka, Kobe and Kyoto, solid houses are passed over by local buyers because they are old, oddly shaped, or hard to finance. Selling exactly those houses is our specialty — and everything is disclosed up front, in English.</p>
+<div class="ix-cta-row"><a class="ix-btn is-primary" href="mailto:hello@agentyell.jp?subject=Inquiry%3A%20buying%20property%20in%20Japan" data-lp-cta="fv" data-kind="mail"><span class="ix-btn-main">Email us — free, no obligation</span><span class="ix-btn-sub">hello@agentyell.jp — we reply in English</span></a><a class="ix-btn" href="/form/" data-lp-cta="fv" data-kind="assess"><span class="ix-btn-main">Free AI valuation</span><span class="ix-btn-sub">Online form (in Japanese)</span></a></div>
+<p class="ix-form-note">The valuation form is in Japanese. Email is the easiest way to reach us in English.</p>
+</div></div>
+<div class="ix-stats"><div class="ix-in ix-stats-grid">
+<div class="ix-stat"><b>9,000,000</b><span>empty homes (akiya) across Japan — 13.8% of all housing (MIC, 2023)</span></div><div class="ix-stat"><b>17</b><span>properties sold by AGEnt-YeLL so far — houses and land</span></div><div class="ix-stat"><b>¥1,000,000</b><span>the lowest price a detached house has sold for through us (≈ US$6,667*)</span></div><div class="ix-stat"><b>6</b><span>of our sales carried “difficult” conditions — and closed anyway</span></div>
+</div><p class="ix-fx">* Reference conversion at approximate December 2025 rates (US$1 ≈ ¥150). All prices are in Japanese yen.</p></div>
+</section>
+<section id="why" class="ix-sec "><div class="ix-in">
+<p class="ix-kicker">WHY SO CHEAP</p><h2 class="ix-h2">Why these houses are cheap — and why now</h2>
+
+<div class="ix-cards"><article class="ix-card"><h3>A shrinking population</h3><p>Japan’s population peaked in 2008. Houses outlived their owners, and heirs often live in distant cities — so homes sit empty for years.</p></article><article class="ix-card"><h3>A new-build culture</h3><p>Japanese buyers overwhelmingly prefer brand-new homes, so older houses lose market value fast — even when they are structurally sound.</p></article><article class="ix-card"><h3>A historically weak yen</h3><p>The yen has traded near multi-decade lows. A house priced in yen costs far less in dollars, pounds or euros than it did five years ago.</p></article><article class="ix-card"><h3>No nationality rules</h3><p>Anyone can buy and own Japanese real estate, whatever their nationality or residency. There is no foreign-buyer surcharge and no ownership restriction.</p></article></div>
+</div></section>
+<section id="edge" class="ix-sec ix-sec-warm"><div class="ix-in">
+<p class="ix-kicker">WHAT WE DO DIFFERENTLY</p><h2 class="ix-h2">Access and honesty that listing sites can’t give you</h2>
+<figure class="ix-fig"><img src="/assets/img/blog-key-handover.webp" alt="Handing over the keys after a completed purchase" loading="lazy"><figcaption>Representative image</figcaption></figure>
+<div class="ix-cards"><article class="ix-card"><h3>Off-market properties</h3><p>Japanese agents share listings on REINS, a professionals-only network. Many properties — including ones whose owners want a quiet sale — never appear on public portals. We search REINS and our local network on your behalf.</p></article><article class="ix-card"><h3>Specialists in “difficult” houses</h3><p>Non-rebuildable lots, landlocked plots, urbanization-control areas, inherited homes with the belongings still inside: these are the properties other agencies turn away — and where the price gaps are.</p></article><article class="ix-card"><h3>Problems stated up front</h3><p>Conditions, defects and legal restrictions are explained before you commit. If a house is wrong for your purpose, we tell you that instead.</p></article></div>
+</div></section>
+<section id="cases" class="ix-sec "><div class="ix-in">
+<p class="ix-kicker">PROOF, NOT PROMISES</p><h2 class="ix-h2">Houses and land we have actually sold</h2><p class="ix-body">Not mock-ups and not other companies’ deals — properties we actually took from listing to closing.</p>
+<div class="ix-cases"><article class="ix-case">
+  <div class="ix-case-top">
+    <p class="ix-case-place">門真市 宮野町<span>Detached house</span></p>
+    <p class="ix-case-price"><small>Sold for</small>¥3,880,000</p>
+  </div>
+  <dl class="ix-case-specs"><div><dt>Land</dt><dd>22.07 m²</dd></div><div><dt>Building</dt><dd>34.04 m²</dd></div><div><dt>Built</dt><dd>1983</dd></div><div><dt>Sold</dt><dd>May 2025</dd></div></dl>
+  <p class="ix-case-tags"><span>Private-road share</span><span>Built in or before 1985</span><span>Renovated</span></p>
+</article><article class="ix-case">
+  <div class="ix-case-top">
+    <p class="ix-case-place">生駒市 中菜畑二<span>Detached house</span></p>
+    <p class="ix-case-price"><small>Sold for</small>¥3,420,000</p>
+  </div>
+  <dl class="ix-case-specs"><div><dt>Land</dt><dd>61.24 m²</dd></div><div><dt>Building</dt><dd>65.25 m²</dd></div><div><dt>Built</dt><dd>1977</dd></div><div><dt>Sold</dt><dd>Dec 2024</dd></div></dl>
+  <p class="ix-case-tags"><span>Non-rebuildable lot</span><span>Built in or before 1985</span><span>Renovated</span></p>
+</article><article class="ix-case">
+  <div class="ix-case-top">
+    <p class="ix-case-place">東大阪市 日下町二<span>Detached house</span></p>
+    <p class="ix-case-price"><small>Sold for</small>¥4,200,000</p>
+  </div>
+  <dl class="ix-case-specs"><div><dt>Land</dt><dd>38.03 m²</dd></div><div><dt>Building</dt><dd>44.77 m²</dd></div><div><dt>Built</dt><dd>1981</dd></div><div><dt>Sold</dt><dd>Oct 2024</dd></div></dl>
+  <p class="ix-case-tags"><span>Built in or before 1985</span><span>Renovated</span></p>
+</article><article class="ix-case">
+  <div class="ix-case-top">
+    <p class="ix-case-place">川西市 南花屋敷二<span>Land</span></p>
+    <p class="ix-case-price"><small>Sold for</small>¥700,000</p>
+  </div>
+  <dl class="ix-case-specs"><div><dt>Land</dt><dd>171 m²</dd></div><div><dt>Sold</dt><dd>Apr 2024</dd></div></dl>
+  <p class="ix-case-tags"><span>No road access</span><span>Utilities not connected</span></p>
+</article></div>
+<p class="ix-note">Real transactions handled by AGEnt-YeLL, published with the parties’ consent. Locations are shown to district level only; condition tags come from our own records.</p>
+<p class="ix-more"><a href="/results/">See all results (Japanese page) →</a></p>
+<div class="ix-cta-row"><a class="ix-btn is-primary" href="mailto:hello@agentyell.jp?subject=Inquiry%3A%20buying%20property%20in%20Japan" data-lp-cta="middle" data-kind="mail"><span class="ix-btn-main">Email us — free, no obligation</span><span class="ix-btn-sub">hello@agentyell.jp — we reply in English</span></a></div>
+</div></section>
+<section id="prices" class="ix-sec ix-sec-warm"><div class="ix-in">
+<p class="ix-kicker">REAL TRANSACTION DATA</p><h2 class="ix-h2">What land actually trades for near our office</h2><p class="ix-body">Our office is in Kawanishi, Hyogo — a residential city within commuting range of Osaka. These are the districts with the most recorded transactions, at median prices per square metre.</p>
+<div class="ix-table-wrap"><table class="ix-table"><thead><tr><th>District</th><th>Median (¥/m²)</th><th>Per tsubo (¥)</th><th>Deals</th></tr></thead>
+<tbody><tr><td>川西市 大和東</td><td class="num">102,564</td><td class="num">339,055</td><td class="num">22</td></tr><tr><td>川西市 鼓が滝</td><td class="num">82,857</td><td class="num">273,907</td><td class="num">21</td></tr><tr><td>川西市 清和台東</td><td class="num">95,302</td><td class="num">315,048</td><td class="num">18</td></tr><tr><td>川西市 新田</td><td class="num">104,762</td><td class="num">346,321</td><td class="num">17</td></tr><tr><td>川西市 緑台</td><td class="num">94,444</td><td class="num">312,212</td><td class="num">17</td></tr><tr><td>川西市 加茂</td><td class="num">168,421</td><td class="num">556,764</td><td class="num">16</td></tr></tbody></table></div>
+<p class="ix-note">Source: Ministry of Land, Infrastructure, Transport and Tourism (MLIT), Real Estate Transaction Price Information (compiled 2026-11-30). Medians of actual transactions — not asking prices.</p>
+</div></section>
+<section id="steps" class="ix-sec "><div class="ix-in">
+<p class="ix-kicker">HOW IT WORKS</p><h2 class="ix-h2">Buying from overseas, step by step</h2>
+<ol class="ix-steps"><li><span class="ix-step-n">1</span><div><h3>Email us</h3><p>Tell us your budget, preferred area and purpose — living in it, a second home, or renting it out. We reply in English with a frank first read on what is realistic.</p></div></li><li><span class="ix-step-n">2</span><div><h3>Property proposals</h3><p>We search REINS and our local network, including off-market properties, and send candidates with prices, conditions and known issues.</p></div></li><li><span class="ix-step-n">3</span><div><h3>Viewing and questions</h3><p>Come and see the property, or review photos, video and documents from home. Ask us anything — if a house has a defect, we name it.</p></div></li><li><span class="ix-step-n">4</span><div><h3>Contract</h3><p>A licensed agent gives the statutory explanation of important matters and walks you through the purchase agreement, with the key terms explained in English. You pay the deposit and sign.</p></div></li><li><span class="ix-step-n">5</span><div><h3>Registration and handover</h3><p>A judicial scrivener (shihō-shoshi) registers the ownership transfer in your name. For non-residents, we also support the Foreign Exchange Act report (due within 20 days of acquisition) and the appointment of a tax representative. Then the keys are yours.</p></div></li></ol>
+</div></section>
+<section id="notes" class="ix-sec ix-sec-warm"><div class="ix-in">
+<p class="ix-kicker">READ THIS FIRST</p><h2 class="ix-h2">Honest notes before you buy</h2>
+<div class="ix-notes"><div class="ix-note-item"><h3>A house does not come with a visa</h3><p>Buying property in Japan does not grant any residency status. If you plan to live in Japan, check your visa options separately — never buy on the assumption that ownership lets you stay.</p></div><div class="ix-note-item"><h3>Most overseas buyers pay cash</h3><p>Mortgages for non-residents are very limited in Japan. Please plan on a cash purchase unless you live and work in Japan.</p></div><div class="ix-note-item"><h3>Paperwork after purchase</h3><p>Non-resident buyers must file a report under the Foreign Exchange and Foreign Trade Act within 20 days of acquisition, and appoint a tax representative in Japan for property-tax notices. We handle both with the judicial scrivener.</p></div><div class="ix-note-item"><h3>Cheap to buy is not cheap to own</h3><p>An older house may need renovation costing more than the purchase price, and property tax is billed every year. We disclose the known condition of every property before you buy.</p></div><div class="ix-note-item"><h3>Farmland and forest land are different</h3><p>Some rural properties include land registered as farmland or forest, which follows separate transfer rules. We check the registry for every property before you commit.</p></div><div class="ix-note-item"><h3>Short-term rentals are regulated</h3><p>Letting a house to tourists requires registration under the Residential Lodging Business Act (max. 180 operating days a year) or a special-zone licence where available, and rules differ by city. Never assume rental income until we confirm the property can legally operate.</p></div></div>
+</div></section>
+<section class="ix-end"><div class="ix-in"><h2 class="ix-h2">Tell us what you are looking for.</h2><p class="ix-body">Budget, area, purpose — three lines in an email is enough to start. If we cannot find a fit, we will tell you that too.</p>
+<div class="ix-cta-row"><a class="ix-btn is-primary" href="mailto:hello@agentyell.jp?subject=Inquiry%3A%20buying%20property%20in%20Japan" data-lp-cta="end" data-kind="mail"><span class="ix-btn-main">Email us — free, no obligation</span><span class="ix-btn-sub">hello@agentyell.jp — we reply in English</span></a><a class="ix-btn" href="/form/" data-lp-cta="end" data-kind="assess"><span class="ix-btn-main">Free AI valuation</span><span class="ix-btn-sub">Online form (in Japanese)</span></a></div>
+<p class="ix-form-note">The valuation form is in Japanese. Email is the easiest way to reach us in English.</p>
+<p class="ix-phone">Office phone (Japanese only): +81-72-702-8043, 10:00–19:00 JST (closed Sundays & holidays)</p></div></section>
+</main>
+<footer class="ix-foot"><div class="ix-in">
+<p class="ix-foot-name">AGEnt-YeLL LLC（合同会社エージェントエール）</p>
+<p>Licensed real estate agency — Hyogo Governor (1) No. 300618（宅地建物取引業者 兵庫県知事（1）第300618号）</p>
+<p>1-20-10-1105 Hiuchi, Kawanishi, Hyogo 669-1521, Japan</p>
+<p>Email: hello@agentyell.jp / Tel: +81-72-702-8043 (Japanese only)</p>
+<p class="ix-foot-note">Prices on this page are in Japanese yen; foreign-currency figures are reference conversions at approximate December 2025 rates. This page is general information, not an offer of any specific property.</p>
+</div></footer>
+<nav class="ix-bar" aria-label="Contact">
+<a class="ix-bar-mail" href="mailto:hello@agentyell.jp?subject=Inquiry%3A%20buying%20property%20in%20Japan" data-lp-cta="bar" data-kind="mail">Email us</a>
+<a class="ix-bar-form" href="/form/" data-lp-cta="bar" data-kind="assess">AI valuation (JA form)</a>
+</nav>
+<script src="/assets/track.js" defer></script>
+<script src="/assets/lp.js" defer></script>
+</body>
+</html>

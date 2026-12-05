@@ -46,3 +46,10 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 - verify-site に LP 6ページを追加: 145/146（失敗1件は既存の「ビルド時生成ページへのリンク」で従来どおり）。
 - LP4 の他市展開は build-lp.js の LP_CITIES に1行足すだけ（LP_CITY_DEMO=1 で猪名川町の試作を生成して確認済み・コミットはしていない）。
 
+
+## 2026-12-06 (BERGER): 外国人買主向けLP 3言語 ブランチ berger/foreign-buyer-lp
+- /lp/buy-japan/（英語）・/lp/buy-japan/zh/（簡体中文）・/lp/buy-japan/ko/（한국어）を新設。生成は scripts/build-lp.js の lpBuyIntl（buildAll から毎ビルド生成、sitemap は lpPaths 経由で自動追加）。
+- 翻訳の使い回しではなく国別に訴求を変更: 英語=akiya・900万戸とライフスタイル、中国語=投資・資産分散と大阪都市圏の価格帯＋民泊の規則、韓国語=ソウルとの価格差・円安・近さ。根拠は research/foreign-buyer-lp-2026-12-06.md。
+- 数字は日本語LPと同じ実データ自動計算（成約17件・戸建最低¥1,000,000・訳あり6件は従来定義のまま）。外貨は参考換算（2025年12月時点の目安）と明記。ビザ誤認防止・外為法20日報告・納税管理人を全言語に明記。
+- 導線はメール（hello@agentyell.jp、件名は各言語）が主軸。フォームは「日本語フォーム」と注記して補助配置。専用CSS assets/lp-intl.css（日本語LPの lp.css とは分離。LP作り直し側と競合しない）。
+- verify-site に3ページ追加: 157/158（失敗1件は従来の生成ページ偽陽性のみ）。
