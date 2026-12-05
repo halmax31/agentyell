@@ -698,5 +698,15 @@ td strong{color:var(--navy-d);font-weight:700}
   <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span>LINE相談</a>
   <a href="/form/" class="primary"><span class="ic" aria-hidden="true">🏠</span>AI査定</a>
 </nav>
+
+<script>
+// Reveal animations
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.1});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}else{
+  document.querySelectorAll('.rv').forEach(el=>el.classList.add('on'));
+}
+</script>
 </body>
 </html>
