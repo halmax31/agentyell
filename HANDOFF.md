@@ -14,9 +14,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 次にやること
 
-- 【LP】ブランチ `claude/lp-6` をハルマ確認のうえ main へマージ（/lp/ 6本・記事→LP導線・/results/ のタグ判定共通化）。
-- 【LP・GAS側】`?api=results` に 建築年 `builtYear`・売出価格 `listPriceMan`・AI査定額 `aiPriceMan` を追加すると、LP の「築古◯件」「値下げなしで成約」「AI査定と成約価格の差」が自動で表示される（今は該当表示を出していない）。
-- 【LP】GA4 でカスタムイベント `lp_cta`（パラメータ lp / position / kind）と `lp_district_select` をカスタムディメンション登録する。
+- 【LP】GA4 でカスタムイベント `lp_cta`（パラメータ lp / position / kind）と `lp_district_select` をカスタムディメンション登録する（ハルマ作業）。
+- 【LP・要判断】「訳あり件数」の集計定義：現行は従来定義（note内キーワード7種＝6件）に据え置き中。result-tags.js の広い条件タグ（調整区域・無道路地・築古など）で集計し直すと16件になる。切替はハルマの判断待ち（2026-12-06, BERGER）。
 
 - Instagram @agentyell リニューアル: プロフィール刷新・旧投稿アーカイブ・リール週3本体制（計画は BERGER 側で保持。サイト側の受け皿が必要になったらここに起票する）
 
@@ -26,6 +25,7 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 完了ログ
 
+- 2026-12-06: LP6本を main へマージ（BERGER）。パッチ（claude/lp-6）取り込み＋欠陥対策：①LP全本に既存プールの写真を配置（新規外部写真なし）②GAS ?api=results に builtYear/listPriceMan/aiPriceMan を追加（公開用v100/管理用v101）→ 築古11件・売出=成約4件・AI査定との差15件が自動表示に ③市名正規化（川辺郡猪名川町→猪名川町）で /area/inagawa/ に実績表示 ④コラム「3,000万円特別控除」の税事実を修正（翌年2月15日までで可。シート本文を修正済み）⑤訳あり集計は従来定義に据え置き（トップ・/results/ は6件のまま）。
 - 2026-12-03: 連携フロー v1 を作成（BERGER）
 - 2026-12-03: berger/collab-flow を main にマージ完了（52f2d76、BERGER）。運用方針：API課金は使わない（ハルマ決定）。連携はGitフロー、生成系はGemini無料枠で回す。
 - 2026-12-03: Supabase agent-yell が再度 paused（公開キーでREST確認、応答なし）。復旧はハルマ本人のダッシュボード操作が必要。

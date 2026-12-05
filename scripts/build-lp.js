@@ -144,6 +144,10 @@ const next = (text, id) => `<p class="lp-next"><a href="#${id}">${text}<span ari
 const sec = (id, cls, inner) => `<section id="${id}" class="lp-sec ${cls || ''}"><div class="lp-in">\n${inner}\n</div></section>`;
 const kicker = (t) => `<p class="lp-kicker">${t}</p>`;
 
+// 写真はサイト既存プール（権利確認済みの Pexels 由来 WebP 等）だけを使う。新規の外部写真は足さない。
+// 物件そのものではないので、慣例どおり「イメージ写真」のキャプションを付ける
+const lpFig = (src, alt, hero) => `<figure class="lp-fig${hero ? ' lp-fig-hero' : ''}"><img src="${src}" alt="${esc(alt)}"${hero ? '' : ' loading="lazy"'}><figcaption>イメージ写真</figcaption></figure>`;
+
 // ---------- 成約実績の表示 ----------
 // 「売れた理由」= ひとこと（hitokoto）があればそれ、無ければ個別の事情（note）をそのまま（/results/ と同じ分岐）
 function reasonOf(r) {
@@ -297,6 +301,7 @@ function lpKaitori(D) {
 ${sec('fv', 'lp-fv', `${kicker('空き家の買取を検討中の方へ')}
 <h1 class="lp-h1">空き家の買取、<br>仲介との違いは<br><em>“手残り”</em>で比べる</h1>
 <p class="lp-lead">「買取は安い」「仲介は時間がかかる」――どちらも半分だけ正解です。売却価格から手数料・片付け・修繕・待つ期間のコストを引いた<strong>最終的な手残り</strong>で並べると、選ぶべき方が見えてきます。</p>
+${lpFig('/assets/img/akiya-old-wooden-house-1080.webp', '空き家になった古い木造住宅', true)}
 ${ctaBlock('fv', '買取の相談は、話した方が早く進みます。', [ctaLink('phone', 'fv', { primary: true, label: '電話で買取の相談をする' }), ctaLink('line', 'fv')])}
 ${next('まず、買取と仲介で何が違うのか', 'diff')}`)}
 
@@ -342,6 +347,7 @@ ${next('価格の根拠を示したうえで、選んでいただきます', 'sa
 
 ${sec('safe', '', `${kicker('安心して相談いただくために')}
 <h2 class="lp-h2">買取に決める前に、<br>手残りを並べてお見せします</h2>
+${lpFig('/assets/img/blog-key-handover.webp', '成約後の引き渡しで鍵を受け渡す様子')}
 <ul class="lp-checks">
   <li><b>買取価格には根拠を付けます。</b>地域の取引データと物件の条件から、なぜその金額なのかを説明します。</li>
   <li><b>仲介で売った場合の手残りと並べます。</b>買取ありきで話を進めません。両方を比べてから選んでください。</li>
@@ -385,6 +391,7 @@ function lpZeikin(D) {
 ${sec('fv', 'lp-fv', `${kicker('空き家の固定資産税が気になる方へ')}
 <h1 class="lp-h1">固定資産税が<br><em>“6倍”</em>になるのは、<br>どんな家か</h1>
 <p class="lp-lead">空き家になった瞬間に6倍になるわけではありません。上がる条件と時期、上がる前にできることを、まず事実として整理します。ご自宅が対象になりそうかは、5つの質問で目安が分かります。</p>
+${lpFig('/assets/img/akiya-overgrown.webp', '草木に覆われた空き家', true)}
 ${ctaBlock('fv', 'まず30秒で、ご自宅のリスクの目安を。', [ctaLink('checker', 'fv', { primary: true }), ctaLink('phone', 'fv', { label: '電話で聞いてみる' })])}
 ${next('「6倍」の仕組みを3行で', 'how')}`)}
 
@@ -414,6 +421,7 @@ ${next('税金以外にかかる「持ち続けるコスト」', 'cost')}`)}
 
 ${sec('cost', '', `${kicker('判断材料')}
 <h2 class="lp-h2">持ち続けるコストは、<br>税金だけではありません</h2>
+${lpFig('/assets/img/blog-calculator-documents.webp', '税金や費用を試算する書類と電卓')}
 <ul class="lp-checks">
   <li><b>管理の手間</b>換気・通水・草刈り・郵便物の整理。遠方なら交通費と時間もかかります。</li>
   <li><b>修繕</b>雨漏りや外壁の傷みは、放置するほど直す費用が大きくなります。</li>
@@ -488,7 +496,8 @@ ${casesLedger(R.filter((r) => r.note || r.hitokoto).slice(0, 10))}`;
   const main = `
 ${sec('fv', 'lp-fv lp-fv-urenai', `${kicker('他社で断られた方・長く売れていない方へ')}
 <h1 class="lp-h1"><em>“売れません”</em>と<br>言われた家こそ、<br>見せてください</h1>
-<p class="lp-lead">最後にたどり着く相談先でありたい。当社の成約実績<b>${R.length}件</b>のうち<b>${wake}件</b>は、再建築不可・無道路地・市街化調整区域など、売りにくい条件を抱えた家と土地でした。</p>
+<p class="lp-lead">最後にたどり着く相談先でありたい。当社の成約実績<b>${R.length}件</b>のうち<b>${wake}件</b>は、再建築不可・私道負担・相続した空き家など、売りにくい条件を抱えた家と土地でした（条件別の内訳は下の「証拠」で全件分を紹介しています）。</p>
+${lpFig('/assets/img/area-residential-street-1080.webp', '住宅が並ぶ街並み', true)}
 ${ctaBlock('fv', '', [ctaLink('phone', 'fv', { primary: true, label: '断られた家のことを電話で相談する' }), ctaLink('assess', 'fv')])}
 ${next('なぜ「売れない」と言われるのか', 'why')}`)}
 
@@ -507,7 +516,7 @@ ${tc.map((t) => groups.some((g) => g.id === t.id)
     ? `<a href="#tag-${t.id}" class="lp-badge"><span>${esc(t.label)}</span><b>${t.count}</b>件</a>`
     : `<span class="lp-badge is-plain"><span>${esc(t.label)}</span><b>${t.count}</b>件</span>`).join('\n')}
 </nav>
-<p class="lp-note">※ 件数は成約実績${R.length}件の「個別の事情」の記録と土地面積（50㎡未満を狭小地）から集計しています。1件に複数の条件が重なる場合はそれぞれに数えています。</p>
+<p class="lp-note">※ 件数は成約実績${R.length}件の「個別の事情」の記録と建築年（1985年以前を築古）から集計しています。1件に複数の条件が重なる場合はそれぞれに数えています。</p>
 ${groupHtml}
 ${RESULTS_NOTE}
 <p class="lp-more"><a href="/results/">すべての成約実績を見る →</a></p>
@@ -521,6 +530,7 @@ ${next('相談から売却までの進め方', 'flow')}`)}
 
 ${sec('flow', 'lp-sec-warm', `${kicker('進め方')}
 <h2 class="lp-h2">まず「なぜ断られたか」を、<br>一緒に確認するところから</h2>
+${lpFig('/assets/img/voice-consultation-hands.webp', '相談を受ける様子')}
 <ol class="lp-steps">
   <li><b>お話を伺う</b><span>他社で言われたこと、困っていることをそのままお聞かせください。</span></li>
   <li><b>現地と権利関係の確認</b><span>道路・境界・登記・ライフラインなど、売れない理由を特定します。</span></li>
@@ -557,6 +567,7 @@ function lpSozoku(D) {
 ${sec('fv', 'lp-fv', `${kicker('親の家を相続した方へ')}
 <h1 class="lp-h1">相続した実家、<br><em>置いたまま</em>が<br>一番高くつく</h1>
 <p class="lp-lead">特例の期限・固定資産税・管理の手間。売るかどうかは、相場と条件を知ってから決められます。</p>
+${lpFig('/assets/img/akiya-old-wooden-house.webp', '相続した実家の古い木造住宅', true)}
 ${ctaBlock('fv', '', [ctaLink('assess', 'fv', { primary: true, label: 'まず実家の価格を知る（無料AI査定）' }), ctaLink('phone', 'fv')])}
 ${next('相続のあとに起きること', 'after')}`)}
 
@@ -601,6 +612,7 @@ ${next('相談から売却までの進め方', 'flow')}`)}
 
 ${sec('flow', 'lp-sec-warm', `${kicker('進め方')}
 <h2 class="lp-h2">相続人が複数でも、遠方でも、<br>進め方は同じです</h2>
+${lpFig('/assets/img/about-meeting.webp', '家族で相続の進め方を相談する様子')}
 <ol class="lp-steps">
   <li><b>相談</b><span>名義が親のまま（相続登記の前）でも大丈夫です。</span></li>
   <li><b>現地確認</b><span>遠方にお住まいの場合は、現地確認や役所調査からお任せいただけます。</span></li>
@@ -698,6 +710,7 @@ ${next('安心してお使いいただくために', 'safe')}`) : ''}
 
 ${sec('safe', 'lp-sec-warm', `${kicker('安心')}
 <h2 class="lp-h2">査定だけでも、<br>お気軽にどうぞ</h2>
+${lpFig('/assets/img/hero-residential-street.webp', '住宅街の街並み')}
 <ul class="lp-checks">
   <li><b>費用はかかりません。</b>査定・相談は無料で、売却の義務もありません。</li>
   <li><b>しつこい営業はしません。</b>ご連絡の方法・時間帯はご希望に合わせます。</li>
@@ -746,6 +759,7 @@ ${next(hasCases ? `${esc(cfg.cityName)}で取引された、古い家・小さ�
 ${sec('fv', 'lp-fv', `${kicker(`${esc(cfg.cityName)}で家・土地を売りたい方へ`)}
 <h1 class="lp-h1">${esc(cfg.cityName)}の家、<br>いま売ると<em>いくらか</em></h1>
 <p class="lp-lead">${R.length ? `${esc(cfg.cityName)}での当社の成約実績は<b>${R.length}件</b>。` : ''}${st ? `市内<b>${dists.length}地区</b>の実取引データから、地区ごとの相場をお見せします。` : ''}</p>
+${lpFig(`/assets/img/area-${cfg.slug}.webp`, `${cfg.cityName}の街並み`, true)}
 ${ctaBlock('fv', '', [ctaLink('assess', 'fv', { primary: true, label: `${cfg.cityName}の家を無料でAI査定`, href: '/form/' }), ctaLink('phone', 'fv')])}
 ${next(`${esc(cfg.cityName)}はどんな街か`, 'town')}`)}
 
@@ -856,8 +870,18 @@ if (require.main === module) {
   })().catch((e) => { console.error('[build-lp] エラー:', e); process.exit(1); });
 }
 
+// 市名の表記ゆれ正規化（成約実績APIは「川辺郡猪名川町」、エリアAPIは「猪名川町」で食い違うため）
+// build-cms.js からも使う共通処理。エリアページの実績ひも付けにも効く
+const CITY_NAME_ALIASES = { '川辺郡猪名川町': '猪名川町' };
+function normalizeCityName(city) {
+  const c = String(city || '').trim();
+  return CITY_NAME_ALIASES[c] || c;
+}
+module.exports.normalizeCityName = normalizeCityName;
+
 // build-cms.js の /results/ 一覧と同じ形（API分＋手動シード、重複はAPI優先）
 function normalizeResults(resultsApi, seedMap, areas) {
+  resultsApi = (resultsApi || []).map((r) => Object.assign({}, r, { city: normalizeCityName(r.city) }));
   const slugOf = {}, cityOfSlug = {};
   areas.forEach((a) => { slugOf[a.city] = a.slug; cityOfSlug[a.slug] = a.city; });
   const typeDisp = (r) => String(r.type || '').replace(/[（(]土地と建物[）)]/, '');

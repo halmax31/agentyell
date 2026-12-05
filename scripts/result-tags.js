@@ -4,9 +4,13 @@
  *
  * 判定の根拠は「実データに書かれている事実」だけ:
  *   - note（スプレッドシート「個別の事情」欄）に、そのキーワードが実際に含まれているか
- *   - 数値で定義できるもの（狭小地＝土地面積50㎡未満、築古＝建築年1985年以前）は数値で判定
- *     ※ 建築年（builtYear）は 2026-12-05 時点の ?api=results に含まれない。API が返すようになれば自動で効く。
+ *   - 築古だけは数値で判定する（建築年1985年以前。builtYear は ?api=results が返す）
  * 文中に無い事情・数値が無い事情は付けない（推測でタグを付けない）。
+ *
+ * ※ 「訳あり件数」の集計（isWakeari）は、従来ページ（トップ実績ストリップ・/results/）の
+ *   表示数字を変えないため、従来定義（note 内キーワード7種のみ）のまま据え置く。
+ *   TAG_RULES 側の広い条件タグ（調整区域・無道路地・築古など）は LP の条件別内訳表示専用で、
+ *   集計の「訳あり○件」には数えない。広い定義への切替はユーザー判断待ち（2026-12-06）。
  */
 
 // wakeari: 「訳あり・売りにくい条件」に数えるか（リフォームは事情ではなく対応なので数えない）
@@ -15,7 +19,7 @@ const TAG_RULES = [
   { id: 'chosei', label: '市街化調整区域', wakeari: true, test: (r, n) => n.includes('調整区域') },
   { id: 'mudoro', label: '無道路地', wakeari: true, test: (r, n) => n.includes('無道路地') },
   { id: 'shido', label: '私道負担', wakeari: true, test: (r, n) => n.includes('私道負担') },
-  { id: 'kyosho', label: '狭小地', wakeari: true, test: (r, n) => n.includes('狭小地') || (Number(r.land) > 0 && Number(r.land) < 50) },
+  { id: 'kyosho', label: '狭小地', wakeari: true, test: (r, n) => n.includes('狭小地') },
   { id: 'chikko', label: '築古', wakeari: true, test: (r) => Number(r.builtYear) > 0 && Number(r.builtYear) <= 1985 },
   { id: 'lifeline', label: 'ライフラインなし', wakeari: true, test: (r, n) => n.includes('ライフラインなし') },
   { id: 'kuikigai', label: '都市計画区域外', wakeari: true, test: (r, n) => n.includes('都市計画区域外') },
@@ -37,7 +41,11 @@ function tagsOf(r) {
   return TAG_RULES.filter((t) => t.test(r || {}, n));
 }
 const tagLabels = (r) => tagsOf(r).map((t) => t.label);
-const isWakeari = (r) => tagsOf(r).some((t) => t.wakeari);
+
+// 「訳あり・売りにくい条件の実績 ○件」の集計は従来定義のまま（note 内キーワード7種のみ）。
+// TAG_RULES の広いタグ（調整区域・無道路地・築古…）は集計に入れない（表示数字を変えないため）。
+const LEGACY_WAKEARI = ['再建築不可', '相続', '空き家', '私道負担', '狭小地', '借地', '事故物件'];
+const isWakeari = (r) => LEGACY_WAKEARI.some((k) => noteOf(r).includes(k));
 
 // 件数集計: [{id,label,wakeari,count,items}]（0件のタグは返さない）
 function countTags(list) {

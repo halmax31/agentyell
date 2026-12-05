@@ -24,6 +24,12 @@ main.lp{max-width:none!important;padding:0!important;margin:0!important}
 .lp-more{margin-top:14px;font-weight:700}
 .lp-links{margin-top:22px;font-size:14px;text-align:center;color:rgba(255,255,255,.8)}
 
+/* 写真（サイト既存プールからのイメージ写真のみ。新規の外部写真は使わない） */
+.lp-fig{margin:24px 0}
+.lp-fig img{width:100%;height:auto;display:block;border-radius:12px}
+.lp-fig-hero img{aspect-ratio:16/9;object-fit:cover}
+.lp-fig figcaption{font-size:12px;color:var(--lp-muted);text-align:right;margin-top:6px}
+
 /* FV */
 .lp-fv{padding:44px 0 36px;background:linear-gradient(180deg,#fff 0%,var(--lp-warm) 100%);border-bottom:1px solid var(--lp-line)}
 .lp-fv .lp-h1{font-size:34px}

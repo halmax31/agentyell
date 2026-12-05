@@ -404,9 +404,10 @@ function postLpLink(p) {
 
 // ---------- 成約実績一覧 ----------
 // タグチップ・訳あり集計は scripts/result-tags.js に集約（/results/・トップ・LP で同じ判定を使い、件数をずらさない）
-// 判定は note(個別の事情)に実在するキーワードと、数値で定義できる条件(土地50㎡未満など)だけ。文中に無い事情は付けない
+// ただし /results/ のカードチップは従来の表示（キーワード9種・従来順）を維持する。LP 側の広い条件タグはここには出さない
 const { tagLabels, isWakeari } = require('./result-tags');
-const resultTags = (r) => tagLabels(r);
+const RESULT_CHIPS = ['再建築不可', '相続', '空き家', 'リフォームあり', '私道負担', '狭小地', '借地', '事故物件', '遠方在住'];
+const resultTags = (r) => { const ls = tagLabels(r); return RESULT_CHIPS.filter((k) => ls.includes(k)); };
 
 function resultCard(r, reviewsByCase) {
   const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
@@ -554,6 +555,9 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
   try { areas = (await getJson('areas')).items.filter((a) => /^[A-Za-z0-9-]+$/.test(a.slug)); } catch (e) { log.push('エリアの取得に失敗(エリアページなし): ' + e.message); }
   let resultsApi = null;
   try { resultsApi = (await getJson('results')).items; } catch (e) { log.push('成約実績の取得に失敗: ' + e.message); }
+  // 市名の表記ゆれを正規化する（APIの「川辺郡猪名川町」をエリア側の「猪名川町」に合わせる。
+  // 実績一覧・トップ・エリアページ・LP のすべてに効くよう、取得直後に一括で直す）
+  if (resultsApi) { const { normalizeCityName } = require('./build-lp'); resultsApi.forEach((r) => { r.city = normalizeCityName(r.city); }); }
   try { reviews = (await getJson('reviews')).items; } catch (e) { log.push('口コミの取得に失敗(今のページを使用): ' + e.message); }
 
   // 成約実績×お客様の声のリンク(案件番号でひも付け)。ブログ記事の証拠ブロックでも使うため、記事生成より前に構築する
