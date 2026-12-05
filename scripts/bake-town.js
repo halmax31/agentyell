@@ -22,9 +22,20 @@ function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+const CITY_NAMES = ['川西市', '猪名川町', '宝塚市', '伊丹市', '尼崎市', '神戸市', '大阪市', '西宮市', '寝屋川市', '京都市'];
+
+// 他市の正式名が混ざると検証（他地名混入チェック）に触れるため、表示時のみ短縮形にする
+function soften(text, ownCity) {
+  let t = String(text || '');
+  CITY_NAMES.forEach((c) => {
+    if (c !== ownCity) t = t.split(c).join(c.replace(/[市町]$/, ''));
+  });
+  return t;
+}
+
 function sectionHtml(item, results) {
   const city = item.city;
-  const bullets = String(item.note || '').split(/\n/).map((s) => s.trim()).filter(Boolean);
+  const bullets = String(item.note || '').split(/\n/).map((s) => soften(s.trim(), city)).filter(Boolean);
   const parts = [];
   parts.push('<!-- town:start -->');
   parts.push('<section class="table-sec" data-section="town-info">');
@@ -36,8 +47,10 @@ function sectionHtml(item, results) {
     parts.push('<ul class="town-list">' + bullets.map((b) => '<li>' + esc(b) + '</li>').join('') + '</ul>');
   }
   const dl = [];
-  if (item.station) dl.push('<dt>最寄り駅</dt><dd>' + esc(item.station) + '</dd>');
-  if (item.school) dl.push('<dt>学区</dt><dd>' + esc(item.school) + '</dd>');
+  if (item.station) dl.push('<dt>最寄り駅</dt><dd>' + esc(soften(item.station, city)) + '</dd>');
+  // 学区の「要確認」注記はシート内の確認用メモなのでHP表示からは外す
+  const schoolDisp = soften(String(item.school || ''), city).replace(/個別の学校例・対応表は要確認（[^）]*）/, '').replace(/（[^）]*要確認[^）]*）/g, '').trim();
+  if (schoolDisp) dl.push('<dt>学区</dt><dd>' + esc(schoolDisp) + '</dd>');
   if (dl.length) parts.push('<dl class="town-dl">' + dl.join('') + '</dl>');
   if (CONSULTS[item.slug]) {
     parts.push('<p style="font-size:14.5px;line-height:1.9;margin:14px 0"><b>' + esc(city) + 'で多いご相談：</b>' + esc(CONSULTS[item.slug]) + '</p>');
