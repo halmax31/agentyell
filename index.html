@@ -232,6 +232,8 @@ footer a{color:rgba(255,255,255,.5)}
 <link rel="stylesheet" href="/assets/impact.css">
 <link rel="stylesheet" href="/assets/megamenu.css">
 <script src="/assets/megamenu.js" defer></script>
+<link rel="stylesheet" href="/assets/geo-area.css">
+<script src="/assets/geo-area.js" defer></script>
 </head>
 <body>
 
@@ -427,7 +429,16 @@ footer a{color:rgba(255,255,255,.5)}
       <a href="/area/#ranking" class="btn-lg" data-track="top-to-ranking">地区別 坪単価ランキングを見る</a>
       <a href="/area/kawanishi/#calc" class="btn-lg" style="background:var(--navy)" data-track="top-to-kawanishi-data">川西市の地区別相場を見る</a>
     </div>
-    <p class="revamp-note" style="margin-top:14px">出典：国土交通省「不動産情報ライブラリ」不動産取引価格情報を集計（2026年11月30日時点）。</p>
+<div class="geo-area" data-geo-area>
+      <div class="geo-card">
+        <p class="geo-title">現在地から地区相場を見る</p>
+        <p class="geo-desc">いま居る場所の地区相場を、その場で表示します。対応10エリア内なら地区単位の相場がすぐ出ます。</p>
+        <button type="button" class="geo-btn" data-geo-btn>現在地の相場を見る</button>
+        <p class="geo-note">位置情報は地区名への変換（国土地理院のAPI）にのみ使い、保存はしません。許可しない場合は、このページの一覧・検索から選べます。</p>
+        <div class="geo-result" data-geo-result hidden></div>
+      </div>
+    </div>
+        <p class="revamp-note" style="margin-top:14px">出典：国土交通省「不動産情報ライブラリ」不動産取引価格情報を集計（2026年11月30日時点）。</p>
   </div>
 </section>
 
