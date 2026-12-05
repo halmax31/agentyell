@@ -430,7 +430,7 @@ document.getElementById('review-form-el').addEventListener('submit',async(e)=>{
   try{
     await fetch(REVIEW_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify({type:'review',kind:v('r-type'),rating:stars,area:v('r-area'),age:v('r-age'),name:v('r-name'),
-        text:v('r-comment'),website:v('r-website'),elapsed:Date.now()-PAGE_LOADED})});
+        text:v('r-comment'),website:v('r-website'),elapsed:Date.now()-PAGE_LOADED,caseId:(new URLSearchParams(location.search).get('case')||'')})});
     submittedText=v('r-comment');
     f.style.display='none';
     document.getElementById('success-box').classList.add('show');
