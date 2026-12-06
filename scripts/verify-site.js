@@ -34,7 +34,14 @@ const PAGES = [
   // 外国人買主向けLP（同上。英語・簡体中文・한국어）
   'lp/buy-japan/index.html', 'lp/buy-japan/zh/index.html', 'lp/buy-japan/ko/index.html',
   // 地区別相場データ公開ページ（scripts/bake-data.js が生成。2026-12-06 追加）
-  'data/index.html'
+  'data/index.html',
+  // 地区個別ページ（同上。2026-12-06 追加）
+  'data/kawanishi/seiwadai-higashi/index.html', 'data/kawanishi/seiwadai-nishi/index.html',
+  'data/kawanishi/nishitada/index.html', 'data/kawanishi/minami-hanayashiki/index.html',
+  'data/kawanishi/tadain/index.html', 'data/kawanishi/kamo/index.html',
+  'data/kawanishi/higashi-tada/index.html', 'data/kawanishi/kushiro/index.html',
+  'data/kawanishi/hiuchi/index.html', 'data/osaka/ikuno-tsuruhashi/index.html',
+  'data/amagasaki/osho-nishimachi/index.html', 'data/kyoto/higashiyama-fukuine-kakinomotocho/index.html'
 ];
 
 const AREA_PAGES = [
