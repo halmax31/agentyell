@@ -335,6 +335,18 @@ function postEvidenceHtml(p, allResults, reviewsByCase, areas) {
 <p class="cms-note"><a href="/results/">成約実績一覧を見る →</a>${area ? `　<a href="/area/${esc(area.slug)}/">${esc(p.areaCity)}のエリア情報を見る →</a>` : ''}</p>`;
 }
 
+// 記事末尾の監修者ブロック: 全コラム共通。宅建士の実名＋免許番号で E-E-A-T / AI検索のエンティティ信号を担保する。
+const AUTHOR_PERSON = { name: '瀧 幸治', jobTitle: '宅地建物取引士', url: SITE + '/staff/koji/' };
+const AUTHOR_LICENSE = '兵庫県知事（1）第300618号';
+function authorBlockHtml() {
+  return `<aside class="cms-author">
+  <p class="cms-author-label">監修</p>
+  <p class="cms-author-name">${AUTHOR_PERSON.name}<span>（代表・${AUTHOR_PERSON.jobTitle}）</span></p>
+  <p class="cms-author-org">合同会社エージェントエール<br>宅地建物取引業者 ${AUTHOR_LICENSE}</p>
+  <p class="cms-author-link"><a href="/staff/koji/">代表プロフィールを見る →</a></p>
+</aside>`;
+}
+
 function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   const url = `/blog/${encodeURIComponent(p.id)}/`;
   const catLink = catOf(p) ? (() => { const c = cats.find((x) => x.name === catOf(p)); return c && c.count > 0 ? `<a href="/blog/c/${esc(c.slug)}/">${esc(catOf(p))}</a>` : esc(catOf(p)); })() : '';
@@ -356,6 +368,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
     <a class="alt" href="tel:0727028043">072-702-8043</a>
   </div>
   ${postEvidenceHtml(p, allResults, reviewsByCase, areas)}
+  ${authorBlockHtml()}
   ${commentsSection(p, comments)}
   ${rel.length ? `<h2 class="cms-h2">あわせて読みたい</h2><div class="cms-grid">${rel.map(postCard).join('\n')}</div>` : ''}
 </article>`;
@@ -368,7 +381,8 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
     { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.seoDescription,
       datePublished: p.date, dateModified: p.updatedAt || p.date, mainEntityOfPage: SITE + url,
       ...(p.image ? { image: [p.image] } : {}), ...(catOf(p) ? { articleSection: catOf(p) } : {}), ...((p.tags || []).length ? { keywords: p.tags.join(',') } : {}),
-      author: p.author ? { '@type': 'Person', name: p.author } : { '@type': 'Organization', name: ORG },
+      author: { '@type': 'Person', name: AUTHOR_PERSON.name, jobTitle: AUTHOR_PERSON.jobTitle, url: AUTHOR_PERSON.url,
+        worksFor: { '@type': 'Organization', name: '合同会社エージェントエール', url: SITE + '/', identifier: AUTHOR_LICENSE } },
       publisher: { '@type': 'Organization', name: ORG, logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo.png' } } },
   ];
   // FAQのリッチリザルトは Google が2026年5月に廃止したため、FAQPage の自動付与は行わない(Q&A本文自体は読者向けに残る)。

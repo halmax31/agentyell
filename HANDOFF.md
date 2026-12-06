@@ -10,7 +10,7 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
-- （なし）
+- 2026-12-07: コラム全記事の末尾に監修者ブロック（瀧幸治・代表/宅建士・免許番号＋/staff/koji/ へのリンク）を追加（BERGER、ブランチ `berger/author-block`、e16f08d ベース）。生成側（build-cms.js の blogPost ＋ cms.css）のみの変更で、記事HTMLは次回ビルドで反映される。verify-site 209/210（既知の誤検知1件のみ）。GitHub SSH 復旧待ちで push 未実施。
 
 ## 次にやること
 

@@ -1,3 +1,12 @@
+/* 記事末尾の監修者ブロック */
+.cms-author{margin:40px 0 8px;padding:20px 22px;background:#F8F5F0;border:1px solid #E0DDD5;border-left:4px solid var(--navy,#1C3B8C);border-radius:8px}
+.cms-author-label{font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--pink,#E84080);margin:0 0 6px}
+.cms-author-name{font-size:19px;font-weight:700;color:var(--navy,#1C3B8C);margin:0 0 8px;line-height:1.5}
+.cms-author-name span{font-size:14px;font-weight:500}
+.cms-author-org{font-size:14px;line-height:1.8;color:#3d3d4d;margin:0 0 10px}
+.cms-author-link{margin:0;font-size:14px}
+.cms-author-link a{color:var(--navy,#1C3B8C);font-weight:700;text-decoration:none}
+.cms-author-link a:hover{text-decoration:underline}
 /* 物件・ブログ・口コミ(スプレッドシート連携ページ)の共通スタイル */
 .cms-wrap{max-width:960px;margin:0 auto;padding:32px 20px 24px}
 .cms-h2{font-size:20px;font-weight:700;color:var(--navy,#1C3B8C);margin:40px 0 16px;padding-left:10px;border-left:4px solid var(--pink,#E84080)}
