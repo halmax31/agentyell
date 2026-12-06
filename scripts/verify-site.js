@@ -30,6 +30,7 @@ const PAGES = [
   'voice/index.html', 'terms/index.html', 'blog/index.html',
   // 集客用LP（scripts/build-lp.js が生成。2026-12-06 追加）
   'lp/kaitori/index.html', 'lp/zeikin/index.html', 'lp/urenai/index.html',
+  'lp/norikae/index.html',
   'lp/sozoku/index.html', 'lp/satei/index.html', 'lp/kawanishi/index.html',
   // 外国人買主向けLP（同上。英語・簡体中文・한국어）
   'lp/buy-japan/index.html', 'lp/buy-japan/zh/index.html', 'lp/buy-japan/ko/index.html',
