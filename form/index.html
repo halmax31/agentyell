@@ -1054,6 +1054,14 @@ function resetForm(){
 
 // エスケープハッチ
 function callPhone(){
+  var num='072-702-8043';
+  var isTouch=('ontouchstart' in window)||(navigator.maxTouchPoints>0);
+  if(!isTouch){
+    // PC等（タッチ非対応）：tel:リンクは発信できないため、番号をコピーして案内する
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText('0727028043'); } }catch(e){}
+    alert('お電話ありがとうございます。\n電話番号 072-702-8043 をコピーしました。\nお使いの電話からおかけください（平日・土 10:00〜19:00）。\n担当者がお聞きしながら入力をサポートします。');
+    return;
+  }
   alert('お電話ありがとうございます。\n072-702-8043 までお電話ください。\n担当者がお聞きしながら入力をサポートします。');
   window.location.href='tel:0727028043';
 }
