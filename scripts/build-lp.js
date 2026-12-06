@@ -7,6 +7,7 @@
  *   /lp/urenai/     LP3 売れない家・断られた家
  *   /lp/sozoku/     LP1 相続した実家
  *   /lp/satei/      LP6 地区相場→AI査定
+ *   /lp/norikae/    LP7 販売中なのに売れない家の原因診断（YESアンケート式）
  *   /lp/<市>/       LP4 エリア特化（LP_CITIES の設定だけで市ごとに生成するテンプレ）
  *
  * 原則（指示書 7章）:
@@ -558,7 +559,7 @@ ${next('お電話でも、LINEでも', 'end')}`)}
 
 ${sec('end', 'lp-sec-navy', `<h2 class="lp-h2">断られた家のことを、<br>そのまま話してください</h2>
 ${ctaBlock('end', '相談したからといって依頼義務はありません。', [ctaLink('phone', 'end', { primary: true }), ctaLink('line', 'end')])}
-<p class="lp-links">あわせて見る：<a href="/results/">成約実績</a>／<a href="/voice/">お客様の声</a>／<a href="/form/">無料AI査定</a></p>`)}
+<p class="lp-links">あわせて見る：<a href="/lp/norikae/">既に他社で販売中の方はこちら（売れない原因の診断）</a>／<a href="/results/">成約実績</a>／<a href="/voice/">お客様の声</a>／<a href="/form/">無料AI査定</a></p>`)}
 `;
   return page({ lp: 'urenai', crumb: '売れない家・断られた家の相談',
     title: '売れない家・他社で断られた家の売却相談｜再建築不可・無道路地・狭小地の成約実績 AGEnt-YeLL',
@@ -742,6 +743,144 @@ ${ctaBlock('end', '', [ctaLink('assess', 'end', { primary: true, label: '無料�
   return page({ lp: 'satei', crumb: '地区の相場から無料AI査定',
     title: `地区別の不動産相場から無料AI査定｜${cityKeys.length}市町・${totalDist.toLocaleString('ja-JP')}地区の実取引データ AGEnt-YeLL`,
     desc: `兵庫・大阪・京都の${cityKeys.length}市町・${totalDist.toLocaleString('ja-JP')}地区について、国土交通省の実取引データから地区ごとの中央値・坪単価・価格の幅・取引件数を表示。相場を確認したら、そのまま無料AI査定へ進めます。`,
+    main });
+}
+
+// =====================================================================
+// LP7 販売中なのに売れない家の原因診断  /lp/norikae/
+//   他社と専任媒介で販売中だが売れない売主向け。切り口は他社批判ではなく
+//   「制度とデータで自分で診断できる」。背骨は「3ヶ月」（査定マニュアルの
+//   算出目安・専任媒介の有効期間・成約までの平均日数がすべて約3ヶ月）。
+//   本丸はYESアンケート式の診断チェック（キリンのキャンペーン形式が原型）。
+//   使う事実は research/lp-rescue-overpriced-brief-2026-12-06.md で
+//   一次ソース裏取り済みのものだけ。表現不可リストの主張は入れない。
+// =====================================================================
+// YESアンケートの項目：[質問, 答えた後に見せる補足（制度の事実のみ）]
+const NORIKAE_QUIZ = [
+  ['すぐに売りたいのに、なかなか売れない',
+   '売れない原因は、家の条件だけとは限りません。価格設定と売り方の側に原因があることも多いものです。このページの下の方で、順に答え合わせができます。'],
+  ['販売を始めて3ヶ月以上たつのに、担当者からほとんど連絡がない',
+   '専任媒介・専属専任媒介では、業務の処理状況を売主へ報告する頻度が法律で決まっています（専任は2週間に1回以上、専属専任は1週間に1回以上。宅地建物取引業法 第34条の2）。'],
+  ['査定額がなぜその金額なのか、比べた取引事例などの根拠を示してもらえていない',
+   '不動産会社が売買価格について意見を述べるときは、その根拠を明らかにしなければならないと法律で決まっています（宅地建物取引業法 第34条の2）。'],
+  ['レインズの登録証明書を受け取っていない／自分の物件がどう登録されているか見たことがない',
+   '専任媒介では、契約から7日以内（専属専任は5日以内）のレインズ登録と、登録証明書の交付が義務です。2025年1月からは、証明書の二次元コードで自分の物件のステータスを自分で確認できるようになりました。'],
+  ['担当者から「値下げしましょう」と言われ始めた',
+   '価格査定マニュアルの査定価格は「3ヶ月程度で買い手が付くこと」を目安に算出されるものです。最初の価格がその考え方で出されていたかは、地区の実取引相場と並べると答え合わせができます。'],
+  ['道路が狭い・接道が弱いなど、物件に厳しい条件がある',
+   '条件のある家は、買い手の探し方を変える必要があります。当社では、そうした条件の家も成約までお手伝いしてきました（下の成約実績をご覧ください）。'],
+  ['空き家になっていて、早く手放したい',
+   '空き家は、時間がたつほど傷みが進み、売り方の選択肢が減っていきます。仲介の見直しと買取、両方を並べて比べられます。'],
+  ['固定資産税など、持ち続ける税金の負担が重い',
+   '空き家の状態によっては、土地の固定資産税の軽減（住宅用地の特例）が外れて税額が上がる場合があります。仕組みは<a href="/lp/zeikin/">固定資産税のページ</a>で整理しています。'],
+  ['住み替え先や施設への入居など、手放す時期が決まっている',
+   '期限がある場合は、値下げを繰り返すのではなく、価格の見直しと買取の併用など、進め方自体を組み直す選択肢があります。'],
+];
+function quizHtml() {
+  const items = NORIKAE_QUIZ.map((q, i) => `<div class="lp-quiz-item" data-quiz-item>
+      <p class="lp-quiz-q"><span class="lp-quiz-no">${i + 1}</span>${esc(q[0])}</p>
+      <div class="lp-quiz-btns" role="group" aria-label="質問${i + 1}への回答">
+        <button type="button" class="lp-quiz-btn is-yes" data-quiz-a="yes">はい</button>
+        <button type="button" class="lp-quiz-btn is-no" data-quiz-a="no">いいえ</button>
+      </div>
+      <p class="lp-quiz-note" hidden>${q[1]}</p>
+    </div>`).join('\n    ');
+  return `<div class="lp-quiz" data-lp-quiz>
+    <p class="lp-quiz-intro">以下に当てはまる人はいますか？思い当たる項目に「はい」でお答えください。<span class="lp-quiz-count" data-quiz-count></span></p>
+    <div class="lp-quiz-items">
+    ${items}
+    </div>
+    <div class="lp-quiz-result" data-quiz-result>
+      <p class="lp-quiz-msg" data-quiz-msg>1つでも「はい」があった方は、売れない原因が家そのものではなく、価格設定や売り方の側にある可能性があります。原因の診断は無料です。うちに相談してみたら？</p>
+      ${ctaBlock('quiz', '', [ctaLink('line', 'quiz', { primary: true, label: 'LINEで売れない原因を診断する', sub: '今の担当者に知られずに相談できます' }), ctaLink('assess', 'quiz', { label: 'まず相場の答え合わせ（無料AI査定）' })])}
+    </div>
+  </div>`;
+}
+function lpNorikae(D) {
+  const R = D.results;
+  // 証拠：売出価格＝成約価格（値下げなし）の事例。APIが listPriceMan を返さない間は出さない
+  const same = R.filter((r) => Number(r.listPriceMan) > 0 && Number(r.listPriceMan) === Number(r.priceMan));
+  // 次善：AI査定額と成約価格の差（satei と同じ見せ方。誇大表示に使わない）
+  const diffs = R.filter((r) => Number(r.aiPriceMan) > 0 && Number(r.priceMan) > 0)
+    .map((r) => ({ r, pct: (Number(r.priceMan) - Number(r.aiPriceMan)) / Number(r.aiPriceMan) * 100 }));
+  const near = diffs.slice().sort((a, b) => Math.abs(a.pct) - Math.abs(b.pct)).slice(0, 2);
+  let evInner;
+  if (same.length) {
+    evInner = `<h2 class="lp-h2">値下げなしで成約した家もあります。<br>問題は価格の付け方だった</h2>
+<p class="lp-body">下の事例は、売出価格のまま成約した当社の実績です。地区の相場に合った価格で出せば、値下げを繰り返さなくても買い手は付きます。</p>
+<div class="lp-cases lp-cases-2">${same.slice(0, 2).map((r) => caseCard(r, { title: `売出価格 ${man(r.listPriceMan)} → 成約価格 ${man(r.priceMan)}` })).join('\n')}</div>`;
+  } else if (diffs.length) {
+    evInner = `<h2 class="lp-h2">査定額と成約価格には、<br>差が出るのが普通です</h2>
+<p class="lp-body">当社の成約実績のうち、AI査定額と実際の成約価格の両方が記録されているのは<b>${diffs.length}件</b>です。差が小さかった例を2件挙げます（差が大きかった例もあります）。大切なのは、差が出たときに「なぜか」を説明できることです。</p>
+<div class="lp-ledger-wrap"><table class="lp-ledger"><thead><tr><th>所在地</th><th>AI査定額</th><th>成約価格</th><th>差</th></tr></thead><tbody>
+${near.map((x) => `<tr><td>${esc(placeOf(x.r))}</td><td class="num">${man(x.r.aiPriceMan)}</td><td class="num">${man(x.r.priceMan)}</td><td class="num">${x.pct > 0 ? '+' : ''}${x.pct.toFixed(1)}%</td></tr>`).join('')}
+</tbody></table></div>`;
+  } else {
+    evInner = `<h2 class="lp-h2">条件のある家も、<br>成約までお手伝いしてきました</h2>
+<div class="lp-cases lp-cases-2">${R.slice(0, 2).map((r) => caseCard(r)).join('\n')}</div>`;
+  }
+  const main = `
+${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker('他社で販売中なのに売れない方へ')}
+<h1 class="lp-h1">その査定額、<br><em>“3ヶ月で売れる価格”</em><br>でしたか？</h1>
+${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: totalDistricts(D), unit: '地区', label: '地区相場データ' }])}
+<p class="lp-lead">不動産会社の査定価格は、本来「3ヶ月程度で買い手が付く価格」として算出されるものです。販売を始めて3ヶ月。売れない原因は、家ではなく<strong>価格と売り方</strong>にあるかもしれません。査定の根拠・レインズの登録状況・あなたの地区の実取引相場――3つの答え合わせで、原因が見えてきます。</p>
+${lpFig('/assets/img/hero-residential-street.webp', '住宅が並ぶ街並み', true)}
+${ctaBlock('fv', 'まず、原因の診断だけでも。', [ctaLink('line', 'fv', { primary: true, label: 'LINEで売れない原因を診断する', sub: '今の担当者に知られずに相談できます' }), ctaLink('phone', 'fv')])}
+${next('当てはまるものがないか、チェックしてみる', 'quiz')}`)}
+
+${sec('quiz', 'lp-sec-warm', `${kicker('当てはまる人はいますか')}
+<h2 class="lp-h2">売れない原因チェック<br>（全${NORIKAE_QUIZ.length}項目）</h2>
+${quizHtml()}
+<p class="lp-note">※ チェック項目は、宅地建物取引業法で決められた不動産会社の義務と、価格査定の仕組みをもとに作っています。回答はこのページの中だけで完結し、送信されることはありません。</p>
+${next('なぜ「3ヶ月」が区切りなのか', 'three')}`)}
+
+${sec('three', '', `${kicker('3ヶ月という区切り')}
+<h2 class="lp-h2">「3ヶ月」は、制度と統計の<br>両方に出てくる区切りです</h2>
+<div class="lp-facts">
+  <div><p class="lp-facts-h">査定価格の設計目安は「3ヶ月」</p><p>価格査定マニュアル（不動産流通推進センター）の査定価格は、「3ヶ月程度で買い手が付くこと」を目安に算出されます。根拠のある査定とは、本来そういう価格です。</p></div>
+  <div><p class="lp-facts-h">専任媒介の有効期間も「3ヶ月」</p><p>専任媒介契約の有効期間は3ヶ月以内と法律で決まっています（宅地建物取引業法 第34条の2）。更新は売主からの申出があった場合のみで、自動更新はありません。</p></div>
+  <div><p class="lp-facts-h">成約までの平均も約3ヶ月</p><p>首都圏の中古戸建は、レインズ登録から成約まで平均100.9日（東日本不動産流通機構「首都圏不動産流通市場の動向（2025年）」）。3ヶ月は、見直しを考えるのに早すぎる区切りではありません。</p></div>
+  <div><p class="lp-facts-h">売主には「確認する権利」があります</p><p>2025年1月からは、レインズに登録された自分の物件のステータス（公開中／申込みあり／一時紹介停止中）を、登録証明書の二次元コードから自分で確認できるようになりました。国土交通省のアンケートでは、約7割の事業者がこの仕組みを売主へ説明していない場合があるとされています。</p></div>
+</div>
+${next('あなたの地区の相場で、答え合わせ', 'market')}`)}
+
+${sec('market', 'lp-sec-warm', `${kicker('相場の答え合わせ')}
+<h2 class="lp-h2">今の売出価格は、地区の相場と<br>比べてどの位置ですか</h2>
+<p class="lp-body">あなたの地区で、実際に売れた家の価格帯です。今の売出価格がこの幅のどこにあるかを見ると、「価格の問題か、売り方の問題か」の切り分けができます。</p>
+${districtWidget(D, { city: 'kawanishi', position: 'middle', staticRows: 6 })}
+${next('価格が合えば、売れる事例', 'ev')}`)}
+
+${sec('ev', '', `${kicker('証拠')}
+${evInner}
+${RESULTS_NOTE}
+<p class="lp-more"><a href="/results/">すべての成約実績を見る →</a></p>
+${next('今の契約は、どうなるのか', 'switch')}`)}
+
+${sec('switch', 'lp-sec-warm', `${kicker('乗り換えの仕組み')}
+<h2 class="lp-h2">媒介契約は、<br>売主の権利で見直せます</h2>
+${lpFig('/assets/img/voice-consultation-hands.webp', '相談を受ける様子')}
+<ul class="lp-checks">
+  <li><b>媒介契約はいつでも解除できます。</b>媒介契約は準委任契約で、売主はいつでも解除できると民法第651条に定められています。</li>
+  <li><b>更新は、売主の申出があった場合だけ。</b>専任媒介の有効期間（3ヶ月以内）が過ぎても、自動で更新されることはありません。</li>
+  <li><b>会社に義務違反がある場合は、催告のうえ解除できます。</b>報告や登録など、法律で決まった義務が守られていない場合は、標準媒介契約約款にその扱いが定められています。</li>
+  <li><b>売主都合の解除では、実費を請求される場合があります。</b>広告費などの実費が対象で、上限は約定報酬額の範囲です。乗り換えを決める前に、今の契約書で確認しましょう。</li>
+  <li><b>診断だけ・相談だけでも、費用はかかりません。</b>乗り換えるかどうかは、答え合わせの結果を見てから決めてください。</li>
+</ul>
+${next('期限があって急ぐ方へ', 'hurry')}`)}
+
+${sec('hurry', '', `${kicker('急ぐ人への選択肢')}
+<h2 class="lp-h2">早く手放したい事情があるなら、<br>買取という進め方もあります</h2>
+<p class="lp-body">仲介で価格を見直す以外に、不動産会社が直接買い取る「買取」なら、買主を探す期間を省けます。価格の目安は下がりますが、現金化までの早さと確実さが違います。どちらが向くかは、売却価格から手数料や待つ期間のコストを引いた「手残り」で比べられます。</p>
+<p class="lp-more"><a href="/lp/kaitori/">買取と仲介の違いを「手残り」で比べる →</a></p>
+${next('まずは診断から', 'end')}`)}
+
+${sec('end', 'lp-sec-navy', `<h2 class="lp-h2">売れない原因の診断だけでも、<br>受けられます</h2>
+${ctaBlock('end', '相談したからといって、乗り換えの義務はありません。', [ctaLink('line', 'end', { primary: true, label: 'LINEで原因診断を受ける', sub: '今の担当者に知られずに相談できます' }), ctaLink('assess', 'end', { label: '相場の答え合わせ（無料AI査定）' }), ctaLink('phone', 'end')])}
+<p class="lp-links">あわせて見る：<a href="/lp/urenai/">まだ売り出していない・断られた家はこちら</a>／<a href="/results/">成約実績</a>／<a href="/data/">地区別の相場データ</a></p>`)}
+`;
+  return page({ lp: 'norikae', crumb: '販売中なのに売れない家の原因診断',
+    title: '販売中なのに売れない家の原因診断｜専任媒介で3ヶ月売れないときの答え合わせ AGEnt-YeLL',
+    desc: '他社と専任媒介で販売中なのに売れない方へ。査定額の根拠・レインズ登録・業務報告など、法律で決まった確認項目のYESチェックと、地区の実取引相場での答え合わせで、売れない原因を診断します。診断・相談は無料、乗り換えの義務はありません。',
     main });
 }
 
@@ -1268,7 +1407,7 @@ function lpBuyIntl(D, lang) {
 }
 
 // ---------- 実行 ----------
-const LP_ORDER = ['kaitori', 'zeikin', 'urenai', 'sozoku', 'satei'];
+const LP_ORDER = ['kaitori', 'zeikin', 'urenai', 'norikae', 'sozoku', 'satei'];
 const INTL_PATHS = ['buy-japan', 'buy-japan/zh', 'buy-japan/ko'];
 const lpPaths = () => LP_ORDER.concat(LP_CITIES.map((c) => c.slug)).concat(INTL_PATHS).map((s) => `/lp/${s}/`);
 
@@ -1282,7 +1421,7 @@ function buildAll(outDir, data) {
   D.tagCount = countTags(D.results);
   writeDistrictSplit(outDir, stats);
   const wr = (slug, html) => { const f = path.join(outDir, 'lp', slug, 'index.html'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
-  const builders = { kaitori: lpKaitori, zeikin: lpZeikin, urenai: lpUrenai, sozoku: lpSozoku, satei: lpSatei };
+  const builders = { kaitori: lpKaitori, zeikin: lpZeikin, urenai: lpUrenai, norikae: lpNorikae, sozoku: lpSozoku, satei: lpSatei };
   LP_ORDER.forEach((s) => { try { wr(s, builders[s](D)); } catch (e) { log.push(`LP ${s} 生成失敗: ${e.message}`); } });
   const cities = LP_CITIES.concat(process.env.LP_CITY_DEMO ? LP_CITY_DEMO : []);
   cities.forEach((c) => { try { wr(c.slug, lpCity(D, c)); } catch (e) { log.push(`LP ${c.slug} 生成失敗: ${e.message}`); } });

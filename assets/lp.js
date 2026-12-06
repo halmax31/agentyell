@@ -159,6 +159,48 @@
     revealTargets.forEach(function (el) { el.classList.add('on'); });
   }
 
+  // ---------- 6. YESアンケート（/lp/norikae/ の原因チェック。回答はページ内だけで完結し、送信しない） ----------
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lp-quiz]'), function (root) {
+    var items = Array.prototype.slice.call(root.querySelectorAll('[data-quiz-item]'));
+    var countEl = root.querySelector('[data-quiz-count]');
+    var msgEl = root.querySelector('[data-quiz-msg]');
+    var fired = false;
+    var MSG_YES = '個、当てはまりました。当てはまる項目がある場合、売れない原因は家そのものではなく、価格設定や売り方の側にある可能性があります。原因の診断は無料です。うちに相談してみたら？';
+    var MSG_ZERO = '当てはまる項目はありませんでした。今の販売が順調に進んでいるサインかもしれません。それでも、売出価格と地区相場の位置関係だけは、この下のデータで答え合わせできます。';
+    function update() {
+      var yes = 0, answered = 0;
+      items.forEach(function (it) {
+        if (it.getAttribute('data-answered')) answered++;
+        if (it.getAttribute('data-answered') === 'yes') yes++;
+      });
+      if (countEl) countEl.textContent = answered ? '（回答 ' + answered + ' / ' + items.length + ' 項目・「はい」は ' + yes + ' 個です）' : '';
+      if (msgEl && answered === items.length) {
+        msgEl.textContent = yes ? yes + MSG_YES : MSG_ZERO;
+        if (!fired) {
+          fired = true;
+          if (typeof gtag === 'function') gtag('event', 'lp_quiz_complete', { lp: LP, yes_count: yes });
+          if (typeof window.clarity === 'function') window.clarity('event', 'lp_quiz_complete');
+        }
+      }
+    }
+    items.forEach(function (item) {
+      var note = item.querySelector('.lp-quiz-note');
+      Array.prototype.forEach.call(item.querySelectorAll('[data-quiz-a]'), function (btn) {
+        btn.addEventListener('click', function () {
+          item.setAttribute('data-answered', btn.getAttribute('data-quiz-a'));
+          item.classList.add('is-answered');
+          Array.prototype.forEach.call(item.querySelectorAll('[data-quiz-a]'), function (b) {
+            var on = b === btn;
+            b.classList.toggle('is-sel', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          if (note) note.hidden = false;
+          update();
+        });
+      });
+    });
+  });
+
   // ---------- 4. 地域の取引事例 ----------
   Array.prototype.forEach.call(document.querySelectorAll('[data-lp-ac]'), function (root) {
     var sel = root.querySelector('.lp-ac-city');

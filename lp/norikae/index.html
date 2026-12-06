@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <script async src="https://www.clarity.ms/tag/x9e7w60u34"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #1C3B8C;
+            --navy-d: #0F2660;
+            --navy-deep: #071d4d;
+            --pink: #E84080;
+            --pink-l: #F0558A;
+            --cream: #F8F5F0;
+            --gray-light: #F0EEE8;
+            --gray-text: #5a5a6a;
+            --gray-disabled: #D0D0D0;
+            --text-dark: #1a1a2e;
+            --border-gray: #E0DDD5;
+            --serif: 'Noto Serif JP', serif;
+            --sans: 'Noto Sans JP', sans-serif;
+            --disp: 'DM Serif Display', serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--sans);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+        
+        /* Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-gray);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        
+        .header-contact {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .header-tel {
+            font-size:15.5px;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            font-size:13.5px;
+        }
+        
+        .lang-switcher a {
+            color: var(--gray-text);
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+        
+        .lang-switcher a:hover {
+            background-color: var(--gray-light);
+            color: var(--navy);
+        }
+        
+        nav {
+            display: flex;
+            gap: 24px;
+            margin-left: 40px;
+        }
+        
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size:15.5px;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--pink);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        
+        h1 {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy-d);
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--gray-text);
+            margin-bottom: 32px;
+        }
+        
+        /* Notice Banner */
+        .notice-banner {
+            background-color: var(--cream);
+            border: 1px solid #E0C6B0;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        
+        .notice-banner p {
+            font-size: 15px;
+            color: var(--navy);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Property Cards Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .property-card {
+            background-color: var(--gray-light);
+            border: 2px solid var(--gray-disabled);
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--gray-light) 0%, #E8E8E8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-disabled);
+            font-size:15.5px;
+            font-weight: 500;
+        }
+        
+        .property-details {
+            padding: 20px;
+        }
+        
+        .property-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        
+        .property-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size:14.5px;
+            color: var(--gray-text);
+            margin-bottom: 16px;
+        }
+        
+        .property-specs span {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .property-cta {
+            display: block;
+            text-align: center;
+            background-color: var(--gray-disabled);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size:14.5px;
+            font-weight: 600;
+            cursor: not-allowed;
+        }
+        
+        /* CTA Section: LINE Update */
+        .cta-line-section {
+            background: linear-gradient(135deg, var(--navy) 0%, #142850 100%);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+        
+        .cta-line-section h2 {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .cta-line-section p {
+            font-size: 15px;
+            margin-bottom: 24px;
+            opacity: 0.95;
+        }
+        
+        .cta-line-button {
+            display: inline-block;
+            background-color: #00B900;
+            color: #ffffff;
+            padding: 14px 36px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-line-button:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        /* Buyer Page Link Section */
+        .buyer-section {
+            background-color: var(--gray-light);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .buyer-section h2 {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-d);
+            margin-bottom: 12px;
+        }
+        
+        .buyer-section p {
+            font-size: 15px;
+            color: var(--gray-text);
+            margin-bottom: 24px;
+        }
+        
+        .buyer-button {
+            display: inline-block;
+            background-color: var(--pink);
+            color: #ffffff;
+            padding: 12px 32px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size:15.5px;
+            transition: all 0.3s;
+        }
+        
+        .buyer-button:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Float Button */
+        .float-btn-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 999;
+        }
+        
+        body.scroll-down .float-btn-container {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size:13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .float-btn-line {
+            background-color: #00B900;
+        }
+        
+        .float-btn-line:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        .float-btn-inquiry {
+            background-color: var(--pink);
+        }
+        
+        .float-btn-inquiry:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border-gray);
+            margin-top: 60px;
+        }
+        
+        footer p {
+            font-size:13.5px;
+            margin-bottom: 8px;
+        }
+        
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        
+        footer a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Data Attributes */
+        [data-section] {
+            /* For analytics tracking */
+        }
+        
+        [data-track] {
+            /* For analytics tracking */
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 12px 16px;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .header-contact {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            main {
+                padding: 24px 16px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size:15.5px;
+            }
+            
+            .notice-banner {
+                padding: 16px 12px;
+            }
+            
+            .notice-banner p {
+                font-size:15.5px;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .cta-line-section {
+                padding: 24px 16px;
+            }
+            
+            .cta-line-section h2 {
+                font-size: 18px;
+            }
+            
+            .cta-line-section p {
+                font-size:14.5px;
+            }
+            
+            .buyer-section {
+                padding: 24px 16px;
+            }
+            
+            .float-btn-container {
+                bottom: 16px;
+                right: 16px;
+            }
+            
+            .float-btn {
+                width: 45px;
+                height: 45px;
+                font-size:12.5px;
+            }
+        }
+    
+/* Breadcrumb (added 2026-12-05) */
+.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size:13.5px; color: var(--muted, #717171); }
+.breadcrumb-inner { max-width: 1080px; margin: 0 auto; }
+.breadcrumb a { color: inherit; text-decoration: underline; }
+
+.photo-band{max-width:1080px;margin:0 auto;padding:30px 5% 4px}
+.photo-band img{width:100%;height:320px;object-fit:cover;border-radius:14px;display:block}
+.photo-cap{font-size:12.5px;color:#666;margin:6px 2px 0;text-align:right}
+@media(max-width:800px){.photo-band img{height:210px}}
+
+.logo,.hlogo{display:inline-flex;align-items:center;gap:10px}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
+.logo-mark{width:36px;height:36px;border-radius:8px;display:block;flex:none}
+</style>
+    
+    <!-- JSON-LD: BreadcrumbList -->
+    
+    
+    <!-- JSON-LD: ItemList (Empty) -->
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1JHXRYR3V4');
+</script>
+<link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/impact.css">
+<link rel="stylesheet" href="/assets/megamenu.css">
+<script src="/assets/megamenu.js" defer></script>
+<script src="/assets/track.js" defer></script>
+
+<title>販売中なのに売れない家の原因診断｜専任媒介で3ヶ月売れないときの答え合わせ AGEnt-YeLL</title>
+<meta name="description" content="他社と専任媒介で販売中なのに売れない方へ。査定額の根拠・レインズ登録・業務報告など、法律で決まった確認項目のYESチェックと、地区の実取引相場での答え合わせで、売れない原因を診断します。診断・相談は無料、乗り換えの義務はありません。">
+<link rel="canonical" href="https://agentyell.jp/lp/norikae/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentyell.jp/lp/norikae/">
+<meta property="og:title" content="販売中なのに売れない家の原因診断｜専任媒介で3ヶ月売れないときの答え合わせ AGEnt-YeLL">
+<meta property="og:description" content="他社と専任媒介で販売中なのに売れない方へ。査定額の根拠・レインズ登録・業務報告など、法律で決まった確認項目のYESチェックと、地区の実取引相場での答え合わせで、売れない原因を診断します。診断・相談は無料、乗り換えの義務はありません。">
+<meta property="og:image" content="https://agentyell.jp/assets/og.png">
+<meta property="og:site_name" content="AGEnt-YeLL エージェントエール">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="販売中なのに売れない家の原因診断｜専任媒介で3ヶ月売れないときの答え合わせ AGEnt-YeLL">
+<meta name="twitter:description" content="他社と専任媒介で販売中なのに売れない方へ。査定額の根拠・レインズ登録・業務報告など、法律で決まった確認項目のYESチェックと、地区の実取引相場での答え合わせで、売れない原因を診断します。診断・相談は無料、乗り換えの義務はありません。">
+<meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
+<link rel="stylesheet" href="/assets/cms.css">
+<link rel="stylesheet" href="/assets/lp.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGEnt-YeLL","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"販売中なのに売れない家の原因診断","item":"https://agentyell.jp/lp/norikae/"}]}</script>
+</head>
+<body data-lp="norikae">
+<header>
+        <a href="/" class="logo"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" class="logo-img" width="1000" height="287"></picture></a>
+        <nav>
+            <a href="/">トップ</a>
+            <a href="/area/">対応エリア</a>
+            <a href="/buyer/">買いたい方</a>
+            <a href="/blog/">コラム</a>
+            <a href="/about/">会社概要</a>
+        </nav>
+    <nav class="mm-nav" aria-label="サイトメニュー">
+      <div class="mm-group" data-mm="sell">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">売る・相談する<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/form/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="mm-tx"><span class="mm-ti">AI査定</span><span class="mm-de">実取引データから概算価格を無料で算出</span></span></a>
+          <a class="mm-item" href="/akiya/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span><span class="mm-tx"><span class="mm-ti">空き家・相続の売却</span><span class="mm-de">売りにくい空き家・相続物件こそご相談を</span></span></a>
+          <a class="mm-item" href="/tools/tax-check/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h12V21l-2-1.4-2 1.4-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9.2 8h5.6M9.2 12h5.6"/></svg></span><span class="mm-tx"><span class="mm-ti">固定資産税チェッカー</span><span class="mm-de">空き家の税負担リスクをかんたん診断</span></span></a>
+          <a class="mm-item" href="/voice/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16V16H9.5L4 19.8z"/><path d="M7.8 8.8h8.4M7.8 12h5"/></svg></span><span class="mm-tx"><span class="mm-ti">お客様の声</span><span class="mm-de">成約者・相談者のありのままの感想</span></span></a>
+          <a class="mm-item" href="/results/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.3 14.6l2 2 3.6-3.8"/></svg></span><span class="mm-tx"><span class="mm-ti">成約実績</span><span class="mm-de">これまでに成約した物件の一覧です</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="market">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">相場を知る<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel mm-panel-wide">
+          <a class="mm-item" href="/area/#ranking"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-5.5M11 20.5V7M16 20.5v-8.5"/></svg></span><span class="mm-tx"><span class="mm-ti">坪単価ランキング</span><span class="mm-de">10エリア・地区別の最新相場ランキング</span></span></a>
+          <div class="mm-sec">エリア別の相場を見る</div>
+          <div class="mm-cities"><a href="/area/kawanishi/">川西市</a><a href="/area/inagawa/">猪名川町</a><a href="/area/takarazuka/">宝塚市</a><a href="/area/itami/">伊丹市</a><a href="/area/amagasaki/">尼崎市</a><a href="/area/kobe/">神戸市</a><a href="/area/osaka/">大阪市</a><a href="/area/nishinomiya/">西宮市</a><a href="/area/neyagawa/">寝屋川市</a><a href="/area/kyoto/">京都市</a></div>
+          <a class="mm-more" href="/area/">対応エリア一覧を見る →</a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="buy">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">買う<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/buyer/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M15.8 15.8L21 21"/></svg></span><span class="mm-tx"><span class="mm-ti">買いたい方へ</span><span class="mm-de">物件探しの支援と購入のご相談</span></span></a>
+          <a class="mm-item" href="/sell/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.5"/></svg></span><span class="mm-tx"><span class="mm-ti">売物件一覧</span><span class="mm-de">現在販売中・買取中の物件一覧</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="know">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">知る・会社<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/blog/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5c1.5-.7 3.8-.7 6 1 2.2-1.7 4.5-1.7 6-1v13.7c-1.5-.7-3.8-.7-6 1-2.2-1.7-4.5-1.7-6-1z"/><path d="M12 4.5v13.7"/></svg></span><span class="mm-tx"><span class="mm-ti">コラム</span><span class="mm-de">売却・相続・空き家の基礎知識を解説</span></span></a>
+          <a class="mm-item" href="/about/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2"/><path d="M10.5 21v-3.5h3V21"/></svg></span><span class="mm-tx"><span class="mm-ti">会社概要</span><span class="mm-de">会社情報・所在地・代表者について</span></span></a>
+          <a class="mm-item" href="/for-agent/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.2A2.2 2.2 0 0 1 11.2 4h1.6A2.2 2.2 0 0 1 15 6.2V8"/><path d="M3 13h18"/></svg></span><span class="mm-tx"><span class="mm-ti">業者の方へ</span><span class="mm-de">不動産会社・士業の方との連携窓口</span></span></a>
+        </div>
+      </div>
+    </nav>
+        <div class="header-contact">
+            <a href="tel:0727028043" class="header-tel">072-702-8043</a>
+        </div>
+    </header>
+<main class="lp">
+
+<section id="fv" class="lp-sec lp-fv lp-hero lp-hero-photo"><div class="lp-in">
+<p class="lp-kicker">他社で販売中なのに売れない方へ</p>
+<h1 class="lp-h1">その査定額、<br><em>“3ヶ月で売れる価格”</em><br>でしたか？</h1>
+<div class="lp-stats"><div class="lp-stat"><b class="lp-stat-n"><span data-countup="18">18</span><small>件</small></b><span class="lp-stat-l">成約実績</span></div><div class="lp-stat"><b class="lp-stat-n"><span data-countup="2115">2,115</span><small>地区</small></b><span class="lp-stat-l">地区相場データ</span></div></div>
+<p class="lp-lead">不動産会社の査定価格は、本来「3ヶ月程度で買い手が付く価格」として算出されるものです。販売を始めて3ヶ月。売れない原因は、家ではなく<strong>価格と売り方</strong>にあるかもしれません。査定の根拠・レインズの登録状況・あなたの地区の実取引相場――3つの答え合わせで、原因が見えてきます。</p>
+<figure class="lp-fig lp-fig-hero"><img src="/assets/img/hero-residential-street.webp" alt="住宅が並ぶ街並み"><figcaption>イメージ写真</figcaption></figure>
+<div class="lp-cta lp-cta-fv">
+  <p class="lp-cta-lead">まず、原因の診断だけでも。</p>
+  <div class="lp-cta-btns"><a class="lp-btn lp-btn-line is-primary" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-lp-cta="fv" data-kind="line"><span class="lp-btn-main">LINEで売れない原因を診断する</span><span class="lp-btn-sub">今の担当者に知られずに相談できます</span></a>
+<a class="lp-btn lp-btn-phone" href="tel:0727028043" data-lp-cta="fv" data-kind="phone"><span class="lp-btn-main">電話で相談する</span><span class="lp-btn-sub">072-702-8043（10:00〜19:00／日曜・祝日休み）</span></a></div>
+  
+</div>
+<p class="lp-next"><a href="#quiz">当てはまるものがないか、チェックしてみる<span aria-hidden="true"> ↓</span></a></p>
+</div></section>
+
+<section id="quiz" class="lp-sec lp-sec-warm"><div class="lp-in">
+<p class="lp-kicker">当てはまる人はいますか</p>
+<h2 class="lp-h2">売れない原因チェック<br>（全9項目）</h2>
+<div class="lp-quiz" data-lp-quiz>
+    <p class="lp-quiz-intro">以下に当てはまる人はいますか？思い当たる項目に「はい」でお答えください。<span class="lp-quiz-count" data-quiz-count></span></p>
+    <div class="lp-quiz-items">
+    <div class="lp-quiz-item" data-quiz-item>
+      <p class="lp-quiz-q"><span class="lp-quiz-no">1</span>すぐに売りたいのに、なかなか売れない</p>
+      <div class="lp-quiz-btns" role="group" aria-label="質問1への回答">
+        <button type="button" class="lp-quiz-btn is-yes" data-quiz-a="yes">はい</button>
+        <button type="button" class="lp-quiz-btn is-no" data-quiz-a="no">いいえ</button>
+      </div>
+      <p class="lp-quiz-note" hidden>売れない原因は、家の条件だけとは限りません。価格設定と売り方の側に原因があることも多いものです。このページの下の方で、順に答え合わせができます。</p>
+    </div>
+    <div class="lp-quiz-item" data-quiz-item>
+      <p class="lp-quiz-q"><span class="lp-quiz-no">2</span>販売を始めて3ヶ月以上たつのに、担当者からほとんど連絡がない</p>
+      <div class="lp-quiz-btns" role="group" aria-label="質問2への回答">
+        <button type="button" class="lp-quiz-btn is-yes" data-quiz-a="yes">はい</button>
+        <button type="button" class="lp-quiz-btn is-no" data-quiz-a="no">いいえ</button>
+      </div>
+      <p class="lp-quiz-note" hidden>専任媒介・専属専任媒介では、業務の処理状況を売主へ報告する頻度が法律で決まっています（専任は2週間に1回以上、専属専任は1週間に1回以上。宅地建物取引業法 第34条の2）。</p>
+    </div>
+    <div class="lp-quiz-item" data-quiz-item>
+      <p class="lp-quiz-q"><span class="lp-quiz-no">3</span>査定額がなぜその金額なのか、比べた取引事例などの根拠を示してもらえていない</p>
+      <div class="lp-quiz-btns" role="group" aria-label="質問3への回答">
+        <button type="button" class="lp-quiz-btn is-yes" data-quiz-a="yes">はい</button>
+        <button type="button" class="lp-quiz-btn is-no" data-quiz-a="no">いいえ</button>
+      </div>
+      <p class="lp-quiz-note" hidden>不動産会社が売買価格について意見を述べるときは、その根拠を明らかにしなければならないと法律で決まっています（宅地建物取引業法 第34条の2）。</p>
+    </div>
+    <div class="lp-quiz-item" data-quiz-item>
+      <p class="lp-quiz-q"><span class="lp-quiz-no">4</span>レインズの登録証明書を受け取っていない／自分の物件がどう登録されているか見たことがない</p>
+      <div class="lp-quiz-btns" role="group" aria-label="質問4への回答">
+        <button type="button" class="lp-quiz-btn is-yes" data-quiz-a="yes">はい</button>
+        <button type="button" class="lp-quiz-btn is-no" data-quiz-a="no">いいえ</button>
+      </div>
+      <p class="lp-quiz-note" hidden>専任媒介では、契約から7日以内（専属専任は5日以内）のレインズ登録と、登録証明書の交付が義務です。2025年1月からは、証明書の二次元コードで自分の物件のステータスを自分で確認できるようになりました。</p>
+    </div>
+    <div class="lp-quiz-item" data-quiz-item>
+      <p class="lp-quiz-q"><span class="lp-quiz-no">5</span>担当者から「値下げしましょう」と言われ始めた</p>
+      <div class="lp-quiz-btns" role="group" aria-label="質問5への回答">
+        <button type="button" class="lp-quiz-btn is-yes" data-quiz-a="yes">はい</button>
+        <button type="button" class="lp-quiz-btn is-no" data-quiz-a="no">いいえ</button>
+      </div>
+      <p class="lp-quiz-note" hidden>価格査定マニュアルの査定価格は「3ヶ月程度で買い手が付くこと」を目安に算出されるものです。最初の価格がその考え方で出されていたかは、地区の実取引相場と並べると答え合わせができます。</p>
+    </div>
+    <div class="lp-quiz-item" data-quiz-item>
+      <p class="lp-quiz-q"><span class="lp-quiz-no">6</span>道路が狭い・接道が弱いなど、物件に厳しい条件がある</p>
+      <div class="lp-quiz-btns" role="group" aria-label="質問6への回答">
+        <button type="button" class="lp-quiz-btn is-yes" data-quiz-a="yes">はい</button>
+        <button type="button" class="lp-quiz-btn is-no" data-quiz-a="no">いいえ</button>
+      </div>
+      <p class="lp-quiz-note" hidden>条件のある家は、買い手の探し方を変える必要があります。当社では、そうした条件の家も成約までお手伝いしてきました（下の成約実績をご覧ください）。</p>
+    </div>
+    <div class="lp-quiz-item" data-quiz-item>
+      <p class="lp-quiz-q"><span class="lp-quiz-no">7</span>空き家になっていて、早く手放したい</p>
+      <div class="lp-quiz-btns" role="group" aria-label="質問7への回答">
+        <button type="button" class="lp-quiz-btn is-yes" data-quiz-a="yes">はい</button>
+        <button type="button" class="lp-quiz-btn is-no" data-quiz-a="no">いいえ</button>
+      </div>
+      <p class="lp-quiz-note" hidden>空き家は、時間がたつほど傷みが進み、売り方の選択肢が減っていきます。仲介の見直しと買取、両方を並べて比べられます。</p>
+    </div>
+    <div class="lp-quiz-item" data-quiz-item>
+      <p class="lp-quiz-q"><span class="lp-quiz-no">8</span>固定資産税など、持ち続ける税金の負担が重い</p>
+      <div class="lp-quiz-btns" role="group" aria-label="質問8への回答">
+        <button type="button" class="lp-quiz-btn is-yes" data-quiz-a="yes">はい</button>
+        <button type="button" class="lp-quiz-btn is-no" data-quiz-a="no">いいえ</button>
+      </div>
+      <p class="lp-quiz-note" hidden>空き家の状態によっては、土地の固定資産税の軽減（住宅用地の特例）が外れて税額が上がる場合があります。仕組みは<a href="/lp/zeikin/">固定資産税のページ</a>で整理しています。</p>
+    </div>
+    <div class="lp-quiz-item" data-quiz-item>
+      <p class="lp-quiz-q"><span class="lp-quiz-no">9</span>住み替え先や施設への入居など、手放す時期が決まっている</p>
+      <div class="lp-quiz-btns" role="group" aria-label="質問9への回答">
+        <button type="button" class="lp-quiz-btn is-yes" data-quiz-a="yes">はい</button>
+        <button type="button" class="lp-quiz-btn is-no" data-quiz-a="no">いいえ</button>
+      </div>
+      <p class="lp-quiz-note" hidden>期限がある場合は、値下げを繰り返すのではなく、価格の見直しと買取の併用など、進め方自体を組み直す選択肢があります。</p>
+    </div>
+    </div>
+    <div class="lp-quiz-result" data-quiz-result>
+      <p class="lp-quiz-msg" data-quiz-msg>1つでも「はい」があった方は、売れない原因が家そのものではなく、価格設定や売り方の側にある可能性があります。原因の診断は無料です。うちに相談してみたら？</p>
+      <div class="lp-cta lp-cta-quiz">
+  
+  <div class="lp-cta-btns"><a class="lp-btn lp-btn-line is-primary" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-lp-cta="quiz" data-kind="line"><span class="lp-btn-main">LINEで売れない原因を診断する</span><span class="lp-btn-sub">今の担当者に知られずに相談できます</span></a>
+<a class="lp-btn lp-btn-assess" href="/form/" data-lp-cta="quiz" data-kind="assess"><span class="lp-btn-main">まず相場の答え合わせ（無料AI査定）</span><span class="lp-btn-sub">相談・査定は無料／売却の義務はありません</span></a></div>
+  
+</div>
+    </div>
+  </div>
+<p class="lp-note">※ チェック項目は、宅地建物取引業法で決められた不動産会社の義務と、価格査定の仕組みをもとに作っています。回答はこのページの中だけで完結し、送信されることはありません。</p>
+<p class="lp-next"><a href="#three">なぜ「3ヶ月」が区切りなのか<span aria-hidden="true"> ↓</span></a></p>
+</div></section>
+
+<section id="three" class="lp-sec "><div class="lp-in">
+<p class="lp-kicker">3ヶ月という区切り</p>
+<h2 class="lp-h2">「3ヶ月」は、制度と統計の<br>両方に出てくる区切りです</h2>
+<div class="lp-facts">
+  <div><p class="lp-facts-h">査定価格の設計目安は「3ヶ月」</p><p>価格査定マニュアル（不動産流通推進センター）の査定価格は、「3ヶ月程度で買い手が付くこと」を目安に算出されます。根拠のある査定とは、本来そういう価格です。</p></div>
+  <div><p class="lp-facts-h">専任媒介の有効期間も「3ヶ月」</p><p>専任媒介契約の有効期間は3ヶ月以内と法律で決まっています（宅地建物取引業法 第34条の2）。更新は売主からの申出があった場合のみで、自動更新はありません。</p></div>
+  <div><p class="lp-facts-h">成約までの平均も約3ヶ月</p><p>首都圏の中古戸建は、レインズ登録から成約まで平均100.9日（東日本不動産流通機構「首都圏不動産流通市場の動向（2025年）」）。3ヶ月は、見直しを考えるのに早すぎる区切りではありません。</p></div>
+  <div><p class="lp-facts-h">売主には「確認する権利」があります</p><p>2025年1月からは、レインズに登録された自分の物件のステータス（公開中／申込みあり／一時紹介停止中）を、登録証明書の二次元コードから自分で確認できるようになりました。国土交通省のアンケートでは、約7割の事業者がこの仕組みを売主へ説明していない場合があるとされています。</p></div>
+</div>
+<p class="lp-next"><a href="#market">あなたの地区の相場で、答え合わせ<span aria-hidden="true"> ↓</span></a></p>
+</div></section>
+
+<section id="market" class="lp-sec lp-sec-warm"><div class="lp-in">
+<p class="lp-kicker">相場の答え合わせ</p>
+<h2 class="lp-h2">今の売出価格は、地区の相場と<br>比べてどの位置ですか</h2>
+<p class="lp-body">あなたの地区で、実際に売れた家の価格帯です。今の売出価格がこの幅のどこにあるかを見ると、「価格の問題か、売り方の問題か」の切り分けができます。</p>
+<div class="lp-dist" data-lp-dist data-city="kawanishi" data-cta-pos="middle">
+  <div class="lp-dist-pick">
+    <label><span>市・町</span><select class="lp-dist-city"><option value="kawanishi" selected>川西市</option><option value="inagawa">猪名川町</option><option value="takarazuka">宝塚市</option><option value="itami">伊丹市</option><option value="amagasaki">尼崎市</option><option value="kobe">神戸市</option><option value="osaka">大阪市</option><option value="nishinomiya">西宮市</option><option value="neyagawa">寝屋川市</option><option value="kyoto">京都市</option></select></label>
+    <label><span>地区</span><select class="lp-dist-name"><option value="">地区を選んでください</option></select></label>
+    
+  </div>
+  <div class="lp-dist-out" aria-live="polite">
+    <div class="lp-dist-static">
+      <p class="lp-dist-cap">川西市・取引件数の多い地区（中央値は円/㎡）</p>
+      <table class="lp-mini"><thead><tr><th>地区</th><th>中央値</th><th>坪単価</th><th>件数</th></tr></thead><tbody>
+      <tr><td>大和東</td><td class="num">102,564</td><td class="num">339,055</td><td class="num">22件</td></tr><tr><td>鼓が滝</td><td class="num">82,857</td><td class="num">273,907</td><td class="num">21件</td></tr><tr><td>清和台東</td><td class="num">95,302</td><td class="num">315,048</td><td class="num">18件</td></tr><tr><td>新田</td><td class="num">104,762</td><td class="num">346,321</td><td class="num">17件</td></tr><tr><td>緑台</td><td class="num">94,444</td><td class="num">312,212</td><td class="num">17件</td></tr><tr><td>加茂</td><td class="num">168,421</td><td class="num">556,764</td><td class="num">16件</td></tr>
+      </tbody></table>
+    </div>
+    <div class="lp-dist-card" hidden>
+      <p class="lp-dist-title"></p>
+      <div class="lp-dist-nums">
+        <div><span>中央値（1㎡あたり）</span><b class="v-median"></b></div>
+        <div><span>坪単価</span><b class="v-tsubo"></b></div>
+        <div><span>中央の約半数が入る幅</span><b class="v-range"></b></div>
+        <div><span>取引件数</span><b class="v-n"></b></div>
+      </div>
+      <p class="lp-dist-est" hidden></p>
+      <p class="lp-dist-warn" hidden>取引件数が5件未満の地区です。参考値としてご覧ください。</p>
+      <p class="lp-dist-go"><a class="lp-btn lp-btn-assess is-primary" href="/form/" data-lp-cta="middle" data-kind="assess"><span class="lp-btn-main">この地区で無料AI査定へ</span><span class="lp-btn-sub">地区・面積を引き継いで入力できます</span></a></p>
+    </div>
+  </div>
+  <p class="lp-note">出典：国土交通省「不動産情報ライブラリ」不動産取引価格情報を集計（2026-11-30時点）。中央値は地区内の取引を安い順に並べたときの真ん中の値で、「この価格で売れる」という意味ではありません。</p>
+</div>
+<p class="lp-next"><a href="#ev">価格が合えば、売れる事例<span aria-hidden="true"> ↓</span></a></p>
+</div></section>
+
+<section id="ev" class="lp-sec "><div class="lp-in">
+<p class="lp-kicker">証拠</p>
+<h2 class="lp-h2">値下げなしで成約した家もあります。<br>問題は価格の付け方だった</h2>
+<p class="lp-body">下の事例は、売出価格のまま成約した当社の実績です。地区の相場に合った価格で出せば、値下げを繰り返さなくても買い手は付きます。</p>
+<div class="lp-cases lp-cases-2"><article class="lp-case">
+  <div class="lp-case-top">
+    <p class="lp-case-place">川西市 清和台西一<span>マンション</span></p>
+    <p class="lp-case-price"><small>成約価格</small>280万円</p>
+  </div>
+  <p class="lp-case-title">売出価格 280万円 → 成約価格 280万円</p>
+  <dl class="lp-case-specs"><div><dt>建物</dt><dd>63.92㎡</dd></div><div><dt>建築年</dt><dd>1970年</dd></div><div><dt>成約</dt><dd>2024年9月</dd></div></dl>
+  <p class="lp-case-reason"><b>ひとこと</b>不動産投資オーナー様の収益マンション仕入れ用を前提に、リフォームなど下手に手を加えず売却価格を抑えた</p>
+  <p class="lp-case-tags"><span>築古</span></p>
+</article>
+<article class="lp-case">
+  <div class="lp-case-top">
+    <p class="lp-case-place">富田林市 大字龍泉<span>戸建</span></p>
+    <p class="lp-case-price"><small>成約価格</small>498万円</p>
+  </div>
+  <p class="lp-case-title">売出価格 498万円 → 成約価格 498万円</p>
+  <dl class="lp-case-specs"><div><dt>土地</dt><dd>54.92㎡</dd></div><div><dt>建物</dt><dd>117.9㎡</dd></div><div><dt>建築年</dt><dd>1991年</dd></div><div><dt>成約</dt><dd>2024年3月</dd></div></dl>
+  <p class="lp-case-reason"><b>個別の事情</b>リフォーム済・市街化調整区域</p>
+  <p class="lp-case-tags"><span>市街化調整区域</span><span>リフォームあり</span></p>
+</article></div>
+<p class="lp-note">※ 成約実績は、売主様・買主様の同意を得たものだけを掲載しています。所在地は町名までとし、番地は載せていません。「個別の事情」は社内の記録をそのまま表示しています。</p>
+<p class="lp-more"><a href="/results/">すべての成約実績を見る →</a></p>
+<p class="lp-next"><a href="#switch">今の契約は、どうなるのか<span aria-hidden="true"> ↓</span></a></p>
+</div></section>
+
+<section id="switch" class="lp-sec lp-sec-warm"><div class="lp-in">
+<p class="lp-kicker">乗り換えの仕組み</p>
+<h2 class="lp-h2">媒介契約は、<br>売主の権利で見直せます</h2>
+<figure class="lp-fig"><img src="/assets/img/voice-consultation-hands.webp" alt="相談を受ける様子" loading="lazy"><figcaption>イメージ写真</figcaption></figure>
+<ul class="lp-checks">
+  <li><b>媒介契約はいつでも解除できます。</b>媒介契約は準委任契約で、売主はいつでも解除できると民法第651条に定められています。</li>
+  <li><b>更新は、売主の申出があった場合だけ。</b>専任媒介の有効期間（3ヶ月以内）が過ぎても、自動で更新されることはありません。</li>
+  <li><b>会社に義務違反がある場合は、催告のうえ解除できます。</b>報告や登録など、法律で決まった義務が守られていない場合は、標準媒介契約約款にその扱いが定められています。</li>
+  <li><b>売主都合の解除では、実費を請求される場合があります。</b>広告費などの実費が対象で、上限は約定報酬額の範囲です。乗り換えを決める前に、今の契約書で確認しましょう。</li>
+  <li><b>診断だけ・相談だけでも、費用はかかりません。</b>乗り換えるかどうかは、答え合わせの結果を見てから決めてください。</li>
+</ul>
+<p class="lp-next"><a href="#hurry">期限があって急ぐ方へ<span aria-hidden="true"> ↓</span></a></p>
+</div></section>
+
+<section id="hurry" class="lp-sec "><div class="lp-in">
+<p class="lp-kicker">急ぐ人への選択肢</p>
+<h2 class="lp-h2">早く手放したい事情があるなら、<br>買取という進め方もあります</h2>
+<p class="lp-body">仲介で価格を見直す以外に、不動産会社が直接買い取る「買取」なら、買主を探す期間を省けます。価格の目安は下がりますが、現金化までの早さと確実さが違います。どちらが向くかは、売却価格から手数料や待つ期間のコストを引いた「手残り」で比べられます。</p>
+<p class="lp-more"><a href="/lp/kaitori/">買取と仲介の違いを「手残り」で比べる →</a></p>
+<p class="lp-next"><a href="#end">まずは診断から<span aria-hidden="true"> ↓</span></a></p>
+</div></section>
+
+<section id="end" class="lp-sec lp-sec-navy"><div class="lp-in">
+<h2 class="lp-h2">売れない原因の診断だけでも、<br>受けられます</h2>
+<div class="lp-cta lp-cta-end">
+  <p class="lp-cta-lead">相談したからといって、乗り換えの義務はありません。</p>
+  <div class="lp-cta-btns"><a class="lp-btn lp-btn-line is-primary" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-lp-cta="end" data-kind="line"><span class="lp-btn-main">LINEで原因診断を受ける</span><span class="lp-btn-sub">今の担当者に知られずに相談できます</span></a>
+<a class="lp-btn lp-btn-assess" href="/form/" data-lp-cta="end" data-kind="assess"><span class="lp-btn-main">相場の答え合わせ（無料AI査定）</span><span class="lp-btn-sub">相談・査定は無料／売却の義務はありません</span></a>
+<a class="lp-btn lp-btn-phone" href="tel:0727028043" data-lp-cta="end" data-kind="phone"><span class="lp-btn-main">電話で相談する</span><span class="lp-btn-sub">072-702-8043（10:00〜19:00／日曜・祝日休み）</span></a></div>
+  
+</div>
+<p class="lp-links">あわせて見る：<a href="/lp/urenai/">まだ売り出していない・断られた家はこちら</a>／<a href="/results/">成約実績</a>／<a href="/data/">地区別の相場データ</a></p>
+</div></section>
+
+</main>
+<!-- Float Button Container -->
+    <div class="float-btn-container">
+        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="float-btn float-btn-line" data-track="float-line" title="LINEで相談">LINE<br>相談</a>
+        <a href="/form/" class="float-btn float-btn-inquiry" data-track="float-inquiry" title="無料査定">無料<br>査定</a>
+    </div>
+    
+    <!-- Footer -->
+    <footer style="background:#0f2456;color:rgba(255,255,255,.55);padding:32px 5% 20px;font-size:13.5px;line-height:1.9;text-align:center">
+  <div style="max-width:900px;margin:0 auto">
+    <p style="margin-bottom:12px"><span style="display:inline-block;background:#fff;border-radius:10px;padding:10px 18px;line-height:0"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" style="display:block"></picture></span></p>
+    <p style="margin-bottom:6px">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
+    <p style="margin-bottom:6px">宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
+    <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
+    <p style="margin-bottom:6px">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489" style="color:inherit">090-8161-6489</a></p>
+    <p style="margin-bottom:6px">当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
+    <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a></p>
+    <p style="margin-bottom:10px"><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">公式Instagram（@agentyell）</a></p>
+    <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a></p>
+    <p style="color:rgba(255,255,255,.62);font-size:13px">&copy; 2026 合同会社エージェントエール. All rights reserved.</p>
+  </div>
+</footer>
+<nav class="m-cta" aria-label="スマホ用クイック連絡">
+  <a href="tel:0727028043"><span class="ic" aria-hidden="true">📞</span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span>LINE相談</a>
+  <a href="/form/" class="primary"><span class="ic" aria-hidden="true">🏠</span>AI査定</a>
+</nav>
+<script>
+        // Float Button: Show/Hide on Scroll
+        window.addEventListener('scroll', () => {
+            const container = document.querySelector('.float-btn-container');
+            if (window.scrollY >= 400) {
+                document.body.classList.add('scroll-down');
+            } else {
+                document.body.classList.remove('scroll-down');
+            }
+        });
+    </script>
+<script src="/assets/lp.js" defer></script>
+</body>
+</html>

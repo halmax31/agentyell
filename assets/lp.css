@@ -240,6 +240,25 @@ main.lp{max-width:none!important;padding:0!important;margin:0!important}
 .lp-vs-cols .is-real{background:#fff7fa;border:1px solid var(--pink,#E84080)}
 .lp-vs-cols .is-real b{color:var(--pink,#E84080)}
 
+/* YESアンケート（/lp/norikae/ の原因チェック。回答はページ内だけで完結し送信しない） */
+.lp-quiz{background:#fff;border:1px solid var(--lp-line);border-radius:14px;padding:18px 16px;margin-top:14px;box-shadow:0 8px 24px rgba(15,38,96,.08)}
+.lp-quiz-intro{font-weight:700;color:var(--navy-d,#0F2660)}
+.lp-quiz-count{display:block;font-size:13.5px;color:var(--pink,#E84080);margin-top:2px}
+.lp-quiz-items{display:grid;gap:12px;margin-top:14px}
+.lp-quiz-item{border:1px solid var(--lp-line);border-radius:12px;padding:14px}
+.lp-quiz-item.is-answered{border-color:var(--navy,#1C3B8C);background:#fbfcfe}
+.lp-quiz-q{font-weight:700;color:var(--navy-d,#0F2660);display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.lp-quiz-no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy,#1C3B8C);color:#fff;font-size:13.5px;font-weight:700;text-align:center;line-height:26px;margin-top:2px}
+.lp-quiz-btns{display:flex;gap:10px;margin-top:12px}
+.lp-quiz-btn{flex:1;font-family:inherit;font-size:16px;font-weight:700;padding:12px;border-radius:999px;border:2px solid var(--navy,#1C3B8C);background:#fff;color:var(--navy,#1C3B8C);cursor:pointer;transition:transform .12s,background .12s,color .12s}
+.lp-quiz-btn:active{transform:scale(.97)}
+.lp-quiz-btn.is-yes.is-sel{background:var(--pink,#E84080);border-color:var(--pink,#E84080);color:#fff}
+.lp-quiz-btn.is-no.is-sel{background:var(--navy,#1C3B8C);color:#fff}
+.lp-quiz-note{margin-top:12px;background:var(--lp-warm);border-left:4px solid var(--pink,#E84080);border-radius:0 8px 8px 0;padding:10px 12px;font-size:14.5px;line-height:1.8}
+.lp-quiz-result{margin-top:18px;border:3px solid var(--pink,#E84080);border-radius:14px;padding:18px 16px;background:#fff7fa}
+.lp-quiz-msg{font-weight:700;color:var(--navy-d,#0F2660);line-height:1.8}
+.lp-quiz-result .lp-cta{margin-bottom:0}
+
 /* スクロールでふわり（lp.js が .lp-rv を付ける。JSが無ければ常時表示） */
 .lp-rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .lp-rv.on{opacity:1;transform:none}
