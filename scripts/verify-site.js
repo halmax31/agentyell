@@ -32,7 +32,9 @@ const PAGES = [
   'lp/kaitori/index.html', 'lp/zeikin/index.html', 'lp/urenai/index.html',
   'lp/sozoku/index.html', 'lp/satei/index.html', 'lp/kawanishi/index.html',
   // 外国人買主向けLP（同上。英語・簡体中文・한국어）
-  'lp/buy-japan/index.html', 'lp/buy-japan/zh/index.html', 'lp/buy-japan/ko/index.html'
+  'lp/buy-japan/index.html', 'lp/buy-japan/zh/index.html', 'lp/buy-japan/ko/index.html',
+  // 地区別相場データ公開ページ（scripts/bake-data.js が生成。2026-12-06 追加）
+  'data/index.html'
 ];
 
 const AREA_PAGES = [
