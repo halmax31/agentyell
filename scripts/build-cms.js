@@ -643,7 +643,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
   }
   if (props || posts) updateSitemap(props || [], posts || [], cats, areas, !!((resultsApi && resultsApi.length) || seedCount));
   try { require('./bake-district').bakeAll(OUT).forEach((m) => log.push(m)); } catch (e) { log.push('地区データの焼き込みをスキップ: ' + e.message); }
-  try { require('./bake-data').bakeAll(OUT).forEach((m) => log.push(m)); } catch (e) { log.push('地区相場データページの生成をスキップ: ' + e.message); }
+  try { require('./bake-data').bakeAll(OUT, allResults, reviewsByCase).forEach((m) => log.push(m)); } catch (e) { log.push('地区相場データページの生成をスキップ: ' + e.message); }
   try { require('./bake-ig').bakeAll(OUT).forEach((m) => log.push(m)); } catch (e) { log.push('IG焼き込みをスキップ: ' + e.message); }
   if (resultsApi) {
     wr('results/index.html', resultsPage(allResults, reviewsByCase));
