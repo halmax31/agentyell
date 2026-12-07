@@ -25,6 +25,7 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 完了ログ
 
+- 2026-12-07: /area/ の猪名川町・寝屋川市カード写真を差し替え（BERGER、ブランチ `berger/area-photo-fix`）。旧写真は猪名川町分が合掌造り集落（五箇山系）、寝屋川市分が山間の渓流沿い集落で、実際の町と合っていなかった。差し替え後は実在の町の写真（Wikimedia Commons）：猪名川町＝松尾台の広場と街並み（Maaa / Panoramio、CC BY-SA 3.0）、寝屋川市＝寝屋川沿いの遊歩道と寝屋川市駅前のビル街（DVMG / Panoramio、CC BY 3.0）。いずれも1080×720 WebP化（トリミング）。/area/ のalt2件を内容に合わせて更新し、フッターに写真クレジットを追加（/area/ は両方、各エリアページは自市分のみ＝verify-site の他地名混入チェック対応）。verify-site 213/214（既知の誤検知のみ）。
 - 2026-12-07: SEO基礎整備（BERGER、main 7c33720）。①画像alt：/area/ のエリアカード10件に内容altを設定、コラム本文画像4件は build-cms.js の fixBodyHtml にalt補完（既知Drive IDマップ＋見出し/タイトルfallback）を実装し生成・スナップショット両方に反映。ヒーロー背景15件は aria-hidden の装飾画像のため alt="" を維持（非装飾の未設定は0件に）②エリア10ページに可視FAQと完全一致するFAQPage JSON-LD（各4問）を追加。テストビルド＋verify-site 213/214（既知の誤検知のみ）、本番反映を実測確認済み。
 
 - 2026-12-07: トップページのPageSpeed LCP対策を main にマージ（BERGER、7b3d1e7）。LCP要素はヒーロー画像ではなくH1テキストだった（Lighthouse実測で特定）。主因は (1) Google Fonts CSS（183KB）がレンダリングブロック (2) impact.css の heroUp アニメーションが opacity:0 開始でH1の初回ペイントが遅延。対策: fonts CSS を preload+onload で非ブロック化（noscript併記）＋ fonts.gstatic.com preconnect 追加、@keyframes heroUp から opacity 除去（transformのみ、全 hero-photo ページに波及）、ヒーロー画像 preload 追加。計測（同一環境A/B）: ローカル LCP 11.6s→1.5-1.6s、本番 LCP 11.1s→2.0-2.2s。verify-site 213/214（ベースライン一致）。PSI API は当日クォータ上限で再計測不可だったため、公式値の再確認は後日 PSI で。残課題: フォント subset が約30ファイル・合計約500KB（ self-host＋subset化が本命だが別途判断）、トップページ index.html に Meta ピクセル未設置（他35ページにはあり。要確認）。
