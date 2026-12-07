@@ -312,6 +312,19 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
   gtag('js', new Date());
   gtag('config', 'G-1JHXRYR3V4');
 </script>
+<!-- Meta Pixel（__META_PIXEL_ID__ を実IDに差し替えるまで無効：数字IDのときだけ読み込む） -->
+<script>
+  window.__META_PIXEL_ID__ = '1350679777120300';
+  if (/^\d{10,}$/.test(window.__META_PIXEL_ID__)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.__META_PIXEL_ID__);
+    fbq('track', 'PageView');
+  }
+</script>
 <link rel="stylesheet" href="/assets/mobile.css">
 <link rel="stylesheet" href="/assets/revamp.css">
 <link rel="stylesheet" href="/assets/impact.css">
