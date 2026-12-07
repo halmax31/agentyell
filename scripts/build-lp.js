@@ -1483,7 +1483,8 @@ function normalizeResults(resultsApi, seedMap, areas) {
 function seedEntry(s, slug, city) {
   const m = String(s.title || '').match(/([\d.]+)㎡/);
   return { city: city || '', town: '', date: '', priceText: s.price || '', priceMan: Number(String(s.price || '').replace(/[^\d]/g, '')) || 0, slug,
-    type: '', land: null, bldg: null, areaText: m ? m[1] + '㎡' : '', note: s.desc || '', hitokoto: '', caseNo: s.caseNo || '', title: s.title || '' };
+    type: '', land: null, bldg: null, areaText: m ? m[1] + '㎡' : '', note: s.desc || '', hitokoto: '', caseNo: s.caseNo || '', title: s.title || '',
+    tags: [], listDate: '' };
 }
 module.exports.normalizeResults = normalizeResults;
 module.exports.seedEntry = seedEntry;

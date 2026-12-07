@@ -453,9 +453,30 @@ function resultCard(r, reviewsByCase) {
   const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
   const ymText = ym ? `${ym[1]}年${parseInt(ym[2], 10)}月` : '';
   const place = [r.city, r.town].filter(Boolean).join(' ');
+  const isMansion = r.type === 'マンション';
+  const areaVal = isMansion ? (r.senyu || r.bldg) : r.bldg;
+  const areaLabel = isMansion ? '専有面積' : '建物面積';
+  let sellPeriod = '';
+  if (r.listDate && r.date) {
+    const d1 = Date.parse(r.listDate), d2 = Date.parse(r.date);
+    if (!isNaN(d1) && !isNaN(d2)) {
+      const diff = Math.round((d2 - d1) / 86400000);
+      if (diff === 0) sellPeriod = '即日';
+      else if (diff > 0) sellPeriod = `${diff}日`;
+    }
+  }
+  const stationText = r.station ? String(r.station) + (r.dist ? `（直線約${num(r.dist)}m）` : '') : '';
   const specs = [
     ['所在地', place],
-    ['土地面積', r.land ? `${num(r.land)}㎡` : ''], ['建物面積', r.bldg ? `${num(r.bldg)}㎡` : ''],
+    ['マンション名', r.mansionName || ''],
+    ['土地面積', r.land ? `${num(r.land)}㎡` : ''],
+    [areaLabel, areaVal ? `${num(areaVal)}㎡` : ''],
+    ['間取り', r.layout || ''],
+    ['建築年', r.builtYear ? `${r.builtYear}年` : ''],
+    ['構造', r.structure || ''],
+    ['最寄駅', stationText],
+    ['売却期間', sellPeriod],
+    ['私道負担', r.shidoFutan ? `${num(r.shidoFutan)}㎡` : ''],
   ].filter((x) => x[1]).map((x) => `<li><b>${x[0]}</b>${esc(x[1])}</li>`).join('');
   const pm = String(r.priceText || '').match(/^([\d,]+)(.*)$/);
   const priceHtml = pm ? `<span class="rs-price-num">${esc(pm[1])}</span><span class="rs-price-unit">${esc(pm[2])}</span>` : esc(r.priceText);
@@ -639,6 +660,9 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
       return { city: r.city || '', town: r.town || '', date: r.date || '', priceText: Number(r.priceMan || 0).toLocaleString('ja-JP') + '万円',
         priceMan: Number(r.priceMan || 0), slug: slugOf[r.city] || '',
         type: typeDisp, land: r.land, bldg: r.bldg, builtYear: r.builtYear || null, note: r.note || '', caseNo: r.caseNo || '', hitokoto: r.hitokoto || '', voice: null, image: '',
+        senyu: r.senyu || null, mansionName: r.mansionName || '', layout: r.layout || '', structure: r.structure || '',
+        station: r.station || '', dist: r.dist || null, shidoFutan: r.shidoFutan || null,
+        tags: Array.isArray(r.tags) ? r.tags : [], listDate: r.listDate || '',
         title: [r.city, r.town].filter(Boolean).join(' ') + (typeDisp ? 'の' + typeDisp : '') };
     });
     Object.keys(seedMap).forEach((slug) => {
@@ -648,6 +672,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
         allResults.push({ city: cityOfSlug[slug] || '', town: '', date: '', priceText: s.price || '',
           priceMan: Number(String(s.price || '').replace(/[^\d]/g, '')) || 0, slug,
           type: '', land: null, bldg: null,
+          senyu: 0, mansionName: '', layout: '', structure: '', station: '', dist: 0, shidoFutan: 0, tags: [], listDate: '',
           note: s.desc || '', caseNo: s.caseNo || '', title: s.title || '', voice: s.voice || null, image: s.image || '' });
       });
     });
