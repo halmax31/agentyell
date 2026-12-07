@@ -2,7 +2,7 @@
 <html lang="ja" class="ja">
 
 <!-- Clarity -->
-<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","x9e7w60u34");</script>
+<script>if(!/\.vercel\.app$/.test(location.hostname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","x9e7w60u34");}</script>
 
 <head>
 <meta charset="UTF-8">
@@ -604,6 +604,26 @@ function supaInsert(table,row){
   }).catch(function(e){ console.warn('[supabase] insert failed',table,e); });
 }
 
+// ====== GA4 ステップ計測（離脱地点の把握用。送信フローの挙動は変えない） ======
+// form_start: 最初のフォーカス/入力で1回だけ / address_complete: 住所入力が揃った時点で1回だけ
+// assess_result_view: 結果表示時（showResult内） / 送信地点は既存の assess_complete（showResult内）を維持
+var formStarted=false;
+function trackFormStart(){
+  if(formStarted) return; formStarted=true;
+  if(typeof gtag==='function')gtag('event','form_start',{page:location.pathname});
+}
+var addressCompleted=false;
+function trackAddressComplete(){
+  if(addressCompleted) return; addressCompleted=true;
+  if(typeof gtag==='function')gtag('event','address_complete',{page:location.pathname});
+}
+(function(){
+  var fs=document.getElementById('form-section');
+  if(fs){ fs.addEventListener('focusin',trackFormStart); fs.addEventListener('input',trackFormStart); }
+  var cityEl=document.getElementById('f-city');
+  if(cityEl){ cityEl.addEventListener('input',function(){ if(!cityEl.readOnly&&/[市区町村村]$/.test(cityEl.value.trim())) trackAddressComplete(); }); }
+})();
+
 var emailMode=true; // 初期状態はチェックあり（お客様が外すと、メールなしで査定できる）
 var precScore=0;
 var lastAssessProps=null; // doAssess()で構築し、showResult()でSupabase保存に使う
@@ -751,6 +771,7 @@ function doZipLookup(){
       document.getElementById('addr-f').style.display='';
       showMsg('✓ '+r.address1+r.address2+' '+r.address3,'ok');
       updatePrec();
+      trackAddressComplete();
     })
     .catch(e=>{enableManualAddr(false);showMsg('検索に失敗しました。市区町村から手入力できます','err');});
 }
@@ -953,6 +974,7 @@ function showResult(data){
   }
   document.getElementById('loading').className='loading';
   document.getElementById('result-section').className='result-wrap show';
+  if(!window.__assessResultViewed){window.__assessResultViewed=true;if(typeof gtag==='function')gtag('event','assess_result_view',{page:location.pathname});}
   var inquiry=!!(lastAssessProps&&lastAssessProps.is_inquiry);
 
   var fmt=n=>n&&!isNaN(n)?Math.round(n).toLocaleString():'-';
