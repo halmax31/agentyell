@@ -178,7 +178,7 @@ section('6. form.html: 同意の表示・必須/任意の区別・免責文(静�
   else fail('form.html: 同意の文が見つからない');
   if (!/<label><span class="req">必須<\/span> お名前/.test(text)) pass('form.html: お名前は必須ではない');
   else fail('form.html: お名前がまだ必須になっている');
-  const reqCount = (text.match(/<label><span class="req">必須<\/span>/g) || []).length;
+  const reqCount = (text.match(/<label[^>]*><span class="req">必須<\/span>/g) || []).length;
   if (reqCount === 3) pass('form.html: 必須は3項目(物件種別・郵便番号・メールアドレス)');
   else fail('form.html: 必須項目の数が想定と違う: ' + reqCount);
   if (text.includes('class="card card-req"') && text.includes('class="card card-opt"')) pass('form.html: 必須ブロックと任意ブロックが分かれている');

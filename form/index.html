@@ -155,6 +155,9 @@ select{
 .zip-msg{ font-size:12.5px; margin-top:3px; }
 .zip-msg.ok{ color:var(--green); }
 .zip-msg.err{ color:#c0392b; }
+.zip-manual{ margin-top:6px; }
+.zip-manual-btn{ background:none; border:none; color:var(--navy); font-size:12.5px; text-decoration:underline; cursor:pointer; padding:0; font-family:inherit; }
+.assess-err{ background:#FFF4F7; border:1.5px solid #E84080; border-radius:8px; padding:11px 13px; font-size:13.5px; color:#333; margin:0 0 12px; line-height:1.6; }
 
 /* EMAIL TOGGLE - 任意選択式 */
 .email-toggle{ background:#EEF2FB; border-radius:8px; padding:11px 14px; cursor:pointer; display:flex; align-items:center; gap:10px; border:1.5px solid #DDD8D0; transition:all .15s; user-select:none; }
@@ -370,7 +373,7 @@ select{
       <div class="sec-title">必須項目<span class="sec-badge req">この3つだけ</span></div>
 
       <div class="field">
-        <label><span class="req">必須</span> 物件種別</label>
+        <label for="f-type"><span class="req">必須</span> 物件種別</label>
         <select id="f-type" onchange="updatePrec()">
           <option value="">選択してください</option>
           <option value="一戸建">一戸建</option>
@@ -383,22 +386,23 @@ select{
       </div>
 
       <div class="field">
-        <label><span class="req">必須</span> 郵便番号（7桁）</label>
+        <label for="f-zip"><span class="req">必須</span> 郵便番号（7桁）</label>
         <div class="zip-row">
           <input type="text" id="f-zip" placeholder="123-4567" maxlength="8" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9-]/g,'');if(this.value.replace(/-/g,'').length===7)doZipLookup()">
           <button type="button" class="zip-btn" onclick="doZipLookup()">住所検索</button>
         </div>
         <div class="zip-msg" id="zip-msg"></div>
+        <div class="zip-manual"><button type="button" class="zip-manual-btn" onclick="enableManualAddr()">郵便番号が分からない・見つからない場合はこちら（住所を手入力）</button></div>
       </div>
 
       <!-- 住所検索のあとに出る（自動で入る） -->
       <div class="field" id="city-f" style="display:none;">
-        <label>市区町村（自動）</label>
-        <input type="text" id="f-city" readonly style="background:#f5f5f5;">
+        <label for="f-city" id="city-label">市区町村（自動）</label>
+        <input type="text" id="f-city" readonly style="background:#f5f5f5;" oninput="updatePrec()">
       </div>
 
       <div class="field" id="addr-f" style="display:none;">
-        <label>町名・番地（自動で入ります。番地まで入れると精度UP）</label>
+        <label for="f-addr">町名・番地（自動で入ります。番地まで入れると精度UP）</label>
         <input type="text" id="f-addr" placeholder="例：1-2-3">
       </div>
 
@@ -413,7 +417,7 @@ select{
 
       <div class="email-fields" id="email-fields">
         <div class="field" style="margin-top:12px;">
-          <label><span class="req">必須</span> メールアドレス</label>
+          <label for="f-email"><span class="req">必須</span> メールアドレス</label>
           <input type="email" id="f-email" placeholder="example@gmail.com" onchange="updatePrec()">
         </div>
       </div>
@@ -425,7 +429,7 @@ select{
       <div class="opt-lead">入れるほど、結果の精度が上がります。<b>土地面積を入れると、概算額がその場で表示されます。</b></div>
 
       <div class="field">
-        <label><span class="opt">任意</span> 土地面積</label>
+        <label for="f-land"><span class="opt">任意</span> 土地面積</label>
         <div class="two">
           <input type="number" id="f-land" placeholder="100" min="0" step="0.1" onchange="updatePrec()">
           <select id="f-land-unit" onchange="convertUnit('f-land',this)">
@@ -437,7 +441,7 @@ select{
       </div>
 
       <div class="field">
-        <label><span class="opt">任意</span> 建物面積</label>
+        <label for="f-bldg"><span class="opt">任意</span> 建物面積</label>
         <div class="two">
           <input type="number" id="f-bldg" placeholder="50" min="0" step="0.1" onchange="updatePrec()">
           <select id="f-bldg-unit" onchange="convertUnit('f-bldg',this)">
@@ -449,7 +453,7 @@ select{
       </div>
 
       <div class="field">
-        <label><span class="opt">任意</span> 築年数</label>
+        <label for="f-age-era"><span class="opt">任意</span> 築年数</label>
         <div class="two">
           <select id="f-age-era" onchange="updateAgeInput()">
             <option value="">選択</option>
@@ -464,7 +468,7 @@ select{
       </div>
 
       <div class="field">
-        <label><span class="opt">任意</span> 建物構造</label>
+        <label for="f-struct"><span class="opt">任意</span> 建物構造</label>
         <select id="f-struct" onchange="updatePrec()">
           <option value="">選択</option>
           <option value="木造">木造</option>
@@ -476,7 +480,7 @@ select{
       </div>
 
       <div class="field">
-        <label><span class="opt">任意</span> 物件状態</label>
+        <label for="f-cond"><span class="opt">任意</span> 物件状態</label>
         <select id="f-cond" onchange="updatePrec()">
           <option value="">選択</option>
           <option value="新築">新築</option>
@@ -490,11 +494,11 @@ select{
       <!-- ご連絡先（メールで受け取る場合だけ使う） -->
       <div class="contact-opt" id="contact-opt">
         <div class="field">
-          <label><span class="opt">任意</span> お名前</label>
+          <label for="f-name"><span class="opt">任意</span> お名前</label>
           <input type="text" id="f-name" placeholder="例：山田太郎" autocomplete="name" onchange="updatePrec()">
         </div>
         <div class="field">
-          <label><span class="opt">任意</span> 電話番号</label>
+          <label for="f-tel"><span class="opt">任意</span> 電話番号</label>
           <input type="tel" id="f-tel" placeholder="090-1234-5678" autocomplete="tel">
           <div class="hint">お名前・電話番号は、メールで受け取る場合のご連絡先として使います</div>
         </div>
@@ -520,6 +524,7 @@ select{
 
     <div class="consent-note">「査定結果を表示」を押すと、<a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとして扱います。</div>
 
+    <div id="assess-err" class="assess-err" hidden></div>
     <button type="button" id="assess-submit-btn" class="btn-submit" onclick="doAssess()">査定結果を表示</button>
     <div class="submit-note">※土地面積を入れると概算額が表示されます<br>金額が出せない場合は、メールで受け取る設定のときに限り、担当者が個別にご連絡します</div>
 
@@ -717,15 +722,28 @@ function updatePrec(){
   document.getElementById('pi-age').className='pi'+((document.getElementById('f-age-era').value&&document.getElementById('f-age-year').value)?' done':'');
 }
 
+// 住所の手入力モード（郵便番号が分からない・検索で見つからない場合の受け皿）
+function enableManualAddr(focus){
+  document.getElementById('city-f').style.display='';
+  document.getElementById('addr-f').style.display='';
+  var city=document.getElementById('f-city');
+  city.readOnly=false;
+  city.style.background='';
+  city.placeholder='例：兵庫県川西市清和台西';
+  document.getElementById('city-label').textContent='市区町村（手入力）';
+  showMsg('市区町村から手入力できます。町名・番地も続けて入力してください','ok');
+  if(focus!==false){ try{ city.focus({preventScroll:true}); }catch(e){} city.scrollIntoView({block:'center',behavior:'smooth'}); }
+}
+
 // 郵便番号検索
 function doZipLookup(){
   var zip=document.getElementById('f-zip').value.replace(/[^0-9]/g,'');
-  if(zip.length!==7){alert('7桁の郵便番号を入力してください');return;}
-  
+  if(zip.length!==7){showMsg('7桁の郵便番号を入力してください','err');document.getElementById('f-zip').focus();return;}
+
   fetch('https://zipcloud.ibsnet.co.jp/api/search?zipcode='+zip)
     .then(r=>r.json())
     .then(d=>{
-      if(!d.results||!d.results[0]){showMsg('郵便番号が見つかりません','err');return;}
+      if(!d.results||!d.results[0]){enableManualAddr(false);showMsg('郵便番号が見つかりませんでした。市区町村から手入力できます','err');return;}
       var r=d.results[0];
       document.getElementById('f-city').value=r.address1+r.address2;
       document.getElementById('f-addr').value=r.address3;
@@ -734,7 +752,7 @@ function doZipLookup(){
       showMsg('✓ '+r.address1+r.address2+' '+r.address3,'ok');
       updatePrec();
     })
-    .catch(e=>{showMsg('検索に失敗しました','err');});
+    .catch(e=>{enableManualAddr(false);showMsg('検索に失敗しました。市区町村から手入力できます','err');});
 }
 
 function showMsg(t,cls){
@@ -818,23 +836,43 @@ var assessPhase='idle'; // idle | loading | fallback | done
 var supaLogged=false;
 var supaLogTimer=null;
 
+// 査定の入力エラー表示（alertではなく、該当欄をピンク枠＋その場にメッセージ＋スクロールで示す）
+function assessError(msg,el){
+  var box=document.getElementById('assess-err');
+  if(box){box.textContent=msg;box.hidden=false;}
+  document.querySelectorAll('#form-section .miss').forEach(function(n){n.classList.remove('miss');});
+  if(el){
+    el.classList.add('miss');
+    try{ el.focus({preventScroll:true}); }catch(e){}
+    el.scrollIntoView({block:'center',behavior:'smooth'});
+  } else if(box){
+    box.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+}
+function clearAssessError(){
+  var box=document.getElementById('assess-err');
+  if(box){box.hidden=true;box.textContent='';}
+  document.querySelectorAll('#form-section .miss').forEach(function(n){n.classList.remove('miss');});
+}
+
 // 査定実行
 function doAssess(){
   if(assessPhase==='loading') return;
   var type=document.getElementById('f-type').value;
-  if(!type){alert('物件種別を選択してください');return;}
-  
+  if(!type){assessError('物件種別を選択してください',document.getElementById('f-type'));return;}
+
   var city=document.getElementById('f-city').value||'';
   var addr=document.getElementById('f-addr').value.trim();
-  if(!city&&!addr){alert('郵便番号で住所を検索してください');return;}
-  
+  if(!city&&!addr){assessError('住所が未入力です。郵便番号で検索するか、「住所を手入力」から市区町村を入力してください',document.getElementById('f-zip'));return;}
+
   // メール受取は必須ではない（emailModeがOFFでも査定可能）
   if(emailMode){
     // お名前・電話番号は任意。メールアドレスだけが必須
     var em=document.getElementById('f-email').value.trim();
-    if(!em){alert('メールアドレスを入力してください（メールで受け取らない場合は、「査定結果をメールで受け取る」のチェックを外してください）');return;}
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){alert('正しいメールアドレスを入力してください');return;}
+    if(!em){assessError('メールアドレスを入力してください（メールで受け取らない場合は、「査定結果をメールで受け取る」のチェックを外してください）',document.getElementById('f-email'));return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){assessError('正しいメールアドレスを入力してください',document.getElementById('f-email'));return;}
   }
+  clearAssessError();
   
   var cityParts=city.match(/^(.*?[市区町村])(.*)/)||[city,city,''];
   var mainCity=cityParts[1]||city;

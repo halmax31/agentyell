@@ -395,7 +395,7 @@ function reviewHtml(r, dealByCase) {
   const deal = r.caseId && dealByCase ? dealByCase[r.caseId] : null;
   return `<article class="vc rv">
   ${r.kind ? `<span class="vc-kind">${esc(r.kind)}</span>` : ''}
-  ${stars(r.rating) ? `<div class="vc-stars" aria-hidden="true">${stars(r.rating)}</div>` : ''}
+  ${stars(r.rating) ? `<div class="vc-stars"><a href="#review-form" title="口コミを投稿する">${stars(r.rating)}</a></div>` : ''}
   <p class="vc-text">${esc(r.text).replace(/\n/g, '<br>')}</p>
   <div class="vc-meta"><div class="vc-who">${esc(r.label)}${r.date ? `<span>${jpDate(r.date)} 投稿</span>` : ''}</div></div>
   ${r.reply ? `<div class="vc-reply"><b>AGEnt-YeLLより：</b>${esc(r.reply).replace(/\n/g, '<br>')}</div>` : ''}
