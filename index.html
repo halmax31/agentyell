@@ -111,7 +111,13 @@ a{color:inherit;text-decoration:none}
 .hero-inner{max-width:1200px;margin:0 auto;width:100%;padding:0 5%;position:relative;z-index:2}
 .hero-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(232,64,128,.12);border:1px solid rgba(232,64,128,.3);padding:5px 14px;border-radius:20px;margin-bottom:24px;font-size:13px;font-weight:700;color:var(--pink)}
 .hero-h1{font-family:var(--serif);font-size:clamp(28px,3.4vw,50px);font-weight:700;color:#fff;line-height:1.45;margin-bottom:22px}
-.hero-lead{font-size:15.5px;color:rgba(255,255,255,.72);line-height:2.25;margin-bottom:32px;max-width:440px}
+.hero-lead{font-size:15.5px;color:rgba(255,255,255,.72);line-height:1.95;margin-bottom:20px;max-width:440px}
+.hero-direct{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;max-width:430px}
+.hero-direct a{flex:1;min-width:150px;text-align:center;padding:13px 10px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;transition:all .28s}
+.hero-direct .hd-form{background:var(--pink);color:#fff}
+.hero-direct .hd-form:hover{opacity:.88}
+.hero-direct .hd-line{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.hero-direct .hd-line:hover{background:rgba(255,255,255,.16)}
 .hero-ctas{display:flex;flex-direction:column;gap:11px;max-width:430px}
 .hero-cta-card{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);border-radius:12px;padding:17px 20px;transition:all .28s;text-decoration:none;cursor:pointer}
 .hero-cta-card:hover{background:rgba(255,255,255,.11);border-color:rgba(232,64,128,.45)}
@@ -383,7 +389,11 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
         「売りにくい」と<br>思ったら最初に、<br>
         <span style="color:var(--pink)">まずご相談ください。</span>
       </h1>
-      <p class="hero-lead">まず価格を知ってから決めたい。査定は了解してから動きます。取引データから相場を正直にお伝えし、売却するかどうかは査定を見てから決めてください。</p>
+      <p class="hero-lead">まず価格を知ってから決めたい方へ。取引データから相場を正直にお伝えします。売るかどうかは、査定を見てからで大丈夫です。</p>
+      <div class="hero-direct">
+        <a href="/form/" class="hd-form" data-track="hero-form">無料AI査定をする</a>
+        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="hd-line" target="_blank" rel="noopener" data-track="hero-line">LINEで相談する</a>
+      </div>
       <div class="hero-ctas" id="needs">
         <p class="hero-purpose-label">当てはまるものを選んでください</p>
         <button type="button" class="hero-cta-card primary" id="quizOpen" aria-expanded="false" aria-controls="quizPanel" data-track="purpose-sell">
