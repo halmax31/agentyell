@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <script async src="https://www.clarity.ms/tag/x9e7w60u34"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #1C3B8C;
+            --navy-d: #0F2660;
+            --navy-deep: #071d4d;
+            --pink: #E84080;
+            --pink-l: #F0558A;
+            --cream: #F8F5F0;
+            --gray-light: #F0EEE8;
+            --gray-text: #5a5a6a;
+            --gray-disabled: #D0D0D0;
+            --text-dark: #1a1a2e;
+            --border-gray: #E0DDD5;
+            --serif: 'Noto Serif JP', serif;
+            --sans: 'Noto Sans JP', sans-serif;
+            --disp: 'DM Serif Display', serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--sans);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+        
+        /* Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-gray);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        
+        .header-contact {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .header-tel {
+            font-size:15.5px;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            font-size:13.5px;
+        }
+        
+        .lang-switcher a {
+            color: var(--gray-text);
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+        
+        .lang-switcher a:hover {
+            background-color: var(--gray-light);
+            color: var(--navy);
+        }
+        
+        nav {
+            display: flex;
+            gap: 24px;
+            margin-left: 40px;
+        }
+        
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size:15.5px;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--pink);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        
+        h1 {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy-d);
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--gray-text);
+            margin-bottom: 32px;
+        }
+        
+        /* Notice Banner */
+        .notice-banner {
+            background-color: var(--cream);
+            border: 1px solid #E0C6B0;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        
+        .notice-banner p {
+            font-size: 15px;
+            color: var(--navy);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Property Cards Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .property-card {
+            background-color: var(--gray-light);
+            border: 2px solid var(--gray-disabled);
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--gray-light) 0%, #E8E8E8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-disabled);
+            font-size:15.5px;
+            font-weight: 500;
+        }
+        
+        .property-details {
+            padding: 20px;
+        }
+        
+        .property-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        
+        .property-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size:14.5px;
+            color: var(--gray-text);
+            margin-bottom: 16px;
+        }
+        
+        .property-specs span {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .property-cta {
+            display: block;
+            text-align: center;
+            background-color: var(--gray-disabled);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size:14.5px;
+            font-weight: 600;
+            cursor: not-allowed;
+        }
+        
+        /* CTA Section: LINE Update */
+        .cta-line-section {
+            background: linear-gradient(135deg, var(--navy) 0%, #142850 100%);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+        
+        .cta-line-section h2 {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .cta-line-section p {
+            font-size: 15px;
+            margin-bottom: 24px;
+            opacity: 0.95;
+        }
+        
+        .cta-line-button {
+            display: inline-block;
+            background-color: #00B900;
+            color: #ffffff;
+            padding: 14px 36px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-line-button:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        /* Buyer Page Link Section */
+        .buyer-section {
+            background-color: var(--gray-light);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .buyer-section h2 {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-d);
+            margin-bottom: 12px;
+        }
+        
+        .buyer-section p {
+            font-size: 15px;
+            color: var(--gray-text);
+            margin-bottom: 24px;
+        }
+        
+        .buyer-button {
+            display: inline-block;
+            background-color: var(--pink);
+            color: #ffffff;
+            padding: 12px 32px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size:15.5px;
+            transition: all 0.3s;
+        }
+        
+        .buyer-button:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Float Button */
+        .float-btn-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 999;
+        }
+        
+        body.scroll-down .float-btn-container {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size:13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .float-btn-line {
+            background-color: #00B900;
+        }
+        
+        .float-btn-line:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        .float-btn-inquiry {
+            background-color: var(--pink);
+        }
+        
+        .float-btn-inquiry:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border-gray);
+            margin-top: 60px;
+        }
+        
+        footer p {
+            font-size:13.5px;
+            margin-bottom: 8px;
+        }
+        
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        
+        footer a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Data Attributes */
+        [data-section] {
+            /* For analytics tracking */
+        }
+        
+        [data-track] {
+            /* For analytics tracking */
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 12px 16px;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .header-contact {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            main {
+                padding: 24px 16px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size:15.5px;
+            }
+            
+            .notice-banner {
+                padding: 16px 12px;
+            }
+            
+            .notice-banner p {
+                font-size:15.5px;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .cta-line-section {
+                padding: 24px 16px;
+            }
+            
+            .cta-line-section h2 {
+                font-size: 18px;
+            }
+            
+            .cta-line-section p {
+                font-size:14.5px;
+            }
+            
+            .buyer-section {
+                padding: 24px 16px;
+            }
+            
+            .float-btn-container {
+                bottom: 16px;
+                right: 16px;
+            }
+            
+            .float-btn {
+                width: 45px;
+                height: 45px;
+                font-size:12.5px;
+            }
+        }
+    
+/* Breadcrumb (added 2026-12-05) */
+.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size:13.5px; color: var(--muted, #717171); }
+.breadcrumb-inner { max-width: 1080px; margin: 0 auto; }
+.breadcrumb a { color: inherit; text-decoration: underline; }
+
+.photo-band{max-width:1080px;margin:0 auto;padding:30px 5% 4px}
+.photo-band img{width:100%;height:320px;object-fit:cover;border-radius:14px;display:block}
+.photo-cap{font-size:12.5px;color:#666;margin:6px 2px 0;text-align:right}
+@media(max-width:800px){.photo-band img{height:210px}}
+
+.logo,.hlogo{display:inline-flex;align-items:center;gap:10px}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
+.logo-mark{width:36px;height:36px;border-radius:8px;display:block;flex:none}
+</style>
+    
+    <!-- JSON-LD: BreadcrumbList -->
+    
+    
+    <!-- JSON-LD: ItemList (Empty) -->
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1JHXRYR3V4');
+</script>
+<!-- Meta Pixel（__META_PIXEL_ID__ を実IDに差し替えるまで無効：数字IDのときだけ読み込む） -->
+<script>
+  window.__META_PIXEL_ID__ = '1350679777120300';
+  if (/^\d{10,}$/.test(window.__META_PIXEL_ID__)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.__META_PIXEL_ID__);
+    fbq('track', 'PageView');
+  }
+</script>
+<link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/impact.css">
+<link rel="stylesheet" href="/assets/megamenu.css">
+<script src="/assets/megamenu.js" defer></script>
+<script src="/assets/track.js" defer></script>
+
+<title>神戸市の地区別 坪単価・相場データ（全420地区）｜AGEnt-YeLL エージェントエール</title>
+<meta name="description" content="神戸市の全420地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引3,479件を集計しました（2026年11月30日時点）。">
+<link rel="canonical" href="https://agentyell.jp/data/kobe/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentyell.jp/data/kobe/">
+<meta property="og:title" content="神戸市の地区別 坪単価・相場データ（全420地区）｜AGEnt-YeLL エージェントエール">
+<meta property="og:description" content="神戸市の全420地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引3,479件を集計しました（2026年11月30日時点）。">
+<meta property="og:image" content="https://agentyell.jp/assets/og.png">
+<meta property="og:site_name" content="AGEnt-YeLL エージェントエール">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="神戸市の地区別 坪単価・相場データ（全420地区）｜AGEnt-YeLL エージェントエール">
+<meta name="twitter:description" content="神戸市の全420地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引3,479件を集計しました（2026年11月30日時点）。">
+<meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
+<link rel="stylesheet" href="/assets/cms.css">
+<style>
+.data-table-wrap{overflow-x:auto;margin:16px 0 8px}
+.data-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+.data-table th,.data-table td{border:1px solid #E0DDD5;padding:7px 10px;text-align:left;vertical-align:top}
+.data-table th{background:#F8F5F0;white-space:nowrap}
+.data-table td.num,.data-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-ref{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid #E84080;color:#E84080;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.data-city-lead{font-size:15px;line-height:1.9;color:#333;margin:4px 0 4px}
+.data-note{font-size:13.5px;color:#5a5a6a;line-height:1.8;margin:8px 0 24px}
+.data-sec{margin:0 0 8px}
+.data-sold{display:inline-block;margin-left:6px;padding:1px 7px;background:#1C3B8C;color:#fff;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"神戸市","item":"https://agentyell.jp/data/kobe/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"神戸市の地区別 坪単価・相場データ（全420地区）","description":"神戸市の全420地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引3,479件を集計しました（2026年11月30日時点）。","url":"https://agentyell.jp/data/kobe/","dateModified":"2026-11-30","creator":{"@type":"Organization","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":"https://www.reinfolib.mlit.go.jp/"}</script>
+</head>
+<body>
+<header>
+        <a href="/" class="logo"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" class="logo-img" width="1000" height="287"></picture></a>
+        <nav>
+            <a href="/">トップ</a>
+            <a href="/area/">対応エリア</a>
+            <a href="/buyer/">買いたい方</a>
+            <a href="/blog/">コラム</a>
+            <a href="/about/">会社概要</a>
+        </nav>
+    <nav class="mm-nav" aria-label="サイトメニュー">
+      <div class="mm-group" data-mm="sell">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">売る・相談する<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/form/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="mm-tx"><span class="mm-ti">AI査定</span><span class="mm-de">実取引データから概算価格を無料で算出</span></span></a>
+          <a class="mm-item" href="/akiya/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span><span class="mm-tx"><span class="mm-ti">空き家・相続の売却</span><span class="mm-de">売りにくい空き家・相続物件こそご相談を</span></span></a>
+          <a class="mm-item" href="/tools/tax-check/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h12V21l-2-1.4-2 1.4-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9.2 8h5.6M9.2 12h5.6"/></svg></span><span class="mm-tx"><span class="mm-ti">固定資産税チェッカー</span><span class="mm-de">空き家の税負担リスクをかんたん診断</span></span></a>
+          <a class="mm-item" href="/voice/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16V16H9.5L4 19.8z"/><path d="M7.8 8.8h8.4M7.8 12h5"/></svg></span><span class="mm-tx"><span class="mm-ti">お客様の声</span><span class="mm-de">成約者・相談者のありのままの感想</span></span></a>
+          <a class="mm-item" href="/results/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.3 14.6l2 2 3.6-3.8"/></svg></span><span class="mm-tx"><span class="mm-ti">成約実績</span><span class="mm-de">これまでに成約した物件の一覧です</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="market">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">相場を知る<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel mm-panel-wide">
+          <a class="mm-item" href="/area/#ranking"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-5.5M11 20.5V7M16 20.5v-8.5"/></svg></span><span class="mm-tx"><span class="mm-ti">坪単価ランキング</span><span class="mm-de">10エリア・地区別の最新相場ランキング</span></span></a>
+          <div class="mm-sec">エリア別の相場を見る</div>
+          <div class="mm-cities"><a href="/area/kawanishi/">川西市</a><a href="/area/inagawa/">猪名川町</a><a href="/area/takarazuka/">宝塚市</a><a href="/area/itami/">伊丹市</a><a href="/area/amagasaki/">尼崎市</a><a href="/area/kobe/">神戸市</a><a href="/area/osaka/">大阪市</a><a href="/area/nishinomiya/">西宮市</a><a href="/area/neyagawa/">寝屋川市</a><a href="/area/kyoto/">京都市</a></div>
+          <a class="mm-more" href="/area/">対応エリア一覧を見る →</a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="buy">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">買う<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/buyer/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M15.8 15.8L21 21"/></svg></span><span class="mm-tx"><span class="mm-ti">買いたい方へ</span><span class="mm-de">物件探しの支援と購入のご相談</span></span></a>
+          <a class="mm-item" href="/sell/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.5"/></svg></span><span class="mm-tx"><span class="mm-ti">売物件一覧</span><span class="mm-de">現在販売中・買取中の物件一覧</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="know">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">知る・会社<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/blog/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5c1.5-.7 3.8-.7 6 1 2.2-1.7 4.5-1.7 6-1v13.7c-1.5-.7-3.8-.7-6 1-2.2-1.7-4.5-1.7-6-1z"/><path d="M12 4.5v13.7"/></svg></span><span class="mm-tx"><span class="mm-ti">コラム</span><span class="mm-de">売却・相続・空き家の基礎知識を解説</span></span></a>
+          <a class="mm-item" href="/about/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2"/><path d="M10.5 21v-3.5h3V21"/></svg></span><span class="mm-tx"><span class="mm-ti">会社概要</span><span class="mm-de">会社情報・所在地・代表者について</span></span></a>
+          <a class="mm-item" href="/for-agent/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.2A2.2 2.2 0 0 1 11.2 4h1.6A2.2 2.2 0 0 1 15 6.2V8"/><path d="M3 13h18"/></svg></span><span class="mm-tx"><span class="mm-ti">業者の方へ</span><span class="mm-de">不動産会社・士業の方との連携窓口</span></span></a>
+        </div>
+      </div>
+    </nav>
+        <div class="header-contact">
+            <a href="tel:0727028043" class="header-tel">072-702-8043</a>
+        </div>
+    </header>
+<main>
+<div class="cms-wrap">
+<p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ 神戸市</p>
+<h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">神戸市の地区別 坪単価・相場データ（全420地区）</h1>
+<p class="data-summary">神戸市の地区別相場データです。全420地区・取引3,479件を集計しました（2026年11月30日時点）。中央値が最も高いのは中央区 三宮町（坪単価 901.6万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとにした公表データの集計です。</p>
+<p style="font-size:15.5px;line-height:1.95;max-width:760px">神戸市の全420地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。神戸市での売却の進め方は<a href="/area/kobe/">神戸市のエリアページ</a>、ご自宅の個別の価格は<a href="/form/">無料AI査定</a>でご確認いただけます。</p>
+<div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
+<div class="rs-stat"><div class="rs-stat-num">420<small>地区</small></div><div class="rs-stat-label">対象地区数</div></div>
+<div class="rs-stat"><div class="rs-stat-num">3,479<small>件</small></div><div class="rs-stat-label">集計した取引件数</div></div>
+<div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">3,704〜2,727,273</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
+<div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年11月30日</div><div class="rs-stat-label">データ集計時点</div></div>
+</div>
+<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">神戸市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
+<tr><td>中央区 三宮町</td><td class="num">2,727,273</td><td class="num">9,015,778</td><td class="num">5件</td><td class="num">1,412,213〜2,800,000</td></tr>
+<tr><td>中央区 相生町<span class="data-ref">参考値</span></td><td class="num">2,481,582</td><td class="num">8,203,577</td><td class="num">3件</td><td class="num">444,444〜3,448,276</td></tr>
+<tr><td>中央区 栄町通</td><td class="num">1,692,308</td><td class="num">5,594,406</td><td class="num">5件</td><td class="num">1,354,839〜3,636,364</td></tr>
+<tr><td>中央区 布引町<span class="data-ref">参考値</span></td><td class="num">1,666,667</td><td class="num">5,509,643</td><td class="num">3件</td><td class="num">520,000〜1,714,286</td></tr>
+<tr><td>中央区 海岸通<span class="data-ref">参考値</span></td><td class="num">1,409,507</td><td class="num">4,659,527</td><td class="num">3件</td><td class="num">1,166,667〜1,604,544</td></tr>
+<tr><td>中央区 吾妻通</td><td class="num">1,220,000</td><td class="num">4,033,058</td><td class="num">7件</td><td class="num">528,571〜1,250,000</td></tr>
+<tr><td>灘区 桜口町<span class="data-ref">参考値</span></td><td class="num">1,200,000</td><td class="num">3,966,942</td><td class="num">3件</td><td class="num">573,333〜3,509,562</td></tr>
+<tr><td>中央区 加納町</td><td class="num">1,000,000</td><td class="num">3,305,785</td><td class="num">7件</td><td class="num">800,000〜1,129,032</td></tr>
+<tr><td>中央区 元町通</td><td class="num">962,963</td><td class="num">3,183,349</td><td class="num">6件</td><td class="num">666,667〜1,428,571</td></tr>
+<tr><td>東灘区 御影郡家</td><td class="num">866,667</td><td class="num">2,865,015</td><td class="num">6件</td><td class="num">604,845〜914,286</td></tr>
+<tr><td>中央区 北長狭通</td><td class="num">857,143</td><td class="num">2,833,530</td><td class="num">8件</td><td class="num">571,429〜980,000</td></tr>
+<tr><td>中央区 楠町</td><td class="num">812,283</td><td class="num">2,685,233</td><td class="num">7件</td><td class="num">161,664〜888,889</td></tr>
+<tr><td>灘区 宮山町<span class="data-ref">参考値</span></td><td class="num">750,000</td><td class="num">2,479,339</td><td class="num">3件</td><td class="num">680,000〜1,043,122</td></tr>
+<tr><td>灘区 神ノ木通<span class="data-ref">参考値</span></td><td class="num">737,877</td><td class="num">2,439,263</td><td class="num">4件</td><td class="num">266,667〜806,873</td></tr>
+<tr><td>灘区 灘南通</td><td class="num">733,333</td><td class="num">2,424,241</td><td class="num">10件</td><td class="num">428,697〜758,917</td></tr>
+<tr><td>灘区 稗原町<span class="data-ref">参考値</span></td><td class="num">713,867</td><td class="num">2,359,891</td><td class="num">4件</td><td class="num">536,441〜923,077</td></tr>
+<tr><td>灘区 深田町</td><td class="num">711,419</td><td class="num">2,351,798</td><td class="num">7件</td><td class="num">312,500〜941,419</td></tr>
+<tr><td>東灘区 森南町</td><td class="num">709,677</td><td class="num">2,346,040</td><td class="num">7件</td><td class="num">651,581〜864,865</td></tr>
+<tr><td>灘区 大和町</td><td class="num">680,000</td><td class="num">2,247,934</td><td class="num">6件</td><td class="num">261,905〜970,510</td></tr>
+<tr><td>東灘区 御影</td><td class="num">666,248</td><td class="num">2,202,473</td><td class="num">17件</td><td class="num">547,826〜932,847</td></tr>
+<tr><td>中央区 北野町<span class="data-ref">参考値</span></td><td class="num">658,663</td><td class="num">2,177,398</td><td class="num">4件</td><td class="num">448,053〜658,663</td></tr>
+<tr><td>灘区 琵琶町</td><td class="num">658,333</td><td class="num">2,176,307</td><td class="num">5件</td><td class="num">594,288〜899,749</td></tr>
+<tr><td>灘区 烏帽子町<span class="data-ref">参考値</span></td><td class="num">625,000</td><td class="num">2,066,116</td><td class="num">3件</td><td class="num">429,874〜743,590</td></tr>
+<tr><td>灘区 灘北通</td><td class="num">624,358</td><td class="num">2,063,993</td><td class="num">9件</td><td class="num">314,286〜723,340</td></tr>
+<tr><td>東灘区 住吉東町</td><td class="num">622,222</td><td class="num">2,056,932</td><td class="num">9件</td><td class="num">304,348〜650,000</td></tr>
+<tr><td>東灘区 住吉本町</td><td class="num">621,429</td><td class="num">2,054,311</td><td class="num">7件</td><td class="num">245,455〜689,655</td></tr>
+<tr><td>長田区 日吉町<span class="data-ref">参考値</span></td><td class="num">611,419</td><td class="num">2,021,220</td><td class="num">3件</td><td class="num">247,500〜644,752</td></tr>
+<tr><td>中央区 二宮町<span class="data-ref">参考値</span></td><td class="num">606,061</td><td class="num">2,003,507</td><td class="num">3件</td><td class="num">484,211〜896,552</td></tr>
+<tr><td>中央区 坂口通<span class="data-ref">参考値</span></td><td class="num">600,330</td><td class="num">1,984,562</td><td class="num">3件</td><td class="num">402,777〜739,130</td></tr>
+<tr><td>東灘区 岡本</td><td class="num">600,000</td><td class="num">1,983,471</td><td class="num">9件</td><td class="num">340,909〜781,818</td></tr>
+<tr><td>東灘区 本山中町</td><td class="num">600,000</td><td class="num">1,983,471</td><td class="num">10件</td><td class="num">419,492〜833,333</td></tr>
+<tr><td>灘区 永手町<span class="data-ref">参考値</span></td><td class="num">600,000</td><td class="num">1,983,471</td><td class="num">3件</td><td class="num">244,444〜2,555,556</td></tr>
+<tr><td>長田区 四番町<span class="data-ref">参考値</span></td><td class="num">600,000</td><td class="num">1,983,471</td><td class="num">4件</td><td class="num">90,000〜666,667</td></tr>
+<tr><td>須磨区 南町<span class="data-ref">参考値</span></td><td class="num">583,770</td><td class="num">1,929,818</td><td class="num">4件</td><td class="num">466,197〜635,428</td></tr>
+<tr><td>東灘区 北青木</td><td class="num">581,818</td><td class="num">1,923,365</td><td class="num">8件</td><td class="num">452,213〜649,577</td></tr>
+<tr><td>東灘区 甲南町</td><td class="num">581,818</td><td class="num">1,923,365</td><td class="num">10件</td><td class="num">562,500〜650,000</td></tr>
+<tr><td>灘区 大内通<span class="data-ref">参考値</span></td><td class="num">580,000</td><td class="num">1,917,355</td><td class="num">3件</td><td class="num">163,642〜644,444</td></tr>
+<tr><td>灘区 友田町<span class="data-ref">参考値</span></td><td class="num">577,040</td><td class="num">1,907,570</td><td class="num">4件</td><td class="num">566,667〜592,593</td></tr>
+<tr><td>灘区 神前町</td><td class="num">575,000</td><td class="num">1,900,826</td><td class="num">6件</td><td class="num">357,143〜582,609</td></tr>
+<tr><td>灘区 高徳町<span class="data-ref">参考値</span></td><td class="num">572,414</td><td class="num">1,892,278</td><td class="num">4件</td><td class="num">545,455〜572,414</td></tr>
+<tr><td>灘区 八幡町</td><td class="num">571,429</td><td class="num">1,889,021</td><td class="num">10件</td><td class="num">448,276〜794,421</td></tr>
+<tr><td>灘区 千旦通<span class="data-ref">参考値</span></td><td class="num">571,429</td><td class="num">1,889,021</td><td class="num">4件</td><td class="num">381,987〜661,419</td></tr>
+<tr><td>東灘区 本山北町</td><td class="num">566,667</td><td class="num">1,873,279</td><td class="num">15件</td><td class="num">333,333〜651,852</td></tr>
+<tr><td>灘区 大石北町<span class="data-ref">参考値</span></td><td class="num">566,197</td><td class="num">1,871,726</td><td class="num">4件</td><td class="num">373,333〜794,752</td></tr>
+<tr><td>灘区 上河原通<span class="data-ref">参考値</span></td><td class="num">558,663</td><td class="num">1,846,820</td><td class="num">3件</td><td class="num">333,333〜568,220</td></tr>
+<tr><td>中央区 熊内橋通</td><td class="num">558,505</td><td class="num">1,846,297</td><td class="num">6件</td><td class="num">350,000〜789,624</td></tr>
+<tr><td>中央区 下山手通</td><td class="num">555,556</td><td class="num">1,836,549</td><td class="num">16件</td><td class="num">446,197〜850,425</td></tr>
+<tr><td>東灘区 魚崎中町<span class="data-ref">参考値</span></td><td class="num">555,536</td><td class="num">1,836,483</td><td class="num">4件</td><td class="num">310,133〜879,600</td></tr>
+<tr><td>兵庫区 上沢通</td><td class="num">547,234</td><td class="num">1,809,038</td><td class="num">5件</td><td class="num">454,545〜728,119</td></tr>
+<tr><td>中央区 花隈町</td><td class="num">541,102</td><td class="num">1,788,767</td><td class="num">6件</td><td class="num">363,636〜592,593</td></tr>
+<tr><td>東灘区 御影中町</td><td class="num">533,333</td><td class="num">1,763,084</td><td class="num">5件</td><td class="num">505,882〜560,000</td></tr>
+<tr><td>東灘区 田中町</td><td class="num">533,333</td><td class="num">1,763,084</td><td class="num">14件</td><td class="num">500,000〜711,111</td></tr>
+<tr><td>灘区 篠原南町</td><td class="num">533,333</td><td class="num">1,763,084</td><td class="num">10件</td><td class="num">410,390〜628,786</td></tr>
+<tr><td>東灘区 魚崎北町</td><td class="num">531,419</td><td class="num">1,756,757</td><td class="num">13件</td><td class="num">413,043〜680,000</td></tr>
+<tr><td>灘区 楠丘町</td><td class="num">531,034</td><td class="num">1,755,484</td><td class="num">8件</td><td class="num">454,545〜726,316</td></tr>
+<tr><td>東灘区 住吉宮町</td><td class="num">523,077</td><td class="num">1,729,180</td><td class="num">8件</td><td class="num">434,783〜733,333</td></tr>
+<tr><td>灘区 泉通<span class="data-ref">参考値</span></td><td class="num">520,000</td><td class="num">1,719,008</td><td class="num">4件</td><td class="num">105,263〜664,100</td></tr>
+<tr><td>東灘区 西岡本</td><td class="num">500,000</td><td class="num">1,652,892</td><td class="num">13件</td><td class="num">420,000〜1,066,197</td></tr>
+<tr><td>兵庫区 中道通</td><td class="num">495,652</td><td class="num">1,638,519</td><td class="num">5件</td><td class="num">340,000〜573,890</td></tr>
+<tr><td>中央区 神若通<span class="data-ref">参考値</span></td><td class="num">494,118</td><td class="num">1,633,448</td><td class="num">3件</td><td class="num">447,059〜709,507</td></tr>
+<tr><td>東灘区 御影本町</td><td class="num">484,848</td><td class="num">1,602,803</td><td class="num">13件</td><td class="num">336,000〜647,822</td></tr>
+<tr><td>東灘区 本山南町</td><td class="num">483,871</td><td class="num">1,599,573</td><td class="num">10件</td><td class="num">266,667〜623,776</td></tr>
+<tr><td>兵庫区 切戸町<span class="data-ref">参考値</span></td><td class="num">483,333</td><td class="num">1,597,795</td><td class="num">3件</td><td class="num">356,522〜700,947</td></tr>
+<tr><td>東灘区 御影石町</td><td class="num">480,000</td><td class="num">1,586,777</td><td class="num">10件</td><td class="num">320,000〜881,582</td></tr>
+<tr><td>灘区 篠原本町</td><td class="num">466,667</td><td class="num">1,542,701</td><td class="num">13件</td><td class="num">327,273〜600,000</td></tr>
+<tr><td>灘区 下河原通</td><td class="num">466,197</td><td class="num">1,541,147</td><td class="num">7件</td><td class="num">400,000〜666,197</td></tr>
+<tr><td>東灘区 本庄町</td><td class="num">465,810</td><td class="num">1,539,868</td><td class="num">5件</td><td class="num">409,524〜470,588</td></tr>
+<tr><td>東灘区 青木</td><td class="num">465,116</td><td class="num">1,537,573</td><td class="num">11件</td><td class="num">381,818〜506,549</td></tr>
+<tr><td>中央区 中尾町<span class="data-ref">参考値</span></td><td class="num">462,500</td><td class="num">1,528,926</td><td class="num">3件</td><td class="num">217,391〜648,016</td></tr>
+<tr><td>中央区 橘通<span class="data-ref">参考値</span></td><td class="num">452,632</td><td class="num">1,496,304</td><td class="num">3件</td><td class="num">315,789〜768,421</td></tr>
+<tr><td>長田区 腕塚町</td><td class="num">452,213</td><td class="num">1,494,919</td><td class="num">9件</td><td class="num">134,021〜520,000</td></tr>
+<tr><td>兵庫区 塚本通</td><td class="num">446,154</td><td class="num">1,474,889</td><td class="num">7件</td><td class="num">368,421〜720,000</td></tr>
+<tr><td>中央区 宮本通<span class="data-ref">参考値</span></td><td class="num">433,333</td><td class="num">1,432,506</td><td class="num">4件</td><td class="num">426,667〜761,419</td></tr>
+<tr><td>灘区 鹿ノ下通</td><td class="num">433,333</td><td class="num">1,432,506</td><td class="num">5件</td><td class="num">413,636〜649,531</td></tr>
+<tr><td>兵庫区 下沢通</td><td class="num">431,585</td><td class="num">1,426,727</td><td class="num">7件</td><td class="num">260,606〜786,197</td></tr>
+<tr><td>長田区 松野通</td><td class="num">428,571</td><td class="num">1,416,764</td><td class="num">7件</td><td class="num">312,213〜694,752</td></tr>
+<tr><td>須磨区 戎町<span class="data-ref">参考値</span></td><td class="num">427,273</td><td class="num">1,412,473</td><td class="num">3件</td><td class="num">209,091〜433,333</td></tr>
+<tr><td>灘区 薬師通<span class="data-ref">参考値</span></td><td class="num">426,766</td><td class="num">1,410,797</td><td class="num">4件</td><td class="num">234,286〜443,672</td></tr>
+<tr><td>中央区 上筒井通</td><td class="num">424,257</td><td class="num">1,402,502</td><td class="num">6件</td><td class="num">250,000〜791,004</td></tr>
+<tr><td>兵庫区 西多聞通<span class="data-ref">参考値</span></td><td class="num">421,524</td><td class="num">1,393,468</td><td class="num">3件</td><td class="num">212,500〜475,000</td></tr>
+<tr><td>中央区 大日通</td><td class="num">421,328</td><td class="num">1,392,820</td><td class="num">8件</td><td class="num">307,692〜650,000</td></tr>
+<tr><td>灘区 畑原通<span class="data-ref">参考値</span></td><td class="num">417,143</td><td class="num">1,378,985</td><td class="num">4件</td><td class="num">252,213〜685,547</td></tr>
+<tr><td>兵庫区 和田崎町</td><td class="num">415,385</td><td class="num">1,373,174</td><td class="num">6件</td><td class="num">169,231〜454,869</td></tr>
+<tr><td>兵庫区 門口町<span class="data-ref">参考値</span></td><td class="num">415,221</td><td class="num">1,372,631</td><td class="num">3件</td><td class="num">353,333〜595,221</td></tr>
+<tr><td>須磨区 若木町</td><td class="num">409,105</td><td class="num">1,352,413</td><td class="num">10件</td><td class="num">305,771〜540,559</td></tr>
+<tr><td>中央区 国香通</td><td class="num">400,000</td><td class="num">1,322,314</td><td class="num">6件</td><td class="num">360,870〜685,714</td></tr>
+<tr><td>中央区 東雲通</td><td class="num">400,000</td><td class="num">1,322,314</td><td class="num">7件</td><td class="num">275,000〜664,761</td></tr>
+<tr><td>東灘区 深江本町</td><td class="num">400,000</td><td class="num">1,322,314</td><td class="num">8件</td><td class="num">200,000〜799,531</td></tr>
+<tr><td>灘区 篠原中町</td><td class="num">400,000</td><td class="num">1,322,314</td><td class="num">18件</td><td class="num">300,443〜571,429</td></tr>
+<tr><td>長田区 野田町<span class="data-ref">参考値</span></td><td class="num">392,063</td><td class="num">1,296,076</td><td class="num">4件</td><td class="num">266,889〜578,450</td></tr>
+<tr><td>灘区 一王山町<span class="data-ref">参考値</span></td><td class="num">384,615</td><td class="num">1,271,454</td><td class="num">4件</td><td class="num">236,000〜488,085</td></tr>
+<tr><td>東灘区 魚崎南町</td><td class="num">383,333</td><td class="num">1,267,216</td><td class="num">18件</td><td class="num">288,153〜626,197</td></tr>
+<tr><td>長田区 庄田町<span class="data-ref">参考値</span></td><td class="num">382,322</td><td class="num">1,263,874</td><td class="num">4件</td><td class="num">196,667〜870,133</td></tr>
+<tr><td>灘区 大石東町</td><td class="num">381,818</td><td class="num">1,262,208</td><td class="num">8件</td><td class="num">312,500〜514,286</td></tr>
+<tr><td>灘区 天城通</td><td class="num">381,818</td><td class="num">1,262,208</td><td class="num">12件</td><td class="num">260,870〜422,222</td></tr>
+<tr><td>中央区 熊内町</td><td class="num">377,273</td><td class="num">1,247,183</td><td class="num">15件</td><td class="num">184,000〜472,727</td></tr>
+<tr><td>灘区 福住通</td><td class="num">375,000</td><td class="num">1,239,669</td><td class="num">11件</td><td class="num">311,111〜525,000</td></tr>
+<tr><td>灘区 将軍通</td><td class="num">371,429</td><td class="num">1,227,864</td><td class="num">5件</td><td class="num">368,000〜593,470</td></tr>
+<tr><td>須磨区 北町<span class="data-ref">参考値</span></td><td class="num">369,231</td><td class="num">1,220,598</td><td class="num">3件</td><td class="num">269,231〜641,758</td></tr>
+<tr><td>灘区 高羽町</td><td class="num">366,667</td><td class="num">1,212,122</td><td class="num">11件</td><td class="num">287,500〜537,609</td></tr>
+<tr><td>東灘区 御影山手</td><td class="num">362,963</td><td class="num">1,199,878</td><td class="num">10件</td><td class="num">326,667〜394,444</td></tr>
+<tr><td>東灘区 御影塚町</td><td class="num">362,500</td><td class="num">1,198,347</td><td class="num">5件</td><td class="num">327,273〜432,847</td></tr>
+<tr><td>垂水区 平磯</td><td class="num">360,152</td><td class="num">1,190,585</td><td class="num">6件</td><td class="num">107,692〜408,333</td></tr>
+<tr><td>須磨区 大池町<span class="data-ref">参考値</span></td><td class="num">360,000</td><td class="num">1,190,083</td><td class="num">3件</td><td class="num">110,108〜401,771</td></tr>
+<tr><td>東灘区 住吉山手</td><td class="num">357,321</td><td class="num">1,181,226</td><td class="num">23件</td><td class="num">222,222〜505,343</td></tr>
+<tr><td>兵庫区 永沢町<span class="data-ref">参考値</span></td><td class="num">354,839</td><td class="num">1,173,021</td><td class="num">3件</td><td class="num">233,333〜380,000</td></tr>
+<tr><td>長田区 神楽町<span class="data-ref">参考値</span></td><td class="num">352,941</td><td class="num">1,166,747</td><td class="num">3件</td><td class="num">333,333〜511,419</td></tr>
+<tr><td>東灘区 森北町</td><td class="num">350,408</td><td class="num">1,158,374</td><td class="num">16件</td><td class="num">233,333〜438,889</td></tr>
+<tr><td>兵庫区 吉田町</td><td class="num">350,000</td><td class="num">1,157,025</td><td class="num">11件</td><td class="num">281,502〜496,967</td></tr>
+<tr><td>灘区 記田町<span class="data-ref">参考値</span></td><td class="num">346,964</td><td class="num">1,146,988</td><td class="num">4件</td><td class="num">346,964〜531,250</td></tr>
+<tr><td>長田区 若松町</td><td class="num">346,197</td><td class="num">1,144,453</td><td class="num">11件</td><td class="num">339,666〜472,609</td></tr>
+<tr><td>長田区 細田町<span class="data-ref">参考値</span></td><td class="num">345,455</td><td class="num">1,142,000</td><td class="num">3件</td><td class="num">314,286〜438,125</td></tr>
+<tr><td>灘区 篠原北町</td><td class="num">345,000</td><td class="num">1,140,496</td><td class="num">6件</td><td class="num">330,656〜555,556</td></tr>
+<tr><td>中央区 中山手通</td><td class="num">344,988</td><td class="num">1,140,456</td><td class="num">17件</td><td class="num">153,846〜1,054,545</td></tr>
+<tr><td>東灘区 深江南町</td><td class="num">344,444</td><td class="num">1,138,658</td><td class="num">21件</td><td class="num">255,950〜394,869</td></tr>
+<tr><td>中央区 筒井町</td><td class="num">341,935</td><td class="num">1,130,364</td><td class="num">5件</td><td class="num">315,000〜900,000</td></tr>
+<tr><td>須磨区 高倉町<span class="data-ref">参考値</span></td><td class="num">340,552</td><td class="num">1,125,792</td><td class="num">3件</td><td class="num">43,636〜609,744</td></tr>
+<tr><td>兵庫区 神田町</td><td class="num">337,944</td><td class="num">1,117,170</td><td class="num">5件</td><td class="num">234,615〜365,713</td></tr>
+<tr><td>西区 前開南町<span class="data-ref">参考値</span></td><td class="num">336,485</td><td class="num">1,112,347</td><td class="num">3件</td><td class="num">150,182〜384,930</td></tr>
+<tr><td>灘区 岩屋北町</td><td class="num">335,398</td><td class="num">1,108,754</td><td class="num">5件</td><td class="num">240,000〜569,231</td></tr>
+<tr><td>兵庫区 羽坂通<span class="data-ref">参考値</span></td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">4件</td><td class="num">258,824〜727,273</td></tr>
+<tr><td>灘区 上野通</td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">14件</td><td class="num">211,111〜476,923</td></tr>
+<tr><td>兵庫区 下三条町<span class="data-ref">参考値</span></td><td class="num">328,085</td><td class="num">1,084,578</td><td class="num">3件</td><td class="num">179,310〜1,083,333</td></tr>
+<tr><td>垂水区 瑞穂通<span class="data-ref">参考値</span></td><td class="num">327,067</td><td class="num">1,081,213</td><td class="num">4件</td><td class="num">100,000〜361,850</td></tr>
+<tr><td>中央区 野崎通</td><td class="num">326,197</td><td class="num">1,078,337</td><td class="num">5件</td><td class="num">300,000〜366,667</td></tr>
+<tr><td>中央区 山本通</td><td class="num">323,221</td><td class="num">1,068,499</td><td class="num">11件</td><td class="num">293,333〜419,048</td></tr>
+<tr><td>灘区 寺口町<span class="data-ref">参考値</span></td><td class="num">323,077</td><td class="num">1,068,023</td><td class="num">4件</td><td class="num">203,333〜361,538</td></tr>
+<tr><td>兵庫区 荒田町</td><td class="num">320,000</td><td class="num">1,057,851</td><td class="num">17件</td><td class="num">138,078〜463,170</td></tr>
+<tr><td>灘区 赤坂通</td><td class="num">318,182</td><td class="num">1,051,841</td><td class="num">11件</td><td class="num">230,769〜528,697</td></tr>
+<tr><td>長田区 久保町</td><td class="num">315,443</td><td class="num">1,042,787</td><td class="num">7件</td><td class="num">215,385〜552,213</td></tr>
+<tr><td>兵庫区 大同町<span class="data-ref">参考値</span></td><td class="num">313,333</td><td class="num">1,035,812</td><td class="num">3件</td><td class="num">200,000〜421,419</td></tr>
+<tr><td>東灘区 住吉南町</td><td class="num">311,765</td><td class="num">1,030,628</td><td class="num">10件</td><td class="num">177,778〜368,555</td></tr>
+<tr><td>東灘区 深江北町</td><td class="num">311,111</td><td class="num">1,028,466</td><td class="num">6件</td><td class="num">288,589〜523,810</td></tr>
+<tr><td>長田区 本庄町<span class="data-ref">参考値</span></td><td class="num">308,724</td><td class="num">1,020,575</td><td class="num">4件</td><td class="num">207,965〜603,984</td></tr>
+<tr><td>兵庫区 本町<span class="data-ref">参考値</span></td><td class="num">307,692</td><td class="num">1,017,164</td><td class="num">3件</td><td class="num">183,743〜440,267</td></tr>
+<tr><td>須磨区 飛松町</td><td class="num">306,667</td><td class="num">1,013,775</td><td class="num">8件</td><td class="num">240,000〜625,000</td></tr>
+<tr><td>兵庫区 兵庫町<span class="data-ref">参考値</span></td><td class="num">306,358</td><td class="num">1,012,754</td><td class="num">3件</td><td class="num">266,667〜333,730</td></tr>
+<tr><td>兵庫区 金平町</td><td class="num">301,554</td><td class="num">996,873</td><td class="num">6件</td><td class="num">300,838〜332,864</td></tr>
+<tr><td>兵庫区 浜中町</td><td class="num">300,980</td><td class="num">994,975</td><td class="num">9件</td><td class="num">276,197〜447,133</td></tr>
+<tr><td>灘区 中原通</td><td class="num">300,980</td><td class="num">994,975</td><td class="num">8件</td><td class="num">294,118〜466,667</td></tr>
+<tr><td>灘区 国玉通</td><td class="num">300,148</td><td class="num">992,225</td><td class="num">7件</td><td class="num">164,000〜478,261</td></tr>
+<tr><td>兵庫区 馬場町</td><td class="num">300,000</td><td class="num">991,736</td><td class="num">10件</td><td class="num">275,000〜485,547</td></tr>
+<tr><td>中央区 籠池通</td><td class="num">297,782</td><td class="num">984,403</td><td class="num">7件</td><td class="num">289,855〜430,769</td></tr>
+<tr><td>須磨区 東町<span class="data-ref">参考値</span></td><td class="num">296,154</td><td class="num">979,021</td><td class="num">4件</td><td class="num">258,272〜390,000</td></tr>
+<tr><td>兵庫区 東出町<span class="data-ref">参考値</span></td><td class="num">294,118</td><td class="num">972,291</td><td class="num">4件</td><td class="num">131,250〜381,419</td></tr>
+<tr><td>灘区 新在家南町</td><td class="num">294,118</td><td class="num">972,291</td><td class="num">10件</td><td class="num">160,000〜555,556</td></tr>
+<tr><td>長田区 御船通</td><td class="num">292,308</td><td class="num">966,307</td><td class="num">5件</td><td class="num">178,555〜350,000</td></tr>
+<tr><td>須磨区 稲葉町</td><td class="num">286,957</td><td class="num">948,618</td><td class="num">5件</td><td class="num">285,714〜518,562</td></tr>
+<tr><td>中央区 八雲通</td><td class="num">285,714</td><td class="num">944,509</td><td class="num">5件</td><td class="num">266,667〜450,000</td></tr>
+<tr><td>兵庫区 出在家町<span class="data-ref">参考値</span></td><td class="num">285,714</td><td class="num">944,509</td><td class="num">3件</td><td class="num">259,091〜797,977</td></tr>
+<tr><td>兵庫区 福原町</td><td class="num">285,647</td><td class="num">944,288</td><td class="num">9件</td><td class="num">260,019〜464,813</td></tr>
+<tr><td>兵庫区 松本通<span class="data-ref">参考値</span></td><td class="num">280,000</td><td class="num">925,620</td><td class="num">4件</td><td class="num">208,333〜801,419</td></tr>
+<tr><td>灘区 原田通</td><td class="num">276,923</td><td class="num">915,448</td><td class="num">6件</td><td class="num">164,636〜939,357</td></tr>
+<tr><td>灘区 五毛通<span class="data-ref">参考値</span></td><td class="num">275,362</td><td class="num">910,288</td><td class="num">4件</td><td class="num">166,667〜394,752</td></tr>
+<tr><td>垂水区 御霊町</td><td class="num">273,333</td><td class="num">903,580</td><td class="num">6件</td><td class="num">215,385〜398,261</td></tr>
+<tr><td>長田区 西代通<span class="data-ref">参考値</span></td><td class="num">272,144</td><td class="num">899,650</td><td class="num">3件</td><td class="num">100,000〜400,000</td></tr>
+<tr><td>垂水区 中道</td><td class="num">271,945</td><td class="num">898,992</td><td class="num">7件</td><td class="num">72,727〜350,308</td></tr>
+<tr><td>垂水区 学が丘</td><td class="num">268,498</td><td class="num">887,597</td><td class="num">29件</td><td class="num">131,250〜348,498</td></tr>
+<tr><td>兵庫区 湊山町</td><td class="num">266,667</td><td class="num">881,544</td><td class="num">8件</td><td class="num">236,419〜361,304</td></tr>
+<tr><td>須磨区 行幸町</td><td class="num">265,306</td><td class="num">877,045</td><td class="num">8件</td><td class="num">146,667〜318,182</td></tr>
+<tr><td>垂水区 霞ケ丘</td><td class="num">257,143</td><td class="num">850,059</td><td class="num">11件</td><td class="num">216,667〜270,000</td></tr>
+<tr><td>西区 美賀多台</td><td class="num">255,959</td><td class="num">846,145</td><td class="num">12件</td><td class="num">170,091〜261,538</td></tr>
+<tr><td>垂水区 野田通</td><td class="num">253,333</td><td class="num">837,464</td><td class="num">6件</td><td class="num">208,333〜255,172</td></tr>
+<tr><td>須磨区 権現町<span class="data-ref">参考値</span></td><td class="num">249,857</td><td class="num">825,974</td><td class="num">3件</td><td class="num">93,113〜493,541</td></tr>
+<tr><td>灘区 高尾通</td><td class="num">247,983</td><td class="num">819,778</td><td class="num">5件</td><td class="num">235,294〜272,431</td></tr>
+<tr><td>長田区 池田広町<span class="data-ref">参考値</span></td><td class="num">247,059</td><td class="num">816,724</td><td class="num">4件</td><td class="num">214,286〜350,000</td></tr>
+<tr><td>灘区 水道筋</td><td class="num">246,950</td><td class="num">816,364</td><td class="num">8件</td><td class="num">90,000〜635,221</td></tr>
+<tr><td>垂水区 坂上<span class="data-ref">参考値</span></td><td class="num">246,154</td><td class="num">813,732</td><td class="num">3件</td><td class="num">231,250〜316,815</td></tr>
+<tr><td>垂水区 旭が丘</td><td class="num">244,444</td><td class="num">808,079</td><td class="num">13件</td><td class="num">223,810〜271,429</td></tr>
+<tr><td>須磨区 衣掛町<span class="data-ref">参考値</span></td><td class="num">244,444</td><td class="num">808,079</td><td class="num">3件</td><td class="num">194,286〜448,919</td></tr>
+<tr><td>須磨区 磯馴町<span class="data-ref">参考値</span></td><td class="num">244,118</td><td class="num">807,002</td><td class="num">4件</td><td class="num">200,000〜244,118</td></tr>
+<tr><td>須磨区 天神町</td><td class="num">243,672</td><td class="num">805,527</td><td class="num">11件</td><td class="num">158,621〜313,689</td></tr>
+<tr><td>兵庫区 五宮町</td><td class="num">242,371</td><td class="num">801,226</td><td class="num">5件</td><td class="num">112,821〜286,330</td></tr>
+<tr><td>灘区 青谷町</td><td class="num">240,000</td><td class="num">793,388</td><td class="num">11件</td><td class="num">188,889〜254,545</td></tr>
+<tr><td>兵庫区 今出在家町</td><td class="num">236,364</td><td class="num">781,369</td><td class="num">6件</td><td class="num">147,059〜260,000</td></tr>
+<tr><td>西区 学園東町</td><td class="num">235,332</td><td class="num">777,957</td><td class="num">10件</td><td class="num">180,632〜300,039</td></tr>
+<tr><td>兵庫区 浜山通<span class="data-ref">参考値</span></td><td class="num">235,294</td><td class="num">777,831</td><td class="num">3件</td><td class="num">222,222〜492,213</td></tr>
+<tr><td>東灘区 鴨子ケ原</td><td class="num">234,647</td><td class="num">775,693</td><td class="num">11件</td><td class="num">200,000〜326,951</td></tr>
+<tr><td>垂水区 五色山</td><td class="num">233,556</td><td class="num">772,086</td><td class="num">17件</td><td class="num">156,522〜320,976</td></tr>
+<tr><td>灘区 鶴甲</td><td class="num">233,333</td><td class="num">771,349</td><td class="num">8件</td><td class="num">109,091〜311,419</td></tr>
+<tr><td>兵庫区 楠谷町<span class="data-ref">参考値</span></td><td class="num">233,317</td><td class="num">771,296</td><td class="num">4件</td><td class="num">168,421〜444,444</td></tr>
+<tr><td>垂水区 仲田</td><td class="num">230,769</td><td class="num">762,873</td><td class="num">5件</td><td class="num">124,242〜291,996</td></tr>
+<tr><td>垂水区 清水が丘</td><td class="num">228,571</td><td class="num">755,607</td><td class="num">13件</td><td class="num">216,197〜266,197</td></tr>
+<tr><td>須磨区 南落合</td><td class="num">228,102</td><td class="num">754,056</td><td class="num">14件</td><td class="num">183,029〜245,970</td></tr>
+<tr><td>須磨区 関守町</td><td class="num">225,212</td><td class="num">744,502</td><td class="num">9件</td><td class="num">112,308〜256,774</td></tr>
+<tr><td>長田区 御蔵通</td><td class="num">218,182</td><td class="num">721,263</td><td class="num">5件</td><td class="num">203,108〜341,220</td></tr>
+<tr><td>須磨区 月見山本町<span class="data-ref">参考値</span></td><td class="num">217,798</td><td class="num">719,993</td><td class="num">3件</td><td class="num">200,000〜309,091</td></tr>
+<tr><td>須磨区 大田町</td><td class="num">216,667</td><td class="num">716,255</td><td class="num">6件</td><td class="num">200,000〜372,727</td></tr>
+<tr><td>長田区 蓮宮通</td><td class="num">215,385</td><td class="num">712,017</td><td class="num">5件</td><td class="num">66,499〜373,333</td></tr>
+<tr><td>西区 糀台</td><td class="num">214,286</td><td class="num">708,383</td><td class="num">18件</td><td class="num">160,320〜241,176</td></tr>
+<tr><td>須磨区 桜の杜<span class="data-ref">参考値</span></td><td class="num">209,707</td><td class="num">693,246</td><td class="num">4件</td><td class="num">166,667〜266,288</td></tr>
+<tr><td>東灘区 住吉台<span class="data-ref">参考値</span></td><td class="num">209,631</td><td class="num">692,995</td><td class="num">3件</td><td class="num">172,463〜275,000</td></tr>
+<tr><td>垂水区 狩口台</td><td class="num">204,472</td><td class="num">675,940</td><td class="num">7件</td><td class="num">143,590〜336,213</td></tr>
+<tr><td>長田区 海運町</td><td class="num">201,888</td><td class="num">667,398</td><td class="num">9件</td><td class="num">121,328〜272,144</td></tr>
+<tr><td>兵庫区 都由乃町<span class="data-ref">参考値</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">3件</td><td class="num">78,182〜534,032</td></tr>
+<tr><td>垂水区 高丸</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">28件</td><td class="num">135,977〜314,047</td></tr>
+<tr><td>須磨区 明神町<span class="data-ref">参考値</span></td><td class="num">197,775</td><td class="num">653,802</td><td class="num">4件</td><td class="num">96,552〜197,775</td></tr>
+<tr><td>灘区 大月台<span class="data-ref">参考値</span></td><td class="num">195,238</td><td class="num">645,415</td><td class="num">3件</td><td class="num">133,432〜210,526</td></tr>
+<tr><td>須磨区 大手町</td><td class="num">194,444</td><td class="num">642,790</td><td class="num">10件</td><td class="num">150,000〜260,000</td></tr>
+<tr><td>西区 森友<span class="data-ref">参考値</span></td><td class="num">191,566</td><td class="num">633,276</td><td class="num">3件</td><td class="num">70,588〜202,561</td></tr>
+<tr><td>兵庫区 雪御所町</td><td class="num">190,909</td><td class="num">631,104</td><td class="num">6件</td><td class="num">63,333〜294,505</td></tr>
+<tr><td>西区 竹の台</td><td class="num">190,909</td><td class="num">631,104</td><td class="num">21件</td><td class="num">180,952〜228,571</td></tr>
+<tr><td>西区 井吹台西町</td><td class="num">190,044</td><td class="num">628,245</td><td class="num">5件</td><td class="num">179,103〜198,993</td></tr>
+<tr><td>長田区 浜添通<span class="data-ref">参考値</span></td><td class="num">190,000</td><td class="num">628,099</td><td class="num">3件</td><td class="num">65,078〜234,146</td></tr>
+<tr><td>長田区 長楽町</td><td class="num">190,000</td><td class="num">628,099</td><td class="num">5件</td><td class="num">126,667〜233,333</td></tr>
+<tr><td>須磨区 潮見台町</td><td class="num">189,474</td><td class="num">626,360</td><td class="num">6件</td><td class="num">100,000〜189,474</td></tr>
+<tr><td>垂水区 城が山</td><td class="num">188,235</td><td class="num">622,264</td><td class="num">8件</td><td class="num">174,194〜192,308</td></tr>
+<tr><td>長田区 二葉町</td><td class="num">187,877</td><td class="num">621,081</td><td class="num">11件</td><td class="num">14,286〜212,228</td></tr>
+<tr><td>垂水区 大町</td><td class="num">184,615</td><td class="num">610,297</td><td class="num">5件</td><td class="num">176,190〜226,107</td></tr>
+<tr><td>灘区 大土平町<span class="data-ref">参考値</span></td><td class="num">183,908</td><td class="num">607,960</td><td class="num">3件</td><td class="num">183,333〜245,833</td></tr>
+<tr><td>垂水区 舞子台</td><td class="num">183,333</td><td class="num">606,059</td><td class="num">13件</td><td class="num">112,500〜228,876</td></tr>
+<tr><td>垂水区 小束山手<span class="data-ref">参考値</span></td><td class="num">180,343</td><td class="num">596,175</td><td class="num">3件</td><td class="num">162,750〜190,632</td></tr>
+<tr><td>垂水区 西舞子</td><td class="num">178,261</td><td class="num">589,293</td><td class="num">11件</td><td class="num">152,941〜230,000</td></tr>
+<tr><td>須磨区 竜が台</td><td class="num">174,194</td><td class="num">575,848</td><td class="num">8件</td><td class="num">150,000〜175,758</td></tr>
+<tr><td>灘区 浜田町<span class="data-ref">参考値</span></td><td class="num">173,913</td><td class="num">574,919</td><td class="num">3件</td><td class="num">113,971〜491,366</td></tr>
+<tr><td>西区 井吹台東町</td><td class="num">173,473</td><td class="num">573,464</td><td class="num">7件</td><td class="num">159,177〜178,187</td></tr>
+<tr><td>西区 北別府</td><td class="num">170,959</td><td class="num">565,154</td><td class="num">10件</td><td class="num">131,579〜182,031</td></tr>
+<tr><td>垂水区 小束山</td><td class="num">170,588</td><td class="num">563,927</td><td class="num">6件</td><td class="num">102,857〜203,984</td></tr>
+<tr><td>垂水区 北舞子<span class="data-ref">参考値</span></td><td class="num">170,197</td><td class="num">562,635</td><td class="num">4件</td><td class="num">52,632〜217,099</td></tr>
+<tr><td>須磨区 戸政町<span class="data-ref">参考値</span></td><td class="num">169,231</td><td class="num">559,441</td><td class="num">3件</td><td class="num">114,286〜240,000</td></tr>
+<tr><td>兵庫区 西出町</td><td class="num">166,667</td><td class="num">550,965</td><td class="num">5件</td><td class="num">154,839〜241,102</td></tr>
+<tr><td>東灘区 渦森台</td><td class="num">166,667</td><td class="num">550,965</td><td class="num">8件</td><td class="num">100,000〜180,089</td></tr>
+<tr><td>中央区 中島通<span class="data-ref">参考値</span></td><td class="num">166,549</td><td class="num">550,575</td><td class="num">4件</td><td class="num">70,175〜400,549</td></tr>
+<tr><td>西区 大津和</td><td class="num">166,197</td><td class="num">549,412</td><td class="num">5件</td><td class="num">103,704〜275,000</td></tr>
+<tr><td>兵庫区 湊川町</td><td class="num">160,000</td><td class="num">528,926</td><td class="num">22件</td><td class="num">64,000〜390,443</td></tr>
+<tr><td>須磨区 神の谷</td><td class="num">160,000</td><td class="num">528,926</td><td class="num">10件</td><td class="num">125,000〜179,241</td></tr>
+<tr><td>東灘区 甲南台</td><td class="num">159,091</td><td class="num">525,921</td><td class="num">5件</td><td class="num">123,810〜357,071</td></tr>
+<tr><td>須磨区 板宿町</td><td class="num">158,828</td><td class="num">525,051</td><td class="num">5件</td><td class="num">28,213〜168,000</td></tr>
+<tr><td>長田区 前原町</td><td class="num">157,895</td><td class="num">521,967</td><td class="num">5件</td><td class="num">87,273〜160,000</td></tr>
+<tr><td>長田区 真野町<span class="data-ref">参考値</span></td><td class="num">157,778</td><td class="num">521,580</td><td class="num">4件</td><td class="num">71,429〜174,545</td></tr>
+<tr><td>垂水区 陸ノ町<span class="data-ref">参考値</span></td><td class="num">156,522</td><td class="num">517,428</td><td class="num">3件</td><td class="num">61,720〜520,386</td></tr>
+<tr><td>長田区 大塚町</td><td class="num">155,556</td><td class="num">514,235</td><td class="num">8件</td><td class="num">43,793〜162,295</td></tr>
+<tr><td>長田区 長尾町</td><td class="num">154,256</td><td class="num">509,937</td><td class="num">5件</td><td class="num">110,000〜175,000</td></tr>
+<tr><td>須磨区 東落合</td><td class="num">154,167</td><td class="num">509,643</td><td class="num">8件</td><td class="num">151,515〜190,909</td></tr>
+<tr><td>垂水区 歌敷山</td><td class="num">153,846</td><td class="num">508,582</td><td class="num">16件</td><td class="num">134,884〜270,942</td></tr>
+<tr><td>西区 池上</td><td class="num">152,778</td><td class="num">505,051</td><td class="num">9件</td><td class="num">92,308〜181,818</td></tr>
+<tr><td>兵庫区 下祇園町</td><td class="num">151,429</td><td class="num">500,592</td><td class="num">5件</td><td class="num">88,235〜160,000</td></tr>
+<tr><td>垂水区 向陽<span class="data-ref">参考値</span></td><td class="num">150,000</td><td class="num">495,868</td><td class="num">3件</td><td class="num">84,211〜184,615</td></tr>
+<tr><td>西区 王塚台</td><td class="num">144,819</td><td class="num">478,740</td><td class="num">17件</td><td class="num">108,120〜179,600</td></tr>
+<tr><td>垂水区 星陵台</td><td class="num">143,590</td><td class="num">474,678</td><td class="num">15件</td><td class="num">108,889〜207,143</td></tr>
+<tr><td>須磨区 多井畑東町<span class="data-ref">参考値</span></td><td class="num">142,424</td><td class="num">470,823</td><td class="num">3件</td><td class="num">125,714〜146,154</td></tr>
+<tr><td>西区 狩場台</td><td class="num">142,388</td><td class="num">470,704</td><td class="num">13件</td><td class="num">127,273〜167,742</td></tr>
+<tr><td>須磨区 多井畑南町<span class="data-ref">参考値</span></td><td class="num">141,745</td><td class="num">468,578</td><td class="num">4件</td><td class="num">104,548〜141,745</td></tr>
+<tr><td>長田区 宮川町<span class="data-ref">参考値</span></td><td class="num">141,176</td><td class="num">466,698</td><td class="num">3件</td><td class="num">33,333〜234,783</td></tr>
+<tr><td>兵庫区 会下山町</td><td class="num">140,909</td><td class="num">465,815</td><td class="num">12件</td><td class="num">69,231〜171,429</td></tr>
+<tr><td>西区 春日台</td><td class="num">140,909</td><td class="num">465,815</td><td class="num">8件</td><td class="num">129,730〜200,000</td></tr>
+<tr><td>西区 樫野台</td><td class="num">139,596</td><td class="num">461,474</td><td class="num">17件</td><td class="num">129,032〜165,000</td></tr>
+<tr><td>須磨区 外浜町<span class="data-ref">参考値</span></td><td class="num">139,394</td><td class="num">460,807</td><td class="num">3件</td><td class="num">108,621〜202,113</td></tr>
+<tr><td>長田区 五位ノ池町</td><td class="num">137,109</td><td class="num">453,253</td><td class="num">11件</td><td class="num">78,788〜207,721</td></tr>
+<tr><td>須磨区 北落合</td><td class="num">136,000</td><td class="num">449,587</td><td class="num">16件</td><td class="num">106,897〜182,417</td></tr>
+<tr><td>垂水区 西脇<span class="data-ref">参考値</span></td><td class="num">134,612</td><td class="num">444,998</td><td class="num">3件</td><td class="num">118,562〜171,460</td></tr>
+<tr><td>長田区 三番町<span class="data-ref">参考値</span></td><td class="num">133,333</td><td class="num">440,770</td><td class="num">4件</td><td class="num">90,909〜266,667</td></tr>
+<tr><td>須磨区 横尾</td><td class="num">133,333</td><td class="num">440,770</td><td class="num">11件</td><td class="num">115,000〜154,286</td></tr>
+<tr><td>須磨区 高倉台</td><td class="num">131,429</td><td class="num">434,476</td><td class="num">23件</td><td class="num">82,051〜187,936</td></tr>
+<tr><td>北区 藤原台中町</td><td class="num">130,000</td><td class="num">429,752</td><td class="num">7件</td><td class="num">96,000〜133,333</td></tr>
+<tr><td>西区 枝吉</td><td class="num">130,000</td><td class="num">429,752</td><td class="num">8件</td><td class="num">100,000〜168,000</td></tr>
+<tr><td>北区 藤原台北町</td><td class="num">129,630</td><td class="num">428,529</td><td class="num">5件</td><td class="num">109,091〜148,148</td></tr>
+<tr><td>北区 北五葉</td><td class="num">129,412</td><td class="num">427,808</td><td class="num">13件</td><td class="num">89,474〜145,455</td></tr>
+<tr><td>北区 藤原台南町</td><td class="num">129,032</td><td class="num">426,552</td><td class="num">16件</td><td class="num">91,304〜151,951</td></tr>
+<tr><td>須磨区 須磨浦通</td><td class="num">127,273</td><td class="num">420,737</td><td class="num">8件</td><td class="num">80,000〜220,000</td></tr>
+<tr><td>北区 大原</td><td class="num">125,000</td><td class="num">413,223</td><td class="num">9件</td><td class="num">84,000〜142,080</td></tr>
+<tr><td>垂水区 朝谷町<span class="data-ref">参考値</span></td><td class="num">125,000</td><td class="num">413,223</td><td class="num">4件</td><td class="num">93,276〜131,541</td></tr>
+<tr><td>垂水区 本多聞</td><td class="num">125,000</td><td class="num">413,223</td><td class="num">18件</td><td class="num">108,108〜165,301</td></tr>
+<tr><td>須磨区 友が丘</td><td class="num">125,000</td><td class="num">413,223</td><td class="num">24件</td><td class="num">91,984〜177,849</td></tr>
+<tr><td>兵庫区 熊野町</td><td class="num">123,077</td><td class="num">406,866</td><td class="num">8件</td><td class="num">100,980〜301,281</td></tr>
+<tr><td>垂水区 神陵台</td><td class="num">123,077</td><td class="num">406,866</td><td class="num">28件</td><td class="num">100,000〜151,517</td></tr>
+<tr><td>長田区 駒ケ林町</td><td class="num">121,739</td><td class="num">402,443</td><td class="num">9件</td><td class="num">92,000〜148,148</td></tr>
+<tr><td>須磨区 一ノ谷町<span class="data-ref">参考値</span></td><td class="num">121,429</td><td class="num">401,418</td><td class="num">3件</td><td class="num">32,432〜183,333</td></tr>
+<tr><td>長田区 平和台町<span class="data-ref">参考値</span></td><td class="num">121,053</td><td class="num">400,175</td><td class="num">3件</td><td class="num">95,238〜293,702</td></tr>
+<tr><td>垂水区 みずき台</td><td class="num">120,000</td><td class="num">396,694</td><td class="num">8件</td><td class="num">118,182〜125,000</td></tr>
+<tr><td>北区 鹿の子台南町</td><td class="num">119,048</td><td class="num">393,547</td><td class="num">5件</td><td class="num">112,716〜120,779</td></tr>
+<tr><td>垂水区 青山台</td><td class="num">118,750</td><td class="num">392,562</td><td class="num">12件</td><td class="num">76,923〜166,181</td></tr>
+<tr><td>北区 若葉台</td><td class="num">117,950</td><td class="num">389,917</td><td class="num">9件</td><td class="num">85,714〜155,164</td></tr>
+<tr><td>長田区 名倉町<span class="data-ref">参考値</span></td><td class="num">117,928</td><td class="num">389,845</td><td class="num">3件</td><td class="num">58,974〜120,000</td></tr>
+<tr><td>垂水区 小束山本町</td><td class="num">116,667</td><td class="num">385,676</td><td class="num">5件</td><td class="num">108,120〜133,333</td></tr>
+<tr><td>垂水区 神和台</td><td class="num">115,749</td><td class="num">382,641</td><td class="num">6件</td><td class="num">60,606〜135,103</td></tr>
+<tr><td>垂水区 美山台</td><td class="num">114,219</td><td class="num">377,583</td><td class="num">12件</td><td class="num">46,939〜224,092</td></tr>
+<tr><td>垂水区 塩屋北町</td><td class="num">112,812</td><td class="num">372,932</td><td class="num">6件</td><td class="num">50,000〜113,514</td></tr>
+<tr><td>長田区 片山町</td><td class="num">112,500</td><td class="num">371,901</td><td class="num">10件</td><td class="num">58,621〜149,499</td></tr>
+<tr><td>北区 鹿の子台北町</td><td class="num">111,761</td><td class="num">369,458</td><td class="num">13件</td><td class="num">76,190〜129,032</td></tr>
+<tr><td>西区 水谷</td><td class="num">110,483</td><td class="num">365,233</td><td class="num">5件</td><td class="num">106,452〜123,150</td></tr>
+<tr><td>西区 今寺<span class="data-ref">参考値</span></td><td class="num">109,497</td><td class="num">361,974</td><td class="num">4件</td><td class="num">86,957〜110,000</td></tr>
+<tr><td>北区 桂木</td><td class="num">108,696</td><td class="num">359,326</td><td class="num">12件</td><td class="num">91,366〜140,541</td></tr>
+<tr><td>北区 西山</td><td class="num">108,571</td><td class="num">358,912</td><td class="num">8件</td><td class="num">100,000〜194,593</td></tr>
+<tr><td>垂水区 千鳥が丘</td><td class="num">108,571</td><td class="num">358,912</td><td class="num">11件</td><td class="num">45,263〜191,419</td></tr>
+<tr><td>須磨区 千守町</td><td class="num">106,759</td><td class="num">352,922</td><td class="num">8件</td><td class="num">64,444〜113,730</td></tr>
+<tr><td>兵庫区 菊水町</td><td class="num">106,000</td><td class="num">350,413</td><td class="num">13件</td><td class="num">43,880〜185,228</td></tr>
+<tr><td>北区 西大池</td><td class="num">105,738</td><td class="num">349,547</td><td class="num">21件</td><td class="num">50,000〜183,158</td></tr>
+<tr><td>垂水区 泉が丘</td><td class="num">105,556</td><td class="num">348,945</td><td class="num">18件</td><td class="num">53,333〜170,370</td></tr>
+<tr><td>垂水区 南多聞台</td><td class="num">105,263</td><td class="num">347,977</td><td class="num">14件</td><td class="num">84,452〜179,036</td></tr>
+<tr><td>西区 伊川谷町</td><td class="num">102,500</td><td class="num">338,843</td><td class="num">13件</td><td class="num">14,583〜110,000</td></tr>
+<tr><td>北区 八多町</td><td class="num">100,000</td><td class="num">330,578</td><td class="num">8件</td><td class="num">40,000〜129,032</td></tr>
+<tr><td>長田区 大谷町<span class="data-ref">参考値</span></td><td class="num">100,000</td><td class="num">330,578</td><td class="num">4件</td><td class="num">74,000〜108,758</td></tr>
+<tr><td>長田区 東尻池町</td><td class="num">100,000</td><td class="num">330,578</td><td class="num">9件</td><td class="num">64,713〜157,419</td></tr>
+<tr><td>西区 南別府</td><td class="num">97,826</td><td class="num">323,392</td><td class="num">11件</td><td class="num">73,750〜174,359</td></tr>
+<tr><td>北区 惣山町</td><td class="num">97,436</td><td class="num">322,102</td><td class="num">5件</td><td class="num">96,970〜109,677</td></tr>
+<tr><td>北区 日の峰</td><td class="num">97,297</td><td class="num">321,643</td><td class="num">5件</td><td class="num">94,373〜113,514</td></tr>
+<tr><td>長田区 房王寺町</td><td class="num">96,000</td><td class="num">317,355</td><td class="num">11件</td><td class="num">54,054〜133,333</td></tr>
+<tr><td>西区 宮下</td><td class="num">95,455</td><td class="num">315,554</td><td class="num">11件</td><td class="num">70,588〜110,345</td></tr>
+<tr><td>北区 花山中尾台</td><td class="num">95,238</td><td class="num">314,836</td><td class="num">8件</td><td class="num">86,364〜142,158</td></tr>
+<tr><td>垂水区 桃山台</td><td class="num">95,238</td><td class="num">314,836</td><td class="num">14件</td><td class="num">81,081〜108,108</td></tr>
+<tr><td>長田区 五番町</td><td class="num">95,221</td><td class="num">314,780</td><td class="num">5件</td><td class="num">55,556〜100,000</td></tr>
+<tr><td>垂水区 つつじが丘</td><td class="num">94,737</td><td class="num">313,180</td><td class="num">13件</td><td class="num">72,222〜117,949</td></tr>
+<tr><td>垂水区 塩屋町</td><td class="num">92,308</td><td class="num">305,150</td><td class="num">30件</td><td class="num">38,667〜184,615</td></tr>
+<tr><td>北区 菖蒲が丘<span class="data-ref">参考値</span></td><td class="num">91,892</td><td class="num">303,775</td><td class="num">3件</td><td class="num">51,350〜140,089</td></tr>
+<tr><td>須磨区 菅の台</td><td class="num">91,892</td><td class="num">303,775</td><td class="num">14件</td><td class="num">73,684〜197,782</td></tr>
+<tr><td>垂水区 舞子坂</td><td class="num">91,667</td><td class="num">303,031</td><td class="num">15件</td><td class="num">26,250〜178,540</td></tr>
+<tr><td>北区 小倉台</td><td class="num">90,476</td><td class="num">299,094</td><td class="num">20件</td><td class="num">77,778〜109,677</td></tr>
+<tr><td>須磨区 東白川台</td><td class="num">90,323</td><td class="num">298,588</td><td class="num">10件</td><td class="num">80,000〜133,333</td></tr>
+<tr><td>垂水区 福田</td><td class="num">88,889</td><td class="num">293,848</td><td class="num">21件</td><td class="num">51,111〜148,148</td></tr>
+<tr><td>垂水区 多聞台</td><td class="num">88,000</td><td class="num">290,909</td><td class="num">12件</td><td class="num">80,000〜125,455</td></tr>
+<tr><td>西区 持子</td><td class="num">86,957</td><td class="num">287,461</td><td class="num">7件</td><td class="num">60,000〜114,286</td></tr>
+<tr><td>西区 長畑町</td><td class="num">86,957</td><td class="num">287,461</td><td class="num">5件</td><td class="num">61,905〜95,164</td></tr>
+<tr><td>北区 杉尾台<span class="data-ref">参考値</span></td><td class="num">84,285</td><td class="num">278,628</td><td class="num">3件</td><td class="num">72,424〜96,506</td></tr>
+<tr><td>長田区 高取山町<span class="data-ref">参考値</span></td><td class="num">83,871</td><td class="num">277,259</td><td class="num">4件</td><td class="num">34,286〜83,871</td></tr>
+<tr><td>兵庫区 氷室町</td><td class="num">83,333</td><td class="num">275,481</td><td class="num">8件</td><td class="num">37,500〜178,697</td></tr>
+<tr><td>北区 有馬町</td><td class="num">83,333</td><td class="num">275,481</td><td class="num">8件</td><td class="num">64,706〜120,482</td></tr>
+<tr><td>須磨区 高尾台</td><td class="num">83,067</td><td class="num">274,602</td><td class="num">7件</td><td class="num">65,000〜88,387</td></tr>
+<tr><td>長田区 六番町<span class="data-ref">参考値</span></td><td class="num">82,857</td><td class="num">273,907</td><td class="num">3件</td><td class="num">55,172〜237,867</td></tr>
+<tr><td>長田区 苅藻島町<span class="data-ref">参考値</span></td><td class="num">82,143</td><td class="num">271,547</td><td class="num">4件</td><td class="num">64,384〜208,333</td></tr>
+<tr><td>須磨区 白川台</td><td class="num">81,818</td><td class="num">270,473</td><td class="num">23件</td><td class="num">70,000〜104,406</td></tr>
+<tr><td>北区 鈴蘭台南町</td><td class="num">81,538</td><td class="num">269,547</td><td class="num">31件</td><td class="num">47,500〜133,419</td></tr>
+<tr><td>北区 上津台</td><td class="num">81,441</td><td class="num">269,226</td><td class="num">8件</td><td class="num">70,217〜123,390</td></tr>
+<tr><td>須磨区 車</td><td class="num">81,395</td><td class="num">269,074</td><td class="num">7件</td><td class="num">43,617〜153,846</td></tr>
+<tr><td>垂水区 名谷町</td><td class="num">80,925</td><td class="num">267,521</td><td class="num">10件</td><td class="num">34,545〜159,186</td></tr>
+<tr><td>北区 中里町<span class="data-ref">参考値</span></td><td class="num">80,213</td><td class="num">265,167</td><td class="num">3件</td><td class="num">77,778〜105,158</td></tr>
+<tr><td>兵庫区 笠松通</td><td class="num">80,000</td><td class="num">264,463</td><td class="num">5件</td><td class="num">64,516〜232,558</td></tr>
+<tr><td>西区 天が岡</td><td class="num">80,000</td><td class="num">264,463</td><td class="num">7件</td><td class="num">50,000〜103,671</td></tr>
+<tr><td>北区 星和台</td><td class="num">79,412</td><td class="num">262,519</td><td class="num">8件</td><td class="num">66,667〜105,000</td></tr>
+<tr><td>西区 竜が岡</td><td class="num">78,947</td><td class="num">260,982</td><td class="num">9件</td><td class="num">69,231〜100,000</td></tr>
+<tr><td>兵庫区 千鳥町</td><td class="num">78,125</td><td class="num">258,264</td><td class="num">11件</td><td class="num">26,316〜130,769</td></tr>
+<tr><td>北区 ひよどり台</td><td class="num">77,778</td><td class="num">257,117</td><td class="num">15件</td><td class="num">54,839〜109,805</td></tr>
+<tr><td>西区 桜が丘中町</td><td class="num">77,778</td><td class="num">257,117</td><td class="num">6件</td><td class="num">50,000〜92,308</td></tr>
+<tr><td>垂水区 乙木<span class="data-ref">参考値</span></td><td class="num">76,923</td><td class="num">254,291</td><td class="num">3件</td><td class="num">33,333〜219,139</td></tr>
+<tr><td>北区 筑紫が丘</td><td class="num">76,471</td><td class="num">252,797</td><td class="num">21件</td><td class="num">68,571〜97,983</td></tr>
+<tr><td>長田区 長田天神町</td><td class="num">76,471</td><td class="num">252,797</td><td class="num">13件</td><td class="num">34,737〜109,356</td></tr>
+<tr><td>須磨区 緑が丘</td><td class="num">76,471</td><td class="num">252,797</td><td class="num">11件</td><td class="num">31,905〜103,768</td></tr>
+<tr><td>兵庫区 石井町</td><td class="num">75,070</td><td class="num">248,165</td><td class="num">5件</td><td class="num">60,000〜91,579</td></tr>
+<tr><td>北区 松が枝町</td><td class="num">74,573</td><td class="num">246,522</td><td class="num">10件</td><td class="num">71,429〜108,571</td></tr>
+<tr><td>北区 山田町小部</td><td class="num">73,783</td><td class="num">243,911</td><td class="num">5件</td><td class="num">63,000〜100,000</td></tr>
+<tr><td>北区 甲栄台</td><td class="num">72,222</td><td class="num">238,750</td><td class="num">8件</td><td class="num">50,000〜169,752</td></tr>
+<tr><td>北区 東大池</td><td class="num">72,213</td><td class="num">238,721</td><td class="num">21件</td><td class="num">38,462〜100,443</td></tr>
+<tr><td>北区 南五葉</td><td class="num">71,429</td><td class="num">236,129</td><td class="num">13件</td><td class="num">51,262〜150,183</td></tr>
+<tr><td>北区 鈴蘭台西町</td><td class="num">71,429</td><td class="num">236,129</td><td class="num">8件</td><td class="num">21,739〜74,000</td></tr>
+<tr><td>垂水区 星が丘</td><td class="num">71,429</td><td class="num">236,129</td><td class="num">11件</td><td class="num">50,000〜111,111</td></tr>
+<tr><td>長田区 明泉寺町</td><td class="num">71,429</td><td class="num">236,129</td><td class="num">6件</td><td class="num">33,333〜153,846</td></tr>
+<tr><td>北区 有野中町<span class="data-ref">参考値</span></td><td class="num">70,968</td><td class="num">234,605</td><td class="num">3件</td><td class="num">61,111〜78,723</td></tr>
+<tr><td>長田区 萩乃町</td><td class="num">68,571</td><td class="num">226,681</td><td class="num">5件</td><td class="num">57,143〜70,000</td></tr>
+<tr><td>北区 京地</td><td class="num">68,421</td><td class="num">226,185</td><td class="num">6件</td><td class="num">64,865〜86,486</td></tr>
+<tr><td>北区 鳴子</td><td class="num">68,421</td><td class="num">226,185</td><td class="num">9件</td><td class="num">64,000〜92,308</td></tr>
+<tr><td>北区 緑町</td><td class="num">68,182</td><td class="num">225,395</td><td class="num">8件</td><td class="num">30,435〜79,487</td></tr>
+<tr><td>北区 有野台</td><td class="num">66,667</td><td class="num">220,387</td><td class="num">9件</td><td class="num">56,522〜85,714</td></tr>
+<tr><td>垂水区 山手</td><td class="num">66,667</td><td class="num">220,387</td><td class="num">16件</td><td class="num">27,500〜82,222</td></tr>
+<tr><td>須磨区 神撫町<span class="data-ref">参考値</span></td><td class="num">66,667</td><td class="num">220,387</td><td class="num">3件</td><td class="num">42,857〜311,419</td></tr>
+<tr><td>須磨区 若草町</td><td class="num">66,667</td><td class="num">220,387</td><td class="num">14件</td><td class="num">50,286〜87,827</td></tr>
+<tr><td>垂水区 潮見が丘<span class="data-ref">参考値</span></td><td class="num">66,000</td><td class="num">218,182</td><td class="num">3件</td><td class="num">60,000〜77,419</td></tr>
+<tr><td>長田区 滝谷町</td><td class="num">65,517</td><td class="num">216,585</td><td class="num">5件</td><td class="num">48,213〜109,091</td></tr>
+<tr><td>北区 泉台</td><td class="num">65,000</td><td class="num">214,876</td><td class="num">22件</td><td class="num">46,667〜80,000</td></tr>
+<tr><td>灘区 篠原台<span class="data-ref">参考値</span></td><td class="num">65,000</td><td class="num">214,876</td><td class="num">3件</td><td class="num">50,000〜80,000</td></tr>
+<tr><td>北区 鈴蘭台北町</td><td class="num">63,158</td><td class="num">208,787</td><td class="num">26件</td><td class="num">38,095〜151,419</td></tr>
+<tr><td>西区 月が丘</td><td class="num">62,069</td><td class="num">205,187</td><td class="num">8件</td><td class="num">50,529〜84,211</td></tr>
+<tr><td>垂水区 王居殿</td><td class="num">62,000</td><td class="num">204,959</td><td class="num">10件</td><td class="num">53,659〜139,217</td></tr>
+<tr><td>北区 広陵町</td><td class="num">60,741</td><td class="num">200,797</td><td class="num">21件</td><td class="num">41,176〜75,676</td></tr>
+<tr><td>西区 桜が丘東町</td><td class="num">60,000</td><td class="num">198,347</td><td class="num">17件</td><td class="num">50,000〜103,846</td></tr>
+<tr><td>長田区 重池町<span class="data-ref">参考値</span></td><td class="num">57,500</td><td class="num">190,083</td><td class="num">4件</td><td class="num">7,692〜96,250</td></tr>
+<tr><td>西区 桜が丘西町</td><td class="num">56,000</td><td class="num">185,124</td><td class="num">10件</td><td class="num">32,000〜67,857</td></tr>
+<tr><td>須磨区 妙法寺</td><td class="num">56,000</td><td class="num">185,124</td><td class="num">24件</td><td class="num">25,000〜123,077</td></tr>
+<tr><td>垂水区 東垂水</td><td class="num">55,556</td><td class="num">183,656</td><td class="num">15件</td><td class="num">38,571〜101,118</td></tr>
+<tr><td>北区 山田町原野<span class="data-ref">参考値</span></td><td class="num">55,385</td><td class="num">183,091</td><td class="num">3件</td><td class="num">14,872〜72,036</td></tr>
+<tr><td>北区 青葉台</td><td class="num">52,381</td><td class="num">173,160</td><td class="num">7件</td><td class="num">48,000〜54,545</td></tr>
+<tr><td>西区 秋葉台</td><td class="num">52,381</td><td class="num">173,160</td><td class="num">18件</td><td class="num">40,000〜76,190</td></tr>
+<tr><td>北区 柏尾台</td><td class="num">51,064</td><td class="num">168,807</td><td class="num">8件</td><td class="num">48,936〜55,385</td></tr>
+<tr><td>灘区 六甲山町<span class="data-ref">参考値</span></td><td class="num">50,769</td><td class="num">167,831</td><td class="num">4件</td><td class="num">15,789〜50,769</td></tr>
+<tr><td>北区 山田町上谷上<span class="data-ref">参考値</span></td><td class="num">50,000</td><td class="num">165,289</td><td class="num">3件</td><td class="num">36,364〜71,795</td></tr>
+<tr><td>北区 東有野台</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">15件</td><td class="num">36,538〜77,572</td></tr>
+<tr><td>長田区 丸山町</td><td class="num">49,231</td><td class="num">162,747</td><td class="num">6件</td><td class="num">25,000〜52,174</td></tr>
+<tr><td>垂水区 下畑町</td><td class="num">48,193</td><td class="num">159,316</td><td class="num">7件</td><td class="num">17,692〜72,213</td></tr>
+<tr><td>長田区 西丸山町</td><td class="num">47,826</td><td class="num">158,102</td><td class="num">6件</td><td class="num">21,786〜62,222</td></tr>
+<tr><td>北区 鈴蘭台東町</td><td class="num">47,619</td><td class="num">157,418</td><td class="num">29件</td><td class="num">33,750〜100,000</td></tr>
+<tr><td>西区 玉津町</td><td class="num">45,455</td><td class="num">150,264</td><td class="num">20件</td><td class="num">12,000〜131,034</td></tr>
+<tr><td>西区 福吉台</td><td class="num">45,455</td><td class="num">150,264</td><td class="num">7件</td><td class="num">19,231〜76,923</td></tr>
+<tr><td>須磨区 離宮前町</td><td class="num">45,455</td><td class="num">150,264</td><td class="num">6件</td><td class="num">20,634〜299,715</td></tr>
+<tr><td>長田区 西山町</td><td class="num">45,333</td><td class="num">149,861</td><td class="num">16件</td><td class="num">18,462〜126,667</td></tr>
+<tr><td>北区 唐櫃台</td><td class="num">44,444</td><td class="num">146,922</td><td class="num">16件</td><td class="num">36,842〜60,000</td></tr>
+<tr><td>長田区 花山町</td><td class="num">43,591</td><td class="num">144,102</td><td class="num">6件</td><td class="num">25,000〜51,429</td></tr>
+<tr><td>長田区 上池田</td><td class="num">41,667</td><td class="num">137,742</td><td class="num">9件</td><td class="num">14,545〜113,333</td></tr>
+<tr><td>垂水区 塩屋台</td><td class="num">41,481</td><td class="num">137,127</td><td class="num">12件</td><td class="num">29,412〜52,590</td></tr>
+<tr><td>灘区 箕岡通<span class="data-ref">参考値</span></td><td class="num">41,176</td><td class="num">136,119</td><td class="num">4件</td><td class="num">17,647〜271,429</td></tr>
+<tr><td>北区 君影町</td><td class="num">40,625</td><td class="num">134,298</td><td class="num">13件</td><td class="num">28,889〜52,381</td></tr>
+<tr><td>西区 北山台</td><td class="num">39,091</td><td class="num">129,226</td><td class="num">6件</td><td class="num">32,432〜55,000</td></tr>
+<tr><td>西区 櫨谷町<span class="data-ref">参考値</span></td><td class="num">38,696</td><td class="num">127,921</td><td class="num">4件</td><td class="num">16,400〜38,696</td></tr>
+<tr><td>長田区 大丸町</td><td class="num">38,095</td><td class="num">125,934</td><td class="num">5件</td><td class="num">31,111〜104,444</td></tr>
+<tr><td>北区 幸陽町</td><td class="num">37,500</td><td class="num">123,967</td><td class="num">11件</td><td class="num">28,000〜64,516</td></tr>
+<tr><td>西区 美穂が丘</td><td class="num">34,000</td><td class="num">112,397</td><td class="num">5件</td><td class="num">21,739〜68,000</td></tr>
+<tr><td>西区 富士見が丘</td><td class="num">32,800</td><td class="num">108,430</td><td class="num">16件</td><td class="num">18,750〜36,957</td></tr>
+<tr><td>垂水区 上高丸<span class="data-ref">参考値</span></td><td class="num">32,308</td><td class="num">106,803</td><td class="num">4件</td><td class="num">18,571〜137,609</td></tr>
+<tr><td>長田区 堀切町</td><td class="num">32,000</td><td class="num">105,785</td><td class="num">5件</td><td class="num">15,455〜36,364</td></tr>
+<tr><td>中央区 諏訪山町<span class="data-ref">参考値</span></td><td class="num">31,905</td><td class="num">105,471</td><td class="num">3件</td><td class="num">11,111〜75,820</td></tr>
+<tr><td>長田区 雲雀ケ丘</td><td class="num">31,724</td><td class="num">104,873</td><td class="num">6件</td><td class="num">13,714〜38,462</td></tr>
+<tr><td>長田区 檜川町<span class="data-ref">参考値</span></td><td class="num">30,769</td><td class="num">101,716</td><td class="num">4件</td><td class="num">16,364〜38,462</td></tr>
+<tr><td>北区 花山台<span class="data-ref">参考値</span></td><td class="num">30,000</td><td class="num">99,174</td><td class="num">4件</td><td class="num">30,000〜105,882</td></tr>
+<tr><td>垂水区 千代が丘</td><td class="num">28,571</td><td class="num">94,450</td><td class="num">10件</td><td class="num">21,667〜68,750</td></tr>
+<tr><td>長田区 高東町</td><td class="num">28,571</td><td class="num">94,450</td><td class="num">8件</td><td class="num">21,212〜117,888</td></tr>
+<tr><td>長田区 鹿松町<span class="data-ref">参考値</span></td><td class="num">27,500</td><td class="num">90,909</td><td class="num">4件</td><td class="num">10,000〜37,715</td></tr>
+<tr><td>長田区 一里山町<span class="data-ref">参考値</span></td><td class="num">25,556</td><td class="num">84,483</td><td class="num">3件</td><td class="num">16,923〜32,727</td></tr>
+<tr><td>西区 押部谷町</td><td class="num">24,324</td><td class="num">80,410</td><td class="num">17件</td><td class="num">15,385〜41,667</td></tr>
+<tr><td>西区 平野町<span class="data-ref">参考値</span></td><td class="num">20,833</td><td class="num">68,869</td><td class="num">4件</td><td class="num">15,000〜27,027</td></tr>
+<tr><td>西区 神出町</td><td class="num">20,000</td><td class="num">66,116</td><td class="num">11件</td><td class="num">4,286〜33,333</td></tr>
+<tr><td>長田区 宮丘町<span class="data-ref">参考値</span></td><td class="num">19,048</td><td class="num">62,969</td><td class="num">4件</td><td class="num">17,928〜51,613</td></tr>
+<tr><td>長田区 池田上町<span class="data-ref">参考値</span></td><td class="num">18,555</td><td class="num">61,339</td><td class="num">3件</td><td class="num">14,286〜274,203</td></tr>
+<tr><td>北区 有野町</td><td class="num">17,250</td><td class="num">57,025</td><td class="num">9件</td><td class="num">2,781〜56,818</td></tr>
+<tr><td>須磨区 多井畑</td><td class="num">17,219</td><td class="num">56,922</td><td class="num">5件</td><td class="num">3,846〜23,077</td></tr>
+<tr><td>兵庫区 里山町<span class="data-ref">参考値</span></td><td class="num">15,789</td><td class="num">52,195</td><td class="num">3件</td><td class="num">1,333〜50,000</td></tr>
+<tr><td>北区 淡河町</td><td class="num">14,545</td><td class="num">48,083</td><td class="num">5件</td><td class="num">11,519〜31,515</td></tr>
+<tr><td>北区 山田町下谷上</td><td class="num">14,211</td><td class="num">46,979</td><td class="num">9件</td><td class="num">7,895〜22,500</td></tr>
+<tr><td>西区 岩岡町</td><td class="num">13,134</td><td class="num">43,418</td><td class="num">16件</td><td class="num">9,091〜46,667</td></tr>
+<tr><td>西区 高雄台</td><td class="num">9,677</td><td class="num">31,990</td><td class="num">7件</td><td class="num">5,556〜22,727</td></tr>
+<tr><td>長田区 大日丘町<span class="data-ref">参考値</span></td><td class="num">6,667</td><td class="num">22,040</td><td class="num">4件</td><td class="num">4,694〜114,286</td></tr>
+<tr><td>長田区 東丸山町<span class="data-ref">参考値</span></td><td class="num">5,000</td><td class="num">16,529</td><td class="num">3件</td><td class="num">4,828〜54,118</td></tr>
+<tr><td>北区 道場町</td><td class="num">3,704</td><td class="num">12,245</td><td class="num">13件</td><td class="num">2,424〜6,250</td></tr>
+</tbody></table></div>
+<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。全市町の一覧は<a href="/data/">地区別 坪単価・相場データ</a>をご覧ください。</p>
+<h2 class="cms-h2">他の市町の地区別データ</h2>
+<div class="cms-chips"><a class="cms-chip" href="/data/kawanishi/">川西市<small>52地区</small></a><a class="cms-chip" href="/data/inagawa/">猪名川町<small>11地区</small></a><a class="cms-chip" href="/data/takarazuka/">宝塚市<small>82地区</small></a><a class="cms-chip" href="/data/itami/">伊丹市<small>60地区</small></a><a class="cms-chip" href="/data/amagasaki/">尼崎市<small>93地区</small></a><a class="cms-chip" href="/data/osaka/">大阪市<small>438地区</small></a><a class="cms-chip" href="/data/nishinomiya/">西宮市<small>167地区</small></a><a class="cms-chip" href="/data/neyagawa/">寝屋川市<small>103地区</small></a><a class="cms-chip" href="/data/kyoto/">京都市<small>689地区</small></a></div>
+<h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener">国土交通省「不動産情報ライブラリ」</a>）</dd><dt>集計時点</dt><dd>2026年11月30日時点の公表データをもとに集計</dd><dt>中央値</dt><dd>地区内の取引価格（㎡単価）を安い順に並べたときの真ん中の値です</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>
+<p style="font-size:15px;line-height:1.95;max-width:760px">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="/form/">無料AI査定</a>や現地確認のうえでご案内しています。</p>
+<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">神戸市のご自宅の価格を知りたい方へ</p><p style="font-size:14.5px;line-height:1.8;margin:0 0 8px">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p><a href="/form/">無料AI査定をする</a><a href="/area/kobe/" class="alt">神戸市のエリアページを見る</a></div>
+</div>
+</main>
+<!-- Float Button Container -->
+    <div class="float-btn-container">
+        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="float-btn float-btn-line" data-track="float-line" title="LINEで相談">LINE<br>相談</a>
+        <a href="/form/" class="float-btn float-btn-inquiry" data-track="float-inquiry" title="無料査定">無料<br>査定</a>
+    </div>
+    
+    <!-- Footer -->
+    <footer style="background:#0f2456;color:rgba(255,255,255,.55);padding:32px 5% 20px;font-size:13.5px;line-height:1.9;text-align:center">
+  <div style="max-width:900px;margin:0 auto">
+    <p style="margin-bottom:12px"><span style="display:inline-block;background:#fff;border-radius:10px;padding:10px 18px;line-height:0"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" style="display:block"></picture></span></p>
+    <p style="margin-bottom:6px">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
+    <p style="margin-bottom:6px">宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
+    <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
+    <p style="margin-bottom:6px">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489" style="color:inherit">090-8161-6489</a></p>
+    <p style="margin-bottom:6px">当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
+    <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a></p>
+    <p style="margin-bottom:10px"><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">公式Instagram（@agentyell）</a></p>
+    <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a></p>
+    <p style="color:rgba(255,255,255,.62);font-size:13px">&copy; 2026 合同会社エージェントエール. All rights reserved.</p>
+  </div>
+</footer>
+<nav class="m-cta" aria-label="スマホ用クイック連絡">
+  <a href="tel:0727028043"><span class="ic" aria-hidden="true">📞</span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span>LINE相談</a>
+  <a href="/form/" class="primary"><span class="ic" aria-hidden="true">🏠</span>AI査定</a>
+</nav>
+<script>
+        // Float Button: Show/Hide on Scroll
+        window.addEventListener('scroll', () => {
+            const container = document.querySelector('.float-btn-container');
+            if (window.scrollY >= 400) {
+                document.body.classList.add('scroll-down');
+            } else {
+                document.body.classList.remove('scroll-down');
+            }
+        });
+    </script>
+</body>
+</html>

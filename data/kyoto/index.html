@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <script async src="https://www.clarity.ms/tag/x9e7w60u34"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #1C3B8C;
+            --navy-d: #0F2660;
+            --navy-deep: #071d4d;
+            --pink: #E84080;
+            --pink-l: #F0558A;
+            --cream: #F8F5F0;
+            --gray-light: #F0EEE8;
+            --gray-text: #5a5a6a;
+            --gray-disabled: #D0D0D0;
+            --text-dark: #1a1a2e;
+            --border-gray: #E0DDD5;
+            --serif: 'Noto Serif JP', serif;
+            --sans: 'Noto Sans JP', sans-serif;
+            --disp: 'DM Serif Display', serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--sans);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+        
+        /* Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-gray);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        
+        .header-contact {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .header-tel {
+            font-size:15.5px;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            font-size:13.5px;
+        }
+        
+        .lang-switcher a {
+            color: var(--gray-text);
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+        
+        .lang-switcher a:hover {
+            background-color: var(--gray-light);
+            color: var(--navy);
+        }
+        
+        nav {
+            display: flex;
+            gap: 24px;
+            margin-left: 40px;
+        }
+        
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size:15.5px;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--pink);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        
+        h1 {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy-d);
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--gray-text);
+            margin-bottom: 32px;
+        }
+        
+        /* Notice Banner */
+        .notice-banner {
+            background-color: var(--cream);
+            border: 1px solid #E0C6B0;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        
+        .notice-banner p {
+            font-size: 15px;
+            color: var(--navy);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Property Cards Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .property-card {
+            background-color: var(--gray-light);
+            border: 2px solid var(--gray-disabled);
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--gray-light) 0%, #E8E8E8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-disabled);
+            font-size:15.5px;
+            font-weight: 500;
+        }
+        
+        .property-details {
+            padding: 20px;
+        }
+        
+        .property-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        
+        .property-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size:14.5px;
+            color: var(--gray-text);
+            margin-bottom: 16px;
+        }
+        
+        .property-specs span {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .property-cta {
+            display: block;
+            text-align: center;
+            background-color: var(--gray-disabled);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size:14.5px;
+            font-weight: 600;
+            cursor: not-allowed;
+        }
+        
+        /* CTA Section: LINE Update */
+        .cta-line-section {
+            background: linear-gradient(135deg, var(--navy) 0%, #142850 100%);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+        
+        .cta-line-section h2 {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .cta-line-section p {
+            font-size: 15px;
+            margin-bottom: 24px;
+            opacity: 0.95;
+        }
+        
+        .cta-line-button {
+            display: inline-block;
+            background-color: #00B900;
+            color: #ffffff;
+            padding: 14px 36px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-line-button:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        /* Buyer Page Link Section */
+        .buyer-section {
+            background-color: var(--gray-light);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .buyer-section h2 {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-d);
+            margin-bottom: 12px;
+        }
+        
+        .buyer-section p {
+            font-size: 15px;
+            color: var(--gray-text);
+            margin-bottom: 24px;
+        }
+        
+        .buyer-button {
+            display: inline-block;
+            background-color: var(--pink);
+            color: #ffffff;
+            padding: 12px 32px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size:15.5px;
+            transition: all 0.3s;
+        }
+        
+        .buyer-button:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Float Button */
+        .float-btn-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 999;
+        }
+        
+        body.scroll-down .float-btn-container {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size:13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .float-btn-line {
+            background-color: #00B900;
+        }
+        
+        .float-btn-line:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        .float-btn-inquiry {
+            background-color: var(--pink);
+        }
+        
+        .float-btn-inquiry:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border-gray);
+            margin-top: 60px;
+        }
+        
+        footer p {
+            font-size:13.5px;
+            margin-bottom: 8px;
+        }
+        
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        
+        footer a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Data Attributes */
+        [data-section] {
+            /* For analytics tracking */
+        }
+        
+        [data-track] {
+            /* For analytics tracking */
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 12px 16px;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .header-contact {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            main {
+                padding: 24px 16px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size:15.5px;
+            }
+            
+            .notice-banner {
+                padding: 16px 12px;
+            }
+            
+            .notice-banner p {
+                font-size:15.5px;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .cta-line-section {
+                padding: 24px 16px;
+            }
+            
+            .cta-line-section h2 {
+                font-size: 18px;
+            }
+            
+            .cta-line-section p {
+                font-size:14.5px;
+            }
+            
+            .buyer-section {
+                padding: 24px 16px;
+            }
+            
+            .float-btn-container {
+                bottom: 16px;
+                right: 16px;
+            }
+            
+            .float-btn {
+                width: 45px;
+                height: 45px;
+                font-size:12.5px;
+            }
+        }
+    
+/* Breadcrumb (added 2026-12-05) */
+.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size:13.5px; color: var(--muted, #717171); }
+.breadcrumb-inner { max-width: 1080px; margin: 0 auto; }
+.breadcrumb a { color: inherit; text-decoration: underline; }
+
+.photo-band{max-width:1080px;margin:0 auto;padding:30px 5% 4px}
+.photo-band img{width:100%;height:320px;object-fit:cover;border-radius:14px;display:block}
+.photo-cap{font-size:12.5px;color:#666;margin:6px 2px 0;text-align:right}
+@media(max-width:800px){.photo-band img{height:210px}}
+
+.logo,.hlogo{display:inline-flex;align-items:center;gap:10px}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
+.logo-mark{width:36px;height:36px;border-radius:8px;display:block;flex:none}
+</style>
+    
+    <!-- JSON-LD: BreadcrumbList -->
+    
+    
+    <!-- JSON-LD: ItemList (Empty) -->
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1JHXRYR3V4');
+</script>
+<!-- Meta Pixel（__META_PIXEL_ID__ を実IDに差し替えるまで無効：数字IDのときだけ読み込む） -->
+<script>
+  window.__META_PIXEL_ID__ = '1350679777120300';
+  if (/^\d{10,}$/.test(window.__META_PIXEL_ID__)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.__META_PIXEL_ID__);
+    fbq('track', 'PageView');
+  }
+</script>
+<link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/impact.css">
+<link rel="stylesheet" href="/assets/megamenu.css">
+<script src="/assets/megamenu.js" defer></script>
+<script src="/assets/track.js" defer></script>
+
+<title>京都市の地区別 坪単価・相場データ（全689地区）｜AGEnt-YeLL エージェントエール</title>
+<meta name="description" content="京都市の全689地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引3,935件を集計しました（2026年11月30日時点）。">
+<link rel="canonical" href="https://agentyell.jp/data/kyoto/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentyell.jp/data/kyoto/">
+<meta property="og:title" content="京都市の地区別 坪単価・相場データ（全689地区）｜AGEnt-YeLL エージェントエール">
+<meta property="og:description" content="京都市の全689地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引3,935件を集計しました（2026年11月30日時点）。">
+<meta property="og:image" content="https://agentyell.jp/assets/og.png">
+<meta property="og:site_name" content="AGEnt-YeLL エージェントエール">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="京都市の地区別 坪単価・相場データ（全689地区）｜AGEnt-YeLL エージェントエール">
+<meta name="twitter:description" content="京都市の全689地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引3,935件を集計しました（2026年11月30日時点）。">
+<meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
+<link rel="stylesheet" href="/assets/cms.css">
+<style>
+.data-table-wrap{overflow-x:auto;margin:16px 0 8px}
+.data-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+.data-table th,.data-table td{border:1px solid #E0DDD5;padding:7px 10px;text-align:left;vertical-align:top}
+.data-table th{background:#F8F5F0;white-space:nowrap}
+.data-table td.num,.data-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-ref{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid #E84080;color:#E84080;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.data-city-lead{font-size:15px;line-height:1.9;color:#333;margin:4px 0 4px}
+.data-note{font-size:13.5px;color:#5a5a6a;line-height:1.8;margin:8px 0 24px}
+.data-sec{margin:0 0 8px}
+.data-sold{display:inline-block;margin-left:6px;padding:1px 7px;background:#1C3B8C;color:#fff;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"京都市","item":"https://agentyell.jp/data/kyoto/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"京都市の地区別 坪単価・相場データ（全689地区）","description":"京都市の全689地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引3,935件を集計しました（2026年11月30日時点）。","url":"https://agentyell.jp/data/kyoto/","dateModified":"2026-11-30","creator":{"@type":"Organization","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":"https://www.reinfolib.mlit.go.jp/"}</script>
+</head>
+<body>
+<header>
+        <a href="/" class="logo"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" class="logo-img" width="1000" height="287"></picture></a>
+        <nav>
+            <a href="/">トップ</a>
+            <a href="/area/">対応エリア</a>
+            <a href="/buyer/">買いたい方</a>
+            <a href="/blog/">コラム</a>
+            <a href="/about/">会社概要</a>
+        </nav>
+    <nav class="mm-nav" aria-label="サイトメニュー">
+      <div class="mm-group" data-mm="sell">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">売る・相談する<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/form/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="mm-tx"><span class="mm-ti">AI査定</span><span class="mm-de">実取引データから概算価格を無料で算出</span></span></a>
+          <a class="mm-item" href="/akiya/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span><span class="mm-tx"><span class="mm-ti">空き家・相続の売却</span><span class="mm-de">売りにくい空き家・相続物件こそご相談を</span></span></a>
+          <a class="mm-item" href="/tools/tax-check/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h12V21l-2-1.4-2 1.4-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9.2 8h5.6M9.2 12h5.6"/></svg></span><span class="mm-tx"><span class="mm-ti">固定資産税チェッカー</span><span class="mm-de">空き家の税負担リスクをかんたん診断</span></span></a>
+          <a class="mm-item" href="/voice/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16V16H9.5L4 19.8z"/><path d="M7.8 8.8h8.4M7.8 12h5"/></svg></span><span class="mm-tx"><span class="mm-ti">お客様の声</span><span class="mm-de">成約者・相談者のありのままの感想</span></span></a>
+          <a class="mm-item" href="/results/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.3 14.6l2 2 3.6-3.8"/></svg></span><span class="mm-tx"><span class="mm-ti">成約実績</span><span class="mm-de">これまでに成約した物件の一覧です</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="market">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">相場を知る<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel mm-panel-wide">
+          <a class="mm-item" href="/area/#ranking"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-5.5M11 20.5V7M16 20.5v-8.5"/></svg></span><span class="mm-tx"><span class="mm-ti">坪単価ランキング</span><span class="mm-de">10エリア・地区別の最新相場ランキング</span></span></a>
+          <div class="mm-sec">エリア別の相場を見る</div>
+          <div class="mm-cities"><a href="/area/kawanishi/">川西市</a><a href="/area/inagawa/">猪名川町</a><a href="/area/takarazuka/">宝塚市</a><a href="/area/itami/">伊丹市</a><a href="/area/amagasaki/">尼崎市</a><a href="/area/kobe/">神戸市</a><a href="/area/osaka/">大阪市</a><a href="/area/nishinomiya/">西宮市</a><a href="/area/neyagawa/">寝屋川市</a><a href="/area/kyoto/">京都市</a></div>
+          <a class="mm-more" href="/area/">対応エリア一覧を見る →</a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="buy">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">買う<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/buyer/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M15.8 15.8L21 21"/></svg></span><span class="mm-tx"><span class="mm-ti">買いたい方へ</span><span class="mm-de">物件探しの支援と購入のご相談</span></span></a>
+          <a class="mm-item" href="/sell/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.5"/></svg></span><span class="mm-tx"><span class="mm-ti">売物件一覧</span><span class="mm-de">現在販売中・買取中の物件一覧</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="know">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">知る・会社<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/blog/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5c1.5-.7 3.8-.7 6 1 2.2-1.7 4.5-1.7 6-1v13.7c-1.5-.7-3.8-.7-6 1-2.2-1.7-4.5-1.7-6-1z"/><path d="M12 4.5v13.7"/></svg></span><span class="mm-tx"><span class="mm-ti">コラム</span><span class="mm-de">売却・相続・空き家の基礎知識を解説</span></span></a>
+          <a class="mm-item" href="/about/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2"/><path d="M10.5 21v-3.5h3V21"/></svg></span><span class="mm-tx"><span class="mm-ti">会社概要</span><span class="mm-de">会社情報・所在地・代表者について</span></span></a>
+          <a class="mm-item" href="/for-agent/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.2A2.2 2.2 0 0 1 11.2 4h1.6A2.2 2.2 0 0 1 15 6.2V8"/><path d="M3 13h18"/></svg></span><span class="mm-tx"><span class="mm-ti">業者の方へ</span><span class="mm-de">不動産会社・士業の方との連携窓口</span></span></a>
+        </div>
+      </div>
+    </nav>
+        <div class="header-contact">
+            <a href="tel:0727028043" class="header-tel">072-702-8043</a>
+        </div>
+    </header>
+<main>
+<div class="cms-wrap">
+<p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ 京都市</p>
+<h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">京都市の地区別 坪単価・相場データ（全689地区）</h1>
+<p class="data-summary">京都市の地区別相場データです。全689地区・取引3,935件を集計しました（2026年11月30日時点）。中央値が最も高いのは中京区 立誠学区（坪単価 871万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとにした公表データの集計です。</p>
+<p style="font-size:15.5px;line-height:1.95;max-width:760px">京都市の全689地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。京都市での売却の進め方は<a href="/area/kyoto/">京都市のエリアページ</a>、ご自宅の個別の価格は<a href="/form/">無料AI査定</a>でご確認いただけます。</p>
+<div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
+<div class="rs-stat"><div class="rs-stat-num">689<small>地区</small></div><div class="rs-stat-label">対象地区数</div></div>
+<div class="rs-stat"><div class="rs-stat-num">3,935<small>件</small></div><div class="rs-stat-label">集計した取引件数</div></div>
+<div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">7,576〜2,634,809</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
+<div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年11月30日</div><div class="rs-stat-label">データ集計時点</div></div>
+</div>
+<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">京都市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
+<tr><td>中京区 立誠学区</td><td class="num">2,634,809</td><td class="num">8,710,112</td><td class="num">19件</td><td class="num">2,051,951〜4,658,096</td></tr>
+<tr><td>下京区 永松学区</td><td class="num">2,618,880</td><td class="num">8,657,454</td><td class="num">6件</td><td class="num">397,668〜4,162,162</td></tr>
+<tr><td>東山区 弥栄学区</td><td class="num">2,307,692</td><td class="num">7,628,734</td><td class="num">14件</td><td class="num">1,176,471〜2,785,547</td></tr>
+<tr><td>中京区 初音学区</td><td class="num">2,095,238</td><td class="num">6,926,406</td><td class="num">5件</td><td class="num">1,157,895〜2,143,545</td></tr>
+<tr><td>中京区 日彰学区<span class="data-ref">参考値</span></td><td class="num">2,080,000</td><td class="num">6,876,033</td><td class="num">4件</td><td class="num">902,213〜3,315,232</td></tr>
+<tr><td>中京区 明倫学区</td><td class="num">1,980,089</td><td class="num">6,545,749</td><td class="num">8件</td><td class="num">1,217,391〜2,452,213</td></tr>
+<tr><td>中京区 生祥学区</td><td class="num">1,785,547</td><td class="num">5,902,634</td><td class="num">7件</td><td class="num">1,428,571〜2,166,667</td></tr>
+<tr><td>中京区 柳池学区</td><td class="num">1,750,000</td><td class="num">5,785,124</td><td class="num">11件</td><td class="num">1,476,190〜2,451,962</td></tr>
+<tr><td>中京区 龍池学区</td><td class="num">1,555,556</td><td class="num">5,142,334</td><td class="num">13件</td><td class="num">1,290,443〜2,027,770</td></tr>
+<tr><td>中京区 富有学区</td><td class="num">1,500,000</td><td class="num">4,958,678</td><td class="num">10件</td><td class="num">1,340,000〜2,000,000</td></tr>
+<tr><td>東山区 新道学区</td><td class="num">1,466,197</td><td class="num">4,846,932</td><td class="num">18件</td><td class="num">888,889〜2,021,917</td></tr>
+<tr><td>東山区 有済学区</td><td class="num">1,454,545</td><td class="num">4,808,413</td><td class="num">5件</td><td class="num">1,368,421〜2,026,316</td></tr>
+<tr><td>東山区 清水学区</td><td class="num">1,290,323</td><td class="num">4,265,530</td><td class="num">13件</td><td class="num">687,895〜1,600,000</td></tr>
+<tr><td>下京区 開智学区</td><td class="num">1,272,727</td><td class="num">4,207,362</td><td class="num">7件</td><td class="num">1,142,857〜2,413,793</td></tr>
+<tr><td>中京区 銅駝学区</td><td class="num">1,224,941</td><td class="num">4,049,392</td><td class="num">8件</td><td class="num">880,000〜3,400,000</td></tr>
+<tr><td>中京区 城巽学区</td><td class="num">1,222,222</td><td class="num">4,040,403</td><td class="num">17件</td><td class="num">929,351〜1,588,662</td></tr>
+<tr><td>下京区 豊園学区</td><td class="num">1,171,619</td><td class="num">3,873,121</td><td class="num">7件</td><td class="num">618,880〜1,725,472</td></tr>
+<tr><td>下京区 郁文学区</td><td class="num">1,066,864</td><td class="num">3,526,823</td><td class="num">8件</td><td class="num">611,111〜1,387,761</td></tr>
+<tr><td>南区 東九条上殿田町<span class="data-ref">参考値</span></td><td class="num">1,063,324</td><td class="num">3,515,121</td><td class="num">3件</td><td class="num">566,499〜1,618,880</td></tr>
+<tr><td>上京区 春日学区</td><td class="num">1,052,632</td><td class="num">3,479,775</td><td class="num">14件</td><td class="num">866,667〜1,300,000</td></tr>
+<tr><td>中京区 本能学区</td><td class="num">1,000,000</td><td class="num">3,305,785</td><td class="num">7件</td><td class="num">795,104〜1,200,000</td></tr>
+<tr><td>右京区 西院東淳和院町</td><td class="num">960,178</td><td class="num">3,174,142</td><td class="num">5件</td><td class="num">552,213〜1,266,667</td></tr>
+<tr><td>南区 東九条西岩本町<span class="data-ref">参考値</span></td><td class="num">954,362</td><td class="num">3,154,916</td><td class="num">4件</td><td class="num">666,667〜954,362</td></tr>
+<tr><td>中京区 竹間学区</td><td class="num">947,368</td><td class="num">3,131,795</td><td class="num">11件</td><td class="num">647,059〜1,647,059</td></tr>
+<tr><td>下京区 成徳学区<span class="data-ref">参考値</span></td><td class="num">928,571</td><td class="num">3,069,656</td><td class="num">4件</td><td class="num">774,459〜1,650,000</td></tr>
+<tr><td>中京区 梅屋学区</td><td class="num">900,000</td><td class="num">2,975,206</td><td class="num">13件</td><td class="num">746,154〜948,533</td></tr>
+<tr><td>下京区 稚松学区</td><td class="num">893,333</td><td class="num">2,953,167</td><td class="num">8件</td><td class="num">771,429〜2,091,128</td></tr>
+<tr><td>中京区 教業学区</td><td class="num">884,848</td><td class="num">2,925,117</td><td class="num">7件</td><td class="num">446,331〜1,052,600</td></tr>
+<tr><td>下京区 格致学区</td><td class="num">881,939</td><td class="num">2,915,501</td><td class="num">15件</td><td class="num">600,000〜1,200,000</td></tr>
+<tr><td>下京区 有隣学区</td><td class="num">872,213</td><td class="num">2,883,349</td><td class="num">15件</td><td class="num">475,000〜1,727,213</td></tr>
+<tr><td>下京区 皆山学区</td><td class="num">872,213</td><td class="num">2,883,349</td><td class="num">7件</td><td class="num">633,333〜3,482,981</td></tr>
+<tr><td>東山区 六原学区</td><td class="num">852,213</td><td class="num">2,817,233</td><td class="num">19件</td><td class="num">402,213〜998,763</td></tr>
+<tr><td>下京区 植柳学区</td><td class="num">852,163</td><td class="num">2,817,068</td><td class="num">20件</td><td class="num">750,000〜1,681,994</td></tr>
+<tr><td>下京区 修徳学区</td><td class="num">840,000</td><td class="num">2,776,859</td><td class="num">10件</td><td class="num">750,000〜864,688</td></tr>
+<tr><td>下京区 尚徳学区</td><td class="num">825,000</td><td class="num">2,727,273</td><td class="num">9件</td><td class="num">577,213〜909,091</td></tr>
+<tr><td>下京区 菊浜学区</td><td class="num">818,182</td><td class="num">2,704,734</td><td class="num">10件</td><td class="num">677,652〜1,420,356</td></tr>
+<tr><td>南区 東九条東岩本町</td><td class="num">814,815</td><td class="num">2,693,603</td><td class="num">10件</td><td class="num">451,225〜1,042,857</td></tr>
+<tr><td>中京区 乾学区</td><td class="num">800,000</td><td class="num">2,644,628</td><td class="num">10件</td><td class="num">583,333〜1,000,000</td></tr>
+<tr><td>下京区 安寧学区</td><td class="num">785,547</td><td class="num">2,596,849</td><td class="num">12件</td><td class="num">500,000〜1,217,391</td></tr>
+<tr><td>伏見区 深草キトロ町<span class="data-ref">参考値</span></td><td class="num">760,909</td><td class="num">2,515,402</td><td class="num">4件</td><td class="num">587,022〜857,143</td></tr>
+<tr><td>東山区 貞教学区</td><td class="num">752,213</td><td class="num">2,486,654</td><td class="num">5件</td><td class="num">714,286〜800,000</td></tr>
+<tr><td>中京区 壬生東高田町<span class="data-ref">参考値</span></td><td class="num">718,880</td><td class="num">2,376,463</td><td class="num">3件</td><td class="num">218,880〜741,419</td></tr>
+<tr><td>中京区 西ノ京樋ノ口町<span class="data-ref">参考値</span></td><td class="num">711,419</td><td class="num">2,351,798</td><td class="num">4件</td><td class="num">686,419〜811,037</td></tr>
+<tr><td>北区 大宮東小野堀町<span class="data-ref">参考値</span></td><td class="num">708,924</td><td class="num">2,343,550</td><td class="num">4件</td><td class="num">259,259〜725,790</td></tr>
+<tr><td>上京区 滋野学区</td><td class="num">666,667</td><td class="num">2,203,858</td><td class="num">13件</td><td class="num">569,620〜809,091</td></tr>
+<tr><td>左京区 聖護院蓮華蔵町<span class="data-ref">参考値</span></td><td class="num">666,667</td><td class="num">2,203,858</td><td class="num">3件</td><td class="num">510,443〜782,129</td></tr>
+<tr><td>下京区 醒泉学区</td><td class="num">664,000</td><td class="num">2,195,041</td><td class="num">19件</td><td class="num">456,000〜1,741,935</td></tr>
+<tr><td>左京区 下鴨上川原町<span class="data-ref">参考値</span></td><td class="num">652,213</td><td class="num">2,156,076</td><td class="num">4件</td><td class="num">352,213〜1,408,091</td></tr>
+<tr><td>左京区 下鴨本町<span class="data-ref">参考値</span></td><td class="num">650,000</td><td class="num">2,148,760</td><td class="num">3件</td><td class="num">634,615〜711,111</td></tr>
+<tr><td>中京区 聚楽廻南町<span class="data-ref">参考値</span></td><td class="num">644,444</td><td class="num">2,130,393</td><td class="num">4件</td><td class="num">292,213〜3,148,600</td></tr>
+<tr><td>左京区 下鴨北園町<span class="data-ref">参考値</span></td><td class="num">637,931</td><td class="num">2,108,863</td><td class="num">3件</td><td class="num">525,926〜694,737</td></tr>
+<tr><td>中京区 西ノ京南大炊御門町<span class="data-ref">参考値</span></td><td class="num">618,880</td><td class="num">2,045,884</td><td class="num">3件</td><td class="num">292,308〜693,390</td></tr>
+<tr><td>山科区 椥辻封シ川町<span class="data-ref">参考値</span></td><td class="num">611,419</td><td class="num">2,021,220</td><td class="num">3件</td><td class="num">171,328〜670,114</td></tr>
+<tr><td>中京区 壬生坊城町</td><td class="num">610,526</td><td class="num">2,018,268</td><td class="num">7件</td><td class="num">509,356〜986,667</td></tr>
+<tr><td>左京区 下鴨下川原町<span class="data-ref">参考値</span></td><td class="num">610,526</td><td class="num">2,018,268</td><td class="num">4件</td><td class="num">526,549〜766,667</td></tr>
+<tr><td>左京区 吉田橘町<span class="data-ref">参考値</span></td><td class="num">609,356</td><td class="num">2,014,400</td><td class="num">3件</td><td class="num">295,070〜828,571</td></tr>
+<tr><td>山科区 竹鼻堂ノ前町<span class="data-ref">参考値</span></td><td class="num">588,235</td><td class="num">1,944,578</td><td class="num">4件</td><td class="num">283,333〜1,497,013</td></tr>
+<tr><td>東山区 粟田学区</td><td class="num">577,213</td><td class="num">1,908,142</td><td class="num">10件</td><td class="num">352,213〜1,066,667</td></tr>
+<tr><td>上京区 中立学区</td><td class="num">575,000</td><td class="num">1,900,826</td><td class="num">10件</td><td class="num">242,213〜927,213</td></tr>
+<tr><td>中京区 壬生森前町<span class="data-ref">参考値</span></td><td class="num">575,000</td><td class="num">1,900,826</td><td class="num">4件</td><td class="num">457,143〜1,863,387</td></tr>
+<tr><td>左京区 東竹屋町<span class="data-ref">参考値</span></td><td class="num">574,194</td><td class="num">1,898,162</td><td class="num">4件</td><td class="num">380,000〜574,194</td></tr>
+<tr><td>中京区 西ノ京東月光町<span class="data-ref">参考値</span></td><td class="num">571,278</td><td class="num">1,888,522</td><td class="num">3件</td><td class="num">333,333〜1,907,769</td></tr>
+<tr><td>北区 上賀茂畔勝町<span class="data-ref">参考値</span></td><td class="num">570,189</td><td class="num">1,884,922</td><td class="num">3件</td><td class="num">369,863〜600,000</td></tr>
+<tr><td>左京区 下鴨梅ノ木町<span class="data-ref">参考値</span></td><td class="num">566,667</td><td class="num">1,873,279</td><td class="num">3件</td><td class="num">523,810〜641,379</td></tr>
+<tr><td>中京区 壬生御所ノ内町</td><td class="num">565,517</td><td class="num">1,869,478</td><td class="num">5件</td><td class="num">258,096〜669,752</td></tr>
+<tr><td>中京区 聚楽廻西町<span class="data-ref">参考値</span></td><td class="num">565,081</td><td class="num">1,868,036</td><td class="num">3件</td><td class="num">560,000〜606,549</td></tr>
+<tr><td>下京区 七条御所ノ内本町<span class="data-ref">参考値</span></td><td class="num">564,103</td><td class="num">1,864,803</td><td class="num">3件</td><td class="num">181,818〜674,427</td></tr>
+<tr><td>上京区 京極学区</td><td class="num">563,636</td><td class="num">1,863,259</td><td class="num">11件</td><td class="num">440,000〜869,565</td></tr>
+<tr><td>中京区 西ノ京中保町<span class="data-ref">参考値</span></td><td class="num">562,148</td><td class="num">1,858,340</td><td class="num">3件</td><td class="num">172,213〜641,419</td></tr>
+<tr><td>中京区 西ノ京車坂町</td><td class="num">528,085</td><td class="num">1,745,735</td><td class="num">6件</td><td class="num">422,222〜663,090</td></tr>
+<tr><td>右京区 西院清水町</td><td class="num">521,739</td><td class="num">1,724,757</td><td class="num">5件</td><td class="num">400,000〜525,000</td></tr>
+<tr><td>左京区 下鴨森ケ前町<span class="data-ref">参考値</span></td><td class="num">520,634</td><td class="num">1,721,104</td><td class="num">3件</td><td class="num">225,898〜852,213</td></tr>
+<tr><td>中京区 壬生天池町<span class="data-ref">参考値</span></td><td class="num">520,533</td><td class="num">1,720,770</td><td class="num">4件</td><td class="num">341,030〜555,556</td></tr>
+<tr><td>下京区 梅逕学区<span class="data-ref">参考値</span></td><td class="num">518,880</td><td class="num">1,715,306</td><td class="num">3件</td><td class="num">72,222〜552,213</td></tr>
+<tr><td>北区 大宮開町<span class="data-ref">参考値</span></td><td class="num">516,667</td><td class="num">1,707,990</td><td class="num">3件</td><td class="num">426,549〜940,091</td></tr>
+<tr><td>左京区 下鴨泉川町<span class="data-ref">参考値</span></td><td class="num">515,152</td><td class="num">1,702,982</td><td class="num">4件</td><td class="num">500,000〜696,970</td></tr>
+<tr><td>北区 紫竹下梅ノ木町<span class="data-ref">参考値</span></td><td class="num">514,050</td><td class="num">1,699,339</td><td class="num">3件</td><td class="num">315,789〜568,000</td></tr>
+<tr><td>西京区 桂北滝川町<span class="data-ref">参考値</span></td><td class="num">512,213</td><td class="num">1,693,266</td><td class="num">3件</td><td class="num">261,419〜831,404</td></tr>
+<tr><td>右京区 西京極中溝町<span class="data-ref">参考値</span></td><td class="num">508,158</td><td class="num">1,679,861</td><td class="num">3件</td><td class="num">362,704〜593,470</td></tr>
+<tr><td>左京区 東丸太町</td><td class="num">504,762</td><td class="num">1,668,635</td><td class="num">5件</td><td class="num">309,091〜552,213</td></tr>
+<tr><td>北区 小山東大野町<span class="data-ref">参考値</span></td><td class="num">503,030</td><td class="num">1,662,909</td><td class="num">4件</td><td class="num">387,583〜538,462</td></tr>
+<tr><td>右京区 西院追分町<span class="data-ref">参考値</span></td><td class="num">497,877</td><td class="num">1,645,874</td><td class="num">3件</td><td class="num">458,333〜564,713</td></tr>
+<tr><td>北区 小山北大野町<span class="data-ref">参考値</span></td><td class="num">497,668</td><td class="num">1,645,183</td><td class="num">3件</td><td class="num">393,195〜571,429</td></tr>
+<tr><td>南区 西九条針小路町<span class="data-ref">参考値</span></td><td class="num">497,668</td><td class="num">1,645,183</td><td class="num">4件</td><td class="num">472,213〜584,615</td></tr>
+<tr><td>山科区 安朱南屋敷町<span class="data-ref">参考値</span></td><td class="num">492,308</td><td class="num">1,627,464</td><td class="num">3件</td><td class="num">69,436〜600,000</td></tr>
+<tr><td>上京区 桃薗学区</td><td class="num">491,328</td><td class="num">1,624,225</td><td class="num">12件</td><td class="num">370,133〜744,752</td></tr>
+<tr><td>北区 出雲路俵町<span class="data-ref">参考値</span></td><td class="num">490,909</td><td class="num">1,622,840</td><td class="num">4件</td><td class="num">334,822〜640,000</td></tr>
+<tr><td>左京区 岡崎北御所町<span class="data-ref">参考値</span></td><td class="num">490,909</td><td class="num">1,622,840</td><td class="num">4件</td><td class="num">478,949〜621,328</td></tr>
+<tr><td>北区 紫野下柳町<span class="data-ref">参考値</span></td><td class="num">487,805</td><td class="num">1,612,578</td><td class="num">4件</td><td class="num">416,549〜491,892</td></tr>
+<tr><td>南区 四ツ塚町<span class="data-ref">参考値</span></td><td class="num">483,333</td><td class="num">1,597,795</td><td class="num">4件</td><td class="num">333,333〜668,203</td></tr>
+<tr><td>西京区 桂南巽町<span class="data-ref">参考値</span></td><td class="num">482,578</td><td class="num">1,595,299</td><td class="num">4件</td><td class="num">333,333〜482,578</td></tr>
+<tr><td>下京区 西七条東石ケ坪町</td><td class="num">480,000</td><td class="num">1,586,777</td><td class="num">5件</td><td class="num">348,837〜580,885</td></tr>
+<tr><td>左京区 下鴨西高木町<span class="data-ref">参考値</span></td><td class="num">478,529</td><td class="num">1,581,914</td><td class="num">3件</td><td class="num">364,713〜653,333</td></tr>
+<tr><td>中京区 西ノ京銅駝町<span class="data-ref">参考値</span></td><td class="num">477,778</td><td class="num">1,579,431</td><td class="num">3件</td><td class="num">214,286〜785,714</td></tr>
+<tr><td>中京区 壬生相合町</td><td class="num">472,213</td><td class="num">1,561,035</td><td class="num">6件</td><td class="num">125,547〜500,000</td></tr>
+<tr><td>上京区 室町学区</td><td class="num">469,860</td><td class="num">1,553,256</td><td class="num">33件</td><td class="num">368,561〜688,691</td></tr>
+<tr><td>左京区 田中門前町</td><td class="num">469,231</td><td class="num">1,551,177</td><td class="num">6件</td><td class="num">307,897〜585,479</td></tr>
+<tr><td>下京区 梅小路東町<span class="data-ref">参考値</span></td><td class="num">466,667</td><td class="num">1,542,701</td><td class="num">4件</td><td class="num">426,667〜466,667</td></tr>
+<tr><td>上京区 西陣学区</td><td class="num">464,286</td><td class="num">1,534,830</td><td class="num">10件</td><td class="num">272,727〜476,107</td></tr>
+<tr><td>北区 上賀茂桜井町<span class="data-ref">参考値</span></td><td class="num">463,158</td><td class="num">1,531,101</td><td class="num">3件</td><td class="num">434,783〜464,286</td></tr>
+<tr><td>北区 紫野下門前町<span class="data-ref">参考値</span></td><td class="num">461,905</td><td class="num">1,526,959</td><td class="num">3件</td><td class="num">357,143〜952,213</td></tr>
+<tr><td>西京区 桂坤町</td><td class="num">459,211</td><td class="num">1,518,053</td><td class="num">7件</td><td class="num">340,000〜560,909</td></tr>
+<tr><td>南区 唐橋堂ノ前町</td><td class="num">458,824</td><td class="num">1,516,773</td><td class="num">5件</td><td class="num">333,333〜499,648</td></tr>
+<tr><td>北区 大宮南椿原町<span class="data-ref">参考値</span></td><td class="num">453,099</td><td class="num">1,497,848</td><td class="num">4件</td><td class="num">305,882〜453,099</td></tr>
+<tr><td>下京区 坊門町</td><td class="num">452,174</td><td class="num">1,494,790</td><td class="num">5件</td><td class="num">414,286〜497,668</td></tr>
+<tr><td>北区 上賀茂石計町<span class="data-ref">参考値</span></td><td class="num">450,000</td><td class="num">1,487,603</td><td class="num">3件</td><td class="num">433,333〜460,870</td></tr>
+<tr><td>左京区 浄土寺真如町<span class="data-ref">参考値</span></td><td class="num">450,000</td><td class="num">1,487,603</td><td class="num">4件</td><td class="num">222,222〜492,308</td></tr>
+<tr><td>左京区 聖護院西町</td><td class="num">450,000</td><td class="num">1,487,603</td><td class="num">5件</td><td class="num">439,713〜493,333</td></tr>
+<tr><td>左京区 下鴨塚本町<span class="data-ref">参考値</span></td><td class="num">448,763</td><td class="num">1,483,514</td><td class="num">3件</td><td class="num">302,349〜457,333</td></tr>
+<tr><td>左京区 北白川久保田町<span class="data-ref">参考値</span></td><td class="num">447,368</td><td class="num">1,478,902</td><td class="num">3件</td><td class="num">406,061〜606,061</td></tr>
+<tr><td>右京区 西京極南衣手町<span class="data-ref">参考値</span></td><td class="num">447,357</td><td class="num">1,478,866</td><td class="num">3件</td><td class="num">346,532〜505,863</td></tr>
+<tr><td>北区 上賀茂向縄手町<span class="data-ref">参考値</span></td><td class="num">445,221</td><td class="num">1,471,805</td><td class="num">3件</td><td class="num">419,048〜459,259</td></tr>
+<tr><td>右京区 梅津開キ町<span class="data-ref">参考値</span></td><td class="num">443,122</td><td class="num">1,464,866</td><td class="num">4件</td><td class="num">198,000〜444,444</td></tr>
+<tr><td>下京区 淳風学区</td><td class="num">433,333</td><td class="num">1,432,506</td><td class="num">14件</td><td class="num">356,933〜645,547</td></tr>
+<tr><td>北区 衣笠北天神森町<span class="data-ref">参考値</span></td><td class="num">432,213</td><td class="num">1,428,803</td><td class="num">3件</td><td class="num">266,667〜480,000</td></tr>
+<tr><td>中京区 壬生森町<span class="data-ref">参考値</span></td><td class="num">430,885</td><td class="num">1,424,413</td><td class="num">4件</td><td class="num">339,815〜588,577</td></tr>
+<tr><td>上京区 聚楽学区</td><td class="num">430,000</td><td class="num">1,421,488</td><td class="num">14件</td><td class="num">227,213〜526,840</td></tr>
+<tr><td>北区 小山堀池町</td><td class="num">429,630</td><td class="num">1,420,264</td><td class="num">9件</td><td class="num">382,857〜504,728</td></tr>
+<tr><td>中京区 西ノ京星池町<span class="data-ref">参考値</span></td><td class="num">428,571</td><td class="num">1,416,764</td><td class="num">4件</td><td class="num">340,000〜535,547</td></tr>
+<tr><td>中京区 西ノ京池ノ内町</td><td class="num">428,571</td><td class="num">1,416,764</td><td class="num">11件</td><td class="num">252,213〜519,231</td></tr>
+<tr><td>北区 紫竹高縄町<span class="data-ref">参考値</span></td><td class="num">428,571</td><td class="num">1,416,764</td><td class="num">4件</td><td class="num">366,667〜456,000</td></tr>
+<tr><td>中京区 西ノ京伯楽町</td><td class="num">426,197</td><td class="num">1,408,916</td><td class="num">6件</td><td class="num">163,636〜546,197</td></tr>
+<tr><td>下京区 七条御所ノ内北町<span class="data-ref">参考値</span></td><td class="num">426,125</td><td class="num">1,408,678</td><td class="num">3件</td><td class="num">150,000〜483,333</td></tr>
+<tr><td>南区 西九条開ケ町<span class="data-ref">参考値</span></td><td class="num">423,077</td><td class="num">1,398,602</td><td class="num">4件</td><td class="num">241,102〜1,006,757</td></tr>
+<tr><td>左京区 岡崎西天王町<span class="data-ref">参考値</span></td><td class="num">422,222</td><td class="num">1,395,775</td><td class="num">3件</td><td class="num">418,880〜950,308</td></tr>
+<tr><td>左京区 田中関田町</td><td class="num">420,000</td><td class="num">1,388,430</td><td class="num">7件</td><td class="num">329,991〜466,667</td></tr>
+<tr><td>下京区 中堂寺北町<span class="data-ref">参考値</span></td><td class="num">418,605</td><td class="num">1,383,818</td><td class="num">3件</td><td class="num">316,778〜995,002</td></tr>
+<tr><td>西京区 川島北裏町<span class="data-ref">参考値</span></td><td class="num">417,896</td><td class="num">1,381,474</td><td class="num">4件</td><td class="num">305,552〜827,213</td></tr>
+<tr><td>左京区 下鴨宮崎町</td><td class="num">416,667</td><td class="num">1,377,412</td><td class="num">9件</td><td class="num">336,829〜555,556</td></tr>
+<tr><td>山科区 安朱馬場ノ東町<span class="data-ref">参考値</span></td><td class="num">415,964</td><td class="num">1,375,088</td><td class="num">4件</td><td class="num">406,873〜464,516</td></tr>
+<tr><td>右京区 山ノ内北ノ口町<span class="data-ref">参考値</span></td><td class="num">415,772</td><td class="num">1,374,453</td><td class="num">4件</td><td class="num">247,059〜452,213</td></tr>
+<tr><td>中京区 壬生土居ノ内町</td><td class="num">415,385</td><td class="num">1,373,174</td><td class="num">6件</td><td class="num">320,000〜545,629</td></tr>
+<tr><td>上京区 待賢学区</td><td class="num">413,333</td><td class="num">1,366,390</td><td class="num">17件</td><td class="num">283,871〜578,555</td></tr>
+<tr><td>左京区 吉田下大路町<span class="data-ref">参考値</span></td><td class="num">411,765</td><td class="num">1,361,207</td><td class="num">4件</td><td class="num">292,308〜411,765</td></tr>
+<tr><td>北区 上賀茂豊田町</td><td class="num">406,873</td><td class="num">1,345,035</td><td class="num">5件</td><td class="num">406,873〜415,964</td></tr>
+<tr><td>中京区 西ノ京冷泉町</td><td class="num">404,255</td><td class="num">1,336,380</td><td class="num">8件</td><td class="num">292,308〜676,803</td></tr>
+<tr><td>北区 西賀茂丸川町<span class="data-ref">参考値</span></td><td class="num">400,127</td><td class="num">1,322,734</td><td class="num">4件</td><td class="num">285,245〜861,641</td></tr>
+<tr><td>右京区 西京極西大丸町<span class="data-ref">参考値</span></td><td class="num">400,000</td><td class="num">1,322,314</td><td class="num">3件</td><td class="num">350,000〜868,421</td></tr>
+<tr><td>左京区 下鴨西半木町<span class="data-ref">参考値</span></td><td class="num">400,000</td><td class="num">1,322,314</td><td class="num">4件</td><td class="num">371,524〜520,000</td></tr>
+<tr><td>右京区 太秦森ケ前町<span class="data-ref">参考値</span></td><td class="num">397,200</td><td class="num">1,313,058</td><td class="num">3件</td><td class="num">305,263〜463,051</td></tr>
+<tr><td>南区 西九条唐戸町<span class="data-ref">参考値</span></td><td class="num">395,221</td><td class="num">1,306,516</td><td class="num">4件</td><td class="num">334,615〜395,221</td></tr>
+<tr><td>上京区 嘉楽学区</td><td class="num">394,737</td><td class="num">1,304,916</td><td class="num">9件</td><td class="num">205,263〜505,885</td></tr>
+<tr><td>下京区 梅小路石橋町</td><td class="num">393,939</td><td class="num">1,302,278</td><td class="num">5件</td><td class="num">303,030〜761,905</td></tr>
+<tr><td>北区 上賀茂薮田町<span class="data-ref">参考値</span></td><td class="num">393,939</td><td class="num">1,302,278</td><td class="num">4件</td><td class="num">372,414〜455,172</td></tr>
+<tr><td>北区 小山花ノ木町<span class="data-ref">参考値</span></td><td class="num">393,511</td><td class="num">1,300,863</td><td class="num">3件</td><td class="num">96,829〜476,190</td></tr>
+<tr><td>左京区 下鴨中川原町</td><td class="num">392,857</td><td class="num">1,298,701</td><td class="num">8件</td><td class="num">371,429〜425,000</td></tr>
+<tr><td>中京区 西ノ京南円町<span class="data-ref">参考値</span></td><td class="num">392,213</td><td class="num">1,296,572</td><td class="num">3件</td><td class="num">324,269〜606,759</td></tr>
+<tr><td>山科区 音羽稲芝<span class="data-ref">参考値</span></td><td class="num">392,213</td><td class="num">1,296,572</td><td class="num">3件</td><td class="num">63,324〜403,697</td></tr>
+<tr><td>南区 上鳥羽南鉾立町<span class="data-ref">参考値</span></td><td class="num">392,157</td><td class="num">1,296,387</td><td class="num">3件</td><td class="num">291,015〜564,014</td></tr>
+<tr><td>北区 紫竹下園生町<span class="data-ref">参考値</span></td><td class="num">390,309</td><td class="num">1,290,278</td><td class="num">4件</td><td class="num">343,237〜420,690</td></tr>
+<tr><td>上京区 出水学区</td><td class="num">388,889</td><td class="num">1,285,583</td><td class="num">28件</td><td class="num">185,714〜513,043</td></tr>
+<tr><td>左京区 北白川瀬ノ内町<span class="data-ref">参考値</span></td><td class="num">387,500</td><td class="num">1,280,992</td><td class="num">3件</td><td class="num">281,580〜400,000</td></tr>
+<tr><td>下京区 西七条西八反田町</td><td class="num">384,615</td><td class="num">1,271,454</td><td class="num">5件</td><td class="num">152,213〜468,069</td></tr>
+<tr><td>北区 紫竹下長目町<span class="data-ref">参考値</span></td><td class="num">384,615</td><td class="num">1,271,454</td><td class="num">3件</td><td class="num">366,667〜384,615</td></tr>
+<tr><td>山科区 安朱東海道町<span class="data-ref">参考値</span></td><td class="num">383,333</td><td class="num">1,267,216</td><td class="num">4件</td><td class="num">375,000〜487,521</td></tr>
+<tr><td>南区 久世上久世町</td><td class="num">382,656</td><td class="num">1,264,978</td><td class="num">20件</td><td class="num">287,500〜530,443</td></tr>
+<tr><td>左京区 浄土寺西田町<span class="data-ref">参考値</span></td><td class="num">381,818</td><td class="num">1,262,208</td><td class="num">3件</td><td class="num">170,000〜533,333</td></tr>
+<tr><td>上京区 小川学区</td><td class="num">380,785</td><td class="num">1,258,793</td><td class="num">14件</td><td class="num">252,331〜446,154</td></tr>
+<tr><td>山科区 竹鼻竹ノ街道町<span class="data-ref">参考値</span></td><td class="num">380,785</td><td class="num">1,258,793</td><td class="num">4件</td><td class="num">342,602〜484,848</td></tr>
+<tr><td>右京区 西京極南庄境町<span class="data-ref">参考値</span></td><td class="num">379,310</td><td class="num">1,253,917</td><td class="num">4件</td><td class="num">260,651〜387,879</td></tr>
+<tr><td>伏見区 深草勧進橋町<span class="data-ref">参考値</span></td><td class="num">377,778</td><td class="num">1,248,853</td><td class="num">3件</td><td class="num">210,000〜450,813</td></tr>
+<tr><td>左京区 田中飛鳥井町</td><td class="num">376,471</td><td class="num">1,244,532</td><td class="num">6件</td><td class="num">328,684〜492,864</td></tr>
+<tr><td>中京区 壬生高樋町</td><td class="num">375,000</td><td class="num">1,239,669</td><td class="num">8件</td><td class="num">296,486〜499,531</td></tr>
+<tr><td>下京区 大内学区</td><td class="num">373,333</td><td class="num">1,234,159</td><td class="num">22件</td><td class="num">257,109〜466,667</td></tr>
+<tr><td>左京区 下鴨膳部町</td><td class="num">372,848</td><td class="num">1,232,555</td><td class="num">8件</td><td class="num">320,000〜461,538</td></tr>
+<tr><td>北区 小山元町<span class="data-ref">参考値</span></td><td class="num">371,429</td><td class="num">1,227,864</td><td class="num">3件</td><td class="num">342,213〜400,000</td></tr>
+<tr><td>西京区 川島玉頭町<span class="data-ref">参考値</span></td><td class="num">371,429</td><td class="num">1,227,864</td><td class="num">3件</td><td class="num">309,091〜442,438</td></tr>
+<tr><td>北区 小山西玄以町</td><td class="num">371,328</td><td class="num">1,227,531</td><td class="num">7件</td><td class="num">304,762〜476,197</td></tr>
+<tr><td>東山区 修道学区</td><td class="num">370,370</td><td class="num">1,224,364</td><td class="num">11件</td><td class="num">210,000〜583,333</td></tr>
+<tr><td>右京区 嵯峨蜻蛉尻町<span class="data-ref">参考値</span></td><td class="num">368,085</td><td class="num">1,216,810</td><td class="num">3件</td><td class="num">244,444〜425,664</td></tr>
+<tr><td>北区 紫竹西大門町<span class="data-ref">参考値</span></td><td class="num">367,986</td><td class="num">1,216,483</td><td class="num">3件</td><td class="num">282,051〜615,385</td></tr>
+<tr><td>下京区 西七条石井町</td><td class="num">366,667</td><td class="num">1,212,122</td><td class="num">5件</td><td class="num">317,647〜493,390</td></tr>
+<tr><td>北区 紫野東御所田町</td><td class="num">366,667</td><td class="num">1,212,122</td><td class="num">9件</td><td class="num">338,462〜418,880</td></tr>
+<tr><td>左京区 岩倉南大鷺町<span class="data-ref">参考値</span></td><td class="num">366,667</td><td class="num">1,212,122</td><td class="num">3件</td><td class="num">286,896〜387,755</td></tr>
+<tr><td>左京区 田中里ノ内町<span class="data-ref">参考値</span></td><td class="num">366,667</td><td class="num">1,212,122</td><td class="num">3件</td><td class="num">133,333〜741,667</td></tr>
+<tr><td>伏見区 深草北蓮池町</td><td class="num">366,197</td><td class="num">1,210,569</td><td class="num">6件</td><td class="num">266,315〜380,483</td></tr>
+<tr><td>西京区 桂池尻町</td><td class="num">366,197</td><td class="num">1,210,569</td><td class="num">11件</td><td class="num">216,000〜415,385</td></tr>
+<tr><td>左京区 浄土寺南田町<span class="data-ref">参考値</span></td><td class="num">365,402</td><td class="num">1,207,940</td><td class="num">3件</td><td class="num">166,667〜532,609</td></tr>
+<tr><td>西京区 川島権田町</td><td class="num">364,744</td><td class="num">1,205,765</td><td class="num">6件</td><td class="num">182,857〜433,333</td></tr>
+<tr><td>伏見区 桃山最上町<span class="data-ref">参考値</span></td><td class="num">364,706</td><td class="num">1,205,640</td><td class="num">4件</td><td class="num">264,000〜523,077</td></tr>
+<tr><td>中京区 壬生馬場町</td><td class="num">363,636</td><td class="num">1,202,102</td><td class="num">7件</td><td class="num">129,032〜835,803</td></tr>
+<tr><td>伏見区 桃山水野左近西町<span class="data-ref">参考値</span></td><td class="num">363,636</td><td class="num">1,202,102</td><td class="num">3件</td><td class="num">260,533〜461,419</td></tr>
+<tr><td>北区 紫野上柳町<span class="data-ref">参考値</span></td><td class="num">363,636</td><td class="num">1,202,102</td><td class="num">3件</td><td class="num">352,941〜454,545</td></tr>
+<tr><td>南区 唐橋花園町</td><td class="num">361,771</td><td class="num">1,195,937</td><td class="num">8件</td><td class="num">257,502〜474,752</td></tr>
+<tr><td>西京区 樫原下池田町<span class="data-ref">参考値</span></td><td class="num">361,419</td><td class="num">1,194,774</td><td class="num">3件</td><td class="num">261,419〜400,549</td></tr>
+<tr><td>下京区 西七条北西野町<span class="data-ref">参考値</span></td><td class="num">361,111</td><td class="num">1,193,755</td><td class="num">3件</td><td class="num">129,991〜400,000</td></tr>
+<tr><td>山科区 音羽前出町<span class="data-ref">参考値</span></td><td class="num">360,885</td><td class="num">1,193,008</td><td class="num">3件</td><td class="num">144,444〜413,083</td></tr>
+<tr><td>北区 紫竹東高縄町</td><td class="num">360,000</td><td class="num">1,190,083</td><td class="num">7件</td><td class="num">253,333〜444,444</td></tr>
+<tr><td>南区 西九条東比永城町<span class="data-ref">参考値</span></td><td class="num">360,000</td><td class="num">1,190,083</td><td class="num">4件</td><td class="num">224,941〜525,714</td></tr>
+<tr><td>南区 西九条比永城町<span class="data-ref">参考値</span></td><td class="num">360,000</td><td class="num">1,190,083</td><td class="num">3件</td><td class="num">352,213〜360,217</td></tr>
+<tr><td>中京区 西ノ京南両町<span class="data-ref">参考値</span></td><td class="num">357,143</td><td class="num">1,180,638</td><td class="num">3件</td><td class="num">210,443〜407,407</td></tr>
+<tr><td>南区 東九条東御霊町<span class="data-ref">参考値</span></td><td class="num">356,992</td><td class="num">1,180,139</td><td class="num">4件</td><td class="num">317,804〜363,636</td></tr>
+<tr><td>南区 吉祥院高畑町<span class="data-ref">参考値</span></td><td class="num">356,164</td><td class="num">1,177,402</td><td class="num">3件</td><td class="num">244,444〜436,364</td></tr>
+<tr><td>右京区 西京極東池田町<span class="data-ref">参考値</span></td><td class="num">354,839</td><td class="num">1,173,021</td><td class="num">3件</td><td class="num">300,157〜1,060,313</td></tr>
+<tr><td>下京区 中堂寺前田町<span class="data-ref">参考値</span></td><td class="num">354,545</td><td class="num">1,172,050</td><td class="num">4件</td><td class="num">337,500〜661,304</td></tr>
+<tr><td>下京区 中堂寺庄ノ内町</td><td class="num">352,591</td><td class="num">1,165,590</td><td class="num">7件</td><td class="num">272,213〜525,714</td></tr>
+<tr><td>西京区 川島尻堀町<span class="data-ref">参考値</span></td><td class="num">352,381</td><td class="num">1,164,896</td><td class="num">4件</td><td class="num">288,889〜352,381</td></tr>
+<tr><td>右京区 花園艮北町<span class="data-ref">参考値</span></td><td class="num">352,213</td><td class="num">1,164,340</td><td class="num">4件</td><td class="num">48,880〜404,845</td></tr>
+<tr><td>東山区 一橋学区</td><td class="num">352,213</td><td class="num">1,164,340</td><td class="num">25件</td><td class="num">200,000〜418,182</td></tr>
+<tr><td>右京区 花園寺ノ前町<span class="data-ref">参考値</span></td><td class="num">351,912</td><td class="num">1,163,345</td><td class="num">4件</td><td class="num">230,769〜454,309</td></tr>
+<tr><td>左京区 岡崎東福ノ川町<span class="data-ref">参考値</span></td><td class="num">350,167</td><td class="num">1,157,577</td><td class="num">3件</td><td class="num">277,213〜437,500</td></tr>
+<tr><td>左京区 下鴨松ノ木町</td><td class="num">350,000</td><td class="num">1,157,025</td><td class="num">8件</td><td class="num">125,000〜472,213</td></tr>
+<tr><td>左京区 松ケ崎御所ノ内町<span class="data-ref">参考値</span></td><td class="num">350,000</td><td class="num">1,157,025</td><td class="num">3件</td><td class="num">337,500〜366,197</td></tr>
+<tr><td>南区 西九条東柳ノ内町<span class="data-ref">参考値</span></td><td class="num">347,826</td><td class="num">1,149,838</td><td class="num">4件</td><td class="num">300,000〜426,667</td></tr>
+<tr><td>山科区 御陵鴨戸町<span class="data-ref">参考値</span></td><td class="num">346,197</td><td class="num">1,144,453</td><td class="num">4件</td><td class="num">290,443〜400,000</td></tr>
+<tr><td>上京区 乾隆学区</td><td class="num">342,857</td><td class="num">1,133,412</td><td class="num">14件</td><td class="num">252,213〜623,642</td></tr>
+<tr><td>下京区 西七条名倉町<span class="data-ref">参考値</span></td><td class="num">342,857</td><td class="num">1,133,412</td><td class="num">4件</td><td class="num">180,952〜375,000</td></tr>
+<tr><td>北区 小山西大野町<span class="data-ref">参考値</span></td><td class="num">341,687</td><td class="num">1,129,544</td><td class="num">3件</td><td class="num">318,880〜512,213</td></tr>
+<tr><td>山科区 小山西御所町<span class="data-ref">参考値</span></td><td class="num">341,498</td><td class="num">1,128,919</td><td class="num">3件</td><td class="num">74,074〜365,308</td></tr>
+<tr><td>伏見区 竹田中川原町<span class="data-ref">参考値</span></td><td class="num">341,463</td><td class="num">1,128,803</td><td class="num">3件</td><td class="num">235,000〜428,085</td></tr>
+<tr><td>上京区 成逸学区</td><td class="num">341,176</td><td class="num">1,127,855</td><td class="num">10件</td><td class="num">214,713〜661,419</td></tr>
+<tr><td>中京区 聚楽廻松下町<span class="data-ref">参考値</span></td><td class="num">341,176</td><td class="num">1,127,855</td><td class="num">4件</td><td class="num">228,571〜528,085</td></tr>
+<tr><td>左京区 下鴨貴船町<span class="data-ref">参考値</span></td><td class="num">340,000</td><td class="num">1,123,967</td><td class="num">4件</td><td class="num">152,213〜452,862</td></tr>
+<tr><td>右京区 西京極北衣手町<span class="data-ref">参考値</span></td><td class="num">336,842</td><td class="num">1,113,527</td><td class="num">4件</td><td class="num">333,333〜374,869</td></tr>
+<tr><td>左京区 吉田下阿達町<span class="data-ref">参考値</span></td><td class="num">336,842</td><td class="num">1,113,527</td><td class="num">4件</td><td class="num">90,547〜618,880</td></tr>
+<tr><td>西京区 下津林中島町<span class="data-ref">参考値</span></td><td class="num">336,842</td><td class="num">1,113,527</td><td class="num">4件</td><td class="num">237,500〜357,895</td></tr>
+<tr><td>右京区 太秦一ノ井町</td><td class="num">336,419</td><td class="num">1,112,129</td><td class="num">6件</td><td class="num">177,778〜461,653</td></tr>
+<tr><td>北区 衣笠北高橋町<span class="data-ref">参考値</span></td><td class="num">336,000</td><td class="num">1,110,744</td><td class="num">3件</td><td class="num">109,253〜520,833</td></tr>
+<tr><td>伏見区 竹田藁屋町<span class="data-ref">参考値</span></td><td class="num">335,000</td><td class="num">1,107,438</td><td class="num">3件</td><td class="num">120,690〜747,683</td></tr>
+<tr><td>北区 小山中溝町<span class="data-ref">参考値</span></td><td class="num">334,032</td><td class="num">1,104,238</td><td class="num">4件</td><td class="num">239,713〜360,000</td></tr>
+<tr><td>下京区 西七条南月読町<span class="data-ref">参考値</span></td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">4件</td><td class="num">173,333〜333,333</td></tr>
+<tr><td>中京区 西ノ京笠殿町</td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">5件</td><td class="num">286,364〜446,154</td></tr>
+<tr><td>北区 紫竹西桃ノ本町<span class="data-ref">参考値</span></td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">4件</td><td class="num">157,238〜333,333</td></tr>
+<tr><td>南区 吉祥院定成町</td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">5件</td><td class="num">288,889〜457,143</td></tr>
+<tr><td>右京区 嵯峨伊勢ノ上町<span class="data-ref">参考値</span></td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">3件</td><td class="num">276,923〜339,510</td></tr>
+<tr><td>右京区 嵯峨天龍寺若宮町<span class="data-ref">参考値</span></td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">3件</td><td class="num">283,776〜333,333</td></tr>
+<tr><td>右京区 梅津堤下町<span class="data-ref">参考値</span></td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">4件</td><td class="num">192,308〜436,364</td></tr>
+<tr><td>右京区 花園春日町<span class="data-ref">参考値</span></td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">3件</td><td class="num">275,000〜413,333</td></tr>
+<tr><td>南区 東九条明田町</td><td class="num">332,213</td><td class="num">1,098,225</td><td class="num">5件</td><td class="num">276,923〜360,000</td></tr>
+<tr><td>中京区 壬生西大竹町<span class="data-ref">参考値</span></td><td class="num">325,000</td><td class="num">1,074,380</td><td class="num">3件</td><td class="num">300,000〜466,667</td></tr>
+<tr><td>左京区 岩倉下在地町<span class="data-ref">参考値</span></td><td class="num">324,322</td><td class="num">1,072,139</td><td class="num">4件</td><td class="num">314,217〜324,322</td></tr>
+<tr><td>伏見区 深草ヲカヤ町<span class="data-ref">参考値</span></td><td class="num">322,581</td><td class="num">1,066,383</td><td class="num">3件</td><td class="num">220,000〜342,622</td></tr>
+<tr><td>南区 吉祥院西浦町</td><td class="num">322,222</td><td class="num">1,065,197</td><td class="num">7件</td><td class="num">125,000〜585,547</td></tr>
+<tr><td>北区 紫竹下緑町</td><td class="num">321,739</td><td class="num">1,063,600</td><td class="num">5件</td><td class="num">310,000〜350,000</td></tr>
+<tr><td>伏見区 深草下横縄町<span class="data-ref">参考値</span></td><td class="num">321,444</td><td class="num">1,062,625</td><td class="num">3件</td><td class="num">152,213〜657,109</td></tr>
+<tr><td>南区 唐橋西寺町<span class="data-ref">参考値</span></td><td class="num">321,444</td><td class="num">1,062,625</td><td class="num">4件</td><td class="num">314,286〜352,213</td></tr>
+<tr><td>左京区 松ケ崎正田町<span class="data-ref">参考値</span></td><td class="num">321,429</td><td class="num">1,062,575</td><td class="num">4件</td><td class="num">310,000〜355,556</td></tr>
+<tr><td>右京区 西京極佃田町<span class="data-ref">参考値</span></td><td class="num">320,000</td><td class="num">1,057,851</td><td class="num">3件</td><td class="num">121,444〜341,969</td></tr>
+<tr><td>西京区 桂上野東町</td><td class="num">320,000</td><td class="num">1,057,851</td><td class="num">5件</td><td class="num">237,037〜400,000</td></tr>
+<tr><td>上京区 仁和学区</td><td class="num">318,182</td><td class="num">1,051,841</td><td class="num">13件</td><td class="num">272,727〜353,659</td></tr>
+<tr><td>左京区 下鴨蓼倉町</td><td class="num">317,647</td><td class="num">1,050,073</td><td class="num">10件</td><td class="num">195,070〜487,250</td></tr>
+<tr><td>北区 上賀茂蝉ケ垣内町<span class="data-ref">参考値</span></td><td class="num">315,789</td><td class="num">1,043,931</td><td class="num">3件</td><td class="num">234,615〜400,000</td></tr>
+<tr><td>右京区 山ノ内宮前町<span class="data-ref">参考値</span></td><td class="num">315,232</td><td class="num">1,042,089</td><td class="num">4件</td><td class="num">200,000〜315,232</td></tr>
+<tr><td>右京区 太秦蜂岡町<span class="data-ref">参考値</span></td><td class="num">314,286</td><td class="num">1,038,962</td><td class="num">4件</td><td class="num">219,048〜416,549</td></tr>
+<tr><td>左京区 吉田神楽岡町<span class="data-ref">参考値</span></td><td class="num">313,333</td><td class="num">1,035,812</td><td class="num">4件</td><td class="num">257,143〜332,213</td></tr>
+<tr><td>南区 吉祥院西定成町<span class="data-ref">参考値</span></td><td class="num">313,043</td><td class="num">1,034,853</td><td class="num">3件</td><td class="num">246,154〜352,941</td></tr>
+<tr><td>伏見区 桃山長岡越中北町</td><td class="num">312,849</td><td class="num">1,034,212</td><td class="num">5件</td><td class="num">305,442〜328,082</td></tr>
+<tr><td>西京区 上桂森下町</td><td class="num">312,500</td><td class="num">1,033,058</td><td class="num">6件</td><td class="num">225,000〜323,077</td></tr>
+<tr><td>西京区 桂久方町<span class="data-ref">参考値</span></td><td class="num">311,888</td><td class="num">1,031,035</td><td class="num">3件</td><td class="num">229,579〜525,000</td></tr>
+<tr><td>伏見区 深草上横縄町</td><td class="num">311,111</td><td class="num">1,028,466</td><td class="num">5件</td><td class="num">218,880〜399,531</td></tr>
+<tr><td>山科区 大宅細田町<span class="data-ref">参考値</span></td><td class="num">311,111</td><td class="num">1,028,466</td><td class="num">4件</td><td class="num">236,364〜311,111</td></tr>
+<tr><td>左京区 一乗寺松田町<span class="data-ref">参考値</span></td><td class="num">311,111</td><td class="num">1,028,466</td><td class="num">4件</td><td class="num">295,652〜311,111</td></tr>
+<tr><td>左京区 下鴨芝本町<span class="data-ref">参考値</span></td><td class="num">310,000</td><td class="num">1,024,793</td><td class="num">4件</td><td class="num">200,000〜331,250</td></tr>
+<tr><td>右京区 西京極西衣手町</td><td class="num">309,091</td><td class="num">1,021,788</td><td class="num">10件</td><td class="num">200,000〜494,752</td></tr>
+<tr><td>北区 紫竹西北町<span class="data-ref">参考値</span></td><td class="num">307,692</td><td class="num">1,017,164</td><td class="num">3件</td><td class="num">276,190〜315,152</td></tr>
+<tr><td>北区 紫野南舟岡町</td><td class="num">307,692</td><td class="num">1,017,164</td><td class="num">14件</td><td class="num">165,547〜466,197</td></tr>
+<tr><td>右京区 太秦多藪町</td><td class="num">306,667</td><td class="num">1,013,775</td><td class="num">6件</td><td class="num">282,051〜315,789</td></tr>
+<tr><td>左京区 高野竹屋町<span class="data-ref">参考値</span></td><td class="num">306,667</td><td class="num">1,013,775</td><td class="num">3件</td><td class="num">300,000〜603,108</td></tr>
+<tr><td>西京区 上桂北ノ口町<span class="data-ref">参考値</span></td><td class="num">305,651</td><td class="num">1,010,416</td><td class="num">4件</td><td class="num">305,651〜356,875</td></tr>
+<tr><td>南区 唐橋平垣町<span class="data-ref">参考値</span></td><td class="num">304,762</td><td class="num">1,007,478</td><td class="num">3件</td><td class="num">211,628〜570,133</td></tr>
+<tr><td>北区 紫竹上ノ岸町</td><td class="num">304,213</td><td class="num">1,005,663</td><td class="num">6件</td><td class="num">253,333〜323,810</td></tr>
+<tr><td>北区 大将軍東鷹司町</td><td class="num">303,949</td><td class="num">1,004,790</td><td class="num">5件</td><td class="num">285,714〜328,000</td></tr>
+<tr><td>伏見区 深草綿森町<span class="data-ref">参考値</span></td><td class="num">300,980</td><td class="num">994,975</td><td class="num">4件</td><td class="num">210,000〜432,213</td></tr>
+<tr><td>北区 小松原北町</td><td class="num">300,000</td><td class="num">991,736</td><td class="num">5件</td><td class="num">202,213〜390,244</td></tr>
+<tr><td>右京区 山ノ内瀬戸畑町<span class="data-ref">参考値</span></td><td class="num">300,000</td><td class="num">991,736</td><td class="num">3件</td><td class="num">221,053〜377,778</td></tr>
+<tr><td>西京区 川島東代町</td><td class="num">300,000</td><td class="num">991,736</td><td class="num">8件</td><td class="num">280,000〜362,500</td></tr>
+<tr><td>西京区 桂千代原町</td><td class="num">295,238</td><td class="num">975,993</td><td class="num">6件</td><td class="num">181,818〜388,235</td></tr>
+<tr><td>中京区 壬生下溝町</td><td class="num">294,737</td><td class="num">974,337</td><td class="num">16件</td><td class="num">224,427〜400,000</td></tr>
+<tr><td>伏見区 桃山町下野<span class="data-ref">参考値</span></td><td class="num">294,118</td><td class="num">972,291</td><td class="num">3件</td><td class="num">200,000〜318,182</td></tr>
+<tr><td>北区 紫竹東栗栖町<span class="data-ref">参考値</span></td><td class="num">294,118</td><td class="num">972,291</td><td class="num">3件</td><td class="num">231,579〜893,511</td></tr>
+<tr><td>西京区 上桂三ノ宮町<span class="data-ref">参考値</span></td><td class="num">292,857</td><td class="num">968,122</td><td class="num">4件</td><td class="num">225,000〜380,976</td></tr>
+<tr><td>中京区 壬生中川町</td><td class="num">292,308</td><td class="num">966,307</td><td class="num">7件</td><td class="num">257,143〜469,565</td></tr>
+<tr><td>伏見区 深草出羽屋敷町<span class="data-ref">参考値</span></td><td class="num">292,213</td><td class="num">965,993</td><td class="num">3件</td><td class="num">112,500〜472,944</td></tr>
+<tr><td>右京区 西院東今田町<span class="data-ref">参考値</span></td><td class="num">292,213</td><td class="num">965,993</td><td class="num">3件</td><td class="num">292,213〜352,213</td></tr>
+<tr><td>北区 等持院南町<span class="data-ref">参考値</span></td><td class="num">291,581</td><td class="num">963,904</td><td class="num">4件</td><td class="num">257,143〜820,976</td></tr>
+<tr><td>北区 西賀茂井ノ口町<span class="data-ref">参考値</span></td><td class="num">291,328</td><td class="num">963,068</td><td class="num">4件</td><td class="num">117,333〜324,322</td></tr>
+<tr><td>南区 八条内田町</td><td class="num">290,909</td><td class="num">961,683</td><td class="num">13件</td><td class="num">190,476〜356,791</td></tr>
+<tr><td>南区 西九条南田町<span class="data-ref">参考値</span></td><td class="num">290,909</td><td class="num">961,683</td><td class="num">3件</td><td class="num">254,545〜310,345</td></tr>
+<tr><td>中京区 西ノ京御輿岡町<span class="data-ref">参考値</span></td><td class="num">290,443</td><td class="num">960,142</td><td class="num">4件</td><td class="num">259,906〜418,562</td></tr>
+<tr><td>伏見区 板橋学区</td><td class="num">288,889</td><td class="num">955,005</td><td class="num">9件</td><td class="num">230,435〜347,059</td></tr>
+<tr><td>南区 八条源町</td><td class="num">288,889</td><td class="num">955,005</td><td class="num">16件</td><td class="num">200,000〜323,077</td></tr>
+<tr><td>南区 西九条豊田町<span class="data-ref">参考値</span></td><td class="num">288,889</td><td class="num">955,005</td><td class="num">4件</td><td class="num">240,000〜444,752</td></tr>
+<tr><td>北区 衣笠馬場町<span class="data-ref">参考値</span></td><td class="num">288,847</td><td class="num">954,866</td><td class="num">3件</td><td class="num">215,385〜1,665,876</td></tr>
+<tr><td>南区 東九条中殿田町<span class="data-ref">参考値</span></td><td class="num">287,529</td><td class="num">950,509</td><td class="num">3件</td><td class="num">218,880〜567,598</td></tr>
+<tr><td>西京区 上桂西居町<span class="data-ref">参考値</span></td><td class="num">287,500</td><td class="num">950,413</td><td class="num">3件</td><td class="num">245,833〜492,962</td></tr>
+<tr><td>右京区 太秦御所ノ内町<span class="data-ref">参考値</span></td><td class="num">285,714</td><td class="num">944,509</td><td class="num">4件</td><td class="num">261,538〜285,714</td></tr>
+<tr><td>伏見区 深草小久保町</td><td class="num">285,000</td><td class="num">942,149</td><td class="num">6件</td><td class="num">200,000〜290,000</td></tr>
+<tr><td>下京区 七条御所ノ内西町<span class="data-ref">参考値</span></td><td class="num">284,615</td><td class="num">940,876</td><td class="num">4件</td><td class="num">192,308〜588,691</td></tr>
+<tr><td>西京区 御陵内町</td><td class="num">282,197</td><td class="num">932,883</td><td class="num">5件</td><td class="num">256,000〜289,990</td></tr>
+<tr><td>西京区 桂市ノ前町</td><td class="num">280,885</td><td class="num">928,545</td><td class="num">7件</td><td class="num">101,538〜412,864</td></tr>
+<tr><td>南区 上鳥羽城ケ前町<span class="data-ref">参考値</span></td><td class="num">280,533</td><td class="num">927,382</td><td class="num">3件</td><td class="num">219,355〜500,000</td></tr>
+<tr><td>山科区 小野鐘付田町<span class="data-ref">参考値</span></td><td class="num">280,069</td><td class="num">925,848</td><td class="num">3件</td><td class="num">260,000〜407,407</td></tr>
+<tr><td>北区 紫野東舟岡町<span class="data-ref">参考値</span></td><td class="num">280,000</td><td class="num">925,620</td><td class="num">4件</td><td class="num">60,000〜512,213</td></tr>
+<tr><td>右京区 梅津神田町<span class="data-ref">参考値</span></td><td class="num">280,000</td><td class="num">925,620</td><td class="num">3件</td><td class="num">278,511〜384,935</td></tr>
+<tr><td>西京区 桂乾町</td><td class="num">280,000</td><td class="num">925,620</td><td class="num">12件</td><td class="num">128,571〜318,519</td></tr>
+<tr><td>左京区 岩倉南平岡町</td><td class="num">277,849</td><td class="num">918,509</td><td class="num">6件</td><td class="num">161,107〜298,246</td></tr>
+<tr><td>南区 久世中久世町</td><td class="num">277,778</td><td class="num">918,274</td><td class="num">10件</td><td class="num">254,126〜364,333</td></tr>
+<tr><td>右京区 西京極徳大寺団子田町</td><td class="num">277,778</td><td class="num">918,274</td><td class="num">7件</td><td class="num">127,273〜342,857</td></tr>
+<tr><td>左京区 一乗寺北大丸町<span class="data-ref">参考値</span></td><td class="num">277,060</td><td class="num">915,901</td><td class="num">4件</td><td class="num">277,060〜284,211</td></tr>
+<tr><td>山科区 東野舞台町<span class="data-ref">参考値</span></td><td class="num">276,573</td><td class="num">914,291</td><td class="num">3件</td><td class="num">141,935〜600,172</td></tr>
+<tr><td>下京区 小坂町<span class="data-ref">参考値</span></td><td class="num">276,197</td><td class="num">913,048</td><td class="num">3件</td><td class="num">111,111〜437,626</td></tr>
+<tr><td>伏見区 桃山町正宗</td><td class="num">276,123</td><td class="num">912,803</td><td class="num">6件</td><td class="num">182,795〜286,215</td></tr>
+<tr><td>右京区 太秦井戸ケ尻町</td><td class="num">275,000</td><td class="num">909,091</td><td class="num">6件</td><td class="num">185,000〜394,769</td></tr>
+<tr><td>東山区 今熊野椥ノ森町</td><td class="num">275,000</td><td class="num">909,091</td><td class="num">5件</td><td class="num">266,499〜485,547</td></tr>
+<tr><td>西京区 桂艮町</td><td class="num">275,000</td><td class="num">909,091</td><td class="num">5件</td><td class="num">266,667〜399,531</td></tr>
+<tr><td>山科区 大塚北溝町</td><td class="num">274,752</td><td class="num">908,271</td><td class="num">5件</td><td class="num">122,222〜278,697</td></tr>
+<tr><td>伏見区 住吉学区</td><td class="num">274,029</td><td class="num">905,881</td><td class="num">38件</td><td class="num">125,000〜432,432</td></tr>
+<tr><td>南区 吉祥院井ノ口町<span class="data-ref">参考値</span></td><td class="num">272,727</td><td class="num">901,577</td><td class="num">4件</td><td class="num">187,500〜461,419</td></tr>
+<tr><td>北区 紫竹牛若町<span class="data-ref">参考値</span></td><td class="num">272,213</td><td class="num">899,878</td><td class="num">3件</td><td class="num">200,000〜295,070</td></tr>
+<tr><td>左京区 岡崎西福ノ川町</td><td class="num">272,213</td><td class="num">899,878</td><td class="num">11件</td><td class="num">192,213〜604,427</td></tr>
+<tr><td>右京区 花園内畑町<span class="data-ref">参考値</span></td><td class="num">272,000</td><td class="num">899,174</td><td class="num">3件</td><td class="num">189,217〜285,714</td></tr>
+<tr><td>山科区 西野山階町<span class="data-ref">参考値</span></td><td class="num">271,605</td><td class="num">897,868</td><td class="num">4件</td><td class="num">162,500〜407,407</td></tr>
+<tr><td>南区 上鳥羽高畠町<span class="data-ref">参考値</span></td><td class="num">271,429</td><td class="num">897,286</td><td class="num">4件</td><td class="num">217,857〜329,268</td></tr>
+<tr><td>北区 衣笠東御所ノ内町</td><td class="num">270,942</td><td class="num">895,676</td><td class="num">5件</td><td class="num">247,901〜357,093</td></tr>
+<tr><td>左京区 上高野下荒蒔町<span class="data-ref">参考値</span></td><td class="num">270,833</td><td class="num">895,316</td><td class="num">3件</td><td class="num">193,878〜368,880</td></tr>
+<tr><td>左京区 下鴨東半木町<span class="data-ref">参考値</span></td><td class="num">270,588</td><td class="num">894,506</td><td class="num">3件</td><td class="num">136,829〜290,675</td></tr>
+<tr><td>右京区 龍安寺西ノ川町<span class="data-ref">参考値</span></td><td class="num">270,270</td><td class="num">893,455</td><td class="num">4件</td><td class="num">133,333〜270,270</td></tr>
+<tr><td>西京区 下津林佃</td><td class="num">270,000</td><td class="num">892,562</td><td class="num">6件</td><td class="num">136,364〜291,667</td></tr>
+<tr><td>伏見区 深草池ノ内町<span class="data-ref">参考値</span></td><td class="num">268,966</td><td class="num">889,144</td><td class="num">3件</td><td class="num">259,259〜302,213</td></tr>
+<tr><td>中京区 壬生松原町</td><td class="num">268,880</td><td class="num">888,859</td><td class="num">7件</td><td class="num">212,213〜514,286</td></tr>
+<tr><td>北区 紫竹上堀川町<span class="data-ref">参考値</span></td><td class="num">268,421</td><td class="num">887,342</td><td class="num">3件</td><td class="num">231,579〜336,441</td></tr>
+<tr><td>左京区 岩倉三笠町<span class="data-ref">参考値</span></td><td class="num">268,405</td><td class="num">887,289</td><td class="num">3件</td><td class="num">262,307〜338,478</td></tr>
+<tr><td>北区 紫竹西野山町<span class="data-ref">参考値</span></td><td class="num">268,385</td><td class="num">887,223</td><td class="num">3件</td><td class="num">100,000〜309,138</td></tr>
+<tr><td>中京区 壬生上大竹町</td><td class="num">266,667</td><td class="num">881,544</td><td class="num">5件</td><td class="num">228,880〜342,857</td></tr>
+<tr><td>北区 大将軍一条町<span class="data-ref">参考値</span></td><td class="num">266,667</td><td class="num">881,544</td><td class="num">3件</td><td class="num">200,000〜354,839</td></tr>
+<tr><td>南区 吉祥院新田弐ノ段町</td><td class="num">266,667</td><td class="num">881,544</td><td class="num">5件</td><td class="num">198,000〜337,877</td></tr>
+<tr><td>右京区 太秦安井北御所町<span class="data-ref">参考値</span></td><td class="num">266,667</td><td class="num">881,544</td><td class="num">3件</td><td class="num">200,000〜294,803</td></tr>
+<tr><td>右京区 嵯峨中又町<span class="data-ref">参考値</span></td><td class="num">266,667</td><td class="num">881,544</td><td class="num">3件</td><td class="num">168,624〜277,962</td></tr>
+<tr><td>山科区 音羽沢町<span class="data-ref">参考値</span></td><td class="num">266,667</td><td class="num">881,544</td><td class="num">4件</td><td class="num">200,000〜277,419</td></tr>
+<tr><td>南区 吉祥院里ノ内町<span class="data-ref">参考値</span></td><td class="num">266,197</td><td class="num">879,990</td><td class="num">3件</td><td class="num">261,419〜272,530</td></tr>
+<tr><td>山科区 四ノ宮鎌手町<span class="data-ref">参考値</span></td><td class="num">264,217</td><td class="num">873,445</td><td class="num">3件</td><td class="num">257,143〜815,850</td></tr>
+<tr><td>下京区 西七条西久保町<span class="data-ref">参考値</span></td><td class="num">263,963</td><td class="num">872,605</td><td class="num">3件</td><td class="num">232,213〜380,952</td></tr>
+<tr><td>北区 紫竹栗栖町<span class="data-ref">参考値</span></td><td class="num">262,500</td><td class="num">867,769</td><td class="num">4件</td><td class="num">218,519〜850,709</td></tr>
+<tr><td>右京区 西院春栄町</td><td class="num">261,538</td><td class="num">864,588</td><td class="num">7件</td><td class="num">227,027〜546,197</td></tr>
+<tr><td>伏見区 向島善阿弥町<span class="data-ref">参考値</span></td><td class="num">261,419</td><td class="num">864,195</td><td class="num">4件</td><td class="num">107,692〜303,697</td></tr>
+<tr><td>東山区 泉涌寺東林町</td><td class="num">261,419</td><td class="num">864,195</td><td class="num">6件</td><td class="num">190,909〜352,941</td></tr>
+<tr><td>左京区 浄土寺下南田町<span class="data-ref">参考値</span></td><td class="num">261,304</td><td class="num">863,815</td><td class="num">3件</td><td class="num">195,070〜338,462</td></tr>
+<tr><td>北区 衣笠総門町</td><td class="num">260,986</td><td class="num">862,764</td><td class="num">6件</td><td class="num">200,000〜276,023</td></tr>
+<tr><td>右京区 嵯峨広沢南野町</td><td class="num">260,870</td><td class="num">862,380</td><td class="num">5件</td><td class="num">154,545〜342,690</td></tr>
+<tr><td>右京区 太秦森ケ東町</td><td class="num">260,000</td><td class="num">859,504</td><td class="num">11件</td><td class="num">200,000〜351,724</td></tr>
+<tr><td>右京区 嵯峨天龍寺車道町<span class="data-ref">参考値</span></td><td class="num">260,000</td><td class="num">859,504</td><td class="num">3件</td><td class="num">254,545〜365,517</td></tr>
+<tr><td>山科区 御陵田山町</td><td class="num">260,000</td><td class="num">859,504</td><td class="num">10件</td><td class="num">219,752〜261,905</td></tr>
+<tr><td>上京区 正親学区</td><td class="num">258,333</td><td class="num">853,993</td><td class="num">12件</td><td class="num">87,598〜608,085</td></tr>
+<tr><td>南区 東九条松田町</td><td class="num">258,065</td><td class="num">853,107</td><td class="num">7件</td><td class="num">103,448〜552,213</td></tr>
+<tr><td>右京区 嵯峨大覚寺門前堂ノ前町</td><td class="num">257,143</td><td class="num">850,059</td><td class="num">9件</td><td class="num">194,627〜303,030</td></tr>
+<tr><td>西京区 松尾上ノ山町</td><td class="num">256,674</td><td class="num">848,509</td><td class="num">8件</td><td class="num">229,834〜266,197</td></tr>
+<tr><td>西京区 上桂前田町<span class="data-ref">参考値</span></td><td class="num">253,333</td><td class="num">837,464</td><td class="num">3件</td><td class="num">245,244〜462,500</td></tr>
+<tr><td>北区 紫野宮西町</td><td class="num">252,632</td><td class="num">835,147</td><td class="num">6件</td><td class="num">215,385〜300,000</td></tr>
+<tr><td>上京区 翔鸞学区</td><td class="num">252,213</td><td class="num">833,762</td><td class="num">40件</td><td class="num">163,636〜333,333</td></tr>
+<tr><td>北区 上賀茂深泥池町<span class="data-ref">参考値</span></td><td class="num">252,213</td><td class="num">833,762</td><td class="num">3件</td><td class="num">212,326〜312,000</td></tr>
+<tr><td>北区 小山東玄以町<span class="data-ref">参考値</span></td><td class="num">252,213</td><td class="num">833,762</td><td class="num">3件</td><td class="num">252,213〜314,286</td></tr>
+<tr><td>右京区 太秦安井車道町</td><td class="num">252,213</td><td class="num">833,762</td><td class="num">10件</td><td class="num">181,818〜428,697</td></tr>
+<tr><td>山科区 椥辻西浦町<span class="data-ref">参考値</span></td><td class="num">252,213</td><td class="num">833,762</td><td class="num">3件</td><td class="num">208,333〜561,419</td></tr>
+<tr><td>西京区 下津林北浦町<span class="data-ref">参考値</span></td><td class="num">252,174</td><td class="num">833,633</td><td class="num">3件</td><td class="num">200,000〜304,348</td></tr>
+<tr><td>山科区 小山中ノ川町</td><td class="num">251,912</td><td class="num">832,767</td><td class="num">5件</td><td class="num">87,500〜280,785</td></tr>
+<tr><td>西京区 下津林番条町<span class="data-ref">参考値</span></td><td class="num">251,429</td><td class="num">831,170</td><td class="num">3件</td><td class="num">217,444〜294,737</td></tr>
+<tr><td>西京区 下津林大般若町</td><td class="num">250,443</td><td class="num">827,911</td><td class="num">8件</td><td class="num">217,778〜333,333</td></tr>
+<tr><td>南区 東九条北松ノ木町</td><td class="num">250,308</td><td class="num">827,464</td><td class="num">7件</td><td class="num">200,000〜314,987</td></tr>
+<tr><td>北区 西賀茂榿ノ木町<span class="data-ref">参考値</span></td><td class="num">250,000</td><td class="num">826,446</td><td class="num">4件</td><td class="num">225,000〜319,752</td></tr>
+<tr><td>右京区 太秦安井西裏町<span class="data-ref">参考値</span></td><td class="num">250,000</td><td class="num">826,446</td><td class="num">3件</td><td class="num">100,000〜493,198</td></tr>
+<tr><td>西京区 上桂御正町</td><td class="num">250,000</td><td class="num">826,446</td><td class="num">6件</td><td class="num">246,429〜294,444</td></tr>
+<tr><td>西京区 松尾井戸町<span class="data-ref">参考値</span></td><td class="num">248,267</td><td class="num">820,717</td><td class="num">3件</td><td class="num">203,027〜256,000</td></tr>
+<tr><td>右京区 太秦安井辰巳町</td><td class="num">247,059</td><td class="num">816,724</td><td class="num">5件</td><td class="num">182,609〜270,588</td></tr>
+<tr><td>南区 吉祥院這登中町<span class="data-ref">参考値</span></td><td class="num">246,667</td><td class="num">815,428</td><td class="num">4件</td><td class="num">233,216〜561,771</td></tr>
+<tr><td>北区 出雲路立テ本町<span class="data-ref">参考値</span></td><td class="num">246,154</td><td class="num">813,732</td><td class="num">3件</td><td class="num">125,000〜309,091</td></tr>
+<tr><td>北区 西賀茂柿ノ木町<span class="data-ref">参考値</span></td><td class="num">246,154</td><td class="num">813,732</td><td class="num">4件</td><td class="num">172,867〜246,154</td></tr>
+<tr><td>南区 唐橋高田町</td><td class="num">245,547</td><td class="num">811,726</td><td class="num">8件</td><td class="num">200,000〜353,846</td></tr>
+<tr><td>右京区 嵯峨明星町<span class="data-ref">参考値</span></td><td class="num">245,000</td><td class="num">809,917</td><td class="num">3件</td><td class="num">69,565〜398,320</td></tr>
+<tr><td>右京区 花園寺ノ内町</td><td class="num">245,000</td><td class="num">809,917</td><td class="num">5件</td><td class="num">222,222〜378,697</td></tr>
+<tr><td>北区 紫野北舟岡町<span class="data-ref">参考値</span></td><td class="num">244,521</td><td class="num">808,334</td><td class="num">4件</td><td class="num">152,213〜361,304</td></tr>
+<tr><td>中京区 西ノ京藤ノ木町<span class="data-ref">参考値</span></td><td class="num">242,213</td><td class="num">800,704</td><td class="num">3件</td><td class="num">136,000〜512,351</td></tr>
+<tr><td>右京区 西院寿町<span class="data-ref">参考値</span></td><td class="num">242,213</td><td class="num">800,704</td><td class="num">3件</td><td class="num">127,769〜509,091</td></tr>
+<tr><td>山科区 大宅五反畑町</td><td class="num">240,366</td><td class="num">794,598</td><td class="num">6件</td><td class="num">113,158〜250,308</td></tr>
+<tr><td>西京区 樫原塚ノ本町<span class="data-ref">参考値</span></td><td class="num">240,091</td><td class="num">793,689</td><td class="num">3件</td><td class="num">212,121〜291,667</td></tr>
+<tr><td>右京区 太秦堀ケ内町<span class="data-ref">参考値</span></td><td class="num">240,000</td><td class="num">793,388</td><td class="num">3件</td><td class="num">114,286〜346,328</td></tr>
+<tr><td>右京区 梅津堤上町<span class="data-ref">参考値</span></td><td class="num">240,000</td><td class="num">793,388</td><td class="num">4件</td><td class="num">240,000〜292,308</td></tr>
+<tr><td>右京区 西京極西向河原町</td><td class="num">240,000</td><td class="num">793,388</td><td class="num">5件</td><td class="num">177,778〜354,752</td></tr>
+<tr><td>左京区 修学院中林町</td><td class="num">240,000</td><td class="num">793,388</td><td class="num">6件</td><td class="num">122,213〜275,000</td></tr>
+<tr><td>西京区 御陵溝浦町<span class="data-ref">参考値</span></td><td class="num">240,000</td><td class="num">793,388</td><td class="num">3件</td><td class="num">132,000〜344,752</td></tr>
+<tr><td>西京区 樫原蛸田町</td><td class="num">240,000</td><td class="num">793,388</td><td class="num">5件</td><td class="num">232,000〜258,096</td></tr>
+<tr><td>南区 吉祥院西ノ庄西浦町</td><td class="num">239,154</td><td class="num">790,592</td><td class="num">7件</td><td class="num">188,889〜489,130</td></tr>
+<tr><td>右京区 御室小松野町<span class="data-ref">参考値</span></td><td class="num">239,130</td><td class="num">790,512</td><td class="num">4件</td><td class="num">211,765〜239,130</td></tr>
+<tr><td>右京区 梅津中倉町<span class="data-ref">参考値</span></td><td class="num">238,400</td><td class="num">788,099</td><td class="num">4件</td><td class="num">205,128〜294,405</td></tr>
+<tr><td>右京区 谷口垣ノ内町<span class="data-ref">参考値</span></td><td class="num">237,500</td><td class="num">785,124</td><td class="num">4件</td><td class="num">90,909〜325,000</td></tr>
+<tr><td>伏見区 深草西浦町</td><td class="num">237,143</td><td class="num">783,944</td><td class="num">20件</td><td class="num">141,935〜307,930</td></tr>
+<tr><td>中京区 聚楽廻中町<span class="data-ref">参考値</span></td><td class="num">236,364</td><td class="num">781,369</td><td class="num">4件</td><td class="num">70,880〜312,213</td></tr>
+<tr><td>南区 唐橋南琵琶町<span class="data-ref">参考値</span></td><td class="num">236,364</td><td class="num">781,369</td><td class="num">4件</td><td class="num">154,545〜329,648</td></tr>
+<tr><td>南区 上鳥羽山ノ本町<span class="data-ref">参考値</span></td><td class="num">236,111</td><td class="num">780,532</td><td class="num">3件</td><td class="num">76,923〜277,778</td></tr>
+<tr><td>西京区 松尾木ノ曽町</td><td class="num">235,547</td><td class="num">778,668</td><td class="num">5件</td><td class="num">120,356〜247,826</td></tr>
+<tr><td>右京区 梅津南上田町<span class="data-ref">参考値</span></td><td class="num">235,545</td><td class="num">778,661</td><td class="num">3件</td><td class="num">141,818〜272,727</td></tr>
+<tr><td>伏見区 深草越後屋敷町<span class="data-ref">参考値</span></td><td class="num">235,294</td><td class="num">777,831</td><td class="num">3件</td><td class="num">200,000〜426,197</td></tr>
+<tr><td>北区 紫竹上緑町<span class="data-ref">参考値</span></td><td class="num">234,783</td><td class="num">776,142</td><td class="num">4件</td><td class="num">218,617〜286,957</td></tr>
+<tr><td>南区 吉祥院嶋樫山町<span class="data-ref">参考値</span></td><td class="num">231,884</td><td class="num">766,559</td><td class="num">3件</td><td class="num">218,750〜389,274</td></tr>
+<tr><td>伏見区 桃山南大島町</td><td class="num">229,840</td><td class="num">759,802</td><td class="num">7件</td><td class="num">206,667〜273,183</td></tr>
+<tr><td>南区 吉祥院前田町</td><td class="num">227,778</td><td class="num">752,985</td><td class="num">5件</td><td class="num">181,818〜333,333</td></tr>
+<tr><td>左京区 高野泉町</td><td class="num">227,500</td><td class="num">752,066</td><td class="num">5件</td><td class="num">126,316〜252,213</td></tr>
+<tr><td>北区 紫野上柏野町<span class="data-ref">参考値</span></td><td class="num">227,273</td><td class="num">751,316</td><td class="num">3件</td><td class="num">164,713〜914,713</td></tr>
+<tr><td>西京区 桂稲荷山町</td><td class="num">226,667</td><td class="num">749,312</td><td class="num">12件</td><td class="num">162,500〜288,000</td></tr>
+<tr><td>山科区 大宅御供田町</td><td class="num">226,203</td><td class="num">747,778</td><td class="num">7件</td><td class="num">214,286〜281,250</td></tr>
+<tr><td>右京区 梅津北川町<span class="data-ref">参考値</span></td><td class="num">226,107</td><td class="num">747,461</td><td class="num">4件</td><td class="num">226,107〜226,197</td></tr>
+<tr><td>右京区 嵯峨野開町<span class="data-ref">参考値</span></td><td class="num">225,714</td><td class="num">746,162</td><td class="num">4件</td><td class="num">161,720〜244,444</td></tr>
+<tr><td>北区 紫野西御所田町<span class="data-ref">参考値</span></td><td class="num">224,941</td><td class="num">743,607</td><td class="num">3件</td><td class="num">200,092〜1,432,213</td></tr>
+<tr id="d-higashiyama-fukuine-kakinomotocho"><td><a href="/data/kyoto/higashiyama-fukuine-kakinomotocho/">東山区 福稲柿本町</a><span class="data-ref">参考値</span><span class="data-sold">成約実績あり</span></td><td class="num">224,661</td><td class="num">742,681</td><td class="num">3件</td><td class="num">137,928〜800,000</td></tr>
+<tr><td>右京区 太秦馬塚町</td><td class="num">224,000</td><td class="num">740,496</td><td class="num">5件</td><td class="num">182,222〜661,419</td></tr>
+<tr><td>伏見区 深草フチ町</td><td class="num">223,529</td><td class="num">738,939</td><td class="num">6件</td><td class="num">200,000〜275,721</td></tr>
+<tr><td>南区 唐橋経田町<span class="data-ref">参考値</span></td><td class="num">223,529</td><td class="num">738,939</td><td class="num">3件</td><td class="num">111,111〜526,515</td></tr>
+<tr><td>西京区 松尾大利町</td><td class="num">223,529</td><td class="num">738,939</td><td class="num">10件</td><td class="num">145,455〜303,030</td></tr>
+<tr><td>伏見区 桃山町立売<span class="data-ref">参考値</span></td><td class="num">223,077</td><td class="num">737,445</td><td class="num">3件</td><td class="num">176,107〜436,364</td></tr>
+<tr><td>右京区 山ノ内赤山町<span class="data-ref">参考値</span></td><td class="num">223,075</td><td class="num">737,438</td><td class="num">4件</td><td class="num">182,222〜223,075</td></tr>
+<tr><td>北区 鷹峯南鷹峯町</td><td class="num">222,222</td><td class="num">734,618</td><td class="num">5件</td><td class="num">146,667〜280,000</td></tr>
+<tr><td>伏見区 竹田七瀬川町</td><td class="num">221,053</td><td class="num">730,754</td><td class="num">7件</td><td class="num">122,222〜552,213</td></tr>
+<tr><td>伏見区 深草極楽寺町<span class="data-ref">参考値</span></td><td class="num">220,874</td><td class="num">730,162</td><td class="num">3件</td><td class="num">196,000〜261,419</td></tr>
+<tr><td>北区 紫竹北大門町</td><td class="num">220,690</td><td class="num">729,554</td><td class="num">6件</td><td class="num">183,410〜247,059</td></tr>
+<tr><td>右京区 花園中御門町<span class="data-ref">参考値</span></td><td class="num">220,000</td><td class="num">727,273</td><td class="num">3件</td><td class="num">207,692〜432,864</td></tr>
+<tr><td>南区 九条町<span class="data-ref">参考値</span></td><td class="num">218,880</td><td class="num">723,570</td><td class="num">4件</td><td class="num">165,547〜394,920</td></tr>
+<tr><td>右京区 太秦上ノ段町<span class="data-ref">参考値</span></td><td class="num">218,750</td><td class="num">723,140</td><td class="num">3件</td><td class="num">214,286〜433,858</td></tr>
+<tr><td>右京区 梅津尻溝町<span class="data-ref">参考値</span></td><td class="num">218,519</td><td class="num">722,377</td><td class="num">3件</td><td class="num">162,963〜275,000</td></tr>
+<tr><td>北区 西賀茂北山ノ森町<span class="data-ref">参考値</span></td><td class="num">218,421</td><td class="num">722,053</td><td class="num">4件</td><td class="num">116,667〜300,000</td></tr>
+<tr><td>伏見区 深草大亀谷西寺町</td><td class="num">218,182</td><td class="num">721,263</td><td class="num">8件</td><td class="num">146,667〜308,477</td></tr>
+<tr><td>北区 大宮東脇台町<span class="data-ref">参考値</span></td><td class="num">218,182</td><td class="num">721,263</td><td class="num">3件</td><td class="num">152,213〜360,000</td></tr>
+<tr><td>伏見区 醍醐西大路町<span class="data-ref">参考値</span></td><td class="num">217,391</td><td class="num">718,648</td><td class="num">4件</td><td class="num">216,196〜219,354</td></tr>
+<tr><td>伏見区 深草大島屋敷町<span class="data-ref">参考値</span></td><td class="num">216,667</td><td class="num">716,255</td><td class="num">3件</td><td class="num">140,000〜481,419</td></tr>
+<tr><td>北区 上賀茂岡本町</td><td class="num">216,667</td><td class="num">716,255</td><td class="num">5件</td><td class="num">66,667〜266,667</td></tr>
+<tr><td>山科区 大塚元屋敷町</td><td class="num">216,197</td><td class="num">714,701</td><td class="num">5件</td><td class="num">136,832〜226,125</td></tr>
+<tr><td>南区 吉祥院石原開町</td><td class="num">216,143</td><td class="num">714,522</td><td class="num">5件</td><td class="num">116,279〜260,000</td></tr>
+<tr><td>伏見区 竹田久保町<span class="data-ref">参考値</span></td><td class="num">215,686</td><td class="num">713,012</td><td class="num">3件</td><td class="num">96,000〜280,000</td></tr>
+<tr><td>山科区 西野広見町<span class="data-ref">参考値</span></td><td class="num">215,385</td><td class="num">712,017</td><td class="num">3件</td><td class="num">113,846〜269,133</td></tr>
+<tr><td>山科区 音羽役出町<span class="data-ref">参考値</span></td><td class="num">215,385</td><td class="num">712,017</td><td class="num">3件</td><td class="num">181,818〜369,231</td></tr>
+<tr><td>南区 上鳥羽堀子町<span class="data-ref">参考値</span></td><td class="num">215,371</td><td class="num">711,970</td><td class="num">3件</td><td class="num">173,333〜314,286</td></tr>
+<tr><td>西京区 山田開キ町<span class="data-ref">参考値</span></td><td class="num">214,092</td><td class="num">707,742</td><td class="num">3件</td><td class="num">203,039〜286,549</td></tr>
+<tr><td>北区 紫竹上竹殿町<span class="data-ref">参考値</span></td><td class="num">213,333</td><td class="num">705,233</td><td class="num">3件</td><td class="num">72,727〜721,419</td></tr>
+<tr><td>山科区 東野中井ノ上町</td><td class="num">213,333</td><td class="num">705,233</td><td class="num">14件</td><td class="num">166,667〜313,256</td></tr>
+<tr><td>右京区 嵯峨野南浦町<span class="data-ref">参考値</span></td><td class="num">212,864</td><td class="num">703,683</td><td class="num">3件</td><td class="num">210,642〜302,213</td></tr>
+<tr><td>西京区 御陵荒木町<span class="data-ref">参考値</span></td><td class="num">212,766</td><td class="num">703,359</td><td class="num">4件</td><td class="num">116,667〜407,650</td></tr>
+<tr><td>山科区 椥辻番所ケ口町<span class="data-ref">参考値</span></td><td class="num">212,543</td><td class="num">702,621</td><td class="num">4件</td><td class="num">141,176〜226,667</td></tr>
+<tr><td>北区 紫野西蓮台野町<span class="data-ref">参考値</span></td><td class="num">212,425</td><td class="num">702,231</td><td class="num">4件</td><td class="num">203,085〜866,765</td></tr>
+<tr><td>右京区 太秦朱雀町<span class="data-ref">参考値</span></td><td class="num">211,429</td><td class="num">698,939</td><td class="num">3件</td><td class="num">176,471〜230,769</td></tr>
+<tr><td>右京区 常盤西町<span class="data-ref">参考値</span></td><td class="num">211,111</td><td class="num">697,888</td><td class="num">3件</td><td class="num">77,500〜259,939</td></tr>
+<tr><td>山科区 大宅関生町<span class="data-ref">参考値</span></td><td class="num">209,762</td><td class="num">693,428</td><td class="num">3件</td><td class="num">133,333〜432,981</td></tr>
+<tr><td>伏見区 向島中島町<span class="data-ref">参考値</span></td><td class="num">208,555</td><td class="num">689,438</td><td class="num">4件</td><td class="num">71,667〜208,555</td></tr>
+<tr><td>伏見区 深草瓦町<span class="data-ref">参考値</span></td><td class="num">208,333</td><td class="num">688,704</td><td class="num">3件</td><td class="num">60,870〜294,769</td></tr>
+<tr><td>山科区 四ノ宮岩久保町<span class="data-ref">参考値</span></td><td class="num">208,333</td><td class="num">688,704</td><td class="num">3件</td><td class="num">93,333〜304,762</td></tr>
+<tr><td>伏見区 深草大亀谷東寺町</td><td class="num">207,692</td><td class="num">686,585</td><td class="num">8件</td><td class="num">176,267〜276,688</td></tr>
+<tr><td>左京区 上高野大塚町</td><td class="num">206,667</td><td class="num">683,197</td><td class="num">5件</td><td class="num">177,778〜206,667</td></tr>
+<tr><td>山科区 西野野色町<span class="data-ref">参考値</span></td><td class="num">203,320</td><td class="num">672,132</td><td class="num">4件</td><td class="num">144,444〜213,333</td></tr>
+<tr><td>右京区 嵯峨天龍寺油掛町</td><td class="num">202,899</td><td class="num">670,740</td><td class="num">9件</td><td class="num">183,333〜246,377</td></tr>
+<tr><td>伏見区 羽束師鴨川町</td><td class="num">200,533</td><td class="num">662,919</td><td class="num">21件</td><td class="num">147,826〜250,000</td></tr>
+<tr><td>伏見区 向島二ノ丸町</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">18件</td><td class="num">100,000〜284,948</td></tr>
+<tr><td>伏見区 深草泓ノ壺町</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">5件</td><td class="num">112,500〜461,419</td></tr>
+<tr><td>伏見区 深草西出町<span class="data-ref">参考値</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">3件</td><td class="num">105,882〜278,481</td></tr>
+<tr><td>伏見区 醍醐御霊ケ下町</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">13件</td><td class="num">154,545〜299,883</td></tr>
+<tr><td>伏見区 醍醐新開<span class="data-ref">参考値</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">4件</td><td class="num">171,429〜361,871</td></tr>
+<tr><td>北区 紫野下柏野町</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">7件</td><td class="num">177,778〜361,419</td></tr>
+<tr><td>南区 久世築山町<span class="data-ref">参考値</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">4件</td><td class="num">168,385〜406,873</td></tr>
+<tr><td>右京区 太秦一町芝町<span class="data-ref">参考値</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">3件</td><td class="num">147,600〜220,000</td></tr>
+<tr><td>右京区 嵯峨北堀町<span class="data-ref">参考値</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">3件</td><td class="num">193,548〜816,107</td></tr>
+<tr><td>右京区 嵯峨天龍寺広道町<span class="data-ref">参考値</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">3件</td><td class="num">153,387〜340,676</td></tr>
+<tr><td>右京区 嵯峨野清水町</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">5件</td><td class="num">175,872〜261,419</td></tr>
+<tr><td>右京区 嵯峨野秋街道町<span class="data-ref">参考値</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">3件</td><td class="num">136,667〜294,769</td></tr>
+<tr><td>右京区 嵯峨野芝野町</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">5件</td><td class="num">132,727〜233,333</td></tr>
+<tr><td>山科区 大宅早稲ノ内町<span class="data-ref">参考値</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">4件</td><td class="num">132,981〜325,000</td></tr>
+<tr><td>左京区 修学院泉殿町</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">5件</td><td class="num">184,379〜202,035</td></tr>
+<tr><td>左京区 吉田本町<span class="data-ref">参考値</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">3件</td><td class="num">198,367〜500,000</td></tr>
+<tr><td>左京区 岩倉幡枝町</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">16件</td><td class="num">177,498〜222,581</td></tr>
+<tr><td>右京区 太秦面影町<span class="data-ref">参考値</span></td><td class="num">194,286</td><td class="num">642,268</td><td class="num">3件</td><td class="num">100,000〜400,000</td></tr>
+<tr><td>山科区 栗栖野打越町</td><td class="num">192,308</td><td class="num">635,729</td><td class="num">5件</td><td class="num">128,571〜401,419</td></tr>
+<tr><td>西京区 大原野上里紅葉町</td><td class="num">191,304</td><td class="num">632,410</td><td class="num">7件</td><td class="num">178,571〜215,385</td></tr>
+<tr><td>伏見区 桃山与五郎町</td><td class="num">190,909</td><td class="num">631,104</td><td class="num">7件</td><td class="num">171,429〜309,805</td></tr>
+<tr><td>北区 鷹峯藤林町</td><td class="num">190,830</td><td class="num">630,843</td><td class="num">14件</td><td class="num">44,444〜221,053</td></tr>
+<tr><td>山科区 小野御所ノ内町</td><td class="num">190,830</td><td class="num">630,843</td><td class="num">5件</td><td class="num">100,000〜236,364</td></tr>
+<tr><td>伏見区 深草開土町<span class="data-ref">参考値</span></td><td class="num">190,476</td><td class="num">629,673</td><td class="num">4件</td><td class="num">64,912〜251,852</td></tr>
+<tr><td>右京区 太秦奥殿町<span class="data-ref">参考値</span></td><td class="num">190,443</td><td class="num">629,564</td><td class="num">3件</td><td class="num">130,769〜209,091</td></tr>
+<tr><td>伏見区 羽束師菱川町</td><td class="num">190,010</td><td class="num">628,132</td><td class="num">20件</td><td class="num">117,328〜261,419</td></tr>
+<tr><td>南区 久世大築町<span class="data-ref">参考値</span></td><td class="num">190,000</td><td class="num">628,099</td><td class="num">3件</td><td class="num">178,947〜230,000</td></tr>
+<tr><td>右京区 嵯峨野有栖川町</td><td class="num">190,000</td><td class="num">628,099</td><td class="num">11件</td><td class="num">150,000〜251,852</td></tr>
+<tr><td>西京区 山田久田町<span class="data-ref">参考値</span></td><td class="num">190,000</td><td class="num">628,099</td><td class="num">3件</td><td class="num">123,077〜277,128</td></tr>
+<tr><td>伏見区 醍醐京道町<span class="data-ref">参考値</span></td><td class="num">189,419</td><td class="num">626,178</td><td class="num">4件</td><td class="num">76,471〜240,000</td></tr>
+<tr><td>北区 上賀茂朝露ケ原町</td><td class="num">187,879</td><td class="num">621,088</td><td class="num">5件</td><td class="num">170,000〜190,443</td></tr>
+<tr><td>右京区 谷口梅津間町<span class="data-ref">参考値</span></td><td class="num">187,500</td><td class="num">619,835</td><td class="num">3件</td><td class="num">183,333〜386,753</td></tr>
+<tr><td>東山区 今熊野宝蔵町<span class="data-ref">参考値</span></td><td class="num">186,047</td><td class="num">615,031</td><td class="num">4件</td><td class="num">183,784〜314,286</td></tr>
+<tr><td>左京区 岩倉中町</td><td class="num">185,841</td><td class="num">614,350</td><td class="num">8件</td><td class="num">171,429〜198,820</td></tr>
+<tr><td>伏見区 桃山町泰長老</td><td class="num">185,714</td><td class="num">613,931</td><td class="num">6件</td><td class="num">68,880〜201,189</td></tr>
+<tr><td>山科区 椥辻草海道町</td><td class="num">185,714</td><td class="num">613,931</td><td class="num">7件</td><td class="num">137,500〜200,000</td></tr>
+<tr><td>右京区 嵯峨野神ノ木町</td><td class="num">185,600</td><td class="num">613,554</td><td class="num">7件</td><td class="num">125,000〜220,000</td></tr>
+<tr><td>山科区 御陵下御廟野町<span class="data-ref">参考値</span></td><td class="num">185,383</td><td class="num">612,836</td><td class="num">3件</td><td class="num">135,547〜428,571</td></tr>
+<tr><td>伏見区 小栗栖中山田町</td><td class="num">184,615</td><td class="num">610,297</td><td class="num">6件</td><td class="num">136,364〜197,782</td></tr>
+<tr><td>伏見区 深草大亀谷八島町</td><td class="num">184,000</td><td class="num">608,264</td><td class="num">6件</td><td class="num">118,716〜257,143</td></tr>
+<tr><td>西京区 山田車塚町</td><td class="num">184,000</td><td class="num">608,264</td><td class="num">5件</td><td class="num">168,750〜243,478</td></tr>
+<tr><td>北区 上賀茂葵之森町<span class="data-ref">参考値</span></td><td class="num">183,397</td><td class="num">606,271</td><td class="num">3件</td><td class="num">64,667〜808,444</td></tr>
+<tr><td>西京区 上桂森上町</td><td class="num">183,333</td><td class="num">606,059</td><td class="num">5件</td><td class="num">113,333〜238,462</td></tr>
+<tr><td>右京区 太秦和泉式部町</td><td class="num">181,818</td><td class="num">601,051</td><td class="num">5件</td><td class="num">177,778〜275,000</td></tr>
+<tr><td>右京区 嵯峨中通町<span class="data-ref">参考値</span></td><td class="num">181,818</td><td class="num">601,051</td><td class="num">4件</td><td class="num">143,122〜1,315,850</td></tr>
+<tr><td>右京区 嵯峨新宮町</td><td class="num">181,818</td><td class="num">601,051</td><td class="num">6件</td><td class="num">153,333〜276,923</td></tr>
+<tr><td>右京区 鳴滝蓮花寺町<span class="data-ref">参考値</span></td><td class="num">181,818</td><td class="num">601,051</td><td class="num">3件</td><td class="num">166,667〜224,985</td></tr>
+<tr><td>伏見区 桃山町和泉<span class="data-ref">参考値</span></td><td class="num">180,952</td><td class="num">598,188</td><td class="num">3件</td><td class="num">88,889〜401,419</td></tr>
+<tr><td>東山区 今熊野日吉町</td><td class="num">180,785</td><td class="num">597,636</td><td class="num">5件</td><td class="num">57,213〜292,308</td></tr>
+<tr><td>山科区 勧修寺東堂田町<span class="data-ref">参考値</span></td><td class="num">180,000</td><td class="num">595,041</td><td class="num">4件</td><td class="num">166,667〜195,652</td></tr>
+<tr><td>伏見区 桃山町安芸山</td><td class="num">179,487</td><td class="num">593,345</td><td class="num">5件</td><td class="num">131,891〜264,476</td></tr>
+<tr><td>山科区 小野西浦<span class="data-ref">参考値</span></td><td class="num">177,778</td><td class="num">587,696</td><td class="num">3件</td><td class="num">176,923〜224,531</td></tr>
+<tr><td>山科区 川田菱尾田</td><td class="num">177,778</td><td class="num">587,696</td><td class="num">6件</td><td class="num">73,333〜333,333</td></tr>
+<tr><td>東山区 本町</td><td class="num">177,419</td><td class="num">586,509</td><td class="num">6件</td><td class="num">131,034〜376,923</td></tr>
+<tr><td>西京区 山田平尾町<span class="data-ref">参考値</span></td><td class="num">177,143</td><td class="num">585,597</td><td class="num">4件</td><td class="num">138,889〜281,664</td></tr>
+<tr><td>山科区 安朱堂ノ後町<span class="data-ref">参考値</span></td><td class="num">176,190</td><td class="num">582,446</td><td class="num">3件</td><td class="num">152,381〜180,952</td></tr>
+<tr><td>西京区 大原野上里鳥見町</td><td class="num">175,704</td><td class="num">580,840</td><td class="num">6件</td><td class="num">168,000〜190,909</td></tr>
+<tr><td>伏見区 深草下川原町<span class="data-ref">参考値</span></td><td class="num">175,000</td><td class="num">578,512</td><td class="num">4件</td><td class="num">88,889〜222,222</td></tr>
+<tr><td>山科区 西野山中鳥井町</td><td class="num">175,000</td><td class="num">578,512</td><td class="num">8件</td><td class="num">151,329〜211,765</td></tr>
+<tr><td>西京区 大枝中山町</td><td class="num">175,000</td><td class="num">578,512</td><td class="num">5件</td><td class="num">139,394〜252,331</td></tr>
+<tr><td>西京区 大原野上里勝山町<span class="data-ref">参考値</span></td><td class="num">174,462</td><td class="num">576,734</td><td class="num">3件</td><td class="num">173,913〜183,158</td></tr>
+<tr><td>伏見区 小栗栖森本町</td><td class="num">173,684</td><td class="num">574,162</td><td class="num">5件</td><td class="num">130,667〜184,000</td></tr>
+<tr><td>右京区 山ノ内山ノ下町<span class="data-ref">参考値</span></td><td class="num">173,333</td><td class="num">573,002</td><td class="num">3件</td><td class="num">111,111〜342,857</td></tr>
+<tr><td>山科区 西野今屋敷町</td><td class="num">172,806</td><td class="num">571,259</td><td class="num">5件</td><td class="num">159,056〜244,444</td></tr>
+<tr><td>西京区 大原野上里男鹿町<span class="data-ref">参考値</span></td><td class="num">172,727</td><td class="num">570,998</td><td class="num">3件</td><td class="num">170,833〜227,213</td></tr>
+<tr><td>左京区 岩倉三宅町<span class="data-ref">参考値</span></td><td class="num">172,222</td><td class="num">569,329</td><td class="num">3件</td><td class="num">150,000〜175,000</td></tr>
+<tr><td>西京区 大枝南福西町</td><td class="num">172,222</td><td class="num">569,329</td><td class="num">10件</td><td class="num">165,000〜220,000</td></tr>
+<tr><td>北区 衣笠氷室町<span class="data-ref">参考値</span></td><td class="num">172,190</td><td class="num">569,223</td><td class="num">4件</td><td class="num">168,000〜172,190</td></tr>
+<tr><td>右京区 嵯峨折戸町<span class="data-ref">参考値</span></td><td class="num">171,429</td><td class="num">566,707</td><td class="num">4件</td><td class="num">62,213〜200,000</td></tr>
+<tr><td>西京区 川島滑樋町<span class="data-ref">参考値</span></td><td class="num">171,111</td><td class="num">565,656</td><td class="num">4件</td><td class="num">167,313〜220,000</td></tr>
+<tr><td>山科区 東野北井ノ上町</td><td class="num">170,000</td><td class="num">561,983</td><td class="num">6件</td><td class="num">115,000〜244,444</td></tr>
+<tr><td>北区 紫野中柏野町</td><td class="num">169,231</td><td class="num">559,441</td><td class="num">5件</td><td class="num">162,213〜208,333</td></tr>
+<tr><td>南区 東九条南松ノ木町</td><td class="num">168,107</td><td class="num">555,726</td><td class="num">6件</td><td class="num">115,850〜266,667</td></tr>
+<tr><td>西京区 大枝北福西町<span class="data-ref">参考値</span></td><td class="num">168,000</td><td class="num">555,372</td><td class="num">3件</td><td class="num">131,034〜185,000</td></tr>
+<tr><td>西京区 桂芝ノ下町<span class="data-ref">参考値</span></td><td class="num">167,712</td><td class="num">554,420</td><td class="num">3件</td><td class="num">111,429〜226,667</td></tr>
+<tr><td>右京区 太秦乾町</td><td class="num">166,667</td><td class="num">550,965</td><td class="num">5件</td><td class="num">122,222〜367,656</td></tr>
+<tr><td>西京区 御陵大枝山町</td><td class="num">166,667</td><td class="num">550,965</td><td class="num">13件</td><td class="num">145,455〜191,467</td></tr>
+<tr><td>東山区 今熊野南日吉町</td><td class="num">166,499</td><td class="num">550,410</td><td class="num">12件</td><td class="num">52,213〜283,333</td></tr>
+<tr><td>山科区 東野南井ノ上町</td><td class="num">165,517</td><td class="num">547,164</td><td class="num">14件</td><td class="num">76,667〜250,000</td></tr>
+<tr><td>山科区 西野山射庭ノ上町</td><td class="num">164,071</td><td class="num">542,383</td><td class="num">5件</td><td class="num">162,500〜185,185</td></tr>
+<tr><td>右京区 梅津中村町</td><td class="num">164,000</td><td class="num">542,149</td><td class="num">5件</td><td class="num">125,714〜192,513</td></tr>
+<tr><td>伏見区 深草墨染町</td><td class="num">163,636</td><td class="num">540,945</td><td class="num">5件</td><td class="num">129,412〜296,713</td></tr>
+<tr><td>西京区 嵐山山ノ下町<span class="data-ref">参考値</span></td><td class="num">163,636</td><td class="num">540,945</td><td class="num">3件</td><td class="num">23,077〜185,570</td></tr>
+<tr><td>伏見区 日野野色町<span class="data-ref">参考値</span></td><td class="num">162,500</td><td class="num">537,190</td><td class="num">3件</td><td class="num">122,222〜166,382</td></tr>
+<tr><td>右京区 嵯峨野千代ノ道町<span class="data-ref">参考値</span></td><td class="num">162,500</td><td class="num">537,190</td><td class="num">3件</td><td class="num">160,000〜211,419</td></tr>
+<tr><td>北区 衣笠開キ町<span class="data-ref">参考値</span></td><td class="num">162,162</td><td class="num">536,073</td><td class="num">3件</td><td class="num">131,111〜230,303</td></tr>
+<tr><td>西京区 御陵峰ケ堂町</td><td class="num">161,277</td><td class="num">533,147</td><td class="num">10件</td><td class="num">141,834〜174,578</td></tr>
+<tr><td>伏見区 桃山町大島</td><td class="num">160,000</td><td class="num">528,926</td><td class="num">7件</td><td class="num">111,111〜469,945</td></tr>
+<tr><td>南区 久世大藪町</td><td class="num">160,000</td><td class="num">528,926</td><td class="num">16件</td><td class="num">133,333〜314,752</td></tr>
+<tr><td>山科区 日ノ岡堤谷町<span class="data-ref">参考値</span></td><td class="num">160,000</td><td class="num">528,926</td><td class="num">4件</td><td class="num">136,000〜218,182</td></tr>
+<tr><td>山科区 竹鼻外田町</td><td class="num">160,000</td><td class="num">528,926</td><td class="num">5件</td><td class="num">147,368〜270,000</td></tr>
+<tr><td>伏見区 深草大亀谷大山町</td><td class="num">159,091</td><td class="num">525,921</td><td class="num">6件</td><td class="num">96,552〜237,626</td></tr>
+<tr><td>西京区 大枝東長町</td><td class="num">156,992</td><td class="num">518,982</td><td class="num">6件</td><td class="num">133,333〜325,000</td></tr>
+<tr><td>北区 大宮薬師山東町</td><td class="num">156,522</td><td class="num">517,428</td><td class="num">5件</td><td class="num">136,364〜208,696</td></tr>
+<tr><td>伏見区 淀下津町</td><td class="num">155,536</td><td class="num">514,169</td><td class="num">11件</td><td class="num">117,500〜180,632</td></tr>
+<tr><td>南区 久世東土川町</td><td class="num">154,545</td><td class="num">510,893</td><td class="num">6件</td><td class="num">133,333〜166,667</td></tr>
+<tr><td>山科区 大塚南溝町</td><td class="num">154,197</td><td class="num">509,742</td><td class="num">8件</td><td class="num">104,762〜198,261</td></tr>
+<tr><td>山科区 勧修寺西金ケ崎<span class="data-ref">参考値</span></td><td class="num">153,846</td><td class="num">508,582</td><td class="num">3件</td><td class="num">62,500〜457,143</td></tr>
+<tr><td>左京区 岩倉忠在地町</td><td class="num">153,846</td><td class="num">508,582</td><td class="num">9件</td><td class="num">125,000〜186,667</td></tr>
+<tr><td>西京区 大原野西竹の里町</td><td class="num">153,846</td><td class="num">508,582</td><td class="num">5件</td><td class="num">143,590〜160,000</td></tr>
+<tr><td>伏見区 向島津田町</td><td class="num">152,381</td><td class="num">503,739</td><td class="num">14件</td><td class="num">102,222〜204,301</td></tr>
+<tr><td>山科区 東野八代<span class="data-ref">参考値</span></td><td class="num">152,381</td><td class="num">503,739</td><td class="num">4件</td><td class="num">114,286〜285,446</td></tr>
+<tr><td>北区 紫野十二坊町<span class="data-ref">参考値</span></td><td class="num">152,213</td><td class="num">503,183</td><td class="num">4件</td><td class="num">72,213〜532,213</td></tr>
+<tr><td>山科区 御陵荒巻町<span class="data-ref">参考値</span></td><td class="num">152,213</td><td class="num">503,183</td><td class="num">3件</td><td class="num">9,000〜290,909</td></tr>
+<tr><td>左京区 一乗寺大新開町<span class="data-ref">参考値</span></td><td class="num">152,213</td><td class="num">503,183</td><td class="num">3件</td><td class="num">134,032〜910,976</td></tr>
+<tr><td>左京区 下鴨西本町<span class="data-ref">参考値</span></td><td class="num">152,213</td><td class="num">503,183</td><td class="num">3件</td><td class="num">45,963〜2,080,533</td></tr>
+<tr><td>右京区 宇多野法安寺町</td><td class="num">152,174</td><td class="num">503,055</td><td class="num">5件</td><td class="num">121,739〜164,217</td></tr>
+<tr><td>左京区 岩倉花園町</td><td class="num">152,000</td><td class="num">502,479</td><td class="num">14件</td><td class="num">126,691〜167,742</td></tr>
+<tr><td>北区 紫野西藤ノ森町</td><td class="num">151,351</td><td class="num">500,334</td><td class="num">10件</td><td class="num">77,213〜318,880</td></tr>
+<tr><td>伏見区 久我東町</td><td class="num">150,000</td><td class="num">495,868</td><td class="num">9件</td><td class="num">113,095〜193,939</td></tr>
+<tr><td>山科区 大宅沢町</td><td class="num">150,000</td><td class="num">495,868</td><td class="num">7件</td><td class="num">121,212〜233,333</td></tr>
+<tr><td>山科区 西野大鳥井町</td><td class="num">150,000</td><td class="num">495,868</td><td class="num">15件</td><td class="num">100,000〜219,512</td></tr>
+<tr><td>西京区 大原野東境谷町<span class="data-ref">参考値</span></td><td class="num">150,000</td><td class="num">495,868</td><td class="num">4件</td><td class="num">102,778〜165,217</td></tr>
+<tr><td>右京区 北嵯峨北ノ段町<span class="data-ref">参考値</span></td><td class="num">148,000</td><td class="num">489,256</td><td class="num">3件</td><td class="num">123,810〜161,905</td></tr>
+<tr><td>西京区 樫原下ノ町<span class="data-ref">参考値</span></td><td class="num">147,619</td><td class="num">487,997</td><td class="num">4件</td><td class="num">131,915〜351,351</td></tr>
+<tr><td>伏見区 淀新町</td><td class="num">147,435</td><td class="num">487,388</td><td class="num">5件</td><td class="num">100,000〜185,362</td></tr>
+<tr><td>左京区 修学院北沮沢町<span class="data-ref">参考値</span></td><td class="num">147,368</td><td class="num">487,167</td><td class="num">4件</td><td class="num">142,690〜227,889</td></tr>
+<tr><td>西京区 嵐山東海道町<span class="data-ref">参考値</span></td><td class="num">147,059</td><td class="num">486,145</td><td class="num">3件</td><td class="num">129,412〜164,444</td></tr>
+<tr><td>伏見区 久我石原町</td><td class="num">146,667</td><td class="num">484,850</td><td class="num">14件</td><td class="num">77,778〜170,000</td></tr>
+<tr><td>伏見区 久我御旅町</td><td class="num">146,512</td><td class="num">484,337</td><td class="num">8件</td><td class="num">144,444〜223,759</td></tr>
+<tr><td>山科区 御陵久保町<span class="data-ref">参考値</span></td><td class="num">146,154</td><td class="num">483,154</td><td class="num">4件</td><td class="num">108,333〜534,032</td></tr>
+<tr><td>伏見区 向島大黒<span class="data-ref">参考値</span></td><td class="num">145,455</td><td class="num">480,843</td><td class="num">3件</td><td class="num">142,857〜146,341</td></tr>
+<tr><td>伏見区 石田内里町</td><td class="num">145,455</td><td class="num">480,843</td><td class="num">7件</td><td class="num">121,739〜260,664</td></tr>
+<tr><td>山科区 御陵別所町</td><td class="num">144,656</td><td class="num">478,202</td><td class="num">6件</td><td class="num">141,935〜176,471</td></tr>
+<tr><td>中京区 西ノ京右馬寮町<span class="data-ref">参考値</span></td><td class="num">144,000</td><td class="num">476,033</td><td class="num">4件</td><td class="num">124,322〜212,213</td></tr>
+<tr><td>伏見区 桃山町養斉<span class="data-ref">参考値</span></td><td class="num">144,000</td><td class="num">476,033</td><td class="num">4件</td><td class="num">92,308〜210,811</td></tr>
+<tr><td>北区 紫竹西南町</td><td class="num">143,880</td><td class="num">475,636</td><td class="num">10件</td><td class="num">109,356〜243,122</td></tr>
+<tr><td>北区 大宮一ノ井町</td><td class="num">142,857</td><td class="num">472,255</td><td class="num">5件</td><td class="num">114,713〜166,667</td></tr>
+<tr><td>右京区 嵯峨苅分町</td><td class="num">141,667</td><td class="num">468,321</td><td class="num">7件</td><td class="num">66,667〜225,000</td></tr>
+<tr><td>山科区 竹鼻扇町<span class="data-ref">参考値</span></td><td class="num">141,667</td><td class="num">468,321</td><td class="num">3件</td><td class="num">91,176〜186,667</td></tr>
+<tr><td>西京区 嵐山茶尻町</td><td class="num">140,741</td><td class="num">465,259</td><td class="num">6件</td><td class="num">95,349〜189,543</td></tr>
+<tr><td>山科区 御陵山ノ谷<span class="data-ref">参考値</span></td><td class="num">140,000</td><td class="num">462,810</td><td class="num">4件</td><td class="num">127,273〜151,351</td></tr>
+<tr><td>左京区 吉田近衛町<span class="data-ref">参考値</span></td><td class="num">139,713</td><td class="num">461,861</td><td class="num">3件</td><td class="num">93,880〜458,824</td></tr>
+<tr><td>右京区 宇多野御池町<span class="data-ref">参考値</span></td><td class="num">139,394</td><td class="num">460,807</td><td class="num">3件</td><td class="num">60,000〜145,455</td></tr>
+<tr><td>伏見区 深草大亀谷万帖敷町</td><td class="num">139,130</td><td class="num">459,934</td><td class="num">13件</td><td class="num">82,759〜179,417</td></tr>
+<tr><td>山科区 勧修寺瀬戸河原町</td><td class="num">138,889</td><td class="num">459,137</td><td class="num">5件</td><td class="num">123,077〜172,213</td></tr>
+<tr><td>南区 西九条西柳ノ内町<span class="data-ref">参考値</span></td><td class="num">138,710</td><td class="num">458,545</td><td class="num">4件</td><td class="num">83,333〜138,889</td></tr>
+<tr><td>伏見区 深草藪之内町<span class="data-ref">参考値</span></td><td class="num">138,667</td><td class="num">458,403</td><td class="num">4件</td><td class="num">128,571〜141,176</td></tr>
+<tr><td>右京区 嵯峨大覚寺門前六道町</td><td class="num">138,462</td><td class="num">457,726</td><td class="num">5件</td><td class="num">109,091〜188,000</td></tr>
+<tr><td>伏見区 向島立河原町</td><td class="num">137,931</td><td class="num">455,970</td><td class="num">7件</td><td class="num">95,455〜150,000</td></tr>
+<tr><td>山科区 音羽八ノ坪</td><td class="num">137,500</td><td class="num">454,545</td><td class="num">5件</td><td class="num">100,000〜306,693</td></tr>
+<tr><td>山科区 西野楳本町</td><td class="num">136,364</td><td class="num">450,790</td><td class="num">8件</td><td class="num">83,077〜257,143</td></tr>
+<tr><td>西京区 上桂宮ノ後町<span class="data-ref">参考値</span></td><td class="num">136,364</td><td class="num">450,790</td><td class="num">4件</td><td class="num">68,966〜211,765</td></tr>
+<tr><td>西京区 大原野西境谷町</td><td class="num">136,364</td><td class="num">450,790</td><td class="num">7件</td><td class="num">120,000〜156,522</td></tr>
+<tr><td>伏見区 日野奥出<span class="data-ref">参考値</span></td><td class="num">135,385</td><td class="num">447,554</td><td class="num">4件</td><td class="num">69,231〜229,840</td></tr>
+<tr><td>右京区 山ノ内荒木町</td><td class="num">133,333</td><td class="num">440,770</td><td class="num">6件</td><td class="num">120,000〜166,667</td></tr>
+<tr><td>右京区 梅津罧原町</td><td class="num">133,333</td><td class="num">440,770</td><td class="num">7件</td><td class="num">93,936〜239,196</td></tr>
+<tr><td>西京区 大原野上里南ノ町<span class="data-ref">参考値</span></td><td class="num">133,333</td><td class="num">440,770</td><td class="num">4件</td><td class="num">42,424〜133,333</td></tr>
+<tr><td>西京区 大枝西新林町</td><td class="num">133,333</td><td class="num">440,770</td><td class="num">9件</td><td class="num">123,810〜170,000</td></tr>
+<tr><td>伏見区 淀際目町<span class="data-ref">参考値</span></td><td class="num">132,500</td><td class="num">438,017</td><td class="num">3件</td><td class="num">129,412〜134,286</td></tr>
+<tr><td>伏見区 淀木津町</td><td class="num">130,533</td><td class="num">431,514</td><td class="num">5件</td><td class="num">121,739〜166,168</td></tr>
+<tr><td>山科区 厨子奥苗代元町<span class="data-ref">参考値</span></td><td class="num">130,000</td><td class="num">429,752</td><td class="num">3件</td><td class="num">63,158〜175,000</td></tr>
+<tr><td>左京区 田中南西浦町<span class="data-ref">参考値</span></td><td class="num">130,000</td><td class="num">429,752</td><td class="num">3件</td><td class="num">33,333〜152,213</td></tr>
+<tr><td>左京区 岩倉長谷町</td><td class="num">128,571</td><td class="num">425,028</td><td class="num">17件</td><td class="num">103,704〜162,963</td></tr>
+<tr><td>右京区 梅津北浦町<span class="data-ref">参考値</span></td><td class="num">128,000</td><td class="num">423,140</td><td class="num">3件</td><td class="num">80,000〜209,457</td></tr>
+<tr><td>西京区 大枝北沓掛町</td><td class="num">128,000</td><td class="num">423,140</td><td class="num">9件</td><td class="num">107,692〜157,143</td></tr>
+<tr><td>右京区 鳴滝川西町<span class="data-ref">参考値</span></td><td class="num">127,273</td><td class="num">420,737</td><td class="num">4件</td><td class="num">110,000〜136,364</td></tr>
+<tr><td>右京区 梅津上田町</td><td class="num">126,316</td><td class="num">417,574</td><td class="num">5件</td><td class="num">111,111〜142,857</td></tr>
+<tr><td>伏見区 羽束師古川町</td><td class="num">125,714</td><td class="num">415,583</td><td class="num">6件</td><td class="num">123,120〜154,167</td></tr>
+<tr><td>北区 大宮西野山町<span class="data-ref">参考値</span></td><td class="num">125,221</td><td class="num">413,954</td><td class="num">4件</td><td class="num">100,000〜195,221</td></tr>
+<tr><td>伏見区 南浜学区</td><td class="num">125,000</td><td class="num">413,223</td><td class="num">8件</td><td class="num">46,154〜280,000</td></tr>
+<tr><td>山科区 大塚丹田<span class="data-ref">参考値</span></td><td class="num">125,000</td><td class="num">413,223</td><td class="num">3件</td><td class="num">108,333〜233,333</td></tr>
+<tr><td>西京区 大枝沓掛町</td><td class="num">125,000</td><td class="num">413,223</td><td class="num">7件</td><td class="num">53,191〜161,771</td></tr>
+<tr><td>南区 西九条東島町</td><td class="num">124,000</td><td class="num">409,917</td><td class="num">5件</td><td class="num">118,880〜291,892</td></tr>
+<tr><td>伏見区 醍醐古道町<span class="data-ref">参考値</span></td><td class="num">122,222</td><td class="num">404,040</td><td class="num">4件</td><td class="num">119,048〜136,364</td></tr>
+<tr><td>右京区 嵯峨甲塚町<span class="data-ref">参考値</span></td><td class="num">122,222</td><td class="num">404,040</td><td class="num">4件</td><td class="num">88,889〜157,895</td></tr>
+<tr><td>伏見区 深草大亀谷東古御香町<span class="data-ref">参考値</span></td><td class="num">121,212</td><td class="num">400,701</td><td class="num">3件</td><td class="num">117,671〜155,556</td></tr>
+<tr><td>伏見区 向島庚申町</td><td class="num">120,000</td><td class="num">396,694</td><td class="num">8件</td><td class="num">101,429〜162,963</td></tr>
+<tr><td>南区 上鳥羽西浦町</td><td class="num">120,000</td><td class="num">396,694</td><td class="num">5件</td><td class="num">114,286〜220,000</td></tr>
+<tr><td>山科区 音羽草田町<span class="data-ref">参考値</span></td><td class="num">120,000</td><td class="num">396,694</td><td class="num">4件</td><td class="num">110,811〜163,636</td></tr>
+<tr><td>中京区 壬生賀陽御所町<span class="data-ref">参考値</span></td><td class="num">118,880</td><td class="num">392,992</td><td class="num">3件</td><td class="num">85,547〜460,000</td></tr>
+<tr><td>山科区 北花山市田町<span class="data-ref">参考値</span></td><td class="num">117,760</td><td class="num">389,289</td><td class="num">3件</td><td class="num">11,538〜184,783</td></tr>
+<tr><td>伏見区 久我本町</td><td class="num">115,789</td><td class="num">382,774</td><td class="num">12件</td><td class="num">75,904〜168,555</td></tr>
+<tr><td>南区 東九条南山王町<span class="data-ref">参考値</span></td><td class="num">115,547</td><td class="num">381,974</td><td class="num">3件</td><td class="num">76,000〜523,077</td></tr>
+<tr><td>右京区 花園大藪町<span class="data-ref">参考値</span></td><td class="num">115,385</td><td class="num">381,438</td><td class="num">4件</td><td class="num">91,304〜161,538</td></tr>
+<tr><td>西京区 松尾鈴川町</td><td class="num">115,294</td><td class="num">381,137</td><td class="num">8件</td><td class="num">106,250〜181,270</td></tr>
+<tr><td>伏見区 納所和泉屋<span class="data-ref">参考値</span></td><td class="num">114,286</td><td class="num">377,805</td><td class="num">4件</td><td class="num">57,500〜163,284</td></tr>
+<tr><td>山科区 御陵岡ノ西町<span class="data-ref">参考値</span></td><td class="num">114,238</td><td class="num">377,646</td><td class="num">3件</td><td class="num">32,000〜322,288</td></tr>
+<tr><td>山科区 勧修寺柴山</td><td class="num">114,185</td><td class="num">377,471</td><td class="num">5件</td><td class="num">112,000〜287,250</td></tr>
+<tr><td>伏見区 羽束師志水町</td><td class="num">112,500</td><td class="num">371,901</td><td class="num">8件</td><td class="num">52,222〜161,536</td></tr>
+<tr><td>左京区 一乗寺里ノ前町<span class="data-ref">参考値</span></td><td class="num">112,213</td><td class="num">370,952</td><td class="num">3件</td><td class="num">55,850〜306,667</td></tr>
+<tr><td>北区 上賀茂北ノ原町</td><td class="num">111,652</td><td class="num">369,098</td><td class="num">11件</td><td class="num">101,419〜166,197</td></tr>
+<tr><td>伏見区 納所中河原<span class="data-ref">参考値</span></td><td class="num">111,111</td><td class="num">367,309</td><td class="num">4件</td><td class="num">71,111〜200,000</td></tr>
+<tr><td>山科区 西野山百々町</td><td class="num">111,111</td><td class="num">367,309</td><td class="num">7件</td><td class="num">85,714〜200,000</td></tr>
+<tr><td>左京区 静市市原町</td><td class="num">111,111</td><td class="num">367,309</td><td class="num">15件</td><td class="num">86,933〜169,514</td></tr>
+<tr><td>右京区 梅津林口町</td><td class="num">110,769</td><td class="num">366,178</td><td class="num">10件</td><td class="num">78,000〜166,000</td></tr>
+<tr><td>西京区 山田北ノ町</td><td class="num">110,053</td><td class="num">363,812</td><td class="num">5件</td><td class="num">60,000〜161,981</td></tr>
+<tr><td>伏見区 久我森の宮町</td><td class="num">109,677</td><td class="num">362,569</td><td class="num">7件</td><td class="num">30,612〜200,000</td></tr>
+<tr><td>山科区 勧修寺東栗栖野町<span class="data-ref">参考値</span></td><td class="num">109,212</td><td class="num">361,031</td><td class="num">3件</td><td class="num">70,588〜120,000</td></tr>
+<tr><td>伏見区 深草大亀谷岩山町<span class="data-ref">参考値</span></td><td class="num">109,091</td><td class="num">360,631</td><td class="num">3件</td><td class="num">86,364〜117,949</td></tr>
+<tr><td>山科区 大塚中溝</td><td class="num">109,091</td><td class="num">360,631</td><td class="num">5件</td><td class="num">100,000〜154,000</td></tr>
+<tr><td>右京区 太秦三尾町<span class="data-ref">参考値</span></td><td class="num">108,885</td><td class="num">359,950</td><td class="num">3件</td><td class="num">95,830〜134,271</td></tr>
+<tr><td>山科区 西野櫃川町</td><td class="num">108,624</td><td class="num">359,088</td><td class="num">6件</td><td class="num">9,231〜133,333</td></tr>
+<tr><td>伏見区 深草僧坊町<span class="data-ref">参考値</span></td><td class="num">108,108</td><td class="num">357,382</td><td class="num">4件</td><td class="num">106,000〜154,762</td></tr>
+<tr><td>伏見区 淀本町<span class="data-ref">参考値</span></td><td class="num">107,692</td><td class="num">356,007</td><td class="num">3件</td><td class="num">83,122〜225,000</td></tr>
+<tr><td>南区 上鳥羽塔ノ森柴東町<span class="data-ref">参考値</span></td><td class="num">107,143</td><td class="num">354,192</td><td class="num">4件</td><td class="num">92,807〜181,818</td></tr>
+<tr><td>伏見区 向島本丸町<span class="data-ref">参考値</span></td><td class="num">104,762</td><td class="num">346,321</td><td class="num">3件</td><td class="num">44,444〜108,108</td></tr>
+<tr><td>伏見区 深草大亀谷古御香町<span class="data-ref">参考値</span></td><td class="num">104,348</td><td class="num">344,952</td><td class="num">3件</td><td class="num">54,545〜356,417</td></tr>
+<tr><td>伏見区 桃山町伊賀<span class="data-ref">参考値</span></td><td class="num">100,089</td><td class="num">330,873</td><td class="num">3件</td><td class="num">50,000〜111,111</td></tr>
+<tr><td>伏見区 日野岡西町<span class="data-ref">参考値</span></td><td class="num">100,000</td><td class="num">330,578</td><td class="num">3件</td><td class="num">91,667〜118,182</td></tr>
+<tr><td>伏見区 日野谷寺町<span class="data-ref">参考値</span></td><td class="num">100,000</td><td class="num">330,578</td><td class="num">3件</td><td class="num">85,312〜244,444</td></tr>
+<tr><td>伏見区 石田大受町<span class="data-ref">参考値</span></td><td class="num">100,000</td><td class="num">330,578</td><td class="num">3件</td><td class="num">22,667〜126,667</td></tr>
+<tr><td>伏見区 醍醐外山街道町</td><td class="num">100,000</td><td class="num">330,578</td><td class="num">9件</td><td class="num">85,455〜114,000</td></tr>
+<tr><td>北区 上賀茂南大路町<span class="data-ref">参考値</span></td><td class="num">100,000</td><td class="num">330,578</td><td class="num">4件</td><td class="num">18,880〜232,000</td></tr>
+<tr><td>北区 西賀茂今原町<span class="data-ref">参考値</span></td><td class="num">100,000</td><td class="num">330,578</td><td class="num">4件</td><td class="num">71,429〜242,371</td></tr>
+<tr><td>山科区 西野山欠ノ上町<span class="data-ref">参考値</span></td><td class="num">100,000</td><td class="num">330,578</td><td class="num">3件</td><td class="num">42,000〜130,000</td></tr>
+<tr><td>西京区 大原野上里北ノ町</td><td class="num">100,000</td><td class="num">330,578</td><td class="num">5件</td><td class="num">42,857〜103,704</td></tr>
+<tr><td>伏見区 淀池上町</td><td class="num">96,970</td><td class="num">320,562</td><td class="num">5件</td><td class="num">50,000〜110,526</td></tr>
+<tr><td>西京区 松室追上ゲ町<span class="data-ref">参考値</span></td><td class="num">95,070</td><td class="num">314,281</td><td class="num">3件</td><td class="num">44,444〜151,433</td></tr>
+<tr><td>伏見区 久我西出町</td><td class="num">94,737</td><td class="num">313,180</td><td class="num">5件</td><td class="num">74,459〜152,943</td></tr>
+<tr><td>伏見区 向島吹田河原町<span class="data-ref">参考値</span></td><td class="num">92,308</td><td class="num">305,150</td><td class="num">3件</td><td class="num">71,111〜182,394</td></tr>
+<tr><td>山科区 東野百拍子町<span class="data-ref">参考値</span></td><td class="num">91,892</td><td class="num">303,775</td><td class="num">3件</td><td class="num">48,889〜200,000</td></tr>
+<tr><td>伏見区 桃山町遠山<span class="data-ref">参考値</span></td><td class="num">91,765</td><td class="num">303,355</td><td class="num">4件</td><td class="num">82,143〜125,000</td></tr>
+<tr><td>山科区 川田西浦町<span class="data-ref">参考値</span></td><td class="num">90,409</td><td class="num">298,873</td><td class="num">4件</td><td class="num">80,000〜108,498</td></tr>
+<tr><td>伏見区 醍醐槇ノ内町</td><td class="num">87,500</td><td class="num">289,256</td><td class="num">10件</td><td class="num">69,091〜118,182</td></tr>
+<tr><td>伏見区 納所岸ノ下<span class="data-ref">参考値</span></td><td class="num">87,273</td><td class="num">288,506</td><td class="num">3件</td><td class="num">43,333〜166,667</td></tr>
+<tr><td>左京区 修学院千万田町</td><td class="num">83,333</td><td class="num">275,481</td><td class="num">5件</td><td class="num">74,074〜161,290</td></tr>
+<tr><td>伏見区 醍醐上ノ山町</td><td class="num">82,000</td><td class="num">271,074</td><td class="num">5件</td><td class="num">69,565〜282,981</td></tr>
+<tr><td>山科区 上花山久保町<span class="data-ref">参考値</span></td><td class="num">82,000</td><td class="num">271,074</td><td class="num">3件</td><td class="num">48,000〜185,547</td></tr>
+<tr><td>伏見区 石田大山町<span class="data-ref">参考値</span></td><td class="num">81,818</td><td class="num">270,473</td><td class="num">4件</td><td class="num">46,154〜101,818</td></tr>
+<tr><td>西京区 大原野灰方町<span class="data-ref">参考値</span></td><td class="num">80,645</td><td class="num">266,595</td><td class="num">3件</td><td class="num">74,167〜85,556</td></tr>
+<tr><td>北区 上賀茂中ノ坂町<span class="data-ref">参考値</span></td><td class="num">80,000</td><td class="num">264,463</td><td class="num">3件</td><td class="num">62,500〜85,000</td></tr>
+<tr><td>山科区 北花山中道町</td><td class="num">80,000</td><td class="num">264,463</td><td class="num">8件</td><td class="num">77,143〜175,704</td></tr>
+<tr><td>伏見区 深草鞍ケ谷<span class="data-ref">参考値</span></td><td class="num">78,261</td><td class="num">258,714</td><td class="num">4件</td><td class="num">76,190〜133,333</td></tr>
+<tr><td>伏見区 淀樋爪町</td><td class="num">75,455</td><td class="num">249,438</td><td class="num">9件</td><td class="num">42,857〜141,667</td></tr>
+<tr><td>山科区 大宅古海道町</td><td class="num">75,000</td><td class="num">247,934</td><td class="num">7件</td><td class="num">68,889〜237,500</td></tr>
+<tr><td>西京区 大原野北春日町<span class="data-ref">参考値</span></td><td class="num">75,000</td><td class="num">247,934</td><td class="num">3件</td><td class="num">54,217〜150,000</td></tr>
+<tr><td>右京区 西京極下沢町<span class="data-ref">参考値</span></td><td class="num">73,333</td><td class="num">242,423</td><td class="num">4件</td><td class="num">69,333〜348,914</td></tr>
+<tr><td>山科区 小山一石畑<span class="data-ref">参考値</span></td><td class="num">72,222</td><td class="num">238,750</td><td class="num">3件</td><td class="num">35,385〜73,984</td></tr>
+<tr><td>左京区 岩倉中在地町</td><td class="num">66,412</td><td class="num">219,544</td><td class="num">5件</td><td class="num">42,500〜86,087</td></tr>
+<tr><td>伏見区 淀生津町<span class="data-ref">参考値</span></td><td class="num">65,000</td><td class="num">214,876</td><td class="num">3件</td><td class="num">38,710〜82,667</td></tr>
+<tr><td>北区 大北山原谷乾町</td><td class="num">63,636</td><td class="num">210,367</td><td class="num">12件</td><td class="num">24,762〜96,970</td></tr>
+<tr><td>左京区 吉田中阿達町<span class="data-ref">参考値</span></td><td class="num">61,304</td><td class="num">202,658</td><td class="num">3件</td><td class="num">61,185〜300,133</td></tr>
+<tr><td>西京区 大枝西長町<span class="data-ref">参考値</span></td><td class="num">60,000</td><td class="num">198,347</td><td class="num">3件</td><td class="num">15,000〜130,000</td></tr>
+<tr><td>西京区 大原野上羽町<span class="data-ref">参考値</span></td><td class="num">55,743</td><td class="num">184,274</td><td class="num">4件</td><td class="num">20,779〜87,097</td></tr>
+<tr><td>伏見区 深草中ノ島町<span class="data-ref">参考値</span></td><td class="num">52,941</td><td class="num">175,012</td><td class="num">4件</td><td class="num">25,000〜176,471</td></tr>
+<tr><td>左京区 八瀬秋元町<span class="data-ref">参考値</span></td><td class="num">45,029</td><td class="num">148,856</td><td class="num">3件</td><td class="num">24,000〜59,747</td></tr>
+<tr><td>伏見区 淀美豆町</td><td class="num">45,000</td><td class="num">148,760</td><td class="num">8件</td><td class="num">38,710〜70,909</td></tr>
+<tr><td>山科区 四ノ宮小金塚</td><td class="num">40,000</td><td class="num">132,231</td><td class="num">6件</td><td class="num">26,087〜70,000</td></tr>
+<tr><td>西京区 大原野南春日町<span class="data-ref">参考値</span></td><td class="num">25,291</td><td class="num">83,607</td><td class="num">3件</td><td class="num">10,000〜45,714</td></tr>
+<tr><td>右京区 京北周山町</td><td class="num">14,375</td><td class="num">47,521</td><td class="num">6件</td><td class="num">7,143〜33,333</td></tr>
+<tr><td>右京区 京北下弓削町<span class="data-ref">参考値</span></td><td class="num">7,576</td><td class="num">25,045</td><td class="num">4件</td><td class="num">1,111〜12,903</td></tr>
+</tbody></table></div>
+<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。全市町の一覧は<a href="/data/">地区別 坪単価・相場データ</a>をご覧ください。</p>
+<h2 class="cms-h2">他の市町の地区別データ</h2>
+<div class="cms-chips"><a class="cms-chip" href="/data/kawanishi/">川西市<small>52地区</small></a><a class="cms-chip" href="/data/inagawa/">猪名川町<small>11地区</small></a><a class="cms-chip" href="/data/takarazuka/">宝塚市<small>82地区</small></a><a class="cms-chip" href="/data/itami/">伊丹市<small>60地区</small></a><a class="cms-chip" href="/data/amagasaki/">尼崎市<small>93地区</small></a><a class="cms-chip" href="/data/kobe/">神戸市<small>420地区</small></a><a class="cms-chip" href="/data/osaka/">大阪市<small>438地区</small></a><a class="cms-chip" href="/data/nishinomiya/">西宮市<small>167地区</small></a><a class="cms-chip" href="/data/neyagawa/">寝屋川市<small>103地区</small></a></div>
+<h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener">国土交通省「不動産情報ライブラリ」</a>）</dd><dt>集計時点</dt><dd>2026年11月30日時点の公表データをもとに集計</dd><dt>中央値</dt><dd>地区内の取引価格（㎡単価）を安い順に並べたときの真ん中の値です</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>
+<p style="font-size:15px;line-height:1.95;max-width:760px">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="/form/">無料AI査定</a>や現地確認のうえでご案内しています。</p>
+<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">京都市のご自宅の価格を知りたい方へ</p><p style="font-size:14.5px;line-height:1.8;margin:0 0 8px">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p><a href="/form/">無料AI査定をする</a><a href="/area/kyoto/" class="alt">京都市のエリアページを見る</a></div>
+</div>
+</main>
+<!-- Float Button Container -->
+    <div class="float-btn-container">
+        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="float-btn float-btn-line" data-track="float-line" title="LINEで相談">LINE<br>相談</a>
+        <a href="/form/" class="float-btn float-btn-inquiry" data-track="float-inquiry" title="無料査定">無料<br>査定</a>
+    </div>
+    
+    <!-- Footer -->
+    <footer style="background:#0f2456;color:rgba(255,255,255,.55);padding:32px 5% 20px;font-size:13.5px;line-height:1.9;text-align:center">
+  <div style="max-width:900px;margin:0 auto">
+    <p style="margin-bottom:12px"><span style="display:inline-block;background:#fff;border-radius:10px;padding:10px 18px;line-height:0"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" style="display:block"></picture></span></p>
+    <p style="margin-bottom:6px">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
+    <p style="margin-bottom:6px">宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
+    <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
+    <p style="margin-bottom:6px">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489" style="color:inherit">090-8161-6489</a></p>
+    <p style="margin-bottom:6px">当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
+    <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a></p>
+    <p style="margin-bottom:10px"><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">公式Instagram（@agentyell）</a></p>
+    <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a></p>
+    <p style="color:rgba(255,255,255,.62);font-size:13px">&copy; 2026 合同会社エージェントエール. All rights reserved.</p>
+  </div>
+</footer>
+<nav class="m-cta" aria-label="スマホ用クイック連絡">
+  <a href="tel:0727028043"><span class="ic" aria-hidden="true">📞</span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span>LINE相談</a>
+  <a href="/form/" class="primary"><span class="ic" aria-hidden="true">🏠</span>AI査定</a>
+</nav>
+<script>
+        // Float Button: Show/Hide on Scroll
+        window.addEventListener('scroll', () => {
+            const container = document.querySelector('.float-btn-container');
+            if (window.scrollY >= 400) {
+                document.body.classList.add('scroll-down');
+            } else {
+                document.body.classList.remove('scroll-down');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -12,3 +12,5 @@ User-agent: SemrushBot
 Disallow: /
 
 Sitemap: https://agentyell.jp/sitemap.xml
+Sitemap: https://agentyell.jp/sitemap-main.xml
+Sitemap: https://agentyell.jp/sitemap-districts.xml
