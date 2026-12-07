@@ -281,10 +281,36 @@ function relatedPosts(p, posts) {
 
 // GAS側の本文変換で見出し化されずに残った Markdown 見出し(## / ###)を、ビルド時に見出しタグへ変換する。
 // 根本対応は CmsContent.gs 側の変換修正(GASデプロイが必要)。それまでの間、表示側で吸収する。
-function fixBodyHtml(html) {
-  return String(html || '')
+// コラム本文中の画像で alt が無い/空のものに付ける既知の図版alt（DriveファイルID→alt）
+const BODY_IMG_ALTS = {
+  '1Yoa30v60VpPifSUEpUvfzixhUkmEYpxl': '空き家売却の買取と仲介の違いを解説するイメージ',
+  '15Mv1io2CLLTb2GXC4TC-EhjZXru9pxOC': '買取業者と仲介業者のメリット・デメリット比較のイメージ',
+  '1uFXGi8CZUcTpwY20Xdtjs45FQgulHpRB': '空き家売却の相談先の選び方を解説するイメージ',
+  '1UlnE4wS7T-idDhc0559vHwoXCEUNaOBZ': '北摂・京阪・東大阪エリアの空き家売却実績のイメージ',
+};
+function fixBodyHtml(html, fallbackTitle) {
+  const out = String(html || '')
     .replace(/(^|\n)[ \t]*###[ \t]+([^\n]+)/g, '$1<h3>$2</h3>')
     .replace(/(^|\n)[ \t]*##[ \t]+([^\n]+)/g, '$1<h2>$2</h2>');
+  // 本文画像の alt 補完：既知ID→文脈見出し→記事タイトルの順で決める（SEO/アクセシビリティ基礎）
+  let lastHeading = '';
+  return out.replace(/<h[23][^>]*>([\s\S]*?)<\/h[23]>|<img\b[^>]*>/gi, (m, htext) => {
+    if (htext !== undefined) {
+      lastHeading = htext.replace(/<[^>]+>/g, '').trim();
+      return m;
+    }
+    const altM = m.match(/\balt\s*=\s*"([^"]*)"/i) || m.match(/\balt\s*=\s*'([^']*)'/i);
+    if (altM && altM[1].trim()) return m;
+    let alt = '';
+    const idM = m.match(/[?&]id=([A-Za-z0-9_-]+)/) || m.match(/\/d\/([A-Za-z0-9_-]+)/);
+    if (idM && BODY_IMG_ALTS[idM[1]]) alt = BODY_IMG_ALTS[idM[1]];
+    else if (lastHeading) alt = '「' + lastHeading + '」のイメージ';
+    else if (fallbackTitle) alt = '「' + String(fallbackTitle).trim() + '」のイメージ';
+    if (!alt) return m;
+    const safe = alt.replace(/"/g, '&quot;');
+    if (altM) return m.replace(/\balt\s*=\s*"[^"]*"|\balt\s*=\s*'[^']*'/i, 'alt="' + safe + '"');
+    return m.replace(/<img\b/i, '<img alt="' + safe + '"');
+  });
 }
 
 // ---------- コラムのコメント（承認済みのみ表示＋投稿フォーム） ----------
@@ -359,7 +385,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
     ${p.author ? `<span>執筆：${esc(p.author)}</span>` : ''}</div>
   <h1>${esc(p.title)}</h1>
   ${p.image ? `<img class="cms-eyecatch" src="${esc(p.image)}" alt="${esc(p.title)}" referrerpolicy="no-referrer">` : ''}
-  ${fixBodyHtml(p.bodyHtml)}
+  ${fixBodyHtml(p.bodyHtml, p.title)}
   ${(p.tags || []).length ? `<div class="cms-tags">${p.tags.map((t) => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
   ${postLpLink(p)}
   <div class="cms-cta">
