@@ -72,10 +72,12 @@
   .hero-photo-sm { min-height: 320px; }
 }
 
-/* ヒーローの入場アニメーション（上品に・段階ずらし） */
+/* ヒーローの入場アニメーション（上品に・段階ずらし）
+   ※ opacity は使わない: opacity:0 開始だと H1 の初回ペイントが LCP に
+     記録されず、表示が大幅に遅れて見える（2026-12-07 PageSpeed 対策） */
 @keyframes heroUp {
-  from { opacity: 0; transform: translateY(22px); }
-  to   { opacity: 1; transform: none; }
+  from { transform: translateY(22px); }
+  to   { transform: none; }
 }
 .hero-photo .hero-badge,
 .hero-photo .hero-bar,
