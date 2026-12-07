@@ -24,7 +24,17 @@
       "permanent": true
     },
     {
+      "source": "/company/",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
       "source": "/staff",
+      "destination": "/staff/koji",
+      "permanent": true
+    },
+    {
+      "source": "/staff/",
       "destination": "/staff/koji",
       "permanent": true
     },
@@ -39,12 +49,22 @@
       "permanent": true
     },
     {
+      "source": "/staff/detail/",
+      "destination": "/staff/koji",
+      "permanent": true
+    },
+    {
       "source": "/sellingbknlist",
       "destination": "/sell",
       "permanent": true
     },
     {
       "source": "/sellingbknlist/:path*",
+      "destination": "/sell",
+      "permanent": true
+    },
+    {
+      "source": "/sellingbknlist/",
       "destination": "/sell",
       "permanent": true
     },
@@ -89,12 +109,22 @@
       "permanent": true
     },
     {
+      "source": "/contact/",
+      "destination": "/form",
+      "permanent": true
+    },
+    {
       "source": "/voice/detail",
       "destination": "/voice",
       "permanent": true
     },
     {
       "source": "/voice/detail/:path*",
+      "destination": "/voice",
+      "permanent": true
+    },
+    {
+      "source": "/voice/detail/",
       "destination": "/voice",
       "permanent": true
     },
@@ -109,12 +139,22 @@
       "permanent": true
     },
     {
+      "source": "/news/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/rule",
       "destination": "/terms",
       "permanent": true
     },
     {
       "source": "/rule/:path*",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/rule/",
       "destination": "/terms",
       "permanent": true
     },
@@ -126,6 +166,56 @@
     {
       "source": "/cookie/:path*",
       "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/cookie/",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/contactus",
+      "destination": "/form",
+      "permanent": true
+    },
+    {
+      "source": "/contactus/",
+      "destination": "/form",
+      "permanent": true
+    },
+    {
+      "source": "/contactus/:path*",
+      "destination": "/form",
+      "permanent": true
+    },
+    {
+      "source": "/otoiawase",
+      "destination": "/form",
+      "permanent": true
+    },
+    {
+      "source": "/otoiawase/",
+      "destination": "/form",
+      "permanent": true
+    },
+    {
+      "source": "/otoiawase/:path*",
+      "destination": "/form",
+      "permanent": true
+    },
+    {
+      "source": "/toiawase",
+      "destination": "/form",
+      "permanent": true
+    },
+    {
+      "source": "/toiawase/",
+      "destination": "/form",
+      "permanent": true
+    },
+    {
+      "source": "/toiawase/:path*",
+      "destination": "/form",
       "permanent": true
     }
   ],
