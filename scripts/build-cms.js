@@ -627,6 +627,7 @@ function topResultsStrip(list, reviewsByCase, reviews) {
       <p class="trs-nums"><span><b>${total}</b>件の成約実績</span><span><b>${wake}</b>件は訳あり・売りにくい条件</span></p>
       <a class="trs-more" href="/results/">成約実績を見る →</a>
       <a class="trs-more" href="/lp/urenai/">売れないと言われた家の相談 →</a>
+      <a class="trs-more" href="/lp/norikae/">販売中なのに売れない家の原因診断 →</a>
     </div>
     <div class="trs-items">${pickHtml}</div>
     ${voiceHtml}
