@@ -147,7 +147,29 @@ const kicker = (t) => `<p class="lp-kicker">${t}</p>`;
 
 // 写真はサイト既存プール（権利確認済みの Pexels 由来 WebP 等）だけを使う。新規の外部写真は足さない。
 // 物件そのものではないので、慣例どおり「イメージ写真」のキャプションを付ける
-const lpFig = (src, alt, hero) => `<figure class="lp-fig${hero ? ' lp-fig-hero' : ''}"><img src="${src}" alt="${esc(alt)}"${hero ? '' : ' loading="lazy"'}><figcaption>イメージ写真</figcaption></figure>`;
+// 画像の実寸（WebP/PNG）を読んで width/height を付け、CLSを防ぐ。読めない場合は付けない
+const _dimCache = {};
+function imgDim(src) {
+  if (!src || !src.startsWith('/')) return null;
+  if (src in _dimCache) return _dimCache[src];
+  let d = null;
+  try {
+    const b = fs.readFileSync(path.join(ROOT, src));
+    if (b.length > 30 && b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+      const fmt = b.toString('ascii', 12, 16);
+      if (fmt === 'VP8X') d = { w: (b[24] | (b[25] << 8) | (b[26] << 16)) + 1, h: (b[27] | (b[28] << 8) | (b[29] << 16)) + 1 };
+      else if (fmt === 'VP8 ') d = { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+      else if (fmt === 'VP8L') d = { w: (b[21] | ((b[22] & 0x3f) << 8)) + 1, h: ((b[22] >> 6) | (b[23] << 2) | ((b[24] & 0x0f) << 10)) + 1 };
+    } else if (b.length > 24 && b[0] === 0x89 && b.toString('ascii', 1, 4) === 'PNG') {
+      d = { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+    }
+  } catch (e) { d = null; }
+  _dimCache[src] = d;
+  return d;
+}
+const dimAttr = (src) => { const d = imgDim(src); return d ? ` width="${d.w}" height="${d.h}"` : ''; };
+
+const lpFig = (src, alt, hero) => `<figure class="lp-fig${hero ? ' lp-fig-hero' : ''}"><img src="${src}"${dimAttr(src)} alt="${esc(alt)}"${hero ? '' : ' loading="lazy"'}><figcaption>イメージ写真</figcaption></figure>`;
 
 // FVの数字バンド：すべて実データの自動計算。0件の項目は出さない（推測で埋めない原則どおり）。
 // 数字は最終値をHTMLに書き、assets/lp.js が表示時にカウントアップさせる（JSなしでも数字は読める）
@@ -1074,7 +1096,7 @@ function pageIntl(lang, L, main) {
     `<meta name="twitter:description" content="${esc(L.desc)}">`,
     `<meta name="twitter:image" content="${SITE}/assets/og.png">`,
     hreflang,
-    L.font ? `<link href="${L.font}" rel="stylesheet">` : '',
+    L.font ? `<link rel="preload" as="style" href="${L.font}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="${L.font}" rel="stylesheet"></noscript>` : '',
     '<link rel="stylesheet" href="/assets/lp-intl.css">',
     jld(crumbLd([['AGEnt-YeLL', '/'], [L.crumb, p]])),
   ].filter(Boolean).join('\n');
@@ -1104,7 +1126,7 @@ const ixSec = (id, cls, inner) => `<section id="${id}" class="ix-sec ${cls || ''
 const ixKick = (t) => `<p class="ix-kicker">${t}</p>`;
 function ixHero(L) {
   return `<section class="ix-hero">
-<figure class="ix-hero-fig"><img src="${L.heroImg}" alt="${esc(L.heroAlt)}"><figcaption>${esc(L.imgNote)}</figcaption></figure>
+<figure class="ix-hero-fig"><img src="${L.heroImg}"${dimAttr(L.heroImg)} alt="${esc(L.heroAlt)}"><figcaption>${esc(L.imgNote)}</figcaption></figure>
 <div class="ix-hero-body"><div class="ix-in">
 ${ixKick(L.kicker)}
 <h1 class="ix-h1">${L.h1}</h1>
@@ -1119,7 +1141,7 @@ ${L.stats.map((s) => `<div class="ix-stat"><b>${s.n}</b><span>${s.t}</span></div
 }
 function ixCards(id, cls, head, cards) {
   return ixSec(id, cls, `${ixKick(head.kicker)}<h2 class="ix-h2">${head.h2}</h2>${head.lead ? `<p class="ix-body">${head.lead}</p>` : ''}
-${head.img ? `<figure class="ix-fig"><img src="${head.img}" alt="${esc(head.imgAlt || '')}" loading="lazy"><figcaption>${esc(head.imgNote || '')}</figcaption></figure>` : ''}
+${head.img ? `<figure class="ix-fig"><img src="${head.img}"${dimAttr(head.img)} alt="${esc(head.imgAlt || '')}" loading="lazy"><figcaption>${esc(head.imgNote || '')}</figcaption></figure>` : ''}
 <div class="ix-cards">${cards.map((c) => `<article class="ix-card"><h3>${c.h}</h3><p>${c.p}</p></article>`).join('')}</div>`);
 }
 function ixPrices(D, lang, L, cls) {

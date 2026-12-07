@@ -268,7 +268,7 @@ function blogListPage({ title, h1, lead, path: p, posts, cats, areas, current, c
 
 function blogIndex(posts, cats, areas) {
   return blogListPage({ title: '不動産コラム', h1: '不動産コラム',
-    lead: '川西市を中心に、不動産の売却・購入・空き家・相続について、宅建士が解説します。', path: '/blog/', posts, cats, areas, current: '',
+    lead: '川西市を中心に、阪神北エリアの不動産売却・購入・空き家・相続について、代表の宅建士が実務のポイントを分かりやすく解説するコラム一覧です。', path: '/blog/', posts, cats, areas, current: '',
     crumb: 'コラム', noindex: !posts.length });
 }
 
@@ -690,7 +690,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
     areas.forEach((a) => { a.count = posts.filter((p) => p.areaCity === a.city).length; });
     wr('blog/index.html', blogIndex(posts, cats, areas));
     cats.filter((c) => c.count > 0).forEach((c) => wr(`blog/c/${c.slug}/index.html`, blogListPage({
-      title: `${c.name}のコラム`, h1: `${c.name}のコラム`, lead: `${c.name}に関する不動産コラムの一覧です。`, path: `/blog/c/${c.slug}/`,
+      title: `${c.name}のコラム`, h1: `${c.name}のコラム`, lead: `${c.name}に関する不動産コラムの一覧です。川西市・伊丹市をはじめ阪神北エリアで売却・相続・空き家にお悩みの方へ、合同会社エージェントエールが実務のポイントを解説します。`, path: `/blog/c/${c.slug}/`,
       posts: posts.filter((p) => catOf(p) === c.name), cats, areas, current: 'c:' + c.slug, crumb: `<a href="/blog/">コラム</a> ＞ ${esc(c.name)}`, mids: c.mids })));
     areas.filter((a) => a.count > 0).forEach((a) => wr(`blog/area/${a.slug}/index.html`, blogListPage({
       title: `${a.city}の不動産コラム`, h1: `${a.city}の不動産コラム`, lead: `${a.city}の不動産(売却・購入・空き家・相続・暮らし)に関するコラムの一覧です。`, path: `/blog/area/${a.slug}/`,
