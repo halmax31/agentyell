@@ -25,6 +25,7 @@ const TAG_RULES = [
   { id: 'kuikigai', label: '都市計画区域外', wakeari: true, test: (r, n) => n.includes('都市計画区域外') },
   { id: 'henkei', label: '変形地', wakeari: true, test: (r, n) => n.includes('変形') },
   { id: 'kokuchi', label: '告知事項あり', wakeari: true, test: (r, n) => n.includes('告知事項') },
+  { id: 'genkyo', label: '現況渡し', wakeari: true, test: (r, n) => /現況|現状有姿/.test(n) },
   { id: 'sozoku', label: '相続', wakeari: true, test: (r, n) => n.includes('相続') },
   { id: 'akiya', label: '空き家', wakeari: true, test: (r, n) => n.includes('空き家') },
   { id: 'shakuchi', label: '借地', wakeari: true, test: (r, n) => n.includes('借地') },
@@ -36,9 +37,19 @@ const TAG_RULES = [
 const noteOf = (r) => String((r && (r.note != null ? r.note : r.desc)) || '');
 
 // r: { note, land, builtYear, ... } → 該当タグの配列
+// 構造化タグ（r.tags = 条件タグのラベル配列、APIが返す）があればそれを優先する。
+// ただし築古（chikko）だけはラベルに無くても builtYear<=1985 の数値判定で補う。
+// r.tags が無い・空の場合は従来のキーワード判定（後方互換）。
 function tagsOf(r) {
+  r = r || {};
+  if (Array.isArray(r.tags) && r.tags.length) {
+    return TAG_RULES.filter((t) => {
+      if (t.id === 'chikko') return t.test(r, noteOf(r));
+      return r.tags.includes(t.label);
+    });
+  }
   const n = noteOf(r);
-  return TAG_RULES.filter((t) => t.test(r || {}, n));
+  return TAG_RULES.filter((t) => t.test(r, n));
 }
 const tagLabels = (r) => tagsOf(r).map((t) => t.label);
 
@@ -50,7 +61,7 @@ const isWakeari = (r) => LEGACY_WAKEARI.some((k) => noteOf(r).includes(k));
 // 件数集計: [{id,label,wakeari,count,items}]（0件のタグは返さない）
 function countTags(list) {
   return TAG_RULES.map((t) => {
-    const items = (list || []).filter((r) => t.test(r, noteOf(r)));
+    const items = (list || []).filter((r) => tagsOf(r).some((x) => x.id === t.id));
     return { id: t.id, label: t.label, wakeari: t.wakeari, count: items.length, items };
   }).filter((x) => x.count > 0);
 }
