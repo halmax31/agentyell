@@ -7,7 +7,7 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 User-agent: AhrefsBot
-Disallow: /
+Allow: /
 User-agent: SemrushBot
 Disallow: /
 
