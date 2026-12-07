@@ -89,6 +89,8 @@ function page({ lp, title, desc, crumb, main }) {
   const url = SITE + p, img = SITE + '/assets/og.png';
   const meta = [
     `<title>${esc(title)}</title>`,
+    // 広告LPはインデックスさせない（Taki決定 2026-12-08：LPはnoindexで統一）
+    '<meta name="robots" content="noindex">',
     `<meta name="description" content="${esc(desc)}">`,
     `<link rel="canonical" href="${url}">`,
     '<meta property="og:type" content="website">',
@@ -1083,6 +1085,8 @@ function pageIntl(lang, L, main) {
     .map(([hl, hp]) => `<link rel="alternate" hreflang="${hl}" href="${SITE}${hp}">`).join('\n');
   const meta = [
     `<title>${esc(L.title)}</title>`,
+    // 広告LPはインデックスさせない（Taki決定 2026-12-08：LPはnoindexで統一）
+    '<meta name="robots" content="noindex">',
     `<meta name="description" content="${esc(L.desc)}">`,
     `<link rel="canonical" href="${url}">`,
     '<meta property="og:type" content="website">',
