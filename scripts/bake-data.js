@@ -73,6 +73,14 @@ const pageDefOf = (citySlug, districtName) => DISTRICT_PAGES.find((p) => p.city 
    townBase と完全一致、または townBase+丁目漢数字1字、または extraTowns
    に含まれる場合のみ同じ地区とみなす。推測で広げない。 */
 const CHOME = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+/* 町名の正規化: 末尾の「数字+丁目」(例: 西多田二丁目・多田院西1丁目)を取り除く。
+   APIの town は 2026-12-08 から丁目まで含む完全表記になったため、旧来の
+   切れた表記(西多田二)前提の突合だと実績が地区に紐付かなくなった。 */
+function townNorm_(t) {
+  return String(t || '')
+    .replace(/[0-9０-９一二三四五六七八九十]+丁目$/, '')
+    .replace(/[0-9０-９一二三四五六七八九十]+$/, '');
+}
 function matchResults(def, cityName, results) {
   const cities = [cityName].concat(def.apiCities || []);
   return (results || []).filter((r) => {
@@ -81,6 +89,9 @@ function matchResults(def, cityName, results) {
     if (!t) return false;
     if ((def.extraTowns || []).includes(t)) return true;
     if (t === def.townBase) return true;
+    const n = townNorm_(t);
+    if ((def.extraTowns || []).includes(n)) return true;
+    if (n === def.townBase) return true;
     return t.startsWith(def.townBase) && t.length === def.townBase.length + 1 && CHOME.includes(t.slice(-1));
   });
 }

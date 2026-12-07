@@ -670,7 +670,7 @@ function lpSatei(D) {
   D.results.forEach((r) => {
     const s = slugOfCity[r.city];
     if (!s || !st.cities[s] || !r.town || !landOf(r)) return;
-    const name = String(r.town).replace(/[一二三四五六七八九十]+$/, '');
+    const name = String(r.town).replace(/[0-9０-９一二三四五六七八九十]+丁目$/, '').replace(/[一二三四五六七八九十]+$/, '');
     const d = st.cities[s].districts.find((x) => x.name === name);
     if (d) matched.push({ r, d });
   });
