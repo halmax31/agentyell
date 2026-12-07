@@ -40,6 +40,7 @@
           form.style.display = 'none';
           var done = box && box.querySelector('.lp-cb-done'); if (done) done.hidden = false;
           if (typeof gtag === 'function') gtag('event', 'callback_submit', { page: location.pathname });
+          if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'callback', content_category: 'lp-' + LP });
         })
         .catch(function () {
           btn.disabled = false; btn.textContent = '折り返しを依頼する';

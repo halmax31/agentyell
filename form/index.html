@@ -253,6 +253,19 @@ select{
   gtag('js', new Date());
   gtag('config', 'G-1JHXRYR3V4');
 </script>
+<!-- Meta Pixel（__META_PIXEL_ID__ を実IDに差し替えるまで無効：数字IDのときだけ読み込む） -->
+<script>
+  window.__META_PIXEL_ID__ = '1350679777120300';
+  if (/^\d{10,}$/.test(window.__META_PIXEL_ID__)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.__META_PIXEL_ID__);
+    fbq('track', 'PageView');
+  }
+</script>
 <link rel="stylesheet" href="/assets/mobile.css">
 <link rel="stylesheet" href="/assets/impact.css">
 <link rel="stylesheet" href="/assets/megamenu.css">
@@ -893,7 +906,7 @@ function doAssess(){
 
 // 結果表示
 function showResult(data){
-  if(!window.__assessTracked){window.__assessTracked=true;if(typeof gtag==='function')gtag('event','assess_complete',{page:location.pathname});}
+  if(!window.__assessTracked){window.__assessTracked=true;if(typeof gtag==='function')gtag('event','assess_complete',{page:location.pathname});if(typeof fbq==='function')fbq('track','Lead',{content_name:'assess_complete',content_category:location.pathname});}
   var isFallback=!!(data&&data.fallback);
   if(assessPhase==='done') return; // 本物の結果を表示済みなら、二重応答は無視する
   if(!isFallback){
@@ -1133,6 +1146,7 @@ function sendViaLine(){
       document.getElementById('cb-done-form').hidden=false;
       if(typeof window.clarity==='function')window.clarity('event','callback-form');
       if(typeof gtag==='function')gtag('event','callback_submit',{page:location.pathname});
+      if(typeof fbq==='function')fbq('track','Lead',{content_name:'callback',content_category:location.pathname});
     })
     .catch(function(){
       alert('送信できませんでした。お手数ですが、お電話（072-702-8043）でご連絡ください。');
