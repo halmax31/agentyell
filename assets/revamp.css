@@ -50,7 +50,7 @@
 .rank-controls select.rank-city,
 .rank-controls input.rank-search {
   font-family: 'Noto Sans JP', sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--text);
   background: #fff;
   border: 1px solid var(--border);

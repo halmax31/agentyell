@@ -136,7 +136,7 @@
   min-width: 0;
   min-height: 46px;
   font-family: var(--sans, 'Noto Sans JP', sans-serif);
-  font-size: 15px;
+  font-size: 16px;
   color: var(--text, #1a1a2e);
   background: #fff;
   border: 1px solid var(--border, #E0DDD5);
