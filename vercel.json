@@ -3,6 +3,468 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/company",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/about/",
+      "permanent": true
+    },
+    {
+      "source": "/company/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/about/",
+      "permanent": true
+    },
+    {
+      "source": "/company/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/about/",
+      "permanent": true
+    },
+    {
+      "source": "/staff",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/staff/koji/",
+      "permanent": true
+    },
+    {
+      "source": "/staff/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/staff/koji/",
+      "permanent": true
+    },
+    {
+      "source": "/staff/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/staff/koji/",
+      "permanent": true
+    },
+    {
+      "source": "/staff/detail",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/staff/koji/",
+      "permanent": true
+    },
+    {
+      "source": "/staff/detail/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/staff/koji/",
+      "permanent": true
+    },
+    {
+      "source": "/staff/detail/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/staff/koji/",
+      "permanent": true
+    },
+    {
+      "source": "/sellingbknlist",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/sell/",
+      "permanent": true
+    },
+    {
+      "source": "/sellingbknlist/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/sell/",
+      "permanent": true
+    },
+    {
+      "source": "/sellingbknlist/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/sell/",
+      "permanent": true
+    },
+    {
+      "source": "/pg-akiya",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/akiya/",
+      "permanent": true
+    },
+    {
+      "source": "/pg-akiya/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/akiya/",
+      "permanent": true
+    },
+    {
+      "source": "/pg-akiya/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/akiya/",
+      "permanent": true
+    },
+    {
+      "source": "/pg-inheritance",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/akiya/",
+      "permanent": true
+    },
+    {
+      "source": "/pg-inheritance/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/akiya/",
+      "permanent": true
+    },
+    {
+      "source": "/pg-inheritance/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/akiya/",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/form/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/form/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/form/",
+      "permanent": true
+    },
+    {
+      "source": "/voice/detail",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/voice/",
+      "permanent": true
+    },
+    {
+      "source": "/voice/detail/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/voice/",
+      "permanent": true
+    },
+    {
+      "source": "/voice/detail/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/voice/",
+      "permanent": true
+    },
+    {
+      "source": "/news",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/",
+      "permanent": true
+    },
+    {
+      "source": "/news/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/",
+      "permanent": true
+    },
+    {
+      "source": "/news/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/",
+      "permanent": true
+    },
+    {
+      "source": "/rule",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/rule/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/rule/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/cookie",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/cookie/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/cookie/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/contactus",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/form/",
+      "permanent": true
+    },
+    {
+      "source": "/contactus/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/form/",
+      "permanent": true
+    },
+    {
+      "source": "/contactus/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/form/",
+      "permanent": true
+    },
+    {
+      "source": "/otoiawase",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/form/",
+      "permanent": true
+    },
+    {
+      "source": "/otoiawase/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/form/",
+      "permanent": true
+    },
+    {
+      "source": "/otoiawase/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/form/",
+      "permanent": true
+    },
+    {
+      "source": "/toiawase",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/form/",
+      "permanent": true
+    },
+    {
+      "source": "/toiawase/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/form/",
+      "permanent": true
+    },
+    {
+      "source": "/toiawase/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/form/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -15,12 +477,12 @@
     },
     {
       "source": "/company",
-      "destination": "/about",
+      "destination": "/about/",
       "permanent": true
     },
     {
       "source": "/company/:path*",
-      "destination": "/about",
+      "destination": "/about/",
       "permanent": true
     },
     {
@@ -30,7 +492,7 @@
     },
     {
       "source": "/staff",
-      "destination": "/staff/koji",
+      "destination": "/staff/koji/",
       "permanent": true
     },
     {
@@ -40,12 +502,12 @@
     },
     {
       "source": "/staff/detail",
-      "destination": "/staff/koji",
+      "destination": "/staff/koji/",
       "permanent": true
     },
     {
       "source": "/staff/detail/:path*",
-      "destination": "/staff/koji",
+      "destination": "/staff/koji/",
       "permanent": true
     },
     {
@@ -55,12 +517,12 @@
     },
     {
       "source": "/sellingbknlist",
-      "destination": "/sell",
+      "destination": "/sell/",
       "permanent": true
     },
     {
       "source": "/sellingbknlist/:path*",
-      "destination": "/sell",
+      "destination": "/sell/",
       "permanent": true
     },
     {
@@ -70,42 +532,42 @@
     },
     {
       "source": "/pg-akiya",
-      "destination": "/akiya",
+      "destination": "/akiya/",
       "permanent": true
     },
     {
       "source": "/pg-akiya/",
-      "destination": "/akiya",
+      "destination": "/akiya/",
       "permanent": true
     },
     {
       "source": "/pg-akiya/:path*",
-      "destination": "/akiya",
+      "destination": "/akiya/",
       "permanent": true
     },
     {
       "source": "/pg-inheritance/",
-      "destination": "/akiya",
+      "destination": "/akiya/",
       "permanent": true
     },
     {
       "source": "/pg-inheritance",
-      "destination": "/akiya",
+      "destination": "/akiya/",
       "permanent": true
     },
     {
       "source": "/pg-inheritance/:path*",
-      "destination": "/akiya",
+      "destination": "/akiya/",
       "permanent": true
     },
     {
       "source": "/contact",
-      "destination": "/form",
+      "destination": "/form/",
       "permanent": true
     },
     {
       "source": "/contact/:path*",
-      "destination": "/form",
+      "destination": "/form/",
       "permanent": true
     },
     {
@@ -115,12 +577,12 @@
     },
     {
       "source": "/voice/detail",
-      "destination": "/voice",
+      "destination": "/voice/",
       "permanent": true
     },
     {
       "source": "/voice/detail/:path*",
-      "destination": "/voice",
+      "destination": "/voice/",
       "permanent": true
     },
     {
@@ -145,12 +607,12 @@
     },
     {
       "source": "/rule",
-      "destination": "/terms",
+      "destination": "/terms/",
       "permanent": true
     },
     {
       "source": "/rule/:path*",
-      "destination": "/terms",
+      "destination": "/terms/",
       "permanent": true
     },
     {
@@ -160,12 +622,57 @@
     },
     {
       "source": "/cookie",
-      "destination": "/privacy",
+      "destination": "/privacy/",
       "permanent": true
     },
     {
       "source": "/cookie/:path*",
-      "destination": "/privacy",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/contactus",
+      "destination": "/form/",
+      "permanent": true
+    },
+    {
+      "source": "/contactus/",
+      "destination": "/form/",
+      "permanent": true
+    },
+    {
+      "source": "/contactus/:path*",
+      "destination": "/form/",
+      "permanent": true
+    },
+    {
+      "source": "/otoiawase",
+      "destination": "/form/",
+      "permanent": true
+    },
+    {
+      "source": "/otoiawase/",
+      "destination": "/form/",
+      "permanent": true
+    },
+    {
+      "source": "/otoiawase/:path*",
+      "destination": "/form/",
+      "permanent": true
+    },
+    {
+      "source": "/toiawase",
+      "destination": "/form/",
+      "permanent": true
+    },
+    {
+      "source": "/toiawase/",
+      "destination": "/form/",
+      "permanent": true
+    },
+    {
+      "source": "/toiawase/:path*",
+      "destination": "/form/",
       "permanent": true
     },
     {

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <script async src="https://www.clarity.ms/tag/x9e7w60u34"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #1C3B8C;
+            --navy-d: #0F2660;
+            --navy-deep: #071d4d;
+            --pink: #E84080;
+            --pink-l: #F0558A;
+            --cream: #F8F5F0;
+            --gray-light: #F0EEE8;
+            --gray-text: #5a5a6a;
+            --gray-disabled: #D0D0D0;
+            --text-dark: #1a1a2e;
+            --border-gray: #E0DDD5;
+            --serif: 'Noto Serif JP', serif;
+            --sans: 'Noto Sans JP', sans-serif;
+            --disp: 'DM Serif Display', serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--sans);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+        
+        /* Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-gray);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        
+        .header-contact {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .header-tel {
+            font-size:15.5px;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            font-size:13.5px;
+        }
+        
+        .lang-switcher a {
+            color: var(--gray-text);
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+        
+        .lang-switcher a:hover {
+            background-color: var(--gray-light);
+            color: var(--navy);
+        }
+        
+        nav {
+            display: flex;
+            gap: 24px;
+            margin-left: 40px;
+        }
+        
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size:15.5px;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--pink);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        
+        h1 {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy-d);
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--gray-text);
+            margin-bottom: 32px;
+        }
+        
+        /* Notice Banner */
+        .notice-banner {
+            background-color: var(--cream);
+            border: 1px solid #E0C6B0;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        
+        .notice-banner p {
+            font-size: 15px;
+            color: var(--navy);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Property Cards Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .property-card {
+            background-color: var(--gray-light);
+            border: 2px solid var(--gray-disabled);
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--gray-light) 0%, #E8E8E8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-disabled);
+            font-size:15.5px;
+            font-weight: 500;
+        }
+        
+        .property-details {
+            padding: 20px;
+        }
+        
+        .property-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        
+        .property-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size:14.5px;
+            color: var(--gray-text);
+            margin-bottom: 16px;
+        }
+        
+        .property-specs span {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .property-cta {
+            display: block;
+            text-align: center;
+            background-color: var(--gray-disabled);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size:14.5px;
+            font-weight: 600;
+            cursor: not-allowed;
+        }
+        
+        /* CTA Section: LINE Update */
+        .cta-line-section {
+            background: linear-gradient(135deg, var(--navy) 0%, #142850 100%);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+        
+        .cta-line-section h2 {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .cta-line-section p {
+            font-size: 15px;
+            margin-bottom: 24px;
+            opacity: 0.95;
+        }
+        
+        .cta-line-button {
+            display: inline-block;
+            background-color: #00B900;
+            color: #ffffff;
+            padding: 14px 36px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-line-button:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        /* Buyer Page Link Section */
+        .buyer-section {
+            background-color: var(--gray-light);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .buyer-section h2 {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-d);
+            margin-bottom: 12px;
+        }
+        
+        .buyer-section p {
+            font-size: 15px;
+            color: var(--gray-text);
+            margin-bottom: 24px;
+        }
+        
+        .buyer-button {
+            display: inline-block;
+            background-color: var(--pink);
+            color: #ffffff;
+            padding: 12px 32px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size:15.5px;
+            transition: all 0.3s;
+        }
+        
+        .buyer-button:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Float Button */
+        .float-btn-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 999;
+        }
+        
+        body.scroll-down .float-btn-container {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size:13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .float-btn-line {
+            background-color: #00B900;
+        }
+        
+        .float-btn-line:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        .float-btn-inquiry {
+            background-color: var(--pink);
+        }
+        
+        .float-btn-inquiry:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border-gray);
+            margin-top: 60px;
+        }
+        
+        footer p {
+            font-size:13.5px;
+            margin-bottom: 8px;
+        }
+        
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        
+        footer a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Data Attributes */
+        [data-section] {
+            /* For analytics tracking */
+        }
+        
+        [data-track] {
+            /* For analytics tracking */
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 12px 16px;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .header-contact {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            main {
+                padding: 24px 16px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size:15.5px;
+            }
+            
+            .notice-banner {
+                padding: 16px 12px;
+            }
+            
+            .notice-banner p {
+                font-size:15.5px;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .cta-line-section {
+                padding: 24px 16px;
+            }
+            
+            .cta-line-section h2 {
+                font-size: 18px;
+            }
+            
+            .cta-line-section p {
+                font-size:14.5px;
+            }
+            
+            .buyer-section {
+                padding: 24px 16px;
+            }
+            
+            .float-btn-container {
+                bottom: 16px;
+                right: 16px;
+            }
+            
+            .float-btn {
+                width: 45px;
+                height: 45px;
+                font-size:12.5px;
+            }
+        }
+    
+/* Breadcrumb (added 2026-12-05) */
+.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size:13.5px; color: var(--muted, #717171); }
+.breadcrumb-inner { max-width: 1080px; margin: 0 auto; }
+.breadcrumb a { color: inherit; text-decoration: underline; }
+
+.photo-band{max-width:1080px;margin:0 auto;padding:30px 5% 4px}
+.photo-band img{width:100%;height:320px;object-fit:cover;border-radius:14px;display:block}
+.photo-cap{font-size:12.5px;color:#666;margin:6px 2px 0;text-align:right}
+@media(max-width:800px){.photo-band img{height:210px}}
+
+.logo,.hlogo{display:inline-flex;align-items:center;gap:10px}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
+.logo-mark{width:36px;height:36px;border-radius:8px;display:block;flex:none}
+</style>
+    
+    <!-- JSON-LD: BreadcrumbList -->
+    
+    
+    <!-- JSON-LD: ItemList (Empty) -->
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1JHXRYR3V4');
+</script>
+<!-- Meta Pixel（__META_PIXEL_ID__ を実IDに差し替えるまで無効：数字IDのときだけ読み込む） -->
+<script>
+  window.__META_PIXEL_ID__ = '1350679777120300';
+  if (/^\d{10,}$/.test(window.__META_PIXEL_ID__)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.__META_PIXEL_ID__);
+    fbq('track', 'PageView');
+  }
+</script>
+<link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/impact.css">
+<link rel="stylesheet" href="/assets/megamenu.css">
+<script src="/assets/megamenu.js" defer></script>
+<script src="/assets/track.js" defer></script>
+
+<title>宝塚市の地区別 坪単価・相場データ（全82地区）｜AGEnt-YeLL エージェントエール</title>
+<meta name="description" content="宝塚市の全82地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引694件を集計しました（2026年11月30日時点）。">
+<link rel="canonical" href="https://agentyell.jp/data/takarazuka/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentyell.jp/data/takarazuka/">
+<meta property="og:title" content="宝塚市の地区別 坪単価・相場データ（全82地区）｜AGEnt-YeLL エージェントエール">
+<meta property="og:description" content="宝塚市の全82地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引694件を集計しました（2026年11月30日時点）。">
+<meta property="og:image" content="https://agentyell.jp/assets/og.png">
+<meta property="og:site_name" content="AGEnt-YeLL エージェントエール">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="宝塚市の地区別 坪単価・相場データ（全82地区）｜AGEnt-YeLL エージェントエール">
+<meta name="twitter:description" content="宝塚市の全82地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引694件を集計しました（2026年11月30日時点）。">
+<meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
+<link rel="stylesheet" href="/assets/cms.css">
+<style>
+.data-table-wrap{overflow-x:auto;margin:16px 0 8px}
+.data-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+.data-table th,.data-table td{border:1px solid #E0DDD5;padding:7px 10px;text-align:left;vertical-align:top}
+.data-table th{background:#F8F5F0;white-space:nowrap}
+.data-table td.num,.data-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-ref{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid #E84080;color:#E84080;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.data-city-lead{font-size:15px;line-height:1.9;color:#333;margin:4px 0 4px}
+.data-note{font-size:13.5px;color:#5a5a6a;line-height:1.8;margin:8px 0 24px}
+.data-sec{margin:0 0 8px}
+.data-sold{display:inline-block;margin-left:6px;padding:1px 7px;background:#1C3B8C;color:#fff;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"宝塚市","item":"https://agentyell.jp/data/takarazuka/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"宝塚市の地区別 坪単価・相場データ（全82地区）","description":"宝塚市の全82地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引694件を集計しました（2026年11月30日時点）。","url":"https://agentyell.jp/data/takarazuka/","dateModified":"2026-11-30","creator":{"@type":"Organization","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":"https://www.reinfolib.mlit.go.jp/"}</script>
+</head>
+<body>
+<header>
+        <a href="/" class="logo"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" class="logo-img" width="1000" height="287"></picture></a>
+        <nav>
+            <a href="/">トップ</a>
+            <a href="/area/">対応エリア</a>
+            <a href="/buyer/">買いたい方</a>
+            <a href="/blog/">コラム</a>
+            <a href="/about/">会社概要</a>
+        </nav>
+    <nav class="mm-nav" aria-label="サイトメニュー">
+      <div class="mm-group" data-mm="sell">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">売る・相談する<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/form/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="mm-tx"><span class="mm-ti">AI査定</span><span class="mm-de">実取引データから概算価格を無料で算出</span></span></a>
+          <a class="mm-item" href="/akiya/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span><span class="mm-tx"><span class="mm-ti">空き家・相続の売却</span><span class="mm-de">売りにくい空き家・相続物件こそご相談を</span></span></a>
+          <a class="mm-item" href="/tools/tax-check/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h12V21l-2-1.4-2 1.4-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9.2 8h5.6M9.2 12h5.6"/></svg></span><span class="mm-tx"><span class="mm-ti">固定資産税チェッカー</span><span class="mm-de">空き家の税負担リスクをかんたん診断</span></span></a>
+          <a class="mm-item" href="/voice/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16V16H9.5L4 19.8z"/><path d="M7.8 8.8h8.4M7.8 12h5"/></svg></span><span class="mm-tx"><span class="mm-ti">お客様の声</span><span class="mm-de">成約者・相談者のありのままの感想</span></span></a>
+          <a class="mm-item" href="/results/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.3 14.6l2 2 3.6-3.8"/></svg></span><span class="mm-tx"><span class="mm-ti">成約実績</span><span class="mm-de">これまでに成約した物件の一覧です</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="market">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">相場を知る<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel mm-panel-wide">
+          <a class="mm-item" href="/area/#ranking"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-5.5M11 20.5V7M16 20.5v-8.5"/></svg></span><span class="mm-tx"><span class="mm-ti">坪単価ランキング</span><span class="mm-de">10エリア・地区別の最新相場ランキング</span></span></a>
+          <div class="mm-sec">エリア別の相場を見る</div>
+          <div class="mm-cities"><a href="/area/kawanishi/">川西市</a><a href="/area/inagawa/">猪名川町</a><a href="/area/takarazuka/">宝塚市</a><a href="/area/itami/">伊丹市</a><a href="/area/amagasaki/">尼崎市</a><a href="/area/kobe/">神戸市</a><a href="/area/osaka/">大阪市</a><a href="/area/nishinomiya/">西宮市</a><a href="/area/neyagawa/">寝屋川市</a><a href="/area/kyoto/">京都市</a></div>
+          <a class="mm-more" href="/area/">対応エリア一覧を見る →</a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="buy">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">買う<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/buyer/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M15.8 15.8L21 21"/></svg></span><span class="mm-tx"><span class="mm-ti">買いたい方へ</span><span class="mm-de">物件探しの支援と購入のご相談</span></span></a>
+          <a class="mm-item" href="/sell/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.5"/></svg></span><span class="mm-tx"><span class="mm-ti">売物件一覧</span><span class="mm-de">現在販売中・買取中の物件一覧</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="know">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">知る・会社<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/blog/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5c1.5-.7 3.8-.7 6 1 2.2-1.7 4.5-1.7 6-1v13.7c-1.5-.7-3.8-.7-6 1-2.2-1.7-4.5-1.7-6-1z"/><path d="M12 4.5v13.7"/></svg></span><span class="mm-tx"><span class="mm-ti">コラム</span><span class="mm-de">売却・相続・空き家の基礎知識を解説</span></span></a>
+          <a class="mm-item" href="/about/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2"/><path d="M10.5 21v-3.5h3V21"/></svg></span><span class="mm-tx"><span class="mm-ti">会社概要</span><span class="mm-de">会社情報・所在地・代表者について</span></span></a>
+          <a class="mm-item" href="/for-agent/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.2A2.2 2.2 0 0 1 11.2 4h1.6A2.2 2.2 0 0 1 15 6.2V8"/><path d="M3 13h18"/></svg></span><span class="mm-tx"><span class="mm-ti">業者の方へ</span><span class="mm-de">不動産会社・士業の方との連携窓口</span></span></a>
+        </div>
+      </div>
+    </nav>
+        <div class="header-contact">
+            <a href="tel:0727028043" class="header-tel">072-702-8043</a>
+        </div>
+    </header>
+<main>
+<div class="cms-wrap">
+<p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ 宝塚市</p>
+<h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">宝塚市の地区別 坪単価・相場データ（全82地区）</h1>
+<p class="data-summary">宝塚市の地区別相場データです。全82地区・取引694件を集計しました（2026年11月30日時点）。中央値が最も高いのは長尾町（坪単価 159.4万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとにした公表データの集計です。</p>
+<p style="font-size:15.5px;line-height:1.95;max-width:760px">宝塚市の全82地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。宝塚市での売却の進め方は<a href="/area/takarazuka/">宝塚市のエリアページ</a>、ご自宅の個別の価格は<a href="/form/">無料AI査定</a>でご確認いただけます。</p>
+<div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
+<div class="rs-stat"><div class="rs-stat-num">82<small>地区</small></div><div class="rs-stat-label">対象地区数</div></div>
+<div class="rs-stat"><div class="rs-stat-num">694<small>件</small></div><div class="rs-stat-label">集計した取引件数</div></div>
+<div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">3,636〜482,213</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
+<div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年11月30日</div><div class="rs-stat-label">データ集計時点</div></div>
+</div>
+<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">宝塚市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
+<tr><td>長尾町</td><td class="num">482,213</td><td class="num">1,594,093</td><td class="num">8件</td><td class="num">315,964〜512,213</td></tr>
+<tr><td>栄町<span class="data-ref">参考値</span></td><td class="num">392,100</td><td class="num">1,296,198</td><td class="num">3件</td><td class="num">232,186〜425,000</td></tr>
+<tr><td>逆瀬川<span class="data-ref">参考値</span></td><td class="num">342,248</td><td class="num">1,131,398</td><td class="num">3件</td><td class="num">277,419〜483,987</td></tr>
+<tr><td>山本西</td><td class="num">318,017</td><td class="num">1,051,296</td><td class="num">6件</td><td class="num">266,197〜350,000</td></tr>
+<tr><td>仁川北</td><td class="num">313,043</td><td class="num">1,034,853</td><td class="num">10件</td><td class="num">241,667〜370,370</td></tr>
+<tr><td>中州</td><td class="num">302,255</td><td class="num">999,190</td><td class="num">13件</td><td class="num">227,611〜333,333</td></tr>
+<tr><td>中筋</td><td class="num">300,000</td><td class="num">991,736</td><td class="num">14件</td><td class="num">175,000〜404,762</td></tr>
+<tr><td>南口</td><td class="num">280,000</td><td class="num">925,620</td><td class="num">9件</td><td class="num">275,000〜323,810</td></tr>
+<tr><td>山本東<span class="data-ref">参考値</span></td><td class="num">275,328</td><td class="num">910,175</td><td class="num">4件</td><td class="num">227,273〜275,328</td></tr>
+<tr><td>大吹町</td><td class="num">270,000</td><td class="num">892,562</td><td class="num">5件</td><td class="num">266,197〜291,419</td></tr>
+<tr><td>泉町</td><td class="num">266,197</td><td class="num">879,990</td><td class="num">8件</td><td class="num">154,167〜366,197</td></tr>
+<tr><td>伊孑志</td><td class="num">252,174</td><td class="num">833,633</td><td class="num">15件</td><td class="num">200,000〜350,000</td></tr>
+<tr><td>寿町<span class="data-ref">参考値</span></td><td class="num">251,995</td><td class="num">833,041</td><td class="num">3件</td><td class="num">193,333〜280,466</td></tr>
+<tr><td>大成町<span class="data-ref">参考値</span></td><td class="num">250,000</td><td class="num">826,446</td><td class="num">4件</td><td class="num">180,000〜280,000</td></tr>
+<tr><td>口谷東</td><td class="num">247,619</td><td class="num">818,575</td><td class="num">10件</td><td class="num">204,387〜254,545</td></tr>
+<tr><td>小林</td><td class="num">241,197</td><td class="num">797,345</td><td class="num">21件</td><td class="num">187,500〜304,000</td></tr>
+<tr><td>旭町</td><td class="num">234,718</td><td class="num">775,927</td><td class="num">5件</td><td class="num">233,704〜312,500</td></tr>
+<tr><td>中山寺<span class="data-ref">参考値</span></td><td class="num">230,769</td><td class="num">762,873</td><td class="num">3件</td><td class="num">224,000〜254,545</td></tr>
+<tr><td>今里町</td><td class="num">230,000</td><td class="num">760,331</td><td class="num">7件</td><td class="num">218,605〜361,419</td></tr>
+<tr><td>野上</td><td class="num">229,412</td><td class="num">758,387</td><td class="num">15件</td><td class="num">123,636〜266,667</td></tr>
+<tr><td>星の荘</td><td class="num">228,571</td><td class="num">755,607</td><td class="num">7件</td><td class="num">150,000〜394,769</td></tr>
+<tr><td>山本中</td><td class="num">223,077</td><td class="num">737,445</td><td class="num">12件</td><td class="num">140,000〜281,818</td></tr>
+<tr><td>口谷西</td><td class="num">220,000</td><td class="num">727,273</td><td class="num">6件</td><td class="num">180,000〜346,197</td></tr>
+<tr><td>千種</td><td class="num">218,182</td><td class="num">721,263</td><td class="num">10件</td><td class="num">185,000〜259,259</td></tr>
+<tr><td>山本丸橋</td><td class="num">215,000</td><td class="num">710,744</td><td class="num">5件</td><td class="num">190,909〜230,000</td></tr>
+<tr><td>売布東の町</td><td class="num">214,815</td><td class="num">710,132</td><td class="num">5件</td><td class="num">200,000〜305,404</td></tr>
+<tr><td>光明町</td><td class="num">212,500</td><td class="num">702,479</td><td class="num">6件</td><td class="num">206,667〜240,000</td></tr>
+<tr><td>高司</td><td class="num">210,000</td><td class="num">694,215</td><td class="num">21件</td><td class="num">154,545〜247,059</td></tr>
+<tr><td>山本南</td><td class="num">206,897</td><td class="num">683,957</td><td class="num">9件</td><td class="num">163,636〜249,165</td></tr>
+<tr><td>売布ガ丘</td><td class="num">206,890</td><td class="num">683,934</td><td class="num">5件</td><td class="num">121,739〜210,526</td></tr>
+<tr><td>寿楽荘</td><td class="num">206,417</td><td class="num">682,370</td><td class="num">7件</td><td class="num">160,870〜240,119</td></tr>
+<tr><td>仁川台</td><td class="num">206,061</td><td class="num">681,193</td><td class="num">13件</td><td class="num">169,231〜245,714</td></tr>
+<tr><td>中野町<span class="data-ref">参考値</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">4件</td><td class="num">171,429〜209,524</td></tr>
+<tr><td>宝梅</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">14件</td><td class="num">131,933〜269,099</td></tr>
+<tr><td>小浜</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">9件</td><td class="num">171,429〜321,419</td></tr>
+<tr><td>山本野里</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">8件</td><td class="num">85,714〜240,000</td></tr>
+<tr><td>鶴の荘<span class="data-ref">参考値</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">4件</td><td class="num">180,000〜229,412</td></tr>
+<tr><td>末成町</td><td class="num">197,313</td><td class="num">652,274</td><td class="num">10件</td><td class="num">178,000〜254,427</td></tr>
+<tr><td>鹿塩</td><td class="num">195,238</td><td class="num">645,415</td><td class="num">10件</td><td class="num">141,176〜223,323</td></tr>
+<tr><td>福井町</td><td class="num">192,000</td><td class="num">634,711</td><td class="num">10件</td><td class="num">170,000〜254,545</td></tr>
+<tr><td>武庫山</td><td class="num">189,189</td><td class="num">625,418</td><td class="num">10件</td><td class="num">171,429〜298,207</td></tr>
+<tr><td>川面</td><td class="num">188,889</td><td class="num">624,426</td><td class="num">9件</td><td class="num">133,333〜278,947</td></tr>
+<tr><td>南ひばりガ丘</td><td class="num">187,500</td><td class="num">619,835</td><td class="num">12件</td><td class="num">159,091〜316,128</td></tr>
+<tr><td>中筋山手</td><td class="num">185,714</td><td class="num">613,931</td><td class="num">9件</td><td class="num">162,994〜316,301</td></tr>
+<tr><td>安倉北</td><td class="num">183,333</td><td class="num">606,059</td><td class="num">12件</td><td class="num">120,000〜191,304</td></tr>
+<tr><td>米谷</td><td class="num">181,818</td><td class="num">601,051</td><td class="num">13件</td><td class="num">130,000〜209,524</td></tr>
+<tr><td>仁川旭ガ丘<span class="data-ref">参考値</span></td><td class="num">180,645</td><td class="num">597,174</td><td class="num">4件</td><td class="num">86,957〜182,864</td></tr>
+<tr><td>安倉南</td><td class="num">180,645</td><td class="num">597,174</td><td class="num">12件</td><td class="num">157,500〜257,042</td></tr>
+<tr><td>御殿山</td><td class="num">180,455</td><td class="num">596,545</td><td class="num">17件</td><td class="num">103,704〜266,733</td></tr>
+<tr><td>平井</td><td class="num">178,947</td><td class="num">591,560</td><td class="num">8件</td><td class="num">93,750〜186,667</td></tr>
+<tr><td>谷口町</td><td class="num">171,429</td><td class="num">566,707</td><td class="num">8件</td><td class="num">152,000〜400,000</td></tr>
+<tr><td>清荒神</td><td class="num">170,588</td><td class="num">563,927</td><td class="num">14件</td><td class="num">118,919〜178,702</td></tr>
+<tr><td>売布</td><td class="num">167,568</td><td class="num">553,944</td><td class="num">10件</td><td class="num">155,257〜208,333</td></tr>
+<tr><td>山手台東</td><td class="num">166,667</td><td class="num">550,965</td><td class="num">24件</td><td class="num">138,095〜179,167</td></tr>
+<tr><td>美座</td><td class="num">158,071</td><td class="num">522,549</td><td class="num">6件</td><td class="num">130,909〜297,782</td></tr>
+<tr><td>宝松苑</td><td class="num">155,882</td><td class="num">515,312</td><td class="num">7件</td><td class="num">126,667〜178,571</td></tr>
+<tr><td>桜ガ丘<span class="data-ref">参考値</span></td><td class="num">151,677</td><td class="num">501,412</td><td class="num">4件</td><td class="num">137,500〜151,677</td></tr>
+<tr><td>安倉中</td><td class="num">147,727</td><td class="num">488,354</td><td class="num">16件</td><td class="num">126,667〜209,356</td></tr>
+<tr><td>紅葉ガ丘<span class="data-ref">参考値</span></td><td class="num">142,857</td><td class="num">472,255</td><td class="num">3件</td><td class="num">134,809〜174,458</td></tr>
+<tr><td>山手台西<span class="data-ref">参考値</span></td><td class="num">139,394</td><td class="num">460,807</td><td class="num">4件</td><td class="num">128,350〜162,378</td></tr>
+<tr><td>逆瀬台</td><td class="num">137,143</td><td class="num">453,365</td><td class="num">15件</td><td class="num">116,667〜157,576</td></tr>
+<tr><td>雲雀丘</td><td class="num">134,976</td><td class="num">446,202</td><td class="num">8件</td><td class="num">75,714〜170,745</td></tr>
+<tr><td>山本台</td><td class="num">130,738</td><td class="num">432,192</td><td class="num">8件</td><td class="num">81,818〜160,444</td></tr>
+<tr><td>仁川月見ガ丘<span class="data-ref">参考値</span></td><td class="num">125,167</td><td class="num">413,775</td><td class="num">4件</td><td class="num">102,564〜222,222</td></tr>
+<tr><td>売布きよしガ丘</td><td class="num">124,000</td><td class="num">409,917</td><td class="num">5件</td><td class="num">78,261〜141,935</td></tr>
+<tr><td>泉ガ丘</td><td class="num">124,000</td><td class="num">409,917</td><td class="num">6件</td><td class="num">96,154〜125,714</td></tr>
+<tr><td>雲雀丘山手</td><td class="num">121,429</td><td class="num">401,418</td><td class="num">7件</td><td class="num">91,667〜166,667</td></tr>
+<tr><td>仁川高丸</td><td class="num">107,692</td><td class="num">356,007</td><td class="num">9件</td><td class="num">76,190〜158,065</td></tr>
+<tr><td>亀井町<span class="data-ref">参考値</span></td><td class="num">106,667</td><td class="num">352,618</td><td class="num">3件</td><td class="num">92,308〜200,000</td></tr>
+<tr><td>中山桜台</td><td class="num">104,545</td><td class="num">345,603</td><td class="num">13件</td><td class="num">88,462〜150,051</td></tr>
+<tr><td>安倉西</td><td class="num">100,000</td><td class="num">330,578</td><td class="num">5件</td><td class="num">100,000〜128,571</td></tr>
+<tr><td>青葉台</td><td class="num">95,238</td><td class="num">314,836</td><td class="num">5件</td><td class="num">43,478〜107,692</td></tr>
+<tr><td>中山台</td><td class="num">95,000</td><td class="num">314,050</td><td class="num">8件</td><td class="num">63,636〜109,091</td></tr>
+<tr><td>花屋敷荘園</td><td class="num">90,625</td><td class="num">299,587</td><td class="num">9件</td><td class="num">64,000〜140,574</td></tr>
+<tr><td>中山五月台</td><td class="num">84,848</td><td class="num">280,489</td><td class="num">13件</td><td class="num">73,077〜107,692</td></tr>
+<tr><td>長寿ガ丘</td><td class="num">78,788</td><td class="num">260,456</td><td class="num">5件</td><td class="num">59,231〜119,263</td></tr>
+<tr><td>花屋敷つつじガ丘<span class="data-ref">参考値</span></td><td class="num">65,588</td><td class="num">216,820</td><td class="num">3件</td><td class="num">12,174〜88,000</td></tr>
+<tr><td>光ガ丘</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">7件</td><td class="num">41,304〜117,647</td></tr>
+<tr><td>長尾台</td><td class="num">12,195</td><td class="num">40,314</td><td class="num">5件</td><td class="num">12,174〜42,963</td></tr>
+<tr><td>玉瀬<span class="data-ref">参考値</span></td><td class="num">11,250</td><td class="num">37,190</td><td class="num">3件</td><td class="num">10,000〜27,273</td></tr>
+<tr><td>大原野</td><td class="num">5,263</td><td class="num">17,398</td><td class="num">5件</td><td class="num">5,000〜5,800</td></tr>
+<tr><td>長谷</td><td class="num">3,636</td><td class="num">12,020</td><td class="num">5件</td><td class="num">3,200〜6,364</td></tr>
+</tbody></table></div>
+<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。全市町の一覧は<a href="/data/">地区別 坪単価・相場データ</a>をご覧ください。</p>
+<h2 class="cms-h2">他の市町の地区別データ</h2>
+<div class="cms-chips"><a class="cms-chip" href="/data/kawanishi/">川西市<small>52地区</small></a><a class="cms-chip" href="/data/inagawa/">猪名川町<small>11地区</small></a><a class="cms-chip" href="/data/itami/">伊丹市<small>60地区</small></a><a class="cms-chip" href="/data/amagasaki/">尼崎市<small>93地区</small></a><a class="cms-chip" href="/data/kobe/">神戸市<small>420地区</small></a><a class="cms-chip" href="/data/osaka/">大阪市<small>438地区</small></a><a class="cms-chip" href="/data/nishinomiya/">西宮市<small>167地区</small></a><a class="cms-chip" href="/data/neyagawa/">寝屋川市<small>103地区</small></a><a class="cms-chip" href="/data/kyoto/">京都市<small>689地区</small></a></div>
+<h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener">国土交通省「不動産情報ライブラリ」</a>）</dd><dt>集計時点</dt><dd>2026年11月30日時点の公表データをもとに集計</dd><dt>中央値</dt><dd>地区内の取引価格（㎡単価）を安い順に並べたときの真ん中の値です</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>
+<p style="font-size:15px;line-height:1.95;max-width:760px">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="/form/">無料AI査定</a>や現地確認のうえでご案内しています。</p>
+<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">宝塚市のご自宅の価格を知りたい方へ</p><p style="font-size:14.5px;line-height:1.8;margin:0 0 8px">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p><a href="/form/">無料AI査定をする</a><a href="/area/takarazuka/" class="alt">宝塚市のエリアページを見る</a></div>
+</div>
+</main>
+<!-- Float Button Container -->
+    <div class="float-btn-container">
+        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="float-btn float-btn-line" data-track="float-line" title="LINEで相談">LINE<br>相談</a>
+        <a href="/form/" class="float-btn float-btn-inquiry" data-track="float-inquiry" title="無料査定">無料<br>査定</a>
+    </div>
+    
+    <!-- Footer -->
+    <footer style="background:#0f2456;color:rgba(255,255,255,.55);padding:32px 5% 20px;font-size:13.5px;line-height:1.9;text-align:center">
+  <div style="max-width:900px;margin:0 auto">
+    <p style="margin-bottom:12px"><span style="display:inline-block;background:#fff;border-radius:10px;padding:10px 18px;line-height:0"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" style="display:block"></picture></span></p>
+    <p style="margin-bottom:6px">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
+    <p style="margin-bottom:6px">宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
+    <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
+    <p style="margin-bottom:6px">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489" style="color:inherit">090-8161-6489</a></p>
+    <p style="margin-bottom:6px">当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
+    <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a></p>
+    <p style="margin-bottom:10px"><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">公式Instagram（@agentyell）</a></p>
+    <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a></p>
+    <p style="color:rgba(255,255,255,.62);font-size:13px">&copy; 2026 合同会社エージェントエール. All rights reserved.</p>
+  </div>
+</footer>
+<nav class="m-cta" aria-label="スマホ用クイック連絡">
+  <a href="tel:0727028043"><span class="ic" aria-hidden="true">📞</span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span>LINE相談</a>
+  <a href="/form/" class="primary"><span class="ic" aria-hidden="true">🏠</span>AI査定</a>
+</nav>
+<script>
+        // Float Button: Show/Hide on Scroll
+        window.addEventListener('scroll', () => {
+            const container = document.querySelector('.float-btn-container');
+            if (window.scrollY >= 400) {
+                document.body.classList.add('scroll-down');
+            } else {
+                document.body.classList.remove('scroll-down');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -542,13 +542,14 @@ function topResultsStrip(list, reviewsByCase, reviews) {
 
 // ---------- sitemap ----------
 function updateSitemap(props, posts, cats, areas, hasResults) {
-  const f = 'sitemap.xml';
+  // sitemap.xml はインデックス化し、本体は sitemap-main.xml が対象。
+  // 地区用は sitemap-districts.xml(bake-data が生成)。広告LPは載せない。
+  const f = 'sitemap-main.xml';
   let x = rd(f);
   x = x.replace(/\s*<!-- cms:start -->[\s\S]*?<!-- cms:end -->/, '');
   const today = new Date().toISOString().slice(0, 10);
   const urls = (posts.length ? [`<url><loc>${SITE}/blog/</loc><lastmod>${today}</lastmod><priority>0.7</priority></url>`] : [])
     .concat(hasResults ? [`<url><loc>${SITE}/results/</loc><lastmod>${today}</lastmod><priority>0.6</priority></url>`] : [])
-    .concat(require('./build-lp').lpPaths().map((p) => `<url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod><priority>0.7</priority></url>`))
     .concat((cats || []).filter((c) => c.count > 0).map((c) => `<url><loc>${SITE}/blog/c/${c.slug}/</loc><lastmod>${today}</lastmod><priority>0.5</priority></url>`))
     .concat((areas || []).filter((a) => a.count > 0).map((a) => `<url><loc>${SITE}/blog/area/${a.slug}/</loc><lastmod>${today}</lastmod><priority>0.5</priority></url>`))
     .concat(posts.map((p) => `<url><loc>${SITE}/blog/${encodeURIComponent(p.id)}/</loc><lastmod>${p.updatedAt || p.date}</lastmod><priority>0.6</priority></url>`))

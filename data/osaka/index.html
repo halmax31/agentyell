@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <script async src="https://www.clarity.ms/tag/x9e7w60u34"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #1C3B8C;
+            --navy-d: #0F2660;
+            --navy-deep: #071d4d;
+            --pink: #E84080;
+            --pink-l: #F0558A;
+            --cream: #F8F5F0;
+            --gray-light: #F0EEE8;
+            --gray-text: #5a5a6a;
+            --gray-disabled: #D0D0D0;
+            --text-dark: #1a1a2e;
+            --border-gray: #E0DDD5;
+            --serif: 'Noto Serif JP', serif;
+            --sans: 'Noto Sans JP', sans-serif;
+            --disp: 'DM Serif Display', serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--sans);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+        
+        /* Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-gray);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        
+        .header-contact {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .header-tel {
+            font-size:15.5px;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            font-size:13.5px;
+        }
+        
+        .lang-switcher a {
+            color: var(--gray-text);
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+        
+        .lang-switcher a:hover {
+            background-color: var(--gray-light);
+            color: var(--navy);
+        }
+        
+        nav {
+            display: flex;
+            gap: 24px;
+            margin-left: 40px;
+        }
+        
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size:15.5px;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--pink);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        
+        h1 {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy-d);
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--gray-text);
+            margin-bottom: 32px;
+        }
+        
+        /* Notice Banner */
+        .notice-banner {
+            background-color: var(--cream);
+            border: 1px solid #E0C6B0;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        
+        .notice-banner p {
+            font-size: 15px;
+            color: var(--navy);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Property Cards Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .property-card {
+            background-color: var(--gray-light);
+            border: 2px solid var(--gray-disabled);
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--gray-light) 0%, #E8E8E8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-disabled);
+            font-size:15.5px;
+            font-weight: 500;
+        }
+        
+        .property-details {
+            padding: 20px;
+        }
+        
+        .property-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        
+        .property-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size:14.5px;
+            color: var(--gray-text);
+            margin-bottom: 16px;
+        }
+        
+        .property-specs span {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .property-cta {
+            display: block;
+            text-align: center;
+            background-color: var(--gray-disabled);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size:14.5px;
+            font-weight: 600;
+            cursor: not-allowed;
+        }
+        
+        /* CTA Section: LINE Update */
+        .cta-line-section {
+            background: linear-gradient(135deg, var(--navy) 0%, #142850 100%);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+        
+        .cta-line-section h2 {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .cta-line-section p {
+            font-size: 15px;
+            margin-bottom: 24px;
+            opacity: 0.95;
+        }
+        
+        .cta-line-button {
+            display: inline-block;
+            background-color: #00B900;
+            color: #ffffff;
+            padding: 14px 36px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-line-button:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        /* Buyer Page Link Section */
+        .buyer-section {
+            background-color: var(--gray-light);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .buyer-section h2 {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-d);
+            margin-bottom: 12px;
+        }
+        
+        .buyer-section p {
+            font-size: 15px;
+            color: var(--gray-text);
+            margin-bottom: 24px;
+        }
+        
+        .buyer-button {
+            display: inline-block;
+            background-color: var(--pink);
+            color: #ffffff;
+            padding: 12px 32px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size:15.5px;
+            transition: all 0.3s;
+        }
+        
+        .buyer-button:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Float Button */
+        .float-btn-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 999;
+        }
+        
+        body.scroll-down .float-btn-container {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size:13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .float-btn-line {
+            background-color: #00B900;
+        }
+        
+        .float-btn-line:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        .float-btn-inquiry {
+            background-color: var(--pink);
+        }
+        
+        .float-btn-inquiry:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border-gray);
+            margin-top: 60px;
+        }
+        
+        footer p {
+            font-size:13.5px;
+            margin-bottom: 8px;
+        }
+        
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        
+        footer a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Data Attributes */
+        [data-section] {
+            /* For analytics tracking */
+        }
+        
+        [data-track] {
+            /* For analytics tracking */
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 12px 16px;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .header-contact {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            main {
+                padding: 24px 16px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size:15.5px;
+            }
+            
+            .notice-banner {
+                padding: 16px 12px;
+            }
+            
+            .notice-banner p {
+                font-size:15.5px;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .cta-line-section {
+                padding: 24px 16px;
+            }
+            
+            .cta-line-section h2 {
+                font-size: 18px;
+            }
+            
+            .cta-line-section p {
+                font-size:14.5px;
+            }
+            
+            .buyer-section {
+                padding: 24px 16px;
+            }
+            
+            .float-btn-container {
+                bottom: 16px;
+                right: 16px;
+            }
+            
+            .float-btn {
+                width: 45px;
+                height: 45px;
+                font-size:12.5px;
+            }
+        }
+    
+/* Breadcrumb (added 2026-12-05) */
+.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size:13.5px; color: var(--muted, #717171); }
+.breadcrumb-inner { max-width: 1080px; margin: 0 auto; }
+.breadcrumb a { color: inherit; text-decoration: underline; }
+
+.photo-band{max-width:1080px;margin:0 auto;padding:30px 5% 4px}
+.photo-band img{width:100%;height:320px;object-fit:cover;border-radius:14px;display:block}
+.photo-cap{font-size:12.5px;color:#666;margin:6px 2px 0;text-align:right}
+@media(max-width:800px){.photo-band img{height:210px}}
+
+.logo,.hlogo{display:inline-flex;align-items:center;gap:10px}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
+.logo-mark{width:36px;height:36px;border-radius:8px;display:block;flex:none}
+</style>
+    
+    <!-- JSON-LD: BreadcrumbList -->
+    
+    
+    <!-- JSON-LD: ItemList (Empty) -->
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1JHXRYR3V4');
+</script>
+<!-- Meta Pixel（__META_PIXEL_ID__ を実IDに差し替えるまで無効：数字IDのときだけ読み込む） -->
+<script>
+  window.__META_PIXEL_ID__ = '1350679777120300';
+  if (/^\d{10,}$/.test(window.__META_PIXEL_ID__)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.__META_PIXEL_ID__);
+    fbq('track', 'PageView');
+  }
+</script>
+<link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/impact.css">
+<link rel="stylesheet" href="/assets/megamenu.css">
+<script src="/assets/megamenu.js" defer></script>
+<script src="/assets/track.js" defer></script>
+
+<title>大阪市の地区別 坪単価・相場データ（全438地区）｜AGEnt-YeLL エージェントエール</title>
+<meta name="description" content="大阪市の全438地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引5,690件を集計しました（2026年11月30日時点）。">
+<link rel="canonical" href="https://agentyell.jp/data/osaka/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentyell.jp/data/osaka/">
+<meta property="og:title" content="大阪市の地区別 坪単価・相場データ（全438地区）｜AGEnt-YeLL エージェントエール">
+<meta property="og:description" content="大阪市の全438地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引5,690件を集計しました（2026年11月30日時点）。">
+<meta property="og:image" content="https://agentyell.jp/assets/og.png">
+<meta property="og:site_name" content="AGEnt-YeLL エージェントエール">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="大阪市の地区別 坪単価・相場データ（全438地区）｜AGEnt-YeLL エージェントエール">
+<meta name="twitter:description" content="大阪市の全438地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引5,690件を集計しました（2026年11月30日時点）。">
+<meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
+<link rel="stylesheet" href="/assets/cms.css">
+<style>
+.data-table-wrap{overflow-x:auto;margin:16px 0 8px}
+.data-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
+.data-table th,.data-table td{border:1px solid #E0DDD5;padding:7px 10px;text-align:left;vertical-align:top}
+.data-table th{background:#F8F5F0;white-space:nowrap}
+.data-table td.num,.data-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-ref{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid #E84080;color:#E84080;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.data-city-lead{font-size:15px;line-height:1.9;color:#333;margin:4px 0 4px}
+.data-note{font-size:13.5px;color:#5a5a6a;line-height:1.8;margin:8px 0 24px}
+.data-sec{margin:0 0 8px}
+.data-sold{display:inline-block;margin-left:6px;padding:1px 7px;background:#1C3B8C;color:#fff;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"大阪市","item":"https://agentyell.jp/data/osaka/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"大阪市の地区別 坪単価・相場データ（全438地区）","description":"大阪市の全438地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに、取引5,690件を集計しました（2026年11月30日時点）。","url":"https://agentyell.jp/data/osaka/","dateModified":"2026-11-30","creator":{"@type":"Organization","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":"https://www.reinfolib.mlit.go.jp/"}</script>
+</head>
+<body>
+<header>
+        <a href="/" class="logo"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" class="logo-img" width="1000" height="287"></picture></a>
+        <nav>
+            <a href="/">トップ</a>
+            <a href="/area/">対応エリア</a>
+            <a href="/buyer/">買いたい方</a>
+            <a href="/blog/">コラム</a>
+            <a href="/about/">会社概要</a>
+        </nav>
+    <nav class="mm-nav" aria-label="サイトメニュー">
+      <div class="mm-group" data-mm="sell">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">売る・相談する<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/form/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="mm-tx"><span class="mm-ti">AI査定</span><span class="mm-de">実取引データから概算価格を無料で算出</span></span></a>
+          <a class="mm-item" href="/akiya/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span><span class="mm-tx"><span class="mm-ti">空き家・相続の売却</span><span class="mm-de">売りにくい空き家・相続物件こそご相談を</span></span></a>
+          <a class="mm-item" href="/tools/tax-check/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h12V21l-2-1.4-2 1.4-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9.2 8h5.6M9.2 12h5.6"/></svg></span><span class="mm-tx"><span class="mm-ti">固定資産税チェッカー</span><span class="mm-de">空き家の税負担リスクをかんたん診断</span></span></a>
+          <a class="mm-item" href="/voice/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16V16H9.5L4 19.8z"/><path d="M7.8 8.8h8.4M7.8 12h5"/></svg></span><span class="mm-tx"><span class="mm-ti">お客様の声</span><span class="mm-de">成約者・相談者のありのままの感想</span></span></a>
+          <a class="mm-item" href="/results/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.3 14.6l2 2 3.6-3.8"/></svg></span><span class="mm-tx"><span class="mm-ti">成約実績</span><span class="mm-de">これまでに成約した物件の一覧です</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="market">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">相場を知る<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel mm-panel-wide">
+          <a class="mm-item" href="/area/#ranking"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-5.5M11 20.5V7M16 20.5v-8.5"/></svg></span><span class="mm-tx"><span class="mm-ti">坪単価ランキング</span><span class="mm-de">10エリア・地区別の最新相場ランキング</span></span></a>
+          <div class="mm-sec">エリア別の相場を見る</div>
+          <div class="mm-cities"><a href="/area/kawanishi/">川西市</a><a href="/area/inagawa/">猪名川町</a><a href="/area/takarazuka/">宝塚市</a><a href="/area/itami/">伊丹市</a><a href="/area/amagasaki/">尼崎市</a><a href="/area/kobe/">神戸市</a><a href="/area/osaka/">大阪市</a><a href="/area/nishinomiya/">西宮市</a><a href="/area/neyagawa/">寝屋川市</a><a href="/area/kyoto/">京都市</a></div>
+          <a class="mm-more" href="/area/">対応エリア一覧を見る →</a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="buy">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">買う<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/buyer/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M15.8 15.8L21 21"/></svg></span><span class="mm-tx"><span class="mm-ti">買いたい方へ</span><span class="mm-de">物件探しの支援と購入のご相談</span></span></a>
+          <a class="mm-item" href="/sell/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.5"/></svg></span><span class="mm-tx"><span class="mm-ti">売物件一覧</span><span class="mm-de">現在販売中・買取中の物件一覧</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="know">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">知る・会社<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/blog/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5c1.5-.7 3.8-.7 6 1 2.2-1.7 4.5-1.7 6-1v13.7c-1.5-.7-3.8-.7-6 1-2.2-1.7-4.5-1.7-6-1z"/><path d="M12 4.5v13.7"/></svg></span><span class="mm-tx"><span class="mm-ti">コラム</span><span class="mm-de">売却・相続・空き家の基礎知識を解説</span></span></a>
+          <a class="mm-item" href="/about/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2"/><path d="M10.5 21v-3.5h3V21"/></svg></span><span class="mm-tx"><span class="mm-ti">会社概要</span><span class="mm-de">会社情報・所在地・代表者について</span></span></a>
+          <a class="mm-item" href="/for-agent/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.2A2.2 2.2 0 0 1 11.2 4h1.6A2.2 2.2 0 0 1 15 6.2V8"/><path d="M3 13h18"/></svg></span><span class="mm-tx"><span class="mm-ti">業者の方へ</span><span class="mm-de">不動産会社・士業の方との連携窓口</span></span></a>
+        </div>
+      </div>
+    </nav>
+        <div class="header-contact">
+            <a href="tel:0727028043" class="header-tel">072-702-8043</a>
+        </div>
+    </header>
+<main>
+<div class="cms-wrap">
+<p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ 大阪市</p>
+<h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">大阪市の地区別 坪単価・相場データ（全438地区）</h1>
+<p class="data-summary">大阪市の地区別相場データです。全438地区・取引5,690件を集計しました（2026年11月30日時点）。中央値が最も高いのは中央区 南本町（坪単価 1,277.2万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとにした公表データの集計です。</p>
+<p style="font-size:15.5px;line-height:1.95;max-width:760px">大阪市の全438地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。大阪市での売却の進め方は<a href="/area/osaka/">大阪市のエリアページ</a>、ご自宅の個別の価格は<a href="/form/">無料AI査定</a>でご確認いただけます。</p>
+<div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
+<div class="rs-stat"><div class="rs-stat-num">438<small>地区</small></div><div class="rs-stat-label">対象地区数</div></div>
+<div class="rs-stat"><div class="rs-stat-num">5,690<small>件</small></div><div class="rs-stat-label">集計した取引件数</div></div>
+<div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">114,706〜3,863,636</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
+<div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年11月30日</div><div class="rs-stat-label">データ集計時点</div></div>
+</div>
+<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">大阪市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
+<tr><td>中央区 南本町<span class="data-ref">参考値</span></td><td class="num">3,863,636</td><td class="num">12,772,350</td><td class="num">4件</td><td class="num">3,548,387〜4,062,500</td></tr>
+<tr><td>中央区 東心斎橋</td><td class="num">3,600,000</td><td class="num">11,900,826</td><td class="num">10件</td><td class="num">2,928,571〜4,285,714</td></tr>
+<tr><td>中央区 博労町</td><td class="num">3,333,333</td><td class="num">11,019,282</td><td class="num">8件</td><td class="num">1,200,137〜4,315,789</td></tr>
+<tr><td>中央区 鎗屋町<span class="data-ref">参考値</span></td><td class="num">3,250,000</td><td class="num">10,743,801</td><td class="num">4件</td><td class="num">3,000,000〜4,533,333</td></tr>
+<tr><td>北区 芝田<span class="data-ref">参考値</span></td><td class="num">2,838,710</td><td class="num">9,384,165</td><td class="num">4件</td><td class="num">1,333,333〜3,172,414</td></tr>
+<tr><td>中央区 本町橋<span class="data-ref">参考値</span></td><td class="num">2,833,333</td><td class="num">9,366,390</td><td class="num">4件</td><td class="num">1,209,356〜4,000,000</td></tr>
+<tr><td>中央区 淡路町<span class="data-ref">参考値</span></td><td class="num">2,807,018</td><td class="num">9,279,398</td><td class="num">4件</td><td class="num">2,702,703〜3,473,684</td></tr>
+<tr><td>中央区 大手通<span class="data-ref">参考値</span></td><td class="num">2,672,213</td><td class="num">8,833,762</td><td class="num">4件</td><td class="num">1,646,433〜2,672,213</td></tr>
+<tr><td>浪速区 日本橋西<span class="data-ref">参考値</span></td><td class="num">2,645,161</td><td class="num">8,744,334</td><td class="num">4件</td><td class="num">385,547〜2,666,667</td></tr>
+<tr><td>中央区 難波</td><td class="num">2,592,593</td><td class="num">8,570,555</td><td class="num">5件</td><td class="num">956,522〜3,600,000</td></tr>
+<tr><td>中央区 南久宝寺町</td><td class="num">2,540,449</td><td class="num">8,398,178</td><td class="num">5件</td><td class="num">757,143〜2,673,541</td></tr>
+<tr><td>中央区 本町<span class="data-ref">参考値</span></td><td class="num">2,452,213</td><td class="num">8,106,489</td><td class="num">3件</td><td class="num">560,000〜3,045,247</td></tr>
+<tr><td>中央区 西心斎橋</td><td class="num">2,422,802</td><td class="num">8,009,263</td><td class="num">7件</td><td class="num">1,875,000〜3,642,857</td></tr>
+<tr><td>中央区 南船場</td><td class="num">2,380,952</td><td class="num">7,870,915</td><td class="num">15件</td><td class="num">1,902,439〜3,400,000</td></tr>
+<tr><td>中央区 久太郎町</td><td class="num">2,363,636</td><td class="num">7,813,672</td><td class="num">6件</td><td class="num">2,200,000〜2,766,143</td></tr>
+<tr><td>北区 西天満</td><td class="num">2,359,344</td><td class="num">7,799,484</td><td class="num">8件</td><td class="num">940,000〜3,636,364</td></tr>
+<tr><td>北区 天満</td><td class="num">2,322,581</td><td class="num">7,677,953</td><td class="num">14件</td><td class="num">1,257,143〜2,667,147</td></tr>
+<tr><td>西区 西本町</td><td class="num">2,206,897</td><td class="num">7,295,527</td><td class="num">11件</td><td class="num">1,793,103〜3,333,333</td></tr>
+<tr><td>西区 阿波座<span class="data-ref">参考値</span></td><td class="num">2,200,000</td><td class="num">7,272,727</td><td class="num">4件</td><td class="num">1,828,571〜4,689,655</td></tr>
+<tr><td>浪速区 幸町</td><td class="num">2,062,500</td><td class="num">6,818,182</td><td class="num">8件</td><td class="num">700,000〜2,086,957</td></tr>
+<tr><td>西区 靱本町</td><td class="num">2,058,824</td><td class="num">6,806,029</td><td class="num">9件</td><td class="num">2,000,000〜2,256,410</td></tr>
+<tr><td>浪速区 日本橋</td><td class="num">2,000,000</td><td class="num">6,611,570</td><td class="num">19件</td><td class="num">1,333,333〜2,457,143</td></tr>
+<tr><td>中央区 平野町<span class="data-ref">参考値</span></td><td class="num">1,952,213</td><td class="num">6,453,596</td><td class="num">3件</td><td class="num">1,250,000〜3,476,107</td></tr>
+<tr><td>西区 立売堀</td><td class="num">1,935,484</td><td class="num">6,398,294</td><td class="num">7件</td><td class="num">1,396,658〜2,750,651</td></tr>
+<tr><td>北区 同心<span class="data-ref">参考値</span></td><td class="num">1,846,154</td><td class="num">6,102,988</td><td class="num">4件</td><td class="num">833,333〜4,272,510</td></tr>
+<tr><td>西区 新町</td><td class="num">1,833,333</td><td class="num">6,060,605</td><td class="num">8件</td><td class="num">1,166,667〜2,200,000</td></tr>
+<tr><td>西区 北堀江</td><td class="num">1,809,524</td><td class="num">5,981,897</td><td class="num">17件</td><td class="num">1,481,481〜2,500,000</td></tr>
+<tr><td>浪速区 難波中</td><td class="num">1,804,410</td><td class="num">5,964,992</td><td class="num">7件</td><td class="num">1,133,333〜2,105,263</td></tr>
+<tr><td>北区 中崎西<span class="data-ref">参考値</span></td><td class="num">1,750,000</td><td class="num">5,785,124</td><td class="num">3件</td><td class="num">1,052,213〜2,272,727</td></tr>
+<tr><td>浪速区 元町</td><td class="num">1,739,130</td><td class="num">5,749,190</td><td class="num">14件</td><td class="num">1,022,222〜2,432,432</td></tr>
+<tr><td>中央区 安堂寺町</td><td class="num">1,679,486</td><td class="num">5,552,020</td><td class="num">7件</td><td class="num">945,455〜2,277,778</td></tr>
+<tr><td>西成区 北開</td><td class="num">1,650,222</td><td class="num">5,455,279</td><td class="num">5件</td><td class="num">813,333〜1,714,782</td></tr>
+<tr><td>中央区 高麗橋<span class="data-ref">参考値</span></td><td class="num">1,636,364</td><td class="num">5,409,468</td><td class="num">3件</td><td class="num">1,274,173〜2,545,455</td></tr>
+<tr><td>北区 豊崎</td><td class="num">1,630,185</td><td class="num">5,389,041</td><td class="num">7件</td><td class="num">652,213〜3,181,818</td></tr>
+<tr><td>北区 天満橋<span class="data-ref">参考値</span></td><td class="num">1,625,000</td><td class="num">5,371,901</td><td class="num">4件</td><td class="num">356,250〜2,325,581</td></tr>
+<tr><td>中央区 道頓堀<span class="data-ref">参考値</span></td><td class="num">1,578,947</td><td class="num">5,219,659</td><td class="num">3件</td><td class="num">1,523,810〜2,723,642</td></tr>
+<tr><td>中央区 島之内</td><td class="num">1,565,217</td><td class="num">5,174,271</td><td class="num">10件</td><td class="num">1,241,379〜2,400,000</td></tr>
+<tr><td>西区 江戸堀</td><td class="num">1,538,462</td><td class="num">5,085,825</td><td class="num">7件</td><td class="num">800,000〜1,764,706</td></tr>
+<tr><td>中央区 松屋町住吉<span class="data-ref">参考値</span></td><td class="num">1,488,889</td><td class="num">4,921,947</td><td class="num">4件</td><td class="num">1,363,636〜1,800,148</td></tr>
+<tr><td>西区 京町堀</td><td class="num">1,483,871</td><td class="num">4,905,358</td><td class="num">10件</td><td class="num">1,260,870〜2,500,000</td></tr>
+<tr><td>浪速区 日本橋東<span class="data-ref">参考値</span></td><td class="num">1,465,867</td><td class="num">4,845,841</td><td class="num">4件</td><td class="num">400,000〜3,000,000</td></tr>
+<tr><td>中央区 瓦屋町</td><td class="num">1,454,545</td><td class="num">4,808,413</td><td class="num">5件</td><td class="num">1,340,000〜1,480,000</td></tr>
+<tr><td>中央区 上本町西</td><td class="num">1,393,939</td><td class="num">4,608,063</td><td class="num">7件</td><td class="num">418,182〜1,600,000</td></tr>
+<tr><td>中央区 高津</td><td class="num">1,391,304</td><td class="num">4,599,352</td><td class="num">10件</td><td class="num">1,044,444〜1,823,529</td></tr>
+<tr><td>中央区 上町</td><td class="num">1,375,221</td><td class="num">4,546,185</td><td class="num">6件</td><td class="num">830,838〜1,460,000</td></tr>
+<tr><td>北区 本庄東</td><td class="num">1,375,000</td><td class="num">4,545,454</td><td class="num">8件</td><td class="num">1,263,170〜1,384,711</td></tr>
+<tr><td>天王寺区 上汐</td><td class="num">1,351,351</td><td class="num">4,467,276</td><td class="num">5件</td><td class="num">1,000,000〜1,419,302</td></tr>
+<tr><td>北区 大淀南<span class="data-ref">参考値</span></td><td class="num">1,333,333</td><td class="num">4,407,712</td><td class="num">4件</td><td class="num">520,000〜1,380,000</td></tr>
+<tr><td>天王寺区 餌差町<span class="data-ref">参考値</span></td><td class="num">1,327,273</td><td class="num">4,387,679</td><td class="num">4件</td><td class="num">833,333〜1,450,000</td></tr>
+<tr><td>中央区 玉造</td><td class="num">1,294,118</td><td class="num">4,278,076</td><td class="num">11件</td><td class="num">888,889〜1,500,000</td></tr>
+<tr><td>浪速区 恵美須西<span class="data-ref">参考値</span></td><td class="num">1,238,095</td><td class="num">4,092,876</td><td class="num">3件</td><td class="num">280,567〜1,285,714</td></tr>
+<tr><td>中央区 森ノ宮中央</td><td class="num">1,218,182</td><td class="num">4,027,048</td><td class="num">11件</td><td class="num">654,545〜2,085,643</td></tr>
+<tr><td>都島区 片町<span class="data-ref">参考値</span></td><td class="num">1,200,000</td><td class="num">3,966,942</td><td class="num">4件</td><td class="num">1,000,000〜3,000,000</td></tr>
+<tr><td>中央区 船越町</td><td class="num">1,190,476</td><td class="num">3,935,458</td><td class="num">5件</td><td class="num">1,047,619〜1,416,667</td></tr>
+<tr><td>中央区 十二軒町<span class="data-ref">参考値</span></td><td class="num">1,180,885</td><td class="num">3,903,752</td><td class="num">4件</td><td class="num">1,091,328〜2,080,000</td></tr>
+<tr><td>淀川区 西宮原</td><td class="num">1,180,614</td><td class="num">3,902,856</td><td class="num">6件</td><td class="num">516,667〜1,565,217</td></tr>
+<tr><td>西区 南堀江</td><td class="num">1,171,328</td><td class="num">3,872,159</td><td class="num">13件</td><td class="num">950,000〜1,703,704</td></tr>
+<tr><td>淀川区 宮原</td><td class="num">1,161,689</td><td class="num">3,840,294</td><td class="num">6件</td><td class="num">633,216〜1,173,913</td></tr>
+<tr><td>浪速区 桜川</td><td class="num">1,160,055</td><td class="num">3,834,892</td><td class="num">7件</td><td class="num">800,148〜2,333,333</td></tr>
+<tr><td>天王寺区 空清町<span class="data-ref">参考値</span></td><td class="num">1,142,857</td><td class="num">3,778,040</td><td class="num">3件</td><td class="num">1,100,000〜1,333,333</td></tr>
+<tr><td>浪速区 敷津西</td><td class="num">1,142,857</td><td class="num">3,778,040</td><td class="num">21件</td><td class="num">925,926〜1,551,724</td></tr>
+<tr><td>北区 中之島<span class="data-ref">参考値</span></td><td class="num">1,130,435</td><td class="num">3,736,975</td><td class="num">4件</td><td class="num">1,090,909〜1,875,000</td></tr>
+<tr><td>天王寺区 空堀町<span class="data-ref">参考値</span></td><td class="num">1,110,872</td><td class="num">3,672,304</td><td class="num">4件</td><td class="num">800,000〜1,500,000</td></tr>
+<tr><td>北区 大淀中</td><td class="num">1,104,661</td><td class="num">3,651,772</td><td class="num">12件</td><td class="num">750,000〜1,798,367</td></tr>
+<tr><td>天王寺区 玉造元町</td><td class="num">1,100,000</td><td class="num">3,636,364</td><td class="num">5件</td><td class="num">604,845〜1,400,000</td></tr>
+<tr><td>北区 天神橋</td><td class="num">1,085,714</td><td class="num">3,589,137</td><td class="num">16件</td><td class="num">666,667〜2,417,867</td></tr>
+<tr><td>天王寺区 堀越町<span class="data-ref">参考値</span></td><td class="num">1,043,478</td><td class="num">3,449,514</td><td class="num">3件</td><td class="num">825,000〜1,050,000</td></tr>
+<tr><td>中央区 谷町</td><td class="num">1,030,769</td><td class="num">3,407,501</td><td class="num">9件</td><td class="num">971,429〜2,181,818</td></tr>
+<tr><td>浪速区 大国</td><td class="num">1,028,437</td><td class="num">3,399,792</td><td class="num">15件</td><td class="num">833,333〜1,431,034</td></tr>
+<tr><td>天王寺区 堂ケ芝<span class="data-ref">参考値</span></td><td class="num">1,019,229</td><td class="num">3,369,352</td><td class="num">3件</td><td class="num">971,429〜1,100,000</td></tr>
+<tr><td>天王寺区 真田山町<span class="data-ref">参考値</span></td><td class="num">1,000,000</td><td class="num">3,305,785</td><td class="num">4件</td><td class="num">600,000〜1,555,556</td></tr>
+<tr><td>西成区 太子</td><td class="num">1,000,000</td><td class="num">3,305,785</td><td class="num">7件</td><td class="num">142,105〜1,555,556</td></tr>
+<tr><td>福島区 福島</td><td class="num">994,987</td><td class="num">3,289,213</td><td class="num">32件</td><td class="num">728,555〜1,500,000</td></tr>
+<tr><td>北区 中津</td><td class="num">993,470</td><td class="num">3,284,198</td><td class="num">9件</td><td class="num">719,515〜1,285,714</td></tr>
+<tr><td>天王寺区 石ケ辻町</td><td class="num">987,500</td><td class="num">3,264,463</td><td class="num">6件</td><td class="num">909,091〜1,095,070</td></tr>
+<tr><td>浪速区 恵美須東</td><td class="num">987,500</td><td class="num">3,264,463</td><td class="num">10件</td><td class="num">344,828〜1,300,000</td></tr>
+<tr><td>中央区 東平</td><td class="num">977,778</td><td class="num">3,232,324</td><td class="num">5件</td><td class="num">420,000〜1,166,667</td></tr>
+<tr><td>天王寺区 上本町</td><td class="num">970,000</td><td class="num">3,206,611</td><td class="num">6件</td><td class="num">440,909〜1,416,667</td></tr>
+<tr><td>浪速区 塩草</td><td class="num">966,667</td><td class="num">3,195,593</td><td class="num">10件</td><td class="num">800,000〜1,111,041</td></tr>
+<tr><td>中央区 日本橋</td><td class="num">937,500</td><td class="num">3,099,173</td><td class="num">12件</td><td class="num">566,499〜1,776,450</td></tr>
+<tr><td>天王寺区 南河堀町<span class="data-ref">参考値</span></td><td class="num">928,571</td><td class="num">3,069,656</td><td class="num">3件</td><td class="num">633,333〜2,508,329</td></tr>
+<tr><td>東成区 東小橋</td><td class="num">910,642</td><td class="num">3,010,387</td><td class="num">9件</td><td class="num">400,000〜1,076,923</td></tr>
+<tr><td>天王寺区 大道</td><td class="num">900,000</td><td class="num">2,975,206</td><td class="num">12件</td><td class="num">500,000〜1,043,478</td></tr>
+<tr><td>天王寺区 真法院町</td><td class="num">900,000</td><td class="num">2,975,206</td><td class="num">11件</td><td class="num">727,273〜1,263,158</td></tr>
+<tr><td>天王寺区 逢阪</td><td class="num">900,000</td><td class="num">2,975,206</td><td class="num">5件</td><td class="num">851,852〜1,939,394</td></tr>
+<tr><td>天王寺区 味原町<span class="data-ref">参考値</span></td><td class="num">891,060</td><td class="num">2,945,653</td><td class="num">4件</td><td class="num">800,148〜891,060</td></tr>
+<tr><td>天王寺区 寺田町</td><td class="num">888,889</td><td class="num">2,938,476</td><td class="num">6件</td><td class="num">450,000〜923,077</td></tr>
+<tr><td>福島区 吉野</td><td class="num">888,889</td><td class="num">2,938,476</td><td class="num">8件</td><td class="num">623,529〜1,125,000</td></tr>
+<tr><td>淀川区 西中島</td><td class="num">882,353</td><td class="num">2,916,869</td><td class="num">14件</td><td class="num">275,000〜1,387,097</td></tr>
+<tr><td>阿倍野区 松崎町</td><td class="num">875,000</td><td class="num">2,892,562</td><td class="num">6件</td><td class="num">703,704〜1,066,667</td></tr>
+<tr><td>浪速区 戎本町</td><td class="num">857,143</td><td class="num">2,833,530</td><td class="num">6件</td><td class="num">457,143〜1,086,957</td></tr>
+<tr><td>阿倍野区 三明町</td><td class="num">852,213</td><td class="num">2,817,233</td><td class="num">6件</td><td class="num">666,667〜1,037,037</td></tr>
+<tr><td>天王寺区 国分町</td><td class="num">844,642</td><td class="num">2,792,205</td><td class="num">5件</td><td class="num">764,706〜847,901</td></tr>
+<tr><td>天王寺区 勝山</td><td class="num">844,444</td><td class="num">2,791,550</td><td class="num">6件</td><td class="num">745,455〜876,923</td></tr>
+<tr><td>浪速区 立葉<span class="data-ref">参考値</span></td><td class="num">836,992</td><td class="num">2,766,916</td><td class="num">3件</td><td class="num">222,222〜950,000</td></tr>
+<tr><td>北区 長柄西</td><td class="num">833,333</td><td class="num">2,754,820</td><td class="num">9件</td><td class="num">740,741〜1,393,939</td></tr>
+<tr><td>福島区 鷺洲</td><td class="num">824,427</td><td class="num">2,725,378</td><td class="num">14件</td><td class="num">560,000〜1,061,419</td></tr>
+<tr><td>北区 浪花町</td><td class="num">812,213</td><td class="num">2,685,002</td><td class="num">5件</td><td class="num">605,664〜1,025,641</td></tr>
+<tr><td>西区 本田</td><td class="num">777,778</td><td class="num">2,571,167</td><td class="num">22件</td><td class="num">433,333〜1,400,000</td></tr>
+<tr><td>城東区 中央</td><td class="num">764,706</td><td class="num">2,527,954</td><td class="num">7件</td><td class="num">555,556〜994,311</td></tr>
+<tr><td>西区 千代崎</td><td class="num">736,875</td><td class="num">2,435,950</td><td class="num">8件</td><td class="num">485,714〜1,076,923</td></tr>
+<tr><td>北区 本庄西</td><td class="num">733,333</td><td class="num">2,424,241</td><td class="num">5件</td><td class="num">461,538〜827,213</td></tr>
+<tr><td>天王寺区 茶臼山町<span class="data-ref">参考値</span></td><td class="num">709,677</td><td class="num">2,346,040</td><td class="num">4件</td><td class="num">709,677〜1,782,609</td></tr>
+<tr><td>東淀川区 東中島</td><td class="num">696,000</td><td class="num">2,300,826</td><td class="num">17件</td><td class="num">538,830〜1,611,922</td></tr>
+<tr><td>西区 九条南</td><td class="num">690,909</td><td class="num">2,283,997</td><td class="num">10件</td><td class="num">440,000〜1,000,000</td></tr>
+<tr><td>都島区 都島南通</td><td class="num">678,085</td><td class="num">2,241,603</td><td class="num">8件</td><td class="num">444,160〜775,704</td></tr>
+<tr><td>浪速区 浪速東</td><td class="num">666,197</td><td class="num">2,202,304</td><td class="num">7件</td><td class="num">444,444〜932,864</td></tr>
+<tr><td>阿倍野区 昭和町</td><td class="num">666,197</td><td class="num">2,202,304</td><td class="num">21件</td><td class="num">400,000〜737,928</td></tr>
+<tr><td>住吉区 我孫子東</td><td class="num">649,531</td><td class="num">2,147,210</td><td class="num">5件</td><td class="num">490,909〜666,197</td></tr>
+<tr><td>港区 波除</td><td class="num">640,000</td><td class="num">2,115,702</td><td class="num">18件</td><td class="num">431,968〜743,048</td></tr>
+<tr><td>阿倍野区 天王寺町南</td><td class="num">628,571</td><td class="num">2,077,921</td><td class="num">16件</td><td class="num">494,118〜1,223,870</td></tr>
+<tr><td>北区 中崎<span class="data-ref">参考値</span></td><td class="num">625,000</td><td class="num">2,066,116</td><td class="num">3件</td><td class="num">116,658〜2,500,000</td></tr>
+<tr><td>城東区 古市</td><td class="num">623,642</td><td class="num">2,061,626</td><td class="num">12件</td><td class="num">438,763〜766,499</td></tr>
+<tr><td>都島区 東野田町</td><td class="num">618,182</td><td class="num">2,043,577</td><td class="num">15件</td><td class="num">400,000〜1,423,077</td></tr>
+<tr><td>天王寺区 下寺町<span class="data-ref">参考値</span></td><td class="num">614,286</td><td class="num">2,030,697</td><td class="num">3件</td><td class="num">418,385〜936,419</td></tr>
+<tr><td>都島区 御幸町</td><td class="num">608,696</td><td class="num">2,012,218</td><td class="num">12件</td><td class="num">450,000〜820,513</td></tr>
+<tr><td>阿倍野区 万代<span class="data-ref">参考値</span></td><td class="num">605,634</td><td class="num">2,002,096</td><td class="num">4件</td><td class="num">345,535〜605,634</td></tr>
+<tr><td>天王寺区 松ケ鼻町</td><td class="num">600,000</td><td class="num">1,983,471</td><td class="num">7件</td><td class="num">566,667〜666,667</td></tr>
+<tr><td>福島区 野田</td><td class="num">600,000</td><td class="num">1,983,471</td><td class="num">21件</td><td class="num">355,536〜809,205</td></tr>
+<tr><td>阿倍野区 美章園</td><td class="num">600,000</td><td class="num">1,983,471</td><td class="num">10件</td><td class="num">512,821〜708,333</td></tr>
+<tr><td>都島区 友渕町</td><td class="num">595,104</td><td class="num">1,967,286</td><td class="num">6件</td><td class="num">285,547〜644,109</td></tr>
+<tr><td>港区 弁天</td><td class="num">592,593</td><td class="num">1,958,985</td><td class="num">27件</td><td class="num">461,538〜689,727</td></tr>
+<tr><td>都島区 中野町</td><td class="num">590,909</td><td class="num">1,953,418</td><td class="num">10件</td><td class="num">333,333〜773,913</td></tr>
+<tr><td>此花区 西九条</td><td class="num">584,615</td><td class="num">1,932,611</td><td class="num">35件</td><td class="num">216,667〜780,000</td></tr>
+<tr><td>阿倍野区 文の里</td><td class="num">581,771</td><td class="num">1,923,210</td><td class="num">17件</td><td class="num">383,333〜818,562</td></tr>
+<tr><td>浪速区 敷津東</td><td class="num">575,000</td><td class="num">1,900,826</td><td class="num">5件</td><td class="num">511,111〜625,000</td></tr>
+<tr><td>港区 市岡元町</td><td class="num">570,000</td><td class="num">1,884,297</td><td class="num">22件</td><td class="num">400,000〜1,050,000</td></tr>
+<tr><td>西区 川口</td><td class="num">567,552</td><td class="num">1,876,205</td><td class="num">6件</td><td class="num">327,273〜1,087,500</td></tr>
+<tr><td>都島区 都島中通</td><td class="num">561,771</td><td class="num">1,857,094</td><td class="num">14件</td><td class="num">300,000〜654,078</td></tr>
+<tr><td>東成区 中道</td><td class="num">560,000</td><td class="num">1,851,240</td><td class="num">8件</td><td class="num">350,000〜600,000</td></tr>
+<tr><td>淀川区 十三東</td><td class="num">556,417</td><td class="num">1,839,395</td><td class="num">15件</td><td class="num">343,750〜709,091</td></tr>
+<tr><td>福島区 玉川</td><td class="num">555,556</td><td class="num">1,836,549</td><td class="num">10件</td><td class="num">228,571〜846,154</td></tr>
+<tr><td>阿倍野区 西田辺町</td><td class="num">552,213</td><td class="num">1,825,497</td><td class="num">9件</td><td class="num">525,000〜1,185,055</td></tr>
+<tr><td>鶴見区 鶴見</td><td class="num">550,000</td><td class="num">1,818,182</td><td class="num">21件</td><td class="num">471,794〜751,912</td></tr>
+<tr><td>浪速区 下寺<span class="data-ref">参考値</span></td><td class="num">545,455</td><td class="num">1,803,157</td><td class="num">3件</td><td class="num">500,000〜1,040,208</td></tr>
+<tr><td>天王寺区 四天王寺</td><td class="num">541,176</td><td class="num">1,789,012</td><td class="num">6件</td><td class="num">500,000〜833,333</td></tr>
+<tr><td>淀川区 十三本町</td><td class="num">539,743</td><td class="num">1,784,274</td><td class="num">10件</td><td class="num">436,364〜916,667</td></tr>
+<tr><td>西成区 中開<span class="data-ref">参考値</span></td><td class="num">532,864</td><td class="num">1,761,534</td><td class="num">4件</td><td class="num">358,333〜666,667</td></tr>
+<tr><td>淀川区 三国本町</td><td class="num">523,541</td><td class="num">1,730,714</td><td class="num">12件</td><td class="num">370,000〜584,496</td></tr>
+<tr><td>北区 長柄中</td><td class="num">521,739</td><td class="num">1,724,757</td><td class="num">9件</td><td class="num">472,213〜580,000</td></tr>
+<tr><td>淀川区 東三国</td><td class="num">517,647</td><td class="num">1,711,230</td><td class="num">13件</td><td class="num">288,889〜704,000</td></tr>
+<tr><td>阿倍野区 桃ケ池町<span class="data-ref">参考値</span></td><td class="num">514,381</td><td class="num">1,700,433</td><td class="num">3件</td><td class="num">369,231〜676,992</td></tr>
+<tr><td>阿倍野区 天王寺町北</td><td class="num">513,514</td><td class="num">1,697,567</td><td class="num">24件</td><td class="num">371,429〜743,048</td></tr>
+<tr><td>西成区 岸里</td><td class="num">512,195</td><td class="num">1,693,207</td><td class="num">7件</td><td class="num">454,545〜661,888</td></tr>
+<tr><td>城東区 今福東</td><td class="num">511,111</td><td class="num">1,689,623</td><td class="num">11件</td><td class="num">351,351〜555,556</td></tr>
+<tr><td>都島区 内代町</td><td class="num">511,111</td><td class="num">1,689,623</td><td class="num">10件</td><td class="num">194,444〜742,857</td></tr>
+<tr><td>城東区 新喜多東</td><td class="num">504,213</td><td class="num">1,666,820</td><td class="num">10件</td><td class="num">277,574〜584,427</td></tr>
+<tr><td>東成区 深江北</td><td class="num">499,765</td><td class="num">1,652,116</td><td class="num">13件</td><td class="num">388,889〜569,111</td></tr>
+<tr><td>西成区 岸里東</td><td class="num">491,200</td><td class="num">1,623,802</td><td class="num">11件</td><td class="num">316,667〜600,000</td></tr>
+<tr><td>此花区 島屋</td><td class="num">488,085</td><td class="num">1,613,504</td><td class="num">8件</td><td class="num">386,364〜628,320</td></tr>
+<tr><td>住吉区 帝塚山中</td><td class="num">485,714</td><td class="num">1,605,666</td><td class="num">12件</td><td class="num">358,621〜696,970</td></tr>
+<tr><td>阿倍野区 阪南町</td><td class="num">481,818</td><td class="num">1,592,787</td><td class="num">17件</td><td class="num">411,765〜608,696</td></tr>
+<tr><td>住吉区 我孫子</td><td class="num">479,167</td><td class="num">1,584,023</td><td class="num">14件</td><td class="num">261,538〜520,628</td></tr>
+<tr><td>西区 九条</td><td class="num">476,923</td><td class="num">1,576,605</td><td class="num">24件</td><td class="num">259,906〜635,714</td></tr>
+<tr><td>東淀川区 西淡路</td><td class="num">475,000</td><td class="num">1,570,248</td><td class="num">8件</td><td class="num">294,737〜581,818</td></tr>
+<tr><td>福島区 海老江</td><td class="num">470,968</td><td class="num">1,556,919</td><td class="num">13件</td><td class="num">422,222〜800,000</td></tr>
+<tr><td>城東区 関目</td><td class="num">466,667</td><td class="num">1,542,701</td><td class="num">30件</td><td class="num">273,684〜689,990</td></tr>
+<tr><td>港区 磯路</td><td class="num">466,667</td><td class="num">1,542,701</td><td class="num">24件</td><td class="num">345,455〜600,368</td></tr>
+<tr><td>阿倍野区 播磨町</td><td class="num">463,324</td><td class="num">1,531,650</td><td class="num">23件</td><td class="num">352,213〜723,642</td></tr>
+<tr><td>港区 南市岡</td><td class="num">461,888</td><td class="num">1,526,902</td><td class="num">18件</td><td class="num">200,000〜488,889</td></tr>
+<tr><td>西成区 玉出西</td><td class="num">461,538</td><td class="num">1,525,745</td><td class="num">14件</td><td class="num">285,714〜566,197</td></tr>
+<tr><td>都島区 高倉町</td><td class="num">460,000</td><td class="num">1,520,661</td><td class="num">20件</td><td class="num">338,462〜685,547</td></tr>
+<tr><td>東成区 東中本</td><td class="num">457,143</td><td class="num">1,511,216</td><td class="num">18件</td><td class="num">361,570〜508,739</td></tr>
+<tr><td>城東区 東中浜</td><td class="num">454,545</td><td class="num">1,502,628</td><td class="num">29件</td><td class="num">270,833〜655,593</td></tr>
+<tr><td>西淀川区 柏里</td><td class="num">454,545</td><td class="num">1,502,628</td><td class="num">9件</td><td class="num">340,000〜475,000</td></tr>
+<tr><td>阿倍野区 阿倍野筋</td><td class="num">454,545</td><td class="num">1,502,628</td><td class="num">17件</td><td class="num">239,713〜623,340</td></tr>
+<tr><td>都島区 都島本通</td><td class="num">454,054</td><td class="num">1,501,005</td><td class="num">24件</td><td class="num">328,186〜540,000</td></tr>
+<tr><td>平野区 平野西</td><td class="num">453,333</td><td class="num">1,498,621</td><td class="num">16件</td><td class="num">280,000〜847,059</td></tr>
+<tr><td>東住吉区 山坂</td><td class="num">450,000</td><td class="num">1,487,603</td><td class="num">11件</td><td class="num">411,765〜471,429</td></tr>
+<tr><td>福島区 大開</td><td class="num">450,000</td><td class="num">1,487,603</td><td class="num">15件</td><td class="num">350,000〜640,325</td></tr>
+<tr><td>阿倍野区 阿倍野元町</td><td class="num">450,000</td><td class="num">1,487,603</td><td class="num">8件</td><td class="num">334,352〜459,906</td></tr>
+<tr><td>城東区 今福西</td><td class="num">444,444</td><td class="num">1,469,236</td><td class="num">11件</td><td class="num">320,690〜523,077</td></tr>
+<tr><td>城東区 成育</td><td class="num">444,444</td><td class="num">1,469,236</td><td class="num">33件</td><td class="num">254,545〜593,750</td></tr>
+<tr><td>淀川区 木川東</td><td class="num">444,444</td><td class="num">1,469,236</td><td class="num">15件</td><td class="num">266,667〜685,198</td></tr>
+<tr><td>都島区 大東町</td><td class="num">444,444</td><td class="num">1,469,236</td><td class="num">15件</td><td class="num">285,714〜666,667</td></tr>
+<tr><td>中央区 龍造寺町<span class="data-ref">参考値</span></td><td class="num">441,102</td><td class="num">1,458,188</td><td class="num">3件</td><td class="num">88,889〜1,078,947</td></tr>
+<tr><td>港区 三先</td><td class="num">440,985</td><td class="num">1,457,802</td><td class="num">11件</td><td class="num">375,000〜645,161</td></tr>
+<tr><td>東成区 玉津</td><td class="num">436,364</td><td class="num">1,442,526</td><td class="num">8件</td><td class="num">400,000〜666,667</td></tr>
+<tr><td>鶴見区 諸口</td><td class="num">436,364</td><td class="num">1,442,526</td><td class="num">19件</td><td class="num">248,793〜666,197</td></tr>
+<tr><td>住吉区 大領</td><td class="num">435,294</td><td class="num">1,438,988</td><td class="num">21件</td><td class="num">272,213〜490,091</td></tr>
+<tr><td>東住吉区 東田辺</td><td class="num">432,847</td><td class="num">1,430,899</td><td class="num">19件</td><td class="num">360,000〜687,500</td></tr>
+<tr><td>住吉区 山之内元町<span class="data-ref">参考値</span></td><td class="num">432,213</td><td class="num">1,428,803</td><td class="num">3件</td><td class="num">205,474〜463,284</td></tr>
+<tr><td>城東区 鴫野西</td><td class="num">428,916</td><td class="num">1,417,904</td><td class="num">24件</td><td class="num">291,667〜550,755</td></tr>
+<tr><td>東淀川区 小松</td><td class="num">428,697</td><td class="num">1,417,180</td><td class="num">33件</td><td class="num">285,714〜523,810</td></tr>
+<tr><td>港区 夕凪</td><td class="num">426,087</td><td class="num">1,408,552</td><td class="num">16件</td><td class="num">309,091〜752,213</td></tr>
+<tr><td>住吉区 長居西</td><td class="num">424,242</td><td class="num">1,402,453</td><td class="num">18件</td><td class="num">275,000〜571,328</td></tr>
+<tr><td>東成区 深江南</td><td class="num">423,529</td><td class="num">1,400,096</td><td class="num">10件</td><td class="num">283,333〜475,000</td></tr>
+<tr><td>鶴見区 横堤</td><td class="num">422,222</td><td class="num">1,395,775</td><td class="num">9件</td><td class="num">333,333〜466,667</td></tr>
+<tr><td>平野区 平野市町</td><td class="num">421,419</td><td class="num">1,393,121</td><td class="num">15件</td><td class="num">168,421〜461,628</td></tr>
+<tr><td>都島区 都島北通</td><td class="num">421,053</td><td class="num">1,391,911</td><td class="num">8件</td><td class="num">412,500〜509,091</td></tr>
+<tr><td>城東区 野江</td><td class="num">418,182</td><td class="num">1,382,420</td><td class="num">11件</td><td class="num">400,000〜442,857</td></tr>
+<tr><td>東淀川区 瑞光</td><td class="num">416,974</td><td class="num">1,378,426</td><td class="num">14件</td><td class="num">343,589〜492,656</td></tr>
+<tr><td>西淀川区 花川</td><td class="num">416,315</td><td class="num">1,376,248</td><td class="num">13件</td><td class="num">222,222〜452,864</td></tr>
+<tr><td>住吉区 長居</td><td class="num">414,286</td><td class="num">1,369,540</td><td class="num">8件</td><td class="num">384,615〜809,356</td></tr>
+<tr><td>東成区 大今里南</td><td class="num">412,500</td><td class="num">1,363,636</td><td class="num">14件</td><td class="num">219,355〜500,000</td></tr>
+<tr><td>城東区 放出西</td><td class="num">411,771</td><td class="num">1,361,226</td><td class="num">11件</td><td class="num">175,000〜533,333</td></tr>
+<tr><td>東成区 大今里西</td><td class="num">410,884</td><td class="num">1,358,294</td><td class="num">20件</td><td class="num">300,000〜547,619</td></tr>
+<tr><td>淀川区 新高</td><td class="num">410,526</td><td class="num">1,357,111</td><td class="num">20件</td><td class="num">328,571〜588,691</td></tr>
+<tr><td>淀川区 野中南</td><td class="num">409,440</td><td class="num">1,353,521</td><td class="num">12件</td><td class="num">340,000〜563,636</td></tr>
+<tr><td>鶴見区 今津南</td><td class="num">407,374</td><td class="num">1,346,691</td><td class="num">10件</td><td class="num">228,571〜454,545</td></tr>
+<tr><td>西成区 玉出中</td><td class="num">400,103</td><td class="num">1,322,654</td><td class="num">15件</td><td class="num">227,213〜594,752</td></tr>
+<tr><td>城東区 鴫野東</td><td class="num">400,000</td><td class="num">1,322,314</td><td class="num">21件</td><td class="num">295,082〜490,242</td></tr>
+<tr><td>東淀川区 豊新</td><td class="num">400,000</td><td class="num">1,322,314</td><td class="num">24件</td><td class="num">233,333〜497,782</td></tr>
+<tr><td>淀川区 西三国</td><td class="num">400,000</td><td class="num">1,322,314</td><td class="num">20件</td><td class="num">213,333〜616,197</td></tr>
+<tr><td>西成区 花園南</td><td class="num">400,000</td><td class="num">1,322,314</td><td class="num">7件</td><td class="num">325,000〜918,919</td></tr>
+<tr><td>東淀川区 柴島</td><td class="num">396,018</td><td class="num">1,309,150</td><td class="num">12件</td><td class="num">242,586〜708,120</td></tr>
+<tr><td>平野区 平野上町</td><td class="num">394,752</td><td class="num">1,304,965</td><td class="num">10件</td><td class="num">300,000〜452,213</td></tr>
+<tr><td>東住吉区 中野</td><td class="num">390,443</td><td class="num">1,290,721</td><td class="num">13件</td><td class="num">185,547〜411,765</td></tr>
+<tr><td>鶴見区 放出東</td><td class="num">390,000</td><td class="num">1,289,256</td><td class="num">15件</td><td class="num">300,000〜532,007</td></tr>
+<tr><td>旭区 新森</td><td class="num">388,889</td><td class="num">1,285,583</td><td class="num">21件</td><td class="num">333,333〜418,182</td></tr>
+<tr><td>城東区 天王田</td><td class="num">386,364</td><td class="num">1,277,236</td><td class="num">5件</td><td class="num">381,579〜389,205</td></tr>
+<tr><td>住吉区 帝塚山東</td><td class="num">385,714</td><td class="num">1,275,088</td><td class="num">7件</td><td class="num">329,412〜450,746</td></tr>
+<tr><td>東成区 大今里</td><td class="num">383,993</td><td class="num">1,269,398</td><td class="num">28件</td><td class="num">209,091〜564,713</td></tr>
+<tr><td>住吉区 苅田</td><td class="num">383,333</td><td class="num">1,267,216</td><td class="num">13件</td><td class="num">142,857〜425,000</td></tr>
+<tr><td>鶴見区 緑</td><td class="num">381,818</td><td class="num">1,262,208</td><td class="num">18件</td><td class="num">233,216〜455,438</td></tr>
+<tr><td>東成区 中本</td><td class="num">380,000</td><td class="num">1,256,198</td><td class="num">22件</td><td class="num">272,727〜507,648</td></tr>
+<tr><td>城東区 蒲生</td><td class="num">379,310</td><td class="num">1,253,917</td><td class="num">8件</td><td class="num">193,548〜500,000</td></tr>
+<tr><td>淀川区 十三元今里</td><td class="num">376,000</td><td class="num">1,242,975</td><td class="num">13件</td><td class="num">292,683〜666,197</td></tr>
+<tr><td>平野区 平野元町<span class="data-ref">参考値</span></td><td class="num">375,000</td><td class="num">1,239,669</td><td class="num">3件</td><td class="num">268,750〜1,066,544</td></tr>
+<tr><td>阿倍野区 共立通</td><td class="num">375,000</td><td class="num">1,239,669</td><td class="num">10件</td><td class="num">192,513〜500,000</td></tr>
+<tr><td>東住吉区 針中野</td><td class="num">373,134</td><td class="num">1,233,501</td><td class="num">10件</td><td class="num">297,143〜410,526</td></tr>
+<tr><td>平野区 背戸口</td><td class="num">371,429</td><td class="num">1,227,864</td><td class="num">9件</td><td class="num">314,286〜414,286</td></tr>
+<tr><td>鶴見区 今津北</td><td class="num">371,429</td><td class="num">1,227,864</td><td class="num">15件</td><td class="num">272,727〜414,286</td></tr>
+<tr><td>西成区 聖天下</td><td class="num">371,328</td><td class="num">1,227,531</td><td class="num">8件</td><td class="num">254,545〜556,757</td></tr>
+<tr><td>東淀川区 東淡路</td><td class="num">368,220</td><td class="num">1,217,256</td><td class="num">16件</td><td class="num">228,571〜516,129</td></tr>
+<tr><td>港区 池島</td><td class="num">367,301</td><td class="num">1,214,218</td><td class="num">6件</td><td class="num">280,000〜553,726</td></tr>
+<tr><td>住吉区 帝塚山西</td><td class="num">366,667</td><td class="num">1,212,122</td><td class="num">13件</td><td class="num">184,561〜447,133</td></tr>
+<tr><td>平野区 流町</td><td class="num">364,286</td><td class="num">1,204,251</td><td class="num">8件</td><td class="num">307,692〜420,513</td></tr>
+<tr><td>浪速区 浪速西<span class="data-ref">参考値</span></td><td class="num">363,984</td><td class="num">1,203,253</td><td class="num">3件</td><td class="num">229,205〜539,314</td></tr>
+<tr><td>東住吉区 北田辺</td><td class="num">363,636</td><td class="num">1,202,102</td><td class="num">13件</td><td class="num">339,130〜437,500</td></tr>
+<tr><td>生野区 巽中</td><td class="num">361,771</td><td class="num">1,195,937</td><td class="num">21件</td><td class="num">250,000〜485,547</td></tr>
+<tr><td>住吉区 長居東</td><td class="num">360,870</td><td class="num">1,192,959</td><td class="num">10件</td><td class="num">222,222〜447,368</td></tr>
+<tr><td>東淀川区 大隅</td><td class="num">360,664</td><td class="num">1,192,278</td><td class="num">5件</td><td class="num">226,667〜393,548</td></tr>
+<tr><td>阿倍野区 帝塚山</td><td class="num">360,000</td><td class="num">1,190,083</td><td class="num">6件</td><td class="num">285,547〜557,895</td></tr>
+<tr><td>阿倍野区 晴明通</td><td class="num">358,824</td><td class="num">1,186,195</td><td class="num">8件</td><td class="num">256,757〜582,398</td></tr>
+<tr><td>旭区 大宮</td><td class="num">358,333</td><td class="num">1,184,572</td><td class="num">18件</td><td class="num">287,500〜400,000</td></tr>
+<tr><td>東淀川区 井高野</td><td class="num">356,791</td><td class="num">1,179,474</td><td class="num">12件</td><td class="num">260,000〜476,803</td></tr>
+<tr><td>此花区 梅香</td><td class="num">356,250</td><td class="num">1,177,686</td><td class="num">15件</td><td class="num">302,326〜574,468</td></tr>
+<tr><td>淀川区 三津屋南</td><td class="num">356,197</td><td class="num">1,177,511</td><td class="num">24件</td><td class="num">214,815〜469,824</td></tr>
+<tr><td>住吉区 我孫子西</td><td class="num">355,556</td><td class="num">1,175,392</td><td class="num">5件</td><td class="num">280,785〜547,133</td></tr>
+<tr><td>旭区 森小路</td><td class="num">355,556</td><td class="num">1,175,392</td><td class="num">14件</td><td class="num">303,226〜381,818</td></tr>
+<tr><td>西淀川区 野里</td><td class="num">355,533</td><td class="num">1,175,316</td><td class="num">26件</td><td class="num">250,000〜486,419</td></tr>
+<tr><td>東住吉区 南田辺</td><td class="num">354,438</td><td class="num">1,171,696</td><td class="num">27件</td><td class="num">285,714〜450,000</td></tr>
+<tr><td>西成区 鶴見橋</td><td class="num">352,213</td><td class="num">1,164,340</td><td class="num">23件</td><td class="num">226,678〜477,213</td></tr>
+<tr><td>大正区 北恩加島<span class="data-ref">参考値</span></td><td class="num">350,000</td><td class="num">1,157,025</td><td class="num">3件</td><td class="num">206,061〜378,980</td></tr>
+<tr><td>東住吉区 駒川</td><td class="num">350,000</td><td class="num">1,157,025</td><td class="num">25件</td><td class="num">263,158〜509,406</td></tr>
+<tr><td>西淀川区 姫里</td><td class="num">349,648</td><td class="num">1,155,861</td><td class="num">25件</td><td class="num">263,636〜416,197</td></tr>
+<tr><td>住吉区 万代東</td><td class="num">347,826</td><td class="num">1,149,838</td><td class="num">11件</td><td class="num">276,923〜466,197</td></tr>
+<tr><td>城東区 新喜多</td><td class="num">347,368</td><td class="num">1,148,324</td><td class="num">8件</td><td class="num">136,658〜512,821</td></tr>
+<tr><td>鶴見区 今津中</td><td class="num">347,368</td><td class="num">1,148,324</td><td class="num">11件</td><td class="num">320,000〜446,809</td></tr>
+<tr><td>東淀川区 上新庄</td><td class="num">346,667</td><td class="num">1,146,007</td><td class="num">15件</td><td class="num">181,250〜392,000</td></tr>
+<tr><td>住吉区 千躰</td><td class="num">346,154</td><td class="num">1,144,311</td><td class="num">5件</td><td class="num">333,333〜645,664</td></tr>
+<tr><td>住吉区 南住吉</td><td class="num">345,563</td><td class="num">1,142,357</td><td class="num">32件</td><td class="num">261,304〜588,691</td></tr>
+<tr><td>城東区 今福南</td><td class="num">345,455</td><td class="num">1,142,000</td><td class="num">14件</td><td class="num">198,367〜481,582</td></tr>
+<tr><td>淀川区 新北野</td><td class="num">343,750</td><td class="num">1,136,364</td><td class="num">11件</td><td class="num">309,440〜548,387</td></tr>
+<tr><td>旭区 太子橋</td><td class="num">342,857</td><td class="num">1,133,412</td><td class="num">15件</td><td class="num">291,429〜658,880</td></tr>
+<tr><td>淀川区 塚本</td><td class="num">342,857</td><td class="num">1,133,412</td><td class="num">12件</td><td class="num">166,667〜427,273</td></tr>
+<tr><td>西成区 天神ノ森</td><td class="num">342,857</td><td class="num">1,133,412</td><td class="num">7件</td><td class="num">171,429〜371,429</td></tr>
+<tr><td>東淀川区 菅原</td><td class="num">342,105</td><td class="num">1,130,926</td><td class="num">15件</td><td class="num">250,000〜442,424</td></tr>
+<tr><td>住吉区 上住吉</td><td class="num">341,419</td><td class="num">1,128,658</td><td class="num">9件</td><td class="num">283,589〜552,213</td></tr>
+<tr><td>東淀川区 下新庄</td><td class="num">339,286</td><td class="num">1,121,607</td><td class="num">29件</td><td class="num">239,286〜643,122</td></tr>
+<tr><td>港区 港晴</td><td class="num">339,286</td><td class="num">1,121,607</td><td class="num">19件</td><td class="num">212,500〜444,444</td></tr>
+<tr><td>生野区 中川東</td><td class="num">338,560</td><td class="num">1,119,207</td><td class="num">7件</td><td class="num">205,961〜461,419</td></tr>
+<tr><td>港区 市岡</td><td class="num">336,829</td><td class="num">1,113,484</td><td class="num">42件</td><td class="num">250,000〜470,221</td></tr>
+<tr><td>旭区 赤川</td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">8件</td><td class="num">323,077〜404,255</td></tr>
+<tr><td>東住吉区 田辺</td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">25件</td><td class="num">300,000〜393,470</td></tr>
+<tr><td>淀川区 木川西</td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">17件</td><td class="num">223,642〜440,207</td></tr>
+<tr><td>東住吉区 西今川</td><td class="num">330,769</td><td class="num">1,093,451</td><td class="num">10件</td><td class="num">306,667〜400,000</td></tr>
+<tr><td>東住吉区 今川</td><td class="num">327,586</td><td class="num">1,082,929</td><td class="num">8件</td><td class="num">290,909〜344,444</td></tr>
+<tr><td>東淀川区 淡路</td><td class="num">326,386</td><td class="num">1,078,962</td><td class="num">26件</td><td class="num">218,182〜792,213</td></tr>
+<tr><td>東住吉区 桑津</td><td class="num">326,087</td><td class="num">1,077,974</td><td class="num">27件</td><td class="num">214,815〜558,824</td></tr>
+<tr><td>港区 田中</td><td class="num">325,000</td><td class="num">1,074,380</td><td class="num">8件</td><td class="num">275,000〜377,778</td></tr>
+<tr><td>城東区 永田</td><td class="num">324,324</td><td class="num">1,072,145</td><td class="num">11件</td><td class="num">272,727〜486,111</td></tr>
+<tr><td>平野区 平野南<span class="data-ref">参考値</span></td><td class="num">323,944</td><td class="num">1,070,889</td><td class="num">3件</td><td class="num">237,500〜535,664</td></tr>
+<tr><td>此花区 高見</td><td class="num">323,077</td><td class="num">1,068,023</td><td class="num">8件</td><td class="num">145,455〜390,091</td></tr>
+<tr><td>東住吉区 今林</td><td class="num">322,581</td><td class="num">1,066,383</td><td class="num">7件</td><td class="num">266,747〜382,864</td></tr>
+<tr><td>住之江区 東加賀屋</td><td class="num">320,000</td><td class="num">1,057,851</td><td class="num">29件</td><td class="num">206,897〜392,421</td></tr>
+<tr><td>東住吉区 杭全</td><td class="num">317,647</td><td class="num">1,050,073</td><td class="num">21件</td><td class="num">95,000〜480,483</td></tr>
+<tr><td>平野区 平野馬場<span class="data-ref">参考値</span></td><td class="num">316,129</td><td class="num">1,045,055</td><td class="num">4件</td><td class="num">211,765〜316,129</td></tr>
+<tr><td>阿倍野区 丸山通</td><td class="num">316,129</td><td class="num">1,045,055</td><td class="num">8件</td><td class="num">250,000〜337,500</td></tr>
+<tr><td>住之江区 新北島</td><td class="num">314,286</td><td class="num">1,038,962</td><td class="num">10件</td><td class="num">160,000〜440,000</td></tr>
+<tr><td>大正区 小林西</td><td class="num">314,286</td><td class="num">1,038,962</td><td class="num">5件</td><td class="num">220,000〜425,312</td></tr>
+<tr><td>平野区 西脇</td><td class="num">314,286</td><td class="num">1,038,962</td><td class="num">23件</td><td class="num">251,429〜469,388</td></tr>
+<tr><td>西成区 山王</td><td class="num">314,286</td><td class="num">1,038,962</td><td class="num">8件</td><td class="num">213,043〜442,857</td></tr>
+<tr><td>西淀川区 歌島</td><td class="num">312,500</td><td class="num">1,033,058</td><td class="num">16件</td><td class="num">177,213〜480,885</td></tr>
+<tr><td>西成区 天下茶屋</td><td class="num">312,213</td><td class="num">1,032,109</td><td class="num">32件</td><td class="num">212,213〜482,422</td></tr>
+<tr><td>旭区 千林</td><td class="num">310,526</td><td class="num">1,026,532</td><td class="num">5件</td><td class="num">171,429〜353,541</td></tr>
+<tr><td>阿倍野区 松虫通</td><td class="num">310,443</td><td class="num">1,026,258</td><td class="num">17件</td><td class="num">259,259〜442,857</td></tr>
+<tr><td>城東区 諏訪</td><td class="num">309,677</td><td class="num">1,023,726</td><td class="num">15件</td><td class="num">266,667〜437,500</td></tr>
+<tr><td>東成区 神路</td><td class="num">309,676</td><td class="num">1,023,722</td><td class="num">15件</td><td class="num">200,785〜526,340</td></tr>
+<tr><td>住之江区 浜口東</td><td class="num">309,524</td><td class="num">1,023,220</td><td class="num">12件</td><td class="num">213,333〜425,532</td></tr>
+<tr><td>平野区 長吉長原西</td><td class="num">309,524</td><td class="num">1,023,220</td><td class="num">12件</td><td class="num">247,985〜362,500</td></tr>
+<tr><td>東住吉区 鷹合</td><td class="num">309,524</td><td class="num">1,023,220</td><td class="num">32件</td><td class="num">256,667〜431,979</td></tr>
+<tr><td>淀川区 野中北<span class="data-ref">参考値</span></td><td class="num">309,272</td><td class="num">1,022,387</td><td class="num">3件</td><td class="num">289,713〜400,000</td></tr>
+<tr><td>旭区 高殿</td><td class="num">309,091</td><td class="num">1,021,788</td><td class="num">14件</td><td class="num">253,333〜344,000</td></tr>
+<tr><td>平野区 平野本町</td><td class="num">308,303</td><td class="num">1,019,183</td><td class="num">34件</td><td class="num">178,125〜520,743</td></tr>
+<tr><td>天王寺区 舟橋町</td><td class="num">307,692</td><td class="num">1,017,164</td><td class="num">5件</td><td class="num">277,213〜1,823,529</td></tr>
+<tr><td>旭区 清水</td><td class="num">307,692</td><td class="num">1,017,164</td><td class="num">11件</td><td class="num">266,667〜412,500</td></tr>
+<tr><td>西成区 北津守</td><td class="num">307,692</td><td class="num">1,017,164</td><td class="num">12件</td><td class="num">150,000〜366,549</td></tr>
+<tr><td>西成区 梅南</td><td class="num">307,692</td><td class="num">1,017,164</td><td class="num">10件</td><td class="num">142,213〜509,306</td></tr>
+<tr><td>生野区 勝山南</td><td class="num">305,033</td><td class="num">1,008,374</td><td class="num">18件</td><td class="num">242,857〜408,697</td></tr>
+<tr><td>生野区 巽北</td><td class="num">303,448</td><td class="num">1,003,134</td><td class="num">17件</td><td class="num">190,909〜384,615</td></tr>
+<tr><td>城東区 中浜</td><td class="num">303,030</td><td class="num">1,001,752</td><td class="num">11件</td><td class="num">244,444〜400,000</td></tr>
+<tr><td>住之江区 御崎</td><td class="num">302,703</td><td class="num">1,000,671</td><td class="num">43件</td><td class="num">157,143〜360,870</td></tr>
+<tr><td>平野区 加美北</td><td class="num">300,000</td><td class="num">991,736</td><td class="num">8件</td><td class="num">228,571〜327,273</td></tr>
+<tr><td>西成区 萩之茶屋</td><td class="num">300,000</td><td class="num">991,736</td><td class="num">6件</td><td class="num">210,526〜642,857</td></tr>
+<tr><td>東淀川区 大道南</td><td class="num">298,168</td><td class="num">985,679</td><td class="num">17件</td><td class="num">180,000〜369,231</td></tr>
+<tr><td>東成区 東今里</td><td class="num">295,302</td><td class="num">976,205</td><td class="num">24件</td><td class="num">180,000〜480,000</td></tr>
+<tr><td>大正区 三軒家東</td><td class="num">294,737</td><td class="num">974,337</td><td class="num">8件</td><td class="num">216,216〜500,000</td></tr>
+<tr><td>平野区 喜連</td><td class="num">294,505</td><td class="num">973,570</td><td class="num">38件</td><td class="num">138,095〜361,419</td></tr>
+<tr><td>生野区 小路</td><td class="num">294,118</td><td class="num">972,291</td><td class="num">21件</td><td class="num">218,182〜538,342</td></tr>
+<tr><td>住吉区 山之内</td><td class="num">293,333</td><td class="num">969,696</td><td class="num">9件</td><td class="num">280,000〜300,000</td></tr>
+<tr><td>旭区 中宮</td><td class="num">293,333</td><td class="num">969,696</td><td class="num">14件</td><td class="num">233,333〜344,444</td></tr>
+<tr><td>東淀川区 相川</td><td class="num">292,308</td><td class="num">966,307</td><td class="num">11件</td><td class="num">240,000〜393,939</td></tr>
+<tr><td>住吉区 殿辻<span class="data-ref">参考値</span></td><td class="num">291,667</td><td class="num">964,188</td><td class="num">4件</td><td class="num">213,333〜1,285,714</td></tr>
+<tr><td>西淀川区 御幣島</td><td class="num">291,667</td><td class="num">964,188</td><td class="num">15件</td><td class="num">222,222〜375,000</td></tr>
+<tr><td>阿倍野区 王子町</td><td class="num">290,603</td><td class="num">960,671</td><td class="num">31件</td><td class="num">200,172〜595,020</td></tr>
+<tr><td>旭区 今市</td><td class="num">288,889</td><td class="num">955,005</td><td class="num">29件</td><td class="num">200,000〜456,891</td></tr>
+<tr><td>淀川区 田川</td><td class="num">288,889</td><td class="num">955,005</td><td class="num">15件</td><td class="num">175,000〜351,419</td></tr>
+<tr><td>西淀川区 出来島</td><td class="num">286,364</td><td class="num">946,658</td><td class="num">7件</td><td class="num">216,667〜666,412</td></tr>
+<tr><td>住吉区 清水丘</td><td class="num">285,714</td><td class="num">944,509</td><td class="num">9件</td><td class="num">240,000〜333,333</td></tr>
+<tr><td>東淀川区 豊里</td><td class="num">285,714</td><td class="num">944,509</td><td class="num">8件</td><td class="num">200,000〜346,154</td></tr>
+<tr><td>住之江区 西住之江</td><td class="num">285,547</td><td class="num">943,957</td><td class="num">15件</td><td class="num">183,333〜341,176</td></tr>
+<tr><td>住之江区 住之江</td><td class="num">283,333</td><td class="num">936,638</td><td class="num">15件</td><td class="num">160,000〜358,621</td></tr>
+<tr><td>東住吉区 湯里</td><td class="num">282,609</td><td class="num">934,245</td><td class="num">45件</td><td class="num">220,000〜345,998</td></tr>
+<tr><td>都島区 毛馬町</td><td class="num">281,818</td><td class="num">931,630</td><td class="num">8件</td><td class="num">64,865〜350,000</td></tr>
+<tr><td>住吉区 遠里小野</td><td class="num">281,481</td><td class="num">930,516</td><td class="num">13件</td><td class="num">240,000〜316,667</td></tr>
+<tr><td>生野区 新今里</td><td class="num">280,952</td><td class="num">928,767</td><td class="num">36件</td><td class="num">242,505〜444,444</td></tr>
+<tr><td>住之江区 安立</td><td class="num">280,000</td><td class="num">925,620</td><td class="num">19件</td><td class="num">175,743〜466,197</td></tr>
+<tr><td>住之江区 粉浜西</td><td class="num">280,000</td><td class="num">925,620</td><td class="num">14件</td><td class="num">182,500〜320,000</td></tr>
+<tr><td>淀川区 田川北</td><td class="num">280,000</td><td class="num">925,620</td><td class="num">12件</td><td class="num">162,500〜361,469</td></tr>
+<tr><td>鶴見区 浜</td><td class="num">280,000</td><td class="num">925,620</td><td class="num">9件</td><td class="num">214,286〜370,370</td></tr>
+<tr><td>平野区 長吉出戸</td><td class="num">278,555</td><td class="num">920,843</td><td class="num">35件</td><td class="num">202,564〜336,197</td></tr>
+<tr><td>都島区 善源寺町<span class="data-ref">参考値</span></td><td class="num">278,261</td><td class="num">919,871</td><td class="num">4件</td><td class="num">115,385〜709,054</td></tr>
+<tr><td>阿倍野区 相生通</td><td class="num">277,574</td><td class="num">917,600</td><td class="num">13件</td><td class="num">200,000〜363,636</td></tr>
+<tr><td>大正区 北村</td><td class="num">276,190</td><td class="num">913,025</td><td class="num">6件</td><td class="num">127,273〜280,000</td></tr>
+<tr><td>鶴見区 中茶屋</td><td class="num">273,900</td><td class="num">905,455</td><td class="num">6件</td><td class="num">213,247〜299,531</td></tr>
+<tr><td>港区 八幡屋</td><td class="num">272,727</td><td class="num">901,577</td><td class="num">8件</td><td class="num">200,000〜442,857</td></tr>
+<tr><td>西成区 南津守</td><td class="num">272,727</td><td class="num">901,577</td><td class="num">29件</td><td class="num">130,000〜323,742</td></tr>
+<tr><td>住之江区 北島</td><td class="num">272,000</td><td class="num">899,174</td><td class="num">9件</td><td class="num">120,000〜446,331</td></tr>
+<tr><td>生野区 巽西</td><td class="num">271,771</td><td class="num">898,416</td><td class="num">20件</td><td class="num">238,462〜382,353</td></tr>
+<tr><td>西淀川区 佃</td><td class="num">268,879</td><td class="num">888,856</td><td class="num">28件</td><td class="num">114,476〜345,455</td></tr>
+<tr><td>此花区 朝日<span class="data-ref">参考値</span></td><td class="num">266,667</td><td class="num">881,544</td><td class="num">3件</td><td class="num">140,000〜394,319</td></tr>
+<tr><td>西成区 松</td><td class="num">266,667</td><td class="num">881,544</td><td class="num">21件</td><td class="num">116,594〜440,000</td></tr>
+<tr><td>住吉区 墨江</td><td class="num">263,659</td><td class="num">871,600</td><td class="num">30件</td><td class="num">160,000〜403,146</td></tr>
+<tr><td>東淀川区 大桐</td><td class="num">263,158</td><td class="num">869,944</td><td class="num">26件</td><td class="num">176,000〜379,160</td></tr>
+<tr><td>平野区 平野東</td><td class="num">262,500</td><td class="num">867,769</td><td class="num">14件</td><td class="num">192,213〜342,388</td></tr>
+<tr><td>西成区 橘</td><td class="num">262,500</td><td class="num">867,769</td><td class="num">22件</td><td class="num">107,769〜510,664</td></tr>
+<tr><td>住吉区 住吉</td><td class="num">262,069</td><td class="num">866,344</td><td class="num">16件</td><td class="num">189,189〜345,455</td></tr>
+<tr><td>西成区 天下茶屋東</td><td class="num">261,905</td><td class="num">865,802</td><td class="num">16件</td><td class="num">218,880〜408,973</td></tr>
+<tr><td>住之江区 南加賀屋</td><td class="num">261,888</td><td class="num">865,745</td><td class="num">5件</td><td class="num">190,522〜395,833</td></tr>
+<tr><td>此花区 春日出中</td><td class="num">259,259</td><td class="num">857,055</td><td class="num">16件</td><td class="num">182,500〜300,000</td></tr>
+<tr><td>西成区 花園北</td><td class="num">258,880</td><td class="num">855,802</td><td class="num">14件</td><td class="num">204,845〜526,316</td></tr>
+<tr><td>平野区 平野北</td><td class="num">258,237</td><td class="num">853,676</td><td class="num">6件</td><td class="num">180,000〜311,419</td></tr>
+<tr><td>大正区 千島</td><td class="num">257,143</td><td class="num">850,059</td><td class="num">21件</td><td class="num">120,634〜330,000</td></tr>
+<tr><td>東住吉区 公園南矢田</td><td class="num">255,556</td><td class="num">844,813</td><td class="num">10件</td><td class="num">228,571〜282,353</td></tr>
+<tr><td>大正区 泉尾</td><td class="num">254,545</td><td class="num">841,471</td><td class="num">8件</td><td class="num">245,455〜450,000</td></tr>
+<tr><td>淀川区 十八条</td><td class="num">253,333</td><td class="num">837,464</td><td class="num">18件</td><td class="num">114,286〜434,752</td></tr>
+<tr><td>平野区 長吉長原東<span class="data-ref">参考値</span></td><td class="num">252,264</td><td class="num">833,931</td><td class="num">4件</td><td class="num">40,000〜437,978</td></tr>
+<tr><td>住吉区 万代</td><td class="num">250,000</td><td class="num">826,446</td><td class="num">8件</td><td class="num">216,000〜375,000</td></tr>
+<tr><td>住吉区 杉本</td><td class="num">250,000</td><td class="num">826,446</td><td class="num">5件</td><td class="num">207,317〜308,000</td></tr>
+<tr><td>住吉区 東粉浜</td><td class="num">250,000</td><td class="num">826,446</td><td class="num">18件</td><td class="num">189,713〜400,000</td></tr>
+<tr><td>生野区 巽東</td><td class="num">250,000</td><td class="num">826,446</td><td class="num">12件</td><td class="num">159,091〜356,942</td></tr>
+<tr><td>生野区 舎利寺</td><td class="num">250,000</td><td class="num">826,446</td><td class="num">14件</td><td class="num">170,000〜373,659</td></tr>
+<tr><td>西成区 玉出東</td><td class="num">250,000</td><td class="num">826,446</td><td class="num">12件</td><td class="num">134,286〜371,429</td></tr>
+<tr><td>淀川区 三津屋中</td><td class="num">248,485</td><td class="num">821,438</td><td class="num">14件</td><td class="num">169,231〜350,000</td></tr>
+<tr><td>東淀川区 北江口</td><td class="num">244,444</td><td class="num">808,079</td><td class="num">9件</td><td class="num">156,364〜272,727</td></tr>
+<tr><td>住之江区 粉浜</td><td class="num">242,857</td><td class="num">802,833</td><td class="num">27件</td><td class="num">128,684〜316,667</td></tr>
+<tr><td>港区 築港<span class="data-ref">参考値</span></td><td class="num">242,424</td><td class="num">801,402</td><td class="num">4件</td><td class="num">242,424〜621,753</td></tr>
+<tr><td>西成区 潮路</td><td class="num">241,379</td><td class="num">797,947</td><td class="num">6件</td><td class="num">133,333〜881,625</td></tr>
+<tr><td>此花区 伝法</td><td class="num">241,176</td><td class="num">797,276</td><td class="num">35件</td><td class="num">120,000〜415,094</td></tr>
+<tr><td>旭区 生江</td><td class="num">240,000</td><td class="num">793,388</td><td class="num">15件</td><td class="num">161,888〜307,692</td></tr>
+<tr><td>阿倍野区 北畠</td><td class="num">240,000</td><td class="num">793,388</td><td class="num">20件</td><td class="num">150,769〜566,667</td></tr>
+<tr><td>阿倍野区 橋本町</td><td class="num">240,000</td><td class="num">793,388</td><td class="num">6件</td><td class="num">200,000〜317,404</td></tr>
+<tr><td>鶴見区 安田</td><td class="num">239,122</td><td class="num">790,486</td><td class="num">21件</td><td class="num">184,615〜476,803</td></tr>
+<tr><td>西淀川区 大和田</td><td class="num">238,710</td><td class="num">789,124</td><td class="num">10件</td><td class="num">188,000〜325,000</td></tr>
+<tr><td>大正区 平尾</td><td class="num">238,095</td><td class="num">787,091</td><td class="num">14件</td><td class="num">200,000〜259,091</td></tr>
+<tr><td>鶴見区 焼野</td><td class="num">237,931</td><td class="num">786,549</td><td class="num">5件</td><td class="num">174,603〜328,085</td></tr>
+<tr><td>住之江区 中加賀屋</td><td class="num">237,235</td><td class="num">784,248</td><td class="num">17件</td><td class="num">175,000〜300,000</td></tr>
+<tr><td>西淀川区 福町</td><td class="num">236,536</td><td class="num">781,937</td><td class="num">12件</td><td class="num">180,000〜366,549</td></tr>
+<tr><td>此花区 春日出北</td><td class="num">236,364</td><td class="num">781,369</td><td class="num">23件</td><td class="num">182,759〜320,000</td></tr>
+<tr><td>住之江区 浜口西</td><td class="num">233,333</td><td class="num">771,349</td><td class="num">8件</td><td class="num">190,976〜371,429</td></tr>
+<tr><td>生野区 巽南</td><td class="num">231,818</td><td class="num">766,340</td><td class="num">8件</td><td class="num">213,636〜315,789</td></tr>
+<tr><td>平野区 加美正覚寺</td><td class="num">230,435</td><td class="num">761,769</td><td class="num">8件</td><td class="num">183,314〜279,485</td></tr>
+<tr><td>住之江区 平林南<span class="data-ref">参考値</span></td><td class="num">229,167</td><td class="num">757,577</td><td class="num">4件</td><td class="num">200,000〜229,167</td></tr>
+<tr><td>大正区 三軒家西</td><td class="num">229,136</td><td class="num">757,474</td><td class="num">24件</td><td class="num">169,231〜355,556</td></tr>
+<tr><td>此花区 春日出南</td><td class="num">228,571</td><td class="num">755,607</td><td class="num">14件</td><td class="num">191,429〜333,333</td></tr>
+<tr><td>生野区 桃谷</td><td class="num">228,571</td><td class="num">755,607</td><td class="num">8件</td><td class="num">181,818〜333,333</td></tr>
+<tr><td>生野区 生野西</td><td class="num">228,571</td><td class="num">755,607</td><td class="num">16件</td><td class="num">211,111〜290,000</td></tr>
+<tr><td>西淀川区 大野</td><td class="num">227,586</td><td class="num">752,350</td><td class="num">7件</td><td class="num">145,455〜357,925</td></tr>
+<tr><td>平野区 加美鞍作</td><td class="num">224,138</td><td class="num">740,952</td><td class="num">11件</td><td class="num">120,000〜328,521</td></tr>
+<tr><td>住吉区 沢之町<span class="data-ref">参考値</span></td><td class="num">223,642</td><td class="num">739,312</td><td class="num">3件</td><td class="num">84,444〜360,000</td></tr>
+<tr><td>生野区 林寺</td><td class="num">223,282</td><td class="num">738,122</td><td class="num">33件</td><td class="num">161,905〜419,229</td></tr>
+<tr><td>住之江区 北加賀屋</td><td class="num">222,222</td><td class="num">734,618</td><td class="num">6件</td><td class="num">74,713〜252,632</td></tr>
+<tr><td>住之江区 西加賀屋</td><td class="num">220,000</td><td class="num">727,273</td><td class="num">18件</td><td class="num">135,547〜347,619</td></tr>
+<tr><td>平野区 長吉川辺</td><td class="num">220,000</td><td class="num">727,273</td><td class="num">18件</td><td class="num">188,724〜616,107</td></tr>
+<tr><td>西淀川区 中島</td><td class="num">219,205</td><td class="num">724,645</td><td class="num">26件</td><td class="num">136,842〜266,667</td></tr>
+<tr><td>此花区 酉島</td><td class="num">218,182</td><td class="num">721,263</td><td class="num">10件</td><td class="num">169,231〜232,000</td></tr>
+<tr><td>平野区 瓜破</td><td class="num">215,385</td><td class="num">712,017</td><td class="num">24件</td><td class="num">87,500〜342,857</td></tr>
+<tr><td>生野区 中川</td><td class="num">215,385</td><td class="num">712,017</td><td class="num">32件</td><td class="num">130,000〜341,113</td></tr>
+<tr><td>西成区 旭</td><td class="num">215,385</td><td class="num">712,017</td><td class="num">16件</td><td class="num">181,818〜357,895</td></tr>
+<tr><td>大正区 鶴町</td><td class="num">214,360</td><td class="num">708,628</td><td class="num">26件</td><td class="num">187,097〜275,000</td></tr>
+<tr><td>西淀川区 千舟</td><td class="num">214,286</td><td class="num">708,383</td><td class="num">7件</td><td class="num">148,000〜562,500</td></tr>
+<tr><td>生野区 田島</td><td class="num">212,903</td><td class="num">703,812</td><td class="num">36件</td><td class="num">115,850〜303,524</td></tr>
+<tr><td>西成区 天下茶屋北</td><td class="num">212,213</td><td class="num">701,531</td><td class="num">8件</td><td class="num">122,296〜475,000</td></tr>
+<tr><td>東住吉区 矢田</td><td class="num">211,429</td><td class="num">698,939</td><td class="num">26件</td><td class="num">124,000〜351,351</td></tr>
+<tr><td>平野区 長吉長原</td><td class="num">209,935</td><td class="num">694,000</td><td class="num">17件</td><td class="num">166,815〜285,547</td></tr>
+<tr><td>平野区 喜連西</td><td class="num">206,759</td><td class="num">683,501</td><td class="num">15件</td><td class="num">133,333〜342,857</td></tr>
+<tr><td>西成区 千本中</td><td class="num">206,667</td><td class="num">683,197</td><td class="num">15件</td><td class="num">155,556〜479,486</td></tr>
+<tr><td>平野区 瓜破西</td><td class="num">205,882</td><td class="num">680,602</td><td class="num">22件</td><td class="num">140,000〜266,197</td></tr>
+<tr><td>淀川区 加島</td><td class="num">205,328</td><td class="num">678,770</td><td class="num">30件</td><td class="num">90,909〜372,080</td></tr>
+<tr><td>平野区 加美南</td><td class="num">203,125</td><td class="num">671,488</td><td class="num">9件</td><td class="num">151,724〜219,048</td></tr>
+<tr><td>西淀川区 竹島</td><td class="num">200,078</td><td class="num">661,415</td><td class="num">5件</td><td class="num">59,212〜236,364</td></tr>
+<tr><td>住吉区 庭井</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">18件</td><td class="num">100,000〜271,945</td></tr>
+<tr><td>平野区 加美西</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">9件</td><td class="num">166,844〜278,351</td></tr>
+<tr><td>平野区 長吉六反</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">36件</td><td class="num">137,556〜300,000</td></tr>
+<tr><td>淀川区 三津屋北</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">12件</td><td class="num">146,667〜244,444</td></tr>
+<tr><td>生野区 中川西</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">25件</td><td class="num">108,735〜332,864</td></tr>
+<tr><td>生野区 勝山北</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">12件</td><td class="num">176,190〜230,000</td></tr>
+<tr><td>生野区 小路東</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">10件</td><td class="num">179,487〜257,143</td></tr>
+<tr id="d-ikuno-tsuruhashi"><td><a href="/data/osaka/ikuno-tsuruhashi/">生野区 鶴橋</a><span class="data-sold">成約実績あり</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">8件</td><td class="num">85,714〜280,000</td></tr>
+<tr><td>平野区 瓜破東</td><td class="num">193,333</td><td class="num">639,117</td><td class="num">22件</td><td class="num">80,000〜287,430</td></tr>
+<tr><td>鶴見区 茨田大宮</td><td class="num">192,308</td><td class="num">635,729</td><td class="num">19件</td><td class="num">170,000〜387,877</td></tr>
+<tr><td>平野区 加美東</td><td class="num">191,930</td><td class="num">634,479</td><td class="num">24件</td><td class="num">160,000〜262,500</td></tr>
+<tr><td>大正区 南恩加島</td><td class="num">185,714</td><td class="num">613,931</td><td class="num">35件</td><td class="num">120,000〜328,085</td></tr>
+<tr><td>西淀川区 姫島</td><td class="num">185,714</td><td class="num">613,931</td><td class="num">10件</td><td class="num">151,852〜226,316</td></tr>
+<tr><td>西成区 津守</td><td class="num">179,412</td><td class="num">593,097</td><td class="num">9件</td><td class="num">173,333〜185,714</td></tr>
+<tr><td>東淀川区 南江口</td><td class="num">179,167</td><td class="num">592,288</td><td class="num">8件</td><td class="num">115,556〜315,850</td></tr>
+<tr><td>西成区 千本南</td><td class="num">179,167</td><td class="num">592,288</td><td class="num">8件</td><td class="num">92,213〜310,642</td></tr>
+<tr><td>西成区 長橋</td><td class="num">178,947</td><td class="num">591,560</td><td class="num">10件</td><td class="num">126,667〜387,097</td></tr>
+<tr><td>鶴見区 徳庵</td><td class="num">175,000</td><td class="num">578,512</td><td class="num">6件</td><td class="num">76,471〜336,786</td></tr>
+<tr><td>平野区 喜連東</td><td class="num">160,000</td><td class="num">528,926</td><td class="num">12件</td><td class="num">127,778〜275,000</td></tr>
+<tr><td>西成区 出城<span class="data-ref">参考値</span></td><td class="num">152,213</td><td class="num">503,183</td><td class="num">3件</td><td class="num">77,213〜380,952</td></tr>
+<tr><td>西成区 千本北</td><td class="num">152,213</td><td class="num">503,183</td><td class="num">34件</td><td class="num">80,000〜280,000</td></tr>
+<tr><td>生野区 生野東</td><td class="num">150,000</td><td class="num">495,868</td><td class="num">23件</td><td class="num">133,333〜173,913</td></tr>
+<tr><td>東住吉区 照ケ丘矢田</td><td class="num">146,667</td><td class="num">484,850</td><td class="num">9件</td><td class="num">139,130〜184,000</td></tr>
+<tr><td>東住吉区 住道矢田</td><td class="num">130,000</td><td class="num">429,752</td><td class="num">8件</td><td class="num">130,000〜167,568</td></tr>
+<tr><td>此花区 常吉<span class="data-ref">参考値</span></td><td class="num">114,706</td><td class="num">379,193</td><td class="num">4件</td><td class="num">76,923〜317,073</td></tr>
+</tbody></table></div>
+<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。全市町の一覧は<a href="/data/">地区別 坪単価・相場データ</a>をご覧ください。</p>
+<h2 class="cms-h2">他の市町の地区別データ</h2>
+<div class="cms-chips"><a class="cms-chip" href="/data/kawanishi/">川西市<small>52地区</small></a><a class="cms-chip" href="/data/inagawa/">猪名川町<small>11地区</small></a><a class="cms-chip" href="/data/takarazuka/">宝塚市<small>82地区</small></a><a class="cms-chip" href="/data/itami/">伊丹市<small>60地区</small></a><a class="cms-chip" href="/data/amagasaki/">尼崎市<small>93地区</small></a><a class="cms-chip" href="/data/kobe/">神戸市<small>420地区</small></a><a class="cms-chip" href="/data/nishinomiya/">西宮市<small>167地区</small></a><a class="cms-chip" href="/data/neyagawa/">寝屋川市<small>103地区</small></a><a class="cms-chip" href="/data/kyoto/">京都市<small>689地区</small></a></div>
+<h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener">国土交通省「不動産情報ライブラリ」</a>）</dd><dt>集計時点</dt><dd>2026年11月30日時点の公表データをもとに集計</dd><dt>中央値</dt><dd>地区内の取引価格（㎡単価）を安い順に並べたときの真ん中の値です</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>
+<p style="font-size:15px;line-height:1.95;max-width:760px">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="/form/">無料AI査定</a>や現地確認のうえでご案内しています。</p>
+<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">大阪市のご自宅の価格を知りたい方へ</p><p style="font-size:14.5px;line-height:1.8;margin:0 0 8px">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p><a href="/form/">無料AI査定をする</a><a href="/area/osaka/" class="alt">大阪市のエリアページを見る</a></div>
+</div>
+</main>
+<!-- Float Button Container -->
+    <div class="float-btn-container">
+        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="float-btn float-btn-line" data-track="float-line" title="LINEで相談">LINE<br>相談</a>
+        <a href="/form/" class="float-btn float-btn-inquiry" data-track="float-inquiry" title="無料査定">無料<br>査定</a>
+    </div>
+    
+    <!-- Footer -->
+    <footer style="background:#0f2456;color:rgba(255,255,255,.55);padding:32px 5% 20px;font-size:13.5px;line-height:1.9;text-align:center">
+  <div style="max-width:900px;margin:0 auto">
+    <p style="margin-bottom:12px"><span style="display:inline-block;background:#fff;border-radius:10px;padding:10px 18px;line-height:0"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" style="display:block"></picture></span></p>
+    <p style="margin-bottom:6px">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
+    <p style="margin-bottom:6px">宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
+    <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
+    <p style="margin-bottom:6px">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489" style="color:inherit">090-8161-6489</a></p>
+    <p style="margin-bottom:6px">当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
+    <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a></p>
+    <p style="margin-bottom:10px"><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">公式Instagram（@agentyell）</a></p>
+    <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a></p>
+    <p style="color:rgba(255,255,255,.62);font-size:13px">&copy; 2026 合同会社エージェントエール. All rights reserved.</p>
+  </div>
+</footer>
+<nav class="m-cta" aria-label="スマホ用クイック連絡">
+  <a href="tel:0727028043"><span class="ic" aria-hidden="true">📞</span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span>LINE相談</a>
+  <a href="/form/" class="primary"><span class="ic" aria-hidden="true">🏠</span>AI査定</a>
+</nav>
+<script>
+        // Float Button: Show/Hide on Scroll
+        window.addEventListener('scroll', () => {
+            const container = document.querySelector('.float-btn-container');
+            if (window.scrollY >= 400) {
+                document.body.classList.add('scroll-down');
+            } else {
+                document.body.classList.remove('scroll-down');
+            }
+        });
+    </script>
+</body>
+</html>
