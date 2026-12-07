@@ -35,7 +35,8 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "RealEstateAgent",
+  "@id": "https://agentyell.jp/#business",
   "name": "合同会社エージェントエール",
   "image": "https://agentyell.jp/assets/og.png",
   "description": "川西市の不動産売買仲介・投資物件コンサル・外国人購入サポート",
@@ -61,10 +62,8 @@ if(!/\.vercel\.app$/.test(location.hostname)){(function(c,l,a,r,i,t,y){c[a]=c[a]
 </script>
 
 <!-- Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=DM+Serif+Display&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=DM+Serif+Display&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
 
 <style>
 :root {
@@ -412,7 +411,7 @@ img {
   margin-bottom: 12px;
 }
 
-.lang-card h4 {
+.lang-card h3 {
   font-size: 16px;
   font-weight: 700;
   margin-bottom: 8px;
@@ -821,6 +820,7 @@ footer {
     </nav>
   </div>
 </header>
+<main>
 
 <!-- Breadcrumb -->
 <nav class="breadcrumb">
@@ -896,19 +896,19 @@ footer {
     <div class="langs">
       <div class="lang-card" data-track="lang-english">
         <div class="lang-card-flag">🇬🇧</div>
-        <h4>English</h4>
+        <h3>English</h3>
         <p>Feel free to contact us in English. We support purchase for foreign residents.</p>
         <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener">LINE</a>
       </div>
       <div class="lang-card" data-track="lang-chinese">
         <div class="lang-card-flag">🇨🇳</div>
-        <h4>中文 (簡体字)</h4>
+        <h3>中文 (簡体字)</h3>
         <p>欢迎用中文咨询。我们支持外国籍购房者。</p>
         <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener">LINE</a>
       </div>
       <div class="lang-card" data-track="lang-korean">
         <div class="lang-card-flag">🇰🇷</div>
-        <h4>한국어</h4>
+        <h3>한국어</h3>
         <p>한국어로 편하게 상담해주세요. 외국인 구매를 지원합니다.</p>
         <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener">LINE</a>
       </div>
@@ -916,9 +916,9 @@ footer {
     <div class="lang-lp">
       <p class="lang-lp-lead">購入の流れや費用を、各言語の専用ページで詳しくご案内しています。</p>
       <div class="lang-lp-links">
-        <a href="/lp/buy-japan/" hreflang="en" data-track="lang-lp-en">English — Buying property in Japan</a>
-        <a href="/lp/buy-japan/zh/" hreflang="zh-Hans" data-track="lang-lp-zh">中文 — 在日本买房指南</a>
-        <a href="/lp/buy-japan/ko/" hreflang="ko" data-track="lang-lp-ko">한국어 — 일본 부동산 구매 안내</a>
+        <a href="/lp/buy-japan/" data-track="lang-lp-en">English — Buying property in Japan</a>
+        <a href="/lp/buy-japan/zh/" data-track="lang-lp-zh">中文 — 在日本买房指南</a>
+        <a href="/lp/buy-japan/ko/" data-track="lang-lp-ko">한국어 — 일본 부동산 구매 안내</a>
       </div>
     </div>
   </div>
@@ -1009,6 +1009,7 @@ footer {
 </div>
 
 <!-- Footer -->
+</main>
 <footer style="background:#0f2456;color:rgba(255,255,255,.55);padding:32px 5% 20px;font-size:13.5px;line-height:1.9;text-align:center">
   <div style="max-width:900px;margin:0 auto">
     <p style="margin-bottom:12px"><span style="display:inline-block;background:#fff;border-radius:10px;padding:10px 18px;line-height:0"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" style="display:block"></picture></span></p>
@@ -1017,9 +1018,9 @@ footer {
     <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
     <p style="margin-bottom:6px">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489" style="color:inherit">090-8161-6489</a></p>
     <p style="margin-bottom:6px">当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
-    <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a></p>
+    <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a>　<a href="/results/" style="color:inherit;text-decoration:underline">成約実績</a>　<a href="/data/" style="color:inherit;text-decoration:underline">地区別データ</a></p>
     <p style="margin-bottom:10px"><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">公式Instagram（@agentyell）</a></p>
-    <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a></p>
+    <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a>　<a href="/sitemap/" style="color:inherit;text-decoration:underline">サイトマップ</a></p>
     <p style="color:rgba(255,255,255,.62);font-size:13px">&copy; 2026 合同会社エージェントエール. All rights reserved.</p>
   </div>
 </footer>

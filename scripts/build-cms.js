@@ -121,7 +121,8 @@ const crumbLd = (items) => ({ '@context': 'https://schema.org', '@type': 'Breadc
 // ---------- 物件 ----------
 const STATUS_CLASS = { '販売中': '', '商談中': ' talk', '成約済': ' sold' };
 
-function propCard(p) {
+function propCard(p, h) {
+  const H = h || 'h3';
   const sold = p.status === '成約済';
   const href = sold ? null : `/sell/${encodeURIComponent(p.id)}/`;
   const img = p.mainPhoto
@@ -138,7 +139,7 @@ function propCard(p) {
   ${href ? `<a class="cms-card-img" href="${href}">${img}</a>` : `<div class="cms-card-img">${img}</div>`}
   <div class="cms-card-body">
     <span class="cms-badge${STATUS_CLASS[p.status] || ''}">${esc(p.status)}</span>
-    <h3>${href ? `<a href="${href}">${esc(p.name)}</a>` : esc(p.name)}</h3>
+    <${H}>${href ? `<a href="${href}">${esc(p.name)}</a>` : esc(p.name)}</${H}>
     ${price ? `<div class="cms-price">${price}</div>` : ''}
     <ul class="cms-specs">${specs}</ul>
     ${href ? `<a class="cms-btn" href="${href}">詳細を見る</a>` : ''}
@@ -150,7 +151,7 @@ function sellListHtml(items) {
   const active = items.filter((p) => p.status !== '成約済');
   const sold = items.filter((p) => p.status === '成約済');
   let h = '';
-  if (active.length) h += `<div class="cms-grid">${active.map(propCard).join('\n')}</div>`;
+  if (active.length) h += `<div class="cms-grid">${active.map((p) => propCard(p, 'h2')).join('\n')}</div>`;
   else h += `<div class="cms-empty">現在、公開中の物件はありません。</div>
 <div class="cms-cta">
   <p style="margin-bottom:8px;font-weight:700">物件をお探しの方へ</p>
@@ -166,7 +167,16 @@ function sellListHtml(items) {
   return h;
 }
 
-function propDetail(p) {
+// 価格テキスト（例：7,800万円 / 1億2,000万円）を円換算する。解釈できなければ null
+function priceYen(text) {
+  const t = String(text || '').replace(/,/g, '');
+  const oku = t.match(/([\d.]+)億/);
+  const man = t.match(/([\d.]+)万/);
+  if (!oku && !man) return null;
+  return Math.round(((oku ? parseFloat(oku[1]) * 1e8 : 0) + (man ? parseFloat(man[1]) * 1e4 : 0)));
+}
+
+function propDetail(p, areas) {
   const rows = [];
   const add = (k, v) => { if (v !== '' && v != null) rows.push([k, v]); };
   add('取引態様', p.dealType);
@@ -212,27 +222,44 @@ function propDetail(p) {
     <a href="/form/">お問い合わせフォーム</a>
     <a class="alt" href="tel:0727028043">072-702-8043</a>
   </div>
+  ${(() => {
+    const area = (areas || []).find((a) => p.address && a.city && p.address.includes(a.city));
+    const links = [['売物件一覧', '/sell/'], ['成約実績の一覧', '/results/']]
+      .concat(area ? [[`${area.city}のエリアページ`, `/area/${area.slug}/`], [`${area.city}の地区別相場データ`, `/data/${area.slug}/`]] : [['対応エリアの一覧', '/area/']]);
+    return `<h2 class="cms-h2">関連ページ</h2><div class="cms-chips">${links.map((l) => `<a class="cms-chip" href="${l[1]}">${esc(l[0])}</a>`).join('')}</div>`;
+  })()}
 </div>`;
   const first = p.photos[0];
+  const yen = priceYen(p.priceText);
+  const offerLd = yen ? {
+    '@context': 'https://schema.org', '@type': 'RealEstateListing', name: p.name,
+    description: `${p.address}の${p.type}。${p.priceText}。`,
+    url: SITE + `/sell/${encodeURIComponent(p.id)}/`,
+    ...(first ? { image: first } : {}),
+    offers: { '@type': 'Offer', price: yen, priceCurrency: 'JPY',
+      availability: 'https://schema.org/InStock', businessFunction: 'http://purl.org/goodrelations/v1#Sell',
+      seller: { '@type': 'RealEstateAgent', '@id': SITE + '/#business', name: '合同会社エージェントエール' } },
+  } : null;
   return page({
     title: `${p.name}｜${p.priceText}｜${ORG}`,
     desc: `${p.address}の${p.type}。${p.priceText}。${p.access ? p.access + '。' : ''}${(p.description || '').replace(/\s+/g, ' ').slice(0, 60)}`,
     path: `/sell/${encodeURIComponent(p.id)}/`, image: first,
-    ld: [crumbLd([['AGEnt-YeLL', '/'], ['売物件一覧', '/sell/'], [p.name, `/sell/${encodeURIComponent(p.id)}/`]])],
+    ld: [crumbLd([['AGEnt-YeLL', '/'], ['売物件一覧', '/sell/'], [p.name, `/sell/${encodeURIComponent(p.id)}/`]])].concat(offerLd ? [offerLd] : []),
     main,
   });
 }
 
 // ---------- ブログ(カテゴリ大中小・エリアのまとめページつき) ----------
 const catOf = (p) => p.catL || p.category || '';
-function postCard(p) {
+function postCard(p, h) {
+  const H = h || 'h3';
   const href = `/blog/${encodeURIComponent(p.id)}/`;
   const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" referrerpolicy="no-referrer">` : '<div class="cms-card-noimg">AGEnt-YeLL</div>';
   return `<article class="cms-card">
   <a class="cms-card-img" href="${href}">${img}</a>
   <div class="cms-card-body">
     <div class="cms-post-meta"><span class="cms-cat">${esc([catOf(p), p.catM].filter(Boolean).join(' / '))}</span><time datetime="${p.date}">${jpDate(p.date)}</time></div>
-    <h3><a href="${href}">${esc(p.title)}</a></h3>
+    <${H}><a href="${href}">${esc(p.title)}</a></${H}>
     <p class="cms-note" style="margin:0">${esc(p.summary)}</p>
     <a class="cms-btn" href="${href}">続きを読む</a>
   </div>
@@ -249,20 +276,22 @@ function blogNav(cats, areas, current) {
 </nav>`;
 }
 
-function blogListPage({ title, h1, lead, path: p, posts, cats, areas, current, crumb, noindex, mids }) {
+function blogListPage({ title, h1, lead, path: p, posts, cats, areas, current, crumb, noindex, mids, intro }) {
   const groups = mids && mids.length ? mids.filter((m) => m.count > 0).map((m) => {
     const ps = posts.filter((x) => x.catM === m.name);
     return ps.length ? `<h2 class="cms-h2">${esc(m.name)}</h2><div class="cms-grid">${ps.map(postCard).join('\n')}</div>` : '';
   }).join('') + (() => { const rest = posts.filter((x) => !mids.some((m) => m.name === x.catM)); return rest.length ? `<div class="cms-grid">${rest.map(postCard).join('\n')}</div>` : ''; })()
-    : `<div class="cms-grid">${posts.map(postCard).join('\n')}</div>`;
+    : `<div class="cms-grid">${posts.map((x) => postCard(x, 'h2')).join('\n')}</div>`;
   const main = `<div class="cms-wrap">
   <p class="cms-crumb"><a href="/">トップ</a> ＞ ${crumb}</p>
   <h1 style="font-size:26px;margin:8px 0 6px">${esc(h1)}</h1>
   <p class="cms-note">${esc(lead)}</p>
   ${blogNav(cats, areas, current)}
+  ${intro || ''}
   ${posts.length ? groups : '<div class="cms-empty">コラムは準備中です。</div>'}
 </div>`;
-  return page({ title: `${title}｜${ORG}`, desc: lead, path: p, main, noindex: noindex || !posts.length,
+  const firstImg = (posts.find((x) => x.image) || {}).image;
+  return page({ title: `${title}｜${ORG}`, desc: lead, path: p, main, image: firstImg, noindex: noindex || !posts.length,
     ld: [crumbLd([['AGEnt-YeLL', '/'], ['コラム', '/blog/']].concat(p === '/blog/' ? [] : [[h1, p]]))] });
 }
 
@@ -377,6 +406,16 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   const url = `/blog/${encodeURIComponent(p.id)}/`;
   const catLink = catOf(p) ? (() => { const c = cats.find((x) => x.name === catOf(p)); return c && c.count > 0 ? `<a href="/blog/c/${esc(c.slug)}/">${esc(catOf(p))}</a>` : esc(catOf(p)); })() : '';
   const rel = relatedPosts(p, posts);
+  // 目次（新64）: 本文の h2 に id を振り、2つ以上あれば目次ナビを自動生成する
+  const tocHeads = [];
+  const bodyHtml = fixBodyHtml(p.bodyHtml, p.title).replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (m, attrs, inner) => {
+    const text = inner.replace(/<[^>]+>/g, '').trim();
+    if (!text || /\bid\s*=/.test(attrs)) return m;
+    const id = 'sec-' + (tocHeads.length + 1);
+    tocHeads.push([id, text]);
+    return `<h2${attrs} id="${id}">${inner}</h2>`;
+  });
+  const tocHtml = tocHeads.length >= 2 ? `<nav class="cms-toc" aria-label="目次"><p class="cms-toc-title">目次</p><ol>${tocHeads.map((h) => `<li><a href="#${h[0]}">${esc(h[1])}</a></li>`).join('')}</ol></nav>` : '';
   const main = `<article class="cms-article">
   <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/blog/">コラム</a>${catLink ? ` ＞ ${catLink}` : ''} ＞ ${esc(p.title)}</p>
   <div class="cms-post-meta"><span class="cms-cat">${esc([catOf(p), p.catM, p.catS].filter(Boolean).join(' / '))}</span>
@@ -384,8 +423,9 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
     ${p.updatedAt && p.updatedAt !== p.date ? `<span>更新 <time datetime="${p.updatedAt}">${jpDate(p.updatedAt)}</time></span>` : ''}
     ${p.author ? `<span>執筆：${esc(p.author)}</span>` : ''}</div>
   <h1>${esc(p.title)}</h1>
-  ${p.image ? `<img class="cms-eyecatch" src="${esc(p.image)}" alt="${esc(p.title)}" referrerpolicy="no-referrer">` : ''}
-  ${fixBodyHtml(p.bodyHtml, p.title)}
+  ${p.image ? `<img class="cms-eyecatch" src="${esc(p.image)}" alt="${esc(p.title)}" fetchpriority="high" referrerpolicy="no-referrer">` : ''}
+  ${tocHtml}
+  ${bodyHtml}
   ${(p.tags || []).length ? `<div class="cms-tags">${p.tags.map((t) => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
   ${postLpLink(p)}
   <div class="cms-cta">
@@ -408,8 +448,8 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
       datePublished: p.date, dateModified: p.updatedAt || p.date, mainEntityOfPage: SITE + url,
       ...(p.image ? { image: [p.image] } : {}), ...(catOf(p) ? { articleSection: catOf(p) } : {}), ...((p.tags || []).length ? { keywords: p.tags.join(',') } : {}),
       author: { '@type': 'Person', name: AUTHOR_PERSON.name, jobTitle: AUTHOR_PERSON.jobTitle, url: AUTHOR_PERSON.url,
-        worksFor: { '@type': 'Organization', name: '合同会社エージェントエール', url: SITE + '/', identifier: AUTHOR_LICENSE } },
-      publisher: { '@type': 'Organization', name: ORG, logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo.png' } } },
+        worksFor: { '@type': 'Organization', '@id': SITE + '/#business', name: '合同会社エージェントエール', url: SITE + '/', identifier: AUTHOR_LICENSE } },
+      publisher: { '@type': 'Organization', '@id': SITE + '/#business', name: ORG, logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo.png' } } },
   ];
   // FAQのリッチリザルトは Google が2026年5月に廃止したため、FAQPage の自動付与は行わない(Q&A本文自体は読者向けに残る)。
   return page({ title: `${p.title}｜${ORG}`, desc: p.seoDescription, path: url, image: p.image, ld, main, type: 'article' });
@@ -449,7 +489,8 @@ const { tagLabels, isWakeari } = require('./result-tags');
 const RESULT_CHIPS = ['再建築不可', '相続', '空き家', 'リフォームあり', '私道負担', '狭小地', '借地', '事故物件', '遠方在住'];
 const resultTags = (r) => { const ls = tagLabels(r); return RESULT_CHIPS.filter((k) => ls.includes(k)); };
 
-function resultCard(r, reviewsByCase) {
+function resultCard(r, reviewsByCase, h) {
+  const H = h || 'h3';
   const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
   const ymText = ym ? `${ym[1]}年${parseInt(ym[2], 10)}月` : '';
   const place = [r.city, r.town].filter(Boolean).join(' ');
@@ -496,7 +537,7 @@ function resultCard(r, reviewsByCase) {
   <div class="cms-card-body">
     <div class="rs-badges"><span class="cms-badge sold">成約済</span>${r.type ? `<span class="rs-badge">${esc(r.type)}</span>` : ''}${ymText ? `<span class="rs-badge">${ymText}成約</span>` : ''}</div>
     ${tagsHtml}
-    <h3>${esc(r.title || place)}</h3>
+    <${H}>${esc(r.title || place)}</${H}>
     ${hitokoto}
     <div class="rs-price"><span class="rs-price-label">成約価格</span>${priceHtml}</div>
     <ul class="cms-specs">${specs}</ul>
@@ -534,7 +575,7 @@ function resultsPage(list, reviewsByCase) {
 ${list.length ? resultsStats(list) : ''}
 <div class="cms-wrap">
   <p class="cms-crumb"><a href="/">トップ</a> ＞ 成約実績</p>
-  ${list.length ? `<div class="cms-grid">${list.map((r) => resultCard(r, reviewsByCase)).join('\n')}</div>` : '<div class="cms-empty">成約実績は準備中です。</div>'}
+  ${list.length ? `<div class="cms-grid">${list.map((r) => resultCard(r, reviewsByCase, 'h2')).join('\n')}</div>` : '<div class="cms-empty">成約実績は準備中です。</div>'}
   <div class="cms-cta">
     <p style="margin-bottom:8px;font-weight:700">あなたの家も、まずは無料で概算価格を</p>
     <a href="/form/">無料でAI査定</a>
@@ -703,7 +744,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
 
   if (props) {
     wr('sell/index.html', inject(rd('sell/index.html'), 'PROPERTIES', sellListHtml(props)));
-    props.filter((p) => p.status !== '成約済').forEach((p) => wr(`sell/${p.id}/index.html`, propDetail(p)));
+    props.filter((p) => p.status !== '成約済').forEach((p) => wr(`sell/${p.id}/index.html`, propDetail(p, areas)));
     log.push(`物件 ${props.length}件`);
   }
   if (posts) {
@@ -711,9 +752,24 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
     cats.forEach((c) => { c.count = posts.filter((p) => catOf(p) === c.name).length; });
     areas.forEach((a) => { a.count = posts.filter((p) => p.areaCity === a.city).length; });
     wr('blog/index.html', blogIndex(posts, cats, areas));
-    cats.filter((c) => c.count > 0).forEach((c) => wr(`blog/c/${c.slug}/index.html`, blogListPage({
-      title: `${c.name}のコラム`, h1: `${c.name}のコラム`, lead: `${c.name}に関する不動産コラムの一覧です。川西市・伊丹市をはじめ阪神北エリアで売却・相続・空き家にお悩みの方へ、合同会社エージェントエールが実務のポイントを解説します。`, path: `/blog/c/${c.slug}/`,
-      posts: posts.filter((p) => catOf(p) === c.name), cats, areas, current: 'c:' + c.slug, crumb: `<a href="/blog/">コラム</a> ＞ ${esc(c.name)}`, mids: c.mids })));
+    // カテゴリページの本文（薄さ対策）: テーマ内訳と関連ページへの導線を、実データ（記事数・中分類）から生成する
+    const CAT_RELATED = {
+      akiya: [['空き家売却のご相談ページ', '/akiya/'], ['相続した実家の売却', '/lp/sozoku/'], ['成約実績の一覧', '/results/']],
+      tax: [['固定資産税のリスクチェック', '/tools/tax-check/'], ['空き家の固定資産税が6倍になるリスク', '/lp/zeikin/'], ['成約実績の一覧', '/results/']],
+    };
+    cats.filter((c) => c.count > 0).forEach((c) => {
+      const cps = posts.filter((p) => catOf(p) === c.name);
+      const midNames = (c.mids || []).filter((m) => m.count > 0).map((m) => m.name);
+      const rel = CAT_RELATED[c.slug] || [['無料AI査定', '/form/'], ['成約実績の一覧', '/results/']];
+      const intro = `<section>
+  <h2 class="cms-h2">${esc(c.name)}について</h2>
+  <p style="font-size:15px;line-height:1.95">${esc(c.name)}に関するコラムを${cps.length}本公開しています。${midNames.length ? `テーマは${midNames.map(esc).join('・')}です。` : ''}記事は、川西市を中心に阪神北エリアで不動産売却を手がける合同会社エージェントエールの代表（宅地建物取引士）が、実務で実際に相談を受ける内容をもとに解説しています。</p>
+  <div class="cms-chips">${rel.map((r) => `<a class="cms-chip" href="${r[1]}">${esc(r[0])}</a>`).join('')}</div>
+</section>`;
+      wr(`blog/c/${c.slug}/index.html`, blogListPage({
+        title: `${c.name}のコラム`, h1: `${c.name}のコラム`, lead: `${c.name}に関する不動産コラムの一覧です。川西市・伊丹市をはじめ阪神北エリアで売却・相続・空き家にお悩みの方へ、合同会社エージェントエールが実務のポイントを解説します。`, path: `/blog/c/${c.slug}/`,
+        posts: cps, cats, areas, current: 'c:' + c.slug, crumb: `<a href="/blog/">コラム</a> ＞ ${esc(c.name)}`, mids: c.mids, intro }));
+    });
     areas.filter((a) => a.count > 0).forEach((a) => wr(`blog/area/${a.slug}/index.html`, blogListPage({
       title: `${a.city}の不動産コラム`, h1: `${a.city}の不動産コラム`, lead: `${a.city}の不動産(売却・購入・空き家・相続・暮らし)に関するコラムの一覧です。`, path: `/blog/area/${a.slug}/`,
       posts: posts.filter((p) => p.areaCity === a.city), cats, areas, current: 'a:' + a.slug, crumb: `<a href="/blog/">コラム</a> ＞ ${esc(a.city)}` })));

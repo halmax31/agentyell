@@ -1,6 +1,6 @@
 /* 記事末尾の監修者ブロック */
 .cms-author{margin:40px 0 8px;padding:20px 22px;background:#F8F5F0;border:1px solid #E0DDD5;border-left:4px solid var(--navy,#1C3B8C);border-radius:8px}
-.cms-author-label{font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--pink,#E84080);margin:0 0 6px}
+.cms-author-label{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--pink,#E84080);margin:0 0 6px}
 .cms-author-name{font-size:19px;font-weight:700;color:var(--navy,#1C3B8C);margin:0 0 8px;line-height:1.5}
 .cms-author-name span{font-size:14px;font-weight:500}
 .cms-author-org{font-size:14px;line-height:1.8;color:#3d3d4d;margin:0 0 10px}
@@ -17,8 +17,11 @@
 .cms-card-img img{width:100%;height:100%;object-fit:cover;display:block}
 .cms-card-noimg{display:flex;align-items:center;justify-content:center;height:100%;color:#737373;font-size:14.5px}
 .cms-card-body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
-.cms-card-body h3{font-size:16px;line-height:1.5;margin:0}
-.cms-card-body h3 a{color:var(--text-dark,#1a1a2e);text-decoration:none}
+.cms-card-body h3,.cms-card-body h2{font-size:16px;line-height:1.5;margin:0}
+.cms-card-body h3 a,.cms-card-body h2 a{color:var(--text-dark,#1a1a2e);text-decoration:none}
+.cms-toc{background:#F8F5F0;border:1px solid #E0DDD5;border-radius:8px;padding:16px 20px;margin:20px 0}
+.cms-toc-title{font-weight:700;margin:0 0 8px}
+.cms-toc ol{margin:0;padding-left:20px;line-height:1.9}
 .cms-badge{align-self:flex-start;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px;background:var(--pink,#E84080);color:#fff}
 .cms-badge.talk{background:#e37400}
 .cms-badge.sold{background:#5f6368}
@@ -57,7 +60,7 @@
 .cms-crumb a{color:inherit}
 /* 口コミ */
 .vc-reply{margin-top:12px;padding:10px 12px;background:#F8F5F0;border-left:3px solid #1C3B8C;font-size:13.5px;line-height:1.8;color:#333}
-.vc-kind{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:12px;background:rgba(28,59,140,.08);color:#1C3B8C;border:1px solid rgba(28,59,140,.15)}
+.vc-kind{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:12px;background:rgba(28,59,140,.08);color:#1C3B8C;border:1px solid rgba(28,59,140,.15)}
 @media(max-width:600px){.cms-dl{grid-template-columns:110px 1fr}.cms-article h1{font-size:22px}}
 /* コラムの分類(大/エリア)・本文の飾り */
 .cms-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}
@@ -93,7 +96,7 @@
 .cms-comments{margin:40px 0}
 .cms-comment{border:1px solid #e5e0d8;border-radius:8px;padding:14px 16px;margin:12px 0;background:#fff}
 .cms-comment-head{margin:0 0 6px;font-size:14px}
-.cms-comment-head span{color:#8a8a96;font-size:12.5px;margin-left:6px}
+.cms-comment-head span{color:#8a8a96;font-size:13px;margin-left:6px}
 .cms-comment-body{margin:0;line-height:1.7}
 .cms-comment-reply{background:#F8F5F0;border-radius:6px;padding:10px 12px;margin-top:10px}
 .cms-comment-reply p{margin:0;line-height:1.7}
@@ -112,7 +115,7 @@
 .rs-hero-label{font-size:13px;letter-spacing:.28em;font-weight:700;color:#F5A8C0;margin:0 0 10px;text-transform:uppercase}
 .rs-hero h1{font-size:38px;margin:0 0 16px;letter-spacing:.06em}
 .rs-hero-sub{font-size:17px;line-height:2;margin:0 0 14px}
-.rs-hero-note{font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.85);margin:0}
+.rs-hero-note{font-size:13px;line-height:1.8;color:rgba(255,255,255,.85);margin:0}
 .rs-stats{background:var(--navy,#1C3B8C);color:#fff;display:flex;flex-wrap:wrap;justify-content:center}
 .rs-stat{flex:1 1 180px;max-width:280px;text-align:center;padding:22px 12px 20px;border-left:1px solid rgba(255,255,255,.18)}
 .rs-stat:first-child{border-left:none}
@@ -123,20 +126,20 @@
 .rs-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .rs-tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:4px;background:#F7EEDD;color:#8A5A00;border:1px solid #E3D0A8;letter-spacing:.03em}
 .rs-badges .cms-badge{align-self:auto}
-.rs-badge{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:20px;background:rgba(28,59,140,.08);color:var(--navy,#1C3B8C);border:1px solid rgba(28,59,140,.18)}
+.rs-badge{font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px;background:rgba(28,59,140,.08);color:var(--navy,#1C3B8C);border:1px solid rgba(28,59,140,.18)}
 .rs-price{display:flex;align-items:baseline;gap:8px;color:var(--navy,#1C3B8C);border-top:1px dashed #E0DDD5;border-bottom:1px dashed #E0DDD5;padding:8px 0}
 .rs-price-label{font-size:13px;font-weight:700;color:#5a5a6a}
 .rs-price-num{font-size:34px;font-weight:800;line-height:1.1}
 .rs-price-unit{font-size:16px;font-weight:700}
 .rs-hitokoto{border-left:4px solid var(--navy,#1C3B8C);background:#F2F5FB;border-radius:0 8px 8px 0;padding:10px 14px;margin:10px 0 2px;font-size:16.5px;font-weight:700;line-height:1.8;color:var(--navy,#1C3B8C)}
 .rs-point{background:#F8F5F0;border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.8;color:#444}
-.rs-point b{display:block;color:var(--navy,#1C3B8C);font-size:12.5px;letter-spacing:.08em;margin-bottom:2px}
+.rs-point b{display:block;color:var(--navy,#1C3B8C);font-size:13px;letter-spacing:.08em;margin-bottom:2px}
 .rs-voice{padding:10px 12px;background:#fdf3f7;border-radius:10px;font-size:13.5px;line-height:1.8}
 .rs-voice span{color:#666}
 @media(max-width:600px){.rs-hero{padding:52px 16px 44px}.rs-hero h1{font-size:30px}.rs-hero-sub{font-size:15px}.rs-stat{flex:1 1 40%;border-left:none}.rs-stat-num{font-size:26px}.rs-price-num{font-size:29px}}
 /* 記事末 → 集客用LP への本文リンク（build-cms.js postLpLink） */
 .cms-lp-link{display:block;margin:28px 0 8px;padding:16px 18px;border:2px solid var(--navy,#1C3B8C);border-radius:12px;text-decoration:none;color:var(--navy-d,#0F2660);background:#fff}
-.cms-lp-link span{display:block;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--pink,#E84080)}
+.cms-lp-link span{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--pink,#E84080)}
 .cms-lp-link b{display:block;font-size:17px;line-height:1.6;margin:2px 0}
 .cms-lp-link small{display:block;font-size:13.5px;color:#5a5a6a}
 .cms-lp-link:hover{background:#F8F5F0}

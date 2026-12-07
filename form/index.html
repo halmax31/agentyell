@@ -43,10 +43,8 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Serif+Display&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
 
 <style>
 :root{
@@ -88,7 +86,7 @@ a{ color:inherit; text-decoration:none; }
 .page-title{ font-family:var(--serif); font-size:clamp(22px,5vw,30px); color:var(--navy-d); line-height:1.4; margin-bottom:8px; }
 .page-sub{ font-size:14.5px; color:var(--muted); line-height:1.7; }
 .tags{ display:flex; justify-content:center; gap:7px; flex-wrap:wrap; margin-top:10px; }
-.tag{ font-size:12.5px; font-weight:700; padding:3px 10px; border-radius:12px; background:#EEF2FB; color:var(--navy); border:1px solid #c8d4ee; }
+.tag{ font-size:13px; font-weight:700; padding:3px 10px; border-radius:12px; background:#EEF2FB; color:var(--navy); border:1px solid #c8d4ee; }
 
 /* PRECISION BAR */
 .prec-box{ background:var(--white); border:0.5px solid var(--border); border-radius:10px; padding:13px 16px; margin-bottom:14px; }
@@ -96,7 +94,7 @@ a{ color:inherit; text-decoration:none; }
 .prec-track{ height:8px; background:#e8e8ee; border-radius:4px; overflow:hidden; }
 .prec-fill{ height:100%; background:linear-gradient(90deg,var(--pink),var(--navy-l)); border-radius:4px; transition:width .4s var(--ease); }
 .prec-items{ display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-top:9px; }
-.pi{ font-size:12.5px; color:var(--light); text-align:center; padding:4px; border-radius:4px; border:1px solid var(--border); background:#fafafa; transition:all .2s; }
+.pi{ font-size:13px; color:var(--light); text-align:center; padding:4px; border-radius:4px; border:1px solid var(--border); background:#fafafa; transition:all .2s; }
 .pi.done{ background:#EEF2FB; color:var(--navy); border-color:var(--navy); font-weight:500; }
 
 /* CARD */
@@ -108,12 +106,12 @@ a{ color:inherit; text-decoration:none; }
 .field{ margin-bottom:13px; }
 .field:last-child{ margin-bottom:0; }
 label{ display:flex; align-items:center; gap:5px; font-size:13px; font-weight:500; color:var(--muted); margin-bottom:4px; }
-.req{ background:var(--pink); color:#fff; font-size:12.5px; font-weight:700; padding:1px 6px; border-radius:3px; line-height:1.5; }
-.opt{ font-size:12.5px; background:#e9edf6; color:var(--muted); padding:1px 6px; border-radius:3px; line-height:1.5; }
+.req{ background:var(--pink); color:#fff; font-size:13px; font-weight:700; padding:1px 6px; border-radius:3px; line-height:1.5; }
+.opt{ font-size:13px; background:#e9edf6; color:var(--muted); padding:1px 6px; border-radius:3px; line-height:1.5; }
 /* 必須ブロックと任意ブロックを分ける */
 .card-req{ border:1.5px solid var(--pink); }
 .card-opt{ background:#fafbfe; border:1px dashed #b9c3d9; }
-.sec-badge{ margin-left:auto; font-size:12.5px; font-weight:700; padding:2px 9px; border-radius:10px; }
+.sec-badge{ margin-left:auto; font-size:13px; font-weight:700; padding:2px 9px; border-radius:10px; }
 .sec-badge.req{ background:var(--pink); color:#fff; }
 .sec-badge.opt{ background:#e9edf6; color:var(--muted); }
 .req-lead{ font-size:13.5px; color:var(--navy-d); background:#fff; border:1px solid var(--border); border-left:3px solid var(--pink); border-radius:8px; padding:9px 12px; margin-bottom:10px; line-height:1.7; }
@@ -121,7 +119,7 @@ label{ display:flex; align-items:center; gap:5px; font-size:13px; font-weight:50
 .contact-opt.hide{ display:none; }
 .consent-note{ text-align:center; font-size:13px; color:var(--muted); margin-top:14px; line-height:1.6; }
 .consent-note a{ color:var(--navy); text-decoration:underline; }
-.hint{ font-size:12.5px; color:var(--light); margin-top:3px; line-height:1.4; }
+.hint{ font-size:13px; color:var(--light); margin-top:3px; line-height:1.4; }
 
 input, select{ 
   width:100%; border:1px solid var(--border); border-radius:8px; padding:10px 12px; 
@@ -153,11 +151,11 @@ select{
 .zip-row input{ flex:1; }
 .zip-btn{ padding:10px 14px; background:var(--navy); color:#fff; border:none; border-radius:8px; font-size:13.5px; font-weight:700; cursor:pointer; white-space:nowrap; font-family:inherit; transition:background .2s; }
 .zip-btn:hover{ background:var(--navy-l); }
-.zip-msg{ font-size:12.5px; margin-top:3px; }
+.zip-msg{ font-size:13px; margin-top:3px; }
 .zip-msg.ok{ color:var(--green); }
 .zip-msg.err{ color:#c0392b; }
 .zip-manual{ margin-top:6px; }
-.zip-manual-btn{ background:none; border:none; color:var(--navy); font-size:12.5px; text-decoration:underline; cursor:pointer; padding:0; font-family:inherit; }
+.zip-manual-btn{ background:none; border:none; color:var(--navy); font-size:13px; text-decoration:underline; cursor:pointer; padding:0; font-family:inherit; }
 .assess-err{ background:#FFF4F7; border:1.5px solid #E84080; border-radius:8px; padding:11px 13px; font-size:13.5px; color:#333; margin:0 0 12px; line-height:1.6; }
 
 /* EMAIL TOGGLE - 任意選択式 */
@@ -169,7 +167,7 @@ select{
 .tcheck:not(.off){ background:var(--navy); }
 .tcheck:not(.off)::after{ content:'✓'; color:#fff; font-size:13px; font-weight:700; display:block; }
 .toggle-text{ font-size:13.5px; color:var(--navy); font-weight:500; line-height:1.3; }
-.toggle-sub{ font-size:12.5px; color:var(--muted); margin-top:1px; }
+.toggle-sub{ font-size:13px; color:var(--muted); margin-top:1px; }
 .email-fields{ display:block; margin-top:11px; }
 .email-fields.hide{ display:none; }
 
@@ -186,10 +184,10 @@ select{
 .btn-submit{ width:100%; padding:14px; border:none; border-radius:8px; background:var(--pink); color:#fff; font-size:16px; font-weight:700; cursor:pointer; font-family:inherit; letter-spacing:.03em; margin-top:6px; transition:filter .2s; }
 .btn-submit:hover{ filter:brightness(.92); }
 .btn-submit:disabled{ background:#ccc; cursor:not-allowed; filter:none; }
-.submit-note{ text-align:center; font-size:12.5px; color:var(--muted); margin-top:7px; line-height:1.5; }
+.submit-note{ text-align:center; font-size:13px; color:var(--muted); margin-top:7px; line-height:1.5; }
 
 /* TRUST */
-.trust{ background:var(--navy-d); border-radius:10px; padding:11px 16px; text-align:center; font-size:12.5px; color:rgba(255,255,255,.55); margin-bottom:14px; line-height:1.7; }
+.trust{ background:var(--navy-d); border-radius:10px; padding:11px 16px; text-align:center; font-size:13px; color:rgba(255,255,255,.55); margin-bottom:14px; line-height:1.7; }
 .trust strong{ color:#fff; }
 
 /* LOADING */
@@ -202,11 +200,11 @@ select{
 /* RESULT */
 .result-wrap{ display:none; }
 .result-wrap.show{ display:block; }
-.disclaimer{ background:#fff8e7; border-radius:6px; padding:9px 13px; font-size:12.5px; color:var(--amber); line-height:1.6; margin-bottom:11px; border-left:3px solid #e0c848; }
+.disclaimer{ background:#fff8e7; border-radius:6px; padding:9px 13px; font-size:13px; color:var(--amber); line-height:1.6; margin-bottom:11px; border-left:3px solid #e0c848; }
 
 /* AMOUNT CARD */
 .amount-card{ background:var(--white); border-radius:12px; border:2px solid var(--navy); padding:22px 18px; margin-bottom:10px; }
-.ac-label{ font-size:12.5px; font-weight:700; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; margin-bottom:5px; }
+.ac-label{ font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--muted); text-transform:uppercase; margin-bottom:5px; }
 .ac-value{ font-family:var(--serif); font-size:32px; font-weight:700; color:var(--navy); line-height:1.2; margin-bottom:10px; }
 .ac-value small{ font-size:16px; color:var(--muted); font-family:var(--sans); font-weight:400; }
 .range-bars{ display:grid; grid-template-columns:auto 1fr auto; gap:8px; align-items:center; font-size:13px; color:var(--muted); }
@@ -215,8 +213,8 @@ select{
 .prec-score{ margin-top:14px; padding-top:14px; border-top:1px solid var(--border); }
 .ps-bar{ height:6px; background:#e8e8ee; border-radius:3px; overflow:hidden; margin-bottom:6px; }
 .ps-bar-fill{ height:100%; background:var(--pink); }
-.ps-note{ font-size:12.5px; color:var(--muted); line-height:1.5; }
-.r-meta{ font-size:12.5px; color:var(--muted); margin-top:10px; padding:10px; background:var(--off); border-radius:6px; line-height:1.6; }
+.ps-note{ font-size:13px; color:var(--muted); line-height:1.5; }
+.r-meta{ font-size:13px; color:var(--muted); margin-top:10px; padding:10px; background:var(--off); border-radius:6px; line-height:1.6; }
 
 /* ACTIONS */
 .actions{ display:flex; flex-direction:column; gap:8px; }
@@ -244,7 +242,7 @@ select{
 .cb-form button{ flex:none; padding:13px 18px; font-size:14.5px; font-weight:700; font-family:inherit; background:var(--pink); color:#fff; border:none; border-radius:8px; cursor:pointer; transition:filter .2s; }
 .cb-form button:hover{ filter:brightness(.92); }
 .cb-form button:disabled{ background:#ccc; cursor:not-allowed; filter:none; }
-.cb-note{ font-size:12.5px; color:var(--light); margin-top:10px; line-height:1.8; }
+.cb-note{ font-size:13px; color:var(--light); margin-top:10px; line-height:1.8; }
 .cb-done{ background:#e8f5e9; border-radius:8px; padding:13px; font-size:14.5px; font-weight:700; color:#2e7d32; }
 @media(max-width:640px){ .cb-form{ flex-direction:column; } .cb-form button{ width:100%; } }
 .hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}</style>
@@ -277,6 +275,7 @@ select{
 <script src="/assets/track.js" defer></script>
 </head>
 <body>
+<main>
 
 <div class="hdr">
   <div class="hdr-left">
@@ -556,7 +555,7 @@ select{
       <div style="text-align:center;font-size:14.5px;font-weight:700;margin-top:6px;">
         目安の範囲：<span id="r-lower">-</span> 〜 <span id="r-upper">-</span>
       </div>
-      <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.7;">
+      <div style="text-align:center;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.7;">
         同じ地域の過去の取引のうち、中央の約半数が収まる価格帯です。<br>実際の価格は、この範囲の外になることもあります。
       </div>
 
@@ -1217,6 +1216,7 @@ function sendViaLine(){
 })();
 </script>
 
+</main>
 <footer style="background:#0f2456;color:rgba(255,255,255,.55);padding:32px 5% 20px;font-size:13.5px;line-height:1.9;text-align:center">
   <div style="max-width:900px;margin:0 auto">
     <p style="margin-bottom:12px"><span style="display:inline-block;background:#fff;border-radius:10px;padding:10px 18px;line-height:0"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" style="display:block"></picture></span></p>
@@ -1225,9 +1225,9 @@ function sendViaLine(){
     <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
     <p style="margin-bottom:6px">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489" style="color:inherit">090-8161-6489</a></p>
     <p style="margin-bottom:6px">当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
-    <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a><a href="/blog/">コラム</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a></p>
+    <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a><a href="/blog/">コラム</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a>　<a href="/results/" style="color:inherit;text-decoration:underline">成約実績</a>　<a href="/data/" style="color:inherit;text-decoration:underline">地区別データ</a></p>
     <p style="margin-bottom:10px"><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">公式Instagram（@agentyell）</a></p>
-    <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a></p>
+    <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a>　<a href="/sitemap/" style="color:inherit;text-decoration:underline">サイトマップ</a></p>
     <p style="color:rgba(255,255,255,.62);font-size:13px">&copy; 2026 合同会社エージェントエール. All rights reserved.</p>
   </div>
 </footer>
