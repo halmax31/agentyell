@@ -55,3 +55,13 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 - 数字は日本語LPと同じ実データ自動計算（成約17件・戸建最低¥1,000,000・訳あり6件は従来定義のまま）。外貨は参考換算（2025年12月時点の目安）と明記。ビザ誤認防止・外為法20日報告・納税管理人を全言語に明記。
 - 導線はメール（hello@agentyell.jp、件名は各言語）が主軸。フォームは「日本語フォーム」と注記して補助配置。専用CSS assets/lp-intl.css（日本語LPの lp.css とは分離。LP作り直し側と競合しない）。
 - verify-site に3ページ追加: 157/158（失敗1件は従来の生成ページ偽陽性のみ）。
+
+
+## 2026-12-07 夜 (BERGER): 3監査（GSC/GA4/Clarity）修繕の一括実施
+- 計測: assets/track.js のLINE分岐に gtag line_tap を追加（従来はMeta ContactのみでGA4未計測）。/form/ にステップイベント form_start / address_complete / assess_result_view を新設（送信地点は既存 assess_complete）。Clarityスニペットに *.vercel.app では読み込まない分岐を追加（全ページ＋生成元テンプレート）。
+- リダイレクト: vercel.json に www＋旧パスの直接ルールを追加し宛先を末尾スラッシュ付きに統一。ただし www の第1ホップは Vercel のドメイン設定側リダイレクトが先に効くため、現状は www+旧パス=2ホップ（従来3）。真の1ホップ化はドメイン設定を vercel.json 側へ寄せる変更が必要（未実施・提案）。
+- 地区データ: 市別索引ページ /data/<city>/ を全10市新設（bake-data が常時生成）。/data/・地区ページ・各 /area/ からのリンクを市別索引へ変更。/data/itami/ 等の404解消。
+- sitemap: sitemap.xml をインデックス化し sitemap-main.xml（本体・広告LP除外）と sitemap-districts.xml（市別索引+地区12ページ=22URL）に分割。build-cms の updateSitemap は sitemap-main.xml 対象に変更。robots.txt にも追記。
+- トップ: ヒーローリード文を圧縮し、直下に「無料AI査定をする」「LINEで相談する」の直接CTA行を追加（目的別カードはそのまま）。
+- 検証: 統合テストビルド（CMS_OUT）＋ verify-site 213/214（ベースライン一致、失敗1件は生成ページへのリンクの既知の誤検知）。本番反映を実機確認済み（/data/itami/ 200、/contactus/ 1ホップ、sitemap群、track.js、フォームイベント）。
+- 計測GAS: aggの日付比較バグ修正と LP_PATHS_（norikae含む）・phone_tap/line_tap 集計はコード準備とテスト検証まで完了したが、clasp認証切れのため本番pushは保留（要 hello@ 再ログイン）。
