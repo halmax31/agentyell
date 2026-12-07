@@ -417,8 +417,8 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
 
 // ---------- 口コミ ----------
 const stars = (n) => n >= 1 && n <= 5 ? '★'.repeat(n) + '☆'.repeat(5 - n) : '';
-function reviewHtml(r, dealByCase) {
-  const deal = r.caseId && dealByCase ? dealByCase[r.caseId] : null;
+function reviewHtml(r, dealByCase, dealByResult) {
+  const deal = (r.caseId && dealByCase ? dealByCase[r.caseId] : null) || (r.resultId && dealByResult ? dealByResult[r.resultId] : null);
   return `<article class="vc rv">
   ${r.kind ? `<span class="vc-kind">${esc(r.kind)}</span>` : ''}
   ${stars(r.rating) ? `<div class="vc-stars"><a href="#review-form" title="口コミを投稿する">${stars(r.rating)}</a></div>` : ''}
@@ -466,14 +466,19 @@ function resultCard(r, reviewsByCase) {
     }
   }
   const stationText = r.station ? String(r.station) + (r.dist ? `（直線約${num(r.dist)}m）` : '') : '';
+  const floorText = r.floor ? `${r.floor}階` + (r.totalFloors ? `／全${r.totalFloors}階` : '') : '';
   const specs = [
     ['所在地', place],
     ['マンション名', r.mansionName || ''],
     ['土地面積', r.land ? `${num(r.land)}㎡` : ''],
     [areaLabel, areaVal ? `${num(areaVal)}㎡` : ''],
     ['間取り', r.layout || ''],
+    ['所在階', floorText],
     ['建築年', r.builtYear ? `${r.builtYear}年` : ''],
     ['構造', r.structure || ''],
+    ['管理費', r.kanrihi ? `月${num(r.kanrihi)}円` : ''],
+    ['修繕積立金', r.shuzen ? `月${num(r.shuzen)}円` : ''],
+    ['現況', r.genkyo || ''],
     ['最寄駅', stationText],
     ['売却期間', sellPeriod],
     ['私道負担', r.shidoFutan ? `${num(r.shidoFutan)}㎡` : ''],
@@ -487,6 +492,7 @@ function resultCard(r, reviewsByCase) {
   const tagsHtml = tags.length ? `<div class="rs-tags">${tags.map((t) => `<span class="rs-tag">${esc(t)}</span>`).join('')}</div>` : '';
   const hitokoto = r.hitokoto ? `<p class="rs-hitokoto">「${esc(r.hitokoto)}」</p>` : '';
   return `<article class="cms-card rs-card">
+  ${r.photo ? `<div class="cms-card-img"><img src="${esc(r.photo)}" alt="${esc(place)}の成約事例の写真" loading="lazy"></div>` : ''}
   <div class="cms-card-body">
     <div class="rs-badges"><span class="cms-badge sold">成約済</span>${r.type ? `<span class="rs-badge">${esc(r.type)}</span>` : ''}${ymText ? `<span class="rs-badge">${ymText}成約</span>` : ''}</div>
     ${tagsHtml}
@@ -626,6 +632,10 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
   const dealByCase = {}, reviewsByCase = {};
   (resultsApi || []).forEach((r) => { if (r.caseNo) dealByCase[r.caseNo] = r; });
   (reviews || []).forEach((r) => { if (r.caseId) reviewsByCase[r.caseId] = r; });
+  // 実績番号(J-xxx)での紐づけも引けるようにする(過去の実績は案件番号が無いため。2026-12-08 中バッチ #35)
+  const dealByResult = {}, reviewsByResult = {};
+  (resultsApi || []).forEach((r) => { if (r.id) dealByResult[r.id] = r; });
+  (reviews || []).forEach((r) => { if (r.resultId && !reviewsByResult[r.resultId]) reviewsByResult[r.resultId] = r; });
   // 成約実績の手動シード(市別)。一覧ページとエリアページで共用する
   let seedMap = {};
   try { seedMap = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'data', 'results.json'), 'utf8')); } catch (e) { seedMap = {}; }
@@ -663,6 +673,9 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
         senyu: r.senyu || null, mansionName: r.mansionName || '', layout: r.layout || '', structure: r.structure || '',
         station: r.station || '', dist: r.dist || null, shidoFutan: r.shidoFutan || null,
         tags: Array.isArray(r.tags) ? r.tags : [], listDate: r.listDate || '',
+        id: r.id || '', floor: r.floor || '', totalFloors: r.totalFloors || '',
+        kanrihi: r.kanrihi || null, shuzen: r.shuzen || null, genkyo: r.genkyo || '',
+        photo: (Array.isArray(r.photos) && r.photos[0]) || '',
         title: [r.city, r.town].filter(Boolean).join(' ') + (typeDisp ? 'の' + typeDisp : '') };
     });
     Object.keys(seedMap).forEach((slug) => {
@@ -673,10 +686,19 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
           priceMan: Number(String(s.price || '').replace(/[^\d]/g, '')) || 0, slug,
           type: '', land: null, bldg: null,
           senyu: 0, mansionName: '', layout: '', structure: '', station: '', dist: 0, shidoFutan: 0, tags: [], listDate: '',
+          id: '', floor: '', totalFloors: '', kanrihi: null, shuzen: null, genkyo: '', photo: '',
           note: s.desc || '', caseNo: s.caseNo || '', title: s.title || '', voice: s.voice || null, image: s.image || '' });
       });
     });
     allResults.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+    // 声の解決: 案件番号で引けない実績は、実績番号(J-xxx)で紐づいた声を voice に流し込む
+    // (カード・トップ帯・地区ページなど、既存の表示側はすべて voice を見れば済むように)
+    allResults.forEach((r) => {
+      if (r.voice) return;
+      if (r.caseNo && reviewsByCase[r.caseNo]) return; // 案件番号の声はカード側が優先表示する
+      const rv = r.id && reviewsByResult[r.id];
+      if (rv) r.voice = { rating: rv.rating, text: rv.text, label: rv.label };
+    });
   }
 
   if (props) {
@@ -704,7 +726,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
     log.push(`ブログ ${posts.length}件`);
   }
   if (reviews) {
-    wr('voice/index.html', inject(rd('voice/index.html'), 'REVIEWS', reviews.map((r) => reviewHtml(r, dealByCase)).join('\n')));
+    wr('voice/index.html', inject(rd('voice/index.html'), 'REVIEWS', reviews.map((r) => reviewHtml(r, dealByCase, dealByResult)).join('\n')));
     log.push(`口コミ ${reviews.length}件`);
   }
   if (props || posts) updateSitemap(props || [], posts || [], cats, areas, !!((resultsApi && resultsApi.length) || seedCount));
