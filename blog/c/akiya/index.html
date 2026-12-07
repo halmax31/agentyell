@@ -19,10 +19,8 @@
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     <script>if(!/\.vercel\.app$/.test(location.hostname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","x9e7w60u34");}</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=DM+Serif+Display&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=DM+Serif+Display&display=swap" rel="stylesheet"></noscript>
+    <link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
 
     <style>
         :root {
@@ -470,7 +468,7 @@
             .float-btn {
                 width: 45px;
                 height: 45px;
-                font-size:12.5px;
+                font-size:13px;
             }
         }
     
@@ -481,7 +479,7 @@
 
 .photo-band{max-width:1080px;margin:0 auto;padding:30px 5% 4px}
 .photo-band img{width:100%;height:320px;object-fit:cover;border-radius:14px;display:block}
-.photo-cap{font-size:12.5px;color:#666;margin:6px 2px 0;text-align:right}
+.photo-cap{font-size:13px;color:#666;margin:6px 2px 0;text-align:right}
 @media(max-width:800px){.photo-band img{height:210px}}
 
 .logo,.hlogo{display:inline-flex;align-items:center;gap:10px}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
@@ -519,6 +517,7 @@
 <link rel="stylesheet" href="/assets/megamenu.css">
 <script src="/assets/megamenu.js" defer></script>
 <script src="/assets/track.js" defer></script>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/sell-house-exterior-1080.webp 1080w, /assets/img/sell-house-exterior.webp 1400w" imagesizes="100vw" fetchpriority="high">
 
 <title>空き家・相続のコラム｜AGEnt-YeLL エージェントエール</title>
 <meta name="description" content="空き家・相続に関する不動産コラムの一覧です。川西市・伊丹市をはじめ阪神北エリアで売却・相続・空き家にお悩みの方へ、合同会社エージェントエールが実務のポイントを解説します。">
@@ -527,12 +526,12 @@
 <meta property="og:url" content="https://agentyell.jp/blog/c/akiya/">
 <meta property="og:title" content="空き家・相続のコラム｜AGEnt-YeLL エージェントエール">
 <meta property="og:description" content="空き家・相続に関する不動産コラムの一覧です。川西市・伊丹市をはじめ阪神北エリアで売却・相続・空き家にお悩みの方へ、合同会社エージェントエールが実務のポイントを解説します。">
-<meta property="og:image" content="https://agentyell.jp/assets/og.png">
+<meta property="og:image" content="https://drive.google.com/thumbnail?id=1uFXGi8CZUcTpwY20Xdtjs45FQgulHpRB&amp;sz=w1280">
 <meta property="og:site_name" content="AGEnt-YeLL エージェントエール">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="空き家・相続のコラム｜AGEnt-YeLL エージェントエール">
 <meta name="twitter:description" content="空き家・相続に関する不動産コラムの一覧です。川西市・伊丹市をはじめ阪神北エリアで売却・相続・空き家にお悩みの方へ、合同会社エージェントエールが実務のポイントを解説します。">
-<meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
+<meta name="twitter:image" content="https://drive.google.com/thumbnail?id=1uFXGi8CZUcTpwY20Xdtjs45FQgulHpRB&amp;sz=w1280">
 <link rel="stylesheet" href="/assets/cms.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGEnt-YeLL","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://agentyell.jp/blog/"},{"@type":"ListItem","position":3,"name":"空き家・相続のコラム","item":"https://agentyell.jp/blog/c/akiya/"}]}</script>
 </head>
@@ -595,6 +594,11 @@
   <a class="cms-chip" href="/blog/">すべて</a><a class="cms-chip on" href="/blog/c/akiya/">空き家・相続<small>3</small></a><a class="cms-chip" href="/blog/c/tax/">税金・制度<small>1</small></a>
   <div class="cms-chips-row"><span class="cms-chips-label">エリア</span><a class="cms-chip" href="/blog/area/kawanishi/">川西市<small>4</small></a></div>
 </nav>
+  <section>
+  <h2 class="cms-h2">空き家・相続について</h2>
+  <p style="font-size:15px;line-height:1.95">空き家・相続に関するコラムを3本公開しています。テーマは空き家の管理・活用と処分です。記事は、川西市を中心に阪神北エリアで不動産売却を手がける合同会社エージェントエールの代表（宅地建物取引士）が、実務で実際に相談を受ける内容をもとに解説しています。</p>
+  <div class="cms-chips"><a class="cms-chip" href="/akiya/">空き家売却のご相談ページ</a><a class="cms-chip" href="/lp/sozoku/">相続した実家の売却</a><a class="cms-chip" href="/results/">成約実績の一覧</a></div>
+</section>
   <h2 class="cms-h2">空き家の管理</h2><div class="cms-grid"><article class="cms-card">
   <a class="cms-card-img" href="/blog/akiya-koteishisanzei-6bai/"><div class="cms-card-noimg">AGEnt-YeLL</div></a>
   <div class="cms-card-body">
@@ -616,7 +620,7 @@
   <a class="cms-card-img" href="/blog/akiya-kaitori-vs-chukai-01/"><img src="https://drive.google.com/thumbnail?id=1Yoa30v60VpPifSUEpUvfzixhUkmEYpxl&amp;sz=w1280" alt="空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】" loading="lazy" referrerpolicy="no-referrer"></a>
   <div class="cms-card-body">
     <div class="cms-post-meta"><span class="cms-cat">空き家・相続 / 活用と処分</span><time datetime="2026-12-04">2026年12月4日</time></div>
-    <h3><a href="/blog/akiya-kaitori-vs-chukai-01/">空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】</a></h3>
+    <1><a href="/blog/akiya-kaitori-vs-chukai-01/">空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】</a></1>
     <p class="cms-note" style="margin:0">空き家売却は買取と仲介どちらが得？ブランド品売却の例えで仕組みを徹底比較。2027年期限の相続登記義務化や3000万円特別控除の注意点も分かりやすく解説します。</p>
     <a class="cms-btn" href="/blog/akiya-kaitori-vs-chukai-01/">続きを読む</a>
   </div>
@@ -638,9 +642,9 @@
     <p style="margin-bottom:6px">〒666-0017 兵庫県川西市火打1丁目20-10-1105｜TEL: <a href="tel:0727028043" style="color:inherit">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
     <p style="margin-bottom:6px">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489" style="color:inherit">090-8161-6489</a></p>
     <p style="margin-bottom:6px">当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
-    <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a></p>
+    <p style="margin-bottom:10px"><a href="/" style="color:inherit;text-decoration:underline">トップ</a>　<a href="/about/" style="color:inherit;text-decoration:underline">会社概要</a>　<a href="/akiya/" style="color:inherit;text-decoration:underline">空き家売却</a>　<a href="/area/" style="color:inherit;text-decoration:underline">対応エリア</a>　<a href="/buyer/" style="color:inherit;text-decoration:underline">購入をお考えの方</a>　<a href="/sell/" style="color:inherit;text-decoration:underline">売物件一覧</a>　<a href="/voice/" style="color:inherit;text-decoration:underline">お客様の声</a>　<a href="/staff/koji/" style="color:inherit;text-decoration:underline">スタッフ紹介</a>　<a href="/for-agent/" style="color:inherit;text-decoration:underline">不動産業者様へ</a>　<a href="/form/" style="color:inherit;text-decoration:underline">AI査定</a>　<a href="/blog/" style="color:inherit;text-decoration:underline">コラム</a>　<a href="/results/" style="color:inherit;text-decoration:underline">成約実績</a>　<a href="/data/" style="color:inherit;text-decoration:underline">地区別データ</a></p>
     <p style="margin-bottom:10px"><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">公式Instagram（@agentyell）</a></p>
-    <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a></p>
+    <p style="margin-bottom:10px"><a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>　<a href="/terms/" style="color:inherit;text-decoration:underline">利用規約</a>　<a href="/sitemap/" style="color:inherit;text-decoration:underline">サイトマップ</a></p>
     <p style="color:rgba(255,255,255,.62);font-size:13px">&copy; 2026 合同会社エージェントエール. All rights reserved.</p>
   </div>
 </footer>

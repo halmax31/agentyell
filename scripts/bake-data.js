@@ -326,7 +326,7 @@ function buildPage(root, data, results) {
         { '@type': 'ListItem', position: 2, name: '地区別 坪単価・相場データ', item: url } ] },
     { '@context': 'https://schema.org', '@type': 'Dataset', name: '地区別 坪単価・相場データ（全' + fmt(totalDistricts) + '地区）',
       description: desc, url, dateModified: data.updated,
-      creator: { '@type': 'Organization', name: ORG, url: SITE + '/' },
+      creator: { '@type': 'Organization', '@id': SITE + '/#business', name: ORG, url: SITE + '/' },
       isBasedOn: 'https://www.reinfolib.mlit.go.jp/' },
   ];
   return { page: frame(tpl, { title, desc, url, ld, main }), totalDistricts, totalN, cityCount };
@@ -384,6 +384,8 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
     sameCity.map((p) => '<a class="cms-chip" href="/data/' + p.city + '/' + p.d + '/">' + esc(p.name) + 'の坪単価</a>').join('') +
     '<a class="cms-chip" href="/data/' + def.city + '/">' + esc(cityName) + 'の全地区の相場データ</a>' +
     '<a class="cms-chip" href="/area/' + def.city + '/">' + esc(cityName) + 'のエリアページ</a>' +
+    '<a class="cms-chip" href="/results/">成約実績の一覧</a>' +
+    '<a class="cms-chip" href="/form/">無料AI査定</a>' +
     '</div>');
 
   out.push(methodHtml(data, updatedJ));
@@ -418,7 +420,7 @@ function buildDistrictPage(root, data, def, results, reviewsByCase) {
         { '@type': 'ListItem', position: 4, name: def.name, item: url } ] },
     { '@context': 'https://schema.org', '@type': 'Dataset', name: cityName + def.name + 'の坪単価・土地相場',
       description: desc, url, dateModified: data.updated,
-      creator: { '@type': 'Organization', name: ORG, url: SITE + '/' },
+      creator: { '@type': 'Organization', '@id': SITE + '/#business', name: ORG, url: SITE + '/' },
       isBasedOn: 'https://www.reinfolib.mlit.go.jp/' },
   ];
   return { page: frame(tpl, { title, desc, url, ld, main: built.html }), url, results: built.results };
@@ -504,7 +506,7 @@ function buildCityPage(root, data, slug, results) {
         { '@type': 'ListItem', position: 3, name: c.city, item: url } ] },
     { '@context': 'https://schema.org', '@type': 'Dataset', name: c.city + 'の地区別 坪単価・相場データ（全' + built.count + '地区）',
       description: desc, url, dateModified: data.updated,
-      creator: { '@type': 'Organization', name: ORG, url: SITE + '/' },
+      creator: { '@type': 'Organization', '@id': SITE + '/#business', name: ORG, url: SITE + '/' },
       isBasedOn: 'https://www.reinfolib.mlit.go.jp/' },
   ];
   return { page: frame(tpl, { title, desc, url, ld, main: built.html }), url };

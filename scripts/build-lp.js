@@ -87,6 +87,8 @@ const MCTA_HTML = `<nav class="m-cta" aria-label="スマホ用クイック連絡
 function page({ lp, title, desc, crumb, main }) {
   const p = `/lp/${lp}/`;
   const url = SITE + p, img = SITE + '/assets/og.png';
+  // FVヒーロー画像（lp-fig-hero の最初の img）を preload して LCP を早める
+  const heroM = main.match(/lp-fig-hero"><img src="([^"]+)"/);
   const meta = [
     `<title>${esc(title)}</title>`,
     // 広告LPはインデックスさせない（Taki決定 2026-12-08：LPはnoindexで統一）
@@ -105,8 +107,9 @@ function page({ lp, title, desc, crumb, main }) {
     `<meta name="twitter:image" content="${img}">`,
     '<link rel="stylesheet" href="/assets/cms.css">',
     '<link rel="stylesheet" href="/assets/lp.css">',
+    heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : '',
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
-  ].join('\n');
+  ].filter(Boolean).join('\n');
   return `${TPL.head}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n${TPL.header}\n<main class="lp">\n${main}\n</main>\n${TPL.footer}\n${MCTA_HTML}\n${TPL.script}\n<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
 }
 
@@ -171,7 +174,7 @@ function imgDim(src) {
 }
 const dimAttr = (src) => { const d = imgDim(src); return d ? ` width="${d.w}" height="${d.h}"` : ''; };
 
-const lpFig = (src, alt, hero) => `<figure class="lp-fig${hero ? ' lp-fig-hero' : ''}"><img src="${src}"${dimAttr(src)} alt="${esc(alt)}"${hero ? '' : ' loading="lazy"'}><figcaption>イメージ写真</figcaption></figure>`;
+const lpFig = (src, alt, hero) => `<figure class="lp-fig${hero ? ' lp-fig-hero' : ''}"><img src="${src}"${dimAttr(src)} alt="${esc(alt)}"${hero ? ' fetchpriority="high"' : ' loading="lazy"'}><figcaption>イメージ写真</figcaption></figure>`;
 
 // FVの数字バンド：すべて実データの自動計算。0件の項目は出さない（推測で埋めない原則どおり）。
 // 数字は最終値をHTMLに書き、assets/lp.js が表示時にカウントアップさせる（JSなしでも数字は読める）
@@ -1101,6 +1104,7 @@ function pageIntl(lang, L, main) {
     `<meta name="twitter:image" content="${SITE}/assets/og.png">`,
     hreflang,
     L.font ? `<link rel="preload" as="style" href="${L.font}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="${L.font}" rel="stylesheet"></noscript>` : '',
+    L.heroImg ? `<link rel="preload" as="image" href="${L.heroImg}" fetchpriority="high">` : '',
     '<link rel="stylesheet" href="/assets/lp-intl.css">',
     jld(crumbLd([['AGEnt-YeLL', '/'], [L.crumb, p]])),
   ].filter(Boolean).join('\n');
@@ -1130,7 +1134,7 @@ const ixSec = (id, cls, inner) => `<section id="${id}" class="ix-sec ${cls || ''
 const ixKick = (t) => `<p class="ix-kicker">${t}</p>`;
 function ixHero(L) {
   return `<section class="ix-hero">
-<figure class="ix-hero-fig"><img src="${L.heroImg}"${dimAttr(L.heroImg)} alt="${esc(L.heroAlt)}"><figcaption>${esc(L.imgNote)}</figcaption></figure>
+<figure class="ix-hero-fig"><img src="${L.heroImg}"${dimAttr(L.heroImg)} alt="${esc(L.heroAlt)}" fetchpriority="high"><figcaption>${esc(L.imgNote)}</figcaption></figure>
 <div class="ix-hero-body"><div class="ix-in">
 ${ixKick(L.kicker)}
 <h1 class="ix-h1">${L.h1}</h1>
@@ -1263,7 +1267,7 @@ IX_COPY.en = (S) => ({
 });
 
 IX_COPY.zh = (S) => ({
-  htmlLang: 'zh-Hans', font: 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap', priceCity: 'osaka',
+  htmlLang: 'zh-Hans', font: '/assets/fonts/fonts-zh.css', priceCity: 'osaka',
   title: '在日本买房｜大阪·神户·京都都市圈的非公开房源与空置房 — AGEnt-YeLL',
   desc: '日元处于历史低位，海外买家正在买入日本房产。AGEnt-YeLL 专营日本本地市场难以出售的房产——空置房、继承房、不可重建地块，并可介绍未在公开门户发布的非公开房源。中文咨询，价格以日元为准。',
   crumb: '在日本买房',
@@ -1336,7 +1340,7 @@ IX_COPY.zh = (S) => ({
   },
 });
 IX_COPY.ko = (S) => ({
-  htmlLang: 'ko', font: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap', priceCity: 'osaka',
+  htmlLang: 'ko', font: '/assets/fonts/fonts-ko.css', priceCity: 'osaka',
   title: '일본 부동산 구매｜오사카·고베·교토의 비공개 매물과 빈집 — AGEnt-YeLL',
   desc: '서울 집값과 엔저를 배경으로 일본 부동산을 찾는 한국인 구매자가 늘고 있습니다. AGEnt-YeLL은 일본 현지에서 팔기 어려운 집—빈집, 상속 주택, 재건축 불가 토지—을 전문으로 하며, 비공개 매물도 찾아드립니다. 한국어 문의 가능.',
   crumb: '일본에서 집 사기',

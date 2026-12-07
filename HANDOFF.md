@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-08: SEO112項目の中・低バッチを実装（BERGER、ブランチ `berger/seo-mid-low`）。フォント自前ホスト化＋subset化（assets/fonts/、Google Fonts依存を全廃、詳細 research/seo-font-selfhost-2026-12-08.md）、重い写真4点のWebP再圧縮、新95 lazy追加・新96 ヒーローfetchpriority/preload（静的＋LP生成側＋外国人LP）、新76/77 見出し階層統一（生成カードのh2化・buyer lang-card h4→h3）、新78 `<main>` 化17ページ、新81 akiya FAQPage追加、新82/83 事業者スキーマ@id統一（#business）＋RealEstateAgent統一、新84 物件詳細にRealEstateListing+Offer、新51 カテゴリページ本文、新63 物件詳細・地区データに関連ページ導線、新64 ブログ目次自動生成、新16 フッター導線（成約実績・地区別データ）、新7 HTMLサイトマップ /sitemap/ 新設、新106 12.5px→13px、新111 404電話CTA、新112 <a hreflang>誤用削除。構造化データ静的検証24ブロック全て妥当（research/rich-results-static-check-2026-12-08.md）。verify-site 213/214（既知の誤検知のみ）。残: CWV公式値・Rich Results実機確認・Ahrefs結果（いずれもログイン/クォータ制約）、blog画像の寸法属性（Drive画像の寸法取得不可）、新67 blogタイトル圧縮・新75 h1文言（文言判断のため保留）。
+
 - 2026-12-07: コラム全記事の末尾に監修者ブロック（瀧幸治・代表/宅建士・免許番号＋/staff/koji/ へのリンク）を追加（BERGER、ブランチ `berger/author-block`、e16f08d ベース）。生成側（build-cms.js の blogPost ＋ cms.css）のみの変更で、記事HTMLは次回ビルドで反映される。verify-site 209/210（既知の誤検知1件のみ）。GitHub SSH 復旧待ちで push 未実施。
 
 ## 次にやること
