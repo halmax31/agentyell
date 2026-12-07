@@ -679,51 +679,6 @@
       "source": "/cookie/",
       "destination": "/privacy",
       "permanent": true
-    },
-    {
-      "source": "/contactus",
-      "destination": "/form",
-      "permanent": true
-    },
-    {
-      "source": "/contactus/",
-      "destination": "/form",
-      "permanent": true
-    },
-    {
-      "source": "/contactus/:path*",
-      "destination": "/form",
-      "permanent": true
-    },
-    {
-      "source": "/otoiawase",
-      "destination": "/form",
-      "permanent": true
-    },
-    {
-      "source": "/otoiawase/",
-      "destination": "/form",
-      "permanent": true
-    },
-    {
-      "source": "/otoiawase/:path*",
-      "destination": "/form",
-      "permanent": true
-    },
-    {
-      "source": "/toiawase",
-      "destination": "/form",
-      "permanent": true
-    },
-    {
-      "source": "/toiawase/",
-      "destination": "/form",
-      "permanent": true
-    },
-    {
-      "source": "/toiawase/:path*",
-      "destination": "/form",
-      "permanent": true
     }
   ],
   "headers": [
