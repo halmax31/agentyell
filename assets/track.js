@@ -11,7 +11,7 @@
     return digits;
   }
   document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"],a[href^="mailto:"],a[href*="liff.line.me"],a[href*="line.me"]') : null;
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"],a[href^="mailto:"],a[href*="liff.line.me"],a[href*="line.me"],a[href*="lin.ee"]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
     if (href.indexOf('tel:') === 0) {
