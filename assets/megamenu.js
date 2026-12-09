@@ -99,3 +99,195 @@
     init();
   }
 })();
+
+/* ============================================================
+ * モバイル用ハンバーガー＋ドロワー（1100px未満・全ページ共通）
+ * - ボタンはヘッダー内へ、ドロワーとオーバーレイは body 直下へ JS が生成する
+ * - ドロワーの中身は、そのページのメガメニュー（.mm-nav の4分類）を変換して流用する
+ *   （.mm-nav が無いページでは下記の標準リンク構成を使う）
+ * - 表示・非表示は megamenu.css の @media (max-width: 1099.98px) が担う
+ */
+(function () {
+  'use strict';
+
+  var LINE_HREF = 'https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz';
+
+  /* .mm-nav が無いページ用の標準リンク構成（メガメニューと同一の中身） */
+  var FALLBACK = [
+    { title: '売る・相談する', items: [
+      { href: '/form/', label: 'AI査定' },
+      { href: '/akiya/', label: '空き家・相続の売却' },
+      { href: '/tools/tax-check/', label: '固定資産税チェッカー' },
+      { href: '/voice/', label: 'お客様の声' },
+      { href: '/results/', label: '成約実績' }
+    ] },
+    { title: '相場を知る', items: [
+      { href: '/area/#ranking', label: '坪単価ランキング' },
+      { href: '/area/', label: '対応エリア一覧を見る' }
+    ] },
+    { title: '買う', items: [
+      { href: '/buyer/', label: '買いたい方へ' },
+      { href: '/sell/', label: '売物件一覧' }
+    ] },
+    { title: '知る・会社', items: [
+      { href: '/blog/', label: 'コラム' },
+      { href: '/about/', label: '会社概要' },
+      { href: '/for-agent/', label: '業者の方へ' }
+    ] }
+  ];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function link(href, cls, label) {
+    var a = el('a', cls, label);
+    a.setAttribute('href', href);
+    return a;
+  }
+
+  /* .mm-nav の4分類をドロワー用データに変換する */
+  function groupsFromMegamenu() {
+    var nav = document.querySelector('.mm-nav');
+    if (!nav) return null;
+    var groups = [];
+    Array.prototype.forEach.call(nav.querySelectorAll('.mm-group'), function (g) {
+      var top = g.querySelector('.mm-top');
+      var panel = g.querySelector('.mm-panel');
+      if (!top || !panel) return;
+      var items = [];
+      Array.prototype.forEach.call(panel.children, function (node) {
+        if (node.classList.contains('mm-item')) {
+          var ti = node.querySelector('.mm-ti');
+          items.push({ href: node.getAttribute('href'), label: ti ? ti.textContent.trim() : node.textContent.trim() });
+        } else if (node.classList.contains('mm-sec')) {
+          items.push({ sub: node.textContent.trim() });
+        } else if (node.classList.contains('mm-cities')) {
+          var cities = [];
+          Array.prototype.forEach.call(node.querySelectorAll('a'), function (a) {
+            cities.push({ href: a.getAttribute('href'), label: a.textContent.trim() });
+          });
+          if (cities.length) items.push({ cities: cities });
+        } else if (node.tagName === 'A') {
+          items.push({ href: node.getAttribute('href'), label: node.textContent.trim() });
+        }
+      });
+      if (items.length) groups.push({ title: top.textContent.trim(), items: items });
+    });
+    return groups.length ? groups : null;
+  }
+
+  function buildDrawer(groups) {
+    var overlay = el('div', 'dw-overlay');
+    overlay.setAttribute('aria-hidden', 'true');
+
+    var drawer = el('nav', 'dw-drawer');
+    drawer.setAttribute('aria-label', 'サイトメニュー');
+    drawer.setAttribute('aria-hidden', 'true');
+
+    var head = el('div', 'dw-head');
+    head.appendChild(el('span', null, 'メニュー'));
+    var closeBtn = el('button', 'dw-close');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'メニューを閉じる');
+    closeBtn.innerHTML = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    head.appendChild(closeBtn);
+    drawer.appendChild(head);
+
+    var body = el('div', 'dw-body');
+
+    /* 連絡CTA（電話／LINE／AI査定） */
+    var cta = el('div', 'dw-cta');
+    cta.appendChild(link('tel:0727028043', 'dw-tel', '電話する'));
+    var lineA = link(LINE_HREF, 'dw-line', 'LINE相談');
+    lineA.setAttribute('target', '_blank');
+    lineA.setAttribute('rel', 'noopener');
+    cta.appendChild(lineA);
+    cta.appendChild(link('/form/', 'dw-satei', 'AI査定'));
+    body.appendChild(cta);
+
+    groups.forEach(function (g) {
+      var sec = el('section', 'dw-sec');
+      sec.appendChild(el('h3', null, g.title));
+      g.items.forEach(function (it) {
+        if (it.sub) {
+          sec.appendChild(el('div', 'dw-sub', it.sub));
+        } else if (it.cities) {
+          var grid = el('div', 'dw-cities');
+          it.cities.forEach(function (c) { grid.appendChild(link(c.href, null, c.label)); });
+          sec.appendChild(grid);
+        } else if (it.href) {
+          sec.appendChild(link(it.href, 'dw-link', it.label));
+        }
+      });
+      body.appendChild(sec);
+    });
+
+    drawer.appendChild(body);
+    return { overlay: overlay, drawer: drawer, closeBtn: closeBtn };
+  }
+
+  function init() {
+    if (document.querySelector('.dw-btn')) return;
+    var header = document.querySelector('header') || document.querySelector('.hdr');
+    if (!header) return;
+
+    var btn = el('button', 'dw-btn');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'メニューを開く');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 6h17M3.5 12h17M3.5 18h17" stroke="#1C3B8C" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+    var host = header.querySelector('.hdr-inner') ||
+      header.querySelector('.header-inner') ||
+      header.querySelector('.ix-head-in') ||
+      header.querySelector('.hdr-right') ||
+      header.querySelector('.nav-group') ||
+      header;
+    host.appendChild(btn);
+
+    var parts = buildDrawer(groupsFromMegamenu() || FALLBACK);
+    document.body.appendChild(parts.overlay);
+    document.body.appendChild(parts.drawer);
+
+    var open = false;
+    function setOpen(val) {
+      open = val;
+      parts.drawer.classList.toggle('dw-open', val);
+      parts.overlay.classList.toggle('dw-open', val);
+      parts.drawer.setAttribute('aria-hidden', val ? 'false' : 'true');
+      btn.setAttribute('aria-expanded', val ? 'true' : 'false');
+      document.documentElement.classList.toggle('dw-lock', val);
+      if (val) {
+        parts.closeBtn.focus();
+      } else {
+        btn.focus();
+      }
+    }
+
+    btn.addEventListener('click', function () { setOpen(!open); });
+    parts.closeBtn.addEventListener('click', function () { setOpen(false); });
+    parts.overlay.addEventListener('click', function () { setOpen(false); });
+    parts.drawer.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (a) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (open && (e.key === 'Escape' || e.keyCode === 27)) setOpen(false);
+    });
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(min-width: 1100px)');
+      var onChange = function (e) { if (e.matches && open) setOpen(false); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

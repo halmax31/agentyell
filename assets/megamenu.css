@@ -215,3 +215,188 @@
   .mm-nav.mm-on-dark .mm-top.mm-active { color: var(--pink-l, #F0558A); }
   .mm-nav.mm-on-dark .mm-top.mm-active::after { background: var(--pink-l, #F0558A); }
 }
+
+/* ============================================================
+   モバイル用ハンバーガー＋ドロワー（1100px未満・全ページ共通）
+   - ボタン／オーバーレイ／ドロワーは megamenu.js が DOM に生成する
+   - PC幅（1100px以上）では一切表示しない（PCはメガメニューのまま）
+   ============================================================ */
+.dw-btn { display: none; }
+.dw-overlay, .dw-drawer { display: none; }
+
+@media (max-width: 1099.98px) {
+  /* ---- ハンバーガーボタン（ヘッダー内に JS が挿入） ---- */
+  .dw-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    margin-left: 8px;
+    padding: 0;
+    background: #fff;
+    border: 1px solid rgba(28, 59, 140, .28);
+    border-radius: 11px;
+    box-shadow: 0 2px 8px rgba(15, 38, 96, .12);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dw-btn svg { width: 22px; height: 22px; display: block; }
+  .dw-btn:focus-visible {
+    outline: 2px solid var(--pink, #E84080);
+    outline-offset: 2px;
+  }
+
+  /* ---- オーバーレイ ---- */
+  .dw-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 29, 77, .48);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s;
+    z-index: 1100;
+  }
+  .dw-overlay.dw-open { opacity: 1; visibility: visible; }
+
+  /* ---- ドロワー本体（右からスライドイン） ---- */
+  .dw-drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(350px, 88vw);
+    height: 100dvh;
+    background: #FFFCF8;
+    box-shadow: -18px 0 44px rgba(15, 38, 96, .28);
+    transform: translateX(103%);
+    transition: transform .28s ease;
+    z-index: 1200;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .dw-drawer.dw-open { transform: translateX(0); }
+  .dw-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    padding: 12px 10px 12px 18px;
+    background: var(--navy, #1C3B8C);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .05em;
+  }
+  .dw-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dw-close svg { width: 20px; height: 20px; display: block; }
+  .dw-close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+    border-radius: 8px;
+  }
+  .dw-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 0 30px;
+  }
+
+  /* ---- ドロワー上部の連絡CTA（電話／LINE／AI査定） ---- */
+  .dw-cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    padding: 14px 16px 2px;
+  }
+  .dw-cta a {
+    display: block;
+    text-align: center;
+    padding: 11px 2px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .dw-cta .dw-tel {
+    background: #fff;
+    border: 1.5px solid var(--navy, #1C3B8C);
+    color: var(--navy-d, #0F2660);
+  }
+  .dw-cta .dw-line { background: #06C755; color: #fff; }
+  .dw-cta .dw-satei { background: var(--pink, #E84080); color: #fff; }
+
+  /* ---- 分類セクション（メガメニューの4分類を流用） ---- */
+  .dw-sec { padding: 18px 18px 0; }
+  .dw-sec h3 {
+    margin: 0;
+    padding-bottom: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    color: var(--navy, #1C3B8C);
+    border-bottom: 2px solid rgba(28, 59, 140, .14);
+  }
+  .dw-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 2px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: #1a1a2e;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(28, 59, 140, .08);
+  }
+  .dw-link::after {
+    content: '›';
+    flex: 0 0 auto;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--pink, #E84080);
+  }
+  .dw-sub {
+    margin: 13px 0 1px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    color: #5a5a6a;
+  }
+  .dw-cities {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding-top: 8px;
+  }
+  .dw-cities a {
+    display: block;
+    text-align: center;
+    padding: 9px 2px;
+    border-radius: 8px;
+    background: rgba(28, 59, 140, .06);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #1a1a2e;
+    text-decoration: none;
+  }
+
+  /* ドロワー表示中は背面のスクロールを止める */
+  html.dw-lock, html.dw-lock body { overflow: hidden; }
+}
