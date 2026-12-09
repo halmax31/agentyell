@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-10: スマホ用ハンバーガー＋ドロワーを全ページ共通で実装し本番反映済み（BERGER、ブランチ `berger/mobile-hamburger-drawer`、main afdcc2d）。仕組みは共有アセット方式：megamenu.js が各ページの .mm-nav（4分類）を変換してドロワーをDOM生成し（無いページは標準リンク構成）、megamenu.css の @media (max-width:1099.98px) で表示。ドロワー上部に電話/LINE/AI査定CTA。あわせて /akiya/・/about/ でスマホ時に電話番号が消える問題も修正。PC表示は無変更。検証：jsdomスモークテストで静的67ページ＋テストビルド生成ページ全種別OK、verify-site 213/214（従来どおり）、本番5ページで配信確認済み。実機での視覚確認は未実施（次回目視時に確認）。
+
 - 2026-12-08: LP流入打開として /lp/norikae/ への内部導線3点を新設し本番反映済み（BERGER、ブランチ `berger/lp-internal-links`、main ebe0790）。トップお悩みチェック＋成約実績ストリップ（build-cms.js 生成側にも同期）＋/akiya/ お悩み別リンク。実施前は norikae へのサイト内リンクが0件だった。verify-site 213/214（従来どおり）、本番表示確認済み。詳細は research/daily-fix-log.md の 2026-12-08 08:35 項。残：外部掲載（別ライン調査中）と広告開始はハルマ判断待ち。
 
 - 2026-12-08: SEO112項目の中・低バッチを実装（BERGER、ブランチ `berger/seo-mid-low`）。フォント自前ホスト化＋subset化（assets/fonts/、Google Fonts依存を全廃、詳細 research/seo-font-selfhost-2026-12-08.md）、重い写真4点のWebP再圧縮、新95 lazy追加・新96 ヒーローfetchpriority/preload（静的＋LP生成側＋外国人LP）、新76/77 見出し階層統一（生成カードのh2化・buyer lang-card h4→h3）、新78 `<main>` 化17ページ、新81 akiya FAQPage追加、新82/83 事業者スキーマ@id統一（#business）＋RealEstateAgent統一、新84 物件詳細にRealEstateListing+Offer、新51 カテゴリページ本文、新63 物件詳細・地区データに関連ページ導線、新64 ブログ目次自動生成、新16 フッター導線（成約実績・地区別データ）、新7 HTMLサイトマップ /sitemap/ 新設、新106 12.5px→13px、新111 404電話CTA、新112 <a hreflang>誤用削除。構造化データ静的検証24ブロック全て妥当（research/rich-results-static-check-2026-12-08.md）。verify-site 213/214（既知の誤検知のみ）。残: CWV公式値・Rich Results実機確認・Ahrefs結果（いずれもログイン/クォータ制約）、blog画像の寸法属性（Drive画像の寸法取得不可）、新67 blogタイトル圧縮・新75 h1文言（文言判断のため保留）。
