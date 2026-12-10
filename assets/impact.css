@@ -553,3 +553,10 @@
 @media (prefers-reduced-motion: reduce) {
   .area-card .card-photo img { transition: none; }
 }
+
+/* ===== 紹介動画「エージェントエールとは」埋め込み ===== */
+.intro-video{max-width:880px;margin:34px auto 4px}
+.intro-video video{width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:16px;background:#0a1633;box-shadow:0 14px 34px rgba(7,20,50,.28)}
+.intro-video-cap{margin-top:10px;font-size:13.5px;line-height:1.7;text-align:center;color:var(--muted)}
+.phil-sec .intro-video-cap{color:rgba(255,255,255,.62)}
+@media(max-width:640px){.intro-video{margin-top:26px}.intro-video video{border-radius:12px}}
