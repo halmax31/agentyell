@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-10: トップのヒーロー直下に「他社との違いは？ 正直に言います」セクションを追加し本番反映（BERGER、ブランチ `berger/honest-section`）。ブランドポリシー（research/brand-voice-2026-12-10.md）の正直文面を、広告風ポップアップではなく静かな独立セクションとして配置（ハルマ決定）。既存 `.rv` のスクロールフェードを流用、エールくん小カットイン（assets/img/ailekun.webp、264px・7KB）、末尾に控えめなLINE相談／AI査定リンク。index.html の静的領域（CMS:TOPRESULTS マーカーの手前）への追加のため build-cms の再生成でも消えない。verify-site 213/214（従来どおり）。実機での視覚確認は未実施（次回目視時に確認）。
+
 - 2026-12-10: スマホ用ハンバーガー＋ドロワーを全ページ共通で実装し本番反映済み（BERGER、ブランチ `berger/mobile-hamburger-drawer`、main afdcc2d）。仕組みは共有アセット方式：megamenu.js が各ページの .mm-nav（4分類）を変換してドロワーをDOM生成し（無いページは標準リンク構成）、megamenu.css の @media (max-width:1099.98px) で表示。ドロワー上部に電話/LINE/AI査定CTA。あわせて /akiya/・/about/ でスマホ時に電話番号が消える問題も修正。PC表示は無変更。検証：jsdomスモークテストで静的67ページ＋テストビルド生成ページ全種別OK、verify-site 213/214（従来どおり）、本番5ページで配信確認済み。実機での視覚確認は未実施（次回目視時に確認）。
 
 - 2026-12-08: LP流入打開として /lp/norikae/ への内部導線3点を新設し本番反映済み（BERGER、ブランチ `berger/lp-internal-links`、main ebe0790）。トップお悩みチェック＋成約実績ストリップ（build-cms.js 生成側にも同期）＋/akiya/ お悩み別リンク。実施前は norikae へのサイト内リンクが0件だった。verify-site 213/214（従来どおり）、本番表示確認済み。詳細は research/daily-fix-log.md の 2026-12-08 08:35 項。残：外部掲載（別ライン調査中）と広告開始はハルマ判断待ち。
