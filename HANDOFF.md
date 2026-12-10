@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-11: フッターに公式SNSアイコン行（LINE/Instagram/Facebook/note/TikTok/YouTube、ワンステップ導線）を全54ページ＋生成ページに実装し本番反映（BERGER、main eb4abf5）。会社概要の会社情報表に「公式SNS」行追加、トップJSON-LD sameAs拡張。インラインスタイル方式（キャッシュ対策）。verify-site 213/214（従来どおり）、本番トップで配信確認済み。実機視覚確認は未実施。
+
 - 2026-12-10: トップのヒーロー直下に「他社との違いは？ 正直に言います」セクションを追加し本番反映（BERGER、ブランチ `berger/honest-section`）。ブランドポリシー（research/brand-voice-2026-12-10.md）の正直文面を、広告風ポップアップではなく静かな独立セクションとして配置（ハルマ決定）。既存 `.rv` のスクロールフェードを流用、エールくん小カットイン（assets/img/ailekun.webp、264px・7KB）、末尾に控えめなLINE相談／AI査定リンク。index.html の静的領域（CMS:TOPRESULTS マーカーの手前）への追加のため build-cms の再生成でも消えない。verify-site 213/214（従来どおり）。実機での視覚確認は未実施（次回目視時に確認）。
 
 - 2026-12-10: スマホ用ハンバーガー＋ドロワーを全ページ共通で実装し本番反映済み（BERGER、ブランチ `berger/mobile-hamburger-drawer`、main afdcc2d）。仕組みは共有アセット方式：megamenu.js が各ページの .mm-nav（4分類）を変換してドロワーをDOM生成し（無いページは標準リンク構成）、megamenu.css の @media (max-width:1099.98px) で表示。ドロワー上部に電話/LINE/AI査定CTA。あわせて /akiya/・/about/ でスマホ時に電話番号が消える問題も修正。PC表示は無変更。検証：jsdomスモークテストで静的67ページ＋テストビルド生成ページ全種別OK、verify-site 213/214（従来どおり）、本番5ページで配信確認済み。実機での視覚確認は未実施（次回目視時に確認）。
