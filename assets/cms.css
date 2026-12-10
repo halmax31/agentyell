@@ -143,3 +143,19 @@
 .cms-lp-link b{display:block;font-size:17px;line-height:1.6;margin:2px 0}
 .cms-lp-link small{display:block;font-size:13.5px;color:#5a5a6a}
 .cms-lp-link:hover{background:#F8F5F0}
+
+/* コラム表示バグ修正(2026-12-11): PC/携帯でのはみ出し防止。既存記事にも効く */
+.cms-article{box-sizing:border-box;overflow-wrap:anywhere;word-break:break-word}
+.cms-article img,.cms-article video,.cms-article iframe{max-width:100%;height:auto}
+.cms-article table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cms-article th,.cms-article td{min-width:72px}
+.cms-article pre{max-width:100%;overflow-x:auto;white-space:pre-wrap}
+.cms-article figure{max-width:100%}
+.cms-callout,.cms-faq{box-sizing:border-box;max-width:100%}
+@media(max-width:600px){
+  .cms-article{padding:24px 16px}
+  .cms-article h2{font-size:19px;line-height:1.55}
+  .cms-article p{font-size:15.5px;line-height:1.95}
+  .cms-wrap{padding:24px 16px 20px}
+  .cms-grid{grid-template-columns:1fr}
+}
