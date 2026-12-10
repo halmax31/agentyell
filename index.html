@@ -141,10 +141,10 @@ a{color:inherit;text-decoration:none}
 .strip-lbl{font-size:13px;color:rgba(255,255,255,.4)}
 
 .svc-sec{background:var(--warm)}
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px}
 .svc-card{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all .3s}
 .svc-card:hover{border-color:var(--pink);box-shadow:0 12px 36px rgba(28,59,140,.1);transform:translateY(-6px)}
-.svc-top{height:160px;background:linear-gradient(135deg,var(--navy-deep),var(--navy));display:flex;align-items:center;justify-content:center;font-size:44px}
+.svc-top{height:64px;background:linear-gradient(135deg,var(--navy-deep),var(--navy));display:flex;align-items:center;justify-content:center;font-size:44px}
 .svc-body{padding:24px 22px}
 .svc-title{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--navy-d);margin-bottom:10px}
 .svc-text{font-size:14.5px;color:var(--muted);line-height:2}
@@ -152,12 +152,6 @@ a{color:inherit;text-decoration:none}
 .svc-intl a{color:var(--pink);font-weight:700;text-decoration:none;white-space:nowrap}
 .svc-intl a:hover{text-decoration:underline}
 
-.phil-sec{background:var(--navy-deep);padding:96px 5%;position:relative;overflow:hidden}
-.phil-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:52px}
-.phil-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:34px 30px;transition:all .3s}
-.phil-card:hover{background:rgba(255,255,255,.08);transform:translateY(-4px);border-color:rgba(255,255,255,.15)}
-.phil-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.phil-body{font-size:15.5px;color:rgba(255,255,255,.52);line-height:2.1}
 
 .cta-sec{background:linear-gradient(135deg,var(--navy-deep),var(--navy));padding:88px 5%;text-align:center;position:relative;overflow:hidden}
 .cta-inner{max-width:700px;margin:0 auto;position:relative;z-index:1}
@@ -166,17 +160,6 @@ a{color:inherit;text-decoration:none}
 .cta-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
 .cta-note{font-size:13px;color:rgba(255,255,255,.62);margin-top:16px}
 
-/* Instagram最新投稿（berger/hp-ig-contact・画像はビルド時に静的焼き込み） */
-.ig-sec{padding:88px 0;background:var(--cream)}
-.ig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
-.ig-card{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:var(--light)}
-.ig-card img{width:100%;height:100%;object-fit:cover;transition:transform .45s var(--ease)}
-.ig-card:hover img,.ig-card:focus-visible img{transform:scale(1.045)}
-.ig-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7px;background:rgba(15,38,96,.55);color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em;opacity:0;transition:opacity .25s}
-.ig-card:hover .ig-ov,.ig-card:focus-visible .ig-ov{opacity:1}
-.ig-badge{position:absolute;top:8px;right:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;background:rgba(7,29,77,.72);color:#fff;font-size:12px;font-weight:700;line-height:1;padding:5px 9px;border-radius:99px}
-.ig-more{margin-top:32px;text-align:center}
-@media(max-width:640px){.ig-grid{grid-template-columns:repeat(2,1fr);gap:8px}}
 
 /* ワンプッシュ問い合わせ（空メール／電話番号コールバック） */
 .qc{margin:34px auto 0;max-width:560px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:24px 22px;backdrop-filter:blur(6px)}
@@ -205,18 +188,9 @@ footer a{color:rgba(255,255,255,.5)}
 .float-ln{background:#06C755;color:#fff}
 .float-ln:hover{background:#05A94D}
 
-.area-sec{background:var(--white);padding:88px 0}
-.area-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
-.area-chip{display:flex;flex-direction:column;gap:6px;padding:18px 16px;background:var(--cream);border:1px solid var(--border);border-radius:12px;transition:all .25s}
-.area-chip:hover{border-color:var(--pink);box-shadow:0 8px 24px rgba(28,59,140,.1);transform:translateY(-4px)}
-.area-chip-name{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--navy-d)}
-.area-chip-go{font-size:13px;color:var(--pink);font-weight:700}
-.area-more{margin-top:24px;text-align:right;font-size:15.5px;font-weight:700}
-.area-more a{color:var(--navy)}
-.area-more a:hover{color:var(--pink)}
-@media(max-width:980px){.area-grid{grid-template-columns:repeat(2,1fr)}.area-more{text-align:center}}
+.area-sec{background:var(--white);padding:36px 0}
 @media(max-width:980px){
-  .svc-grid,.phil-grid{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr}
   .strip-inner{grid-template-columns:1fr 1fr}
   .hnav{display:none}
 }
@@ -509,6 +483,22 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
   </div>
 </section>
 
+<section class="worry-sec" data-section="worries">
+  <div class="wrap">
+    <p class="lead rv" style="color:var(--pink);font-weight:700;margin:0">お悩みチェック</p>
+    <h2 class="h2 rv">こんなことで、<span style="color:var(--pink)">困っていませんか。</span></h2>
+    <div class="worry-grid">
+      <a href="/akiya/" class="worry-item rv"><span class="worry-check">✓</span><span><b>相続登記が終わっていない</b><span>義務化で過料の対象にも。売却と並行して進められます。</span></span></a>
+      <a href="/akiya/" class="worry-item rv" data-d="1"><span class="worry-check">✓</span><span><b>遠方に住んでいて現地に行けない</b><span>相続した実家が遠い方。まず相場と進め方の確認から。</span></span></a>
+      <a href="/akiya/" class="worry-item rv" data-d="2"><span class="worry-check">✓</span><span><b>家の中の荷物がそのまま</b><span>残置物の整理・処分も含めて相談できます。</span></span></a>
+      <a href="/akiya/" class="worry-item rv"><span class="worry-check">✓</span><span><b>他社で断られた・売りにくいと言われた</b><span>形状不利・接道条件が悪い物件も扱ってきました。</span></span></a>
+      <a href="/lp/norikae/" class="worry-item rv"><span class="worry-check">✓</span><span><b>他社で販売中なのに、なかなか売れない</b><span>問い合わせや内見が少ない方。売れない原因をYES・NOの質問で診断できます。</span></span></a>
+      <a href="/akiya/" class="worry-item rv" data-d="1"><span class="worry-check">✓</span><span><b>解体すべきか分からない</b><span>解体すると税金や特例が変わる場合も。先に確認を。</span></span></a>
+      <a href="/tools/tax-check/" class="worry-item rv" data-d="2"><span class="worry-check">✓</span><span><b>固定資産税の通知が来て焦っている</b><span>最大6倍になる条件を、5つの質問で簡易チェック。</span></span></a>
+    </div>
+  </div>
+</section>
+
 <section class="honest" aria-label="他社との違い">
   <div class="honest-in rv">
     <img class="honest-owl" src="/assets/img/ailekun.webp" alt="エージェントエールのマスコット エールくん" width="264" height="264" loading="lazy">
@@ -603,22 +593,6 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 </section>
 
 
-<section class="worry-sec" data-section="worries">
-  <div class="wrap">
-    <p class="lead rv" style="color:var(--pink);font-weight:700;margin:0">お悩みチェック</p>
-    <h2 class="h2 rv">こんなことで、<span style="color:var(--pink)">困っていませんか。</span></h2>
-    <div class="worry-grid">
-      <a href="/akiya/" class="worry-item rv"><span class="worry-check">✓</span><span><b>相続登記が終わっていない</b><span>義務化で過料の対象にも。売却と並行して進められます。</span></span></a>
-      <a href="/akiya/" class="worry-item rv" data-d="1"><span class="worry-check">✓</span><span><b>遠方に住んでいて現地に行けない</b><span>相続した実家が遠い方。まず相場と進め方の確認から。</span></span></a>
-      <a href="/akiya/" class="worry-item rv" data-d="2"><span class="worry-check">✓</span><span><b>家の中の荷物がそのまま</b><span>残置物の整理・処分も含めて相談できます。</span></span></a>
-      <a href="/akiya/" class="worry-item rv"><span class="worry-check">✓</span><span><b>他社で断られた・売りにくいと言われた</b><span>形状不利・接道条件が悪い物件も扱ってきました。</span></span></a>
-      <a href="/lp/norikae/" class="worry-item rv"><span class="worry-check">✓</span><span><b>他社で販売中なのに、なかなか売れない</b><span>問い合わせや内見が少ない方。売れない原因をYES・NOの質問で診断できます。</span></span></a>
-      <a href="/akiya/" class="worry-item rv" data-d="1"><span class="worry-check">✓</span><span><b>解体すべきか分からない</b><span>解体すると税金や特例が変わる場合も。先に確認を。</span></span></a>
-      <a href="/tools/tax-check/" class="worry-item rv" data-d="2"><span class="worry-check">✓</span><span><b>固定資産税の通知が来て焦っている</b><span>最大6倍になる条件を、5つの質問で簡易チェック。</span></span></a>
-    </div>
-  </div>
-</section>
-
 <section class="svc-sec" id="services" data-section="services">
   <div class="wrap">
     <p class="lead rv" style="color:var(--pink);font-weight:700;margin:0">サービス案内</p>
@@ -652,66 +626,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 
 <section class="area-sec" id="areas" data-section="areas">
   <div class="wrap">
-    <p class="lead rv" style="color:var(--pink);font-weight:700;margin:0">対応エリア</p>
-    <h2 class="h2 rv">川西市を中心に、<br><span style="color:var(--pink)">兵庫・大阪・京都に対応。</span></h2>
-    <div class="area-grid">
-      <a href="/area/kawanishi/" class="area-chip rv" data-track="top-area-kawanishi"><span class="area-chip-name">川西市</span><span class="area-chip-go">相場・事例を見る →</span></a>
-      <a href="/area/inagawa/" class="area-chip rv" data-d="1" data-track="top-area-inagawa"><span class="area-chip-name">猪名川町</span><span class="area-chip-go">相場・事例を見る →</span></a>
-      <a href="/area/takarazuka/" class="area-chip rv" data-d="2" data-track="top-area-takarazuka"><span class="area-chip-name">宝塚市</span><span class="area-chip-go">相場・事例を見る →</span></a>
-      <a href="/area/itami/" class="area-chip rv" data-track="top-area-itami"><span class="area-chip-name">伊丹市</span><span class="area-chip-go">相場・事例を見る →</span></a>
-      <a href="/area/amagasaki/" class="area-chip rv" data-d="1" data-track="top-area-amagasaki"><span class="area-chip-name">尼崎市</span><span class="area-chip-go">相場・事例を見る →</span></a>
-      <a href="/area/kobe/" class="area-chip rv" data-d="2" data-track="top-area-kobe"><span class="area-chip-name">神戸市</span><span class="area-chip-go">相場・事例を見る →</span></a>
-      <a href="/area/osaka/" class="area-chip rv" data-track="top-area-osaka"><span class="area-chip-name">大阪市</span><span class="area-chip-go">相場・事例を見る →</span></a>
-      <a href="/area/nishinomiya/" class="area-chip rv" data-d="1" data-track="top-area-nishinomiya"><span class="area-chip-name">西宮市</span><span class="area-chip-go">相場・事例を見る →</span></a>
-      <a href="/area/neyagawa/" class="area-chip rv" data-d="2" data-track="top-area-neyagawa"><span class="area-chip-name">寝屋川市</span><span class="area-chip-go">相場・事例を見る →</span></a>
-      <a href="/area/kyoto/" class="area-chip rv" data-track="top-area-kyoto"><span class="area-chip-name">京都市</span><span class="area-chip-go">相場・事例を見る →</span></a>
-    </div>
-    <p class="area-more rv"><a href="/area/" data-track="top-area-all">対応エリア一覧を見る →</a></p>
-    <p class="rv" style="font-size:14.5px;line-height:1.9;color:var(--muted);margin-top:16px">対応エリアは関西一円です。中心は上記の10エリアですが、それ以外の地域の物件もお気軽にご相談ください。</p>
-  </div>
-</section>
-
-<section class="phil-sec band-navy" id="philosophy" data-section="philosophy">
-  <div class="wrap">
-    <p class="lead white rv" style="color:rgba(255,255,255,.55);font-weight:700;margin:0">AGEnt-YeLLの価値観</p>
-    <h2 class="h2 white rv">誠実に動いて、<br><span style="color:var(--pink);">信頼して使っていただく。</span></h2>
-    <div class="phil-grid">
-      <div class="phil-card rv">
-        <div class="phil-title">✓ 査定は誠実に</div>
-        <div class="phil-body">「高く見せる査定」はしません。市況・物件条件に基づいた適切な価格をお伝えします。</div>
-      </div>
-      <div class="phil-card rv" data-d="1">
-        <div class="phil-title">✓ 納得のない数字を出さない</div>
-        <div class="phil-body">根拠を丁寧に説明してから、売出価格を決めます。複数査定も大歓迎。</div>
-      </div>
-      <div class="phil-card rv" data-d="2">
-        <div class="phil-title">✓ 「見せ方」より「中身」</div>
-        <div class="phil-body">報告書の見栄えより、売却価格の最大化に時間をかけます。</div>
-      </div>
-      <div class="phil-card rv" data-d="3">
-        <div class="phil-title">✓ 小さいことが強みの鍵</div>
-        <div class="phil-body">最初から最後まで瀧が担当します。担当者交代なし。</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="ig-sec" id="instagram" data-section="instagram">
-  <div class="wrap">
-    <p class="lead rv" style="color:var(--pink);font-weight:700;margin:0">Instagram</p>
-    <h2 class="h2 rv">Instagramの最新投稿</h2>
-    <p class="lead rv">相続・空き家・売却に役立つ情報を発信しています。気になる投稿はタップでInstagramへ。</p>
-    <div class="ig-grid">
-<!--CMS:IGPOSTS-->
-<a class="ig-card" href="https://www.instagram.com/p/DgfV7LZDlh0/" target="_blank" rel="noopener" aria-label="Instagramで見る：相続した実家を売る前に見て｜相続空き家の特例" data-track="top-ig-post"><img src="/assets/img/ig/post-01-slide1.webp" alt="相続空き家の特例（1/6）実家を売ったら税金400万円！？" width="1080" height="1080" loading="lazy"><span class="ig-badge">1 / 6</span><span class="ig-ov"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>Instagramで見る</span></a>
-<a class="ig-card" href="https://www.instagram.com/p/DgfV7LZDlh0/" target="_blank" rel="noopener" aria-label="Instagramで見る：相続した実家を売る前に見て｜相続空き家の特例" data-track="top-ig-post"><img src="/assets/img/ig/post-01-slide2.webp" alt="相続空き家の特例（2/6）" width="1080" height="1080" loading="lazy"><span class="ig-badge">2 / 6</span><span class="ig-ov"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>Instagramで見る</span></a>
-<a class="ig-card" href="https://www.instagram.com/p/DgfV7LZDlh0/" target="_blank" rel="noopener" aria-label="Instagramで見る：相続した実家を売る前に見て｜相続空き家の特例" data-track="top-ig-post"><img src="/assets/img/ig/post-01-slide3.webp" alt="相続空き家の特例（3/6）" width="1080" height="1080" loading="lazy"><span class="ig-badge">3 / 6</span><span class="ig-ov"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>Instagramで見る</span></a>
-<a class="ig-card" href="https://www.instagram.com/p/DgfV7LZDlh0/" target="_blank" rel="noopener" aria-label="Instagramで見る：相続した実家を売る前に見て｜相続空き家の特例" data-track="top-ig-post"><img src="/assets/img/ig/post-01-slide4.webp" alt="相続空き家の特例（4/6）" width="1080" height="1080" loading="lazy"><span class="ig-badge">4 / 6</span><span class="ig-ov"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>Instagramで見る</span></a>
-<a class="ig-card" href="https://www.instagram.com/p/DgfV7LZDlh0/" target="_blank" rel="noopener" aria-label="Instagramで見る：相続した実家を売る前に見て｜相続空き家の特例" data-track="top-ig-post"><img src="/assets/img/ig/post-01-slide5.webp" alt="相続空き家の特例（5/6）" width="1080" height="1080" loading="lazy"><span class="ig-badge">5 / 6</span><span class="ig-ov"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>Instagramで見る</span></a>
-<a class="ig-card" href="https://www.instagram.com/p/DgfV7LZDlh0/" target="_blank" rel="noopener" aria-label="Instagramで見る：相続した実家を売る前に見て｜相続空き家の特例" data-track="top-ig-post"><img src="/assets/img/ig/post-01-slide6.webp" alt="相続空き家の特例（6/6）" width="1080" height="1080" loading="lazy"><span class="ig-badge">6 / 6</span><span class="ig-ov"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>Instagramで見る</span></a>
-<!--/CMS:IGPOSTS-->
-    </div>
-    <p class="ig-more rv"><a href="https://www.instagram.com/agentyell/" class="btn-lg" target="_blank" rel="noopener" data-track="top-ig-profile">Instagramを見る（@agentyell）</a></p>
+    <p class="rv" style="font-size:15.5px;line-height:1.9;color:var(--muted);margin:0">対応エリアは<strong style="color:var(--navy-d)">川西市を中心に兵庫・大阪・京都の10市・町</strong>。それ以外の地域の物件もお気軽にご相談ください。<a href="/area/" data-track="top-area-all" style="color:var(--pink);font-weight:700;white-space:nowrap">対応エリア一覧・地区別相場を見る →</a></p>
   </div>
 </section>
 
