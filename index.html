@@ -65,6 +65,55 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "査定だけでもいいですか？売るか決めていません。",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "もちろん大歓迎です。価格を知ってから、売るかどうかを決めてください。査定を受けたからといって売却の義務はありません。相談だけの方も多くいらっしゃいます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "相談や査定に費用はかかりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "相談・AI査定は無料です。売却が成約したときに、宅建業法で定められた上限の範囲で仲介手数料をいただきます。それ以外の費用がかかる場合は、事前に必ずご説明します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "しつこい営業電話が来ませんか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "しません。1人運営でノルマもありません。連絡の頻度や方法は、あなたのご希望に合わせます。「検討中なので連絡は控えてほしい」と言っていただければ、その通りにします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "相続登記が終わっていなくても相談できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "できます。登記が終わっていない段階でも、売却までの段取りや必要な手続きの整理から相談いただけます。司法書士など専門家の力が必要な部分は、連携先をご案内します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "家の中の荷物がそのまま残っていますが、売れますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "残置物がある状態でも相談できます。片付けが必要かどうか、現況のまま売る方がよいかは物件と条件によります。まずは状況を聞かせてください。"
+      }
+    }
+  ]
+}
+</script>
+
 <script>if(!/\.vercel\.app$/.test(location.hostname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","x9e7w60u34");}</script>
 <link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
@@ -289,6 +338,58 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 .honest-links a:hover{color:var(--pink)}
 .honest-sep{margin:0 8px;color:var(--border)}
 @media(max-width:640px){.honest{padding:44px 0 6px}.honest-in{flex-direction:column;text-align:center;gap:14px}.honest-owl{width:96px;height:96px}}
+
+/* 2026-12-11 トップ新規改善 */
+.hero-district{margin-top:18px;max-width:430px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:16px}
+.hero-district p{font-size:13.5px;font-weight:700;color:#fff;margin-bottom:10px;line-height:1.6}
+.hero-district p small{display:block;font-weight:500;color:rgba(255,255,255,.72);font-size:12px}
+.hd-row{display:flex;gap:8px}
+.hd-row input{flex:1;min-width:0;font-size:16px;padding:12px 14px;border-radius:10px;border:none;font-family:var(--sans)}
+.hd-row button{flex:none;background:var(--pink);color:#fff;border:none;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;font-family:var(--sans)}
+.hd-suggest{list-style:none;margin-top:8px;background:#fff;border-radius:10px;overflow:hidden}
+.hd-suggest li button{display:block;width:100%;text-align:left;background:none;border:none;padding:11px 14px;font-size:15px;cursor:pointer;font-family:var(--sans);color:var(--text)}
+.hd-suggest li button:hover{background:var(--cream)}
+.hd-suggest li+li{border-top:1px solid var(--border)}
+.hd-result{margin-top:12px;background:#fff;border-radius:10px;padding:14px;color:var(--text)}
+.hd-result .hd-place{font-weight:700;color:var(--navy-d);font-size:15px}
+.hd-result .hd-price{font-size:14px;margin:4px 0 10px}
+.hd-result .hd-price b{font-size:20px;color:var(--pink);font-family:var(--disp)}
+.hd-result .hd-btns{display:flex;gap:8px;flex-wrap:wrap}
+.hd-result .hd-btns a{flex:1;min-width:140px;text-align:center;padding:11px 8px;border-radius:9px;font-weight:700;font-size:14px}
+.hd-go{background:var(--pink);color:#fff}
+.hd-more{background:var(--cream);color:var(--navy-d)}
+.hd-note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+.mini-cta{max-width:1200px;margin:26px auto 0;padding:0 5%;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mini-cta p{font-size:14px;color:var(--muted);margin-right:4px}
+.mini-cta a{padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700}
+.mc-line{background:#06C755;color:#fff}
+.mc-tel{border:1.5px solid var(--navy);color:var(--navy-d)}
+.honest-rep{display:flex;gap:16px;align-items:center;margin-top:20px;background:var(--cream);border-radius:14px;padding:16px}
+.honest-rep img{width:84px;height:112px;object-fit:cover;object-position:top;border-radius:10px;flex:none}
+.honest-rep .rep-name{font-weight:700;color:var(--navy-d);font-size:15px}
+.honest-rep .rep-name small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.honest-rep .rep-word{font-size:14.5px;line-height:1.85;margin-top:6px}
+.types-sec{padding:56px 0 8px;background:var(--white)}
+.types-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px}
+.type-item{border:1.5px solid var(--border);border-radius:12px;padding:16px 18px}
+.type-item b{color:var(--navy-d);font-size:15.5px}
+.type-item span{display:block;font-size:13.5px;color:var(--muted);line-height:1.75;margin-top:4px}
+.flow-sec{padding:56px 0 8px;background:var(--warm)}
+.flow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:24px}
+.flow-card{background:#fff;border-radius:14px;padding:22px}
+.flow-step{display:inline-block;background:var(--pink);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.flow-card h3{color:var(--navy-d);font-size:17px;margin-bottom:8px}
+.flow-card p{font-size:14px;line-height:1.85;color:var(--text)}
+.faq-sec{padding:56px 0 64px;background:var(--warm)}
+.faq-list{max-width:820px;margin:24px auto 0}
+.faq-item{background:#fff;border-radius:12px;margin-bottom:10px;overflow:hidden}
+.faq-item summary{cursor:pointer;padding:17px 20px;font-weight:700;color:var(--navy-d);font-size:15.5px;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::before{content:"Q. ";color:var(--pink)}
+.faq-item p{padding:0 20px 18px 20px;font-size:14.5px;line-height:1.9}
+.faq-item p::before{content:"A. ";font-weight:700;color:var(--pink)}
+.trs-badge{display:inline-block;background:var(--navy-d);color:#fff;border-radius:999px;padding:6px 16px;font-size:13.5px;font-weight:700;margin-bottom:12px}
+.trs-badge b{color:#FFD166;font-family:var(--disp);font-size:17px}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
@@ -460,25 +561,36 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
           <span class="hcta-arr" aria-hidden="true">→</span>
         </a>
       </div>
-      <div class="hero-lookup">
-        <p>まず、地区の相場だけ見る（個人情報は不要です）</p>
-        <div class="hero-lookup-row">
-          <select id="heroCitySel" aria-label="相場を見たい市を選ぶ">
-            <option value="kawanishi">川西市</option>
-            <option value="inagawa">猪名川町</option>
-            <option value="takarazuka">宝塚市</option>
-            <option value="itami">伊丹市</option>
-            <option value="amagasaki">尼崎市</option>
-            <option value="nishinomiya">西宮市</option>
-            <option value="neyagawa">寝屋川市</option>
-            <option value="kobe">神戸市</option>
-            <option value="osaka">大阪市</option>
-            <option value="kyoto">京都市</option>
-          </select>
-          <button type="button" id="heroCityBtn">相場を見る</button>
-        </div>
+      <div class="hero-district">
+        <p>地区名を入れるだけ。あなたの地区の相場が分かります。<small>個人情報は不要です。例：清和台東、南花屋敷、火打</small></p>
+        <form class="hd-row" id="hdForm">
+          <input type="text" id="hdInput" placeholder="地区名（例：清和台東）" aria-label="相場を見たい地区名" autocomplete="off">
+          <button type="submit" data-track="hero-district-search">相場を見る</button>
+        </form>
+        <ul class="hd-suggest" id="hdSuggest" hidden></ul>
+        <div class="hd-result" id="hdResult" hidden></div>
       </div>
-      <script>document.getElementById('heroCityBtn').addEventListener('click',function(){location.href='/area/'+document.getElementById('heroCitySel').value+'/';});</script>
+      <script>
+      (function(){
+        var input=document.getElementById('hdInput'),sug=document.getElementById('hdSuggest'),res=document.getElementById('hdResult'),data=null,loading=false;
+        function load(){if(data||loading)return;loading=true;fetch('/assets/data/district-stats.json').then(function(r){return r.json()}).then(function(j){data=j;loading=false;render(input.value.trim())}).catch(function(){loading=false})}
+        input.addEventListener('focus',load);
+        function matches(q){var out=[];if(!data||!q)return out;Object.keys(data.cities).forEach(function(slug){var c=data.cities[slug];c.districts.forEach(function(d){if(d.name.indexOf(q)>-1)out.push({slug:slug,city:c.city,d:d})})});out.sort(function(a,b){return (a.d.name===q?0:1)-(b.d.name===q?0:1)||b.d.n-a.d.n});return out.slice(0,6)}
+        function show(m){sug.hidden=true;res.hidden=false;
+          res.innerHTML='<p class="hd-place">'+m.city+' '+m.d.name+'</p>'
+          +'<p class="hd-price">取引価格の中央値 <b>'+Math.round(m.d.tsubo/10000)+'万円</b>／坪（取引'+m.d.n+'件）</p>'
+          +'<div class="hd-btns"><a class="hd-go" data-track="hero-district-to-form" href="/form/?refill=1&city='+encodeURIComponent(m.city)+'&addr='+encodeURIComponent(m.d.name)+'">この地区で無料AI査定</a>'
+          +'<a class="hd-more" data-track="hero-district-to-area" href="/area/'+m.slug+'/#calc">'+m.city+'の地区相場を見る</a></div>'
+          +'<p class="hd-note">国土交通省「不動産情報ライブラリ」の実取引データ（'+data.updated+'時点）の中央値です。物件ごとの価格は条件で変わります。</p>'}
+        function render(q){var ms=matches(q);if(!q||!ms.length){sug.hidden=true;return}
+          sug.innerHTML=ms.map(function(m,i){return '<li><button type="button" data-i="'+i+'">'+m.city+' '+m.d.name+'</button></li>'}).join('');
+          sug.hidden=false;
+          Array.prototype.forEach.call(sug.querySelectorAll('button'),function(b){b.addEventListener('click',function(){input.value=ms[+b.dataset.i].d.name;show(ms[+b.dataset.i])})})}
+        input.addEventListener('input',function(){load();render(input.value.trim())});
+        document.getElementById('hdForm').addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();if(!q)return;load();
+          var ms=matches(q);if(ms.length){show(ms[0])}else{res.hidden=false;res.innerHTML='<p class="hd-place">「'+q.replace(/[<>&"]/g,'')+'」の地区データが見つかりませんでした</p><p class="hd-price">対応10市・町の地区一覧から探せます。</p><div class="hd-btns"><a class="hd-more" href="/area/">対応エリア・地区別相場を見る</a><a class="hd-go" href="/form/">無料AI査定へ</a></div>'}});
+      })();
+      </script>
     </div>
   </div>
 </section>
@@ -497,6 +609,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
       <a href="/tools/tax-check/" class="worry-item rv" data-d="2"><span class="worry-check">✓</span><span><b>固定資産税の通知が来て焦っている</b><span>最大6倍になる条件を、5つの質問で簡易チェック。</span></span></a>
     </div>
   </div>
+<div class="mini-cta rv"><p>気になることがあれば、相談だけでもどうぞ。</p><a class="mc-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="worry-cta-line">LINEで相談</a><a class="mc-tel" href="tel:0727028043" data-track="worry-cta-tel">電話 072-702-8043</a></div>
 </section>
 
 <section class="honest" aria-label="他社との違い">
@@ -505,6 +618,13 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
     <div class="honest-tx">
       <h2 class="honest-h">他社との違いは？ <span>正直に言います</span></h2>
       <p class="honest-p">知識はAI、成約数は大手、経験は老舗に敵いません。役所や業者に恥をかいたこともあります。でも『分からない』をそのままにしません。1人運営でノルマなし。相談だけの人も多いです。売らなくても大丈夫——まず、あなたの相談相手にさせてください。</p>
+      <div class="honest-rep">
+        <img src="/assets/img/koji-face.jpg" alt="代表・宅地建物取引士 瀧幸治" width="311" height="509" loading="lazy">
+        <div>
+          <p class="rep-name">代表・宅地建物取引士　瀧幸治<small>相談から成約まで、担当は最初から最後まで私ひとりです</small></p>
+          <p class="rep-word">「売るかどうかは、価格と条件を見てから決めてください。分からないことは、一緒に考えていきましょう」</p>
+        </div>
+      </div>
       <p class="honest-links"><a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="honest-line">LINEで相談する</a><span class="honest-sep">／</span><a href="/form/" data-track="honest-form">無料AI査定はこちら</a></p>
     </div>
   </div>
@@ -524,7 +644,8 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
   <div class="trs-in">
     <div class="trs-stats">
       <p class="trs-eyebrow">成約実績</p>
-      <p class="trs-nums"><span><b>18</b>件の成約実績</span><span><b>6</b>件は訳あり・売りにくい条件</span></p>
+      <p class="trs-badge">売りにくい物件の成約 <b>18</b>件</p>
+      <p class="trs-nums"><span><b>6</b>件は訳あり・売りにくい条件でした</span></p>
       <a class="trs-more" href="/results/">成約実績を見る →</a>
       <a class="trs-more" href="/lp/urenai/">売れないと言われた家の相談 →</a>
       <a class="trs-more" href="/lp/norikae/">販売中なのに売れない家の原因診断 →</a>
@@ -542,6 +663,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
   </div>
 </section>
 <!--/CMS:TOPRESULTS-->
+<div class="mini-cta rv"><p>似た条件の物件でも、まずは価格の確認から。</p><a class="mc-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="results-cta-line">LINEで相談</a><a class="mc-tel" href="tel:0727028043" data-track="results-cta-tel">電話 072-702-8043</a></div>
 <div class="strip" data-section="strip">
   <div class="wrap">
     <div class="strip-inner">
@@ -589,6 +711,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
       </div>
     </div>
         <p class="revamp-note" style="margin-top:14px">出典：国土交通省「不動産情報ライブラリ」不動産取引価格情報を集計（2026年11月30日時点）。</p>
+<div class="mini-cta rv"><p>あなたの地区の価格、もっと詳しく知りたい方は。</p><a class="mc-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="data-cta-line">LINEで相談</a><a class="mc-tel" href="tel:0727028043" data-track="data-cta-tel">電話 072-702-8043</a></div>
   </div>
 </section>
 
@@ -622,11 +745,56 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
       </article>
     </div>
   </div>
+<div class="mini-cta rv"><p>気になることがあれば、相談だけでもどうぞ。</p><a class="mc-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="svc-cta-line">LINEで相談</a><a class="mc-tel" href="tel:0727028043" data-track="svc-cta-tel">電話 072-702-8043</a></div>
+</section>
+
+
+<section class="types-sec" data-section="property-types">
+  <div class="wrap">
+    <p class="lead rv" style="color:var(--pink);font-weight:700;margin:0">対応できる物件</p>
+    <h2 class="h2 rv">こんな物件、<span style="color:var(--pink)">相談できます。</span></h2>
+    <div class="types-grid">
+      <div class="type-item rv"><b>再建築不可・接道条件が悪い</b><span>建て替えができない土地・家も、条件を整理して売り方を考えます。</span></div>
+      <div class="type-item rv" data-d="1"><b>残置物がそのまま</b><span>家の中の荷物が残っていても大丈夫。整理・処分の進め方から相談できます。</span></div>
+      <div class="type-item rv" data-d="2"><b>相続登記が終わっていない</b><span>登記が未了のまま相談OK。売却と並行して進める段取りを一緒に考えます。</span></div>
+      <div class="type-item rv"><b>共有名義・相続人が複数</b><span>共有者との調整が必要な物件も、進め方の整理からお手伝いします。</span></div>
+      <div class="type-item rv" data-d="1"><b>遠方で管理できない空き家</b><span>現地に行けない方も、相場確認と進め方の相談から始められます。</span></div>
+      <div class="type-item rv" data-d="2"><b>他社で断られた・売れ残っている</b><span>売りにくいと言われた物件、販売中で動きがない物件の原因確認もできます。</span></div>
+    </div>
+    <div class="mini-cta rv"><p>当てはまるものがあれば、相談だけでもどうぞ。</p><a class="mc-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="types-cta-line">LINEで相談</a><a class="mc-tel" href="tel:0727028043" data-track="types-cta-tel">電話 072-702-8043</a></div>
+  </div>
 </section>
 
 <section class="area-sec" id="areas" data-section="areas">
   <div class="wrap">
     <p class="rv" style="font-size:15.5px;line-height:1.9;color:var(--muted);margin:0">対応エリアは<strong style="color:var(--navy-d)">川西市を中心に兵庫・大阪・京都の10市・町</strong>。それ以外の地域の物件もお気軽にご相談ください。<a href="/area/" data-track="top-area-all" style="color:var(--pink);font-weight:700;white-space:nowrap">対応エリア一覧・地区別相場を見る →</a></p>
+  </div>
+</section>
+
+
+<section class="flow-sec" data-section="flow">
+  <div class="wrap">
+    <p class="lead rv" style="color:var(--pink);font-weight:700;margin:0">相談の流れ</p>
+    <h2 class="h2 rv">連絡したら、<span style="color:var(--pink)">こう進みます。</span></h2>
+    <div class="flow-grid">
+      <div class="flow-card rv"><span class="flow-step">STEP 1</span><h3>話を聞く</h3><p>LINE・電話・フォーム、どれでも大丈夫です。物件の状況と、困っていることを聞かせてください。売るかどうかは決めていなくて構いません。</p></div>
+      <div class="flow-card rv" data-d="1"><span class="flow-step">STEP 2</span><h3>価格を知る</h3><p>実取引データをもとに相場と査定額をお伝えします。根拠も一緒にお見せしますので、納得できない数字は遠慮なく聞いてください。</p></div>
+      <div class="flow-card rv" data-d="2"><span class="flow-step">STEP 3</span><h3>決めるのは、その後</h3><p>価格と条件を見てから、売る・売らない・時期を決めてください。他社と比較していただいても構いません。急かすことはしません。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-sec" data-section="faq">
+  <div class="wrap">
+    <p class="lead rv" style="color:var(--pink);font-weight:700;margin:0;text-align:center">よくある質問</p>
+    <h2 class="h2 rv" style="text-align:center">相談の前に、<span style="color:var(--pink)">気になること。</span></h2>
+    <div class="faq-list">
+      <details class="faq-item rv"><summary>査定だけでもいいですか？売るか決めていません。</summary><p>もちろん大歓迎です。価格を知ってから、売るかどうかを決めてください。査定を受けたからといって売却の義務はありません。相談だけの方も多くいらっしゃいます。</p></details>
+      <details class="faq-item rv"><summary>相談や査定に費用はかかりますか？</summary><p>相談・AI査定は無料です。売却が成約したときに、宅建業法で定められた上限の範囲で仲介手数料をいただきます。それ以外の費用がかかる場合は、事前に必ずご説明します。</p></details>
+      <details class="faq-item rv"><summary>しつこい営業電話が来ませんか？</summary><p>しません。1人運営でノルマもありません。連絡の頻度や方法は、あなたのご希望に合わせます。「検討中なので連絡は控えてほしい」と言っていただければ、その通りにします。</p></details>
+      <details class="faq-item rv"><summary>相続登記が終わっていなくても相談できますか？</summary><p>できます。登記が終わっていない段階でも、売却までの段取りや必要な手続きの整理から相談いただけます。司法書士など専門家の力が必要な部分は、連携先をご案内します。</p></details>
+      <details class="faq-item rv"><summary>家の中の荷物がそのまま残っていますが、売れますか？</summary><p>残置物がある状態でも相談できます。片付けが必要かどうか、現況のまま売る方がよいかは物件と条件によります。まずは状況を聞かせてください。</p></details>
+    </div>
   </div>
 </section>
 
