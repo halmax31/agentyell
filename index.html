@@ -296,6 +296,20 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 .trs-voice-text{font-size:14.5px;line-height:1.9;color:var(--text)}
 .trs-voice-who{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:8px;text-align:right}
 @media(max-width:980px){.trs-in{grid-template-columns:1fr}}
+
+/* 他社との違い（正直セクション・ヒーロー直下） */
+.honest{background:var(--white);padding:56px 0 10px}
+.honest-in{max-width:1200px;margin:0 auto;padding:0 5%;display:flex;gap:28px;align-items:center;justify-content:center}
+.honest-owl{width:118px;height:118px;flex-shrink:0}
+.honest-tx{max-width:680px}
+.honest-h{font-family:var(--serif);font-size:clamp(21px,2.4vw,28px);font-weight:700;color:var(--navy-d);line-height:1.5;margin-bottom:12px}
+.honest-h span{color:var(--pink)}
+.honest-p{font-size:15.5px;line-height:2;color:var(--text)}
+.honest-links{margin-top:14px;font-size:14px;color:var(--muted)}
+.honest-links a{font-weight:700;color:var(--navy)}
+.honest-links a:hover{color:var(--pink)}
+.honest-sep{margin:0 8px;color:var(--border)}
+@media(max-width:640px){.honest{padding:44px 0 6px}.honest-in{flex-direction:column;text-align:center;gap:14px}.honest-owl{width:96px;height:96px}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
@@ -486,6 +500,17 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
         </div>
       </div>
       <script>document.getElementById('heroCityBtn').addEventListener('click',function(){location.href='/area/'+document.getElementById('heroCitySel').value+'/';});</script>
+    </div>
+  </div>
+</section>
+
+<section class="honest" aria-label="他社との違い">
+  <div class="honest-in rv">
+    <img class="honest-owl" src="/assets/img/ailekun.webp" alt="エージェントエールのマスコット エールくん" width="264" height="264" loading="lazy">
+    <div class="honest-tx">
+      <h2 class="honest-h">他社との違いは？ <span>正直に言います</span></h2>
+      <p class="honest-p">知識はAI、成約数は大手、経験は老舗に敵いません。役所や業者に恥をかいたこともあります。でも『分からない』をそのままにしません。1人運営でノルマなし。相談だけの人も多いです。売らなくても大丈夫——まず、あなたの相談相手にさせてください。</p>
+      <p class="honest-links"><a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="honest-line">LINEで相談する</a><span class="honest-sep">／</span><a href="/form/" data-track="honest-form">無料AI査定はこちら</a></p>
     </div>
   </div>
 </section>
