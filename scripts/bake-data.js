@@ -317,7 +317,7 @@ function buildPage(root, data, results) {
   const { html: main, totalDistricts, totalN, cityCount } = buildMain(data, results);
   const updatedJ = ymdJ(data.updated);
   const title = '地区別 坪単価・相場データ 全' + fmt(totalDistricts) + '地区｜川西市・北摂・阪神間・大阪・京都｜' + ORG;
-  const desc = '川西市・猪名川町・宝塚市・伊丹市・尼崎市・神戸市・大阪市・西宮市・寝屋川市・京都市の地区別 坪単価・相場データ。' +
+  const desc = '川西市・猪名川町・宝塚市・伊丹市・尼崎市・神戸市・大阪市・西宮市・寝屋川市・京都市・池田市の地区別 坪単価・相場データ。' +
     (data.source || '') + 'をもとに、全' + fmt(totalDistricts) + '地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開しています（' + updatedJ + '時点）。';
   const url = SITE + '/data/';
   const ld = [

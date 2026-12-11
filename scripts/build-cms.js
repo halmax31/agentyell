@@ -485,7 +485,7 @@ const AREA_FALLBACK = [ // API の areas が取れないとき用(実在チェ�
   { slug: 'takarazuka', city: '宝塚市' }, { slug: 'itami', city: '伊丹市' },
   { slug: 'amagasaki', city: '尼崎市' }, { slug: 'kobe', city: '神戸市' },
   { slug: 'osaka', city: '大阪市' }, { slug: 'nishinomiya', city: '西宮市' },
-  { slug: 'neyagawa', city: '寝屋川市' }, { slug: 'kyoto', city: '京都市' },
+  { slug: 'neyagawa', city: '寝屋川市' }, { slug: 'kyoto', city: '京都市' }, { slug: 'ikeda', city: '池田市' },
 ];
 const AREA_CORE_SLUGS = ['kawanishi', 'itami', 'takarazuka', 'inagawa']; // 言及が弱い一般記事の補完先
 const HOKUSETSU_SLUGS = ['kawanishi', 'inagawa', 'takarazuka', 'itami']; // 「北摂/阪神北」言及時の加点先

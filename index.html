@@ -30,7 +30,7 @@
       "url":"https://agentyell.jp/",
       "logo":"https://agentyell.jp/assets/img/logo.png",
       "image":"https://agentyell.jp/assets/og.png",
-      "areaServed":["川西市","猪名川町","宝塚市","伊丹市","尼崎市","西宮市","寝屋川市","神戸市","大阪市","京都市"],
+      "areaServed":["川西市","猪名川町","宝塚市","伊丹市","尼崎市","西宮市","寝屋川市","神戸市","大阪市","京都市","池田市"],
       "telephone":"+81-72-702-8043",
       "faxNumber":"+81-72-702-8726",
       "email":"hello@agentyell.jp",
@@ -447,9 +447,9 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
       <div class="mm-group" data-mm="market">
         <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">相場を知る<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="mm-panel mm-panel-wide">
-          <a class="mm-item" href="/area/#ranking"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-5.5M11 20.5V7M16 20.5v-8.5"/></svg></span><span class="mm-tx"><span class="mm-ti">坪単価ランキング</span><span class="mm-de">10エリア・地区別の最新相場ランキング</span></span></a>
+          <a class="mm-item" href="/area/#ranking"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-5.5M11 20.5V7M16 20.5v-8.5"/></svg></span><span class="mm-tx"><span class="mm-ti">坪単価ランキング</span><span class="mm-de">11エリア・地区別の最新相場ランキング</span></span></a>
           <div class="mm-sec">エリア別の相場を見る</div>
-          <div class="mm-cities"><a href="/area/kawanishi/">川西市</a><a href="/area/inagawa/">猪名川町</a><a href="/area/takarazuka/">宝塚市</a><a href="/area/itami/">伊丹市</a><a href="/area/amagasaki/">尼崎市</a><a href="/area/kobe/">神戸市</a><a href="/area/osaka/">大阪市</a><a href="/area/nishinomiya/">西宮市</a><a href="/area/neyagawa/">寝屋川市</a><a href="/area/kyoto/">京都市</a></div>
+          <div class="mm-cities"><a href="/area/kawanishi/">川西市</a><a href="/area/inagawa/">猪名川町</a><a href="/area/takarazuka/">宝塚市</a><a href="/area/itami/">伊丹市</a><a href="/area/amagasaki/">尼崎市</a><a href="/area/kobe/">神戸市</a><a href="/area/osaka/">大阪市</a><a href="/area/nishinomiya/">西宮市</a><a href="/area/neyagawa/">寝屋川市</a><a href="/area/kyoto/">京都市</a><a href="/area/ikeda/">池田市</a></div>
           <a class="mm-more" href="/area/">対応エリア一覧を見る →</a>
         </div>
       </div>
@@ -596,7 +596,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
           Array.prototype.forEach.call(sug.querySelectorAll('button'),function(b){b.addEventListener('click',function(){trackSearch('hit','suggest');input.value=ms[+b.dataset.i].d.name;show(ms[+b.dataset.i])})})}
         input.addEventListener('input',function(){load();render(input.value.trim())});
         document.getElementById('hdForm').addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();if(!q)return;load();
-          var ms=matches(q);if(ms.length){trackSearch('hit','submit');show(ms[0])}else{trackSearch('miss','submit');res.hidden=false;res.innerHTML='<p class="hd-place">「'+q.replace(/[<>&"]/g,'')+'」の地区データが見つかりませんでした</p><p class="hd-price">対応10市・町の地区一覧から探せます。</p><div class="hd-btns"><a class="hd-more" href="/area/">対応エリア・地区別相場を見る</a><a class="hd-go" href="/form/">無料AI査定へ</a></div>'}});
+          var ms=matches(q);if(ms.length){trackSearch('hit','submit');show(ms[0])}else{trackSearch('miss','submit');res.hidden=false;res.innerHTML='<p class="hd-place">「'+q.replace(/[<>&"]/g,'')+'」の地区データが見つかりませんでした</p><p class="hd-price">対応11市・町の地区一覧から探せます。</p><div class="hd-btns"><a class="hd-more" href="/area/">対応エリア・地区別相場を見る</a><a class="hd-go" href="/form/">無料AI査定へ</a></div>'}});
       })();
       </script>
     </div>
@@ -699,7 +699,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
   <div class="wrap">
     <p class="lead rv" style="color:var(--pink);font-weight:700;margin:0">地区別の相場データ</p>
     <h2 class="h2 rv">あなたの地区の価格、<br><span style="color:var(--pink)">データで分かります。</span></h2>
-    <p class="rv" style="font-size:15.5px;line-height:1.9;max-width:760px">国土交通省の実取引データを集計し、対応エリア10市・2,115地区の相場（中央値・坪単価・取引件数）を公開しています。「川西市 清和台東」のような地区単位で確認でき、そのまま簡易計算や無料査定にも進めます。大手ポータルにはない細かさで、地域の相場をお伝えします。</p>
+    <p class="rv" style="font-size:15.5px;line-height:1.9;max-width:760px">国土交通省の実取引データを集計し、対応エリア11市・町・2,144地区の相場（中央値・坪単価・取引件数）を公開しています。「川西市 清和台東」のような地区単位で確認でき、そのまま簡易計算や無料査定にも進めます。大手ポータルにはない細かさで、地域の相場をお伝えします。</p>
     <div class="rv" style="display:flex;gap:30px;flex-wrap:wrap;margin:22px 0 6px">
       <div><span style="font-size:27px;font-weight:900;color:var(--navy-d);font-family:var(--disp)" data-countup="2115">0</span><span style="font-weight:700"> 地区分のデータ</span></div>
       <div><span style="font-size:27px;font-weight:900;color:var(--navy-d);font-family:var(--disp)" data-countup="17808">0</span><span style="font-weight:700"> 件の取引事例</span></div>
@@ -712,7 +712,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 <div class="geo-area" data-geo-area>
       <div class="geo-card">
         <p class="geo-title">現在地から地区相場を見る</p>
-        <p class="geo-desc">いま居る場所の地区相場を、その場で表示します。対応10エリア内なら地区単位の相場がすぐ出ます。</p>
+        <p class="geo-desc">いま居る場所の地区相場を、その場で表示します。対応11エリア内なら地区単位の相場がすぐ出ます。</p>
         <button type="button" class="geo-btn" data-geo-btn>現在地の相場を見る</button>
         <p class="geo-note">位置情報は地区名への変換（国土地理院のAPI）にのみ使い、保存はしません。許可しない場合は、このページの一覧・検索から選べます。</p>
         <div class="geo-result" data-geo-result hidden></div>
@@ -775,7 +775,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 
 <section class="area-sec" id="areas" data-section="areas">
   <div class="wrap">
-    <p class="rv" style="font-size:15.5px;line-height:1.9;color:var(--muted);margin:0">対応エリアは<strong style="color:var(--navy-d)">川西市を中心に兵庫・大阪・京都の10市・町</strong>。それ以外の地域の物件もお気軽にご相談ください。<a href="/area/" data-track="top-area-all" style="color:var(--pink);font-weight:700;white-space:nowrap">対応エリア一覧・地区別相場を見る →</a></p>
+    <p class="rv" style="font-size:15.5px;line-height:1.9;color:var(--muted);margin:0">対応エリアは<strong style="color:var(--navy-d)">川西市を中心に兵庫・大阪・京都の11市・町</strong>。それ以外の地域の物件もお気軽にご相談ください。<a href="/area/" data-track="top-area-all" style="color:var(--pink);font-weight:700;white-space:nowrap">対応エリア一覧・地区別相場を見る →</a></p>
   </div>
 </section>
 

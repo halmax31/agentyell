@@ -25,7 +25,7 @@ const JSON_PATH = path.join(ROOT, 'assets/data/district-stats.json');
 const API = process.env.DISTRICT_STATS_API ||
   'https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec?api=districtStats';
 const EXPECTED = ['kawanishi', 'inagawa', 'takarazuka', 'itami', 'amagasaki',
-  'kobe', 'osaka', 'nishinomiya', 'neyagawa', 'kyoto'];
+  'kobe', 'osaka', 'nishinomiya', 'neyagawa', 'kyoto', 'ikeda'];
 
 const totals = (cities) => Object.fromEntries(Object.entries(cities).map(
   ([k, v]) => [k, { districts: v.districts.length, n: v.districts.reduce((s, d) => s + d.n, 0) }]));

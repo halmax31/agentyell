@@ -16,19 +16,22 @@ const CONSULTS = {
   osaka: '長屋・文化住宅、借地権など権利関係の整理が必要な物件や、相続したマンションの相談が多くあります。',
   nishinomiya: '西宮七園など山手住宅地の相続物件や、人気エリアの戸建て・マンション売却の相談が中心です。',
   neyagawa: '昭和40年代に開発された住宅地の相続・空き家、駅から離れた戸建ての売却相談が多く寄せられます。',
-  kyoto: '京町家・長屋・借地権付きなど、権利関係や景観規制の確認が必要な物件の相談が中心です。'
+  kyoto: '京町家・長屋・借地権付きなど、権利関係や景観規制の確認が必要な物件の相談が中心です。',
+  ikeda: '相続した実家・空き家の売却や、駅から離れた戸建ての売り方のご相談が中心です。'
 };
 
 const CITY_NOTES = {
   // 京都市公式案内(2026-12-12確認): 課税開始は令和12年度予定(令和11年度から1年延期)。売却で回避等の断定は書かない。
   kyoto: '<p style="font-size:14.5px;line-height:1.9;margin:14px 0"><b>京都市の「非居住住宅利活用促進税」について：</b>いわゆる「空き家税」と呼ばれる京都市独自の税で、課税開始は令和12年度（2030年度、令和12年1月1日の利用状況によるもの）から予定されています。当初の令和11年度予定から、システム開発の影響で1年延期されています。対象になるかどうかや税額は物件の利用状況などによって異なるため、詳しくは<a href="https://www.city.kyoto.lg.jp/gyozai/page/0000296672.html" target="_blank" rel="noopener">京都市の公式案内</a>をご確認のうえ、京都市行財政局税務部税制課へお問い合わせください。</p>'
+    + '<p style="font-size:14.5px;line-height:1.9;margin:14px 0"><b>京都市の空家等管理活用支援法人について：</b>京都市は、空家等対策の推進に関する特別措置法に基づく「空家等管理活用支援法人」として、令和6年4月に5団体を指定しています。当社は指定法人ではありません。相談先の確認は<a href="https://www.city.kyoto.lg.jp/tokei/page/0000320669.html" target="_blank" rel="noopener">京都市の公式案内</a>をご覧ください。</p>',
+  ikeda: '<p style="font-size:14.5px;line-height:1.9;margin:14px 0"><b>池田市の空家等管理活用支援法人について：</b>池田市は、空家等対策の推進に関する特別措置法に基づく「空家等管理活用支援法人」として3法人を指定しています（指定期間：令和8年1月13日から令和13年1月12日まで）。空き家の相談から活用（売却・賃貸・解体等）まで伴走支援する体制づくりが目的とされています。当社は指定法人ではありません。詳しくは<a href="https://www.city.ikeda.osaka.jp/soshiki/toshiseibibu/toshiseisaku/akiya/18135.html" target="_blank" rel="noopener">池田市の公式案内</a>をご確認ください。</p>'
 };
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-const CITY_NAMES = ['川西市', '猪名川町', '宝塚市', '伊丹市', '尼崎市', '神戸市', '大阪市', '西宮市', '寝屋川市', '京都市'];
+const CITY_NAMES = ['川西市', '猪名川町', '宝塚市', '伊丹市', '尼崎市', '神戸市', '大阪市', '西宮市', '寝屋川市', '京都市', '池田市'];
 
 // 他市の正式名が混ざると検証（他地名混入チェック）に触れるため、表示時のみ短縮形にする
 function soften(text, ownCity) {
@@ -41,16 +44,17 @@ function soften(text, ownCity) {
 
 // 隣接エリア（「次に見る」導線用。地理的に隣り合う市だけ）
 const ADJACENT = {
-  kawanishi: ['inagawa', 'takarazuka', 'itami'],
+  kawanishi: ['inagawa', 'takarazuka', 'itami', 'ikeda'],
   inagawa: ['kawanishi', 'takarazuka'],
   takarazuka: ['kawanishi', 'inagawa', 'nishinomiya'],
-  itami: ['kawanishi', 'amagasaki', 'osaka'],
+  itami: ['kawanishi', 'amagasaki', 'osaka', 'ikeda'],
   amagasaki: ['itami', 'nishinomiya', 'osaka'],
   nishinomiya: ['amagasaki', 'kobe', 'takarazuka'],
   kobe: ['nishinomiya', 'amagasaki'],
   osaka: ['amagasaki', 'neyagawa', 'itami'],
   neyagawa: ['osaka', 'kyoto'],
-  kyoto: ['osaka', 'neyagawa']
+  kyoto: ['osaka', 'neyagawa'],
+  ikeda: ['kawanishi', 'itami', 'takarazuka']
 };
 
 // 国土交通省データの事例カード（地区名・タグ・価格・面積・築年・構造・幅員・取引時期）

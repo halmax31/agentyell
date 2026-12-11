@@ -24,7 +24,7 @@ const PAGES = [
   'index.html', 'about/index.html', 'akiya/index.html', 'akiya/shien-hojin/index.html', 'area/index.html',
   'area/kawanishi/index.html', 'area/amagasaki/index.html', 'area/inagawa/index.html',
   'area/itami/index.html', 'area/kobe/index.html', 'area/kyoto/index.html',
-  'area/neyagawa/index.html', 'area/nishinomiya/index.html', 'area/osaka/index.html',
+  'area/neyagawa/index.html', 'area/nishinomiya/index.html', 'area/osaka/index.html', 'area/ikeda/index.html',
   'area/takarazuka/index.html', 'buyer/index.html', 'for-agent/index.html',
   'form/index.html', 'privacy/index.html', 'sell/index.html', 'staff/koji/index.html',
   'voice/index.html', 'terms/index.html', 'blog/index.html',
@@ -50,12 +50,12 @@ const PAGES = [
 
 const AREA_PAGES = [
   'kawanishi', 'amagasaki', 'inagawa', 'itami', 'kobe', 'kyoto',
-  'neyagawa', 'nishinomiya', 'osaka', 'takarazuka'
+  'neyagawa', 'nishinomiya', 'osaka', 'takarazuka', 'ikeda'
 ];
 const AREA_NAMES = {
   kawanishi: '川西市', amagasaki: '尼崎市', inagawa: '猪名川町', itami: '伊丹市',
   kobe: '神戸市', kyoto: '京都市', neyagawa: '寝屋川市', nishinomiya: '西宮市',
-  osaka: '大阪市', takarazuka: '宝塚市'
+  osaka: '大阪市', takarazuka: '宝塚市', ikeda: '池田市'
 };
 
 const VALID_TEL = ['0727028043', '09081616489', '07085821364'];
@@ -137,7 +137,7 @@ for (const slug of AREA_PAGES) {
   // legitimately names neighboring cities - strip it for the same reason.
   text = text.replace(/<nav class="town-next"[^>]*>[\s\S]*?<\/nav>/, '');
   text = text.replace(/<div class="info-td">[^<]*(?:隣接|中間)[^<]*<\/div>/, '');
-  // The site-wide mega menu (PC header) lists all 10 area names as navigation
+  // The site-wide mega menu (PC header) lists all 11 area names as navigation
   // on every page - same category as the cross-nav links above, strip it too.
   text = text.replace(/<nav class="mm-nav[^>]*>[\s\S]*?<\/nav>/, '');
   let contaminated = [];
