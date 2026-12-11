@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-11: SEO/AIO改善4件（BERGER）。エリア5市（大阪・伊丹・神戸・宝塚・川西）title数値型・地区相場の読み方セクション・FAQ6問・内部リンク追加、「格安」タグ全エリア除去＋bake-town恒久除外、京都/寝屋川JSON-LD府県是正。/akiya/ title地名先頭化。旧detailNNNN記事23件を内容一致コラムへ308（従来は形式不一致で404、AI概要引用14件含む）。コラム末尾エリア導線をbuild-cms自動追加。verify 218/218、Gemini法務チェック問題なし（Claude確認は未実施）。残: 相続土地国庫帰属・住所変更登記義務化コラム新規化で転送先差し替え、/akiya/カニバリ監視。
+
 - 2026-12-11: Ahrefs Site Audit指摘修正（BERGER）。メタディスクリプション120字未満51件→全index対象ページ120字以上に（静的ページ書き換え＋build-cms DESC_FIX全12記事＋一覧リード文＋bake-data市別desc＋build-lp。エリアページの「○○市本拠地」表記は事実と異なるため川西市拠点＋市別地区数に是正）。ブログ本文のwww/contactリダイレクト先リンク10件→build-cmsで正規URLへ統一。OG URL不一致1件（/tools/tax-check/が/privacy/を指していた）修正。構造化データ: schema.orgに無いPrefecture型→AdministrativeArea、containedIn→containedInPlace、hasCredential文字列→オブジェクト、Person areaServed→workLocation、availableLanguage→contactPoint、空ItemList削除、Offer businessFunction削除、Article image欠落補完、Dataset isBasedOnオブジェクト化。内部リンク補強: シリーズ前後ナビ、地区ページ相互リンク、/results/から販売中物件リンク。IndexNow実装（ルートにキーファイル、scripts/indexnow.jsでサイトマップ全URL送信）。verify-site 218/218。残: シート側の説明文・本文リンクの直接修正（生成側で吸収中）、Ahrefs再クロールで確認。
 
 - 2026-12-11: GSC穴埋め（BERGER）。現行サイトマップは実は77URL（index→main55+districts22）・/blog/ noindexは12/4解除済み・/results/は内部リンク/サイトマップ済みで、GSC表示（22ページ・未発見・noindex）は旧クロール時点の情報。実穴を修正: main/districts間の地区詳細12件重複を解消、/sitemap/ をサイトマップ追加、静的URLとindexのlastmodを2026-12-11に更新、旧URLリダイレクト16件追加（bknsitemap.xml→sitemap.xml、/blog/detail/*・/column/*→/blog/、/bkn/*・/selling/*→/sell/等）。verify-site 218/218。残: GSCでサイトマップ再送信＋/blog/・/results/のインデックス登録リクエスト、旧bknsitemap.xmlの送信削除（ブラウザ作業）。404の個別URL一覧が取れれば追加対応。

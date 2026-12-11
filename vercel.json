@@ -595,6 +595,512 @@
       "permanent": true
     },
     {
+      "source": "/blog/detail4059",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4059/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4062",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4062/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4068",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4068/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4073",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4073/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4075",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kanri-choice/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4075/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kanri-choice/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4078",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4078/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4081",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4081/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4090",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kanri-fuzen/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4090/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kanri-fuzen/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4144",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/soudan/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4144/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/soudan/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4151",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4151/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4152",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4152/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4187",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4187/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4192",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kaitori-chukai-2/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4192/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kaitori-chukai-2/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4205",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4205/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4281",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kanri-fuzen/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4281/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kanri-fuzen/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4282",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4282/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4285",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4285/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4289",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4289/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4292",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4292/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4308",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/sozoku-tokurei/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4308/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/sozoku-tokurei/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4309",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kanri-souba/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4309/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/kanri-souba/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4314",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/soudan/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4314/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/c/soudan/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4438",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/sozoku-tokurei/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4438/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agentyell.jp"
+        }
+      ],
+      "destination": "https://agentyell.jp/blog/sozoku-tokurei/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -816,18 +1322,248 @@
       "permanent": true
     },
     {
+      "source": "/blog/detail4059",
+      "destination": "/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4059/",
+      "destination": "/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4062",
+      "destination": "/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4062/",
+      "destination": "/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4068",
+      "destination": "/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4068/",
+      "destination": "/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4073",
+      "destination": "/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4073/",
+      "destination": "/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4075",
+      "destination": "/blog/kanri-choice/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4075/",
+      "destination": "/blog/kanri-choice/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4078",
+      "destination": "/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4078/",
+      "destination": "/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4081",
+      "destination": "/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4081/",
+      "destination": "/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4090",
+      "destination": "/blog/kanri-fuzen/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4090/",
+      "destination": "/blog/kanri-fuzen/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4144",
+      "destination": "/blog/c/soudan/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4144/",
+      "destination": "/blog/c/soudan/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4151",
+      "destination": "/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4151/",
+      "destination": "/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4152",
+      "destination": "/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4152/",
+      "destination": "/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4187",
+      "destination": "/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4187/",
+      "destination": "/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4192",
+      "destination": "/blog/kaitori-chukai-2/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4192/",
+      "destination": "/blog/kaitori-chukai-2/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4205",
+      "destination": "/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4205/",
+      "destination": "/blog/c/tax/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4281",
+      "destination": "/blog/kanri-fuzen/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4281/",
+      "destination": "/blog/kanri-fuzen/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4282",
+      "destination": "/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4282/",
+      "destination": "/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4285",
+      "destination": "/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4285/",
+      "destination": "/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4289",
+      "destination": "/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4289/",
+      "destination": "/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4292",
+      "destination": "/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4292/",
+      "destination": "/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4308",
+      "destination": "/blog/sozoku-tokurei/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4308/",
+      "destination": "/blog/sozoku-tokurei/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4309",
+      "destination": "/blog/kanri-souba/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4309/",
+      "destination": "/blog/kanri-souba/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4314",
+      "destination": "/blog/c/soudan/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4314/",
+      "destination": "/blog/c/soudan/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4438",
+      "destination": "/blog/sozoku-tokurei/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/detail4438/",
+      "destination": "/blog/sozoku-tokurei/",
+      "permanent": true
+    },
+    {
       "source": "/blog/detail",
-      "destination": "/blog/",
+      "destination": "/blog/c/akiya/",
       "permanent": true
     },
     {
       "source": "/blog/detail/",
-      "destination": "/blog/",
+      "destination": "/blog/c/akiya/",
       "permanent": true
     },
     {
       "source": "/blog/detail/:path*",
-      "destination": "/blog/",
+      "destination": "/blog/c/akiya/",
       "permanent": true
     },
     {

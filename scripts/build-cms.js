@@ -473,6 +473,84 @@ function seriesNavHtml(p, posts) {
   return `<nav aria-label="シリーズの前後の記事"><h2 class="cms-h2">シリーズの記事</h2><div class="cms-chips">${prev}${next}</div></nav>`;
 }
 
+// ---------- コラム → エリアページ導線(SEO 2026-12-11) ----------
+// 記事末尾に、記事のエリア判定(areaCity/タグ/タイトル/概要/本文中の地名言及)に応じた
+// /area/<slug>/ への文脈リンクを自動追加する。フッターの地名だけのリンクと違い、
+// 「○○市の不動産売却・空き家査定と相場」という説明的なアンカーで張るのが狙い。
+// 一般記事(対応エリア全体向け)を川西市固有に見せないため(AREA_SPECIFIC_POSTS の方針)、
+// 言及の弱い記事は「お住まいのエリアで確認する」形で阪神北の中心エリアを並べる。
+// リンク先は実在するエリアページだけに絞る(エリア廃止時のリンク切れ防止)。
+const AREA_FALLBACK = [ // API の areas が取れないとき用(実在チェックで絞るので古くなっても安全)
+  { slug: 'kawanishi', city: '川西市' }, { slug: 'inagawa', city: '猪名川町' },
+  { slug: 'takarazuka', city: '宝塚市' }, { slug: 'itami', city: '伊丹市' },
+  { slug: 'amagasaki', city: '尼崎市' }, { slug: 'kobe', city: '神戸市' },
+  { slug: 'osaka', city: '大阪市' }, { slug: 'nishinomiya', city: '西宮市' },
+  { slug: 'neyagawa', city: '寝屋川市' }, { slug: 'kyoto', city: '京都市' },
+];
+const AREA_CORE_SLUGS = ['kawanishi', 'itami', 'takarazuka', 'inagawa']; // 言及が弱い一般記事の補完先
+const HOKUSETSU_SLUGS = ['kawanishi', 'inagawa', 'takarazuka', 'itami']; // 「北摂/阪神北」言及時の加点先
+
+function areaPool(areas) {
+  const src = (areas && areas.length) ? areas : AREA_FALLBACK;
+  const seen = new Set();
+  return src.filter((a) => {
+    if (!a || !a.slug || !a.city || !/^[A-Za-z0-9-]+$/.test(a.slug) || seen.has(a.slug)) return false;
+    seen.add(a.slug);
+    return fs.existsSync(path.join(ROOT, 'area', a.slug, 'index.html'));
+  });
+}
+
+// 記事に合うエリアを最大4件、関連の強い順に返す
+function postAreaPicks(p, areas) {
+  const pool = areaPool(areas);
+  if (!pool.length) return [];
+  const title = String(p.title || '');
+  const summary = String(p.summary || '') + ' ' + String(p.seoDescription || '');
+  const tags = (p.tags || []).map(String);
+  const bodyText = String(p.bodyHtml || '').replace(/<[^>]+>/g, ' ');
+  const count = (hay, needle) => (needle ? hay.split(needle).length - 1 : 0);
+  const hokusetsu = /北摂|阪神北/.test(title + ' ' + tags.join(' ') + ' ' + bodyText);
+  const orderOf = (slug) => { const i = AREA_FALLBACK.findIndex((a) => a.slug === slug); return i < 0 ? 99 : i; };
+  const scored = pool.map((a) => {
+    const stem = a.city.replace(/[市町]$/, '');
+    // 「東大阪市」の言及を大阪市と誤認しないよう、大阪市判定では先に取り除く
+    const scrub = (t) => (a.city === '大阪市' ? t.replace(/東大阪/g, '') : t);
+    let s = 0;
+    if (p.areaCity && p.areaCity === a.city) s += 100;
+    if (tags.some((t) => scrub(t).includes(a.city) || scrub(t).includes(stem))) s += 50;
+    if (scrub(title).includes(a.city)) s += 40;
+    else if (stem && scrub(title).includes(stem)) s += 25;
+    if (scrub(summary).includes(a.city)) s += 15;
+    else if (stem && scrub(summary).includes(stem)) s += 8;
+    s += Math.min(count(scrub(bodyText), a.city), 10) * 2;
+    // 北摂加点は補完の優先付け程度に留める(本文で実際に言及された市を押しのけない)
+    if (hokusetsu && HOKUSETSU_SLUGS.includes(a.slug)) s += 3;
+    return { a, s };
+  }).sort((x, y) => y.s - x.s || orderOf(x.a.slug) - orderOf(y.a.slug));
+  const picks = scored.filter((x) => x.s >= 6).slice(0, 4).map((x) => x.a);
+  for (const slug of AREA_CORE_SLUGS) {
+    if (picks.length >= 4) break;
+    const a = pool.find((x) => x.slug === slug);
+    if (a && !picks.includes(a)) picks.push(a);
+  }
+  return picks;
+}
+
+function postAreaNavHtml(p, areas) {
+  const picks = postAreaPicks(p, areas);
+  if (!picks.length) return '';
+  const primary = picks[0];
+  const chips = picks.map((a) => `<a class="cms-chip" href="/area/${esc(a.slug)}/" data-track="post-to-area">${esc(a.city)}の不動産売却・空き家査定と相場</a>`).join('')
+    + (fs.existsSync(path.join(ROOT, 'data', primary.slug, 'index.html'))
+      ? `<a class="cms-chip" href="/data/${esc(primary.slug)}/" data-track="post-to-area-data">${esc(primary.city)}の地区別 坪単価・相場データ</a>` : '')
+    + '<a class="cms-chip" href="/area/" data-track="post-to-area-index">対応エリアの一覧</a>';
+  return `<nav aria-label="エリア別の相場・売却情報">
+  <h2 class="cms-h2">お住まいのエリアの相場・売却情報</h2>
+  <p class="cms-note" style="margin-bottom:0">売却や空き家の処分を考えるときは、物件のある市・町の相場感もあわせてご確認ください。そのエリアの相場の目安や、売却の進め方をエリアごとにまとめています。</p>
+  <div class="cms-chips">${chips}</div>
+</nav>`;
+}
+
 function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   const url = `/blog/${encodeURIComponent(postSlug(p))}/`;
   const catLink = catOf(p) ? (() => { const c = cats.find((x) => x.name === catOf(p)); return c && c.count > 0 ? `<a href="/blog/c/${esc(c.slug)}/">${esc(catOf(p))}</a>` : esc(catOf(p)); })() : '';
@@ -506,6 +584,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   </div>
   ${seriesNavHtml(p, posts)}
   ${postEvidenceHtml(p, allResults, reviewsByCase, areas)}
+  ${postAreaNavHtml(p, areas)}
   ${authorBlockHtml()}
   ${commentsSection(p, comments)}
   ${rel.length ? `<h2 class="cms-h2">あわせて読みたい</h2><div class="cms-grid">${rel.map(postCard).join('\n')}</div>` : ''}
@@ -893,9 +972,20 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
         title: `${c.name}のコラム`, h1: `${c.name}のコラム`, lead: `${c.name}に関する不動産コラムの一覧です。川西市・伊丹市をはじめ阪神北エリアで売却・相続・空き家にお悩みの方へ、合同会社エージェントエールの代表（宅地建物取引士）が、制度の仕組みと、実務で実際に相談を受けるポイントや注意点を分かりやすく解説します。`, path: `/blog/c/${c.slug}/`,
         posts: cps, cats, areas, current: 'c:' + c.slug, crumb: `<a href="/blog/">コラム</a> ＞ ${esc(c.name)}`, mids: c.mids, intro }));
     });
-    areas.filter((a) => a.count > 0).forEach((a) => wr(`blog/area/${a.slug}/index.html`, blogListPage({
-      title: `${a.city}の不動産コラム`, h1: `${a.city}の不動産コラム`, lead: `${a.city}の不動産（売却・購入・空き家・相続・暮らし）に関するコラムの一覧です。${a.city}の相談窓口や補助制度、地域の相場感など、地元で空き家や実家の処分・売却を考えるときに役立つ情報を、川西市火打に拠点を置く合同会社エージェントエールがまとめています。`, path: `/blog/area/${a.slug}/`,
-      posts: posts.filter((p) => p.areaCity === a.city), cats, areas, current: 'a:' + a.slug, crumb: `<a href="/blog/">コラム</a> ＞ ${esc(a.city)}` })));
+    areas.filter((a) => a.count > 0).forEach((a) => {
+      // エリア別コラム一覧 → エリアページ本体への導線(実在するページだけ張る)
+      const areaLinks = [];
+      if (fs.existsSync(path.join(ROOT, 'area', a.slug, 'index.html'))) areaLinks.push([`${a.city}の不動産売却・空き家査定と相場`, `/area/${a.slug}/`]);
+      if (fs.existsSync(path.join(ROOT, 'data', a.slug, 'index.html'))) areaLinks.push([`${a.city}の地区別 坪単価・相場データ`, `/data/${a.slug}/`]);
+      const intro = areaLinks.length ? `<section>
+  <h2 class="cms-h2">${esc(a.city)}で売却を考えている方へ</h2>
+  <p style="font-size:15px;line-height:1.95">${esc(a.city)}の相場の目安や売却の進め方は、エリアページにまとめています。コラムとあわせてご覧ください。</p>
+  <div class="cms-chips">${areaLinks.map((r) => `<a class="cms-chip" href="${r[1]}" data-track="blog-area-to-area">${esc(r[0])}</a>`).join('')}</div>
+</section>` : '';
+      wr(`blog/area/${a.slug}/index.html`, blogListPage({
+        title: `${a.city}の不動産コラム`, h1: `${a.city}の不動産コラム`, lead: `${a.city}の不動産（売却・購入・空き家・相続・暮らし）に関するコラムの一覧です。${a.city}の相談窓口や補助制度、地域の相場感など、地元で空き家や実家の処分・売却を考えるときに役立つ情報を、川西市火打に拠点を置く合同会社エージェントエールがまとめています。`, path: `/blog/area/${a.slug}/`,
+        posts: posts.filter((p) => p.areaCity === a.city), cats, areas, current: 'a:' + a.slug, crumb: `<a href="/blog/">コラム</a> ＞ ${esc(a.city)}`, intro }));
+    });
     const commentsByPost = {};
     for (const p of posts) {
       try { commentsByPost[p.id] = (await getJson('comments', '&post=' + encodeURIComponent(p.id))).items; }

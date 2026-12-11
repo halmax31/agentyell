@@ -56,7 +56,7 @@ function caseCard(c) {
   if (c.builtYear) specs.push(c.builtYear + '年築');
   if (c.structure) specs.push(esc(c.structure));
   if (c.roadWidth) specs.push('幅員 ' + c.roadWidth + 'm');
-  const tags = (c.tags || []).map((t) => '<span class="town-tag">' + esc(t) + '</span>').join('');
+  const tags = (c.tags || []).filter((t) => t !== '格安').map((t) => '<span class="town-tag">' + esc(t) + '</span>').join('');
   return '<div class="town-case">' + (tags ? '<div class="town-tags">' + tags + '</div>' : '')
     + '<b>' + esc(c.district) + '</b>' + (kind ? '（' + esc(kind) + '）' : '') + '<br>' + specs.join(' / ')
     + (c.period ? '<br><span style="color:#666">' + esc(c.period) + 'の取引</span>' : '') + '</div>';
