@@ -371,7 +371,7 @@ ${sec('diff', '', `${kicker('違いを並べる')}
 <div class="lp-ledger-wrap"><table class="lp-compare">
   <thead><tr><th></th><th>買取<small>不動産会社が直接買う</small></th><th>仲介<small>一般の買主を探す</small></th></tr></thead>
   <tbody>
-    <tr><th>売却価格の目安</th><td>相場の60〜75%前後になりやすい</td><td>相場の95〜100%前後を狙える</td></tr>
+    <tr><th>売却価格の目安</th><td>相場の60〜75%前後になりやすい</td><td>相場の95〜100%前後を目指せる場合がある</td></tr>
     <tr><th>現金化までの期間</th><td>最短数週間〜1ヶ月程度</td><td>通常3〜6ヶ月程度</td></tr>
     <tr><th>仲介手数料</th><td>不要</td><td>必要（法定上限内）</td></tr>
     <tr><th>荷物・修繕</th><td>残置物そのまま・現状渡しが可能</td><td>原則は片付け・状況整理が必要（例外あり）</td></tr>

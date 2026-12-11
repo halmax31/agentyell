@@ -510,42 +510,7 @@
   .m-cta a .ic svg { width: 21px; height: 21px; }
   .m-cta a.primary { background: var(--pink, #E84080); color: #fff; }
   .m-cta a.line { background: #06C755; color: #fff; }
-  body:has(.m-cta) { padding-bottom: 60px; }
-  /* SPでは既存フローティングボタンと重複させない */
-  .float { display: none !important; }
-}
-@media (max-width: 860px) {
-  .m-cta {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 600;
-    background: rgba(255, 255, 255, .98);
-    border-top: 1px solid var(--border, #E0DDD5);
-    box-shadow: 0 -4px 18px rgba(15, 38, 96, .12);
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-  .m-cta a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    min-height: 58px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--navy-d, #0F2660);
-    text-decoration: none;
-    border-left: 1px solid var(--border, #E0DDD5);
-  }
-  .m-cta a:first-child { border-left: none; }
-  .m-cta a .ic { font-size: 18px; line-height: 1.2; }
-  .m-cta a.primary { background: var(--pink, #E84080); color: #fff; }
-  .m-cta a.line { color: #06703a; }
-  body:has(.m-cta) { padding-bottom: 60px; }
+  body:has(.m-cta) { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
   /* SPでは既存フローティングボタンと重複させない */
   .float { display: none !important; }
 }
@@ -654,3 +619,5 @@
   .ft-top{flex-direction:column;gap:22px}
   .ft-links{grid-template-columns:repeat(2,1fr)}
 }
+
+@media (max-width:480px){.hdr-sales{display:none !important}}

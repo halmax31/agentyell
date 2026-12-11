@@ -14,7 +14,7 @@ footer a{display:inline-block}            /* リンク文字の途中で折り�
 
 /* 節同士の空白帯を詰める（2026-12-12: 上下72〜88pxが隣同士で重なり最大176pxの空白になっていた） */
 .sec,.calc-sec,.table-sec,.faq-sec,.overview-sec,.related-sec,.risk-sec,.flow-sec,.case-sec,
-.info-sec,.license-sec,.area-sec,.phil-sec,.str-sec,.p0-sec,.lp-sec,.ix-sec,.ix-end,.main,.section,.page-hero{
+.info-sec,.license-sec,.area-sec,.phil-sec,.str-sec,.p0-sec,.lp-sec,.ix-sec,.ix-end,.main,.section,.page-hero,.needs-sec,.worry-sec,.types-sec,.honest,.data-sec,.inline-sec,.qc-sec{
   padding-top:clamp(30px,5.5vw,44px) !important;
   padding-bottom:clamp(30px,5.5vw,44px) !important;
 }
@@ -23,3 +23,6 @@ footer a{display:inline-block}            /* リンク文字の途中で折り�
 .rv,.p0-anim .p0-reveal{animation:rvFailsafe .01s linear 2.2s forwards}
 @keyframes rvFailsafe{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1 !important;transform:none !important}}
+
+/* アンカー着地が固定ヘッダーに隠れないように */
+section[id],div[id],h2[id],h3[id]{scroll-margin-top:84px}
