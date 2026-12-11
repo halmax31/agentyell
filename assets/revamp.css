@@ -490,6 +490,50 @@ ol.rank-list > li.rank-item:nth-child(-n+3) .rank-name {
   text-align: right;
 }
 
+/* 横スクロール明示：右端フェード（district.jsが .can-scroll-x を付け外し） */
+.dist-table-frame {
+  position: relative;
+}
+
+.dist-table-frame::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  width: 36px;
+  border-radius: 0 var(--r) var(--r) 0;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, .92));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.dist-table-frame.can-scroll-x::after {
+  opacity: 1;
+}
+
+/* 地区表の展開ボタン（初期表示は上位12地区） */
+.dist-expand-btn {
+  display: block;
+  width: 100%;
+  margin: 12px 0 4px;
+  padding: 14px;
+  min-height: 48px;
+  border: 2px solid var(--navy);
+  border-radius: var(--r);
+  background: #fff;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 15px;
+  font-family: var(--sans);
+  cursor: pointer;
+}
+
+.dist-expand-btn:hover {
+  background: var(--cream);
+}
+
 /* 行内の中央値バー */
 .med-bar {
   display: inline-block;

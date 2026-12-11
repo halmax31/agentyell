@@ -94,14 +94,57 @@
     var tbody = root.querySelector('.dist-tbody');
     var search = root.querySelector('.dist-search');
     var count = root.querySelector('.dist-count');
+    var wrap = root.querySelector('.dist-table-wrap');
     if (!tbody) return;
+
+    var INITIAL = 12; // 初期表示は上位12地区＋展開ボタン（全件HTMLはSEO用に保持、JSで絞る）
+    var expanded = false;
+    var searching = false;
+    var currentList = null;
+
+    // 横スクロール明示: 右端フェード（スクロール可能な間だけ表示）
+    var frame = null;
+    if (wrap && wrap.parentNode) {
+      frame = document.createElement('div');
+      frame.className = 'dist-table-frame';
+      wrap.parentNode.insertBefore(frame, wrap);
+      frame.appendChild(wrap);
+    }
+    function updateFade() {
+      if (!frame || !wrap) return;
+      var canX = wrap.scrollWidth > wrap.clientWidth + 4 &&
+        wrap.scrollLeft < wrap.scrollWidth - wrap.clientWidth - 4;
+      frame.classList.toggle('can-scroll-x', canX);
+    }
+    if (wrap) {
+      wrap.addEventListener('scroll', updateFade, { passive: true });
+      window.addEventListener('resize', updateFade);
+    }
+
+    // 展開ボタン（地区数が初期表示を超える場合のみ）
+    var expandBtn = null;
+    if (districts.length > INITIAL && frame && frame.parentNode) {
+      expandBtn = document.createElement('button');
+      expandBtn.type = 'button';
+      expandBtn.className = 'dist-expand-btn';
+      expandBtn.setAttribute('aria-expanded', 'false');
+      frame.parentNode.insertBefore(expandBtn, frame.nextSibling);
+      expandBtn.addEventListener('click', function () {
+        expanded = !expanded;
+        if (expanded) trackDist('table_expand');
+        if (!expanded && wrap) wrap.scrollTop = 0;
+        render(currentList);
+      });
+    }
 
     var maxMedian = districts.reduce(function (m, d) { return Math.max(m, d.median); }, 0);
     var sorted = districts.slice().sort(function (a, b) { return b.median - a.median; });
 
     function render(list) {
+      currentList = list;
+      var shown = (searching || expanded) ? list : list.slice(0, INITIAL);
       tbody.textContent = '';
-      list.forEach(function (d) {
+      shown.forEach(function (d) {
         var tr = document.createElement('tr');
         var tdName = document.createElement('td');
         tdName.textContent = d.name;
@@ -128,16 +171,30 @@
         tbody.appendChild(tr);
       });
       if (count) {
-        count.textContent = list.length === sorted.length
-          ? '全' + sorted.length + '地区（中央値の高い順）。取引件数が5件未満の地区は「参考値」と表示しています。'
-          : sorted.length + '地区中 ' + list.length + '件を表示中。';
+        if (searching) {
+          count.textContent = sorted.length + '地区中 ' + list.length + '件を表示中。';
+        } else if (expanded || list.length <= INITIAL) {
+          count.textContent = '全' + sorted.length + '地区（中央値の高い順）。取引件数が5件未満の地区は「参考値」と表示しています。';
+        } else {
+          count.textContent = '全' + sorted.length + '地区のうち上位' + INITIAL + '地区を表示中（中央値の高い順）。取引件数が5件未満の地区は「参考値」と表示しています。';
+        }
       }
+      if (expandBtn) {
+        expandBtn.style.display = searching ? 'none' : '';
+        expandBtn.textContent = expanded
+          ? '上位' + INITIAL + '地区だけ表示する ▲'
+          : '全' + sorted.length + '地区を見る ▼';
+        expandBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      }
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(updateFade);
+      else updateFade();
     }
     render(sorted);
     if (search) {
       var searched = false;
       search.addEventListener('input', function () {
         var q = search.value.trim();
+        searching = !!q;
         var list = q ? sorted.filter(function (d) { return d.name.indexOf(q) >= 0; }) : sorted;
         if (q && !searched) { searched = true; trackDist('table_search'); }
         render(list);

@@ -57,11 +57,7 @@ const CSS = `<style>
 .p0-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .p0-chips::-webkit-scrollbar{display:none}
 .p0-chips a{flex:none;min-height:44px;display:flex;align-items:center;padding:10px 18px;border:1.5px solid #1C3B8C;border-radius:999px;color:#1C3B8C;font-weight:700;font-size:14.5px;text-decoration:none;background:#fff}
-.p0-calc-entry{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px solid #E84080;border-radius:14px;padding:14px 18px;text-decoration:none;color:#1F2430;background:#FFF5F9;margin:0 0 12px}
-.p0-calc-entry b{display:block;font-size:16px;color:#C2185B}
-.p0-calc-entry small{font-size:13px;color:#555}
-.p0-calc-entry .arr{font-size:20px;font-weight:800;color:#E84080;flex:none}
-#market,#district-table,#sell-method,#cost,#flow,#faq,#calc{scroll-margin-top:84px}
+#market,#district-table,#p0-compare,#p0-cost,#flow,#faq,#calc{scroll-margin-top:84px}
 </style>`;
 
 function cta(city, pos) {
@@ -96,10 +92,9 @@ function blocks(slug) {
 ${cta(city, 'fv')}
 </div></section><!--/P0-FV-->`;
 
-  // チップ目次6個＋簡易計算入口（FV直下。視線を1本に、計算は既存#calcへ）
+  // チップ目次6個（FV直下）。簡易計算入口はFVのニーズカード1（#calc）が担う
   const nav = `<!--P0-NAV--><nav class="p0-nav" aria-label="このページの目次"><div class="wrap">
-<div class="p0-chips"><a href="#market">相場</a><a href="#district-table">地区表</a><a href="#sell-method">売り方</a><a href="#cost">費用</a><a href="#flow">流れ</a><a href="#faq">FAQ</a></div>
-<a class="p0-calc-entry" href="#calc" data-track="p0-calc-entry"><span><b>地区を選んで簡易計算</b><small>地区と土地面積を選ぶだけ。名前・電話番号は不要です</small></span><span class="arr" aria-hidden="true">→</span></a>
+<div class="p0-chips"><a href="#market">相場</a><a href="#district-table">地区表</a><a href="#p0-compare">売り方</a><a href="#p0-cost">費用</a><a href="#flow">流れ</a><a href="#faq">FAQ</a></div>
 </div></nav><!--/P0-NAV-->`;
 
   const worry = `<!--P0-WORRY--><section class="p0-sec" data-section="p0-worry"><div class="wrap">
