@@ -45,9 +45,9 @@
     sozoku: {
       q: '亡くなってから、どれくらい？',
       opts: [
-        { id: 'within1y', short: '1年以内', label: '1年以内', check: ['相続人の顔ぶれを家族で確認', '登記・名義の状態を確認', '家の荷物は急いで処分しない'], note: '相続登記は原則、相続で取得したことを知った日から3年以内とされています。起算点や進め方は事情で変わるので、司法書士・法務局で確認してね。' },
-        { id: '1to3y', short: '1〜3年', label: '1〜3年くらい', check: ['相続登記の進み具合を確認', '相続人みんなの意向を確認', '空き家の管理・税金の状態を確認'], note: '相続登記は原則、相続で取得したことを知った日から3年以内とされています。期限が近づいているかは起算点で変わるので、司法書士・法務局で確認してね。' },
-        { id: 'over3y', short: '3年以上・不明', label: '3年以上／分からない', check: ['名義が誰のままか確認', '相続人の範囲を確認', '放置で増える費用を把握'], note: '相続登記は原則、相続で取得したことを知った日から3年以内とされています。過ぎている場合の扱いも含め、司法書士・法務局で確認してね。' }
+        { id: 'within1y', short: '1年以内', label: '1年以内', check: ['相続人の顔ぶれを家族で確認', '登記・名義の状態を確認', '家の荷物は急いで処分しない'], note: '相続登記は原則、不動産を相続で取得したことを知った日（遺産分割で取得した場合は分割の日）から3年以内とされています。借金があるか分からない場合、相続放棄は原則、自分が相続人になったと知った時から3か月以内です。家財の処分などで相続を承認したとみなされる場合もあるので、処分前に弁護士・司法書士へ。登記は司法書士・法務局で確認してね（2026年12月時点の一般案内）。' },
+        { id: '1to3y', short: '1〜3年', label: '1〜3年くらい', check: ['相続登記の進み具合を確認', '相続人みんなの意向を確認', '空き家の管理・税金の状態を確認'], note: '相続登記は原則、不動産を相続で取得したことを知った日（遺産分割で取得した場合は分割の日）から3年以内とされています。2024年4月1日より前に取得を知った未登記不動産には、2027年3月31日までの猶予があります。期限が近づいているかは起算点で変わるので、司法書士・法務局で確認してね（2026年12月時点の一般案内）。' },
+        { id: 'over3y', short: '3年以上・不明', label: '3年以上／分からない', check: ['名義が誰のままか確認', '相続人の範囲を確認', '放置で増える費用を把握'], note: '相続登記は原則、不動産を相続で取得したことを知った日（遺産分割で取得した場合は分割の日）から3年以内とされています。2024年4月1日より前に取得を知った未登記不動産には、2027年3月31日までの猶予があります。過ぎている場合の扱いも含め、司法書士・法務局で確認してね（2026年12月時点の一般案内）。' }
       ]
     },
     akiya: {
@@ -69,9 +69,10 @@
     zeikin: {
       q: 'その家は、どんな家？',
       opts: [
-        { id: 'lived', short: '住んでいた家', label: '自分や親が住んでいた家', check: ['住んでいた期間・時期を整理', '取得したときの資料を探す', '特例の対象かは税理士へ確認'], note: '売却時の税金や特例の対象になるかは、個別事情で変わります。当社では税額の計算や対象判断はできないので、税理士・税務署で確認してね。' },
-        { id: 'longempty', short: '空き家が長い', label: '空き家になって、だいぶ経つ', check: ['空き家になった時期を整理', '相続した時期・資料を確認', '特例の期限は税理士へ確認'], note: '空き家に関する特例には期限などの条件があります。対象になるかは個別事情で変わるので、税理士・税務署で確認してね。' },
-        { id: 'undecided', short: 'まだ未定', label: 'まだ売るか決めてない', check: ['まず地区の相場を見る', '持ち続ける費用と比べる', '税金は仕組みだけ先に知る'], note: '税金がかかるかどうかは、売れた価格や取得費などで変わります。個別の計算は税理士・税務署で確認してね。' }
+        { id: 'lived-self', short: '自分が住んでいた家', label: '自分が住んでいた（住んでいる）家', check: ['住んでいた期間・住まなくなった時期を整理', '取得したときの資料を探す', '特例を使えるかは税理士へ確認'], note: '自分が住んでいた家には、要件を満たせば使える特例があるとされています。使えるかどうかや税額は個別事情で変わり、当社では計算・判断はできません。売る前に税理士・税務署で確認してね（2026年12月時点の一般案内）。' },
+        { id: 'lived-parent', short: '親が住んでいた家', label: '親が住んでいた家（相続した家）', check: ['相続した時期・家の建築時期を整理', '相続・取得の資料を探す', '特例を使えるかは税理士へ確認'], note: '親が住んでいた家を相続して売る場合、要件を満たせば使える特例があるとされていますが、期限などの条件があります。使えるかどうかや税額は個別事情で変わり、当社では計算・判断はできません。売る前に税理士・税務署で確認してね（2026年12月時点の一般案内）。' },
+        { id: 'longempty', short: '空き家が長い', label: '空き家になって、だいぶ経つ', check: ['空き家になった時期を整理', '相続した時期・資料を確認', '特例の期限は税理士へ確認'], note: '空き家に関する特例には、相続からの期間など期限・要件があります。使えるかどうかは個別事情で変わり、当社では計算・判断はできません。税理士・税務署で確認してね（2026年12月時点の一般案内）。' },
+        { id: 'undecided', short: 'まだ未定', label: 'まだ売るか決めてない', check: ['まず地区の相場を見る', '持ち続ける費用と比べる', '税金は仕組みだけ先に知る'], note: '税金がかかるかどうかは、売れた価格や取得費などで変わります。当社では個別の計算・判断はできないので、税理士・税務署で確認してね（2026年12月時点の一般案内）。' }
       ]
     }
   };
@@ -100,7 +101,7 @@
   var entryImg = el('img'); entryImg.src = ICON; entryImg.alt = ''; entryImg.loading = 'lazy';
   var entryTx = el('span', 'diag-entry-tx', '見るページがわからない方はこちら');
   var badges = el('span', 'diag-badges');
-  ['3つ選ぶだけ', 'すぐ終わる', '診断は名前なしでOK'].forEach(function (t) { badges.appendChild(el('span', '', t)); });
+  ['3つ選ぶだけ', 'すぐ終わる', 'この診断は名前なしでOK'].forEach(function (t) { badges.appendChild(el('span', '', t)); });
   entryTx.appendChild(badges);
   entryBtn.appendChild(entryImg); entryBtn.appendChild(entryTx);
   entry.appendChild(entryBtn);
@@ -496,7 +497,7 @@
       var tsubo = function (yenPerM2) { return yenPerM2 * 3.30579; };
       out.innerHTML = '';
       var big = el('p', 'diag-graph-big');
-      big.appendChild(document.createTextNode(cityName + 'の真ん中は 1坪約'));
+      big.appendChild(document.createTextNode(cityName + 'の地区の真ん中は 1坪約'));
       var num = el('strong', '', '0');
       big.appendChild(num);
       big.appendChild(document.createTextNode('万円'));
@@ -511,7 +512,7 @@
       };
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) num.textContent = fmt(target);
       else requestAnimationFrame(step);
-      [['高い地区 ' + hi.name, hi.n + '件', hi.median], [cityName + 'の真ん中', ds.length + '地区の中央', med], ['安い地区 ' + lo.name, lo.n + '件', lo.median]].forEach(function (r, i) {
+      [['高い地区 ' + hi.name, hi.n + '件', hi.median], [cityName + 'の地区の真ん中', ds.length + '地区の中央', med], ['安い地区 ' + lo.name, lo.n + '件', lo.median]].forEach(function (r, i) {
         var row = el('div', 'diag-bar' + (i === 1 ? ' mid' : ''));
         var nm = el('span', 'nm', r[0]);
         nm.appendChild(el('small', '', r[1]));
@@ -587,6 +588,7 @@
     var sum = el('div', 'diag-summary');
     s.forEach(function (t) { if (t) sum.appendChild(el('span', '', t)); });
     card.appendChild(sum);
+    card.appendChild(el('p', 'diag-privacy', 'これは一般的な案内です。あなたの個別の期限・税金・可否を判定するものではありません。'));
 
     var title, desc, ctaLabel, ctaHref, ctaTrack, ctaCls, subLabel, subHref, subTrack;
     if (kind === 'price') {
