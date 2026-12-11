@@ -662,6 +662,27 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
   let props = null, posts = null, reviews = null, cats = [], areas = [];
   try { props = (await getJson('properties')).items.filter(safeId); } catch (e) { log.push('物件の取得に失敗(今のページを使用): ' + e.message); }
   try { posts = (await getJson('posts', '&full=1')).items.filter(safeId); } catch (e) { log.push('ブログの取得に失敗(今のページを使用): ' + e.message); }
+  // Drive直リンク画像は未ログイン訪問者に表示されないため、自サイト配置済みのものはURLを差し替える(2026-12-11)
+  const LOCAL_IMG = {
+    '1Yoa30v60VpPifSUEpUvfzixhUkmEYpxl': '/assets/img/blog-kaitori-vs-chukai-01-eyecatch.webp',
+    '15Mv1io2CLLTb2GXC4TC-EhjZXru9pxOC': '/assets/img/blog-kaitori-vs-chukai-01-body.webp',
+    '1uFXGi8CZUcTpwY20Xdtjs45FQgulHpRB': '/assets/img/blog-kaitori-vs-chukai-02-eyecatch.webp',
+    '1UlnE4wS7T-idDhc0559vHwoXCEUNaOBZ': '/assets/img/blog-kaitori-vs-chukai-02-body.webp',
+  };
+  const fixDriveImg = (s) => typeof s === 'string'
+    ? s.replace(/https:\/\/drive\.google\.com\/thumbnail\?id=([\w-]+)(?:&(?:amp;)?sz=[\w]+)?/g,
+        (m, id) => {
+          if (LOCAL_IMG[id]) return SITE + LOCAL_IMG[id];
+          const local = `/assets/img/blog-drive/${id}.webp`;
+          return fs.existsSync(path.join(ROOT, local)) ? SITE + local : m;
+        })
+    : s;
+  if (posts) posts.forEach((p) => {
+    p.image = fixDriveImg(p.image);
+    p.bodyHtml = fixDriveImg(p.bodyHtml);
+    // 更新日が公開日より前の記事は公開日に丸める(dateModified<datePublished の不整合対策)
+    if (p.updatedAt && p.date && p.updatedAt < p.date) p.updatedAt = p.date;
+  });
   try { cats = (await getJson('categories')).items.filter((c) => /^[A-Za-z0-9-]+$/.test(c.slug)); } catch (e) { log.push('カテゴリの取得に失敗(分類ページなし): ' + e.message); }
   try { areas = (await getJson('areas')).items.filter((a) => /^[A-Za-z0-9-]+$/.test(a.slug)); } catch (e) { log.push('エリアの取得に失敗(エリアページなし): ' + e.message); }
   let resultsApi = null;
