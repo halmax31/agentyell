@@ -32,7 +32,7 @@ function managementCard(slug, city, designatedNote) {
     + '<span style="border:1.5px solid var(--border);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--navy-d)">草木・片付けの手配相談</span>'
     + '</div>'
     + '<p style="font-size:14.5px;line-height:1.9;margin:0 0 14px"><b>相談だけでもOKです。</b>管理契約の申込ではありません。売るか、管理を続けるか決まっていない段階でも大丈夫です。所在地・建物の状態・希望する頻度によって対応できる範囲が変わるため、まずは状況をお聞かせください。</p>'
-    + '<a href="/akiya/shien-hojin/" data-track="area-management-consult-' + slug + '" style="display:inline-block;background:#E84080;color:#fff;font-weight:800;font-size:15px;text-decoration:none;padding:14px 28px;border-radius:12px">空き家管理を相談する →</a>'
+    + '<a href="/akiya/kanri/" data-track="area-management-consult-' + slug + '" style="display:inline-block;background:#E84080;color:#fff;font-weight:800;font-size:15px;text-decoration:none;padding:14px 28px;border-radius:12px">空き家管理を相談する →</a>'
     + '<p style="font-size:12.5px;line-height:1.8;color:#666;margin:14px 0 0">※当社は' + city + 'の空家等管理活用支援法人（指定法人）ではありません。当社へのご相談は、所有者等との合意・契約に基づく民間サービスとしての相談です。' + designatedNote + '</p>'
     + '</div>';
 }

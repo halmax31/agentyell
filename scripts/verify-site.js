@@ -21,7 +21,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
 const PAGES = [
-  'index.html', 'about/index.html', 'akiya/index.html', 'akiya/shien-hojin/index.html', 'area/index.html',
+  'index.html', 'about/index.html', 'akiya/index.html', 'akiya/shien-hojin/index.html', 'akiya/kanri/index.html', 'area/index.html',
   'area/kawanishi/index.html', 'area/amagasaki/index.html', 'area/inagawa/index.html',
   'area/itami/index.html', 'area/kobe/index.html', 'area/kyoto/index.html',
   'area/neyagawa/index.html', 'area/nishinomiya/index.html', 'area/osaka/index.html', 'area/ikeda/index.html',
