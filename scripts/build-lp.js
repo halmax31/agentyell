@@ -85,7 +85,23 @@ const MCTA_HTML = `<nav class="m-cta" aria-label="スマホ用クイック連絡
   <a href="/form/" class="primary" data-track="bar-form"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h17"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg></span>無料AI査定</a>
 </nav>`;
 
+// エールくん意図別トーク（docs/eeru-intent-map.md）。LP＝特定の悩みを受け止めて比べる材料へ
+const LP_EERU_SPEECH = {
+  kaitori: 'ぼく、エールくん。早く手放したい気持ち、まず受け止めるね。買取と仲介、手残りで比べよう。',
+  zeikin: 'ぼく、エールくん。税金が上がるか不安だよね。条件に当てはまるか、順に確かめよう。',
+  'baikyaku-zeikin': 'ぼく、エールくん。売った後の税金が心配だよね。仕組みだけ先に整理して、個別の判断は税理士へつなごう。',
+  urenai: 'ぼく、エールくん。断られた理由が分からないと、次に進めないよね。原因を一緒にほどこう。',
+  sozoku: 'ぼく、エールくん。実家をどうするか、家族で決めきれないよね。価格と選択肢から整理しよう。',
+  satei: 'ぼく、エールくん。まず“いくら？”だよね。地区の相場から、自分の家の目安へ進もう。',
+  norikae: 'ぼく、エールくん。売れないまま時間だけ過ぎるの、つらいよね。原因を分けて見ていこう。',
+  kawanishi: 'ぼく、エールくん。川西の家、“この地区ではいくら？”だよね。相場から見ていこう。',
+};
 function page({ lp, title, desc, crumb, main }) {
+  const speech = LP_EERU_SPEECH[lp];
+  if (speech && !main.includes('<!--EERU-INTENT-->')) {
+    main = main.replace(/<p class="lp-lead">[\s\S]*?<\/p>/, (m) =>
+      m + `\n<!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>${speech}</p></div><!--/EERU-INTENT-->`);
+  }
   const p = `/lp/${lp}/`;
   const url = SITE + p, img = SITE + '/assets/og.png';
   // FVヒーロー画像（lp-fig-hero の最初の img）を preload して LCP を早める

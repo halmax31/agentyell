@@ -379,7 +379,7 @@ function blogIntro(posts) {
     return links.length ? `<div class="cms-intent"><b>${esc(t)}</b><small>${esc(sub)}</small>${links.join('')}</div>` : '';
   }).join('');
   if (!first3 && !intents) return '';
-  return `<div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>ぼく、エールくん。全部読まなくて大丈夫。困りごとに近いところからどうぞ。</p></div>
+  return `<div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>ぼく、エールくん。制度の名前で来た人へ。全部読まなくて大丈夫。期限と、次に誰へ聞くかだけ拾っていこう。</p></div>
 ${first3 ? `<h2 class="cms-h2" style="margin-top:8px">まず読む3本</h2><div class="cms-first3">${first3}</div>` : ''}
 ${intents ? `<h2 class="cms-h2">困りごとから選ぶ</h2><div class="cms-intents">${intents}</div>` : ''}
 <h2 class="cms-h2">記事一覧</h2>`;
@@ -655,6 +655,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
     ${p.updatedAt && p.updatedAt !== p.date ? `<span>更新 <time datetime="${p.updatedAt}">${jpDate(p.updatedAt)}</time></span>` : ''}
     ${p.author ? `<span>執筆：${esc(p.author)}</span>` : ''}</div>
   <h1>${esc(p.title)}</h1>
+  <!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>${String(postSlug(p)).startsWith('kanri-') ? 'ぼく、エールくん。売らずに持つなら、管理の続け方が大事だよね。費用と頼める範囲を順に見よう。' : 'ぼく、エールくん。この制度、“うちは当てはまる？”が一番気になるよね。条件と期限、専門家に聞く境目を順に見よう。'}</p></div><!--/EERU-INTENT-->
   ${p.image ? `<img class="cms-eyecatch" src="${esc(p.image)}" alt="${esc(p.title)}" fetchpriority="high" referrerpolicy="no-referrer">` : ''}
   ${tocHtml}
   ${bodyDeduped}

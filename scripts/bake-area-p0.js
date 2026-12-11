@@ -131,7 +131,7 @@ function blocks(slug) {
 
   const bgImg = fs.existsSync(path.join(ROOT, 'assets/img', `area-bg-${slug}.webp`)) ? `/assets/img/area-bg-${slug}.webp` : '/assets/img/area-bg-residential-street.webp';
   const fv = `<!--P0-FV-->${CSS}<div class="p0-progress" aria-hidden="true"></div><section class="p0-sec p0-reveal" data-section="p0-fv" style="background-image:linear-gradient(rgba(255,253,250,.92),rgba(255,253,250,.97)),url('${bgImg}');background-size:cover;background-position:center"><div class="wrap">
-${eeru('ぼく、エールくん。このページはぼくが案内するよ！')}
+${eeru(`ぼく、エールくん。${city}で“自分の家はいくら？”を知りたい人へ。まず地区の相場を感覚でつかもう。`)}
 <h2 class="p0-hook">${city}の土地、地区で<em>約${ratioJ}倍</em>違います。</h2>
 <p class="p0-note">※商業地と山間部など条件の違う地区を含む、両極の開きです。多くの地区はこの間に入ります。</p>
 <p class="p0-lead">同じ${city}でも、地区が違えば価格は別物。あなたの地区はどこらへんか、まず感覚で見てください（実取引${fmt(total)}件・${updatedJ}時点）。</p>
