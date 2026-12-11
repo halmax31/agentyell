@@ -64,6 +64,9 @@ function patchAreaPages(next, updatedJ) {
     // 出典の時点表記だけを差し替える(他の日付には触らない)
     html = html.replace(/不動産取引価格情報(?:（\d{4}年第[1-4]四半期までの取引）)?を集計（\d{4}年\d{1,2}月\d{1,2}日時点）/g,
       `不動産取引価格情報（${next.period.label}）を集計（${updatedJ}時点）`);
+    // P0テンプレート(bake-area-p0.js)側の時点表記も同じ日付にそろえる
+    html = html.replace(/(不動産取引価格情報（)\d{4}年\d{1,2}月\d{1,2}日(時点）)/g, `$1${updatedJ}$2`);
+    html = html.replace(/(地区ごとにまとめました（)\d{4}年\d{1,2}月\d{1,2}日(時点）)/g, `$1${updatedJ}$2`);
     if (html !== before) { fs.writeFileSync(file, html); changed.push('area/' + slug); }
   }
   return changed;
@@ -111,7 +114,7 @@ async function main() {
   const updatedJ = m ? `${m[1]}年${Number(m[2])}月${Number(m[3])}日` : next.updated;
   const patched = patchAreaPages(next, updatedJ);
   console.log('[district-stats] JSON更新 + エリアページ差し替え: ' + (patched.join(', ') || 'なし'));
-  console.log('[district-stats] 次: node scripts/build-cms.js で再生成 → verify-site → commit/push → IndexNow');
+  console.log('[district-stats] 次: node scripts/bake-area-p0.js → node scripts/build-cms.js で再生成 → verify-site → commit/push → IndexNow');
 }
 
 main().catch((e) => { console.error('[district-stats] ' + e.message); process.exit(2); });
