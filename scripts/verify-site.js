@@ -203,7 +203,8 @@ for (const p of PAGES) {
   const text = readPage(p);
   const hasCanonical = /<link rel="canonical" href="https:\/\/agentyell\.jp\//.test(text);
   const hasOgImage = text.includes('property="og:image"');
-  const hasGA4 = (text.match(/G-1JHXRYR3V4/g) || []).length === 2;
+  // GA4はsrc+configの2回＋内部除外ガード(ga-disable-)の1回=3回が正(2026-12-12)
+  const hasGA4 = (text.match(/G-1JHXRYR3V4/g) || []).length === 3 && text.includes('ae-internal-guard');
   const hasClarity = (text.match(/x9e7w60u34/g) || []).length === 1;
   if (hasCanonical && hasOgImage && hasGA4 && hasClarity) {
     pass(`${p}: canonical/OGP/GA4/Clarity すべて確認`);
