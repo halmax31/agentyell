@@ -10,6 +10,12 @@
 
   var ICON = '/assets/img/ailekun.webp';
   var LINE_URL = 'https://lin.ee/lTGIkc2';
+  /* エールくん自由入力チャット公開スイッチ（2026-12-11 準備・未公開）
+   * 公開手順: (1)本番GASにEeruChat.js反映＋スクリプトプロパティ
+   *   GEMINI_API_KEY / EERU_CHAT_ENABLED=1 設定 (2)CHAT_ENDPOINTに本番GAS URL
+   *   (3)CHAT_ENABLED=true (4)プライバシーポリシー反映＋リーガルチェック完了後 */
+  var CHAT_ENABLED = false;
+  var CHAT_ENDPOINT = '';
 
   function track(name) {
     if (typeof gtag === 'function') gtag('event', 'diag', { diag_step: name, page: location.pathname });
@@ -176,12 +182,16 @@
 
   function q1() {
     bubble('エールくんだよ、今日は何話す？\nいま困ってること、近いものを選んでね。');
-    choices([
+    var opts = [
       { label: '親が亡くなって、実家が残った', track: 'diag-q1-sozoku', next: function () { answers.q1 = 'sozoku'; clarityTag('diag_q1', 'sozoku'); q2(); } },
       { label: '空き家になって、管理が大変', track: 'diag-q1-akiya', next: function () { answers.q1 = 'akiya'; clarityTag('diag_q1', 'akiya'); q2(); } },
       { label: '売れるか分からない家がある', track: 'diag-q1-urenai', next: function () { answers.q1 = 'urenai'; clarityTag('diag_q1', 'urenai'); q2(); } },
       { label: '売ったら税金が心配', track: 'diag-q1-zeikin', next: function () { answers.q1 = 'zeikin'; clarityTag('diag_q1', 'zeikin'); q2(); } }
-    ]);
+    ];
+    if (CHAT_ENABLED && CHAT_ENDPOINT) {
+      opts.push({ label: 'ただ話したい（エールくんと雑談）', track: 'diag-q1-chat', next: function () { answers.q1 = 'chat'; clarityTag('diag_q1', 'chat'); startChat(); } });
+    }
+    choices(opts);
   }
   function q2() {
     bubble('そっか、教えてくれてありがとう。\nその家、いまはどんな状態？');
@@ -199,6 +209,71 @@
       { label: '税金や手順を、先に知りたい', track: 'diag-q3-learn', next: function () { answers.q3 = 'learn'; clarityTag('diag_q3', 'learn'); landing('learn'); } }
     ]);
   }
+
+  /* ---------- 自由入力チャット（CHAT_ENABLED時のみ到達） ---------- */
+  var chatHistory = [];
+  var chatSession = 'd' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  function startChat() {
+    track('chat-open');
+    bubble('いいよ、話そう！\n相場の見方や売却の手順、空き家の管理のこと、雑談でも大歓迎だよ。');
+    var note = el('p', 'diag-chat-note', '※ぼくはAIだよ。名前・住所・電話番号などの個人情報は書かないでね。入力内容は保存しない作りだけど、回答生成のためGoogleのAIに送られるよ。税金の計算や特例が使えるかの判断、査定額の断定はできないから、その話はLINEで瀧に直接聞いてみて。');
+    body.appendChild(note);
+    var row = el('div', 'diag-chat-row');
+    var input = el('textarea', 'diag-chat-input');
+    input.maxLength = 500;
+    input.rows = 2;
+    input.placeholder = 'エールくんに話しかけてみて（500文字まで）';
+    input.setAttribute('aria-label', 'エールくんへのメッセージ');
+    var send = el('button', 'diag-chat-send', '送る');
+    send.type = 'button';
+    send.setAttribute('data-track', 'diag-chat-send');
+    row.appendChild(input); row.appendChild(send);
+    body.appendChild(row);
+    scrollDown();
+    input.focus();
+    function submit() {
+      var text = input.value.trim();
+      if (!text || send.disabled) return;
+      send.disabled = true;
+      input.value = '';
+      bubble(text, true);
+      track('chat-send');
+      var wait = el('div', 'diag-row');
+      var img = el('img', 'diag-avatar'); img.src = ICON; img.alt = 'エールくん';
+      wait.appendChild(img);
+      wait.appendChild(el('div', 'diag-bubble', '考え中…'));
+      body.appendChild(wait); scrollDown();
+      fetch(CHAT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ type: 'eeru_chat', text: text, session_id: chatSession, history: chatHistory.slice(-6) })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        wait.remove();
+        var reply = (d && d.reply) || 'ごめんね、今ちょっと調子が悪いみたい。少ししてからもう一度話しかけてね。';
+        bubble(reply);
+        chatHistory.push({ role: 'user', text: text });
+        chatHistory.push({ role: 'model', text: reply });
+        if (d && d.kind && d.kind !== 'llm') {
+          track('chat-' + String(d.kind).split(':')[0]);
+          var a = el('a', 'diag-chat-line', 'LINEで瀧に相談する');
+          a.href = LINE_URL; a.target = '_blank'; a.rel = 'noopener';
+          a.setAttribute('data-track', 'diag-chat-line');
+          body.appendChild(a); scrollDown();
+        }
+        send.disabled = false;
+        input.focus();
+      }).catch(function () {
+        wait.remove();
+        bubble('ごめんね、今ちょっと調子が悪いみたい。少ししてからもう一度話しかけてね。');
+        send.disabled = false;
+      });
+    }
+    send.addEventListener('click', submit);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) submit();
+    });
+  }
+
   function landing(kind) {
     track('result-' + kind);
     var flavor = Q2_FLAVOR[answers.q2] || '';
