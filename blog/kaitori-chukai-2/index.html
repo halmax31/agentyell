@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <script>if(!/\.vercel\.app$/.test(location.hostname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","x9e7w60u34");}</script>
+    <link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
+
+    <style>
+        :root {
+            --navy: #1C3B8C;
+            --navy-d: #0F2660;
+            --navy-deep: #071d4d;
+            --pink: #E84080;
+            --pink-l: #F0558A;
+            --cream: #F8F5F0;
+            --gray-light: #F0EEE8;
+            --gray-text: #5a5a6a;
+            --gray-disabled: #D0D0D0;
+            --text-dark: #1a1a2e;
+            --border-gray: #E0DDD5;
+            --serif: 'Noto Serif JP', serif;
+            --sans: 'Noto Sans JP', sans-serif;
+            --disp: 'DM Serif Display', serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--sans);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+        
+        /* Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-gray);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        
+        .header-contact {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .header-tel {
+            font-size:15.5px;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            font-size:13.5px;
+        }
+        
+        .lang-switcher a {
+            color: var(--gray-text);
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+        
+        .lang-switcher a:hover {
+            background-color: var(--gray-light);
+            color: var(--navy);
+        }
+        
+        nav {
+            display: flex;
+            gap: 24px;
+            margin-left: 40px;
+        }
+        
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size:15.5px;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--pink);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        
+        h1 {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy-d);
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--gray-text);
+            margin-bottom: 32px;
+        }
+        
+        /* Notice Banner */
+        .notice-banner {
+            background-color: var(--cream);
+            border: 1px solid #E0C6B0;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        
+        .notice-banner p {
+            font-size: 15px;
+            color: var(--navy);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Property Cards Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .property-card {
+            background-color: var(--gray-light);
+            border: 2px solid var(--gray-disabled);
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--gray-light) 0%, #E8E8E8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-disabled);
+            font-size:15.5px;
+            font-weight: 500;
+        }
+        
+        .property-details {
+            padding: 20px;
+        }
+        
+        .property-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        
+        .property-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size:14.5px;
+            color: var(--gray-text);
+            margin-bottom: 16px;
+        }
+        
+        .property-specs span {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .property-cta {
+            display: block;
+            text-align: center;
+            background-color: var(--gray-disabled);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size:14.5px;
+            font-weight: 600;
+            cursor: not-allowed;
+        }
+        
+        /* CTA Section: LINE Update */
+        .cta-line-section {
+            background: linear-gradient(135deg, var(--navy) 0%, #142850 100%);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+        
+        .cta-line-section h2 {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .cta-line-section p {
+            font-size: 15px;
+            margin-bottom: 24px;
+            opacity: 0.95;
+        }
+        
+        .cta-line-button {
+            display: inline-block;
+            background-color: #00B900;
+            color: #ffffff;
+            padding: 14px 36px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-line-button:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        /* Buyer Page Link Section */
+        .buyer-section {
+            background-color: var(--gray-light);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .buyer-section h2 {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-d);
+            margin-bottom: 12px;
+        }
+        
+        .buyer-section p {
+            font-size: 15px;
+            color: var(--gray-text);
+            margin-bottom: 24px;
+        }
+        
+        .buyer-button {
+            display: inline-block;
+            background-color: var(--pink);
+            color: #ffffff;
+            padding: 12px 32px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size:15.5px;
+            transition: all 0.3s;
+        }
+        
+        .buyer-button:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Float Button */
+        .float-btn-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 999;
+        }
+        
+        body.scroll-down .float-btn-container {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size:13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .float-btn-line {
+            background-color: #00B900;
+        }
+        
+        .float-btn-line:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        .float-btn-inquiry {
+            background-color: var(--pink);
+        }
+        
+        .float-btn-inquiry:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border-gray);
+            margin-top: 60px;
+        }
+        
+        footer p {
+            font-size:13.5px;
+            margin-bottom: 8px;
+        }
+        
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        
+        footer a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Data Attributes */
+        [data-section] {
+            /* For analytics tracking */
+        }
+        
+        [data-track] {
+            /* For analytics tracking */
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 12px 16px;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .header-contact {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            main {
+                padding: 24px 16px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size:15.5px;
+            }
+            
+            .notice-banner {
+                padding: 16px 12px;
+            }
+            
+            .notice-banner p {
+                font-size:15.5px;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .cta-line-section {
+                padding: 24px 16px;
+            }
+            
+            .cta-line-section h2 {
+                font-size: 18px;
+            }
+            
+            .cta-line-section p {
+                font-size:14.5px;
+            }
+            
+            .buyer-section {
+                padding: 24px 16px;
+            }
+            
+            .float-btn-container {
+                bottom: 16px;
+                right: 16px;
+            }
+            
+            .float-btn {
+                width: 45px;
+                height: 45px;
+                font-size:13px;
+            }
+        }
+    
+/* Breadcrumb (added 2026-12-05) */
+.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size:13.5px; color: var(--muted, #717171); }
+.breadcrumb-inner { max-width: 1080px; margin: 0 auto; }
+.breadcrumb a { color: inherit; text-decoration: underline; }
+
+.photo-band{max-width:1080px;margin:0 auto;padding:30px 5% 4px}
+.photo-band img{width:100%;height:320px;object-fit:cover;border-radius:14px;display:block}
+.photo-cap{font-size:13px;color:#666;margin:6px 2px 0;text-align:right}
+@media(max-width:800px){.photo-band img{height:210px}}
+
+.logo,.hlogo{display:inline-flex;align-items:center;gap:10px}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
+.logo-mark{width:36px;height:36px;border-radius:8px;display:block;flex:none}
+</style>
+    
+    <!-- JSON-LD: BreadcrumbList -->
+    
+    
+    <!-- JSON-LD: ItemList (Empty) -->
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1JHXRYR3V4');
+</script>
+<!-- Meta Pixel（__META_PIXEL_ID__ を実IDに差し替えるまで無効：数字IDのときだけ読み込む） -->
+<script>
+  window.__META_PIXEL_ID__ = '1350679777120300';
+  if (/^\d{10,}$/.test(window.__META_PIXEL_ID__)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.__META_PIXEL_ID__);
+    fbq('track', 'PageView');
+  }
+</script>
+<link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/impact.css?v=20261211c">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
+<script src="/assets/megamenu.js?v=20261211b" defer></script>
+<script src="/assets/track.js" defer></script>
+<link rel="stylesheet" href="/assets/diag.css?v=20261211b">
+<script src="/assets/diag.js?v=20261211b" defer></script>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/sell-house-exterior-1080.webp 1080w, /assets/img/sell-house-exterior.webp 1400w" imagesizes="100vw" fetchpriority="high">
+
+<title>空き家売却は入口が9割！北摂・京阪・東大阪の実績と失敗しない相談先【後編】｜AGEnt-YeLL エージェントエール</title>
+<meta name="description" content="空き家売却は出口より入口のコンサルが9割。解体判断や市役所相談の限界、囲い込みゼロの売却戦略を解説。川西市・北摂・京阪・東大阪（東大阪市・門真市・枚方市ほか）の12地域売却実績とよくある質問も公開しています。">
+<link rel="canonical" href="https://agentyell.jp/blog/kaitori-chukai-2/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://agentyell.jp/blog/kaitori-chukai-2/">
+<meta property="og:title" content="空き家売却は入口が9割！北摂・京阪・東大阪の実績と失敗しない相談先【後編】｜AGEnt-YeLL エージェントエール">
+<meta property="og:description" content="空き家売却は出口より入口のコンサルが9割。解体判断や市役所相談の限界、囲い込みゼロの売却戦略を解説。川西市・北摂・京阪・東大阪（東大阪市・門真市・枚方市ほか）の12地域売却実績とよくある質問も公開しています。">
+<meta property="og:image" content="https://agentyell.jp/assets/img/blog-kaitori-vs-chukai-02-eyecatch.webp">
+<meta property="og:site_name" content="AGEnt-YeLL エージェントエール">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="空き家売却は入口が9割！北摂・京阪・東大阪の実績と失敗しない相談先【後編】｜AGEnt-YeLL エージェントエール">
+<meta name="twitter:description" content="空き家売却は出口より入口のコンサルが9割。解体判断や市役所相談の限界、囲い込みゼロの売却戦略を解説。川西市・北摂・京阪・東大阪（東大阪市・門真市・枚方市ほか）の12地域売却実績とよくある質問も公開しています。">
+<meta name="twitter:image" content="https://agentyell.jp/assets/img/blog-kaitori-vs-chukai-02-eyecatch.webp">
+<link rel="stylesheet" href="/assets/cms.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGEnt-YeLL","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://agentyell.jp/blog/"},{"@type":"ListItem","position":3,"name":"空き家・相続","item":"https://agentyell.jp/blog/c/akiya/"},{"@type":"ListItem","position":4,"name":"空き家売却は入口が9割！北摂・京阪・東大阪の実績と失敗しない相談先【後編】","item":"https://agentyell.jp/blog/kaitori-chukai-2/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"空き家売却は入口が9割！北摂・京阪・東大阪の実績と失敗しない相談先【後編】","description":"空き家売却は出口より入口のコンサルが9割。解体判断や市役所相談の限界、囲い込みゼロの売却戦略を解説。川西市・北摂・京阪・東大阪（東大阪市・門真市・枚方市ほか）の12地域売却実績とよくある質問も公開しています。","datePublished":"2026-12-05","dateModified":"2026-12-05","mainEntityOfPage":"https://agentyell.jp/blog/kaitori-chukai-2/","image":["https://agentyell.jp/assets/img/blog-kaitori-vs-chukai-02-eyecatch.webp"],"articleSection":"空き家・相続","keywords":"空き家売却,北摂・京阪・東大阪","author":{"@type":"Person","name":"瀧 幸治","jobTitle":"宅地建物取引士","url":"https://agentyell.jp/staff/koji/","worksFor":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"合同会社エージェントエール","url":"https://agentyell.jp/","identifier":"兵庫県知事（1）第300618号"}},"publisher":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","logo":{"@type":"ImageObject","url":"https://agentyell.jp/assets/img/logo.png"}}}</script>
+</head>
+<body>
+<header>
+        <a href="/" class="logo"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" class="logo-img" width="1000" height="287"></picture></a>
+        <nav>
+            <a href="/">トップ</a>
+            <a href="/area/">対応エリア</a>
+            <a href="/buyer/">買いたい方</a>
+            <a href="/blog/">コラム</a>
+            <a href="/about/">会社概要</a>
+        </nav>
+    <nav class="mm-nav" aria-label="サイトメニュー">
+      <div class="mm-group" data-mm="sell">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">売る・相談する<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/form/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="mm-tx"><span class="mm-ti">AI査定</span><span class="mm-de">実取引データから概算価格を無料で算出</span></span></a>
+          <a class="mm-item" href="/akiya/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span><span class="mm-tx"><span class="mm-ti">空き家・相続の売却</span><span class="mm-de">売りにくい空き家・相続物件こそご相談を</span></span></a>
+          <a class="mm-item" href="/tools/tax-check/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h12V21l-2-1.4-2 1.4-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9.2 8h5.6M9.2 12h5.6"/></svg></span><span class="mm-tx"><span class="mm-ti">固定資産税チェッカー</span><span class="mm-de">空き家の税負担リスクをかんたん診断</span></span></a>
+          <a class="mm-item" href="/voice/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16V16H9.5L4 19.8z"/><path d="M7.8 8.8h8.4M7.8 12h5"/></svg></span><span class="mm-tx"><span class="mm-ti">お客様の声</span><span class="mm-de">成約者・相談者のありのままの感想</span></span></a>
+          <a class="mm-item" href="/results/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.3 14.6l2 2 3.6-3.8"/></svg></span><span class="mm-tx"><span class="mm-ti">成約実績</span><span class="mm-de">これまでに成約した物件の一覧です</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="market">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">相場を知る<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel mm-panel-wide">
+          <a class="mm-item" href="/area/#ranking"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-5.5M11 20.5V7M16 20.5v-8.5"/></svg></span><span class="mm-tx"><span class="mm-ti">坪単価ランキング</span><span class="mm-de">10エリア・地区別の最新相場ランキング</span></span></a>
+          <div class="mm-sec">エリア別の相場を見る</div>
+          <div class="mm-cities"><a href="/area/kawanishi/">川西市</a><a href="/area/inagawa/">猪名川町</a><a href="/area/takarazuka/">宝塚市</a><a href="/area/itami/">伊丹市</a><a href="/area/amagasaki/">尼崎市</a><a href="/area/kobe/">神戸市</a><a href="/area/osaka/">大阪市</a><a href="/area/nishinomiya/">西宮市</a><a href="/area/neyagawa/">寝屋川市</a><a href="/area/kyoto/">京都市</a></div>
+          <a class="mm-more" href="/area/">対応エリア一覧を見る →</a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="buy">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">買う<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/buyer/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M15.8 15.8L21 21"/></svg></span><span class="mm-tx"><span class="mm-ti">買いたい方へ</span><span class="mm-de">物件探しの支援と購入のご相談</span></span></a>
+          <a class="mm-item" href="/sell/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.5"/></svg></span><span class="mm-tx"><span class="mm-ti">売物件一覧</span><span class="mm-de">現在販売中・買取中の物件一覧</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="know">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">知る・会社<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/blog/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5c1.5-.7 3.8-.7 6 1 2.2-1.7 4.5-1.7 6-1v13.7c-1.5-.7-3.8-.7-6 1-2.2-1.7-4.5-1.7-6-1z"/><path d="M12 4.5v13.7"/></svg></span><span class="mm-tx"><span class="mm-ti">コラム</span><span class="mm-de">売却・相続・空き家の基礎知識を解説</span></span></a>
+          <a class="mm-item" href="/about/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2"/><path d="M10.5 21v-3.5h3V21"/></svg></span><span class="mm-tx"><span class="mm-ti">会社概要</span><span class="mm-de">会社情報・所在地・代表者について</span></span></a>
+          <a class="mm-item" href="/for-agent/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.2A2.2 2.2 0 0 1 11.2 4h1.6A2.2 2.2 0 0 1 15 6.2V8"/><path d="M3 13h18"/></svg></span><span class="mm-tx"><span class="mm-ti">業者の方へ</span><span class="mm-de">不動産会社・士業の方との連携窓口</span></span></a>
+        </div>
+      </div>
+    </nav>
+        <div class="header-contact">
+      <a href="tel:09081616489" class="hdr-sales" data-track="header-sales"><span>営業電話はコチラ</span><b>090-8161-6489</b></a>
+            <a href="tel:0727028043" class="header-tel">072-702-8043</a>
+        </div>
+    </header>
+<main>
+<article class="cms-article">
+  <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/blog/">コラム</a> ＞ <a href="/blog/c/akiya/">空き家・相続</a> ＞ 空き家売却は入口が9割！北摂・京阪・東大阪の実績と失敗しない相談先【後編】</p>
+  <div class="cms-post-meta"><span class="cms-cat">空き家・相続 / 活用と処分</span>
+    <time datetime="2026-12-05">2026年12月5日</time>
+    
+    <span>執筆：瀧 幸治（宅地建物取引士）</span></div>
+  <h1>空き家売却は入口が9割！北摂・京阪・東大阪の実績と失敗しない相談先【後編】</h1>
+  <img class="cms-eyecatch" src="https://agentyell.jp/assets/img/blog-kaitori-vs-chukai-02-eyecatch.webp" alt="空き家売却は入口が9割！北摂・京阪・東大阪の実績と失敗しない相談先【後編】" fetchpriority="high" referrerpolicy="no-referrer">
+  <nav class="cms-toc" aria-label="目次"><p class="cms-toc-title">目次</p><ol><li><a href="#sec-1">1. 実は「出口」より「入口」が9割！空き家売却で本当に重要なコンサルティングとは</a></li><li><a href="#sec-2">2. 従来の不動産会社と「エージェントエール」の決定的な違い</a></li><li><a href="#sec-3">3. 川西市から北摂・京阪・東大阪まで！広域の空き家売却・売買実績</a></li><li><a href="#sec-4">4. 空き家売却・管理に関するよくある質問（FAQ）</a></li><li><a href="#sec-5">5. まとめ：後悔しない空き家売却は「入口の整理」から</a></li></ol></nav>
+  <div>
+<p>前編では「放置リスクと2027年2つの期限」および「買取業者 vs 仲介業者の違い」を比較レポートで解説しました。</p>
+<p>（※前編をまだお読みでない方は、<a>【前編】空き家売却は買取vs仲介どっちが得？</a>もあわせてご覧ください）</p>
+</div>
+
+<p>後編では、手取り額を数百万円単位で変える<strong>「入口のコンサルティング」の具体策</strong>、市役所窓口の注意点、囲い込みゼロの売却スタイル、そして<strong>川西市・北摂・京阪・東大阪エリアの解決実績12件とよくある質問</strong>をお届けします。</p>
+
+<h2 id="sec-1">1. 実は「出口」より「入口」が9割！空き家売却で本当に重要なコンサルティングとは</h2>
+
+<p>空き家売却の現場で一番もったいない失敗は、<strong>「物件の整理（入口）をしないまま、いきなり出口（買取業者か仲介か）を選んでしまうこと」</strong>です。</p>
+
+<p>前編のブランドバッグの例で考えてみてください。ホコリをかぶり、金具が外れかけ、鑑定書も行方不明のままメルカリに出しても、誰も適正価格では買ってくれません。逆に、専門家が少し手入れをして「本物の証明」と「魅力が伝わる状態」に整えれば、欲しがる買主が次々と現れます。</p>
+
+<p>空き家はブランド品以上に複雑です。<strong>「売れる状態・売りやすいカタチに整えること（入口）」</strong>には、単なる売買仲介ではなく、次のような<strong>コンサルティングのノウハウと専門家ネットワーク（人脈）</strong>が欠かせません。</p>
+
+<div>
+<p>手取り額を左右する「入口の4大コンサルティング」</p>
+<ol>
+<li><strong>「解体して更地」vs「古家付き現況」の損益診断：</strong>良かれと思って先に200万円かけて解体したのに、土地の売値が100万円しか上がらず損をする――これは非常に多い失敗です。解体費・固定資産税・3,000万円控除の適用条件まで逆算して判断します。</li>
+<li><strong>境界・接道・再建築不可の法的クリア：</strong>古い住宅地（特に東大阪や京阪・北摂の旧市街地）では、お隣との境界が曖昧だったり、道路幅が狭く建て替えに工夫が必要だったりします。土地家屋調査士や建築士と連携し、「買主が住宅ローンを組める状態」に道筋をつけます。</li>
+<li><strong>相続登記・遺産分割・税金対策の同時進行：</strong>司法書士・税理士とタッグを組み、「誰の名義で、いつ売れば一番税金が安く済むか」を売却前から設計します。</li>
+<li><strong>残置物整理・ハウスクリーニングの適正手配：</strong>仏壇の供養や大量の家財処分も、優良な専門業者と連携することで費用を抑えつつ、ご家族の心理的・体力的な負担を大幅に減らします。</li>
+</ol>
+</div>
+
+<figure><img src="https://agentyell.jp/assets/img/blog-kaitori-vs-chukai-02-eyecatch.webp" alt="「1. 実は「出口」より「入口」が9割！空き家売却で本当に重要なコンサルティングとは」のイメージ" loading="lazy"></figure>
+
+<p>最初に「買取専門会社」だけへ相談すると、当然ながら「買取しかできません（だからこの安い金額です）」と言われがちです。逆に、一般的な「仲介専門会社」は手間のかかる空き家を敬遠しがちです。</p>
+
+<p><strong>入口でしっかり物件を診断し、「仲介で高く売る戦略」と「買取で確実に手放す戦略」の両方を並べて比較提案できる相談先</strong>こそが、結果的にあなたとご家族の手元に最も多くのお金と安心を残してくれます。</p>
+
+<div>
+<p>【ミニコラム】相談先の選び方</p>
+<p>「相続や空き家のことで市役所に相談に行ったけれど、なかなか話が進まなかった…」という方へ</p>
+<p>空き家や相続の悩みが出たとき、「まずは安心できそうな市役所や公的団体の無料相談窓口へ行ってみよう」と考える方は非常に多くいらっしゃいます。実際に窓口の方は親切に制度のパンフレットや一般的な手続きの流れを教えてくれます。</p>
+<p>ただ、自治体の窓口はあくまで公平な行政サービスの場であるため、<strong>「この家はいくらで売れるのか」「解体と現況渡しはどちらが得か」「お隣との境界や相続税をどう調整すべきか」</strong>といった、個別具体的な不動産実務や専門知識を要する判断までは踏み込めない仕組みになっています。その結果、「司法書士へ行ってください」「不動産会社に聞いてください」と案内され、かえって何度も足を運ぶことになってしまうケースが少なくありません。</p>
+<p>最初から空き家の売却実務と士業連携を熟知した専門家へ直接ご相談いただく方が、たらい回しにならず、結果的に一番早く・効率的に解決へ進める場合が多いのです。</p>
+</div>
+
+<div>
+<p>「買取と仲介、うちの実家はどっちが正解？」を無料で診断します</p>
+<p>遠方にお住まいのご家族からのご相談も歓迎です。まずは状況整理からお手伝いします。</p>
+<div>
+<a href="https://www.agentyell.jp/form/" rel="noopener">無料AI査定を試す</a>
+<a href="https://lin.ee/lTGIkc2" rel="noopener">公式LINEで気軽に相談</a>
+<a href="https://www.agentyell.jp/contact/" rel="noopener">Webからお問い合わせ</a>
+</div>
+</div>
+
+<h2 id="sec-2">2. 従来の不動産会社と「エージェントエール」の決定的な違い</h2>
+
+<p>従来の多くの不動産会社では、売主様と買主様の両方から手数料をもらう「両手仲介」を狙うあまり、他社からの購入希望者の紹介を意図的に断る<strong>「囲い込み（かこいこみ）」</strong>が長年の問題になってきました。囲い込みが起きると、せっかく高く買ってくれる人が別の会社にいてもチャンスを逃し、結果として値下げや安価な買取へ誘導されてしまうリスクがあります。</p>
+
+<div>
+<p>合同会社エージェントエールは「100% 依頼主側（売主様側）」に立つスタイルです</p>
+<p>私たち<a href="https://www.agentyell.jp" rel="noopener">合同会社エージェントエール（川西市・北摂・京阪・東大阪の空き家売却・売買相談）</a>は、従来の「囲い込みありきスタイル」を徹底して排除しています。</p>
+<ul>
+<li><strong>売主様の利益最優先（囲い込みゼロ）：</strong>全国の不動産会社へ物件情報を広くオープンにし、最も条件の良い買主様を公平に探します。</li>
+<li><strong>入口からの一貫コンサルティング：</strong>「仲介で高く売る道」と「買取で早く手放す道」の両方を正直にシミュレーションし、ご納得いただける最善策を一緒に選びます。</li>
+<li><strong>データに基づく根拠ある査定：</strong>耳障りの良い高すぎる査定額で契約だけ迫ることはせず、実際の取引データをもとに現実的な売却戦略をご提示します。</li>
+<li><strong>ITが苦手な方にも寄り添う丁寧なサポート：</strong>難しい専門用語は使わず、お電話や対面・郵送なども交えながら、ご本人様・離れて暮らすご親族様の歩幅に合わせて進めます。</li>
+</ul>
+</div>
+
+<h2 id="sec-3">3. 川西市から北摂・京阪・東大阪まで！広域の空き家売却・売買実績</h2>
+
+<p>「会社が兵庫県川西市にあるけれど、大阪や奈良、京都にある実家も相談できるの？」というご質問をよくいただきます。ご安心ください。</p>
+
+<p>合同会社エージェントエールは、拠点である<strong>兵庫県川西市をはじめとする北摂エリア</strong>はもちろん、<strong>京阪エリア・東大阪エリア（東大阪市・寝屋川市・枚方市・守口市・門真市・八尾市・四條畷市・大東市・柏原市）</strong>を重点対応地域として、空き家売却・不動産売買の豊富な実績を積み重ねています。</p>
+
+<div>
+<table>
+<tr><th>No.</th><th>売却実績エリア（所在地）</th><th>最寄り沿線・駅</th></tr>
+<tr><td>1</td><td>大阪府門真市宮野町</td><td>京阪本線（守口市駅）</td></tr>
+<tr><td>2</td><td>奈良県生駒市中菜畑二丁目</td><td>近鉄生駒線（菜畑駅）</td></tr>
+<tr><td>3</td><td>大阪府東大阪市日下町二丁目</td><td>近鉄奈良線（石切駅）</td></tr>
+<tr><td>4</td><td>大阪府高槻市山手町二丁目</td><td>JR京都線（高槻駅）</td></tr>
+<tr><td>5</td><td>奈良県大和郡山市額田部北町</td><td>近鉄橿原線（大和小泉駅）</td></tr>
+<tr><td>6</td><td>大阪府富田林市大字龍泉</td><td>南海高野線（富田林駅）</td></tr>
+<tr><td>7</td><td>大阪府大阪市生野区鶴橋三丁目</td><td>JR大阪環状線（鶴橋駅）</td></tr>
+<tr><td>8</td><td>兵庫県川西市多田院</td><td>能勢電鉄妙見線（多田駅）</td></tr>
+<tr><td>9</td><td>兵庫県神崎郡市川町小谷</td><td>JR播但線（寺前駅）</td></tr>
+<tr><td>10</td><td>奈良県北葛城郡上牧町米山台三丁目</td><td>近鉄田原本線（大輪田駅）</td></tr>
+<tr><td>11</td><td>京都府京都市東山区福稲柿本町</td><td>京阪本線（祇園四条駅）</td></tr>
+<tr><td>12</td><td>兵庫県尼崎市大庄西町四丁目</td><td>JR神戸線（立花駅）</td></tr>
+</table>
+</div>
+
+<p>北摂（川西市・高槻市ほか）や、東大阪市・門真市・守口市・枚方市・寝屋川市・八尾市・大東市・四條畷市・柏原市といった京阪・東大阪エリアの不動産売買は、地域の特性を把握しているからこそできる提案があります。遠方にお住まいの方でも現地確認・役所調査からお任せください。詳しくは<a href="https://www.agentyell.jp" rel="noopener">合同会社エージェントエール公式サイト</a>もご覧ください。</p>
+
+<figure><img src="https://agentyell.jp/assets/img/blog-kaitori-vs-chukai-02-body.webp" alt="「3. 川西市から北摂・京阪・東大阪まで！広域の空き家売却・売買実績」のイメージ" loading="lazy"></figure>
+
+<h2 id="sec-4">4. 空き家売却・管理に関するよくある質問（FAQ）</h2>
+
+<div>
+<p><span>Q1.</span> 家の中に家具や荷物がそのまま残っていますが、相談できますか？</p>
+<p><strong>A.</strong> はい、まったく問題ありません。片付ける前にご相談いただく方が、むしろ無駄な費用をかけずに済むケースが多いです。現状のまま売る方法や、必要なものだけ残して専門業者に整理を任せる段取りまでご提案します。</p>
+</div>
+
+<div>
+<p><span>Q2.</span> 亡くなった親の名義のまま（相続登記前）でも話を聞いてもらえますか？</p>
+<p><strong>A.</strong> はい、大丈夫です。売却のタイミングや3,000万円特別控除の条件に合わせて、連携する司法書士とともに相続登記の段取りからサポートいたします。2027年3月末の猶予期限が近づいていますので、お早めにご相談ください。</p>
+</div>
+
+<div>
+<p><span>Q3.</span> 他社で「古すぎて売れない」「道が狭い」と断られた家でも大丈夫ですか？</p>
+<p><strong>A.</strong> ぜひ一度ご相談ください。当社は「入口のコンサルティング」を強みとしており、お隣との調整やリフォーム・再生を得意とする買い手とのマッチングなど、通常の仲介会社では扱いきれない空き家の解決実績が多数ございます。</p>
+</div>
+
+<div>
+<p><span>Q4.</span> まだ売ると決めていません。査定や相談だけでもお金はかかりますか？</p>
+<p><strong>A.</strong> ご相談・査定はすべて無料です。「とりあえず今の相場だけ知って家族と話し合いたい」という段階でも大歓迎ですので、まずは無料AI査定や公式LINEからお気軽にご利用ください。</p>
+</div>
+
+<div>
+<p><span>Q5.</span> パソコンやスマホの操作が苦手なのですが、電話だけでも相談できますか？</p>
+<p><strong>A.</strong> もちろんです。会社の固定電話（<strong>072-702-8043</strong>）へ直接お電話いただければ、専門用語を使わずに丁寧にお話を伺います。ご自宅や現地でのお打ち合わせにも対応しております。</p>
+</div>
+
+<h2 id="sec-5">5. まとめ：後悔しない空き家売却は「入口の整理」から</h2>
+
+<p>空き家売却で「買取業者に頼むか、仲介業者に頼むか」を迷う前に、まずは<strong>その空き家が本来持つ価値と、税金・登記・建物の課題を整理すること（入口のコンサルティング）</strong>が、ご家族の大切な資産を守る一番の近道です。</p>
+
+<p>「こんなことを聞いてもいいのかな？」と思うような小さな疑問でも構いません。川西市をはじめ、北摂・京阪・東大阪（東大阪市・寝屋川市・枚方市・守口市・門真市・八尾市・四條畷市・大東市・柏原市）および近畿一円の空き家売却・売買のご相談は、<strong>100%依頼主側に立つ合同会社エージェントエール</strong>へ安心してお任せください。</p>
+
+<div>
+<p>まずはお気軽にご相談ください（相談・査定無料）</p>
+<p>ご都合の良い方法をお選びいただけます。しつこい営業はいたしません。</p>
+<div>
+<a href="https://www.agentyell.jp/form/" rel="noopener">無料AI査定（約60秒）</a>
+<a href="https://lin.ee/lTGIkc2" rel="noopener">公式LINEチャットで相談</a>
+<a href="https://www.agentyell.jp/contact/" rel="noopener">HPお問い合わせフォーム</a>
+</div>
+<div>
+<div>
+<p><strong>■ お電話でのご相談（会社代表）：</strong><br><a href="tel:0727028043" rel="noopener">072-702-8043</a></p>
+<p><strong>■ メール：</strong><a href="mailto:hello@agentyell.jp" rel="noopener">hello@agentyell.jp</a></p>
+<p><strong>■ 公式LINE無料電話：</strong>チャット画面の「＋」ボタンから「📞通話リクエスト」で直接担当者と無料通話が可能です。</p>
+<p><strong>■ Instagram：</strong><a href="https://www.instagram.com/agentyell?igsh=Mzd1NmxlNDdvd3I2&amp;utm_source=qr" rel="noopener">公式アカウントを見る</a></p>
+</div>
+<div>
+<img src="https://qr-official.line.me/gs/M_181zlaqz_GW.png?oat_content=qr" alt="合同会社エージェントエール公式LINE QRコード" loading="lazy">
+<span>LINE友だち追加</span>
+</div>
+</div>
+</div>
+
+<div>
+<p>合同会社エージェントエール</p>
+<p>兵庫県知事 (1) 第300618号 ／ 〒666-0017 兵庫県川西市火打1丁目20番10<br>TEL：072-702-8043 ／ FAX：070-702-8726<br>ホームページ：<a href="https://www.agentyell.jp" rel="noopener">https://www.agentyell.jp</a></p>
+</div>
+  <div class="cms-tags"><span>#空き家売却</span><span>#北摂・京阪・東大阪</span></div>
+  <a class="cms-lp-link" href="/lp/kaitori/" data-track="post-to-lp"><span>この記事を読んだ方へ</span><b>空き家の買取、仲介との違いは“手残り”で比べる →</b><small>買取が向く条件と、当社が成約させてきた訳あり物件の実績を見る。</small></a>
+  <div class="cms-cta">
+    <p style="margin-bottom:8px;font-weight:700">不動産のご相談は、お気軽に</p>
+    <a href="/form/">無料でAI査定</a>
+    <a class="alt" href="tel:0727028043">072-702-8043</a>
+  </div>
+  <h2 class="cms-h2">対応エリアの成約実績・お客様の声</h2>
+<div class="cms-grid"><article class="cms-card rs-card">
+  
+  <div class="cms-card-body">
+    <div class="rs-badges"><span class="cms-badge sold">成約済</span><span class="rs-badge">土地</span><span class="rs-badge">2026年9月成約</span></div>
+    
+    <h3>川西市 西多田二丁目の土地</h3>
+    
+    <div class="rs-price"><span class="rs-price-label">成約価格</span><span class="rs-price-num">1,900</span><span class="rs-price-unit">万円</span></div>
+    <ul class="cms-specs"><li><b>所在地</b>川西市 西多田二丁目</li><li><b>土地面積</b>256.85㎡</li><li><b>最寄駅</b>多田（直線約830m）</li></ul>
+    <div class="rs-point"><b>ポイント</b>変形・縄縮み</div>
+    
+  </div>
+</article>
+<article class="cms-card rs-card">
+  
+  <div class="cms-card-body">
+    <div class="rs-badges"><span class="cms-badge sold">成約済</span><span class="rs-badge">戸建</span><span class="rs-badge">2025年5月成約</span></div>
+    <div class="rs-tags"><span class="rs-tag">リフォームあり</span><span class="rs-tag">私道負担</span></div>
+    <h3>門真市 宮野町の戸建</h3>
+    
+    <div class="rs-price"><span class="rs-price-label">成約価格</span><span class="rs-price-num">388</span><span class="rs-price-unit">万円</span></div>
+    <ul class="cms-specs"><li><b>所在地</b>門真市 宮野町</li><li><b>土地面積</b>22.07㎡</li><li><b>建物面積</b>34.04㎡</li><li><b>建築年</b>1983年</li><li><b>構造</b>木造</li><li><b>最寄駅</b>萱島（直線約470m）</li><li><b>私道負担</b>2.55㎡</li></ul>
+    <div class="rs-point"><b>ポイント</b>土地面積 24.62 ㎡（内、私道負担部分 2.55 ㎡）・リフォームあり</div>
+    
+  </div>
+</article></div>
+<p class="cms-note"><a href="/results/">成約実績一覧を見る →</a>　<a href="/area/">対応エリアの一覧を見る →</a></p>
+  <aside class="cms-author">
+  <p class="cms-author-label">監修</p>
+  <p class="cms-author-name">瀧 幸治<span>（代表・宅地建物取引士）</span></p>
+  <p class="cms-author-org">合同会社エージェントエール<br>宅地建物取引業者 兵庫県知事（1）第300618号</p>
+  <p class="cms-author-link"><a href="/staff/koji/">代表プロフィールを見る →</a></p>
+</aside>
+  <section class="cms-comments" id="comments">
+  <h2 class="cms-h2">コメント</h2>
+  <p class="cms-comments-none">まだコメントはありません。最初のコメントをお待ちしています。</p>
+  <form class="cms-comment-form" id="cmtForm" novalidate>
+    <p class="cms-comment-note">感想や質問をどうぞ。コメントは確認後に表示されます。個人情報（住所・電話番号など）は書かないでください。</p>
+    <label>お名前（任意）<input type="text" id="cmtName" maxlength="20" placeholder="ニックネーム可"></label>
+    <label>コメント<textarea id="cmtText" rows="4" maxlength="1000" required placeholder="この記事についての感想・質問"></textarea></label>
+    <input type="text" id="cmtWebsite" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="cms-comment-btn">コメントを送る</button>
+    <p class="cms-comment-done" id="cmtDone" hidden>ありがとうございます。コメントを受け付けました。確認後にこのページへ表示されます。</p>
+    <p class="cms-comment-err" id="cmtErr" hidden>送信できませんでした。少し時間をおいてもう一度お試しください。</p>
+  </form>
+  <script>
+  (function(){var t0=Date.now();var f=document.getElementById('cmtForm');if(!f)return;
+  f.addEventListener('submit',function(ev){ev.preventDefault();
+    var name=document.getElementById('cmtName').value.trim();
+    var text=document.getElementById('cmtText').value.trim();
+    var web=document.getElementById('cmtWebsite').value;
+    var err=document.getElementById('cmtErr');
+    if(!text){err.hidden=false;return;}
+    fetch('https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'comment',post:'akiya-kaitori-vs-chukai-02',name:name,text:text,website:web,elapsed:Date.now()-t0})})
+    .then(function(){f.querySelectorAll('input,textarea,button').forEach(function(el){el.disabled=true;});document.getElementById('cmtDone').hidden=false;err.hidden=true;})
+    .catch(function(){err.hidden=false;});
+  });})();
+  </script>
+</section>
+  <h2 class="cms-h2">あわせて読みたい</h2><div class="cms-grid"><article class="cms-card">
+  <a class="cms-card-img" href="/blog/kaitori-chukai-1/"><img src="https://agentyell.jp/assets/img/blog-kaitori-vs-chukai-01-eyecatch.webp" alt="空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】" loading="lazy" referrerpolicy="no-referrer"></a>
+  <div class="cms-card-body">
+    <div class="cms-post-meta"><span class="cms-cat">空き家・相続 / 活用と処分</span><time datetime="2026-12-04">2026年12月4日</time></div>
+    <h3><a href="/blog/kaitori-chukai-1/">空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】</a></h3>
+    <p class="cms-note" style="margin:0">空き家売却は買取と仲介どちらが得？ブランド品売却の例えで仕組みを徹底比較。2027年期限の相続登記義務化や3000万円特別控除の注意点も分かりやすく解説します。</p>
+    <a class="cms-btn" href="/blog/kaitori-chukai-1/">続きを読む</a>
+  </div>
+</article>
+<article class="cms-card">
+  <a class="cms-card-img" href="/blog/zeikin-6bai/"><div class="cms-card-noimg">AGEnt-YeLL</div></a>
+  <div class="cms-card-body">
+    <div class="cms-post-meta"><span class="cms-cat">空き家・相続 / 空き家の管理</span><time datetime="2026-12-05">2026年12月5日</time></div>
+    <1><a href="/blog/zeikin-6bai/">空き家の固定資産税が6倍になるのはいつから？｜仕組みと回避策を解説</a></1>
+    <p class="cms-note" style="margin:0">「空き家は固定資産税が6倍になる」という話を聞いて不安になった方へ。結論から言うと、空き家になった瞬間に上がるわけではありません。上がる条件と時期、上がる前にできる対策を整理します。</p>
+    <a class="cms-btn" href="/blog/zeikin-6bai/">続きを読む</a>
+  </div>
+</article></div>
+</article>
+</main>
+<!-- Float Button Container -->
+    <div class="float-btn-container">
+        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="float-btn float-btn-line" data-track="float-line" title="LINEで相談">LINE<br>相談</a>
+        <a href="/form/" class="float-btn float-btn-inquiry" data-track="float-inquiry" title="無料査定">無料<br>査定</a>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="ft">
+  <div class="ft-in">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <p class="ft-logo"><span><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55"></picture></span></p>
+        <p class="ft-name">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
+        <p>〒666-0017 兵庫県川西市火打1丁目20-10-1105</p>
+        <p>TEL: <a href="tel:0727028043">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
+        <p class="ft-sales">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489">090-8161-6489</a></p>
+      </div>
+      <nav class="ft-links" aria-label="フッターナビゲーション">
+        <a href="/">トップ</a><a href="/about/">会社概要</a><a href="/akiya/">空き家売却</a><a href="/area/">対応エリア</a><a href="/buyer/">購入をお考えの方</a><a href="/sell/">売物件一覧</a><a href="/voice/">お客様の声</a><a href="/staff/koji/">スタッフ紹介</a><a href="/for-agent/">不動産業者様へ</a><a href="/form/">AI査定</a><a href="/blog/">コラム</a><a href="/results/">成約実績</a><a href="/data/">地区別データ</a>
+      </nav>
+    </div>
+    <p class="ft-sns-label">公式SNS（DM・メッセージでそのまま相談できます）</p>
+    <p class="ft-sns"><a href="https://lin.ee/lTGIkc2" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.85);text-decoration:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:13px;line-height:1" aria-label="公式LINEで相談"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M12 3C6.5 3 2 6.6 2 11c0 4 3.5 7.3 8.2 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.6 8.2-6.1 1.5-1.7 1.9-3.3 1.9-4.8C22 6.6 17.5 3 12 3z"/></svg>LINEで相談</a><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.85);text-decoration:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:13px;line-height:1" aria-label="公式Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>Instagram</a><a href="https://www.facebook.com/profile.php?id=61597286790767" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.85);text-decoration:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:13px;line-height:1" aria-label="公式Facebook"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.6-.1-1.4-.2-2.2-.2-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7h3z"/></svg>Facebook</a><a href="https://note.com/agentyell" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.85);text-decoration:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:13px;line-height:1" aria-label="公式note"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M5 3h11l3 3v15H5V3zm2 2v14h10V7.4L14.6 5H7zm2.5 11.5v-7h2l3 4.4v-4.4h2v7h-2l-3-4.4v4.4h-2z"/></svg>note</a><a href="https://www.tiktok.com/@agentyell" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.85);text-decoration:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:13px;line-height:1" aria-label="公式TikTok"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.8v3c-1.6 0-3-.5-4.1-1.3v6.3c0 3.4-2.4 5.7-5.6 5.7A5.4 5.4 0 0 1 5.5 15c0-3.1 2.6-5.5 5.9-5.3v3.1c-1.5-.3-2.8.7-2.8 2.2 0 1.3 1 2.3 2.3 2.3 1.4 0 2.5-1.1 2.5-2.8V3h3.2z"/></svg>TikTok</a><a href="https://www.youtube.com/@agentyell" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.85);text-decoration:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:13px;line-height:1" aria-label="公式YouTube"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z"/></svg>YouTube</a></p>
+    <div class="ft-legal">
+      <p>宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
+      <p>当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
+      <p class="ft-legal-links"><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a><a href="/sitemap/">サイトマップ</a></p>
+      <p class="ft-copy">&copy; 2026 合同会社エージェントエール. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<nav class="m-cta" aria-label="スマホ用クイック連絡">
+  <a href="tel:0727028043" data-track="bar-tel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener" data-track="bar-line"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>LINEで相談</a>
+  <a href="/form/" class="primary" data-track="bar-form"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h17"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg></span>無料AI査定</a>
+</nav>
+<script>
+        // Float Button: Show/Hide on Scroll
+        window.addEventListener('scroll', () => {
+            const container = document.querySelector('.float-btn-container');
+            if (window.scrollY >= 400) {
+                document.body.classList.add('scroll-down');
+            } else {
+                document.body.classList.remove('scroll-down');
+            }
+        });
+    </script>
+</body>
+</html>

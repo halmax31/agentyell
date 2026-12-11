@@ -358,7 +358,7 @@ ${sec('diff', '', `${kicker('違いを並べる')}
     <tr><th>向いているケース</th><td>急ぐ／再建築不可や深刻な老朽化など一般市場で売りにくい</td><td>少しでも高く／立地や条件を活かして手取りを最大化したい</td></tr>
   </tbody>
 </table></div>
-<p class="lp-note">※ 目安は一般的な傾向で、物件・地域・時期によって変わります。詳しい解説はコラム<a href="/blog/akiya-kaitori-vs-chukai-01/">【前編】空き家売却は買取vs仲介どっちが得？</a>と<a href="/blog/akiya-kaitori-vs-chukai-02/">【後編】空き家売却は入口が9割！</a>で。</p>
+<p class="lp-note">※ 目安は一般的な傾向で、物件・地域・時期によって変わります。詳しい解説はコラム<a href="/blog/kaitori-chukai-1/">【前編】空き家売却は買取vs仲介どっちが得？</a>と<a href="/blog/kaitori-chukai-2/">【後編】空き家売却は入口が9割！</a>で。</p>
 <p class="lp-body">ポイントは、<strong>価格だけを比べないこと</strong>。仲介で高く売れても、片付け費用や売れるまでの固定資産税・管理の手間がかかれば、手残りの差は縮みます。逆に、条件の良い家を買取に出すと、本来受け取れたはずの差額を手放すことになります。</p>
 ${next('では、買取が向くのはどんな家か', 'fit')}`)}
 
@@ -452,7 +452,7 @@ ${sec('how', '', `${kicker('仕組み')}
   <div><p class="lp-facts-h">2023年の法改正で対象が広がった</p><p>2023年12月13日施行の改正空家法で「管理不全空家等」が新設され、放置すれば特定空家等になるおそれがある段階でも、勧告を受けると特例が外れるようになりました。</p></div>
   <div><p class="lp-facts-h">解体すれば安くなる、とは限らない</p><p>家を取り壊すと建物分の税はなくなりますが、土地は住宅用地特例の対象外になり、土地の税額は上がります。解体の前に試算が必要です。</p></div>
 </div>
-<p class="lp-note">参考：<a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000138.html" target="_blank" rel="noopener">国土交通省「空家等対策の推進に関する特別措置法」関連情報</a>／詳しい解説はコラム<a href="/blog/akiya-koteishisanzei-6bai/">空き家の固定資産税が6倍になるのはいつから？</a>。個別の税額は、市区町村の資産税担当課でご確認ください。</p>
+<p class="lp-note">参考：<a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000138.html" target="_blank" rel="noopener">国土交通省「空家等対策の推進に関する特別措置法」関連情報</a>／詳しい解説はコラム<a href="/blog/zeikin-6bai/">空き家の固定資産税が6倍になるのはいつから？</a>。個別の税額は、市区町村の資産税担当課でご確認ください。</p>
 ${next('ご自宅はどうか、チェックしてみる', 'check')}`)}
 
 ${sec('check', 'lp-sec-warm', `${kicker('体験する')}
@@ -640,7 +640,7 @@ ${sec('limit', 'lp-sec-warm', `${kicker('期限の話')}
   <li><b>相続人が3人以上の場合、控除は1人あたり2,000万円まで</b>（2024年以降の売却）。</li>
   <li>特例が使えるのは2027年12月31日までの売却です（現行制度）。市区町村の「被相続人居住用家屋等確認書」と確定申告が必要です。</li>
 </ul>
-<p class="lp-note">参考：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3306.htm" target="_blank" rel="noopener">国税庁 No.3306 被相続人の居住用財産（空き家）を売ったときの特例</a>／詳しい解説はコラム<a href="/blog/sozoku-akiya-tokurei/">相続した空き家を売るときの3,000万円特別控除</a>。個別の税務判断は税理士にご確認ください。</p>
+<p class="lp-note">参考：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3306.htm" target="_blank" rel="noopener">国税庁 No.3306 被相続人の居住用財産（空き家）を売ったときの特例</a>／詳しい解説はコラム<a href="/blog/sozoku-tokurei/">相続した空き家を売るときの3,000万円特別控除</a>。個別の税務判断は税理士にご確認ください。</p>
 ${next('相続した家を売った事例', 'ev')}`)}
 
 ${sec('ev', '', `${kicker('証拠')}
@@ -675,7 +675,7 @@ ${next('ご相談はこちらから', 'end')}`)}
 
 ${sec('end', 'lp-sec-navy', `<h2 class="lp-h2">売るかどうかは、<br>価格を知ってから決めてください</h2>
 ${ctaBlock('end', '', [ctaLink('assess', 'end', { primary: true }), ctaLink('phone', 'end')], callbackForm('end'))}
-<p class="lp-links">あわせて見る：<a href="/results/">成約実績</a>／<a href="/voice/">お客様の声</a>／<a href="/blog/akiya-koteishisanzei-6bai/">空き家の固定資産税が6倍になるのはいつから？</a></p>`)}
+<p class="lp-links">あわせて見る：<a href="/results/">成約実績</a>／<a href="/voice/">お客様の声</a>／<a href="/blog/zeikin-6bai/">空き家の固定資産税が6倍になるのはいつから？</a></p>`)}
 `;
   return page({ lp: 'sozoku', crumb: '相続した実家の売却相談',
     title: '相続した実家を売るなら｜3,000万円特例の期限と、相続人が遠方でも進める手順 AGEnt-YeLL',

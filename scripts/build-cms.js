@@ -27,6 +27,32 @@ const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</
 const jld = (o) => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>';
 const jpDate = (d) => (d && /^\d{4}-\d{2}-\d{2}/.test(d)) ? `${+d.slice(0, 4)}年${+d.slice(5, 7)}月${+d.slice(8, 10)}日` : '';
 const safeId = (p) => /^[A-Za-z0-9][A-Za-z0-9_-]{0,78}$/.test(String(p.id));
+// 記事URL短縮(2026-12-11 Taki指示): シートの記事IDは変えず、公開URLだけ短いスラッグにする。
+// 旧URLは vercel.json の301リダイレクトで新URLへ。新規記事はシート側で最初から短いIDを付けること。
+const SLUG_MAP = {
+  'akiya-kaitori-vs-chukai-01': 'kaitori-chukai-1',
+  'akiya-kaitori-vs-chukai-02': 'kaitori-chukai-2',
+  'akiya-koteishisanzei-6bai': 'zeikin-6bai',
+  'sozoku-akiya-tokurei': 'sozoku-tokurei',
+  'akiya-kanri-choice-01': 'kanri-choice',
+  'akiya-kanri-kanrifuzen-02': 'kanri-fuzen',
+  'akiya-kanri-kihon-03': 'kanri-kihon',
+  'akiya-kanri-souba-04': 'kanri-souba',
+  'akiya-kanri-keiyaku-05': 'kanri-keiyaku',
+  'akiya-kanri-souzokumae-06': 'kanri-sozokumae',
+  'akiya-kanri-tsugitte-07': 'kanri-tsugi',
+  'akiya-kanri-kawanishi-matome-08': 'kanri-matome',
+};
+const CAT_SLUG_MAP = { 'c2utj': 'soudan' }; // 空き家売却・相続相談(シート自動生成のランダムIDを意味のある短い名前に)
+// 地域表記(2026-12-11 Taki指示): 内容が対応エリア全体に当てはまる一般記事まで全て「川西市」タグに
+// なっていたため、川西市固有の内容(相談窓口・補助制度まとめ)以外はエリアタグを外す。
+// 本文中の川西市の実例・相談窓口・会社住所は事実なのでそのまま残す。
+const AREA_SPECIFIC_POSTS = new Set(['akiya-kanri-kawanishi-matome-08']);
+// メタ説明の誤り修正: 固定資産税記事に空き家管理#1の説明文が入っていた(シート側も要修正)
+const DESC_FIX = {
+  'akiya-koteishisanzei-6bai': '空き家の固定資産税が最大6倍になるのはいつから？住宅用地特例が外れる条件と勧告までの流れ、上がる前にできる対策を、川西・宝塚・伊丹をはじめ対応エリアの不動産専門家が分かりやすく解説します。',
+};
+const postSlug = (p) => p.slug || SLUG_MAP[p.id] || p.id;
 const num = (n) => (n == null || n === '') ? '' : Number(n).toLocaleString('ja-JP');
 
 // ---------- データ取得 ----------
@@ -253,7 +279,7 @@ function propDetail(p, areas) {
 const catOf = (p) => p.catL || p.category || '';
 function postCard(p, h) {
   const H = h || 'h3';
-  const href = `/blog/${encodeURIComponent(p.id)}/`;
+  const href = `/blog/${encodeURIComponent(postSlug(p))}/`;
   const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" referrerpolicy="no-referrer">` : '<div class="cms-card-noimg">AGEnt-YeLL</div>';
   return `<article class="cms-card">
   <a class="cms-card-img" href="${href}">${img}</a>
@@ -381,7 +407,16 @@ function commentsSection(p, comments) {
 // 記事末尾の証拠ブロック: その記事のエリアの成約実績(声の引用は resultCard 内に含む)を最大2件＋実績一覧・エリアページへの導線。
 // そのエリアの実績が無ければブロック自体を出さない
 function postEvidenceHtml(p, allResults, reviewsByCase, areas) {
-  if (!p.areaCity || !allResults || !allResults.length) return '';
+  if (!allResults || !allResults.length) return '';
+  if (!p.areaCity) {
+    // 一般記事(対応エリア全体向け): 特定の市に寄せず、対応エリアの実績を市をまたいで出す
+    const seen = new Set(); const mine = [];
+    for (const r of allResults) { if (!seen.has(r.city)) { seen.add(r.city); mine.push(r); } if (mine.length >= 2) break; }
+    if (!mine.length) return '';
+    return `<h2 class="cms-h2">対応エリアの成約実績・お客様の声</h2>
+<div class="cms-grid">${mine.map((r) => resultCard(r, reviewsByCase)).join('\n')}</div>
+<p class="cms-note"><a href="/results/">成約実績一覧を見る →</a>　<a href="/area/">対応エリアの一覧を見る →</a></p>`;
+  }
   const mine = allResults.filter((r) => r.city === p.areaCity).slice(0, 2);
   if (!mine.length) return '';
   const area = (areas || []).find((a) => a.city === p.areaCity);
@@ -403,7 +438,7 @@ function authorBlockHtml() {
 }
 
 function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
-  const url = `/blog/${encodeURIComponent(p.id)}/`;
+  const url = `/blog/${encodeURIComponent(postSlug(p))}/`;
   const catLink = catOf(p) ? (() => { const c = cats.find((x) => x.name === catOf(p)); return c && c.count > 0 ? `<a href="/blog/c/${esc(c.slug)}/">${esc(catOf(p))}</a>` : esc(catOf(p)); })() : '';
   const rel = relatedPosts(p, posts);
   // 目次（新64）: 本文の h2 に id を振り、2つ以上あれば目次ナビを自動生成する
@@ -653,7 +688,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
     .concat(hasResults ? [`<url><loc>${SITE}/results/</loc><lastmod>${today}</lastmod><priority>0.6</priority></url>`] : [])
     .concat((cats || []).filter((c) => c.count > 0).map((c) => `<url><loc>${SITE}/blog/c/${c.slug}/</loc><lastmod>${today}</lastmod><priority>0.5</priority></url>`))
     .concat((areas || []).filter((a) => a.count > 0).map((a) => `<url><loc>${SITE}/blog/area/${a.slug}/</loc><lastmod>${today}</lastmod><priority>0.5</priority></url>`))
-    .concat(posts.map((p) => `<url><loc>${SITE}/blog/${encodeURIComponent(p.id)}/</loc><lastmod>${p.updatedAt || p.date}</lastmod><priority>0.6</priority></url>`))
+    .concat(posts.map((p) => `<url><loc>${SITE}/blog/${encodeURIComponent(postSlug(p))}/</loc><lastmod>${p.updatedAt || p.date}</lastmod><priority>0.6</priority></url>`))
     .concat(props.filter((p) => p.status !== '成約済').map((p) => `<url><loc>${SITE}/sell/${encodeURIComponent(p.id)}/</loc><lastmod>${p.updatedAt || today}</lastmod><priority>0.6</priority></url>`));
   x = x.replace('</urlset>', `  <!-- cms:start -->\n  ${urls.join('\n  ')}\n  <!-- cms:end -->\n</urlset>`);
   wr(f, x);
@@ -683,12 +718,27 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
         })
     : s;
   if (posts) posts.forEach((p) => {
+    p.slug = SLUG_MAP[p.id] || p.id;
     p.image = fixDriveImg(p.image);
     p.bodyHtml = fixDriveImg(p.bodyHtml);
+    // 本文・説明文中の旧記事URL/旧カテゴリURLを新URLに統一
+    const fixOldUrls = (t) => {
+      if (typeof t !== 'string') return t;
+      for (const [oldId, newSlug] of Object.entries(SLUG_MAP)) t = t.split(`/blog/${oldId}/`).join(`/blog/${newSlug}/`);
+      for (const [oldId, newSlug] of Object.entries(CAT_SLUG_MAP)) t = t.split(`/blog/c/${oldId}/`).join(`/blog/c/${newSlug}/`);
+      return t;
+    };
+    p.bodyHtml = fixOldUrls(p.bodyHtml);
+    if (DESC_FIX[p.id]) p.seoDescription = DESC_FIX[p.id];
+    p.seoDescription = fixOldUrls(p.seoDescription);
+    if (!AREA_SPECIFIC_POSTS.has(p.id)) {
+      p.areaCity = ''; // 一般記事は川西市タグを外す(エリア一覧・チップ・証拠ブロックに効く)
+      if (Array.isArray(p.tags)) p.tags = p.tags.filter((t) => !String(t).startsWith('川西市'));
+    }
     // 更新日が公開日より前の記事は公開日に丸める(dateModified<datePublished の不整合対策)
     if (p.updatedAt && p.date && p.updatedAt < p.date) p.updatedAt = p.date;
   });
-  try { cats = (await getJson('categories')).items.filter((c) => /^[A-Za-z0-9-]+$/.test(c.slug)); } catch (e) { log.push('カテゴリの取得に失敗(分類ページなし): ' + e.message); }
+  try { cats = (await getJson('categories')).items.filter((c) => /^[A-Za-z0-9-]+$/.test(c.slug)); cats.forEach((c) => { c.slug = CAT_SLUG_MAP[c.slug] || c.slug; }); } catch (e) { log.push('カテゴリの取得に失敗(分類ページなし): ' + e.message); }
   try { areas = (await getJson('areas')).items.filter((a) => /^[A-Za-z0-9-]+$/.test(a.slug)); } catch (e) { log.push('エリアの取得に失敗(エリアページなし): ' + e.message); }
   let resultsApi = null;
   try { resultsApi = (await getJson('results')).items; } catch (e) { log.push('成約実績の取得に失敗: ' + e.message); }
@@ -806,7 +856,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
       try { commentsByPost[p.id] = (await getJson('comments', '&post=' + encodeURIComponent(p.id))).items; }
       catch (e) { commentsByPost[p.id] = []; log.push('コメント取得に失敗(' + p.id + '): ' + e.message); }
     }
-    posts.forEach((p) => wr(`blog/${p.id}/index.html`, blogPost(p, posts, cats, commentsByPost[p.id], allResults, reviewsByCase, areas)));
+    posts.forEach((p) => wr(`blog/${postSlug(p)}/index.html`, blogPost(p, posts, cats, commentsByPost[p.id], allResults, reviewsByCase, areas)));
     log.push(`ブログ ${posts.length}件`);
   }
   if (reviews) {

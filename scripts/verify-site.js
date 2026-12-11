@@ -220,6 +220,20 @@ section('9. 内部リンク全数チェック(存在しないページへのリ�
   }
   existing.add('/'); // index.html already covered but ensure root
   existing.add('/terms/');
+  // 生成ページ(コラム記事・カテゴリ・エリア・実績・物件・地区索引等)は実ファイルで存在確認する
+  // (PAGES固定リストだけだと実在する生成ページへのリンクまで「存在しない」と誤判定していた)
+  const scanDirs = ['blog', 'blog/c', 'blog/area', 'data', 'sell', 'area', 'lp', 'tools'];
+  for (const d of scanDirs) {
+    const abs = path.join(ROOT, d);
+    if (!fs.existsSync(abs)) continue;
+    for (const e of fs.readdirSync(abs, { withFileTypes: true })) {
+      if (e.isDirectory() && fs.existsSync(path.join(abs, e.name, 'index.html'))) existing.add(`/${d}/${e.name}/`);
+    }
+    if (fs.existsSync(path.join(abs, 'index.html'))) existing.add(`/${d}/`);
+  }
+  for (const d of ['results', 'sitemap', 'voice', 'akiya', 'buyer', 'form', 'privacy', 'about']) {
+    if (fs.existsSync(path.join(ROOT, d, 'index.html'))) existing.add(`/${d}/`);
+  }
 
   const hrefRe = /href="(\/[a-zA-Z0-9\-_/]*\/)"/g;
   const allTargets = new Set();

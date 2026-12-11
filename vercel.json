@@ -3,6 +3,136 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/blog/akiya-kaitori-vs-chukai-01",
+      "destination": "/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kaitori-vs-chukai-01/",
+      "destination": "/blog/kaitori-chukai-1/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kaitori-vs-chukai-02",
+      "destination": "/blog/kaitori-chukai-2/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kaitori-vs-chukai-02/",
+      "destination": "/blog/kaitori-chukai-2/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-koteishisanzei-6bai",
+      "destination": "/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-koteishisanzei-6bai/",
+      "destination": "/blog/zeikin-6bai/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sozoku-akiya-tokurei",
+      "destination": "/blog/sozoku-tokurei/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/sozoku-akiya-tokurei/",
+      "destination": "/blog/sozoku-tokurei/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-choice-01",
+      "destination": "/blog/kanri-choice/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-choice-01/",
+      "destination": "/blog/kanri-choice/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-kanrifuzen-02",
+      "destination": "/blog/kanri-fuzen/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-kanrifuzen-02/",
+      "destination": "/blog/kanri-fuzen/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-kihon-03",
+      "destination": "/blog/kanri-kihon/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-kihon-03/",
+      "destination": "/blog/kanri-kihon/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-souba-04",
+      "destination": "/blog/kanri-souba/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-souba-04/",
+      "destination": "/blog/kanri-souba/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-keiyaku-05",
+      "destination": "/blog/kanri-keiyaku/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-keiyaku-05/",
+      "destination": "/blog/kanri-keiyaku/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-souzokumae-06",
+      "destination": "/blog/kanri-sozokumae/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-souzokumae-06/",
+      "destination": "/blog/kanri-sozokumae/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-tsugitte-07",
+      "destination": "/blog/kanri-tsugi/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-tsugitte-07/",
+      "destination": "/blog/kanri-tsugi/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-kawanishi-matome-08",
+      "destination": "/blog/kanri-matome/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/akiya-kanri-kawanishi-matome-08/",
+      "destination": "/blog/kanri-matome/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c/c2utj",
+      "destination": "/blog/c/soudan/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/c/c2utj/",
+      "destination": "/blog/c/soudan/",
+      "permanent": true
+    },
+    {
       "source": "/company",
       "has": [
         {
