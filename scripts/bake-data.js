@@ -152,9 +152,9 @@ function loadTemplate(root) {
 }
 
 const MCTA_HTML = `<nav class="m-cta" aria-label="スマホ用クイック連絡">
-  <a href="tel:0727028043"><span class="ic" aria-hidden="true">📞</span>電話する</a>
-  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span>LINE相談</a>
-  <a href="/form/" class="primary"><span class="ic" aria-hidden="true">🏠</span>AI査定</a>
+  <a href="tel:0727028043" data-track="bar-tel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener" data-track="bar-line"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>LINEで相談</a>
+  <a href="/form/" class="primary" data-track="bar-form"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h17"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg></span>無料AI査定</a>
 </nav>`;
 
 const PAGE_CSS = `<style>

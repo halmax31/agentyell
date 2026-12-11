@@ -99,15 +99,17 @@ for (const p of PAGES) {
   else fail(`${p}: 不正なtel値 ${invalid.join(', ')}`);
 }
 // 090/070 restricted to specific pages
-// ※2026-12-05更新(berger/hp-impact-1): 電話の出し分け設計（計画2-14）の確定により、
-//   090は「全ページのフッター分離注記行に1回」＋「about/for-agent の営業電話枠」が正規の掲載形。
-//   それ以外のページで2回以上出たら想定外として検出する。
+// ※2026-12-11更新: Taki指示でヘッダーに「営業電話はコチラ」090を追加。
+//   090は「全ページのヘッダー営業電話リンク1回＋フッター注記1回」＋
+//   「about/for-agent の営業電話枠」が正規の掲載形。それ以外は想定外として検出する。
 {
   const count090 = (p) => (readPage(p).match(/tel:09081616489/g) || []).length;
   const dedicated090 = ['about/index.html', 'for-agent/index.html'];
-  const bad090 = PAGES.filter(p => dedicated090.includes(p) ? count090(p) < 1 : count090(p) > 1);
+  const intl090 = ['lp/buy-japan/index.html', 'lp/buy-japan/zh/index.html', 'lp/buy-japan/ko/index.html'];
+  const bad090 = PAGES.filter(p => intl090.includes(p) ? count090(p) !== 0
+    : dedicated090.includes(p) ? count090(p) !== 3 : count090(p) !== 2);
   if (bad090.length === 0) {
-    pass('090番号の掲載範囲が正しい (フッター注記1回＋about/for-agentの営業電話枠)');
+    pass('090番号の掲載範囲が正しい (ヘッダー営業電話＋フッター注記＋about/for-agentの営業電話枠)');
   } else {
     fail(`090番号の掲載範囲が想定と異なる: ${bad090.join(', ')}`);
   }

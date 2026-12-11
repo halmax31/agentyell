@@ -93,10 +93,21 @@
     });
   }
 
+  /* スマホ固定CTAバー：FVでは隠し、300pxスクロール後に表示 */
+  function initCta() {
+    var bar = document.querySelector('.m-cta');
+    if (!bar) return;
+    document.documentElement.classList.add('cta-js');
+    function onScroll() { bar.classList.toggle('show', window.scrollY > 300); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', function () { init(); initCta(); });
   } else {
     init();
+    initCta();
   }
 })();
 
@@ -200,12 +211,17 @@
 
     /* 連絡CTA（電話／LINE／AI査定） */
     var cta = el('div', 'dw-cta');
-    cta.appendChild(link('tel:0727028043', 'dw-tel', '電話する'));
+    var telA = link('tel:0727028043', 'dw-tel', '電話する');
+    telA.setAttribute('data-track', 'drawer-tel');
+    cta.appendChild(telA);
     var lineA = link(LINE_HREF, 'dw-line', 'LINE相談');
     lineA.setAttribute('target', '_blank');
     lineA.setAttribute('rel', 'noopener');
+    lineA.setAttribute('data-track', 'drawer-line');
     cta.appendChild(lineA);
-    cta.appendChild(link('/form/', 'dw-satei', 'AI査定'));
+    var formA = link('/form/', 'dw-satei', 'AI査定');
+    formA.setAttribute('data-track', 'drawer-form');
+    cta.appendChild(formA);
     body.appendChild(cta);
 
     groups.forEach(function (g) {
@@ -216,14 +232,18 @@
           sec.appendChild(el('div', 'dw-sub', it.sub));
         } else if (it.cities) {
           var grid = el('div', 'dw-cities');
-          it.cities.forEach(function (c) { grid.appendChild(link(c.href, null, c.label)); });
+          it.cities.forEach(function (c) { var ca = link(c.href, null, c.label); ca.setAttribute('data-track', 'drawer-link'); grid.appendChild(ca); });
           sec.appendChild(grid);
         } else if (it.href) {
-          sec.appendChild(link(it.href, 'dw-link', it.label));
+          var la = link(it.href, 'dw-link', it.label); la.setAttribute('data-track', 'drawer-link'); sec.appendChild(la);
         }
       });
       body.appendChild(sec);
     });
+
+    var sales = link('tel:09081616489', 'dw-sales', '営業電話はコチラ 090-8161-6489');
+    sales.setAttribute('data-track', 'drawer-sales');
+    body.appendChild(sales);
 
     drawer.appendChild(body);
     return { overlay: overlay, drawer: drawer, closeBtn: closeBtn };
@@ -238,6 +258,7 @@
     btn.type = 'button';
     btn.setAttribute('aria-label', 'メニューを開く');
     btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('data-track', 'hamburger');
     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 6h17M3.5 12h17M3.5 18h17" stroke="#1C3B8C" stroke-width="2.2" stroke-linecap="round"/></svg>';
 
     var host = header.querySelector('.hdr-inner') ||
@@ -285,9 +306,20 @@
     }
   }
 
+  /* スマホ固定CTAバー：FVでは隠し、300pxスクロール後に表示 */
+  function initCta() {
+    var bar = document.querySelector('.m-cta');
+    if (!bar) return;
+    document.documentElement.classList.add('cta-js');
+    function onScroll() { bar.classList.toggle('show', window.scrollY > 300); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', function () { init(); initCta(); });
   } else {
     init();
+    initCta();
   }
 })();
