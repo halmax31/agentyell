@@ -134,7 +134,7 @@
      ------------------------------------------------------------ */
   var CITY_ORDER = [
     'kawanishi', 'inagawa', 'takarazuka', 'itami', 'amagasaki',
-    'nishinomiya', 'kobe', 'osaka', 'neyagawa', 'kyoto'
+    'nishinomiya', 'kobe', 'osaka', 'neyagawa', 'kyoto', 'ikeda'
   ];
   var DEFAULT_CITY = 'kawanishi';
   var MIN_N = 5;

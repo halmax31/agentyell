@@ -815,8 +815,8 @@ function topResultsStrip(list, reviewsByCase, reviews) {
   <div class="trs-in">
     <div class="trs-stats">
       <p class="trs-eyebrow">成約実績</p>
-      <p class="trs-badge">売りにくい物件の成約 <b>${total}</b>件</p>
-      <p class="trs-nums"><span><b>${wake}</b>件は訳あり・売りにくい条件でした</span></p>
+      <p class="trs-badge">成約実績 <b>${total}</b>件（掲載分）</p>
+      <p class="trs-nums"><span>うち<b>${wake}</b>件は訳あり・売りにくい条件でした</span></p>
       <a class="trs-more" href="/results/">成約実績を見る →</a>
       <a class="trs-more" href="/lp/urenai/">売れないと言われた家の相談 →</a>
       <a class="trs-more" href="/lp/norikae/">販売中なのに売れない家の原因診断 →</a>
@@ -825,6 +825,30 @@ function topResultsStrip(list, reviewsByCase, reviews) {
     ${voiceHtml}
   </div>
 </section>`;
+}
+
+// ---------- /akiya/ 用・成約実績カード3件（トップと同じ実績データから。声は出さない） ----------
+function akiyaResultsCards(list) {
+  if (!list || !list.length) return '';
+  return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0;text-align:left">' +
+    list.slice(0, 3).map((r) => {
+      const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
+      const ymText = ym ? `${ym[1]}年${parseInt(ym[2], 10)}月成約` : '';
+      const place = [r.city, r.town].filter(Boolean).join(' ');
+      return `<div style="border:1.5px solid var(--border,#e3e6ee);border-radius:14px;padding:16px;background:#fff"><p style="margin:0 0 6px;font-weight:800;color:var(--navy-d,#0F2660)">${esc(place)}${r.type ? `<span style="margin-left:8px;font-size:12px;font-weight:700;color:#666">${esc(r.type)}</span>` : ''}</p><p style="margin:0;font-size:14px">成約価格 <strong style="font-size:20px;color:var(--navy-d,#0F2660)">${esc(r.priceText)}</strong></p>${ymText ? `<p style="margin:6px 0 0;font-size:13px;color:#666">${ymText}</p>` : ''}</div>`;
+    }).join('') + '</div>';
+}
+
+// ---------- /akiya/ 用・成約実績カード3件（トップと同じ実績データから。声は出さない） ----------
+function akiyaResultsCards(list) {
+  if (!list || !list.length) return '';
+  return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0;text-align:left">' +
+    list.slice(0, 3).map((r) => {
+      const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
+      const ymText = ym ? `${ym[1]}年${parseInt(ym[2], 10)}月成約` : '';
+      const place = [r.city, r.town].filter(Boolean).join(' ');
+      return `<div style="border:1.5px solid var(--border,#e3e6ee);border-radius:14px;padding:16px;background:#fff"><p style="margin:0 0 6px;font-weight:800;color:var(--navy-d,#0F2660)">${esc(place)}${r.type ? `<span style="margin-left:8px;font-size:12px;font-weight:700;color:#666">${esc(r.type)}</span>` : ''}</p><p style="margin:0;font-size:14px">成約価格 <strong style="font-size:20px;color:var(--navy-d,#0F2660)">${esc(r.priceText)}</strong></p>${ymText ? `<p style="margin:6px 0 0;font-size:13px;color:#666">${ymText}</p>` : ''}</div>`;
+    }).join('') + '</div>';
 }
 
 // ---------- sitemap ----------
@@ -1049,6 +1073,14 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
       wr('index.html', inject(rd('index.html'), 'TOPRESULTS', strip));
       log.push('トップ実績ストリップ ' + (strip ? allResults.length + '件から生成' : 'なし（実績0件）'));
     } catch (e) { log.push('トップ実績ストリップをスキップ: ' + e.message); }
+    try {
+      wr('akiya/index.html', inject(rd('akiya/index.html'), 'AKIYARESULTS', akiyaResultsCards(allResults)));
+      log.push('空き家ページ実績カードを生成');
+    } catch (e) { log.push('空き家ページ実績カードをスキップ: ' + e.message); }
+    try {
+      wr('akiya/index.html', inject(rd('akiya/index.html'), 'AKIYARESULTS', akiyaResultsCards(allResults)));
+      log.push('空き家ページ実績カードを生成');
+    } catch (e) { log.push('空き家ページ実績カードをスキップ: ' + e.message); }
   }
   // 地域の取引事例(国土交通省「不動産取引価格情報」から「訳あり」事例。他社含む)をエリアごとに取得
   const casesMap = {};

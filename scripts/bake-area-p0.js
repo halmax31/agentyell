@@ -124,18 +124,23 @@ function blocks(slug) {
   const ratioJ = ratio >= 10 ? Math.round(ratio) : Math.round(ratio * 10) / 10;
   const rank = [...pool].sort((a, b) => b.median - a.median).slice(0, 5);
   const barW = v => Math.max(4, Math.round(Math.sqrt(v / hiR.median) * 100)); // 平方根スケール（開きが大きい市でもバーが見える）
+  // 坪単価表示：1万円/坪未満は「約0万円」にならないよう円単位の実数で出す（カウントアップ対象外）
+  const tsuboVal = (tsubo) => tsubo >= 10000
+    ? `<span data-count="${Math.round(tsubo / 10000)}">約${fmt(tsubo / 10000)}</span>万円/坪`
+    : `約${fmt(tsubo)}円/坪`;
 
   const bgImg = fs.existsSync(path.join(ROOT, 'assets/img', `area-bg-${slug}.webp`)) ? `/assets/img/area-bg-${slug}.webp` : '/assets/img/area-bg-residential-street.webp';
   const fv = `<!--P0-FV-->${CSS}<div class="p0-progress" aria-hidden="true"></div><section class="p0-sec p0-reveal" data-section="p0-fv" style="background-image:linear-gradient(rgba(255,253,250,.92),rgba(255,253,250,.97)),url('${bgImg}');background-size:cover;background-position:center"><div class="wrap">
 ${eeru('ぼく、エールくん。このページはぼくが案内するよ！')}
 <h2 class="p0-hook">${city}の土地、地区で<em>約${ratioJ}倍</em>違います。</h2>
+<p class="p0-note">※商業地と山間部など条件の違う地区を含む、両極の開きです。多くの地区はこの間に入ります。</p>
 <p class="p0-lead">同じ${city}でも、地区が違えば価格は別物。あなたの地区はどこらへんか、まず感覚で見てください（実取引${fmt(total)}件・${updatedJ}時点）。</p>
 <div class="p0-bars" role="img" aria-label="${city}の地区別土地単価。高い地区${hiR.name}は1坪約${fmt(hiR.tsubo)}円、真ん中は約${fmt(tsubo)}円、安い地区${loR.name}は約${fmt(loR.tsubo)}円">
-<div class="p0-bar"><span class="nm">${hiR.name}<small>高い地区・${hiR.n}件</small></span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="val"><span data-count="${Math.round(hiR.tsubo/10000)}">約${fmt(hiR.tsubo/10000)}</span>万円/坪</span></div>
-<div class="p0-bar mid"><span class="nm">${city}の真ん中<small>${ds.length}地区の中央</small></span><span class="track"><span class="fill" style="--w:${barW(med)}%"></span></span><span class="val"><span data-count="${Math.round(tsubo/10000)}">約${fmt(tsubo/10000)}</span>万円/坪</span></div>
-<div class="p0-bar lo"><span class="nm">${loR.name}<small>安い地区・${loR.n}件</small></span><span class="track"><span class="fill" style="--w:${barW(loR.median)}%"></span></span><span class="val"><span data-count="${Math.round(loR.tsubo/10000)}">約${fmt(loR.tsubo/10000)}</span>万円/坪</span></div>
+<div class="p0-bar"><span class="nm">${hiR.name}<small>高い地区・${hiR.n}件</small></span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="val">${tsuboVal(hiR.tsubo)}</span></div>
+<div class="p0-bar mid"><span class="nm">${city}の真ん中<small>${ds.length}地区の中央</small></span><span class="track"><span class="fill" style="--w:${barW(med)}%"></span></span><span class="val">${tsuboVal(tsubo)}</span></div>
+<div class="p0-bar lo"><span class="nm">${loR.name}<small>安い地区・${loR.n}件</small></span><span class="track"><span class="fill" style="--w:${barW(loR.median)}%"></span></span><span class="val">${tsuboVal(loR.tsubo)}</span></div>
 </div>
-<p class="p0-note">土地の実取引中央値（国土交通省「不動産情報ライブラリ」）。地区の真ん中は地区中央値の中央です。個別物件の価格を保証するものではありません。</p>
+<p class="p0-note">土地の実取引中央値（国土交通省「不動産情報ライブラリ」）。地区の真ん中は地区中央値の中央です。バーの幅は見やすさのため調整しています。個別物件の価格を保証するものではありません。</p>
 <div class="p0-needs">
 <a class="p0-need" href="#calc" data-track="p0-need-price"><small>知りたいこと 1</small><b>自分の家はいくら？</b><span class="ans">30坪なら土地だけで<strong>約${fmt(tsubo*30/10000)}万円</strong>が真ん中の目安。</span><span class="go">地区を選んで計算する →</span></a>
 <a class="p0-need" href="#p0-compare" data-track="p0-need-sell"><small>知りたいこと 2</small><b>そもそも売れる？</b><span class="ans">取引は<strong>${fmt(total)}件</strong>。古い家・荷物そのままでも進められる場合があります。</span><span class="go">仲介と買取を比べる →</span></a>
@@ -171,7 +176,7 @@ ${eeru('こんな家でも大丈夫。まずは見てみて')}
 <p class="p0-lead">当てはまれば、そのままの状態で相談できます。</p>
 </div></section><!--/P0-WORRY-->`;
 
-  const rankRows = rank.map((d, i) => `<div class="p0-bar"><span class="rk">${i + 1}</span><span class="nm">${d.name}<small>${d.n}件</small></span><span class="track"><span class="fill" style="--w:${barW(d.median)}%"></span></span><span class="val">約${fmt(d.tsubo / 10000)}万円/坪</span></div>`).join('\n');
+  const rankRows = rank.map((d, i) => `<div class="p0-bar"><span class="rk">${i + 1}</span><span class="nm">${d.name}<small>${d.n}件</small></span><span class="track"><span class="fill" style="--w:${barW(d.median)}%"></span></span><span class="val">${tsuboVal(d.tsubo)}</span></div>`).join('\n');
   const cards = `<!--P0-CARDS--><section class="p0-sec p0-reveal" id="market" data-section="p0-cards"><div class="wrap">
 ${eeru('高い地区はどこかな？ランキングだよ')}
 <h2 class="p0-h2">${city}で土地が高い地区ベスト5</h2>
@@ -179,7 +184,7 @@ ${eeru('高い地区はどこかな？ランキングだよ')}
 <div class="p0-rank">
 ${rankRows}
 </div>
-<p class="p0-note">出典：国土交通省「不動産情報ライブラリ」不動産取引価格情報（${updatedJ}時点、${ds.length}地区・${fmt(total)}件）。戸建ては土地＋建物の状態、マンションは棟ごとに変わるため、個別に査定します。</p>
+<p class="p0-note">出典：国土交通省「不動産情報ライブラリ」不動産取引価格情報（${updatedJ}時点、${ds.length}地区・${fmt(total)}件）。バーの幅は見やすさのため調整しています。戸建ては土地＋建物の状態、マンションは棟ごとに変わるため、個別に査定します。</p>
 <h2 class="p0-h2" style="margin-top:34px">数字で見る、${city}の3つの事実</h2>
 <div class="p0-insights">
 <div class="p0-insight"><b>約${ratioJ}倍</b><span>高い地区（${hiR.name}）と安い地区（${loR.name}）の土地単価の開き。市全体の平均より、地区の数字が大事です。</span></div>
@@ -222,7 +227,7 @@ ${eeru('流れは5つだけ。急がなくて大丈夫')}
 <li><b>査定</b> — 地区の相場データと物件の状態から、根拠とあわせて価格の目安をお伝えします。</li>
 <li><b>家族で話し合う</b> — 期間は自由です。急かすことはありません。</li>
 <li><b>売り方を決める</b> — 仲介・買取・持ち続ける、の中から合う方法を選びます。</li>
-<li><b>契約・引渡し</b> — 必要な書類や手続きは、登記は司法書士など専門家と連携して進めます。</li>
+<li><b>契約・引渡し</b> — 必要な書類や手続きは、登記は司法書士など専門家をご紹介します。</li>
 </ol>
 ${cta(city, 'flow')}
 </div></section>

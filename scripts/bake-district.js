@@ -71,7 +71,8 @@ function bakeDistrictTable(html, city) {
 
 function bakeRanking(html, city) {
   const districts = (city && city.districts) || [];
-  const sorted = districts.slice().sort((a, b) => (b.tsubo || 0) - (a.tsubo || 0));
+  // 表示文言「取引5件以上の地区が対象」および revamp.js の再計算（MIN_N=5）と一致させる
+  const sorted = districts.filter((d) => (d.n || 0) >= 5).sort((a, b) => (b.tsubo || 0) - (a.tsubo || 0));
   const top = sorted.slice(0, RANK_STATIC_COUNT);
   const topTsubo = top.length ? (top[0].tsubo || 0) : 0;
   const items = top.map((d, i) => {
@@ -85,7 +86,7 @@ function bakeRanking(html, city) {
   let out = html.replace(/(<ol class="rank-list">)[\s\S]*?(<\/ol>)/,
     (m, a, b) => a + '\n' + items + '\n' + b);
   out = out.replace(/(<p class="rank-note">)[\s\S]*?(<\/p>)/,
-    (m, a, b) => a + '川西市の地区別・坪単価ランキング（上位' + top.length + '地区）を表示しています。上の選択欄で他の市にも切り替えられます。' + b);
+    (m, a, b) => a + '川西市の地区別・坪単価ランキング（取引5件以上の地区から上位' + top.length + '地区）を表示しています。上の選択欄で他の市にも切り替えられます。' + b);
   return { html: out, count: top.length };
 }
 
@@ -112,6 +113,11 @@ function areaNextStep(html, cityName) {
   return html.replace(anchor, block + anchor);
 }
 
+// カウントアップの初期表示は実数（JSなし・読み上げでも読める）。JSは表示後にアニメーションする
+function fixCountupInitial(html) {
+  return html.replace(/data-countup="(\d+)">0</g, (m, n) => 'data-countup="' + n + '">' + Number(n).toLocaleString('ja-JP') + '<');
+}
+
 function bakeAll(root) {
   const log = [];
   try {
@@ -125,11 +131,17 @@ function bakeAll(root) {
       const html = fs.readFileSync(file, 'utf8');
       if (!html.includes('dist-tbody')) continue;
       const r = bakeDistrictTable(html, cities[slug]);
-      r.html = areaNextStep(r.html, cities[slug].city || slug);
+      r.html = fixCountupInitial(areaNextStep(r.html, cities[slug].city || slug));
       if (r.html !== html) {
         fs.writeFileSync(file, r.html);
         log.push(slug + ': ' + r.picked + '/' + r.total + '地区を静的焼き込み' + (r.excerpt ? '（抜粋）' : ''));
       }
+    }
+    const topIndex = path.join(root, 'index.html');
+    if (fs.existsSync(topIndex)) {
+      const html = fs.readFileSync(topIndex, 'utf8');
+      const fixed = fixCountupInitial(html);
+      if (fixed !== html) { fs.writeFileSync(topIndex, fixed); log.push('index: カウントアップ初期値を実数に'); }
     }
     const areaIndex = path.join(root, 'area', 'index.html');
     if (fs.existsSync(areaIndex) && cities[RANK_DEFAULT_CITY]) {
