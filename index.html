@@ -109,6 +109,30 @@
         "@type": "Answer",
         "text": "残置物がある状態でも相談できます。片付けが必要かどうか、現況のまま売る方がよいかは物件と条件によります。まずは状況を聞かせてください。"
       }
+    },
+{
+          "@type": "Question",
+          "name": "近所に知られずに進められますか？",
+          "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "進め方で配慮できる部分があります。たとえば、看板やチラシを出さずに進める、内覧の日時を調整する、といった方法を相談できます。ただし、契約や登記、引渡しの手続きで近隣の方に知られる可能性まで完全になくすことはできません。「知られたくない」という希望を最初にお聞かせいただければ、できる範囲とできない範囲を整理してお伝えします。"
+          }
+    },
+{
+          "@type": "Question",
+          "name": "売った後に不具合が見つかったらどうなりますか？",
+          "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "売買契約の内容によって変わります。契約不適合責任（売った後に不具合が見つかった場合の責任）の有無や期間、免責の特約をどう定めるかで、売主の負担は大きく変わります。知っていた不具合を伝えずに売ると、後で問題になる場合があります。売却前に、建物の状態や過去の修繕をできる範囲で整理し、契約書にどう書くかを一緒に確認します。紛争になった場合は弁護士への相談をおすすめします。"
+          }
+    },
+{
+          "@type": "Question",
+          "name": "共有者が複数いる場合、全員の同意が必要ですか？",
+          "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "不動産全体を売る場合は、原則として共有者全員の同意が必要とされています。ご自身の持分だけを売る方法もありますが、買主が限られる場合があります。相続登記が済んでいない、共有者の所在が分からない、といった場合は進め方が変わります。登記については司法書士、共有者間で意見が合わない場合は弁護士への相談をおすすめします。まずは名義の状態を確認するところから相談できます。"
+          }
     }
   ]
 }
@@ -359,6 +383,10 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 .hd-go{background:var(--pink);color:#fff}
 .hd-more{background:var(--cream);color:var(--navy-d)}
 .hd-note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+.hd-cities-label{font-size:12px;font-weight:700;color:rgba(255,255,255,.72);margin:12px 0 6px}
+.hd-cities{display:flex;flex-wrap:wrap;gap:6px}
+.hd-cities a{display:inline-flex;align-items:center;min-height:38px;padding:7px 13px;border:1px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;font-size:13.5px;font-weight:700;background:rgba(255,255,255,.08)}
+.hd-cities a:active{background:rgba(255,255,255,.22)}
 .mini-cta{max-width:1200px;margin:26px auto 0;padding:0 5%;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .mini-cta p{font-size:14px;color:var(--muted);margin-right:4px}
 .mini-cta a{padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700}
@@ -570,6 +598,10 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
           <input type="text" id="hdInput" placeholder="地区名（例：清和台東）" aria-label="相場を見たい地区名" autocomplete="off">
           <button type="submit" data-track="hero-district-search">相場を見る</button>
         </form>
+        <p class="hd-cities-label">市・町から選ぶ（メイン11市・町）</p>
+        <div class="hd-cities">
+          <a href="/area/kawanishi/#calc" data-track="hero-city-kawanishi">川西市</a><a href="/area/inagawa/#calc" data-track="hero-city-inagawa">猪名川町</a><a href="/area/takarazuka/#calc" data-track="hero-city-takarazuka">宝塚市</a><a href="/area/itami/#calc" data-track="hero-city-itami">伊丹市</a><a href="/area/amagasaki/#calc" data-track="hero-city-amagasaki">尼崎市</a><a href="/area/kobe/#calc" data-track="hero-city-kobe">神戸市</a><a href="/area/osaka/#calc" data-track="hero-city-osaka">大阪市</a><a href="/area/nishinomiya/#calc" data-track="hero-city-nishinomiya">西宮市</a><a href="/area/neyagawa/#calc" data-track="hero-city-neyagawa">寝屋川市</a><a href="/area/kyoto/#calc" data-track="hero-city-kyoto">京都市</a><a href="/area/ikeda/#calc" data-track="hero-city-ikeda">池田市</a>
+        </div>
         <ul class="hd-suggest" id="hdSuggest" hidden></ul>
         <div class="hd-result" id="hdResult" hidden></div>
       </div>
@@ -802,6 +834,9 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
       <details class="faq-item rv"><summary>しつこい営業電話が来ませんか？</summary><p>しません。1人運営でノルマもありません。連絡の頻度や方法は、あなたのご希望に合わせます。「検討中なので連絡は控えてほしい」と言っていただければ、その通りにします。</p></details>
       <details class="faq-item rv"><summary>相続登記が終わっていなくても相談できますか？</summary><p>できます。登記が終わっていない段階でも、売却までの段取りや必要な手続きの整理から相談いただけます。司法書士など専門家の力が必要な部分は、連携先をご案内します。</p></details>
       <details class="faq-item rv"><summary>家の中の荷物がそのまま残っていますが、売れますか？</summary><p>残置物がある状態でも相談できます。片付けが必要かどうか、現況のまま売る方がよいかは物件と条件によります。まずは状況を聞かせてください。</p></details>
+      <details class="faq-item rv"><summary>近所に知られずに進められますか？</summary><p>進め方で配慮できる部分があります。たとえば、看板やチラシを出さずに進める、内覧の日時を調整する、といった方法を相談できます。ただし、契約や登記、引渡しの手続きで近隣の方に知られる可能性まで完全になくすことはできません。「知られたくない」という希望を最初にお聞かせいただければ、できる範囲とできない範囲を整理してお伝えします。</p></details>
+      <details class="faq-item rv"><summary>売った後に不具合が見つかったらどうなりますか？</summary><p>売買契約の内容によって変わります。契約不適合責任（売った後に不具合が見つかった場合の責任）の有無や期間、免責の特約をどう定めるかで、売主の負担は大きく変わります。知っていた不具合を伝えずに売ると、後で問題になる場合があります。売却前に、建物の状態や過去の修繕をできる範囲で整理し、契約書にどう書くかを一緒に確認します。紛争になった場合は弁護士への相談をおすすめします。</p></details>
+      <details class="faq-item rv"><summary>共有者が複数いる場合、全員の同意が必要ですか？</summary><p>不動産全体を売る場合は、原則として共有者全員の同意が必要とされています。ご自身の持分だけを売る方法もありますが、買主が限られる場合があります。相続登記が済んでいない、共有者の所在が分からない、といった場合は進め方が変わります。登記については司法書士、共有者間で意見が合わない場合は弁護士への相談をおすすめします。まずは名義の状態を確認するところから相談できます。</p></details>
     </div>
   </div>
 </section>

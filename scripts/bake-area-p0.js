@@ -261,6 +261,11 @@ ${eeru('最後に、担当する人を紹介するね')}
 }
 
 function strip(html, tag) {
+  if (tag === 'CLOSING') {
+    // CLOSINGは挿入時に後ろへ '\n    ' を足すため、除去時に前後の空白行ごと畳まないと
+    // 再実行のたびに空行が1行ずつ増える（過去に蓄積した空行もここで掃除する）
+    return html.replace(/(?:[ \t]*\n)+([ \t]*)<!--P0-CLOSING-->[\s\S]*?<!--\/P0-CLOSING-->(?:\n[ \t]*)?/g, '\n$1');
+  }
   return html.replace(new RegExp(`<!--P0-${tag}-->[\\s\\S]*?<!--/P0-${tag}-->`, 'g'), '');
 }
 

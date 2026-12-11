@@ -351,6 +351,15 @@ select{
   </div>
 
   <div class="aud-bar seg-sell"><div class="aud-in"><span class="aud-badge">売りたい方へ</span><span class="aud-text">このページは「家・土地を売りたい方」向けの無料AI査定です</span><span class="aud-links"><a href="/akiya/">空き家・相続の売却</a><a href="/area/kawanishi/">地区別の相場</a></span></div></div>
+<!-- 結果の表示例（架空の数値。実在物件の査定結果ではない） -->
+  <div style="background:#fff;border:1.5px dashed #b9c4e4;border-radius:12px;padding:16px 18px;margin-bottom:14px" aria-label="査定結果の表示例">
+    <p style="margin:0 0 8px"><span style="background:#1C3B8C;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px">表示例</span>
+    <span style="font-size:13px;color:var(--muted)">架空の例です。実在の物件の結果ではありません</span></p>
+    <p style="margin:0;font-size:14px;line-height:1.8">入力すると、こんな形で出ます。<br>
+    査定額（中央値）<b style="font-size:22px;color:var(--navy)">850万円</b>　目安の範囲 <b>620万円 〜 1,080万円</b><br>
+    手残りの目安（仲介手数料の上限だけ差し引いた場合）<b style="color:#E84080">約593万円 〜 約1,038万円</b></p>
+    <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7">※解体・登記・税金などは別途かかります。あなたの物件の金額は、入力後に表示されます。</p>
+  </div>
 <div id="form-section">
 
     <!-- 精度メーター -->
@@ -575,6 +584,11 @@ select{
       </div>
 
       <div class="r-meta" id="r-meta"></div>
+      <div id="r-net" style="display:none;margin-top:12px;background:#fff7fa;border:1.5px solid #f6c3d8;border-radius:10px;padding:13px 15px;line-height:1.8">
+        <div style="font-size:13px;font-weight:800;color:#E84080">手残りの目安（仲介手数料の上限だけ差し引いた場合）</div>
+        <div id="r-net-value" style="font-size:20px;font-weight:800;color:var(--navy)">-</div>
+        <p style="margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7">上の目安の範囲から、仲介手数料の法定上限（消費税込）だけを差し引いた概算です。解体・登記・測量・税金などは別途かかります。売却価格800万円以下の物件は、事前に説明して合意した場合に限り上限が33万円（税込）まで認められる特例があり、その場合は手残りがこれより少なくなることがあります。実際の手数料は媒介契約の前にご説明して合意のうえで決めます。</p>
+      </div>
     </div>
 
     <div id="email-sent" style="display:none;background:#e8f5e9;border-radius:8px;padding:11px;font-size:13px;color:#2e7d32;text-align:center;margin-bottom:10px;">
@@ -1132,6 +1146,13 @@ function doAssess(){
 }
 
 // 結果表示
+// 仲介手数料の法定上限（税込）。宅建業法46条・国交大臣告示の速算式:
+// 200万円以下:5% / 200万超400万円以下:4%+2万円 / 400万円超:3%+6万円、いずれも+消費税。
+// 800万円以下の「低廉な空家等」特例（上限33万円）は合意が前提のため、ここでは使わない。
+function feeCap(price){
+  var base=price<=2000000?price*0.05:price<=4000000?price*0.04+20000:price*0.03+60000;
+  return Math.floor(base*1.1);
+}
 function showResult(data){
   if(!window.__assessTracked){window.__assessTracked=true;if(typeof gtag==='function')gtag('event','assess_complete',{page:location.pathname});if(typeof window.clarity==='function'){window.clarity('event','assess-complete');window.clarity('set','form_completed','yes');}if(typeof fbq==='function')fbq('track','Lead',{content_name:'assess_complete',content_category:location.pathname});}
   var isFallback=!!(data&&data.fallback);
@@ -1142,6 +1163,7 @@ function showResult(data){
   }
   document.getElementById('loading').className='loading';
   document.getElementById('result-section').className='result-wrap show';
+  document.getElementById('r-net').style.display='none'; // 金額が出たときだけ下で表示する
   if(!window.__assessResultViewed){window.__assessResultViewed=true;if(typeof gtag==='function')gtag('event','assess_result_view',{page:location.pathname});}
   var inquiry=!!(lastAssessProps&&lastAssessProps.is_inquiry);
   var nsBox=document.getElementById('next-steps');
@@ -1187,6 +1209,13 @@ function showResult(data){
       meta+='<br>※メイン11市・町の地区データ外のため、この金額は目安としてご覧ください。対応は兵庫・大阪・京都を中心に、関西の他地域の物件もまずはご相談ください。';
     }
     document.getElementById('r-meta').innerHTML=meta;
+    // 手残り目安: 算出価格レンジから仲介手数料上限のみ差し引く
+    var netBox=document.getElementById('r-net');
+    if(data.aiLower>0&&data.aiUpper>=data.aiLower){
+      document.getElementById('r-net-value').textContent=
+        '約'+fmt(data.aiLower-feeCap(data.aiLower))+'円 〜 約'+fmt(data.aiUpper-feeCap(data.aiUpper))+'円';
+      netBox.style.display='block';
+    } else { netBox.style.display='none'; }
   } else if(isFallback){
     // 時間切れ表示。連絡先を渡していない人に「ご連絡します」とは言わない
     document.querySelector('.ac-label').textContent='査定結果';
@@ -1295,6 +1324,7 @@ function resetForm(){
   document.querySelector('.ac-value small').style.display='';
   document.getElementById('form-section').style.display='';
   document.getElementById('result-section').className='result-wrap';
+  document.getElementById('r-net').style.display='none';
   document.getElementById('email-sent').style.display='none';
   var nsBox=document.getElementById('next-steps'); if(nsBox) nsBox.style.display='none';
   updatePrec();

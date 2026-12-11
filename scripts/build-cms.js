@@ -150,7 +150,7 @@ function page({ title, desc, path: p, image, ld, main, noindex, type }) {
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${esc(img)}">`,
-    '<link rel="stylesheet" href="/assets/cms.css">',
+    '<link rel="stylesheet" href="/assets/cms.css?v=20261212">',
     (ld || []).map(jld).join('\n'),
   ].filter(Boolean).join('\n');
   return `${TPL.head}\n${meta}\n</head>\n${TPL.bodyTag}\n${TPL.header}\n<main>\n${main}\n</main>\n${TPL.footer}\n${MCTA_HTML}\n${TPL.script}\n</body>\n</html>\n`;
@@ -299,10 +299,21 @@ function propDetail(p, areas) {
 
 // ---------- ブログ(カテゴリ大中小・エリアのまとめページつき) ----------
 const catOf = (p) => p.catL || p.category || '';
+// サムネイル未設定の記事は既存のイメージ素材で補完する（altに「イメージ」と明記し、
+// 実在物件の写真と誤認させない。シート側に画像が入ればそちらが優先される）
+const POST_THUMB_FALLBACK = {
+  'sozoku-tokurei': '/assets/img/blog-key-handover.webp',
+  'zeikin-6bai': '/assets/img/blog-calculator-documents.webp',
+  'souzoku-tochi-kokko-kizoku': '/assets/img/akiya-overgrown.webp',
+  'jusho-henko-touki-gimuka': '/assets/img/form-documents.webp',
+};
 function postCard(p, h) {
   const H = h || 'h3';
   const href = `/blog/${encodeURIComponent(postSlug(p))}/`;
-  const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" referrerpolicy="no-referrer">` : '<div class="cms-card-noimg">AGEnt-YeLL</div>';
+  const fb = POST_THUMB_FALLBACK[postSlug(p)];
+  const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" referrerpolicy="no-referrer">`
+    : fb ? `<img src="${fb}" alt="${esc(p.title)}（イメージ写真）" loading="lazy">`
+    : '<div class="cms-card-noimg">AGEnt-YeLL</div>';
   return `<article class="cms-card">
   <a class="cms-card-img" href="${href}">${img}</a>
   <div class="cms-card-body">
@@ -327,8 +338,8 @@ function blogNav(cats, areas, current) {
 function blogListPage({ title, h1, lead, path: p, posts, cats, areas, current, crumb, noindex, mids, intro }) {
   const groups = mids && mids.length ? mids.filter((m) => m.count > 0).map((m) => {
     const ps = posts.filter((x) => x.catM === m.name);
-    return ps.length ? `<h2 class="cms-h2">${esc(m.name)}</h2><div class="cms-grid">${ps.map(postCard).join('\n')}</div>` : '';
-  }).join('') + (() => { const rest = posts.filter((x) => !mids.some((m) => m.name === x.catM)); return rest.length ? `<div class="cms-grid">${rest.map(postCard).join('\n')}</div>` : ''; })()
+    return ps.length ? `<h2 class="cms-h2">${esc(m.name)}</h2><div class="cms-grid">${ps.map((x) => postCard(x)).join('\n')}</div>` : '';
+  }).join('') + (() => { const rest = posts.filter((x) => !mids.some((m) => m.name === x.catM)); return rest.length ? `<div class="cms-grid">${rest.map((x) => postCard(x)).join('\n')}</div>` : ''; })()
     : `<div class="cms-grid">${posts.map((x) => postCard(x, 'h2')).join('\n')}</div>`;
   const main = `<div class="cms-wrap">
   <p class="cms-crumb"><a href="/">トップ</a> ＞ ${crumb}</p>
@@ -343,10 +354,41 @@ function blogListPage({ title, h1, lead, path: p, posts, cats, areas, current, c
     ld: [crumbLd([['AGEnt-YeLL', '/'], ['コラム', '/blog/']].concat(p === '/blog/' ? [] : [[h1, p]]))] });
 }
 
+// コラム一覧の意図別入口（2026-12-12）: 記事が増えても迷わないよう、
+// 冒頭に「まず読む3本」と困りごと別の入口を固定する。リンク先は実在記事のみで、
+// 記事が消えたら自動で出なくなる（slugで実在確認してから描画する）。
+const BLOG_FIRST3 = [
+  ['kaitori-chukai-1', '売るか迷ったら、まずこれ'],
+  ['zeikin-6bai', '税金が上がる条件を知る'],
+  ['kanri-choice', '売らずに「管理」する選択肢'],
+];
+const BLOG_INTENTS = [
+  ['売るか迷っている', '売る・売らないの判断材料から', ['kaitori-chukai-1', 'kaitori-chukai-2', 'kanri-tsugi']],
+  ['期限・税金が気になる', '期限のある手続きと税金の話', ['zeikin-6bai', 'sozoku-tokurei', 'jusho-henko-touki-gimuka']],
+  ['空き家を管理したい', '遠方でも続ける管理の基本', ['kanri-kihon', 'kanri-souba', 'kanri-keiyaku']],
+];
+function blogIntro(posts) {
+  const bySlug = {};
+  posts.forEach((p) => { bySlug[postSlug(p)] = p; });
+  const link = (slug) => bySlug[slug]
+    ? `<a href="/blog/${encodeURIComponent(slug)}/" data-track="blog-intent-${esc(slug)}">${esc(bySlug[slug].title)}</a>` : '';
+  const first3 = BLOG_FIRST3.filter(([s]) => bySlug[s]).map(([s, why], i) =>
+    `<a class="cms-first3-item" href="/blog/${encodeURIComponent(s)}/" data-track="blog-first3-${esc(s)}"><span class="cms-first3-num">${i + 1}</span><span><b>${esc(bySlug[s].title)}</b><small>${esc(why)}</small></span></a>`).join('');
+  const intents = BLOG_INTENTS.map(([t, sub, slugs]) => {
+    const links = slugs.map(link).filter(Boolean);
+    return links.length ? `<div class="cms-intent"><b>${esc(t)}</b><small>${esc(sub)}</small>${links.join('')}</div>` : '';
+  }).join('');
+  if (!first3 && !intents) return '';
+  return `<div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>ぼく、エールくん。全部読まなくて大丈夫。困りごとに近いところからどうぞ。</p></div>
+${first3 ? `<h2 class="cms-h2" style="margin-top:8px">まず読む3本</h2><div class="cms-first3">${first3}</div>` : ''}
+${intents ? `<h2 class="cms-h2">困りごとから選ぶ</h2><div class="cms-intents">${intents}</div>` : ''}
+<h2 class="cms-h2">記事一覧</h2>`;
+}
+
 function blogIndex(posts, cats, areas) {
   return blogListPage({ title: '不動産コラム', h1: '不動産コラム',
     lead: '川西市を中心に、阪神北エリアの不動産売却・購入・空き家・相続・税金について、代表の宅地建物取引士が実務のポイントを分かりやすく解説するコラム一覧です。空き家管理シリーズや買取と仲介の比較など、売るかどうか決める前の判断材料になる記事をまとめています。', path: '/blog/', posts, cats, areas, current: '',
-    crumb: 'コラム', noindex: !posts.length });
+    crumb: 'コラム', noindex: !posts.length, intro: blogIntro(posts) });
 }
 
 // 関連記事: 同じ中分類 → 同じ大分類 → 同じエリア の順
@@ -621,7 +663,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   ${postAreaNavHtml(p, areas)}
   ${authorBlockHtml()}
   ${commentsSection(p, comments)}
-  ${rel.length ? `<h2 class="cms-h2">あわせて読みたい</h2><div class="cms-grid">${rel.map(postCard).join('\n')}</div>` : ''}
+  ${rel.length ? `<h2 class="cms-h2">あわせて読みたい</h2><div class="cms-grid">${rel.map((x) => postCard(x)).join('\n')}</div>` : ''}
 </article>`;
   const crumbs = [['AGEnt-YeLL', '/'], ['コラム', '/blog/']];
   const c = cats.find((x) => x.name === catOf(p));

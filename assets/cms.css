@@ -159,3 +159,19 @@
   .cms-wrap{padding:24px 16px 20px}
   .cms-grid{grid-template-columns:1fr}
 }
+/* コラム一覧の意図別入口（まず読む3本＋困りごとカード） */
+.cms-guide{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
+.cms-guide img{width:56px;height:56px;object-fit:contain;flex:none}
+.cms-guide p{margin:0;background:#fff7fa;border:1.5px solid #f6c3d8;border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.6;color:#0F2660}
+.cms-first3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:8px}
+.cms-first3-item{display:flex;gap:12px;align-items:flex-start;border:1px solid #E0DDD5;border-radius:14px;padding:16px 14px;background:#fff;text-decoration:none;color:#1a1a2e}
+.cms-first3-num{flex:none;width:32px;height:32px;border-radius:50%;background:#E84080;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.cms-first3-item b{display:block;font-size:15px;line-height:1.55;color:#0F2660}
+.cms-first3-item small{display:block;margin-top:6px;font-size:13px;color:#5a5a6a;line-height:1.6}
+.cms-intents{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:8px}
+.cms-intent{border:1px solid #E0DDD5;border-top:4px solid #1C3B8C;border-radius:14px;padding:16px 14px;background:#fff}
+.cms-intent:nth-child(2){border-top-color:#E84080}.cms-intent:nth-child(3){border-top-color:#06C755}
+.cms-intent>b{display:block;font-size:16px;color:#0F2660}
+.cms-intent>small{display:block;font-size:13px;color:#5a5a6a;margin:4px 0 10px;line-height:1.6}
+.cms-intent a{display:block;padding:9px 2px;border-top:1px solid #eceef4;font-size:14px;line-height:1.6;color:#1C3B8C;text-decoration:none;font-weight:600}
+@media(max-width:760px){.cms-first3,.cms-intents{grid-template-columns:1fr}}
