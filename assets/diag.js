@@ -217,7 +217,7 @@
     track('chat-open');
     bubble('いいよ、話そう！\n相場の見方や売却の手順、空き家の管理のこと、雑談でも大歓迎だよ。');
     var note = el('p', 'diag-chat-note');
-    note.appendChild(document.createTextNode('本チャットは、AIマスコット「エールくん」が回答する自動応答です。代表本人や有資格者による回答ではありません。お名前・ご住所・電話番号・マイナンバーなどの個人情報は入力しないでください。入力内容は回答生成のためGoogleのAIサービスに送信されます。詳しくは'));
+    note.appendChild(document.createTextNode('本チャットは、AIマスコット「エールくん」が回答する自動応答です。代表本人や有資格者による回答ではありません。お名前・ご住所・電話番号・マイナンバーなどの個人情報は入力しないでください。入力内容は回答生成のためGoogleのAIサービスに送信されます。会話内容は、品質改善と不適切な回答の確認のため記録され、6か月程度で削除されます。詳しくは'));
     var pp = el('a', '', 'プライバシーポリシー');
     pp.href = '/privacy/'; pp.target = '_blank'; pp.rel = 'noopener';
     note.appendChild(pp);
