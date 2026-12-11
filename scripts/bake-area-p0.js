@@ -2,12 +2,17 @@
 // 視線ルート: FV約束+数字3+バッジ+担当者小カード → 悩み6 → 種別カード3 → 読み解き3
 //   → (既存:地区相場計算・単価表) → 仲介vs買取 → 費用 → 流れ → 担当者
 //   → (既存FAQ・街について・公的情報) → 会社情報 → (既存最終CTA)
-// 数字は district-stats.json から自動計算。戸建/マンション総額は元データに無いため捏造せず個別査定案内。
+// 数字は district-stats.json（地区別土地単価）と type-stats.json（種別別総額）から自動計算。
+// 種別総額は国交省データの実集計（scripts/update-type-stats.js）。件数・期間・出典を必ず併記し、捏造しない。
 // 法務: 断定なし・専門家誘導型。使い方: node scripts/bake-area-p0.js [root]
 const fs = require('fs');
 const path = require('path');
 const ROOT = process.argv[2] || path.join(__dirname, '..');
 const stats = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/district-stats.json'), 'utf8'));
+const typeStatsPath = path.join(ROOT, 'assets/data/type-stats.json');
+const typeStats = fs.existsSync(typeStatsPath) ? JSON.parse(fs.readFileSync(typeStatsPath, 'utf8')) : null;
+// 総額（円）→ 万円表記。実数を丸めすぎないよう小数第2位まで保持する
+const man = v => Number((v / 10000).toFixed(2)).toLocaleString('ja-JP');
 const fmt = n => Math.round(n).toLocaleString('ja-JP');
 const median = a => { const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const LINE = 'https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz';
@@ -177,6 +182,18 @@ ${eeru('こんな家でも大丈夫。まずは見てみて')}
 </div></section><!--/P0-WORRY-->`;
 
   const rankRows = rank.map((d, i) => `<div class="p0-bar"><span class="rk">${i + 1}</span><span class="nm">${d.name}<small>${d.n}件</small></span><span class="track"><span class="fill" style="--w:${barW(d.median)}%"></span></span><span class="val">${tsuboVal(d.tsubo)}</span></div>`).join('\n');
+  // 種別カード（戸建・マンション・土地の総額中央値）。データが無い種別は出さない
+  const tc = typeStats && typeStats.cities[slug];
+  const typeCard = (label, s) => s && s.n >= 3 ? `<div class="p0-card"><h3>${label}</h3><b>中央値 約${man(s.median)}万円</b><p>真ん中半分は約${man(s.q25)}〜${man(s.q75)}万円<br>実取引${fmt(s.n)}件${s.n < 30 ? '（件数が少ないため参考値）' : ''}</p></div>` : '';
+  const typeCards = tc ? `
+<h2 class="p0-h2" style="margin-top:34px">${city}で実際に売れた総額（種別別）</h2>
+<p class="p0-lead">土地の単価だけでなく、家そのものがいくらで売れたか。種別ごとの総額の真ん中です。</p>
+<div class="p0-cards">
+${typeCard('戸建（土地と建物）', tc.house)}
+${typeCard('マンション（中古マンション等）', tc.mansion)}
+${typeCard('土地のみ', tc.land)}
+</div>
+<p class="p0-note">出典：国土交通省「不動産情報ライブラリ」不動産取引価格情報（${typeStats.periodFrom.year}年第${typeStats.periodFrom.quarter}四半期〜${typeStats.periodTo.year}年第${typeStats.periodTo.quarter}四半期の取引を集計、${typeStats.updated.replace(/(\d+)-(\d+)-(\d+)/, (_, y, m, d) => `${y}年${+m}月${+d}日`)}時点）。土地・戸建は面積20㎡以上2,000㎡未満、マンションは専有面積10㎡以上500㎡未満の取引が対象です。新築・築年数・広さ・地区で価格は大きく変わるため、個別物件の価格を保証するものではありません。</p>` : '';
   const cards = `<!--P0-CARDS--><section class="p0-sec p0-reveal" id="market" data-section="p0-cards"><div class="wrap">
 ${eeru('高い地区はどこかな？ランキングだよ')}
 <h2 class="p0-h2">${city}で土地が高い地区ベスト5</h2>
@@ -185,6 +202,7 @@ ${eeru('高い地区はどこかな？ランキングだよ')}
 ${rankRows}
 </div>
 <p class="p0-note">出典：国土交通省「不動産情報ライブラリ」不動産取引価格情報（${updatedJ}時点、${ds.length}地区・${fmt(total)}件）。バーの幅は見やすさのため調整しています。戸建ては土地＋建物の状態、マンションは棟ごとに変わるため、個別に査定します。</p>
+${typeCards}
 <h2 class="p0-h2" style="margin-top:34px">数字で見る、${city}の3つの事実</h2>
 <div class="p0-insights">
 <div class="p0-insight"><b>約${ratioJ}倍</b><span>高い地区（${hiR.name}）と安い地区（${loR.name}）の土地単価の開き。市全体の平均より、地区の数字が大事です。</span></div>
