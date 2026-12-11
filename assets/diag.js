@@ -1,0 +1,208 @@
+/* エールくん診断シート：入口ボタン＋ボトムシート（3問診断）
+ * - 勝手に出てくるポップアップにはしない。ボタンから開く形のみ
+ * - シートは画面7割まで（diag.css）。✕・外側タップ・Escで閉じる
+ * - Know（知りたい）/ Do（話したい）で着地を分ける
+ * - 海外向けLP（/lp/buy-japan/）では出さない */
+(function () {
+  'use strict';
+  if (location.pathname.indexOf('/lp/buy-japan/') === 0) return;
+  if (document.querySelector('.diag-entry')) return;
+
+  var ICON = '/assets/img/ailekun.webp';
+  var LINE_URL = 'https://lin.ee/lTGIkc2';
+
+  function track(name) {
+    if (typeof gtag === 'function') gtag('event', 'diag', { diag_step: name, page: location.pathname });
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- 入口ボタン ---------- */
+  var entry = el('div', 'diag-entry');
+  var entryBtn = el('button');
+  entryBtn.type = 'button';
+  entryBtn.setAttribute('data-track', 'diag-open');
+  var entryImg = el('img'); entryImg.src = ICON; entryImg.alt = ''; entryImg.loading = 'lazy';
+  var entryTx = el('span', '', '見るページがわからない方はこちら');
+  entryTx.appendChild(el('small', '', 'エールくんが3つ質問して、ぴったりのページを案内するよ'));
+  entryBtn.appendChild(entryImg); entryBtn.appendChild(entryTx);
+  entry.appendChild(entryBtn);
+
+  var needs = document.getElementById('needs');
+  var main = document.querySelector('main');
+  if (needs && needs.parentNode) needs.parentNode.insertBefore(entry, needs);
+  else if (main) main.appendChild(entry);
+  else return;
+
+  /* ---------- シート ---------- */
+  var overlay = el('div', 'diag-overlay');
+  var sheet = el('div', 'diag-sheet');
+  sheet.setAttribute('role', 'dialog');
+  sheet.setAttribute('aria-modal', 'true');
+  sheet.setAttribute('aria-label', 'エールくんに聞いてみる');
+  var head = el('div', 'diag-sheet-head');
+  head.appendChild(el('div', 'diag-grab'));
+  var titleRow = el('div', 'diag-sheet-title');
+  titleRow.appendChild(el('span', '', 'エールくんに聞いてみる'));
+  var closeBtn = el('button', 'diag-close', '✕');
+  closeBtn.type = 'button';
+  closeBtn.setAttribute('aria-label', '閉じる');
+  closeBtn.setAttribute('data-track', 'diag-close');
+  titleRow.appendChild(closeBtn);
+  head.appendChild(titleRow);
+  var body = el('div', 'diag-body');
+  sheet.appendChild(head); sheet.appendChild(body);
+  document.body.appendChild(overlay);
+  document.body.appendChild(sheet);
+
+  var started = false;
+  var answers = {};
+  var lastFocus = null;
+
+  function open() {
+    lastFocus = document.activeElement;
+    overlay.classList.add('open');
+    sheet.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    track('open');
+    if (!started) { started = true; q1(); }
+    closeBtn.focus();
+  }
+  function close() {
+    overlay.classList.remove('open');
+    sheet.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  entryBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sheet.classList.contains('open')) close();
+  });
+
+  function scrollDown() { body.scrollTop = body.scrollHeight; }
+  function bubble(text, me) {
+    var row = el('div', 'diag-row' + (me ? ' me' : ''));
+    if (!me) {
+      var img = el('img', 'diag-avatar');
+      img.src = ICON; img.alt = 'エールくん';
+      row.appendChild(img);
+    }
+    row.appendChild(el('div', 'diag-bubble', text));
+    body.appendChild(row);
+    scrollDown();
+  }
+  function choices(list) {
+    var wrap = el('div', 'diag-opts');
+    list.forEach(function (c) {
+      var b = el('button', '', c.label);
+      b.type = 'button';
+      b.setAttribute('data-track', c.track);
+      b.addEventListener('click', function () {
+        track(c.track);
+        bubble(c.label, true);
+        wrap.remove();
+        setTimeout(c.next, 350);
+      });
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+    scrollDown();
+  }
+  function restartBtn() {
+    var b = el('button', 'diag-restart', '最初から話す');
+    b.type = 'button';
+    b.setAttribute('data-track', 'diag-restart');
+    b.addEventListener('click', function () {
+      body.innerHTML = '';
+      answers = {};
+      q1();
+    });
+    body.appendChild(b);
+    scrollDown();
+  }
+  function result(title, desc, ctaLabel, ctaHref, ctaTrack, ctaCls, subLabel, subHref, subTrack) {
+    var card = el('div', 'diag-result');
+    card.appendChild(el('h3', '', title));
+    card.appendChild(el('p', '', desc));
+    var a = el('a', 'diag-cta' + (ctaCls ? ' ' + ctaCls : ''), ctaLabel);
+    a.href = ctaHref;
+    a.setAttribute('data-track', ctaTrack);
+    if (ctaHref.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener'; }
+    a.addEventListener('click', function () { track(ctaTrack); });
+    card.appendChild(a);
+    if (subLabel) {
+      var s = el('a', 'diag-sub', subLabel);
+      s.href = subHref;
+      s.setAttribute('data-track', subTrack);
+      s.addEventListener('click', function () { track(subTrack); });
+      card.appendChild(s);
+    }
+    body.appendChild(card);
+    restartBtn();
+  }
+
+  var Q2_FLAVOR = {
+    empty: '空き家のまま置いておくのも、心配だよね。',
+    lived: '家族が住んでると、タイミングも大事だよね。',
+    far: '遠くて見に行けないと、心配だよね。'
+  };
+  var LEARN = {
+    sozoku: { href: '/akiya/', title: '相続した家・空き家のこと', desc: '手順や、気をつけることを\nまとめてあるよ。' },
+    akiya: { href: '/akiya/', title: '空き家のこと', desc: '管理のことや、売り方の考え方を\nまとめてあるよ。' },
+    urenai: { href: '/results/', title: '売りにくい家の成約事例', desc: '実際に売れた例を、見てみて。\n似たケースがあるかもしれないよ。' },
+    zeikin: { href: '/blog/', title: '税金などの解説記事', desc: '売ったときの税金の話も\n書いてあるよ。' }
+  };
+
+  function q1() {
+    bubble('エールくんだよ、今日は何話す？\nいま困ってること、近いものを選んでね。');
+    choices([
+      { label: '親が亡くなって、実家が残った', track: 'diag-q1-sozoku', next: function () { answers.q1 = 'sozoku'; q2(); } },
+      { label: '空き家になって、管理が大変', track: 'diag-q1-akiya', next: function () { answers.q1 = 'akiya'; q2(); } },
+      { label: '売れるか分からない家がある', track: 'diag-q1-urenai', next: function () { answers.q1 = 'urenai'; q2(); } },
+      { label: '売ったら税金が心配', track: 'diag-q1-zeikin', next: function () { answers.q1 = 'zeikin'; q2(); } }
+    ]);
+  }
+  function q2() {
+    bubble('そっか、教えてくれてありがとう。\nその家、いまはどんな状態？');
+    choices([
+      { label: '誰も住んでいない', track: 'diag-q2-empty', next: function () { answers.q2 = 'empty'; q3(); } },
+      { label: '家族が住んでいる', track: 'diag-q2-lived', next: function () { answers.q2 = 'lived'; q3(); } },
+      { label: '遠くて、見に行けない', track: 'diag-q2-far', next: function () { answers.q2 = 'far'; q3(); } }
+    ]);
+  }
+  function q3() {
+    bubble('ありがとう。\nいま一番知りたいのは、どっち？');
+    choices([
+      { label: 'まず、いくらくらいか知りたい', track: 'diag-q3-price', next: function () { landing('price'); } },
+      { label: '人に話を聞いてほしい', track: 'diag-q3-talk', next: function () { landing('talk'); } },
+      { label: '税金や手順を、先に知りたい', track: 'diag-q3-learn', next: function () { landing('learn'); } }
+    ]);
+  }
+  function landing(kind) {
+    var flavor = Q2_FLAVOR[answers.q2] || '';
+    if (kind === 'price') {
+      bubble(flavor + '\n分かった、まずは値段の目安からだね。\n地区の相場は、名前も連絡先もいらないよ。');
+      result('地区の相場を見てみる',
+        '坪単価と取引の数が、その場で出るよ。\n売るかどうかは、その後で決めればOK。',
+        '地区の相場を見る', '/area/', 'diag-result-price', '',
+        '無料AI査定で価格を知る', '/form/', 'diag-result-form');
+    } else if (kind === 'talk') {
+      bubble(flavor + '\n分かった。売る売らないは関係ないよ。\nまず話を聞かせて。');
+      result('LINEで話してみる',
+        '代表の瀧が、直接返事するよ。\n相談だけでも大歓迎。\nしつこい営業はしないから、安心してね。',
+        'LINEで相談する', LINE_URL, 'diag-result-line', 'line');
+    } else {
+      var l = LEARN[answers.q1] || LEARN.sozoku;
+      bubble(flavor + '\n分かった、まずは知るところからだね。\n分かりやすくまとめたページがあるよ。');
+      result(l.title, l.desc,
+        '読んでみる', l.href, 'diag-result-learn', '',
+        'やっぱり人に聞きたい（LINE相談）', LINE_URL, 'diag-result-learn-line');
+    }
+  }
+})();

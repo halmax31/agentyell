@@ -1,0 +1,33 @@
+/* エールくん診断シート（全ページ共通・diag.jsが注入）
+ * 入口ボタン → ボトムシート（画面7割まで）で3問診断 → Know/Do着地 */
+.diag-entry{max-width:760px;margin:28px auto;padding:0 16px}
+.diag-entry button{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:14px 18px;border:2px solid #E84080;border-radius:16px;background:#FFFCF8;color:#0F2660;font-size:16.5px;font-weight:800;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(15,38,96,.08)}
+.diag-entry button:active{transform:scale(.99)}
+.diag-entry img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:#FFF3E0}
+.diag-entry small{display:block;font-size:13px;font-weight:500;color:#5b6b8c;margin-top:2px;line-height:1.5}
+.diag-overlay{position:fixed;inset:0;background:rgba(7,29,77,.45);opacity:0;pointer-events:none;transition:opacity .35s;z-index:1200}
+.diag-overlay.open{opacity:1;pointer-events:auto}
+.diag-sheet{position:fixed;left:0;right:0;bottom:0;z-index:1201;background:#FFFCF8;border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(7,29,77,.28);transform:translateY(105%);transition:transform .45s cubic-bezier(.22,1.15,.36,1);max-height:70vh;max-height:70dvh;display:flex;flex-direction:column}
+.diag-sheet.open{transform:translateY(0)}
+@media(min-width:768px){.diag-sheet{left:50%;right:auto;width:480px;margin-left:-240px;border-radius:22px 22px 0 0}}
+.diag-sheet-head{flex:none;padding:10px 16px 8px;border-bottom:1px solid #efe6da}
+.diag-grab{width:44px;height:5px;border-radius:99px;background:#ddd2c2;margin:0 auto 8px}
+.diag-sheet-title{display:flex;align-items:center;justify-content:space-between;font-weight:800;color:#0F2660;font-size:16px}
+.diag-close{background:none;border:none;font-size:20px;color:#5b6b8c;cursor:pointer;min-width:44px;min-height:44px}
+.diag-body{overflow-y:auto;padding:14px 16px 22px;-webkit-overflow-scrolling:touch}
+.diag-row{display:flex;gap:8px;margin:8px 0;align-items:flex-start}
+.diag-row.me{justify-content:flex-end}
+.diag-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:#FFF3E0;border:1px solid #efe6da}
+.diag-bubble{max-width:82%;padding:11px 14px;border-radius:16px;line-height:1.65;font-size:15px;white-space:pre-line}
+.diag-row .diag-bubble{background:#F8F5F0;color:#1c2b4a;border-bottom-left-radius:4px}
+.diag-row.me .diag-bubble{background:#06C755;color:#fff;border-bottom-right-radius:4px}
+.diag-opts{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px 44px}
+.diag-opts button{min-height:52px;padding:12px 14px;border-radius:12px;border:2px solid #1C3B8C;background:#fff;color:#0F2660;font-size:15.5px;font-weight:700;cursor:pointer;text-align:left;line-height:1.5}
+.diag-opts button:active{background:#eef2fb}
+.diag-result{margin:14px 0 4px 44px;padding:16px;border:2px solid #E84080;border-radius:14px;background:#fff}
+.diag-result h3{margin:0 0 6px;font-size:16.5px;color:#0F2660}
+.diag-result p{margin:0 0 12px;font-size:14px;color:#5b6b8c;line-height:1.7;white-space:pre-line}
+.diag-result a.diag-cta{display:block;text-align:center;padding:14px;border-radius:11px;background:#E84080;color:#fff;font-size:15.5px;font-weight:800;text-decoration:none;min-height:52px;box-sizing:border-box}
+.diag-result a.diag-cta.line{background:#06C755}
+.diag-result a.diag-sub{display:block;text-align:center;margin-top:10px;font-size:14px;color:#1C3B8C;font-weight:700;padding:8px}
+.diag-restart{margin:14px 0 0 44px;background:none;border:1px solid #ddd2c2;color:#5b6b8c;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;font-size:14px}
