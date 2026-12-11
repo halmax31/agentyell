@@ -20,11 +20,28 @@ const CONSULTS = {
   ikeda: '相続した実家・空き家の売却や、駅から離れた戸建ての売り方のご相談が中心です。'
 };
 
+// 空き家管理の相談カード（池田・京都）。制度説明で終わらせず「管理してほしい人の相談も受けてる」導線にする。
+// 指定法人との誤認防止のため、非指定であることと民間契約に基づく相談であることをカード内に明記する。
+function managementCard(slug, city, designatedNote) {
+  return '<div style="border:2px solid var(--pink);border-radius:16px;padding:20px;margin:20px 0;background:#fff">'
+    + '<h3 style="font-size:18px;color:var(--navy-d);margin:0 0 10px;line-height:1.6"><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40" loading="lazy" style="vertical-align:middle;margin-right:8px">' + city + 'の空き家、「売る前に管理してほしい」も相談できます</h3>'
+    + '<p style="font-size:14.5px;line-height:1.9;margin:0 0 12px">遠方で通えない、相続した実家をすぐには売らない、売却前に状態を整えたい。そんな方から、空き家の管理のご相談も受けています。</p>'
+    + '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px">'
+    + '<span style="border:1.5px solid var(--border);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--navy-d)">定期巡回・写真で報告</span>'
+    + '<span style="border:1.5px solid var(--border);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--navy-d)">室内確認・換気・通水の相談</span>'
+    + '<span style="border:1.5px solid var(--border);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--navy-d)">草木・片付けの手配相談</span>'
+    + '</div>'
+    + '<p style="font-size:14.5px;line-height:1.9;margin:0 0 14px"><b>相談だけでもOKです。</b>管理契約の申込ではありません。売るか、管理を続けるか決まっていない段階でも大丈夫です。所在地・建物の状態・希望する頻度によって対応できる範囲が変わるため、まずは状況をお聞かせください。</p>'
+    + '<a href="/akiya/shien-hojin/" data-track="area-management-consult-' + slug + '" style="display:inline-block;background:#E84080;color:#fff;font-weight:800;font-size:15px;text-decoration:none;padding:14px 28px;border-radius:12px">空き家管理を相談する →</a>'
+    + '<p style="font-size:12.5px;line-height:1.8;color:#666;margin:14px 0 0">※当社は' + city + 'の空家等管理活用支援法人（指定法人）ではありません。当社へのご相談は、所有者等との合意・契約に基づく民間サービスとしての相談です。' + designatedNote + '</p>'
+    + '</div>';
+}
+
 const CITY_NOTES = {
   // 京都市公式案内(2026-12-12確認): 課税開始は令和12年度予定(令和11年度から1年延期)。売却で回避等の断定は書かない。
   kyoto: '<p style="font-size:14.5px;line-height:1.9;margin:14px 0"><b>京都市の「非居住住宅利活用促進税」について：</b>いわゆる「空き家税」と呼ばれる京都市独自の税で、課税開始は令和12年度（2030年度、令和12年1月1日の利用状況によるもの）から予定されています。当初の令和11年度予定から、システム開発の影響で1年延期されています。対象になるかどうかや税額は物件の利用状況などによって異なるため、詳しくは<a href="https://www.city.kyoto.lg.jp/gyozai/page/0000296672.html" target="_blank" rel="noopener">京都市の公式案内</a>をご確認のうえ、京都市行財政局税務部税制課へお問い合わせください。</p>'
-    + '<p style="font-size:14.5px;line-height:1.9;margin:14px 0"><b>京都市の空家等管理活用支援法人について：</b>京都市は、空家等対策の推進に関する特別措置法に基づく「空家等管理活用支援法人」として、令和6年4月に5団体を指定しています。当社は指定法人ではありません。相談先の確認は<a href="https://www.city.kyoto.lg.jp/tokei/page/0000320669.html" target="_blank" rel="noopener">京都市の公式案内</a>をご覧ください。</p>',
-  ikeda: '<p style="font-size:14.5px;line-height:1.9;margin:14px 0"><b>池田市の空家等管理活用支援法人について：</b>池田市は、空家等対策の推進に関する特別措置法に基づく「空家等管理活用支援法人」として3法人を指定しています（指定期間：令和8年1月13日から令和13年1月12日まで）。空き家の相談から活用（売却・賃貸・解体等）まで伴走支援する体制づくりが目的とされています。当社は指定法人ではありません。詳しくは<a href="https://www.city.ikeda.osaka.jp/soshiki/toshiseibibu/toshiseisaku/akiya/18135.html" target="_blank" rel="noopener">池田市の公式案内</a>をご確認ください。</p>'
+    + managementCard('kyoto', '京都市', '京都市は空家等管理活用支援法人として令和6年4月に5団体を指定しています（指定対象はNPO・社団・財団等に限られ、会社である当社はその対象区分に含まれません）。指定法人への相談は<a href="https://www.city.kyoto.lg.jp/tokei/page/0000320669.html" target="_blank" rel="noopener">京都市の公式案内</a>をご覧ください。'),
+  ikeda: managementCard('ikeda', '池田市', '池田市は空家等管理活用支援法人として3法人を指定しています（指定期間：令和8年1月13日から令和13年1月12日まで）。指定法人への相談は<a href="https://www.city.ikeda.osaka.jp/soshiki/toshiseibibu/toshiseisaku/akiya/18135.html" target="_blank" rel="noopener">池田市の公式案内</a>をご覧ください。')
 };
 
 function esc(s) {
@@ -161,4 +178,4 @@ function bakeAll(outDir, areas, resultsOverride, reviewsByCase, casesMap) {
   return log;
 }
 
-module.exports = { bakeAll, sectionHtml };
+module.exports = { bakeAll, sectionHtml, CITY_NOTES, managementCard };
