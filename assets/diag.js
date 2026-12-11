@@ -216,7 +216,12 @@
   function startChat() {
     track('chat-open');
     bubble('いいよ、話そう！\n相場の見方や売却の手順、空き家の管理のこと、雑談でも大歓迎だよ。');
-    var note = el('p', 'diag-chat-note', '※ぼくはAIだよ。名前・住所・電話番号などの個人情報は書かないでね。入力内容は保存しない作りだけど、回答生成のためGoogleのAIに送られるよ。税金の計算や特例が使えるかの判断、査定額の断定はできないから、その話はLINEで瀧に直接聞いてみて。');
+    var note = el('p', 'diag-chat-note');
+    note.appendChild(document.createTextNode('本チャットは、AIマスコット「エールくん」が回答する自動応答です。代表本人や有資格者による回答ではありません。お名前・ご住所・電話番号・マイナンバーなどの個人情報は入力しないでください。入力内容は回答生成のためGoogleのAIサービスに送信されます。詳しくは'));
+    var pp = el('a', '', 'プライバシーポリシー');
+    pp.href = '/privacy/'; pp.target = '_blank'; pp.rel = 'noopener';
+    note.appendChild(pp);
+    note.appendChild(document.createTextNode('をご確認ください。'));
     body.appendChild(note);
     var row = el('div', 'diag-chat-row');
     var input = el('textarea', 'diag-chat-input');
@@ -255,10 +260,27 @@
         chatHistory.push({ role: 'model', text: reply });
         if (d && d.kind && d.kind !== 'llm') {
           track('chat-' + String(d.kind).split(':')[0]);
-          var a = el('a', 'diag-chat-line', 'LINEで瀧に相談する');
+          /* LINE引継ぎ同意ボタン（同意後にリンク有効化） */
+          var wrap = el('div', 'diag-chat-consent');
+          var label = el('label', 'diag-chat-consent-label');
+          var chk = document.createElement('input');
+          chk.type = 'checkbox';
+          label.appendChild(chk);
+          label.appendChild(document.createTextNode('この会話の内容を、相談対応のためにLINEで引き継ぐことに同意します'));
+          var a = el('a', 'diag-chat-line', 'LINEで相談する');
           a.href = LINE_URL; a.target = '_blank'; a.rel = 'noopener';
           a.setAttribute('data-track', 'diag-chat-line');
-          body.appendChild(a); scrollDown();
+          a.style.pointerEvents = 'none'; a.style.opacity = '.45';
+          a.setAttribute('aria-disabled', 'true');
+          chk.addEventListener('change', function () {
+            a.style.pointerEvents = chk.checked ? 'auto' : 'none';
+            a.style.opacity = chk.checked ? '1' : '.45';
+            a.setAttribute('aria-disabled', chk.checked ? 'false' : 'true');
+            if (chk.checked) track('chat-line-consent');
+          });
+          wrap.appendChild(label);
+          wrap.appendChild(a);
+          body.appendChild(wrap); scrollDown();
         }
         send.disabled = false;
         input.focus();
