@@ -640,6 +640,13 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
     tocHeads.push([id, text]);
     return `<h2${attrs} id="${id}">${inner}</h2>`;
   });
+  // アイキャッチと同一画像が本文冒頭にもある記事は重複表示を除去（Clarity死クリック・スクロール浪費対策 2026-12-12）
+  let bodyDeduped = bodyHtml;
+  if (p.image) {
+    const imgPath = String(p.image).replace(/^https?:\/\/[^/]+/, '');
+    bodyDeduped = bodyDeduped.replace(/<figure>\s*<img[^>]+src="([^"]+)"[^>]*>\s*<\/figure>/gi, (m, src) =>
+      src.replace(/^https?:\/\/[^/]+/, '') === imgPath ? '' : m);
+  }
   const tocHtml = tocHeads.length >= 2 ? `<nav class="cms-toc" aria-label="目次"><p class="cms-toc-title">目次</p><ol>${tocHeads.map((h) => `<li><a href="#${h[0]}">${esc(h[1])}</a></li>`).join('')}</ol></nav>` : '';
   const main = `<article class="cms-article">
   <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/blog/">コラム</a>${catLink ? ` ＞ ${catLink}` : ''} ＞ ${esc(p.title)}</p>
@@ -650,7 +657,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   <h1>${esc(p.title)}</h1>
   ${p.image ? `<img class="cms-eyecatch" src="${esc(p.image)}" alt="${esc(p.title)}" fetchpriority="high" referrerpolicy="no-referrer">` : ''}
   ${tocHtml}
-  ${bodyHtml}
+  ${bodyDeduped}
   ${(p.tags || []).length ? `<div class="cms-tags">${p.tags.map((t) => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
   ${postLpLink(p)}
   <div class="cms-cta">
