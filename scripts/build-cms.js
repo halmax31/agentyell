@@ -50,7 +50,20 @@ const CAT_SLUG_MAP = { 'c2utj': 'soudan' }; // 空き家売却・相続相談(�
 const AREA_SPECIFIC_POSTS = new Set(['akiya-kanri-kawanishi-matome-08']);
 // メタ説明の誤り修正: 固定資産税記事に空き家管理#1の説明文が入っていた(シート側も要修正)
 const DESC_FIX = {
-  'akiya-koteishisanzei-6bai': '空き家の固定資産税が最大6倍になるのはいつから？住宅用地特例が外れる条件と勧告までの流れ、上がる前にできる対策を、川西・宝塚・伊丹をはじめ対応エリアの不動産専門家が分かりやすく解説します。',
+  // Ahrefs Site Audit 2026-12-11: メタディスクリプション短すぎ(120字未満)対策。
+  // シート側の説明文が短い記事は、内容に即した120字以上の文面をここで上書きする(シート側も要修正)。
+  'akiya-koteishisanzei-6bai': '空き家の固定資産税が最大6倍になるのはいつから？住宅用地特例が外れる条件、管理不全空家等・特定空家等として勧告を受けるまでの流れ、税額が上がる前にできる対策（管理・売却・解体）を、川西・宝塚・伊丹をはじめ対応エリアの不動産専門家が分かりやすく解説します。',
+  'akiya-kaitori-vs-chukai-01': '空き家売却は買取と仲介、どちらが得か。ブランド品買取とメルカリの例えで「手残り」の損得を徹底比較し、放置による固定資産税の増加、2027年期限の相続登記義務化、3,000万円特別控除の落とし穴まで、兵庫県川西市・北摂の不動産専門家が前編として解説します。',
+  'akiya-kaitori-vs-chukai-02': '空き家売却は出口より入口のコンサルが9割。解体すべきかどうかの判断、市役所相談の限界、囲い込みゼロの売却戦略を解説します。川西市・北摂・京阪・東大阪（東大阪市・門真市・枚方市ほか）12地域の売却実績と、よくある質問への回答も後編として公開しています。',
+  'sozoku-akiya-tokurei': '相続した実家（空き家）を売却するときに使える「被相続人の居住用財産（空き家）特例」で、譲渡所得から最大3,000万円を控除できる条件3つと、適用を受けるための期限、必要書類（被相続人居住用家屋等確認書など）を、川西市の宅地建物取引士が実務目線で解説します。',
+  'akiya-kanri-choice-01': '全国の空き家は900万戸超。相続した実家をすぐに売る・壊すと急がず、「管理」で家を守る第三の選択肢を国土交通省の資料から分かりやすく解説します。管理を選ぶ判断基準、川西市など広域での対応実例、相談窓口の使い方まで、空き家管理シリーズ第1回としてまとめました。',
+  'akiya-kanri-kanrifuzen-02': '改正空家法で新設された「管理不全空家」の仕組みと、固定資産税の住宅用地特例が外れる条件、「税金が6倍」という言い方の注意点を解説します。国土交通省の管理指針で求められる水準、川西市での実例と相談窓口もあわせて掲載しています。空き家管理シリーズ第2回です。',
+  'akiya-kanri-kihon-03': '空き家の最低限の管理とは何か。国土交通省の「空家の管理指針」と3段階の管理レベルをもとに、換気・通水・草刈り・郵便物の確認といった基本作業と、管理レベルの選び方を解説します。川西市での実践例や、令和8年12月時点の助成情報も掲載した管理シリーズ第3回です。',
+  'akiya-kanri-souba-04': '空き家管理サービスの料金相場は月いくらか。公開事例をもとにした月額の目安、自主管理との違い、年額ベースで比べたときの判断ポイントを分かりやすく解説します。川西市での対応実例、難題物件の相談先、各種窓口情報も掲載した空き家管理シリーズ第4回です。',
+  'akiya-kanri-keiyaku-05': '空き家管理を業者に頼む前に、契約書で確認すべきポイントを解説。国土交通省の「空き家管理委託契約書の例」と全宅連マニュアルをもとに、鍵の管理、報告の期限、再委託の可否、免責条項の読み方をまとめました。川西市の実例と窓口情報つきの管理シリーズ第5回です。',
+  'akiya-kanri-souzokumae-06': '相続前対策の実施率は23%。親が元気なうちに家族で話し合っておきたい、実家への意向・権利関係・家財の整理・管理の進め方を分かりやすく解説します。相続が起きてから慌てないための準備リスト、川西市の実例や助成情報、相談窓口も掲載した管理シリーズ第6回です。',
+  'akiya-kanri-tsugitte-07': '空き家管理を続けながら、賃貸・売却・活用へ進むタイミングの見極め方を解説します。次の一手の前に整えるべき「入口」（境界の確定・権利関係・税務の確認）の重要性、川西市での実例、難題物件の対応事例もあわせてご案内する、空き家管理シリーズ第7回です。',
+  'akiya-kanri-kawanishi-matome-08': '川西市と兵庫県の空き家相談窓口、2026年12月時点のリフォーム助成・賃貸改修助成の動向をまとめて解説します。川西市での空き家対応の実例、相談前に整理しておきたいポイントの一覧も掲載。空き家管理シリーズの最終回として、地元で使える情報を集約しました。',
 };
 const postSlug = (p) => p.slug || SLUG_MAP[p.id] || p.id;
 const num = (n) => (n == null || n === '') ? '' : Number(n).toLocaleString('ja-JP');
@@ -263,8 +276,8 @@ function propDetail(p, areas) {
     url: SITE + `/sell/${encodeURIComponent(p.id)}/`,
     ...(first ? { image: first } : {}),
     offers: { '@type': 'Offer', price: yen, priceCurrency: 'JPY',
-      availability: 'https://schema.org/InStock', businessFunction: 'http://purl.org/goodrelations/v1#Sell',
-      seller: { '@type': 'RealEstateAgent', '@id': SITE + '/#business', name: '合同会社エージェントエール' } },
+      availability: 'https://schema.org/InStock',
+      seller: { '@type': 'RealEstateAgent', '@id': SITE + '/#business', name: '合同会社エージェントエール', url: SITE + '/' } },
   } : null;
   return page({
     title: `${p.name}｜${p.priceText}｜${ORG}`,
@@ -323,7 +336,7 @@ function blogListPage({ title, h1, lead, path: p, posts, cats, areas, current, c
 
 function blogIndex(posts, cats, areas) {
   return blogListPage({ title: '不動産コラム', h1: '不動産コラム',
-    lead: '川西市を中心に、阪神北エリアの不動産売却・購入・空き家・相続について、代表の宅建士が実務のポイントを分かりやすく解説するコラム一覧です。', path: '/blog/', posts, cats, areas, current: '',
+    lead: '川西市を中心に、阪神北エリアの不動産売却・購入・空き家・相続・税金について、代表の宅地建物取引士が実務のポイントを分かりやすく解説するコラム一覧です。空き家管理シリーズや買取と仲介の比較など、売るかどうか決める前の判断材料になる記事をまとめています。', path: '/blog/', posts, cats, areas, current: '',
     crumb: 'コラム', noindex: !posts.length });
 }
 
@@ -442,6 +455,24 @@ function authorBlockHtml() {
 </aside>`;
 }
 
+// シリーズ記事の前後ナビ(内部リンク補強。単独リンクの少ない記事同士をつなぐ)
+const POST_SERIES = [
+  ['akiya-kanri-choice-01', 'akiya-kanri-kanrifuzen-02', 'akiya-kanri-kihon-03', 'akiya-kanri-souba-04',
+   'akiya-kanri-keiyaku-05', 'akiya-kanri-souzokumae-06', 'akiya-kanri-tsugitte-07', 'akiya-kanri-kawanishi-matome-08'],
+  ['akiya-kaitori-vs-chukai-01', 'akiya-kaitori-vs-chukai-02'],
+];
+function seriesNavHtml(p, posts) {
+  const series = POST_SERIES.find((s) => s.includes(p.id));
+  if (!series) return '';
+  const i = series.indexOf(p.id);
+  const byId = {}; posts.forEach((x) => { byId[x.id] = x; });
+  const link = (id, label) => byId[id] ? `<a class="cms-chip" href="/blog/${encodeURIComponent(postSlug(byId[id]))}/">${label}：${esc(byId[id].title)}</a>` : '';
+  const prev = i > 0 ? link(series[i - 1], '前の記事') : '';
+  const next = i < series.length - 1 ? link(series[i + 1], '次の記事') : '';
+  if (!prev && !next) return '';
+  return `<nav aria-label="シリーズの前後の記事"><h2 class="cms-h2">シリーズの記事</h2><div class="cms-chips">${prev}${next}</div></nav>`;
+}
+
 function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   const url = `/blog/${encodeURIComponent(postSlug(p))}/`;
   const catLink = catOf(p) ? (() => { const c = cats.find((x) => x.name === catOf(p)); return c && c.count > 0 ? `<a href="/blog/c/${esc(c.slug)}/">${esc(catOf(p))}</a>` : esc(catOf(p)); })() : '';
@@ -473,6 +504,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
     <a href="/form/">無料でAI査定</a>
     <a class="alt" href="tel:0727028043">072-702-8043</a>
   </div>
+  ${seriesNavHtml(p, posts)}
   ${postEvidenceHtml(p, allResults, reviewsByCase, areas)}
   ${authorBlockHtml()}
   ${commentsSection(p, comments)}
@@ -486,7 +518,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
     crumbLd(crumbs),
     { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.seoDescription,
       datePublished: p.date, dateModified: p.updatedAt || p.date, mainEntityOfPage: SITE + url,
-      ...(p.image ? { image: [p.image] } : {}), ...(catOf(p) ? { articleSection: catOf(p) } : {}), ...((p.tags || []).length ? { keywords: p.tags.join(',') } : {}),
+      image: [p.image || SITE + '/assets/og.png'], ...(catOf(p) ? { articleSection: catOf(p) } : {}), ...((p.tags || []).length ? { keywords: p.tags.join(',') } : {}),
       author: { '@type': 'Person', name: AUTHOR_PERSON.name, jobTitle: AUTHOR_PERSON.jobTitle, url: AUTHOR_PERSON.url,
         worksFor: { '@type': 'Organization', '@id': SITE + '/#business', name: '合同会社エージェントエール', url: SITE + '/', identifier: AUTHOR_LICENSE } },
       publisher: { '@type': 'Organization', '@id': SITE + '/#business', name: ORG, logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo.png' } } },
@@ -603,7 +635,7 @@ function resultsStats(list) {
   return `<div class="rs-stats">${items.map((x) => `<div class="rs-stat"><div class="rs-stat-num">${x[1]}</div><div class="rs-stat-label">${x[0]}</div></div>`).join('')}</div>`;
 }
 
-function resultsPage(list, reviewsByCase) {
+function resultsPage(list, reviewsByCase, props) {
   const main = `<section class="rs-hero">
   <div class="rs-hero-in">
     <p class="rs-hero-label">Track Record</p>
@@ -616,6 +648,7 @@ ${list.length ? resultsStats(list) : ''}
 <div class="cms-wrap">
   <p class="cms-crumb"><a href="/">トップ</a> ＞ 成約実績</p>
   ${list.length ? `<div class="cms-grid">${list.map((r) => resultCard(r, reviewsByCase, 'h2')).join('\n')}</div>` : '<div class="cms-empty">成約実績は準備中です。</div>'}
+  ${props && props.filter((x) => x.status !== '成約済').length ? `<h2 class="cms-h2">現在販売中の物件</h2><div class="cms-chips">${props.filter((x) => x.status !== '成約済').map((x) => `<a class="cms-chip" href="/sell/${encodeURIComponent(x.id)}/">${esc(x.name)}（${esc(x.priceText)}）</a>`).join('')}</div>` : ''}
   <div class="cms-cta">
     <p style="margin-bottom:8px;font-weight:700">あなたの家も、まずは無料で概算価格を</p>
     <a href="/form/">無料でAI査定</a>
@@ -629,7 +662,7 @@ ${list.length ? resultsStats(list) : ''}
 </div>`;
   return page({
     title: '成約実績｜AGEnt-YeLL',
-    desc: 'AGEnt-YeLLの成約実績一覧。川西市を中心に、関西一円で成約した戸建て・土地・マンションの実績を、売主様・買主様の同意が得られたものだけ掲載しています。',
+    desc: 'AGEnt-YeLLの成約実績一覧です。川西市を中心に、関西一円で成約した戸建て・土地・マンションの実績を、売主様・買主様の同意が得られたものだけ掲載しています。再建築不可・相続・空き家など、売りにくい条件で成約した事例も含みます。売却の参考にご覧ください。',
     path: '/results/',
     ld: [crumbLd([['AGEnt-YeLL', '/'], ['成約実績', '/results/']])],
     main,
@@ -734,6 +767,13 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
       return t;
     };
     p.bodyHtml = fixOldUrls(p.bodyHtml);
+    // 本文中の旧ドメイン(www)/旧URL(/contact/)リンクはリダイレクト先を指すため、正規URLへ統一する
+    // (Ahrefs Site Audit 2026-12-11「リダイレクト先へリンク」対策。シート側も要修正)
+    if (typeof p.bodyHtml === 'string') {
+      p.bodyHtml = p.bodyHtml
+        .replace(/https:\/\/www\.agentyell\.jp\/contact\//g, SITE + '/form/')
+        .replace(/https:\/\/www\.agentyell\.jp(?=[\/"'\s<]|$)/g, SITE);
+    }
     if (DESC_FIX[p.id]) p.seoDescription = DESC_FIX[p.id];
     p.seoDescription = fixOldUrls(p.seoDescription);
     if (!AREA_SPECIFIC_POSTS.has(p.id)) {
@@ -850,11 +890,11 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
   <div class="cms-chips">${rel.map((r) => `<a class="cms-chip" href="${r[1]}">${esc(r[0])}</a>`).join('')}</div>
 </section>`;
       wr(`blog/c/${c.slug}/index.html`, blogListPage({
-        title: `${c.name}のコラム`, h1: `${c.name}のコラム`, lead: `${c.name}に関する不動産コラムの一覧です。川西市・伊丹市をはじめ阪神北エリアで売却・相続・空き家にお悩みの方へ、合同会社エージェントエールが実務のポイントを解説します。`, path: `/blog/c/${c.slug}/`,
+        title: `${c.name}のコラム`, h1: `${c.name}のコラム`, lead: `${c.name}に関する不動産コラムの一覧です。川西市・伊丹市をはじめ阪神北エリアで売却・相続・空き家にお悩みの方へ、合同会社エージェントエールの代表（宅地建物取引士）が、制度の仕組みと、実務で実際に相談を受けるポイントや注意点を分かりやすく解説します。`, path: `/blog/c/${c.slug}/`,
         posts: cps, cats, areas, current: 'c:' + c.slug, crumb: `<a href="/blog/">コラム</a> ＞ ${esc(c.name)}`, mids: c.mids, intro }));
     });
     areas.filter((a) => a.count > 0).forEach((a) => wr(`blog/area/${a.slug}/index.html`, blogListPage({
-      title: `${a.city}の不動産コラム`, h1: `${a.city}の不動産コラム`, lead: `${a.city}の不動産(売却・購入・空き家・相続・暮らし)に関するコラムの一覧です。`, path: `/blog/area/${a.slug}/`,
+      title: `${a.city}の不動産コラム`, h1: `${a.city}の不動産コラム`, lead: `${a.city}の不動産（売却・購入・空き家・相続・暮らし）に関するコラムの一覧です。${a.city}の相談窓口や補助制度、地域の相場感など、地元で空き家や実家の処分・売却を考えるときに役立つ情報を、川西市火打に拠点を置く合同会社エージェントエールがまとめています。`, path: `/blog/area/${a.slug}/`,
       posts: posts.filter((p) => p.areaCity === a.city), cats, areas, current: 'a:' + a.slug, crumb: `<a href="/blog/">コラム</a> ＞ ${esc(a.city)}` })));
     const commentsByPost = {};
     for (const p of posts) {
@@ -875,7 +915,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
   try { require('./bake-data').bakeAll(OUT, allResults, reviewsByCase).forEach((m) => log.push(m)); } catch (e) { log.push('地区相場データページの生成をスキップ: ' + e.message); }
   try { require('./bake-ig').bakeAll(OUT).forEach((m) => log.push(m)); } catch (e) { log.push('IG焼き込みをスキップ: ' + e.message); }
   if (resultsApi) {
-    wr('results/index.html', resultsPage(allResults, reviewsByCase));
+    wr('results/index.html', resultsPage(allResults, reviewsByCase, props));
     log.push('成約実績一覧 ' + allResults.length + '件');
     // トップページのヒーロー直下に実績ストリップを差し込む（マーカーが無い旧ファイルでは失敗するので握りつぶす）
     try {

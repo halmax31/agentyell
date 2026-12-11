@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-11: Ahrefs Site Audit指摘修正（BERGER）。メタディスクリプション120字未満51件→全index対象ページ120字以上に（静的ページ書き換え＋build-cms DESC_FIX全12記事＋一覧リード文＋bake-data市別desc＋build-lp。エリアページの「○○市本拠地」表記は事実と異なるため川西市拠点＋市別地区数に是正）。ブログ本文のwww/contactリダイレクト先リンク10件→build-cmsで正規URLへ統一。OG URL不一致1件（/tools/tax-check/が/privacy/を指していた）修正。構造化データ: schema.orgに無いPrefecture型→AdministrativeArea、containedIn→containedInPlace、hasCredential文字列→オブジェクト、Person areaServed→workLocation、availableLanguage→contactPoint、空ItemList削除、Offer businessFunction削除、Article image欠落補完、Dataset isBasedOnオブジェクト化。内部リンク補強: シリーズ前後ナビ、地区ページ相互リンク、/results/から販売中物件リンク。IndexNow実装（ルートにキーファイル、scripts/indexnow.jsでサイトマップ全URL送信）。verify-site 218/218。残: シート側の説明文・本文リンクの直接修正（生成側で吸収中）、Ahrefs再クロールで確認。
+
 - 2026-12-11: GSC穴埋め（BERGER）。現行サイトマップは実は77URL（index→main55+districts22）・/blog/ noindexは12/4解除済み・/results/は内部リンク/サイトマップ済みで、GSC表示（22ページ・未発見・noindex）は旧クロール時点の情報。実穴を修正: main/districts間の地区詳細12件重複を解消、/sitemap/ をサイトマップ追加、静的URLとindexのlastmodを2026-12-11に更新、旧URLリダイレクト16件追加（bknsitemap.xml→sitemap.xml、/blog/detail/*・/column/*→/blog/、/bkn/*・/selling/*→/sell/等）。verify-site 218/218。残: GSCでサイトマップ再送信＋/blog/・/results/のインデックス登録リクエスト、旧bknsitemap.xmlの送信削除（ブラウザ作業）。404の個別URL一覧が取れれば追加対応。
 
 - 2026-12-11: エールくんチャット本番化準備（BERGER、公開はまだ）。診断シートに「ただ話したい」接続を実装したが公開スイッチ二重OFF（HP diag.js CHAT_ENABLED=false＋GASプロパティ EERU_CHAT_ENABLED 未設定）で表示・応答とも無効。テストGAS検証済み（境界固定文・セッション上限・disabled実HTTP、モック18件、Gemini言い換え境界）。プライバシー記載案 research/eeru-chat-privacy-draft-2026-12-11.md、本番手順 research/eeru-chat-prod-staging/README.md。残: リーガルチェック結果反映→ポリシー反映→本番GAS反映＋GEMINI_API_KEY設定→HPフラグON→GASプロパティON。

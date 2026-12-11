@@ -327,7 +327,7 @@ function buildPage(root, data, results) {
     { '@context': 'https://schema.org', '@type': 'Dataset', name: '地区別 坪単価・相場データ（全' + fmt(totalDistricts) + '地区）',
       description: desc, url, dateModified: data.updated,
       creator: { '@type': 'Organization', '@id': SITE + '/#business', name: ORG, url: SITE + '/' },
-      isBasedOn: 'https://www.reinfolib.mlit.go.jp/' },
+      isBasedOn: { '@type': 'Dataset', name: '不動産取引価格情報', url: 'https://www.reinfolib.mlit.go.jp/' } },
   ];
   return { page: frame(tpl, { title, desc, url, ld, main }), totalDistricts, totalN, cityCount };
 }
@@ -378,7 +378,7 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
   }
 
   // 近隣地区・関連ページ
-  const sameCity = DISTRICT_PAGES.filter((p) => p.city === def.city && p.d !== def.d);
+  const sameCity = DISTRICT_PAGES.filter((p) => !(p.city === def.city && p.d === def.d));
   out.push('<h2 class="cms-h2">近隣地区と関連ページ</h2>');
   out.push('<div class="cms-chips">' +
     sameCity.map((p) => '<a class="cms-chip" href="/data/' + p.city + '/' + p.d + '/">' + esc(p.name) + 'の坪単価</a>').join('') +
@@ -421,7 +421,7 @@ function buildDistrictPage(root, data, def, results, reviewsByCase) {
     { '@context': 'https://schema.org', '@type': 'Dataset', name: cityName + def.name + 'の坪単価・土地相場',
       description: desc, url, dateModified: data.updated,
       creator: { '@type': 'Organization', '@id': SITE + '/#business', name: ORG, url: SITE + '/' },
-      isBasedOn: 'https://www.reinfolib.mlit.go.jp/' },
+      isBasedOn: { '@type': 'Dataset', name: '不動産取引価格情報', url: 'https://www.reinfolib.mlit.go.jp/' } },
   ];
   return { page: frame(tpl, { title, desc, url, ld, main: built.html }), url, results: built.results };
 }
@@ -497,7 +497,8 @@ function buildCityPage(root, data, slug, results) {
   const url = SITE + '/data/' + slug + '/';
   const title = c.city + 'の地区別 坪単価・相場データ（全' + built.count + '地区）｜' + ORG;
   const desc = c.city + 'の全' + built.count + '地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。' +
-    (data.source || '') + 'をもとに、取引' + fmt(built.totalN) + '件を集計しました（' + updatedJ + '時点）。';
+    (data.source || '') + 'をもとに、取引' + fmt(built.totalN) + '件を集計しました（' + updatedJ + '時点）。' +
+    c.city + 'で売却を考えるときの相場の目安としてご覧いただけます。';
   const ld = [
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [
@@ -507,7 +508,7 @@ function buildCityPage(root, data, slug, results) {
     { '@context': 'https://schema.org', '@type': 'Dataset', name: c.city + 'の地区別 坪単価・相場データ（全' + built.count + '地区）',
       description: desc, url, dateModified: data.updated,
       creator: { '@type': 'Organization', '@id': SITE + '/#business', name: ORG, url: SITE + '/' },
-      isBasedOn: 'https://www.reinfolib.mlit.go.jp/' },
+      isBasedOn: { '@type': 'Dataset', name: '不動産取引価格情報', url: 'https://www.reinfolib.mlit.go.jp/' } },
   ];
   return { page: frame(tpl, { title, desc, url, ld, main: built.html }), url };
 }
