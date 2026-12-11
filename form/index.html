@@ -638,25 +638,6 @@ select{
 // デプロイ URL の形式: https://script.google.com/macros/s/[SCRIPT_ID]/exec
 var GAS_URL='https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec'; // AGEnt-YeLL Assessment API
 
-// ====== Supabase（問い合わせ・査定ログの保存先） ======
-// anon/publishable key はクライアント公開前提のキーです。読み取り・更新・削除は
-// RLS（Row Level Security）で遮断し、INSERTのみ許可するポリシーをDB側に設定しています。
-var SUPABASE_URL='https://jbjpuqjggecagfntuuzy.supabase.co';
-var SUPABASE_ANON_KEY='sb_publishable_w_bTql6117ECAnAxFyfL5g_4q3KvaTx';
-
-function supaInsert(table,row){
-  fetch(SUPABASE_URL+'/rest/v1/'+table,{
-    method:'POST',
-    headers:{
-      'apikey':SUPABASE_ANON_KEY,
-      'Authorization':'Bearer '+SUPABASE_ANON_KEY,
-      'Content-Type':'application/json',
-      'Prefer':'return=minimal'
-    },
-    body:JSON.stringify(row)
-  }).catch(function(e){ console.warn('[supabase] insert failed',table,e); });
-}
-
 // ====== GA4 ステップ計測（離脱地点の把握用。送信フローの挙動は変えない） ======
 // form_start: 最初のフォーカス/入力で1回だけ / address_complete: 住所入力が揃った時点で1回だけ
 // assess_result_view: 結果表示時（showResult内） / 送信地点は既存の assess_complete（showResult内）を維持
@@ -756,7 +737,7 @@ function funnelCompleteCount(){ return Object.keys(funnelCompleted).length; }
 
 var emailMode=true; // 初期状態はチェックあり（お客様が外すと、メールなしで査定できる）
 var precScore=0;
-var lastAssessProps=null; // doAssess()で構築し、showResult()でSupabase保存に使う
+var lastAssessProps=null; // doAssess()で構築し、showResult()の表示分岐に使う
 
 // 初期化時にメールモード OFF + チェック非表示 + クエリパラメータ自動入力
 window.addEventListener('load',function(){
@@ -1051,10 +1032,8 @@ function convertArea(val,unit){
   return String(Math.round(n)); // m²の数字のみ返す
 }
 
-// 査定の状態管理（二重送信・二重記録の防止）
+// 査定の状態管理（二重送信の防止）
 var assessPhase='idle'; // idle | loading | fallback | done
-var supaLogged=false;
-var supaLogTimer=null;
 
 // 査定の入力エラー表示（alertではなく、該当欄をピンク枠＋その場にメッセージ＋スクロールで示す）
 function assessError(msg,el){
@@ -1101,7 +1080,7 @@ function doAssess(){
   var districtKey=(cityParts[2]||'').trim()||(addr.replace(/[0-9\-－\s]/g,'').substring(0,4))||'';
   var cityDistrict=mainCity+'_'+districtKey;
 
-  // Supabase保存用（showResultで結果とあわせて書き込む）
+  // 結果表示の分岐用（査定ログ自体はGASがスプレッドシートに記録する）
   var landM2=convertArea(document.getElementById('f-land').value,document.getElementById('f-land-unit').value);
   var bldgM2=convertArea(document.getElementById('f-bldg').value,document.getElementById('f-bldg-unit').value);
   var ageYears=buildAge();
@@ -1142,7 +1121,6 @@ function doAssess(){
   }
   
   assessPhase='loading';
-  supaLogged=false;
   var submitBtn=document.getElementById('assess-submit-btn');
   if(submitBtn){submitBtn.disabled=true;submitBtn.textContent='査定中…';}
   document.getElementById('form-section').style.display='none';
@@ -1159,8 +1137,7 @@ function doAssess(){
     if(assessPhase==='loading'){
       assessPhase='fallback';
       showResult({success:false,error:'timeout',fallback:true,cityDistrict:params.cityDistrict});
-      // 記録は、本物の応答が届く可能性を見て少し待ってから1回だけ行う（二重記録の防止）
-      supaLogTimer=setTimeout(()=>{ logAssessmentToSupabase({success:false,error:'timeout',fallback:true}); },20000);
+      // 査定ログはGAS側でスプレッドシートに記録される（応答が遅れても記録は残る）
     }
   },30000);
 }
@@ -1179,7 +1156,6 @@ function showResult(data){
   if(assessPhase==='done') return; // 本物の結果を表示済みなら、二重応答は無視する
   if(!isFallback){
     assessPhase='done';
-    if(supaLogTimer){clearTimeout(supaLogTimer);supaLogTimer=null;}
   }
   document.getElementById('loading').className='loading';
   document.getElementById('result-section').className='result-wrap show';
@@ -1256,7 +1232,7 @@ function showResult(data){
       document.getElementById('r-meta').innerHTML=
         'お電話でのご相談：<strong style="color:var(--navy);">TEL: 072-702-8043</strong>（平日・土 10:00〜19:00）';
     }
-    return; // 記録は doAssess 側の遅延タイマーに任せる
+    return; // ログはGAS側で記録済み（応答が遅れて届けばそちらを正とする）
   } else {
     document.querySelector('.ac-label').textContent='査定結果';
     document.querySelector('.ac-value small').style.display='none';
@@ -1282,62 +1258,10 @@ function showResult(data){
     document.getElementById('email-sent').style.display='block';
   }
 
-  logAssessmentToSupabase(data);
-}
-
-// 査定結果をSupabaseに記録（フォーム操作をブロックしない非同期・失敗は無視）
-function logAssessmentToSupabase(data){
-  if(!lastAssessProps||supaLogged) return;
-  supaLogged=true;
-  var ok=!!(data&&data.success&&data.aiAmount&&data.aiAmount>0);
-  var amount=ok?Math.round(data.aiAmount):null;
-  var lower=ok?Math.round(data.aiLower):null;
-  var upper=ok?Math.round(data.aiUpper):null;
-
-  // 1) すべての査定実行を匿名ログとして記録（コンバージョンファネル集計用）
-  supaInsert('silent_assessments',{
-    city_district:lastAssessProps.city_district,
-    property_type:lastAssessProps.property_type,
-    land_area_m2:lastAssessProps.land_area_m2,
-    building_area_m2:lastAssessProps.building_area_m2,
-    age_years:lastAssessProps.age_years,
-    structure:lastAssessProps.structure,
-    condition:lastAssessProps.condition,
-    precision_score:lastAssessProps.precision_score,
-    assessed_amount:amount,
-    is_inquiry:lastAssessProps.is_inquiry,
-    user_agent:navigator.userAgent,
-    referer_source:document.referrer||'direct'
-  });
-
-  // 2) メール受け取りを選択したユーザーのみ、連絡先付きで問い合わせとして記録
-  if(lastAssessProps.is_inquiry){
-    supaInsert('assessment_inquiries',{
-      city_district:lastAssessProps.city_district,
-      property_type:lastAssessProps.property_type,
-      land_area_m2:lastAssessProps.land_area_m2,
-      building_area_m2:lastAssessProps.building_area_m2,
-      age_years:lastAssessProps.age_years,
-      structure:lastAssessProps.structure,
-      condition:lastAssessProps.condition,
-      user_name:lastAssessProps.user_name,
-      user_email:lastAssessProps.user_email,
-      user_phone:lastAssessProps.user_phone,
-      property_address:lastAssessProps.property_address,
-      precision_score:lastAssessProps.precision_score,
-      assessed_amount:amount,
-      assessed_lower:lower,
-      assessed_upper:upper,
-      status:ok?'new':'pending',
-      user_agent:navigator.userAgent
-    });
-  }
 }
 
 function resetForm(){
   assessPhase='idle';
-  supaLogged=false;
-  if(supaLogTimer){clearTimeout(supaLogTimer);supaLogTimer=null;}
   var submitBtn=document.getElementById('assess-submit-btn');
   if(submitBtn){submitBtn.disabled=false;submitBtn.textContent='査定結果を表示';}
   document.querySelector('.ac-label').textContent='査定額（中央値）';
