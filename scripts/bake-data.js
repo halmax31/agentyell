@@ -303,7 +303,8 @@ function methodHtml(data, updatedJ) {
   return '<h2 class="cms-h2">集計方法・出典・ご注意</h2>' +
     '<dl class="cms-dl">' +
     '<dt>出典</dt><dd>' + esc(data.source || '') + '（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener">国土交通省「不動産情報ライブラリ」</a>）</dd>' +
-    '<dt>集計時点</dt><dd>' + esc(updatedJ) + '時点の公表データをもとに集計</dd>' +
+    '<dt>集計時点</dt><dd>' + esc(updatedJ) + '時点の公表データをもとに集計' +
+    (data.period && data.period.label ? '（公表済みの最新は' + esc(data.period.label) + '。国土交通省の公表は四半期ごとです）' : '') + '</dd>' +
     '<dt>中央値</dt><dd>地区内の取引価格（㎡単価）を安い順に並べたときの真ん中の値です</dd>' +
     '<dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd>' +
     '<dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です</dd>' +
