@@ -58,6 +58,8 @@ const CSS = `<style>
 .p0-chips::-webkit-scrollbar{display:none}
 .p0-chips a{flex:none;min-height:44px;display:flex;align-items:center;padding:10px 18px;border:1.5px solid #1C3B8C;border-radius:999px;color:#1C3B8C;font-weight:700;font-size:14.5px;text-decoration:none;background:#fff}
 #market,#district-table,#p0-compare,#p0-cost,#flow,#faq,#calc{scroll-margin-top:84px}
+.p0-eeru{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 20px;color:#fff;font-weight:800;font-size:16.5px}
+.p0-eeru img{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:contain;flex:none}
 </style>`;
 
 function cta(city, pos) {
@@ -182,7 +184,10 @@ ${cta(city, 'flow')}
 </table>
 </div></section><!--/P0-COMPANY-->`;
 
-  return { fv, nav, worry, cards, mid, company };
+  // 締めの決め台詞（最終CTA内・1回のみ、常時表示しない）
+  const closing = `<!--P0-CLOSING--><p class="p0-eeru"><img src="/assets/img/ailekun.webp" alt="エールくん" width="46" height="46" loading="lazy"><span>諦めるのはまだ早いよ！</span></p><!--/P0-CLOSING-->`;
+
+  return { fv, nav, worry, cards, mid, company, closing };
 }
 
 function strip(html, tag) {
@@ -194,7 +199,7 @@ for (const slug of Object.keys(stats.cities)) {
   const file = path.join(ROOT, 'area', slug, 'index.html');
   if (!fs.existsSync(file)) { console.log('skip(no file)', slug); continue; }
   let html = fs.readFileSync(file, 'utf8');
-  for (const t of ['FV', 'NAV', 'WORRY', 'CARDS', 'MID', 'COMPANY']) html = strip(html, t);
+  for (const t of ['FV', 'NAV', 'WORRY', 'CARDS', 'MID', 'COMPANY', 'CLOSING']) html = strip(html, t);
   // FVの最初の画像と「公的データ・無料」の帯は出さない（2026-12-12 Taki指示）
   html = html.replace(/<picture class="hero-bg"[\s\S]*?<\/picture>/g, '');
   html = html.replace(/<figure class="photo-band">[\s\S]*?<\/figure>/g, '');
@@ -220,6 +225,9 @@ for (const slug of Object.keys(stats.cities)) {
   const ctaH = html.lastIndexOf('cta-h2');
   const ctaSec = html.lastIndexOf('<section', ctaH);
   html = html.slice(0, ctaSec) + b.company + html.slice(ctaSec);
+  // CLOSING: 最終CTAのボタン直前（締めに1回のみ）
+  const btnIdx = html.indexOf('<div class="cta-btns">', ctaSec);
+  if (btnIdx >= 0) html = html.slice(0, btnIdx) + b.closing + '\n    ' + html.slice(btnIdx);
   fs.writeFileSync(file, html);
   done.push(slug);
 }

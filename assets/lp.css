@@ -289,3 +289,6 @@ main.lp{max-width:none!important;padding:0!important;margin:0!important}
   .lp-cb-form input{flex:1}
   .lp-ledger-wrap{margin:8px 0;padding:0}
 }
+/* 締めのエールくん決め台詞（end CTA内・1回のみ） */
+.lp-eeru{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 18px;color:#fff;font-weight:800;font-size:16.5px}
+.lp-eeru img{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:contain;flex:none}

@@ -140,9 +140,13 @@ function callbackForm(position) {
 </div>`;
 }
 function ctaBlock(position, lead, items, extra) {
+  // 締め（end）のみエールくんの決め台詞を1回。常時表示はしない
+  const eeru = position === 'end'
+    ? `<p class="lp-eeru"><img src="/assets/img/ailekun.webp" alt="エールくん" width="46" height="46" loading="lazy"><span>諦めるのはまだ早いよ！</span></p>\n  `
+    : '';
   return `<div class="lp-cta lp-cta-${position}">
   ${lead ? `<p class="lp-cta-lead">${lead}</p>` : ''}
-  <div class="lp-cta-btns">${items.join('\n')}</div>
+  ${eeru}<div class="lp-cta-btns">${items.join('\n')}</div>
   ${extra || ''}
 </div>`;
 }
@@ -340,7 +344,7 @@ function lpKaitori(D) {
   const main = `
 ${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker('空き家の買取を検討中の方へ')}
 <h1 class="lp-h1">空き家の買取、<br>仲介との違いは<br><em>“手残り”</em>で比べる</h1>
-${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: wake, unit: '件', label: 'うち訳あり条件の成約' }, { n: totalDistricts(D), unit: '地区', label: '地区相場データ' }])}
+${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: wake, unit: '件', label: 'うち訳あり条件の成約' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
 <p class="lp-lead">「買取は安い」「仲介は時間がかかる」――どちらも半分だけ正解です。売却価格から手数料・片付け・修繕・待つ期間のコストを引いた<strong>最終的な手残り</strong>で並べると、選ぶべき方が見えてきます。</p>
 ${lpFig('/assets/img/akiya-old-wooden-house-1080.webp', '空き家になった古い木造住宅', true)}
 ${ctaBlock('fv', '買取の相談は、話した方が早く進みます。', [ctaLink('phone', 'fv', { primary: true, label: '電話で買取の相談をする' }), ctaLink('line', 'fv')])}
@@ -432,7 +436,7 @@ function lpZeikin(D) {
 ${sec('fv', 'lp-fv lp-hero lp-hero-photo lp-hero-zeikin', `${kicker('空き家の固定資産税が気になる方へ')}
 <p class="lp-bignum" aria-hidden="true">6<em>倍</em></p>
 <h1 class="lp-h1">固定資産税が<br><em>“6倍”</em>になるのは、<br>どんな家か</h1>
-${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: old.length, unit: '件', label: '1985年以前の家の成約' }, { n: totalDistricts(D), unit: '地区', label: '地区相場データ' }])}
+${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: old.length, unit: '件', label: '1985年以前の家の成約' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
 <p class="lp-lead">空き家になった瞬間に6倍になるわけではありません。上がる条件と時期、上がる前にできることを、まず事実として整理します。ご自宅が対象になりそうかは、5つの質問で目安が分かります。</p>
 ${lpFig('/assets/img/akiya-overgrown.webp', '草木に覆われた空き家', true)}
 ${ctaBlock('fv', 'まず30秒で、ご自宅のリスクの目安を。', [ctaLink('checker', 'fv', { primary: true }), ctaLink('phone', 'fv', { label: '電話で聞いてみる' })])}
@@ -504,7 +508,7 @@ function lpBaikyakuZeikin(D) {
   const main = `
 ${sec('fv', 'lp-fv lp-hero', `${kicker('家を売ったら、税金はどうなる？')}
 <h1 class="lp-h1">売ったときの税金は、<br><em>利益が出た分</em>にかかります</h1>
-${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: totalDistricts(D), unit: '地区', label: '地区相場データ' }])}
+${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
 <p class="lp-lead">売却価格そのものに税金がかかるわけではありません。買ったときの費用などを差し引いて、利益（譲渡所得）が出た場合に、その分へ課税される仕組みです。ここでは一般的な仕組みと、よく使われる特例の概要だけを整理します。ご自身の場合にいくらかかるかは、税理士や税務署でご確認ください。</p>
 ${ctaBlock('fv', 'まず、仕組みを3分で。', [ctaLink('line', 'fv', { primary: true, label: 'LINEで相談する', sub: '売るかどうか未定でもOK' }), ctaLink('assess', 'fv')])}
 ${next('税金が決まる3つの要素', 'how')}`)}
@@ -513,7 +517,7 @@ ${sec('how', '', `${kicker('仕組み')}
 <h2 class="lp-h2">税金は、<br>3つの要素で決まります</h2>
 <div class="lp-facts">
   <div><p class="lp-facts-h">① 利益（譲渡所得）の大きさ</p><p>譲渡所得は「売却価格 −（取得費＋譲渡費用）」で計算します。取得費は買ったときの代金や諸費用、譲渡費用は仲介手数料など売るためにかかった費用です。利益が出なければ、譲渡所得税はかかりません。</p></div>
-  <div><p class="lp-facts-h">② 取得費が分かるかどうか</p><p>相続した家など、買ったときの金額が分からない場合は、売却価格の5％を取得費とする「概算取得費」で計算する方法があります。実際の取得費が分かれば、そちらで計算します。どちらが有利かは場合によります。</p></div>
+  <div><p class="lp-facts-h">② 取得費が分かるかどうか</p><p>取得費が分からない場合や、実際の取得費が売却価格の5％に満たない場合は、売却価格の5％を取得費として計算できます（概算取得費）。実際の取得費が売却価格の5％を超える場合は、実際の取得費で計算します。</p></div>
   <div><p class="lp-facts-h">③ 持っていた期間</p><p>所有期間が5年を超えるかどうかで税率が変わります（下の表）。相続した家は、亡くなった方が取得した時期を引き継いで数えるのが原則です。</p></div>
 </div>
 <table class="lp-mini">
@@ -530,7 +534,7 @@ ${sec('tokurei', 'lp-sec-warm', `${kicker('特例の概要')}
 <h2 class="lp-h2">条件を満たすと、<br>税金が軽くなる制度があります</h2>
 <div class="lp-facts">
   <div><p class="lp-facts-h">住んでいた家を売る場合（3,000万円特別控除）</p><p>自分が住んでいた家を売る場合、所有期間にかかわらず譲渡所得から最大3,000万円を差し引ける制度があります。住まなくなってから売るまでの期間など、要件があります。</p></div>
-  <div><p class="lp-facts-h">相続した空き家を売る場合（空き家特例）</p><p>相続した空き家についても、一定の要件を満たすと譲渡所得から最大3,000万円を差し引ける制度があります。現行の制度は2027年12月31日までの売却が対象で、建物の建築時期や売却価格の上限などの要件があります。</p></div>
+  <div><p class="lp-facts-h">相続した空き家を売る場合（空き家特例）</p><p>相続した空き家についても、一定の要件を満たすと譲渡所得から最大3,000万円を差し引ける制度があります。売却の期限は、相続の開始があった日から3年を経過する日の属する年の12月31日までとされ、現行の制度自体も2027年12月31日までの売却が対象です。建物の建築時期や売却価格の上限などの要件もあります。</p></div>
   <div><p class="lp-facts-h">相続税を払った場合（取得費加算）</p><p>相続税が課税された財産を一定期間内に売る場合、払った相続税の一部を取得費に加算できる制度があります。空き家特例とは併用できないなど、選び方で結果が変わります。</p></div>
 </div>
 <p class="lp-note">いずれも要件の確認が必要です。当社では「使えるかどうか」の判断や税額の計算は行いません。参考：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3306.htm" target="_blank" rel="noopener">国税庁タックスアンサーNo.3306（空き家特例）</a>。詳しい解説コラムも順次公開しています。</p>
@@ -546,10 +550,11 @@ ${next('相談の入口', 'end')}`)}
 
 ${sec('end', 'lp-sec-navy', `<h2 class="lp-h2">税金の不安は、<br>数字が見えると小さくなります</h2>
 ${ctaBlock('end', '', [ctaLink('assess', 'end', { primary: true }), ctaLink('line', 'end'), ctaLink('phone', 'end')])}
+<p class="lp-note">税金の判断・計算は当社では行いません。まずは相場の確認からどうぞ。相談だけでも大歓迎です。</p>
 <p class="lp-links">あわせて見る：<a href="/lp/sozoku/">相続した実家の売却</a>／<a href="/lp/zeikin/">固定資産税と持ち続けるコスト</a>／<a href="/results/">成約実績</a></p>
 <p class="lp-note">このページは一般的な制度の概要です。個別の税額や特例の適用可否は、税理士・税務署にご確認ください。</p>`)}
 `;
-  return page({ lp: 'baikyaku-zeikin', crumb: '売却時の税金の相談',
+  return page({ lp: 'baikyaku-zeikin', crumb: '売却時の税金の仕組み',
     title: '家を売ったときの税金の仕組みと特例の概要｜AGEnt-YeLL',
     desc: '不動産売却の税金は、売却価格ではなく利益（譲渡所得）にかかります。取得費・所有期間・税率、3,000万円特別控除や相続した空き家の特例の概要、確定申告の時期を一般的な制度として整理しました。個別の判断は税理士・税務署へ。相談・査定は無料です。',
     main });
@@ -670,7 +675,7 @@ function lpSozoku(D) {
   const main = `
 ${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker('親の家を相続した方へ')}
 <h1 class="lp-h1">相続した実家、<br><em>置いたまま</em>が<br>一番高くつく</h1>
-${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: sozoku.length, unit: '件', label: '相続と記録された成約' }, { n: totalDistricts(D), unit: '地区', label: '地区相場データ' }])}
+${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: sozoku.length, unit: '件', label: '相続と記録された成約' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
 <p class="lp-lead">特例の期限・固定資産税・管理の手間。売るかどうかは、相場と条件を知ってから決められます。</p>
 ${lpFig('/assets/img/akiya-old-wooden-house.webp', '相続した実家の古い木造住宅', true)}
 ${ctaBlock('fv', '', [ctaLink('assess', 'fv', { primary: true, label: 'まず実家の価格を知る（無料AI査定）' }), ctaLink('phone', 'fv')])}
@@ -910,7 +915,7 @@ ${near.map((x) => `<tr><td>${esc(placeOf(x.r))}</td><td class="num">${man(x.r.ai
   const main = `
 ${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker('他社で販売中なのに売れない方へ')}
 <h1 class="lp-h1">その査定額、<br><em>“3ヶ月で売れる価格”</em><br>でしたか？</h1>
-${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: totalDistricts(D), unit: '地区', label: '地区相場データ' }])}
+${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
 <p class="lp-lead">不動産会社の査定価格は、本来「3ヶ月程度で買い手が付く価格」として算出されるものです。販売を始めて3ヶ月。売れない原因は、家ではなく<strong>価格と売り方</strong>にあるかもしれません。査定の根拠・レインズの登録状況・あなたの地区の実取引相場――3つの答え合わせで、原因が見えてきます。</p>
 ${lpFig('/assets/img/hero-residential-street.webp', '住宅が並ぶ街並み', true)}
 ${ctaBlock('fv', 'まず、原因の診断だけでも。', [ctaLink('line', 'fv', { primary: true, label: 'LINEで売れない原因を診断する', sub: '今の担当者に知られずに相談できます' }), ctaLink('phone', 'fv')])}
