@@ -60,8 +60,45 @@ const CSS = `<style>
 #market,#district-table,#p0-compare,#p0-cost,#flow,#faq,#calc{scroll-margin-top:84px}
 .p0-eeru{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 20px;color:#fff;font-weight:800;font-size:16.5px}
 .p0-eeru img{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:contain;flex:none}
+
+.p0-hook{font-size:clamp(24px,5.2vw,36px);line-height:1.35;margin:0 0 10px;color:#0F2660}
+.p0-hook em{font-style:normal;color:#E84080}
+.p0-bars{margin:20px 0 6px;display:grid;gap:12px}
+.p0-bar{display:grid;grid-template-columns:7.5em 1fr auto;align-items:center;gap:10px;font-size:13.5px}
+.p0-bar .nm{font-weight:700;color:#0F2660;line-height:1.35}
+.p0-bar .nm small{display:block;font-weight:400;color:#888;font-size:11.5px}
+.p0-bar .track{height:20px;background:#eef1f8;border-radius:999px;overflow:hidden}
+.p0-bar .fill{display:block;height:100%;width:var(--w);border-radius:999px;background:linear-gradient(90deg,#1C3B8C,#3b6fe0);transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+.p0-bar.mid .fill{background:linear-gradient(90deg,#E84080,#ff7aa8)}
+.p0-bar.lo .fill{background:linear-gradient(90deg,#9db4e4,#c3d2f2)}
+.p0-bar .val{font-weight:800;color:#1C3B8C;white-space:nowrap;font-size:14.5px}
+.p0-anim .p0-bar .fill{width:0}
+.p0-anim .in .p0-bar .fill,.p0-anim .p0-bars.in .fill{width:var(--w)}
+.p0-rank{display:grid;gap:10px;margin:16px 0}
+.p0-rank .p0-bar{grid-template-columns:2em 7.5em 1fr auto}
+.p0-rank .rk{font-weight:900;color:#E84080;font-size:17px;text-align:center}
+.p0-insights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.p0-insight{border:1px solid #e3e6ee;border-radius:14px;padding:16px 14px;background:#fff}
+.p0-insight b{display:block;font-size:clamp(22px,4.6vw,32px);color:#E84080;line-height:1.15}
+.p0-insight span{font-size:13.5px;line-height:1.7;color:#444;display:block;margin-top:6px}
+.p0-reveal{transition:opacity .7s ease,transform .7s ease}
+.p0-anim .p0-reveal{opacity:0;transform:translateY(22px)}
+.p0-anim .p0-reveal.in{opacity:1;transform:none}
+.p0-progress{position:fixed;top:0;left:0;height:3px;width:0;background:#E84080;z-index:999;pointer-events:none}
+@media(max-width:640px){.p0-insights{grid-template-columns:1fr}.p0-bar{grid-template-columns:6em 1fr auto}.p0-rank .p0-bar{grid-template-columns:1.6em 6em 1fr auto}}
+@media(prefers-reduced-motion:reduce){.p0-reveal,.p0-bar .fill{transition:none}.p0-anim .p0-reveal{opacity:1;transform:none}.p0-anim .p0-bar .fill{width:var(--w)}}
+
+.p0-guide{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.p0-guide img{width:56px;height:56px;object-fit:contain;flex:none;animation:p0bob 2.6s ease-in-out infinite}
+.p0-guide .bub{position:relative;background:#fff7fa;border:1.5px solid #f6c3d8;border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.6;color:#0F2660}
+.p0-guide .bub::before{content:"";position:absolute;left:-8px;top:50%;width:14px;height:14px;background:#fff7fa;border-left:1.5px solid #f6c3d8;border-bottom:1.5px solid #f6c3d8;transform:translateY(-50%) rotate(45deg)}
+@keyframes p0bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.p0-guide img{animation:none}}
 </style>`;
 
+function eeru(text) {
+  return `<div class="p0-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p class="bub" style="margin:0">${text}</p></div>`;
+}
 function cta(city, pos) {
   return `<div class="p0-cta">
 <a class="a1" href="/form/" data-track="p0-${pos}-form">価格だけ知りたい</a>
@@ -79,27 +116,48 @@ function blocks(slug) {
   const hi = ds.reduce((a, d) => d.median > a.median ? d : a);
   const lo = ds.reduce((a, d) => d.median < a.median ? d : a);
   const small = ds.filter(d => d.n < 5).length;
+  const rel = ds.filter(d => d.n >= 5);
+  const pool = rel.length >= 2 ? rel : ds;
+  const hiR = pool.reduce((a, d) => d.median > a.median ? d : a);
+  const loR = pool.reduce((a, d) => d.median < a.median ? d : a);
+  const ratio = loR.median > 0 ? hiR.median / loR.median : 1;
+  const ratioJ = ratio >= 10 ? Math.round(ratio) : Math.round(ratio * 10) / 10;
+  const rank = [...pool].sort((a, b) => b.median - a.median).slice(0, 5);
+  const barW = v => Math.max(4, Math.round(Math.sqrt(v / hiR.median) * 100)); // 平方根スケール（開きが大きい市でもバーが見える）
 
-  const fv = `<!--P0-FV-->${CSS}<section class="p0-sec" data-section="p0-fv"><div class="wrap">
-<h2 class="p0-h2">${city}の家、売らなくても大丈夫です。まずは価格だけ知ってください。</h2>
-<p class="p0-lead">国土交通省の実取引データをもとに、${city}の相場を地区ごとにまとめました（${updatedJ}時点）。数字を見てから、売る・貸す・持ち続けるを一緒に考えましょう。</p>
+  const fv = `<!--P0-FV-->${CSS}<div class="p0-progress" aria-hidden="true"></div><section class="p0-sec p0-reveal" data-section="p0-fv"><div class="wrap">
+${eeru('ぼく、エールくん。このページはぼくが案内するよ！')}
+<h2 class="p0-hook">${city}の土地、地区で<em>約${ratioJ}倍</em>違います。</h2>
+<p class="p0-lead">同じ${city}でも、地区が違えば価格は別物。あなたの地区はどこらへんか、まず感覚で見てください（実取引${fmt(total)}件・${updatedJ}時点）。</p>
+<div class="p0-bars" role="img" aria-label="${city}の地区別土地単価。高い地区${hiR.name}は1坪約${fmt(hiR.tsubo)}円、真ん中は約${fmt(tsubo)}円、安い地区${loR.name}は約${fmt(loR.tsubo)}円">
+<div class="p0-bar"><span class="nm">${hiR.name}<small>高い地区・${hiR.n}件</small></span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="val"><span data-count="${Math.round(hiR.tsubo/10000)}">約${fmt(hiR.tsubo/10000)}</span>万円/坪</span></div>
+<div class="p0-bar mid"><span class="nm">${city}の真ん中<small>${ds.length}地区の中央</small></span><span class="track"><span class="fill" style="--w:${barW(med)}%"></span></span><span class="val"><span data-count="${Math.round(tsubo/10000)}">約${fmt(tsubo/10000)}</span>万円/坪</span></div>
+<div class="p0-bar lo"><span class="nm">${loR.name}<small>安い地区・${loR.n}件</small></span><span class="track"><span class="fill" style="--w:${barW(loR.median)}%"></span></span><span class="val"><span data-count="${Math.round(loR.tsubo/10000)}">約${fmt(loR.tsubo/10000)}</span>万円/坪</span></div>
+</div>
+<p class="p0-note">土地の実取引中央値（国土交通省「不動産情報ライブラリ」）。地区の真ん中は地区中央値の中央です。個別物件の価格を保証するものではありません。</p>
 <div class="p0-needs">
-<a class="p0-need" href="#calc" data-track="p0-need-price"><small>知りたいこと 1</small><b>自分の家はいくら？</b><span class="ans">${city}の土地は<strong>1坪 約${fmt(tsubo)}円</strong>が真ん中の水準。30坪なら土地だけで約${fmt(tsubo*30/10000)}万円が目安です（地区で大きく変わります）。</span><span class="go">地区を選んで計算する →</span></a>
-<a class="p0-need" href="#p0-compare" data-track="p0-need-sell"><small>知りたいこと 2</small><b>そもそも売れる？</b><span class="ans">${city}では<strong>${fmt(total)}件</strong>の土地取引を確認しています。古い家・荷物そのままでも、売り方次第で進められる場合があります。</span><span class="go">仲介と買取を比べる →</span></a>
-<a class="p0-need" href="#p0-cost" data-track="p0-need-cost"><small>知りたいこと 3</small><b>費用はいくらかかる？</b><span class="ans">主な費用は仲介手数料で上限があります。例えば<strong>1,000万円で売れたら上限39.6万円</strong>（税込）。売れなければ手数料は発生しません。</span><span class="go">費用の内訳を見る →</span></a>
+<a class="p0-need" href="#calc" data-track="p0-need-price"><small>知りたいこと 1</small><b>自分の家はいくら？</b><span class="ans">30坪なら土地だけで<strong>約${fmt(tsubo*30/10000)}万円</strong>が真ん中の目安。</span><span class="go">地区を選んで計算する →</span></a>
+<a class="p0-need" href="#p0-compare" data-track="p0-need-sell"><small>知りたいこと 2</small><b>そもそも売れる？</b><span class="ans">取引は<strong>${fmt(total)}件</strong>。古い家・荷物そのままでも進められる場合があります。</span><span class="go">仲介と買取を比べる →</span></a>
+<a class="p0-need" href="#p0-cost" data-track="p0-need-cost"><small>知りたいこと 3</small><b>費用はいくら？</b><span class="ans">1,000万円で売れたら手数料上限<strong>39.6万円</strong>。売れなければ0円。</span><span class="go">費用の内訳を見る →</span></a>
 </div>
 <div class="p0-badges"><span>宅地建物取引士が直接対応</span><span>売却義務なし</span><span>荷物・名義そのままで相談可</span></div>
 <div class="p0-person"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" width="64" height="64" loading="lazy">
-<p><b>代表・宅地建物取引士　瀧幸治</b><br>川西市火打の事務所で、一人で対応しています。分からないことは、分からないままにしません。</p></div>
+<p><b>代表・宅地建物取引士　瀧幸治</b><br>売らなくても大丈夫です。まずは価格だけ知って、売る・貸す・持ち続けるを一緒に考えましょう。</p></div>
 ${cta(city, 'fv')}
-</div></section><!--/P0-FV-->`;
+</div></section>
+<script>(function(){if(window.__p0anim)return;window.__p0anim=1;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.classList.add('p0-anim');
+function count(el){var t=+el.getAttribute('data-count');if(rm||!t)return;var st=null;function step(ts){if(!st)st=ts;var k=Math.min(1,(ts-st)/1100);k=1-Math.pow(1-k,3);el.textContent='約'+Math.round(t*k).toLocaleString('ja-JP');if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}})},{threshold:.18});
+document.querySelectorAll('.p0-reveal,.p0-bars,.p0-rank,.p0-insights').forEach(function(el){io.observe(el)});
+var bar=document.querySelector('.p0-progress');addEventListener('scroll',function(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?h.scrollTop/m*100:0)+'%'},{passive:true});})();</script><!--/P0-FV-->`;
 
   // チップ目次6個（FV直下）。簡易計算入口はFVのニーズカード1（#calc）が担う
   const nav = `<!--P0-NAV--><nav class="p0-nav" aria-label="このページの目次"><div class="wrap">
 <div class="p0-chips"><a href="#market">相場</a><a href="#district-table">地区表</a><a href="#p0-compare">売り方</a><a href="#p0-cost">費用</a><a href="#flow">流れ</a><a href="#faq">FAQ</a></div>
 </div></nav><!--/P0-NAV-->`;
 
-  const worry = `<!--P0-WORRY--><section class="p0-sec" data-section="p0-worry"><div class="wrap">
+  const worry = `<!--P0-WORRY--><section class="p0-sec p0-reveal" data-section="p0-worry"><div class="wrap">
+${eeru('こんな家でも大丈夫。まずは見てみて')}
 <h2 class="p0-h2">こんな状態でも、相談から始められます</h2>
 <div class="p0-check">
 <div>相続した実家が空き家のままになっている</div>
@@ -109,28 +167,31 @@ ${cta(city, 'fv')}
 <div>近所に知られずに進めたい</div>
 <div>解体すべきか、そのまま売れるか分からない</div>
 </div>
-<p class="p0-lead">当てはまるものがあれば、その状態のままご相談ください。進め方は物件ごとに異なりますので、状況を伺ってから選択肢を整理します。</p>
+<p class="p0-lead">当てはまれば、そのままの状態で相談できます。</p>
 </div></section><!--/P0-WORRY-->`;
 
-  const cards = `<!--P0-CARDS--><section class="p0-sec" id="market" data-section="p0-cards"><div class="wrap">
-<h2 class="p0-h2">${city}の相場、種別ごとに見る</h2>
-<div class="p0-cards">
-<div class="p0-card"><h3>土地</h3><b>約${fmt(tsubo)}円/坪</b><p>地区中央値の真ん中（${ds.length}地区・${fmt(total)}件の土地取引から集計）。地区により${fmt(lo.median)}円/㎡（${lo.name}）から${fmt(hi.median)}円/㎡（${hi.name}）まで幅があります。</p></div>
-<div class="p0-card"><h3>戸建て</h3><b>土地＋建物で個別に</b><p>戸建ては土地の水準に建物の状態・築年数が加わります。地区の土地相場を土台に、建物を見て査定します。</p></div>
-<div class="p0-card"><h3>マンション</h3><b>棟ごとに個別に</b><p>マンションは棟・階数・向きで価格が変わるため、地区の土地データでは表せません。棟名を伺って査定します。</p></div>
+  const rankRows = rank.map((d, i) => `<div class="p0-bar"><span class="rk">${i + 1}</span><span class="nm">${d.name}<small>${d.n}件</small></span><span class="track"><span class="fill" style="--w:${barW(d.median)}%"></span></span><span class="val">約${fmt(d.tsubo / 10000)}万円/坪</span></div>`).join('\n');
+  const cards = `<!--P0-CARDS--><section class="p0-sec p0-reveal" id="market" data-section="p0-cards"><div class="wrap">
+${eeru('高い地区はどこかな？ランキングだよ')}
+<h2 class="p0-h2">${city}で土地が高い地区ベスト5</h2>
+<p class="p0-lead">取引5件以上の地区から、土地単価の高い順です。あなたの地区と比べてみてください。</p>
+<div class="p0-rank">
+${rankRows}
 </div>
-<p class="p0-note">出典：国土交通省「不動産情報ライブラリ」不動産取引価格情報（${updatedJ}時点）。中央値は取引を安い順に並べた真ん中の値で、個別物件の価格を保証するものではありません。</p>
-<h2 class="p0-h2" style="margin-top:34px">${city}で売る前に知っておきたい3つのこと</h2>
-<ul class="p0-list">
-<li><b>地区で水準が大きく違います。</b>最も高い${hi.name}（${fmt(hi.median)}円/㎡・${hi.n}件）と最も低い${lo.name}（${fmt(lo.median)}円/㎡・${lo.n}件）では開きがあるため、市全体の平均よりお住まいの地区の数字を見ることが大切です。</li>
-<li><b>件数の少ない地区は参考値です。</b>${city}では取引が5件未満の地区が${small}地区あります。件数が少ないと1件の取引で中央値が動くため、幅を持って見てください。</li>
-<li><b>相場は出発点です。</b>接道・形状・建物の状態・名義の状況で実際の価格は変わります。数字を見たうえで、個別の査定で確認するのが確実です。</li>
-</ul>
+<p class="p0-note">出典：国土交通省「不動産情報ライブラリ」不動産取引価格情報（${updatedJ}時点、${ds.length}地区・${fmt(total)}件）。戸建ては土地＋建物の状態、マンションは棟ごとに変わるため、個別に査定します。</p>
+<h2 class="p0-h2" style="margin-top:34px">数字で見る、${city}の3つの事実</h2>
+<div class="p0-insights">
+<div class="p0-insight"><b>約${ratioJ}倍</b><span>高い地区（${hiR.name}）と安い地区（${loR.name}）の土地単価の開き。市全体の平均より、地区の数字が大事です。</span></div>
+<div class="p0-insight"><b>${fmt(total)}件</b><span>確認できた土地取引の件数。動いている地区かどうかは、件数でも分かります。</span></div>
+<div class="p0-insight"><b>${small}地区</b><span>取引5件未満で参考値の地区。件数が少ないと1件で中央値が動くため、幅を持って見てください。</span></div>
+</div>
+<p class="p0-lead">相場は出発点です。接道・形状・建物の状態・名義で実際の価格は変わります。数字を見たうえで、個別の査定で確認するのが確実です。</p>
 </div></section><!--/P0-CARDS-->`;
 
-  const mid = `<!--P0-MID--><section class="p0-sec" id="p0-compare" data-section="p0-compare"><div class="wrap">
+  const mid = `<!--P0-MID--><section class="p0-sec p0-reveal" id="p0-compare" data-section="p0-compare"><div class="wrap">
+${eeru('売り方は2つ。どっちが合うかな？')}
 <h2 class="p0-h2">仲介と買取、どちらが合うか</h2>
-<p class="p0-lead">一般的な違いは次のとおりです。どちらが合うかは、期限と物件の状態で変わります。</p>
+
 <table class="p0-table"><tr><th></th><th>仲介（市場で買主を探す）</th><th>買取（業者が直接買う）</th></tr>
 <tr><th>価格の傾向</th><td>市場価格に近づく場合があります</td><td>業者の再販売を前提とするため、仲介より低くなる傾向があります</td></tr>
 <tr><th>期間の目安</th><td>販売開始から数か月かかる場合があります</td><td>条件が合えば短期間で進む場合があります</td></tr>
@@ -138,9 +199,10 @@ ${cta(city, 'fv')}
 <tr><th>費用</th><td>契約成立時に仲介手数料が発生します</td><td>仲介手数料は発生しません</td></tr></table>
 <p class="p0-note">当社で買取できるかどうかは物件ごとに異なります。まずは状況を伺い、両方の選択肢を比べてご提案します。</p>
 </div></section>
-<section class="p0-sec" id="p0-cost" data-section="p0-cost"><div class="wrap">
+<section class="p0-sec p0-reveal" id="p0-cost" data-section="p0-cost"><div class="wrap">
+${eeru('費用は上限が決まってるよ')}
 <h2 class="p0-h2">売却にかかる費用</h2>
-<p class="p0-lead">主な費用は仲介手数料です。法律で上限が決まっており、売買価格（税抜）に応じて次の計算になります。</p>
+<p class="p0-lead">主な費用は仲介手数料。上限は法律で決まっています。</p>
 <table class="p0-table"><tr><th>売買価格</th><th>仲介手数料の上限</th></tr>
 <tr><td>200万円以下</td><td>価格の5%＋消費税</td></tr>
 <tr><td>200万円超〜400万円以下</td><td>価格の4%＋2万円＋消費税</td></tr>
@@ -151,7 +213,8 @@ ${cta(city, 'fv')}
 <li>譲渡所得税などの税金は、保有期間や特例の適用で変わります。個別の税額は税理士または税務署への確認をおすすめします。</li>
 </ul>
 </div></section>
-<section class="p0-sec" id="flow" data-section="p0-flow"><div class="wrap">
+<section class="p0-sec p0-reveal" id="flow" data-section="p0-flow"><div class="wrap">
+${eeru('流れは5つだけ。急がなくて大丈夫')}
 <h2 class="p0-h2">相談から売却までの流れ</h2>
 <ol class="p0-steps">
 <li><b>相談</b>（電話・LINE・フォーム）— 状況を伺います。価格だけ知りたい、でも大丈夫です。</li>
@@ -162,7 +225,8 @@ ${cta(city, 'fv')}
 </ol>
 ${cta(city, 'flow')}
 </div></section>
-<section class="p0-sec" data-section="p0-staff"><div class="wrap">
+<section class="p0-sec p0-reveal" data-section="p0-staff"><div class="wrap">
+${eeru('最後に、担当する人を紹介するね')}
 <h2 class="p0-h2">対応するのは、代表の瀧幸治です</h2>
 <div class="p0-person"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" width="64" height="64" loading="lazy">
 <p><b>瀧幸治（代表・宅地建物取引士）</b><br>知識はAI、大手ほどの成約数はありません。だからこそ、一件ずつ根拠を示して、納得してから進めていただけるよう心がけています。分からないことは調べ直してからお答えします。</p></div>
