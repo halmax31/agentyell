@@ -69,6 +69,15 @@ table{width:100%;border-collapse:collapse;min-width:680px}th,td{padding:16px;tex
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}.menu .card{border-top:4px solid var(--pink)}
 .menu ul{padding-left:1.2em;color:var(--muted)}.price-note{background:#fff4f8;border:1px solid #f5c2d6;border-radius:14px;padding:18px 20px;margin-top:20px}
 .faq details{border:1px solid var(--border);border-radius:12px;background:#fff;margin-top:12px;padding:0 18px}.faq summary{cursor:pointer;font-weight:700;color:var(--navy-d);padding:16px 0}.faq p{color:var(--muted);margin-top:0}
+.form-card{background:#fff;border:2px solid #f5c2d6;border-radius:18px;padding:28px;box-shadow:0 10px 32px rgba(232,64,128,.08)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field label{display:block;font-weight:700;color:var(--navy-d);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:10px;font:inherit;background:#fff}
+.field.full{grid-column:1/-1}.req{color:var(--pink);font-size:13px}.opt{color:var(--muted);font-size:13px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.checks label{display:flex;gap:9px;align-items:flex-start;background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:12px;font-weight:600;color:var(--text)}
+.checks input{width:auto;margin-top:5px}.form-error{background:#fff4f7;border:1.5px solid var(--pink);border-radius:10px;padding:12px 14px;margin:16px 0;color:#8a1746}
+.form-done{background:#e8f7ee;border:1.5px solid #7bc99a;border-radius:12px;padding:20px;color:#14532d}
+.consent{font-size:14px;color:var(--muted);text-align:center;margin:16px 0 10px}.submit-wrap{text-align:center}
+@media(max-width:760px){.form-grid,.checks{grid-template-columns:1fr}.form-card{padding:20px}}
 .sources{font-size:14px;color:var(--muted)}.sources li{margin:8px 0}
 .final{background:linear-gradient(135deg,#071d4d,var(--navy));color:#fff;text-align:center}.final h2{color:#fff}.final p{color:rgba(255,255,255,.78)}.final .cta-row{justify-content:center}
 footer{background:#020810;color:rgba(255,255,255,.62);padding:38px 0 28px;text-align:center;font-size:14px}footer a{color:rgba(255,255,255,.78)}
@@ -90,7 +99,7 @@ footer{background:#020810;color:rgba(255,255,255,.62);padding:38px 0 28px;text-a
 <div class="eyebrow">空き家管理の制度と相談先</div>
 <h1>空家等管理活用支援法人とは？<br>指定状況と、管理を頼む方法</h1>
 <p class="lead">市町村が民間法人を指定し、空き家の管理・活用を支える制度です。京都市と池田市の指定状況を確認しながら、「誰に、何を相談できるのか」を整理します。</p>
-<div class="notice"><strong>最初に大切な確認です。</strong><br>合同会社エージェントエールは、京都市・池田市その他の自治体から空家等管理活用支援法人の指定を受けていません。当社への相談は、指定法人としての業務ではなく、所有者等との合意・契約に基づく民間サービスとしての相談です。</div>
+<div class="notice"><strong>最初に大切な確認です。</strong><br>合同会社エージェントエールは、京都市・池田市その他の自治体から空家等管理活用支援法人の指定を受けていません。当社への相談は、指定法人としての業務ではなく、所有者等との合意・契約に基づく民間サービスとしての相談です。<strong>相談だけでもOK</strong>で、管理契約の申込前提ではありません。</div>
 <div class="cta-row">
 <a class="btn btn-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="shien-hero-line">LINEで管理を相談</a>
 <a class="btn btn-white" href="tel:0727028043" data-track="shien-hero-phone">072-702-8043</a>
@@ -98,7 +107,7 @@ footer{background:#020810;color:rgba(255,255,255,.62);padding:38px 0 28px;text-a
 </div></div>
 
 <div class="wrap"><nav class="chips" aria-label="ページ内目次">
-<a href="#system">制度の仕組み</a><a href="#status">京都・池田の指定状況</a><a href="#menu">当社の管理相談</a><a href="#flow">相談の流れ</a><a href="#faq">よくある質問</a>
+<a href="#system">制度の仕組み</a><a href="#status">京都・池田の指定状況</a><a href="#menu">当社の管理相談</a><a href="#flow">相談の流れ</a><a href="#consult">相談フォーム</a><a href="#faq">よくある質問</a>
 </nav></div>
 
 <section id="system"><div class="wrap">
@@ -149,6 +158,78 @@ footer{background:#020810;color:rgba(255,255,255,.62);padding:38px 0 28px;text-a
 <div><b>4. 報告・見直し</b><span>写真等で状況を共有し、活用・売却・継続管理を一緒に見直します。</span></div>
 </div>
 </div></section>
+
+
+<section id="consult"><div class="wrap">
+<div class="kicker">空き家管理の相談フォーム</div>
+<h2>相談だけでもOKです</h2>
+<p class="sub">このフォームは<strong>管理契約の申込ではありません</strong>。売るか、管理を続けるか決まっていない段階でも大丈夫です。状況を聞いて、できることと費用の考え方を整理するところから始めます。</p>
+<div class="form-card">
+<form id="management-form" novalidate>
+<div class="form-grid">
+<div class="field full"><label for="m-location">物件所在地 <span class="req">必須</span></label><input id="m-location" name="location" autocomplete="street-address" placeholder="例：兵庫県川西市○○町1-2-3（市区町村・町名だけでも可）" required></div>
+<div class="field"><label for="m-condition">現在の状態 <span class="req">必須</span></label><select id="m-condition" name="condition" required><option value="">選択してください</option><option>空き家・残置物あり</option><option>空き家・残置物なし</option><option>相続した実家で未整理</option><option>老朽化・破損が心配</option><option>草木が伸びている</option><option>まだ住んでいる・退去予定</option><option>その他・分からない</option></select></div>
+<div class="field"><label for="m-preferred">連絡希望 <span class="opt">任意</span></label><select id="m-preferred" name="preferred"><option value="">指定なし</option><option>メール</option><option>電話</option><option>LINEで相談したい</option></select></div>
+<fieldset class="field full" style="border:0;padding:0;margin:0"><legend style="font-weight:700;color:var(--navy-d);margin-bottom:7px">希望する管理内容 <span class="req">必須・複数選択可</span></legend>
+<div class="checks">
+<label><input type="checkbox" name="services" value="定期巡回・状態確認">定期巡回・状態確認</label>
+<label><input type="checkbox" name="services" value="写真報告">写真で報告してほしい</label>
+<label><input type="checkbox" name="services" value="室内確認・換気等の相談">室内確認・換気等の相談</label>
+<label><input type="checkbox" name="services" value="草木・片付けの手配相談">草木・片付けの手配相談</label>
+<label><input type="checkbox" name="services" value="活用・売却も含めて相談">活用・売却も含めて相談</label>
+<label><input type="checkbox" name="services" value="まだ決めていない・相談だけ">まだ決めていない・相談だけ</label>
+</div></fieldset>
+<div class="field"><label for="m-name">お名前 <span class="opt">任意</span></label><input id="m-name" name="name" autocomplete="name" placeholder="例：山田 太郎"></div>
+<div class="field"><label for="m-tel">電話番号 <span class="opt">メールとどちらか必須</span></label><input id="m-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="例：090-1234-5678"></div>
+<div class="field full"><label for="m-email">メールアドレス <span class="opt">電話とどちらか必須</span></label><input id="m-email" name="email" type="email" autocomplete="email" placeholder="例：example@example.com"></div>
+<div class="field full"><label for="m-note">備考・気になっていること <span class="opt">任意</span></label><textarea id="m-note" name="note" rows="4" maxlength="500" placeholder="遠方で通えない、相続登記がまだ、費用だけ知りたい、など"></textarea></div>
+</div>
+<span style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" id="m-website" tabindex="-1" autocomplete="off"></label></span>
+<div class="form-error" id="m-error" hidden></div>
+<p class="consent">送信すると、<a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとして扱います。相談だけでもOKで、管理契約の申込にはなりません。</p>
+<div class="submit-wrap"><button class="btn btn-pink" type="submit" id="m-submit">相談内容を送る（申込ではありません）</button></div>
+</form>
+<div class="form-done" id="m-done" hidden><strong>ご相談を受け付けました。</strong><br>管理契約の申込ではありません。内容を確認し、担当者よりご連絡します。お急ぎの場合は <a href="tel:0727028043">072-702-8043</a> へお電話ください。</div>
+</div>
+</div></section>
+<script>
+(function(){
+  var loaded=Date.now();
+  var form=document.getElementById('management-form');
+  if(!form)return;
+  function showError(msg,id){var e=document.getElementById('m-error');e.textContent=msg;e.hidden=false;var el=document.getElementById(id);if(el)el.focus();}
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var location=document.getElementById('m-location').value.trim();
+    var condition=document.getElementById('m-condition').value;
+    var services=Array.prototype.map.call(form.querySelectorAll('input[name="services"]:checked'),function(x){return x.value;});
+    var email=document.getElementById('m-email').value.trim();
+    var tel=document.getElementById('m-tel').value.trim();
+    if(!location)return showError('物件所在地を入力してください。市区町村・町名だけでも大丈夫です。','m-location');
+    if(!condition)return showError('現在の状態を選択してください。分からない場合は「その他・分からない」で大丈夫です。','m-condition');
+    if(!services.length)return showError('希望する管理内容を1つ以上選んでください。「まだ決めていない・相談だけ」でも大丈夫です。','m-location');
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showError('メールアドレスの形式を確認してください。','m-email');
+    if(tel&&!/^0\d{9,10}$/.test(tel.replace(/[^0-9]/g,'')))return showError('電話番号の形式を確認してください。','m-tel');
+    if(!email&&!tel)return showError('連絡先として、メールアドレスか電話番号のどちらかを入力してください。','m-email');
+    document.getElementById('m-error').hidden=true;
+    var btn=document.getElementById('m-submit');btn.disabled=true;btn.textContent='送信中…';
+    fetch('https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec',{
+      method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({type:'management_inquiry',location:location,condition:condition,services:services,
+        name:document.getElementById('m-name').value.trim(),email:email,tel:tel,
+        preferred:document.getElementById('m-preferred').value,note:document.getElementById('m-note').value.trim(),
+        website:document.getElementById('m-website').value||'',elapsed:Date.now()-loaded})
+    }).then(function(){
+      form.hidden=true;document.getElementById('m-done').hidden=false;
+      if(typeof gtag==='function')gtag('event','management_consult_submit',{page:location.pathname});
+      if(typeof window.clarity==='function')window.clarity('event','management-consult-submit');
+    }).catch(function(){
+      btn.disabled=false;btn.textContent='相談内容を送る（申込ではありません）';
+      showError('送信できませんでした。お手数ですが、お電話（072-702-8043）またはLINEでご相談ください。','m-submit');
+    });
+  });
+})();
+</script>
 
 <section class="faq" id="faq"><div class="wrap">
 <div class="kicker">よくある質問</div><h2>誤解しやすい点を先に確認</h2>
