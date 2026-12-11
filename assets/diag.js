@@ -126,7 +126,7 @@
     body.appendChild(b);
     scrollDown();
   }
-  function result(title, desc, ctaLabel, ctaHref, ctaTrack, ctaCls, subLabel, subHref, subTrack) {
+  function result(title, desc, ctaLabel, ctaHref, ctaTrack, ctaCls, subLabel, subHref, subTrack, nextText, closing) {
     var card = el('div', 'diag-result');
     card.appendChild(el('h3', '', title));
     card.appendChild(el('p', '', desc));
@@ -143,7 +143,14 @@
       s.addEventListener('click', function () { track(subTrack); });
       card.appendChild(s);
     }
+    if (nextText) {
+      var nx = el('p', 'diag-next');
+      nx.appendChild(el('strong', '', '次はこれ'));
+      nx.appendChild(document.createTextNode(nextText));
+      card.appendChild(nx);
+    }
     body.appendChild(card);
+    if (closing) bubble(closing);
     restartBtn();
   }
 
@@ -191,18 +198,25 @@
       result('地区の相場を見てみる',
         '坪単価と取引の数が、その場で出るよ。\n売るかどうかは、その後で決めればOK。',
         '地区の相場を見る', '/area/', 'diag-result-price', '',
-        '無料AI査定で価格を知る', '/form/', 'diag-result-form');
+        '無料AI査定で価格を知る', '/form/', 'diag-result-form',
+        '相場を見たら、AI査定で自分の家の目安も見てみよう。名前を出さなくても大丈夫だよ。',
+        '数字を見てから決めればいいよ。\n諦めるのはまだ早いよ！');
     } else if (kind === 'talk') {
       bubble(flavor + '\n分かった。売る売らないは関係ないよ。\nまず話を聞かせて。');
       result('LINEで話してみる',
         '代表の瀧が、直接返事するよ。\n相談だけでも大歓迎。\nしつこい営業はしないから、安心してね。',
-        'LINEで相談する', LINE_URL, 'diag-result-line', 'line');
+        'LINEで相談する', LINE_URL, 'diag-result-line', 'line',
+        null, null, null,
+        '送る前に、家の住所（地区だけでもOK）と、困ってることを一言添えると話が早いよ。',
+        '一人で抱えなくて大丈夫。\n諦めるのはまだ早いよ！');
     } else {
       var l = LEARN[answers.q1] || LEARN.sozoku;
       bubble(flavor + '\n分かった、まずは知るところからだね。\n分かりやすくまとめたページがあるよ。');
       result(l.title, l.desc,
         '読んでみる', l.href, 'diag-result-learn', '',
-        'やっぱり人に聞きたい（LINE相談）', LINE_URL, 'diag-result-learn-line');
+        'やっぱり人に聞きたい（LINE相談）', LINE_URL, 'diag-result-learn-line',
+        '読み終わったら、地区の相場も見てみて。数字が見えると、考えやすくなるよ。',
+        '知るところからで十分だよ。\n諦めるのはまだ早いよ！');
     }
   }
 })();
