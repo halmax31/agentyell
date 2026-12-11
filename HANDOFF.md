@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-11: GSC穴埋め（BERGER）。現行サイトマップは実は77URL（index→main55+districts22）・/blog/ noindexは12/4解除済み・/results/は内部リンク/サイトマップ済みで、GSC表示（22ページ・未発見・noindex）は旧クロール時点の情報。実穴を修正: main/districts間の地区詳細12件重複を解消、/sitemap/ をサイトマップ追加、静的URLとindexのlastmodを2026-12-11に更新、旧URLリダイレクト16件追加（bknsitemap.xml→sitemap.xml、/blog/detail/*・/column/*→/blog/、/bkn/*・/selling/*→/sell/等）。verify-site 218/218。残: GSCでサイトマップ再送信＋/blog/・/results/のインデックス登録リクエスト、旧bknsitemap.xmlの送信削除（ブラウザ作業）。404の個別URL一覧が取れれば追加対応。
+
 - 2026-12-11: エールくんチャット本番化準備（BERGER、公開はまだ）。診断シートに「ただ話したい」接続を実装したが公開スイッチ二重OFF（HP diag.js CHAT_ENABLED=false＋GASプロパティ EERU_CHAT_ENABLED 未設定）で表示・応答とも無効。テストGAS検証済み（境界固定文・セッション上限・disabled実HTTP、モック18件、Gemini言い換え境界）。プライバシー記載案 research/eeru-chat-privacy-draft-2026-12-11.md、本番手順 research/eeru-chat-prod-staging/README.md。残: リーガルチェック結果反映→ポリシー反映→本番GAS反映＋GEMINI_API_KEY設定→HPフラグON→GASプロパティON。
 
 - 2026-12-11: 声0件との文言ズレ修正（BERGER、Taki指示）。メガメニュー「お客様の声」の説明「成約者・相談者のありのままの感想」→「ご感想の投稿を受け付けています」へ全73ページ一括（テンプレート元 sell/index.html 含むためCMS/LP/地区ページ再生成でも戻らない。隣に「成約実績」項目が既にあるため改名はせず説明のみ是正）。/voice/ ヒーロー・audバー「ご紹介しています」→掲載許可前提の文言に。ブログ証拠ブロック見出し「成約実績・お客様の声」→「成約実績」（build-cms.js生成側＋記事12本）。ブログ kaitori-chukai-2 本文「豊富な実績を積み重ねています」→「成約実績を…公開しています（掲載分17件）」（build-cms.js fixBodyHtml で件数を自動計算して置換、シート直接編集なし）。DEPLOY.md の旧「4,587万円は許諾済み」記載を2026-12-11削除の経緯に訂正。
