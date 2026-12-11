@@ -572,6 +572,34 @@ select{
       ✓ メールアドレスを送信しました
     </div>
 
+    <!-- 次に何が起きるか（inquiry=メール受付あり / anon=画面表示のみ。showResultで出し分け） -->
+    <div id="next-steps" style="display:none;text-align:left;background:#f4f7ff;border:1.5px solid #1C3B8C;border-radius:10px;padding:16px 18px;margin-bottom:14px;line-height:1.8;font-size:14px;">
+      <div style="font-weight:800;color:#1C3B8C;font-size:15.5px;margin-bottom:8px;">次に何が起きるか</div>
+      <div id="next-steps-inquiry" style="display:none;">
+        <ol style="margin:0 0 10px;padding-left:1.4em;">
+          <li><b>受付完了</b>：ご入力いただいた内容を受け付けました。</li>
+          <li><b>担当が確認</b>：担当の瀧幸治（宅建士）が、物件情報と査定結果を確認します。</li>
+          <li><b>ご連絡の目安</b>：営業時間（10:00〜19:00／日曜・祝日定休）内に、翌営業日を目安にメールまたはお電話でご連絡します。営業時間外に送信された場合は、翌営業日のご連絡になります。</li>
+        </ol>
+        <p style="margin:0 0 6px;"><b>待つ間にできること</b>（なくても大丈夫です）</p>
+        <ul style="margin:0 0 10px;padding-left:1.4em;">
+          <li>固定資産税の納税通知書（毎年届く、税額のお知らせ）があれば、手元にご用意ください</li>
+          <li>土地の測量図や、建物の図面・登記簿謄本があれば、あわせてご確認ください</li>
+          <li>相続の場合は、相続人の範囲が分かる範囲でメモしておくと、その後のご案内がスムーズです</li>
+        </ul>
+        <p style="margin:0;">お急ぎの場合は <a href="tel:0727028043" style="color:#1C3B8C;font-weight:700;">072-702-8043</a>（営業時間内）または <a href="https://lin.ee/lTGIkc2" target="_blank" rel="noopener" style="color:#1C3B8C;font-weight:700;">公式LINE</a> へどうぞ。しつこい営業はしません。査定だけのご利用も歓迎です。</p>
+      </div>
+      <div id="next-steps-anon" style="display:none;">
+        <p style="margin:0 0 10px;">今回は「メールで受け取らない」設定のため、<b>こちらからご連絡することはありません</b>。査定結果はこの画面にだけ表示されています。</p>
+        <ol style="margin:0 0 10px;padding-left:1.4em;">
+          <li><b>正式な査定をご希望の場合</b>：担当の瀧幸治（宅建士）が現地や書類を確認して、より正確な金額をお伝えします。</li>
+          <li><b>ご連絡の目安</b>：LINE・お電話・メール受付ありの再査定でご依頼いただければ、営業時間（10:00〜19:00／日曜・祝日定休）内に、翌営業日を目安にご連絡します。</li>
+          <li><b>待つ間にできること</b>：固定資産税の納税通知書や土地の測量図があれば、手元にご用意ください（なくても大丈夫です）。</li>
+        </ol>
+        <p style="margin:0;"><a href="https://lin.ee/lTGIkc2" target="_blank" rel="noopener" style="color:#1C3B8C;font-weight:700;">公式LINEで相談</a> ／ <a href="tel:0727028043" style="color:#1C3B8C;font-weight:700;">072-702-8043</a>（営業時間内）</p>
+      </div>
+    </div>
+
     <div class="actions">
       <button type="button" class="action-btn primary" onclick="resetForm()">別の物件を査定</button>
       <button type="button" class="action-btn" onclick="window.location.href='/'">ホームに戻る</button>
@@ -623,6 +651,77 @@ function trackAddressComplete(){
   if(fs){ fs.addEventListener('focusin',trackFormStart); fs.addEventListener('input',trackFormStart); }
   var cityEl=document.getElementById('f-city');
   if(cityEl){ cityEl.addEventListener('input',function(){ if(!cityEl.readOnly&&/[市区町村村]$/.test(cityEl.value.trim())) trackAddressComplete(); }); }
+})();
+
+// ====== GA4 項目別ファネル計測（どこで止まったかを実測する。入力値は一切送らない） ======
+// form_field_focus: 項目に初めて触れた / form_field_complete: 項目が初めて埋まった
+// form_section_view: セクション到達（必須/任意/送信ボタン）
+// form_submit_click: 送信ボタン押下 / form_submit_error: 検証で止まった理由 / form_submit: 検証通過して送信
+// form_email_toggle: メール受取のON/OFF / form_zip_lookup: 郵便番号検索の結果 / form_escape_click: 電話・LINE逃げ道
+// form_abandon: 送信せず離脱（最後に触れた項目・埋まった項目数）
+var funnelFields={
+  'f-type':'property_type','f-zip':'zip','f-city':'city','f-addr':'address_detail',
+  'f-email':'email','f-land':'land_area','f-bldg':'building_area','f-age-era':'age_era',
+  'f-age-year':'age_year','f-struct':'structure','f-cond':'condition','f-name':'name','f-tel':'tel'
+};
+var funnelFocused={}, funnelCompleted={}, funnelLastField='', funnelSubmitted=false;
+function funnelEvent(name,params){
+  if(typeof gtag!=='function') return;
+  var p={page:location.pathname};
+  if(params) for(var k in params) p[k]=params[k];
+  gtag('event',name,p);
+}
+function funnelCompleteCount(){ return Object.keys(funnelCompleted).length; }
+(function(){
+  var fs=document.getElementById('form-section');
+  if(!fs) return;
+  fs.addEventListener('focusin',function(e){
+    var name=funnelFields[e.target&&e.target.id];
+    if(!name) return;
+    funnelLastField=name;
+    if(!funnelFocused[name]){ funnelFocused[name]=true; funnelEvent('form_field_focus',{field:name}); }
+  });
+  var onFill=function(e){
+    var el=e.target, name=funnelFields[el&&el.id];
+    if(!name||funnelCompleted[name]) return;
+    if(el.value&&String(el.value).trim()!==''){
+      funnelCompleted[name]=true;
+      funnelEvent('form_field_complete',{field:name});
+    }
+  };
+  fs.addEventListener('change',onFill);
+  fs.addEventListener('focusout',onFill);
+  // セクション到達（スクロールで見えた時点で1回だけ）
+  if('IntersectionObserver' in window){
+    var sections=[['required',fs.querySelector('.card-req')],['optional',fs.querySelector('.card-opt')],['submit',document.getElementById('assess-submit-btn')]];
+    var seen={};
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var sec=en.target.getAttribute('data-funnel-section');
+        if(sec&&!seen[sec]){ seen[sec]=true; funnelEvent('form_section_view',{section:sec}); io.unobserve(en.target); }
+      });
+    },{threshold:0.3});
+    sections.forEach(function(pair){ if(pair[1]){ pair[1].setAttribute('data-funnel-section',pair[0]); io.observe(pair[1]); } });
+  }
+  // メール受取トグル（inline onclick の後に実行されるため、切替後の状態が読める）
+  var et=document.getElementById('email-toggle');
+  if(et) et.addEventListener('click',function(){ funnelEvent('form_email_toggle',{mode:emailMode?'on':'off'}); });
+  // 逃げ道（電話・LINE）
+  var esc=fs.querySelectorAll('.escape-btn');
+  if(esc[0]) esc[0].addEventListener('click',function(){ funnelEvent('form_escape_click',{kind:'phone'}); });
+  if(esc[1]) esc[1].addEventListener('click',function(){ funnelEvent('form_escape_click',{kind:'line'}); });
+  // 送信ボタン押下（検証で止まる分も含めて数える）
+  var sb=document.getElementById('assess-submit-btn');
+  if(sb) sb.addEventListener('click',function(){ funnelEvent('form_submit_click',{completed_fields:funnelCompleteCount()}); });
+  // 離脱（入力を始めたのに送信しなかった場合だけ。値は送らない）
+  window.addEventListener('pagehide',function(){
+    if(!formStarted||funnelSubmitted) return;
+    if(typeof gtag==='function') gtag('event','form_abandon',{
+      page:location.pathname,last_field:funnelLastField||'none',
+      completed_fields:funnelCompleteCount(),transport_type:'beacon'
+    });
+  });
 })();
 
 var emailMode=true; // 初期状態はチェックあり（お客様が外すと、メールなしで査定できる）
@@ -778,7 +877,7 @@ function doZipLookup(){
   fetch('https://zipcloud.ibsnet.co.jp/api/search?zipcode='+zip)
     .then(r=>r.json())
     .then(d=>{
-      if(!d.results||!d.results[0]){enableManualAddr(false);showMsg('郵便番号が見つかりませんでした。市区町村から手入力できます','err');return;}
+      if(!d.results||!d.results[0]){funnelEvent('form_zip_lookup',{result:'not_found'});enableManualAddr(false);showMsg('郵便番号が見つかりませんでした。市区町村から手入力できます','err');return;}
       var r=d.results[0];
       document.getElementById('f-city').value=r.address1+r.address2;
       document.getElementById('f-addr').value=r.address3;
@@ -786,9 +885,10 @@ function doZipLookup(){
       document.getElementById('addr-f').style.display='';
       showMsg('✓ '+r.address1+r.address2+' '+r.address3,'ok');
       updatePrec();
+      funnelEvent('form_zip_lookup',{result:'ok'});
       trackAddressComplete();
     })
-    .catch(e=>{enableManualAddr(false);showMsg('検索に失敗しました。市区町村から手入力できます','err');});
+    .catch(e=>{funnelEvent('form_zip_lookup',{result:'error'});enableManualAddr(false);showMsg('検索に失敗しました。市区町村から手入力できます','err');});
 }
 
 function showMsg(t,cls){
@@ -895,20 +995,22 @@ function clearAssessError(){
 function doAssess(){
   if(assessPhase==='loading') return;
   var type=document.getElementById('f-type').value;
-  if(!type){assessError('物件種別を選択してください',document.getElementById('f-type'));return;}
+  if(!type){funnelEvent('form_submit_error',{reason:'type_missing'});assessError('物件種別を選択してください',document.getElementById('f-type'));return;}
 
   var city=document.getElementById('f-city').value||'';
   var addr=document.getElementById('f-addr').value.trim();
-  if(!city&&!addr){assessError('住所が未入力です。郵便番号で検索するか、「住所を手入力」から市区町村を入力してください',document.getElementById('f-zip'));return;}
+  if(!city&&!addr){funnelEvent('form_submit_error',{reason:'address_missing'});assessError('住所が未入力です。郵便番号で検索するか、「住所を手入力」から市区町村を入力してください',document.getElementById('f-zip'));return;}
 
   // メール受取は必須ではない（emailModeがOFFでも査定可能）
   if(emailMode){
     // お名前・電話番号は任意。メールアドレスだけが必須
     var em=document.getElementById('f-email').value.trim();
-    if(!em){assessError('メールアドレスを入力してください（メールで受け取らない場合は、「査定結果をメールで受け取る」のチェックを外してください）',document.getElementById('f-email'));return;}
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){assessError('正しいメールアドレスを入力してください',document.getElementById('f-email'));return;}
+    if(!em){funnelEvent('form_submit_error',{reason:'email_missing'});assessError('メールアドレスを入力してください（メールで受け取らない場合は、「査定結果をメールで受け取る」のチェックを外してください）',document.getElementById('f-email'));return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){funnelEvent('form_submit_error',{reason:'email_invalid'});assessError('正しいメールアドレスを入力してください',document.getElementById('f-email'));return;}
   }
   clearAssessError();
+  funnelSubmitted=true;
+  funnelEvent('form_submit',{email_mode:emailMode?'on':'off',completed_fields:funnelCompleteCount()});
   
   var cityParts=city.match(/^(.*?[市区町村])(.*)/)||[city,city,''];
   var mainCity=cityParts[1]||city;
@@ -991,6 +1093,12 @@ function showResult(data){
   document.getElementById('result-section').className='result-wrap show';
   if(!window.__assessResultViewed){window.__assessResultViewed=true;if(typeof gtag==='function')gtag('event','assess_result_view',{page:location.pathname});}
   var inquiry=!!(lastAssessProps&&lastAssessProps.is_inquiry);
+  var nsBox=document.getElementById('next-steps');
+  if(nsBox){
+    nsBox.style.display='block';
+    document.getElementById('next-steps-inquiry').style.display=inquiry?'block':'none';
+    document.getElementById('next-steps-anon').style.display=inquiry?'none':'block';
+  }
 
   var fmt=n=>n&&!isNaN(n)?Math.round(n).toLocaleString():'-';
   
@@ -1137,6 +1245,7 @@ function resetForm(){
   document.getElementById('form-section').style.display='';
   document.getElementById('result-section').className='result-wrap';
   document.getElementById('email-sent').style.display='none';
+  var nsBox=document.getElementById('next-steps'); if(nsBox) nsBox.style.display='none';
   updatePrec();
 }
 
@@ -1195,7 +1304,7 @@ function sendViaLine(){
       <span style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" id="cb-website-form" tabindex="-1" autocomplete="off"></label></span>
       <button type="submit">折り返しを依頼する</button>
     </form>
-    <p class="cb-done" id="cb-done-form" hidden>✓ 受け付けました。営業時間内に折り返しご連絡します。</p>
+    <p class="cb-done" id="cb-done-form" hidden>✓ 受け付けました。担当の瀧幸治から、営業時間（10:00〜19:00／日曜・祝日定休）内に、翌営業日を目安に折り返しご連絡します。</p>
     <p class="cb-note">折り返しは営業時間（10:00〜19:00／日曜・祝日除く）にお電話します。しつこい営業はしません。</p>
   </div>
 </section>
