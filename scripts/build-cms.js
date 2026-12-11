@@ -343,10 +343,15 @@ const BODY_IMG_ALTS = {
   '1uFXGi8CZUcTpwY20Xdtjs45FQgulHpRB': '空き家売却の相談先の選び方を解説するイメージ',
   '1UlnE4wS7T-idDhc0559vHwoXCEUNaOBZ': '北摂・京阪・東大阪エリアの空き家売却実績のイメージ',
 };
-function fixBodyHtml(html, fallbackTitle) {
-  const out = String(html || '')
+function fixBodyHtml(html, fallbackTitle, resultCount) {
+  let out = String(html || '')
     .replace(/(^|\n)[ \t]*###[ \t]+([^\n]+)/g, '$1<h3>$2</h3>')
     .replace(/(^|\n)[ \t]*##[ \t]+([^\n]+)/g, '$1<h2>$2</h2>');
+  // 実記録と合わない実績表現の是正(2026-12-11 Taki指示): シート本文の「豊富な実績」は
+  // 裏付けが弱いため、公開中の成約実績件数(自動計算)に置き換える。シート側が直れば不要。
+  out = out.replace(/空き家売却・不動産売買の豊富な実績を積み重ねています。/g,
+    '空き家売却・不動産売買の成約実績を、同意をいただいたものから公開しています' +
+    (resultCount > 0 ? `（掲載分${resultCount}件）。` : '。'));
   // 本文画像の alt 補完：既知ID→文脈見出し→記事タイトルの順で決める（SEO/アクセシビリティ基礎）
   let lastHeading = '';
   return out.replace(/<h[23][^>]*>([\s\S]*?)<\/h[23]>|<img\b[^>]*>/gi, (m, htext) => {
@@ -413,14 +418,14 @@ function postEvidenceHtml(p, allResults, reviewsByCase, areas) {
     const seen = new Set(); const mine = [];
     for (const r of allResults) { if (!seen.has(r.city)) { seen.add(r.city); mine.push(r); } if (mine.length >= 2) break; }
     if (!mine.length) return '';
-    return `<h2 class="cms-h2">対応エリアの成約実績・お客様の声</h2>
+    return `<h2 class="cms-h2">対応エリアの成約実績</h2>
 <div class="cms-grid">${mine.map((r) => resultCard(r, reviewsByCase)).join('\n')}</div>
 <p class="cms-note"><a href="/results/">成約実績一覧を見る →</a>　<a href="/area/">対応エリアの一覧を見る →</a></p>`;
   }
   const mine = allResults.filter((r) => r.city === p.areaCity).slice(0, 2);
   if (!mine.length) return '';
   const area = (areas || []).find((a) => a.city === p.areaCity);
-  return `<h2 class="cms-h2">${esc(p.areaCity)}の成約実績・お客様の声</h2>
+  return `<h2 class="cms-h2">${esc(p.areaCity)}の成約実績</h2>
 <div class="cms-grid">${mine.map((r) => resultCard(r, reviewsByCase)).join('\n')}</div>
 <p class="cms-note"><a href="/results/">成約実績一覧を見る →</a>${area ? `　<a href="/area/${esc(area.slug)}/">${esc(p.areaCity)}のエリア情報を見る →</a>` : ''}</p>`;
 }
@@ -443,7 +448,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   const rel = relatedPosts(p, posts);
   // 目次（新64）: 本文の h2 に id を振り、2つ以上あれば目次ナビを自動生成する
   const tocHeads = [];
-  const bodyHtml = fixBodyHtml(p.bodyHtml, p.title).replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (m, attrs, inner) => {
+  const bodyHtml = fixBodyHtml(p.bodyHtml, p.title, (allResults || []).length).replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (m, attrs, inner) => {
     const text = inner.replace(/<[^>]+>/g, '').trim();
     if (!text || /\bid\s*=/.test(attrs)) return m;
     const id = 'sec-' + (tocHeads.length + 1);

@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-11: 声0件との文言ズレ修正（BERGER、Taki指示）。メガメニュー「お客様の声」の説明「成約者・相談者のありのままの感想」→「ご感想の投稿を受け付けています」へ全73ページ一括（テンプレート元 sell/index.html 含むためCMS/LP/地区ページ再生成でも戻らない。隣に「成約実績」項目が既にあるため改名はせず説明のみ是正）。/voice/ ヒーロー・audバー「ご紹介しています」→掲載許可前提の文言に。ブログ証拠ブロック見出し「成約実績・お客様の声」→「成約実績」（build-cms.js生成側＋記事12本）。ブログ kaitori-chukai-2 本文「豊富な実績を積み重ねています」→「成約実績を…公開しています（掲載分17件）」（build-cms.js fixBodyHtml で件数を自動計算して置換、シート直接編集なし）。DEPLOY.md の旧「4,587万円は許諾済み」記載を2026-12-11削除の経緯に訂正。
+
 - 2026-12-11: /links/ 各ボタンに用途説明（「何ができるか」1行・素人の言葉・<wbr>意味区切り改行）を実装し本番反映（BERGER、Taki決定「links採用。それぞれの用途を説明してあげよう」）。links/index.html は手書き静的ページで build-cms 生成対象外（CMSマーカーなし）のため再生成で戻らない。data-track 11件維持。あわせて verify-site の090掲載チェックに links/ を除外追加（単独ページでヘッダー/フッターなし・電話は072のみが正。従来の誤検知1件が解消し 218/218 全パス）。残: IGプロフィールリンクを /links/ に変更（ブラウザ作業）、TikTok/YouTube/note のプロフィールリンク寄せは各設定確認のうえ判断。
 
 - 2026-12-11: 計測最大活用（BERGER）。data-track送信ハンドラが6ページだけだった穴を track.js 委譲に一本化（bar/drawer/hamburger/float等が全ページでGA4 cta_click＋Clarity送信）。新規: sns_click/section_view/scroll_depth/video_play/faq_open/district_search（入力値は送らない）/district_calc/geo_locate/offhours_banner_close、phone/line placement、diag close/restart/result、Clarityタグ（utm_source/offhours/diag_q*/form_last_field等）。集計GASに31イベント＋CTA別/診断ステップ/フォーム項目/導線配置タブ追加（テスト→本番push済み）。⚠️残: GA4カスタムディメンション登録（track/diag_step/field/last_field/placement/network/result/section、ハルマ作業。未登録でもイベント総数は計測シートに出る）。詳細 research/measurement-events-2026-12-11.md。
