@@ -8,6 +8,7 @@
  *   /lp/sozoku/     LP1 相続した実家
  *   /lp/satei/      LP6 地区相場→AI査定
  *   /lp/norikae/    LP7 販売中なのに売れない家の原因診断（YESアンケート式）
+ *   /lp/baikyaku-zeikin/ LP8 売却時の税金（一般説明＋税理士誘導。診断shindan4の着地）
  *   /lp/<市>/       LP4 エリア特化（LP_CITIES の設定だけで市ごとに生成するテンプレ）
  *
  * 原則（指示書 7章）:
@@ -491,6 +492,66 @@ ${ctaBlock('end', '', [ctaLink('assess', 'end', { primary: true }), ctaLink('pho
   return page({ lp: 'zeikin', crumb: '固定資産税6倍リスクの相談',
     title: '固定資産税が6倍になる空き家の条件と、持ち続けるコスト｜AGEnt-YeLL',
     desc: '空き家の固定資産税が最大6倍になるのは、特定空家等・管理不全空家等として勧告を受けた翌年度から。仕組み・2023年改正のポイント・解体の注意点を整理し、5問のリスクチェックと地区相場、成約実績で判断材料をお渡しします。相談・査定は無料です。',
+    main });
+}
+
+// =====================================================================
+// LP8 売却時の税金  /lp/baikyaku-zeikin/（2026-12-12 新規・診断shindan4の着地）
+// 一般的な制度説明のみ。個別の税額計算・特例の適用可否判断はしない（税理士・税務署へ誘導）
+// =====================================================================
+function lpBaikyakuZeikin(D) {
+  const R = D.results;
+  const main = `
+${sec('fv', 'lp-fv lp-hero', `${kicker('家を売ったら、税金はどうなる？')}
+<h1 class="lp-h1">売ったときの税金は、<br><em>利益が出た分</em>にかかります</h1>
+${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: totalDistricts(D), unit: '地区', label: '地区相場データ' }])}
+<p class="lp-lead">売却価格そのものに税金がかかるわけではありません。買ったときの費用などを差し引いて、利益（譲渡所得）が出た場合に、その分へ課税される仕組みです。ここでは一般的な仕組みと、よく使われる特例の概要だけを整理します。ご自身の場合にいくらかかるかは、税理士や税務署でご確認ください。</p>
+${ctaBlock('fv', 'まず、仕組みを3分で。', [ctaLink('line', 'fv', { primary: true, label: 'LINEで相談する', sub: '売るかどうか未定でもOK' }), ctaLink('assess', 'fv')])}
+${next('税金が決まる3つの要素', 'how')}`)}
+
+${sec('how', '', `${kicker('仕組み')}
+<h2 class="lp-h2">税金は、<br>3つの要素で決まります</h2>
+<div class="lp-facts">
+  <div><p class="lp-facts-h">① 利益（譲渡所得）の大きさ</p><p>譲渡所得は「売却価格 −（取得費＋譲渡費用）」で計算します。取得費は買ったときの代金や諸費用、譲渡費用は仲介手数料など売るためにかかった費用です。利益が出なければ、譲渡所得税はかかりません。</p></div>
+  <div><p class="lp-facts-h">② 取得費が分かるかどうか</p><p>相続した家など、買ったときの金額が分からない場合は、売却価格の5％を取得費とする「概算取得費」で計算する方法があります。実際の取得費が分かれば、そちらで計算します。どちらが有利かは場合によります。</p></div>
+  <div><p class="lp-facts-h">③ 持っていた期間</p><p>所有期間が5年を超えるかどうかで税率が変わります（下の表）。相続した家は、亡くなった方が取得した時期を引き継いで数えるのが原則です。</p></div>
+</div>
+<table class="lp-mini">
+  <thead><tr><th>所有期間</th><th>所得税</th><th>住民税</th></tr></thead>
+  <tbody>
+    <tr><td>5年超（長期）</td><td>15％</td><td>5％</td></tr>
+    <tr><td>5年以下（短期）</td><td>30％</td><td>9％</td></tr>
+  </tbody>
+</table>
+<p class="lp-note">所得税には復興特別所得税などが上乗せされます（2026年までの売却は所得税額の2.1％、2027年以降の売却は復興特別所得税1.1％と防衛特別所得税1％）。所有期間は、売った年の1月1日時点で判定します。参考：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3208.htm" target="_blank" rel="noopener">国税庁タックスアンサーNo.3208</a>／<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3270.htm" target="_blank" rel="noopener">No.3270（相続で取得した土地・建物の取得費）</a></p>
+${next('税金が軽くなる特例の概要', 'tokurei')}`)}
+
+${sec('tokurei', 'lp-sec-warm', `${kicker('特例の概要')}
+<h2 class="lp-h2">条件を満たすと、<br>税金が軽くなる制度があります</h2>
+<div class="lp-facts">
+  <div><p class="lp-facts-h">住んでいた家を売る場合（3,000万円特別控除）</p><p>自分が住んでいた家を売る場合、所有期間にかかわらず譲渡所得から最大3,000万円を差し引ける制度があります。住まなくなってから売るまでの期間など、要件があります。</p></div>
+  <div><p class="lp-facts-h">相続した空き家を売る場合（空き家特例）</p><p>相続した空き家についても、一定の要件を満たすと譲渡所得から最大3,000万円を差し引ける制度があります。現行の制度は2027年12月31日までの売却が対象で、建物の建築時期や売却価格の上限などの要件があります。</p></div>
+  <div><p class="lp-facts-h">相続税を払った場合（取得費加算）</p><p>相続税が課税された財産を一定期間内に売る場合、払った相続税の一部を取得費に加算できる制度があります。空き家特例とは併用できないなど、選び方で結果が変わります。</p></div>
+</div>
+<p class="lp-note">いずれも要件の確認が必要です。当社では「使えるかどうか」の判断や税額の計算は行いません。参考：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3306.htm" target="_blank" rel="noopener">国税庁タックスアンサーNo.3306（空き家特例）</a>。詳しい解説コラムも順次公開しています。</p>
+${next('売ったあとの手続き', 'after')}`)}
+
+${sec('after', '', `${kicker('手続き')}
+<h2 class="lp-h2">売った翌年に、<br>確定申告をします</h2>
+<p class="lp-body">不動産を売って利益が出た場合、原則として売った翌年の2月16日から3月15日までの間に確定申告をします。特例を使う場合も、申告が前提になるものがあります。申告に必要な書類（売買契約書など）は、売却のときから保管しておくと安心です。</p>
+<p class="lp-body">税金のことは、売る前に税理士へ相談しておくと、売り方や時期の判断材料になります。当社から税理士をご紹介することもできます。まずは「いくらで売れそうか」が分かると、相談も具体的になります。</p>
+<h3 class="lp-h3">資産価値の目安：地区の取引相場</h3>
+${districtWidget(D, { city: 'kawanishi', staticRows: 6 })}
+${next('相談の入口', 'end')}`)}
+
+${sec('end', 'lp-sec-navy', `<h2 class="lp-h2">税金の不安は、<br>数字が見えると小さくなります</h2>
+${ctaBlock('end', '', [ctaLink('assess', 'end', { primary: true }), ctaLink('line', 'end'), ctaLink('phone', 'end')])}
+<p class="lp-links">あわせて見る：<a href="/lp/sozoku/">相続した実家の売却</a>／<a href="/lp/zeikin/">固定資産税と持ち続けるコスト</a>／<a href="/results/">成約実績</a></p>
+<p class="lp-note">このページは一般的な制度の概要です。個別の税額や特例の適用可否は、税理士・税務署にご確認ください。</p>`)}
+`;
+  return page({ lp: 'baikyaku-zeikin', crumb: '売却時の税金の相談',
+    title: '家を売ったときの税金の仕組みと特例の概要｜AGEnt-YeLL',
+    desc: '不動産売却の税金は、売却価格ではなく利益（譲渡所得）にかかります。取得費・所有期間・税率、3,000万円特別控除や相続した空き家の特例の概要、確定申告の時期を一般的な制度として整理しました。個別の判断は税理士・税務署へ。相談・査定は無料です。',
     main });
 }
 
@@ -1437,7 +1498,7 @@ function lpBuyIntl(D, lang) {
 }
 
 // ---------- 実行 ----------
-const LP_ORDER = ['kaitori', 'zeikin', 'urenai', 'norikae', 'sozoku', 'satei'];
+const LP_ORDER = ['kaitori', 'zeikin', 'urenai', 'norikae', 'sozoku', 'satei', 'baikyaku-zeikin'];
 const INTL_PATHS = ['buy-japan', 'buy-japan/zh', 'buy-japan/ko'];
 const lpPaths = () => LP_ORDER.concat(LP_CITIES.map((c) => c.slug)).concat(INTL_PATHS).map((s) => `/lp/${s}/`);
 
@@ -1451,7 +1512,7 @@ function buildAll(outDir, data) {
   D.tagCount = countTags(D.results);
   writeDistrictSplit(outDir, stats);
   const wr = (slug, html) => { const f = path.join(outDir, 'lp', slug, 'index.html'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
-  const builders = { kaitori: lpKaitori, zeikin: lpZeikin, urenai: lpUrenai, norikae: lpNorikae, sozoku: lpSozoku, satei: lpSatei };
+  const builders = { kaitori: lpKaitori, zeikin: lpZeikin, urenai: lpUrenai, norikae: lpNorikae, sozoku: lpSozoku, satei: lpSatei, 'baikyaku-zeikin': lpBaikyakuZeikin };
   LP_ORDER.forEach((s) => { try { wr(s, builders[s](D)); } catch (e) { log.push(`LP ${s} 生成失敗: ${e.message}`); } });
   const cities = LP_CITIES.concat(process.env.LP_CITY_DEMO ? LP_CITY_DEMO : []);
   cities.forEach((c) => { try { wr(c.slug, lpCity(D, c)); } catch (e) { log.push(`LP ${c.slug} 生成失敗: ${e.message}`); } });

@@ -13,11 +13,41 @@
   var yen = function (n) { return Math.round(n).toLocaleString('ja-JP'); };
   var man = function (y) { return Math.round(y / 10000).toLocaleString('ja-JP') + '万円'; };
 
+  // ---------- 0. 診断（エールくん）からの流入 ?from=shindan1〜4 ----------
+  // GA4 diag_lp_view で診断→LP到達を計測し、LINEリンクには診断で選んだ
+  // 課題をメッセージ下書きとして引き継ぐ（送信は本人が押す。自動送信なし）
+  var SHINDAN = {
+    shindan1: '親が亡くなって、実家が残った',
+    shindan2: '空き家になって、管理が大変',
+    shindan3: '売れるか分からない家がある',
+    shindan4: '売ったら税金が心配'
+  };
+  var FROM = '';
+  try { FROM = new URLSearchParams(location.search).get('from') || ''; } catch (e) {}
+  if (SHINDAN[FROM]) {
+    if (typeof gtag === 'function') gtag('event', 'diag_lp_view', { lp: LP, from: FROM, page: location.pathname });
+    if (typeof window.clarity === 'function') { window.clarity('event', 'diag-lp-view'); window.clarity('set', 'diag_from', FROM); }
+    var lineText = '診断で「' + SHINDAN[FROM] + '」を選びました。相談したいです。';
+    var lineHref = 'https://line.me/R/oaMessage/@181zlaqz/?' + encodeURIComponent(lineText);
+    Array.prototype.forEach.call(document.querySelectorAll('a[href*="liff.line.me"],a[href*="lin.ee"]'), function (a) {
+      a.setAttribute('href', lineHref);
+    });
+    var main = document.querySelector('main');
+    if (main) {
+      var banner = document.createElement('p');
+      banner.className = 'lp-diag-banner';
+      banner.textContent = '診断で「' + SHINDAN[FROM] + '」を選んだ方へ。そのまま読み進めてください。LINEで相談するときは、選んだ内容が引き継がれます。';
+      banner.style.cssText = 'margin:0;padding:12px 5%;background:#fff7e6;color:#5b4a1f;font-size:14px;line-height:1.7;text-align:center';
+      main.insertBefore(banner, main.firstChild);
+    }
+  }
+
   // ---------- 1. lp_cta ----------
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-lp-cta]') : null;
     if (!el) return;
     var params = { lp: LP, position: el.getAttribute('data-lp-cta'), kind: el.getAttribute('data-kind') };
+    if (SHINDAN[FROM]) params.from = FROM;
     if (typeof gtag === 'function') gtag('event', 'lp_cta', params);
     if (typeof window.clarity === 'function') window.clarity('event', 'lp_cta_' + params.kind + '_' + params.position);
   }, true);

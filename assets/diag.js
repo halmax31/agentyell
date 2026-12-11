@@ -173,12 +173,28 @@
     lived: '家族が住んでると、タイミングも大事だよね。',
     far: '遠くて見に行けないと、心配だよね。'
   };
+  /* 診断→課題別LP接続（2026-12-12）：?from=shindan1〜4 で流入を計測し、
+   * LP側（assets/lp.js）がLINEリンクに診断の文脈を引き継ぐ */
   var LEARN = {
-    sozoku: { href: '/akiya/', title: '相続した家・空き家のこと', desc: '手順や、気をつけることを\nまとめてあるよ。' },
-    akiya: { href: '/akiya/', title: '空き家のこと', desc: '管理のことや、売り方の考え方を\nまとめてあるよ。' },
-    urenai: { href: '/results/', title: '売りにくい家の成約事例', desc: '実際に売れた例を、見てみて。\n似たケースがあるかもしれないよ。' },
-    zeikin: { href: '/blog/', title: '税金などの解説記事', desc: '売ったときの税金の話も\n書いてあるよ。' }
+    sozoku: { href: '/lp/sozoku/?from=shindan1', from: 'shindan1', title: '相続した実家を売るなら', desc: '期限や手順、遠方でも進める方法を\nまとめてあるよ。' },
+    akiya: { href: '/lp/zeikin/?from=shindan2', from: 'shindan2', title: '空き家を持ち続けるコスト', desc: '税金や管理のこと、売り方の考え方を\nまとめてあるよ。' },
+    urenai: { href: '/lp/urenai/?from=shindan3', from: 'shindan3', title: '売れるか分からない家', desc: '断られた家でも進められた例と\n考え方をまとめてあるよ。' },
+    zeikin: { href: '/lp/baikyaku-zeikin/?from=shindan4', from: 'shindan4', title: '売ったときの税金のこと', desc: '税金がかかる仕組みと特例の概要を\nまとめてあるよ。' }
   };
+  var Q1_LABEL = {
+    sozoku: '親が亡くなって、実家が残った',
+    akiya: '空き家になって、管理が大変',
+    urenai: '売れるか分からない家がある',
+    zeikin: '売ったら税金が心配'
+  };
+  /* LINE文脈引き継ぎ：公式アカウントへのメッセージ入力欄に診断内容を下書きする
+   * （送信は本人が押す。自動送信はしない） */
+  function lineContextUrl() {
+    var label = Q1_LABEL[answers.q1];
+    if (!label) return LINE_URL;
+    var text = '診断で「' + label + '」を選びました。相談したいです。';
+    return 'https://line.me/R/oaMessage/@181zlaqz/?' + encodeURIComponent(text);
+  }
 
   function q1() {
     bubble('エールくんだよ、今日は何話す？\nいま困ってること、近いものを選んでね。');
@@ -311,7 +327,7 @@
       bubble(flavor + '\n分かった。売る売らないは関係ないよ。\nまず話を聞かせて。');
       result('LINEで話してみる',
         '代表の瀧が、直接返事するよ。\n相談だけでも大歓迎。\nしつこい営業はしないから、安心してね。',
-        'LINEで相談する', LINE_URL, 'diag-result-line', 'line',
+        'LINEで相談する', lineContextUrl(), 'diag-result-line', 'line',
         null, null, null,
         '送る前に、家の住所（地区だけでもOK）と、困ってることを一言添えると話が早いよ。',
         '一人で抱えなくて大丈夫。\n諦めるのはまだ早いよ！');
@@ -319,8 +335,8 @@
       var l = LEARN[answers.q1] || LEARN.sozoku;
       bubble(flavor + '\n分かった、まずは知るところからだね。\n分かりやすくまとめたページがあるよ。');
       result(l.title, l.desc,
-        '読んでみる', l.href, 'diag-result-learn', '',
-        'やっぱり人に聞きたい（LINE相談）', LINE_URL, 'diag-result-learn-line',
+        '読んでみる', l.href, 'diag-result-learn-' + l.from, '',
+        'やっぱり人に聞きたい（LINE相談）', lineContextUrl(), 'diag-result-learn-line',
         '読み終わったら、地区の相場も見てみて。数字が見えると、考えやすくなるよ。',
         '知るところからで十分だよ。\n諦めるのはまだ早いよ！');
     }
