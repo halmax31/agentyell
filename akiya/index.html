@@ -203,9 +203,9 @@ img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:non
 <link rel="stylesheet" href="/assets/impact.css?v=20261211c">
 <link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
 <script src="/assets/megamenu.js?v=20261211b" defer></script>
-<script src="/assets/track.js" defer></script>
+<script src="/assets/track.js?v=20261211c" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261211b">
-<script src="/assets/diag.js?v=20261211b" defer></script>
+<script src="/assets/diag.js?v=20261211c" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "相談だけでも大丈夫ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、ぜひ。ご連絡の多くは「価格を知りたい」「どうすればいいか相談したい」という段階です。売却の意思は不要です。LINEや電話、インスタDMでも相談を受け付けています。"}}, {"@type": "Question", "name": "他社と媒介契約中ですが相談できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。宅建業法の範囲内でご相談をお受けしています。「今の会社に不満がある」「比較したい」という段階のご連絡も大歓迎です。しつこい勧誘は一切しません。"}}, {"@type": "Question", "name": "空き家のまま売れますか？解体は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、現況引き渡しで売却可能です。解体・リフォーム不要。残置物がある状態でも買主が見つかるケースが多いです。解体か現況渡しかは査定後に比較してご提案します。"}}, {"@type": "Question", "name": "相続登記が終わっていない物件でも売れますか？", "acceptedAnswer": {"@type": "Answer", "text": "売却前に相続登記（名義変更）が必要です。2024年4月から義務化されました。AGEnt-YeLLは司法書士と連携して、相続登記と売却活動を並行して進めることができます。"}}, {"@type": "Question", "name": "遠方に住んでいますが売却できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。現地確認・役所調査・内覧対応・交渉・書類準備まで担当が行います。売主様の来訪は最終契約時のみで構いません。"}}, {"@type": "Question", "name": "査定費用はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "AI査定・初回相談・正式査定すべて無料です。費用が発生するのは売買契約が成立した場合の仲介手数料のみです（法定上限は売却価格×3%＋6万円+税）。"}}]}</script>
 <link rel="preload" as="image" href="/assets/img/akiya-overgrown.webp" fetchpriority="high">
 </head>
@@ -648,7 +648,7 @@ const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 window.addEventListener('scroll',()=>{document.getElementById('float').classList.toggle('show',scrollY>500);},{passive:true});
 document.querySelectorAll('.faq-q').forEach(q=>{q.addEventListener('click',()=>{q.classList.toggle('open');q.nextElementSibling.classList.toggle('show');});});
-document.querySelectorAll('[data-track]').forEach(el=>{el.addEventListener('click',()=>{const t=el.dataset.track;if(typeof window.clarity==='function')window.clarity('event',t);if(window.gtag)window.gtag('event','click',{event_category:'cta',event_label:t});});});
+// data-track 計測は assets/track.js の委譲リスナーに一本化（2026-12-11）
 </script>
 <nav class="m-cta" aria-label="スマホ用クイック連絡">
   <a href="tel:0727028043" data-track="bar-tel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>電話する</a>

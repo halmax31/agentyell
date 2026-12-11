@@ -417,11 +417,11 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 <link rel="stylesheet" href="/assets/impact.css?v=20261211c">
 <link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
 <script src="/assets/megamenu.js?v=20261211b" defer></script>
-<script src="/assets/track.js" defer></script>
+<script src="/assets/track.js?v=20261211c" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261211b">
-<script src="/assets/diag.js?v=20261211b" defer></script>
+<script src="/assets/diag.js?v=20261211c" defer></script>
 <link rel="stylesheet" href="/assets/geo-area.css">
-<script src="/assets/geo-area.js" defer></script>
+<script src="/assets/geo-area.js?v=20261211c" defer></script>
 </head>
 <body>
 
@@ -576,8 +576,13 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
       <script>
       (function(){
         var input=document.getElementById('hdInput'),sug=document.getElementById('hdSuggest'),res=document.getElementById('hdResult'),data=null,loading=false;
+        function trackSearch(result,via){ // 入力した地区名は送らない。ヒット/ミスと経路だけ
+          if(typeof gtag==='function')gtag('event','district_search',{page:location.pathname,result:result,via:via});
+          if(typeof window.clarity==='function')window.clarity('event','district-search-'+result);
+        }
         function load(){if(data||loading)return;loading=true;fetch('/assets/data/district-stats.json').then(function(r){return r.json()}).then(function(j){data=j;loading=false;render(input.value.trim())}).catch(function(){loading=false})}
-        input.addEventListener('focus',load);
+        var hdFocused=false;
+        input.addEventListener('focus',function(){load();if(!hdFocused){hdFocused=true;trackSearch('focus','input')}});
         function matches(q){var out=[];if(!data||!q)return out;Object.keys(data.cities).forEach(function(slug){var c=data.cities[slug];c.districts.forEach(function(d){if(d.name.indexOf(q)>-1)out.push({slug:slug,city:c.city,d:d})})});out.sort(function(a,b){return (a.d.name===q?0:1)-(b.d.name===q?0:1)||b.d.n-a.d.n});return out.slice(0,6)}
         function show(m){sug.hidden=true;res.hidden=false;
           res.innerHTML='<p class="hd-place">'+m.city+' '+m.d.name+'</p>'
@@ -588,10 +593,10 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
         function render(q){var ms=matches(q);if(!q||!ms.length){sug.hidden=true;return}
           sug.innerHTML=ms.map(function(m,i){return '<li><button type="button" data-i="'+i+'">'+m.city+' '+m.d.name+'</button></li>'}).join('');
           sug.hidden=false;
-          Array.prototype.forEach.call(sug.querySelectorAll('button'),function(b){b.addEventListener('click',function(){input.value=ms[+b.dataset.i].d.name;show(ms[+b.dataset.i])})})}
+          Array.prototype.forEach.call(sug.querySelectorAll('button'),function(b){b.addEventListener('click',function(){trackSearch('hit','suggest');input.value=ms[+b.dataset.i].d.name;show(ms[+b.dataset.i])})})}
         input.addEventListener('input',function(){load();render(input.value.trim())});
         document.getElementById('hdForm').addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();if(!q)return;load();
-          var ms=matches(q);if(ms.length){show(ms[0])}else{res.hidden=false;res.innerHTML='<p class="hd-place">「'+q.replace(/[<>&"]/g,'')+'」の地区データが見つかりませんでした</p><p class="hd-price">対応10市・町の地区一覧から探せます。</p><div class="hd-btns"><a class="hd-more" href="/area/">対応エリア・地区別相場を見る</a><a class="hd-go" href="/form/">無料AI査定へ</a></div>'}});
+          var ms=matches(q);if(ms.length){trackSearch('hit','submit');show(ms[0])}else{trackSearch('miss','submit');res.hidden=false;res.innerHTML='<p class="hd-place">「'+q.replace(/[<>&"]/g,'')+'」の地区データが見つかりませんでした</p><p class="hd-price">対応10市・町の地区一覧から探せます。</p><div class="hd-btns"><a class="hd-more" href="/area/">対応エリア・地区別相場を見る</a><a class="hd-go" href="/form/">無料AI査定へ</a></div>'}});
       })();
       </script>
     </div>
@@ -887,12 +892,7 @@ window.addEventListener('scroll',()=>{
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
-// Tracking
-document.querySelectorAll('[data-track]').forEach(el=>{
-  el.addEventListener('click',()=>{
-    if(typeof window.clarity==='function')window.clarity('event',el.dataset.track);
-  });
-});
+// data-track 計測は assets/track.js の委譲リスナーに一本化（2026-12-11）
 
 // 電話番号だけコールバック（berger/hp-ig-contact）
 // GAS受け口（type:'callback'）の対応が入るまでは、送信してもサーバー側に記録されない。

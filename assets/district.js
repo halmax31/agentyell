@@ -10,6 +10,15 @@
   if (!calcRoot && !tableRoot) return;
 
   var slug = (calcRoot || tableRoot).getAttribute('data-city');
+  function trackDist(action, extra) {
+    // 市スラッグと操作区分だけ。地区名・面積などの入力値は送らない
+    if (typeof gtag === 'function') {
+      var p = { page: location.pathname, city: slug, action: action };
+      if (extra) for (var k in extra) p[k] = extra[k];
+      gtag('event', 'district_calc', p);
+    }
+    if (typeof window.clarity === 'function') window.clarity('event', 'district-' + action);
+  }
   var fmt = function (n) { return Math.round(n).toLocaleString('ja-JP'); };
   var man = function (yen) {
     var v = Math.round((yen / 10000) * 10) / 10;
@@ -73,10 +82,11 @@
           man(d.q25 * area) + '〜' + man(d.q75 * area) + ' の範囲に収まります。' +
           (d.n < 5 ? 'この地区は取引事例が少ないため、参考値としてご覧ください。' : '');
       }
+      if (!update.__estShown) { update.__estShown = true; trackDist('estimate'); }
       if (cta) cta.href = '/form/?city=' + encodeURIComponent(cityName || '') + '&district=' + encodeURIComponent(d.name) + '&area=' + encodeURIComponent(area) + '&estimate=' + Math.round(est);
       if (result) result.classList.add('show');
     }
-    sel.addEventListener('change', update);
+    sel.addEventListener('change', function () { trackDist('select'); update(); });
     if (areaInput) areaInput.addEventListener('input', update);
   }
 
@@ -125,9 +135,12 @@
     }
     render(sorted);
     if (search) {
+      var searched = false;
       search.addEventListener('input', function () {
         var q = search.value.trim();
-        render(q ? sorted.filter(function (d) { return d.name.indexOf(q) >= 0; }) : sorted);
+        var list = q ? sorted.filter(function (d) { return d.name.indexOf(q) >= 0; }) : sorted;
+        if (q && !searched) { searched = true; trackDist('table_search'); }
+        render(list);
       });
     }
   }

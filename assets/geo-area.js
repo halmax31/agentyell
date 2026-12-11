@@ -95,7 +95,13 @@
       result.innerHTML = html;
       result.hidden = false;
     }
+    function trackGeo(result) {
+      // 結果の区分だけ送る。座標・市区町村名は送らない
+      if (typeof gtag === 'function') gtag('event', 'geo_locate', { page: location.pathname, result: result });
+      if (typeof window.clarity === 'function') window.clarity('event', 'geo-' + result);
+    }
     function fail() {
+      trackGeo('fail');
       // 位置は推測しない。手動選択への案内だけを出す
       show('<p class="geo-msg">位置情報を取得できませんでした。お手数ですが、下のエリア一覧・地区検索からお住まいの地区をお選びください。</p>');
       btn.disabled = false;
@@ -103,6 +109,7 @@
     }
 
     btn.addEventListener('click', function () {
+      trackGeo('click');
       if (!('geolocation' in navigator)) { fail(); return; }
       btn.disabled = true;
       btn.textContent = '位置情報を取得中…';
@@ -115,6 +122,7 @@
             var res = (geo && geo.results) || {};
             var info = resolveCity(res.muniCd);
             if (!info) {
+              trackGeo('out_of_area');
               var kansai = KANSAI2[String(res.muniCd || '').slice(0, 2)];
               show('<p class="geo-msg">' +
                 (kansai
@@ -133,10 +141,12 @@
                 // 京都市は地区データが学区単位のため地区照合をしない
                 var d = info.key === 'kyoto' ? null : findDistrict(districts, res.lv01Nm);
                 if (d) {
+                  trackGeo('hit');
                   show('<span class="geo-badge">対応エリアです ◎</span>' +
                     '<p class="geo-place">' + esc(info.city) + ' ' + esc(d.name) + ' の相場</p>' +
                     statsHtml(d) + linksHtml(info.key, info.city));
                 } else {
+                  trackGeo('city_only');
                   var top = districts.slice().sort(function (a, b) { return b.median - a.median; }).slice(0, 3);
                   var lis = top.map(function (x) {
                     return '<li>' + esc(x.name) + '：中央値 ' + fmt(x.median) + ' 円/㎡（' + x.n + '件）</li>';

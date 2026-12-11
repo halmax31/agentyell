@@ -1126,7 +1126,7 @@ function pageIntl(lang, L, main) {
 <a class="ix-bar-mail" href="${ixMailHref(L)}" data-lp-cta="bar" data-kind="mail">${L.barMail}</a>
 <a class="ix-bar-form" href="/form/" data-lp-cta="bar" data-kind="assess">${L.barForm}</a>
 </nav>`;
-  return `${head}\n${meta}\n</head>\n<body data-lp="buy-japan-${lang}">\n${header}\n<main class="ix">\n${main}\n</main>\n${footer}\n${bar}\n<script src="/assets/track.js" defer></script>\n<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
+  return `${head}\n${meta}\n</head>\n<body data-lp="buy-japan-${lang}">\n${header}\n<main class="ix">\n${main}\n</main>\n${footer}\n${bar}\n<script src="/assets/track.js?v=20261211c" defer></script>\n<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
 }
 
 // ---------- 外国人LPのセクション部品 ----------

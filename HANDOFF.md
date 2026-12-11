@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-11: 計測最大活用（BERGER）。data-track送信ハンドラが6ページだけだった穴を track.js 委譲に一本化（bar/drawer/hamburger/float等が全ページでGA4 cta_click＋Clarity送信）。新規: sns_click/section_view/scroll_depth/video_play/faq_open/district_search（入力値は送らない）/district_calc/geo_locate/offhours_banner_close、phone/line placement、diag close/restart/result、Clarityタグ（utm_source/offhours/diag_q*/form_last_field等）。集計GASに31イベント＋CTA別/診断ステップ/フォーム項目/導線配置タブ追加（テスト→本番push済み）。⚠️残: GA4カスタムディメンション登録（track/diag_step/field/last_field/placement/network/result/section、ハルマ作業。未登録でもイベント総数は計測シートに出る）。詳細 research/measurement-events-2026-12-11.md。
+
 - 2026-12-11: 口コミ・お客様の声トラックC（BERGER）。承認済み口コミ0件（API実測）、投稿→承認→自動掲載＋成約紐付けの仕組みは既存で完備。/voice/ に「声の数より成約の事実で」→/results/ 誘導＋投稿導線、/results/ 末尾（build-cms.js生成側）に成約者向け口コミお願いブロックを追加。依頼文テンプレート（対面/LINE・メール/手紙/相談のみ/Googleマップ）と運用チェックリストを research/voice-request-templates-2026-12-11.md に用意（送信なし）。テストビルド＋verify-site 213/214（既知の内部リンク誤検知のみ）。⚠️残：固定表示の声2件＋4,587万円事例の実在・掲載許可確認（監査H3未解消、幸治・ハルマ確認待ち。確認まで新規の声は足さない）。未承認口コミの有無は hello@ ログイン要で未確認。
 
 - 2026-12-11: フッターに公式SNSアイコン行（LINE/Instagram/Facebook/note/TikTok/YouTube、ワンステップ導線）を全54ページ＋生成ページに実装し本番反映（BERGER、main eb4abf5）。会社概要の会社情報表に「公式SNS」行追加、トップJSON-LD sameAs拡張。インラインスタイル方式（キャッシュ対策）。verify-site 213/214（従来どおり）、本番トップで配信確認済み。実機視覚確認は未実施。

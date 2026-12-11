@@ -13,6 +13,10 @@
 
   function track(name) {
     if (typeof gtag === 'function') gtag('event', 'diag', { diag_step: name, page: location.pathname });
+    if (typeof window.clarity === 'function') window.clarity('event', name.indexOf('diag-') === 0 ? name : 'diag-' + name);
+  }
+  function clarityTag(key, value) {
+    if (typeof window.clarity === 'function') window.clarity('set', key, value);
   }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -73,6 +77,9 @@
     closeBtn.focus();
   }
   function close() {
+    if (sheet.classList.contains('open')) {
+      track('close-' + (answers.q3 ? 'result' : answers.q2 ? 'q3' : answers.q1 ? 'q2' : 'q1'));
+    }
     overlay.classList.remove('open');
     sheet.classList.remove('open');
     document.body.style.overflow = '';
@@ -119,6 +126,7 @@
     b.type = 'button';
     b.setAttribute('data-track', 'diag-restart');
     b.addEventListener('click', function () {
+      track('restart');
       body.innerHTML = '';
       answers = {};
       q1();
@@ -169,29 +177,30 @@
   function q1() {
     bubble('エールくんだよ、今日は何話す？\nいま困ってること、近いものを選んでね。');
     choices([
-      { label: '親が亡くなって、実家が残った', track: 'diag-q1-sozoku', next: function () { answers.q1 = 'sozoku'; q2(); } },
-      { label: '空き家になって、管理が大変', track: 'diag-q1-akiya', next: function () { answers.q1 = 'akiya'; q2(); } },
-      { label: '売れるか分からない家がある', track: 'diag-q1-urenai', next: function () { answers.q1 = 'urenai'; q2(); } },
-      { label: '売ったら税金が心配', track: 'diag-q1-zeikin', next: function () { answers.q1 = 'zeikin'; q2(); } }
+      { label: '親が亡くなって、実家が残った', track: 'diag-q1-sozoku', next: function () { answers.q1 = 'sozoku'; clarityTag('diag_q1', 'sozoku'); q2(); } },
+      { label: '空き家になって、管理が大変', track: 'diag-q1-akiya', next: function () { answers.q1 = 'akiya'; clarityTag('diag_q1', 'akiya'); q2(); } },
+      { label: '売れるか分からない家がある', track: 'diag-q1-urenai', next: function () { answers.q1 = 'urenai'; clarityTag('diag_q1', 'urenai'); q2(); } },
+      { label: '売ったら税金が心配', track: 'diag-q1-zeikin', next: function () { answers.q1 = 'zeikin'; clarityTag('diag_q1', 'zeikin'); q2(); } }
     ]);
   }
   function q2() {
     bubble('そっか、教えてくれてありがとう。\nその家、いまはどんな状態？');
     choices([
-      { label: '誰も住んでいない', track: 'diag-q2-empty', next: function () { answers.q2 = 'empty'; q3(); } },
-      { label: '家族が住んでいる', track: 'diag-q2-lived', next: function () { answers.q2 = 'lived'; q3(); } },
-      { label: '遠くて、見に行けない', track: 'diag-q2-far', next: function () { answers.q2 = 'far'; q3(); } }
+      { label: '誰も住んでいない', track: 'diag-q2-empty', next: function () { answers.q2 = 'empty'; clarityTag('diag_q2', 'empty'); q3(); } },
+      { label: '家族が住んでいる', track: 'diag-q2-lived', next: function () { answers.q2 = 'lived'; clarityTag('diag_q2', 'lived'); q3(); } },
+      { label: '遠くて、見に行けない', track: 'diag-q2-far', next: function () { answers.q2 = 'far'; clarityTag('diag_q2', 'far'); q3(); } }
     ]);
   }
   function q3() {
     bubble('ありがとう。\nいま一番知りたいのは、どっち？');
     choices([
-      { label: 'まず、いくらくらいか知りたい', track: 'diag-q3-price', next: function () { landing('price'); } },
-      { label: '人に話を聞いてほしい', track: 'diag-q3-talk', next: function () { landing('talk'); } },
-      { label: '税金や手順を、先に知りたい', track: 'diag-q3-learn', next: function () { landing('learn'); } }
+      { label: 'まず、いくらくらいか知りたい', track: 'diag-q3-price', next: function () { answers.q3 = 'price'; clarityTag('diag_q3', 'price'); landing('price'); } },
+      { label: '人に話を聞いてほしい', track: 'diag-q3-talk', next: function () { answers.q3 = 'talk'; clarityTag('diag_q3', 'talk'); landing('talk'); } },
+      { label: '税金や手順を、先に知りたい', track: 'diag-q3-learn', next: function () { answers.q3 = 'learn'; clarityTag('diag_q3', 'learn'); landing('learn'); } }
     ]);
   }
   function landing(kind) {
+    track('result-' + kind);
     var flavor = Q2_FLAVOR[answers.q2] || '';
     if (kind === 'price') {
       bubble(flavor + '\n分かった、まずは値段の目安からだね。\n地区の相場は、名前も連絡先もいらないよ。');

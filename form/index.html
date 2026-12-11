@@ -272,9 +272,9 @@ select{
 <link rel="stylesheet" href="/assets/impact.css?v=20261211c">
 <link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
 <script src="/assets/megamenu.js?v=20261211b" defer></script>
-<script src="/assets/track.js" defer></script>
+<script src="/assets/track.js?v=20261211c" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261211b">
-<script src="/assets/diag.js?v=20261211b" defer></script>
+<script src="/assets/diag.js?v=20261211c" defer></script>
 </head>
 <body>
 <main>
@@ -642,6 +642,7 @@ var formStarted=false;
 function trackFormStart(){
   if(formStarted) return; formStarted=true;
   if(typeof gtag==='function')gtag('event','form_start',{page:location.pathname});
+  if(typeof window.clarity==='function'){window.clarity('event','form-start');window.clarity('set','form_started','yes');}
 }
 var addressCompleted=false;
 function trackAddressComplete(){
@@ -668,10 +669,14 @@ var funnelFields={
 };
 var funnelFocused={}, funnelCompleted={}, funnelLastField='', funnelSubmitted=false;
 function funnelEvent(name,params){
-  if(typeof gtag!=='function') return;
   var p={page:location.pathname};
   if(params) for(var k in params) p[k]=params[k];
-  gtag('event',name,p);
+  if(typeof gtag==='function') gtag('event',name,p);
+  // Clarity側: 主要ステップはイベント、最後に触れた項目はタグ（録画の絞り込み用。値は送らない）
+  if(typeof window.clarity==='function'){
+    if(name==='form_field_focus'&&params&&params.field) window.clarity('set','form_last_field',params.field);
+    else if(name==='form_submit'||name==='form_submit_error'||name==='form_section_view') window.clarity('event',name.replace(/_/g,'-')+(params&&params.section?'-'+params.section:''));
+  }
 }
 function funnelCompleteCount(){ return Object.keys(funnelCompleted).length; }
 (function(){
@@ -723,6 +728,7 @@ function funnelCompleteCount(){ return Object.keys(funnelCompleted).length; }
       page:location.pathname,last_field:funnelLastField||'none',
       completed_fields:funnelCompleteCount(),transport_type:'beacon'
     });
+    if(typeof window.clarity==='function') window.clarity('event','form-abandon');
   });
 })();
 
@@ -1084,7 +1090,7 @@ function doAssess(){
 
 // 結果表示
 function showResult(data){
-  if(!window.__assessTracked){window.__assessTracked=true;if(typeof gtag==='function')gtag('event','assess_complete',{page:location.pathname});if(typeof fbq==='function')fbq('track','Lead',{content_name:'assess_complete',content_category:location.pathname});}
+  if(!window.__assessTracked){window.__assessTracked=true;if(typeof gtag==='function')gtag('event','assess_complete',{page:location.pathname});if(typeof window.clarity==='function'){window.clarity('event','assess-complete');window.clarity('set','form_completed','yes');}if(typeof fbq==='function')fbq('track','Lead',{content_name:'assess_complete',content_category:location.pathname});}
   var isFallback=!!(data&&data.fallback);
   if(assessPhase==='done') return; // 本物の結果を表示済みなら、二重応答は無視する
   if(!isFallback){
