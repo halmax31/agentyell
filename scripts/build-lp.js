@@ -1263,8 +1263,8 @@ function ixEnd(L) {
 const IX_COPY = {};
 IX_COPY.en = (S) => ({
   htmlLang: 'en', font: '', priceCity: 'kawanishi',
-  title: 'Buy a House in Japan from Overseas | Akiya & Off-Market Homes near Osaka — AGEnt-YeLL',
-  desc: 'Japan has about 9 million empty homes. AGEnt-YeLL sells the houses local buyers pass over — akiya, inherited homes, non-rebuildable lots — around Osaka, Kobe and Kyoto, with support in English from first email to registration.',
+  title: 'Buy a House in Japan | Akiya Homes near Osaka — AGEnt-YeLL',
+  desc: 'Japan has about 9 million empty homes. AGEnt-YeLL sells akiya, inherited and non-rebuildable homes around Osaka, Kobe and Kyoto, with English support.',
   crumb: 'Buy a House in Japan',
   subject: 'Inquiry: buying property in Japan',
   headMail: 'Email us',
