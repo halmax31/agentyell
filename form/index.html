@@ -7,19 +7,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI不動産査定(無料) | 川西市・猪名川町ほか兵庫・大阪・京都・奈良対応 | AGEnt-YeLL</title>
-<meta name="description" content="川西市・猪名川町をはじめ兵庫・大阪・京都・奈良の不動産を、AIがその場で無料査定します。所在地と土地面積を入れると、国土交通省の実取引データから概算額を表示（出せない場合は担当者が個別に査定）。売却義務はなく、相談だけでも大歓迎です。入力が多いほど精度が上がります。">
+<title>AI不動産査定(無料) | 兵庫・大阪・京都を中心に対応 | AGEnt-YeLL</title>
+<meta name="description" content="兵庫・大阪・京都を中心に、関西の不動産をAIがその場で無料査定します（地区データはメイン11市・町）。所在地と土地面積を入れると、国土交通省の実取引データから概算額を表示（出せない場合は担当者が個別に査定）。売却義務はなく、相談だけでも大歓迎です。入力が多いほど精度が上がります。">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://agentyell.jp/form/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://agentyell.jp/form/">
-<meta property="og:title" content="AI不動産査定(無料) | 川西市・猪名川町ほか兵庫・大阪・京都・奈良対応 | AGEnt-YeLL">
-<meta property="og:description" content="川西市・猪名川町をはじめ兵庫・大阪・京都・奈良の不動産を、AIがその場で無料査定します。所在地と土地面積を入れると、国土交通省の実取引データから概算額を表示（出せない場合は担当者が個別に査定）。売却義務はなく、相談だけでも大歓迎です。入力が多いほど精度が上がります。">
+<meta property="og:title" content="AI不動産査定(無料) | 兵庫・大阪・京都を中心に対応 | AGEnt-YeLL">
+<meta property="og:description" content="兵庫・大阪・京都を中心に、関西の不動産をAIがその場で無料査定します（地区データはメイン11市・町）。所在地と土地面積を入れると、国土交通省の実取引データから概算額を表示（出せない場合は担当者が個別に査定）。売却義務はなく、相談だけでも大歓迎です。入力が多いほど精度が上がります。">
 <meta property="og:image" content="https://agentyell.jp/assets/og.png">
 <meta property="og:site_name" content="AGEnt-YeLL エージェントエール">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI不動産査定(無料) | 川西市・猪名川町ほか兵庫・大阪・京都・奈良対応 | AGEnt-YeLL">
-<meta name="twitter:description" content="川西市・猪名川町をはじめ兵庫・大阪・京都・奈良の不動産を、AIがその場で無料査定します。所在地と土地面積を入れると、国土交通省の実取引データから概算額を表示（出せない場合は担当者が個別に査定）。売却義務はなく、相談だけでも大歓迎です。入力が多いほど精度が上がります。">
+<meta name="twitter:title" content="AI不動産査定(無料) | 兵庫・大阪・京都を中心に対応 | AGEnt-YeLL">
+<meta name="twitter:description" content="兵庫・大阪・京都を中心に、関西の不動産をAIがその場で無料査定します（地区データはメイン11市・町）。所在地と土地面積を入れると、国土交通省の実取引データから概算額を表示（出せない場合は担当者が個別に査定）。売却義務はなく、相談だけでも大歓迎です。入力が多いほど精度が上がります。">
 <meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -1180,10 +1180,10 @@ function showResult(data){
     if(['マンション','アパート','ビル','駐車場'].indexOf(ptype)>=0){
       meta+='<br>※この金額は土地取引の統計をもとにした概算です。'+ptype+'は専有面積や土地の持分などで評価が変わるため、正式な査定は担当者が個別に確認します。';
     }
-    // 中心エリア外は、目安であることを添える（対応は関西一円・エリア外でも相談可）
+    // メイン11エリア外は、目安であることを添える（対応は兵庫・大阪・京都中心、関西の他地域も相談可）
     var cd=lastAssessProps?String(lastAssessProps.city_district||''):'';
     if(cd&&!/^(兵庫県|大阪府|京都府|奈良県)/.test(cd)){
-      meta+='<br>※中心エリア（兵庫・大阪・京都・奈良）の外のため、この金額は目安としてご覧ください。対応エリアは関西一円ですので、そのままお気軽にご相談ください。';
+      meta+='<br>※メイン11市・町の地区データ外のため、この金額は目安としてご覧ください。対応は兵庫・大阪・京都を中心に、関西の他地域の物件もまずはご相談ください。';
     }
     document.getElementById('r-meta').innerHTML=meta;
   } else if(isFallback){
@@ -1429,6 +1429,7 @@ function sendViaLine(){
         <p>〒666-0017 兵庫県川西市火打1丁目20-10-1105</p>
         <p>TEL: <a href="tel:0727028043">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
         <p class="ft-sales">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489">090-8161-6489</a></p>
+        <p>対応エリア：兵庫・大阪・京都を中心に、関西の他地域の物件もまずはご相談ください（メイン11市・町）</p>
       </div>
       <nav class="ft-links" aria-label="フッターナビゲーション">
         <a href="/">トップ</a><a href="/about/">会社概要</a><a href="/akiya/">空き家売却</a><a href="/area/">対応エリア</a><a href="/buyer/">購入をお考えの方</a><a href="/sell/">売物件一覧</a><a href="/voice/">お客様の声</a><a href="/staff/koji/">スタッフ紹介</a><a href="/for-agent/">不動産業者様へ</a><a href="/form/">AI査定</a><a href="/blog/">コラム</a><a href="/results/">成約実績</a><a href="/data/">地区別データ</a>
