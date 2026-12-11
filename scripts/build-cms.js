@@ -581,6 +581,11 @@ ${list.length ? resultsStats(list) : ''}
     <a href="/form/">無料でAI査定</a>
     <a class="alt" href="tel:0727028043">072-702-8043</a>
   </div>
+  <div style="margin-top:28px;background:#f4f7fc;border:1.5px solid var(--border,#d9e1ef);border-radius:14px;padding:22px;text-align:center">
+    <p style="font-weight:700;margin-bottom:8px">AGEnt-YeLLで売却・購入された方へ</p>
+    <p style="font-size:14px;line-height:1.9;margin-bottom:14px">よろしければ、率直なご感想をお聞かせください。いただいた声は、掲載の許可を確認したうえで「お客様の声」に載せます。相談だけされた方のご感想も歓迎です。</p>
+    <a href="/voice/#review-form" data-track="results-voice-request" style="display:inline-block;background:#fff;border:2px solid var(--navy,#1c3b8c);color:var(--navy,#1c3b8c);font-weight:700;padding:11px 24px;border-radius:999px;text-decoration:none">お客様の声を投稿する →</a>
+  </div>
 </div>`;
   return page({
     title: '成約実績｜AGEnt-YeLL',
