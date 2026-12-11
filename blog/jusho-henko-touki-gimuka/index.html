@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <script>if(!/\.vercel\.app$/.test(location.hostname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","x9e7w60u34");}</script>
+    <link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
+
+    <style>
+        :root {
+            --navy: #1C3B8C;
+            --navy-d: #0F2660;
+            --navy-deep: #071d4d;
+            --pink: #E84080;
+            --pink-l: #F0558A;
+            --cream: #F8F5F0;
+            --gray-light: #F0EEE8;
+            --gray-text: #5a5a6a;
+            --gray-disabled: #D0D0D0;
+            --text-dark: #1a1a2e;
+            --border-gray: #E0DDD5;
+            --serif: 'Noto Serif JP', serif;
+            --sans: 'Noto Sans JP', sans-serif;
+            --disp: 'DM Serif Display', serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--sans);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+        
+        /* Header */
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--border-gray);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--navy);
+            text-decoration: none;
+        }
+        
+        .header-contact {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .header-tel {
+            font-size:15.5px;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            font-size:13.5px;
+        }
+        
+        .lang-switcher a {
+            color: var(--gray-text);
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 3px;
+            transition: all 0.2s;
+        }
+        
+        .lang-switcher a:hover {
+            background-color: var(--gray-light);
+            color: var(--navy);
+        }
+        
+        nav {
+            display: flex;
+            gap: 24px;
+            margin-left: 40px;
+        }
+        
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size:15.5px;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover {
+            color: var(--pink);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        
+        h1 {
+            font-family: var(--serif);
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--navy-d);
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: var(--gray-text);
+            margin-bottom: 32px;
+        }
+        
+        /* Notice Banner */
+        .notice-banner {
+            background-color: var(--cream);
+            border: 1px solid #E0C6B0;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        
+        .notice-banner p {
+            font-size: 15px;
+            color: var(--navy);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* Property Cards Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .property-card {
+            background-color: var(--gray-light);
+            border: 2px solid var(--gray-disabled);
+            border-radius: 8px;
+            overflow: hidden;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--gray-light) 0%, #E8E8E8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-disabled);
+            font-size:15.5px;
+            font-weight: 500;
+        }
+        
+        .property-details {
+            padding: 20px;
+        }
+        
+        .property-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+        
+        .property-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size:14.5px;
+            color: var(--gray-text);
+            margin-bottom: 16px;
+        }
+        
+        .property-specs span {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .property-cta {
+            display: block;
+            text-align: center;
+            background-color: var(--gray-disabled);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size:14.5px;
+            font-weight: 600;
+            cursor: not-allowed;
+        }
+        
+        /* CTA Section: LINE Update */
+        .cta-line-section {
+            background: linear-gradient(135deg, var(--navy) 0%, #142850 100%);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+        
+        .cta-line-section h2 {
+            font-family: var(--serif);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .cta-line-section p {
+            font-size: 15px;
+            margin-bottom: 24px;
+            opacity: 0.95;
+        }
+        
+        .cta-line-button {
+            display: inline-block;
+            background-color: #00B900;
+            color: #ffffff;
+            padding: 14px 36px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-line-button:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        /* Buyer Page Link Section */
+        .buyer-section {
+            background-color: var(--gray-light);
+            border-radius: 8px;
+            padding: 40px 32px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .buyer-section h2 {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-d);
+            margin-bottom: 12px;
+        }
+        
+        .buyer-section p {
+            font-size: 15px;
+            color: var(--gray-text);
+            margin-bottom: 24px;
+        }
+        
+        .buyer-button {
+            display: inline-block;
+            background-color: var(--pink);
+            color: #ffffff;
+            padding: 12px 32px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size:15.5px;
+            transition: all 0.3s;
+        }
+        
+        .buyer-button:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Float Button */
+        .float-btn-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 999;
+        }
+        
+        body.scroll-down .float-btn-container {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size:13.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .float-btn-line {
+            background-color: #00B900;
+        }
+        
+        .float-btn-line:hover {
+            background-color: #009500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 185, 0, 0.3);
+        }
+        
+        .float-btn-inquiry {
+            background-color: var(--pink);
+        }
+        
+        .float-btn-inquiry:hover {
+            background-color: #c93366;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 64, 128, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--navy);
+            color: #ffffff;
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border-gray);
+            margin-top: 60px;
+        }
+        
+        footer p {
+            font-size:13.5px;
+            margin-bottom: 8px;
+        }
+        
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        
+        footer a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Data Attributes */
+        [data-section] {
+            /* For analytics tracking */
+        }
+        
+        [data-track] {
+            /* For analytics tracking */
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 800px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+                padding: 12px 16px;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .header-contact {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            main {
+                padding: 24px 16px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size:15.5px;
+            }
+            
+            .notice-banner {
+                padding: 16px 12px;
+            }
+            
+            .notice-banner p {
+                font-size:15.5px;
+            }
+            
+            .properties-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .cta-line-section {
+                padding: 24px 16px;
+            }
+            
+            .cta-line-section h2 {
+                font-size: 18px;
+            }
+            
+            .cta-line-section p {
+                font-size:14.5px;
+            }
+            
+            .buyer-section {
+                padding: 24px 16px;
+            }
+            
+            .float-btn-container {
+                bottom: 16px;
+                right: 16px;
+            }
+            
+            .float-btn {
+                width: 45px;
+                height: 45px;
+                font-size:13px;
+            }
+        }
+    
+/* Breadcrumb (added 2026-12-05) */
+.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size:13.5px; color: var(--muted, #717171); }
+.breadcrumb-inner { max-width: 1080px; margin: 0 auto; }
+.breadcrumb a { color: inherit; text-decoration: underline; }
+
+.photo-band{max-width:1080px;margin:0 auto;padding:30px 5% 4px}
+.photo-band img{width:100%;height:320px;object-fit:cover;border-radius:14px;display:block}
+.photo-cap{font-size:13px;color:#666;margin:6px 2px 0;text-align:right}
+@media(max-width:800px){.photo-band img{height:210px}}
+
+.logo,.hlogo{display:inline-flex;align-items:center;gap:10px}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
+.logo-mark{width:36px;height:36px;border-radius:8px;display:block;flex:none}
+</style>
+    
+    <!-- JSON-LD: BreadcrumbList -->
+    
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1JHXRYR3V4');
+</script>
+<!-- Meta Pixel（__META_PIXEL_ID__ を実IDに差し替えるまで無効：数字IDのときだけ読み込む） -->
+<script>
+  window.__META_PIXEL_ID__ = '1350679777120300';
+  if (/^\d{10,}$/.test(window.__META_PIXEL_ID__)) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', window.__META_PIXEL_ID__);
+    fbq('track', 'PageView');
+  }
+</script>
+<link rel="stylesheet" href="/assets/mobile.css">
+<link rel="stylesheet" href="/assets/impact.css?v=20261211c">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
+<script src="/assets/megamenu.js?v=20261211b" defer></script>
+<script src="/assets/track.js?v=20261211c" defer></script>
+<link rel="stylesheet" href="/assets/diag.css?v=20261211c">
+<script src="/assets/diag.js?v=20261211d" defer></script>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/sell-house-exterior-1080.webp 1080w, /assets/img/sell-house-exterior.webp 1400w" imagesizes="100vw" fetchpriority="high">
+
+<title>住所変更登記の義務化とは？期限2年・過料とスマート変更登記｜AGEnt-YeLL エージェントエール</title>
+<meta name="description" content="2026年4月1日から、土地・建物の所有者は住所や氏名が変わったら2年以内に変更登記をすることが義務になりました。施行前の変更は2028年3月31日までが期限です。正当な理由なく怠ると5万円以下の過料の対象になる場合があります。無料で使えるスマート変更登記の仕組みと注意点も、法務省の情報をもとに分かりやすく解説します。">
+<link rel="canonical" href="https://agentyell.jp/blog/jusho-henko-touki-gimuka/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://agentyell.jp/blog/jusho-henko-touki-gimuka/">
+<meta property="og:title" content="住所変更登記の義務化とは？期限2年・過料とスマート変更登記｜AGEnt-YeLL エージェントエール">
+<meta property="og:description" content="2026年4月1日から、土地・建物の所有者は住所や氏名が変わったら2年以内に変更登記をすることが義務になりました。施行前の変更は2028年3月31日までが期限です。正当な理由なく怠ると5万円以下の過料の対象になる場合があります。無料で使えるスマート変更登記の仕組みと注意点も、法務省の情報をもとに分かりやすく解説します。">
+<meta property="og:image" content="https://agentyell.jp/assets/og.png">
+<meta property="og:site_name" content="AGEnt-YeLL エージェントエール">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="住所変更登記の義務化とは？期限2年・過料とスマート変更登記｜AGEnt-YeLL エージェントエール">
+<meta name="twitter:description" content="2026年4月1日から、土地・建物の所有者は住所や氏名が変わったら2年以内に変更登記をすることが義務になりました。施行前の変更は2028年3月31日までが期限です。正当な理由なく怠ると5万円以下の過料の対象になる場合があります。無料で使えるスマート変更登記の仕組みと注意点も、法務省の情報をもとに分かりやすく解説します。">
+<meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
+<link rel="stylesheet" href="/assets/cms.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGEnt-YeLL","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"コラム","item":"https://agentyell.jp/blog/"},{"@type":"ListItem","position":3,"name":"空き家・相続","item":"https://agentyell.jp/blog/c/akiya/"},{"@type":"ListItem","position":4,"name":"住所変更登記の義務化とは？期限2年・過料とスマート変更登記","item":"https://agentyell.jp/blog/jusho-henko-touki-gimuka/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"住所変更登記の義務化とは？期限2年・過料とスマート変更登記","description":"2026年4月1日から、土地・建物の所有者は住所や氏名が変わったら2年以内に変更登記をすることが義務になりました。施行前の変更は2028年3月31日までが期限です。正当な理由なく怠ると5万円以下の過料の対象になる場合があります。無料で使えるスマート変更登記の仕組みと注意点も、法務省の情報をもとに分かりやすく解説します。","datePublished":"2026-12-12","dateModified":"2026-12-12","mainEntityOfPage":"https://agentyell.jp/blog/jusho-henko-touki-gimuka/","image":["https://agentyell.jp/assets/og.png"],"articleSection":"空き家・相続","keywords":"住所変更登記,登記義務化,スマート変更登記","author":{"@type":"Person","name":"瀧 幸治","jobTitle":"宅地建物取引士","url":"https://agentyell.jp/staff/koji/","worksFor":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"合同会社エージェントエール","url":"https://agentyell.jp/","identifier":"兵庫県知事（1）第300618号"}},"publisher":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","logo":{"@type":"ImageObject","url":"https://agentyell.jp/assets/img/logo.png"}}}</script>
+</head>
+<body>
+<header>
+        <a href="/" class="logo"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" class="logo-img" width="1000" height="287"></picture></a>
+        <nav>
+            <a href="/">トップ</a>
+            <a href="/area/">対応エリア</a>
+            <a href="/buyer/">買いたい方</a>
+            <a href="/blog/">コラム</a>
+            <a href="/about/">会社概要</a>
+        </nav>
+    <nav class="mm-nav" aria-label="サイトメニュー">
+      <div class="mm-group" data-mm="sell">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">売る・相談する<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/form/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></span><span class="mm-tx"><span class="mm-ti">AI査定</span><span class="mm-de">実取引データから概算価格を無料で算出</span></span></a>
+          <a class="mm-item" href="/akiya/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span><span class="mm-tx"><span class="mm-ti">空き家・相続の売却</span><span class="mm-de">売りにくい空き家・相続物件こそご相談を</span></span></a>
+          <a class="mm-item" href="/tools/tax-check/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.8h12V21l-2-1.4-2 1.4-2-1.4L10 21l-2-1.4L6 21z"/><path d="M9.2 8h5.6M9.2 12h5.6"/></svg></span><span class="mm-tx"><span class="mm-ti">固定資産税チェッカー</span><span class="mm-de">空き家の税負担リスクをかんたん診断</span></span></a>
+          <a class="mm-item" href="/voice/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5h16V16H9.5L4 19.8z"/><path d="M7.8 8.8h8.4M7.8 12h5"/></svg></span><span class="mm-tx"><span class="mm-ti">お客様の声</span><span class="mm-de">ご感想の投稿を受け付けています</span></span></a>
+          <a class="mm-item" href="/results/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.3 14.6l2 2 3.6-3.8"/></svg></span><span class="mm-tx"><span class="mm-ti">成約実績</span><span class="mm-de">これまでに成約した物件の一覧です</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="market">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">相場を知る<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel mm-panel-wide">
+          <a class="mm-item" href="/area/#ranking"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6 20.5v-5.5M11 20.5V7M16 20.5v-8.5"/></svg></span><span class="mm-tx"><span class="mm-ti">坪単価ランキング</span><span class="mm-de">10エリア・地区別の最新相場ランキング</span></span></a>
+          <div class="mm-sec">エリア別の相場を見る</div>
+          <div class="mm-cities"><a href="/area/kawanishi/">川西市</a><a href="/area/inagawa/">猪名川町</a><a href="/area/takarazuka/">宝塚市</a><a href="/area/itami/">伊丹市</a><a href="/area/amagasaki/">尼崎市</a><a href="/area/kobe/">神戸市</a><a href="/area/osaka/">大阪市</a><a href="/area/nishinomiya/">西宮市</a><a href="/area/neyagawa/">寝屋川市</a><a href="/area/kyoto/">京都市</a></div>
+          <a class="mm-more" href="/area/">対応エリア一覧を見る →</a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="buy">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">買う<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/buyer/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="M15.8 15.8L21 21"/></svg></span><span class="mm-tx"><span class="mm-ti">買いたい方へ</span><span class="mm-de">物件探しの支援と購入のご相談</span></span></a>
+          <a class="mm-item" href="/sell/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-8a1 1 0 0 1 1-1h8L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.5"/></svg></span><span class="mm-tx"><span class="mm-ti">売物件一覧</span><span class="mm-de">現在販売中・買取中の物件一覧</span></span></a>
+        </div>
+      </div>
+      <div class="mm-group" data-mm="know">
+        <button type="button" class="mm-top" aria-expanded="false" aria-haspopup="true">知る・会社<svg class="mm-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm-panel">
+          <a class="mm-item" href="/blog/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5c1.5-.7 3.8-.7 6 1 2.2-1.7 4.5-1.7 6-1v13.7c-1.5-.7-3.8-.7-6 1-2.2-1.7-4.5-1.7-6-1z"/><path d="M12 4.5v13.7"/></svg></span><span class="mm-tx"><span class="mm-ti">コラム</span><span class="mm-de">売却・相続・空き家の基礎知識を解説</span></span></a>
+          <a class="mm-item" href="/about/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2"/><path d="M10.5 21v-3.5h3V21"/></svg></span><span class="mm-tx"><span class="mm-ti">会社概要</span><span class="mm-de">会社情報・所在地・代表者について</span></span></a>
+          <a class="mm-item" href="/for-agent/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6.2A2.2 2.2 0 0 1 11.2 4h1.6A2.2 2.2 0 0 1 15 6.2V8"/><path d="M3 13h18"/></svg></span><span class="mm-tx"><span class="mm-ti">業者の方へ</span><span class="mm-de">不動産会社・士業の方との連携窓口</span></span></a>
+        </div>
+      </div>
+    </nav>
+        <div class="header-contact">
+      <a href="tel:09081616489" class="hdr-sales" data-track="header-sales"><span>営業電話はコチラ</span><b>090-8161-6489</b></a>
+            <a href="tel:0727028043" class="header-tel">072-702-8043</a>
+        </div>
+    </header>
+<main>
+<article class="cms-article">
+  <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/blog/">コラム</a> ＞ <a href="/blog/c/akiya/">空き家・相続</a> ＞ 住所変更登記の義務化とは？期限2年・過料とスマート変更登記</p>
+  <div class="cms-post-meta"><span class="cms-cat">空き家・相続</span>
+    <time datetime="2026-12-12">2026年12月12日</time>
+    
+    <span>執筆：瀧 幸治</span></div>
+  <h1>住所変更登記の義務化とは？期限2年・過料とスマート変更登記</h1>
+  
+  <nav class="cms-toc" aria-label="目次"><p class="cms-toc-title">目次</p><ol><li><a href="#sec-1">住所等変更登記の義務化とは</a></li><li><a href="#sec-2">期限はいつまで？施行前の変更も対象です</a></li><li><a href="#sec-3">怠るとどうなる？5万円以下の過料の対象に</a></li><li><a href="#sec-4">無料で使える「スマート変更登記」とは</a></li><li><a href="#sec-5">自分で変更登記を申請する場合</a></li><li><a href="#sec-6">売却を考えている方は、登記の住所も早めに確認を</a></li><li><a href="#sec-7">よくある質問</a></li><li><a href="#sec-8">まとめ</a></li></ol></nav>
+  <p><strong>結論から言うと、2026年（令和8年）4月1日から、土地・建物の所有者は、住所や氏名が変わったら、その変更日から2年以内に登記簿の記載を変更する登記（住所等変更登記）を申請することが法律上の義務になりました。</strong>これは予定ではなく、既に始まっている制度です。</p>
+<p>しかも、2026年4月1日より前に引っ越したり氏名が変わったりして、まだ変更登記をしていない場合も対象です。その場合は、2028年（令和10年）3月31日までに変更登記をする必要があります。</p>
+<p>「家を買った後に引っ越したけれど、登記の住所は昔のまま」「結婚して名字が変わったのに、登記は旧姓のまま」という方は、まず自分の登記が今の住所・氏名と合っているか確認してみてください。この記事では、法務省の公表情報をもとに、義務の内容・期限・過料・無料で使える「スマート変更登記」を整理します。</p>
+
+<h2 id="sec-1">住所等変更登記の義務化とは</h2>
+<p>住所等変更登記とは、不動産登記簿に記載されている所有者の住所や氏名を、現在の住所・氏名に直す登記のことです。例えば、転勤や引っ越しで住所が変わった場合や、結婚などで氏名が変わった場合に行います。法人の場合は、本店の移転による住所の変更や、社名の変更が対象です。</p>
+<p>これまでは任意だったこの登記が、令和3年の法律改正により義務化されました。根拠は不動産登記法第76条の5で、所有権の登記名義人（登記簿上の所有者）は、氏名・名称または住所に変更があったときは、その変更日から2年以内に変更登記の申請をしなければならないとされています。</p>
+<h3>なぜ義務化されたのか</h3>
+<p>背景にあるのは「所有者不明土地」の問題です。相続登記や住所等変更登記がされないと、登記簿を見ても所有者が分からない、あるいは所有者は分かっても連絡がつかない土地が増えます。法務省は、こうした土地では所有者の探索に多大な時間と費用がかかり、公共事業や民間取引、土地の利活用の妨げになったり、管理されずに放置されたりする問題が生じていると説明しています。</p>
+
+<h2 id="sec-2">期限はいつまで？施行前の変更も対象です</h2>
+<ul>
+<li><strong>2026年4月1日以降に住所・氏名が変わった場合:</strong>変更日から2年以内に変更登記が必要です。</li>
+<li><strong>2026年4月1日より前に住所・氏名が変わり、まだ変更登記をしていない場合:</strong>2028年3月31日までに変更登記が必要です。</li>
+</ul>
+<p>つまり、「義務化が始まる前に引っ越したから関係ない」とはなりません。施行日より前の変更についても義務化の対象となることが、改正法の附則（民法等の一部を改正する法律（令和3年法律第24号）附則第5条第7項）で定められています。ただし、期限は施行日から2年後の2028年3月31日までとされています。</p>
+<p>何年も前に引っ越して登記の住所を直していない方は、2028年3月31日が期限になる点を押さえておきましょう。</p>
+
+<h2 id="sec-3">怠るとどうなる？5万円以下の過料の対象に</h2>
+<p>正当な理由がないのに変更登記を怠った場合、5万円以下の過料の適用対象となります（不動産登記法第164条第2項）。過料の金額は、通知を受けた裁判所が5万円以下の範囲内で決定します。</p>
+<p>ただし、期限を過ぎたら直ちに過料が科されるわけではありません。法務省の説明では、登記官が義務違反を把握しても、直ちに裁判所へ通知することはなく、まず相当の期間を定めて義務の履行を催告し、それでも正当な理由なく申請・申出がされないときに限って、裁判所へ通知することとされています。</p>
+<h3>「正当な理由」と認められる場合の例</h3>
+<p>法務省は、次のような事情がある場合には、一般に「正当な理由」があると認めることとしています。該当しない場合でも、個別の事情に応じて判断されます。</p>
+<ul>
+<li>検索用情報の申出（後述のスマート変更登記の事前手続）などがされているが、法務局の職権による変更登記の手続がまだされていない場合</li>
+<li>行政区画の変更などにより住所に変更があった場合</li>
+<li>義務を負う者自身に重病などの事情がある場合</li>
+<li>DV被害者等であり、生命・身体に危害が及ぶおそれがあって避難を余儀なくされている場合</li>
+<li>経済的に困窮していて、登記に要する費用を負担する能力がない場合</li>
+</ul>
+
+<h2 id="sec-4">無料で使える「スマート変更登記」とは</h2>
+<p>義務化にあわせて、負担を減らすための仕組みとして「スマート変更登記」が設けられました。あらかじめ簡単な申出をしておけば、その後は法務局が住所等の変更を確認し、職権で変更登記をしてくれるサービスです。法務省は、この手続を「かんたん・無料」の手続と案内しています。</p>
+<h3>個人の場合:「検索用情報の申出」が必要です</h3>
+<p>個人の所有者がスマート変更登記を利用するには、「検索用情報の申出」が必須です。申出をしていない場合は、スマート変更登記は利用できません。申出の後は、法務局が2年に1回程度、住民基本台帳ネットワークシステム（住基ネット）に照会して住所・氏名の変更の有無を確認します。</p>
+<p>変更が確認された方には、法務局から「意思確認通知」が送られます。スマート変更登記を希望する場合は、その通知から1か月以内に希望する旨を回答する必要があります。回答後、法務局で審査し、問題がなければ職権で変更登記が行われます。</p>
+<ul>
+<li>個人のスマート変更登記で実際に変更登記がされるのは、2026年12月中旬以降とされています。</li>
+<li>令和8年度（2026年度）の対象となるのは、2026年3月31日までに法務局で検索用情報の登録が完了した方です。2026年4月1日以降に登録が完了した方は、令和9年度以降の対象となります。</li>
+<li>海外に居住している方は、住基ネットで変更を確認できないため、スマート変更登記の対象になりません。その場合は、ご自身で変更登記を申請する必要があります。</li>
+<li>スマート変更登記は法務省側のスケジュールに沿って実施されるため、売却などの都合に合わせて個別に急いでもらうことはできません。お急ぎの場合は、ご自身で住所等変更登記を申請する必要があります。</li>
+</ul>
+<h3>法人の場合:会社法人等番号の登記が必要です</h3>
+<p>法人の所有者の場合は、不動産の所有権の登記事項として会社法人等番号の登記がされていれば、スマート変更登記が利用できます。法人のスマート変更登記は2026年5月15日から実施されており、個人の場合と異なり、事前の意思確認や完了連絡はありません。</p>
+
+<h2 id="sec-5">自分で変更登記を申請する場合</h2>
+<p>スマート変更登記を利用しない場合は、ご自身で住所等変更登記を申請します。法務局の案内では、通常の住所変更登記の登録免許税は、不動産1物件につき1,000円です。土地と建物は別々の物件として数えるため、例えば土地1物件と建物1物件であれば合計2,000円となります。</p>
+<p>申請の方法や必要書類は、変更の内容や引っ越しの経緯などによって異なります。法務省は、相談先として、お近くの法務局（予約制の手続案内）や、登記の専門家である司法書士・司法書士会等を案内しています。なお、登記申請手続の代理や、法務局に提出する書類の作成を業務として行うことができるのは、司法書士と弁護士に限られています。</p>
+
+<h2 id="sec-6">売却を考えている方は、登記の住所も早めに確認を</h2>
+<p>将来、土地や家を売却しようと考えている方は、登記簿上の住所・氏名が現在のものと合っているかを早めに確認しておくと安心です。住所がずれたままになっていると、売却の手続の段階で変更登記が必要になり、書類の準備に時間がかかることがあります。</p>
+<p>「自分の登記がどうなっているか分からない」「売却も含めて相談したい」という場合は、まずはお気軽にご相談ください。相談だけでも大歓迎です。登記の手続そのものについては、必要に応じて司法書士などの専門家をご紹介できます。当社では登記申請の代行や書類作成は行いません。</p>
+
+<h2 id="sec-7">よくある質問</h2>
+<h3>Q. 義務化はいつから始まったのですか？</h3>
+<p>A. 2026年（令和8年）4月1日から始まっています。予定ではなく、既に施行されている制度です。</p>
+<h3>Q. 何年も前に引っ越して、登記の住所を直していません。対象になりますか？</h3>
+<p>A. 対象になります。2026年4月1日より前の変更で、まだ変更登記をしていないものは、2028年（令和10年）3月31日までに変更登記をする必要があります。</p>
+<h3>Q. 期限を過ぎたら、すぐに過料が科されますか？</h3>
+<p>A. 直ちに科されるわけではありません。法務省の説明では、まず登記官から義務の履行を催告され、それでも正当な理由なく申請・申出がされないときに限って裁判所へ通知され、裁判所が5万円以下の範囲内で過料を決定します。</p>
+<h3>Q. スマート変更登記を申し出ておけば、自分で申請しなくてよいですか？</h3>
+<p>A. 個人の場合は検索用情報の申出をしておけば、法務局が住基ネットで変更を確認し、意思確認通知への回答を経て、職権で変更登記を行います。ただし、実施は法務省側のスケジュールに沿うため、売却などで急ぐ場合はご自身で申請する必要があります。海外居住の方は対象外です。</p>
+<h3>Q. 意思確認通知が届いたら、どうすればよいですか？</h3>
+<p>A. スマート変更登記を希望する場合は、通知から1か月以内に希望する旨を回答してください。回答期限を過ぎると、その回のスマート変更登記の対象とはならず、ご自身で変更登記を申請する必要があります。</p>
+<h3>Q. 登記の手続は不動産会社に頼めますか？</h3>
+<p>A. 登記申請手続の代理や法務局提出書類の作成を業務として行えるのは、司法書士と弁護士に限られています。売却のご相談は当社で承りますが、登記の手続については、必要に応じて司法書士などの専門家をご紹介できます。当社では登記申請の代行や書類作成は行いません。</p>
+
+<h2 id="sec-8">まとめ</h2>
+<ul>
+<li>住所・氏名の変更登記は、2026年4月1日から義務化されています。</li>
+<li>期限は変更日から2年以内。施行前の変更は2028年3月31日までです。</li>
+<li>正当な理由なく怠ると、催告を経て5万円以下の過料の対象になる場合があります。</li>
+<li>検索用情報の申出をしておけば、法務局が職権で登記するスマート変更登記（無料）が利用できます。</li>
+</ul>
+<p>登記の住所が古いままになっていないか、この機会に一度確認してみてはいかがでしょうか。売却や相続も含めて不動産のことでお困りのことがあれば、LINE・AI査定・お電話からお気軽にご相談ください。相談だけでも大歓迎です。</p>
+<p>出典：法務省「<a href="https://www.moj.go.jp/MINJI/minji05_00693.html" rel="noopener">住所等変更登記の義務化について</a>」、同「<a href="https://www.moj.go.jp/MINJI/minji05_00688.html" rel="noopener">スマート変更登記について</a>」。過料は罰金ではなく、正当な理由なく怠った場合に、催告を経て5万円以下の過料の対象になる可能性があります。</p>
+<p>相談だけでも大歓迎です。<a href="https://lin.ee/lTGIkc2" rel="noopener">LINEで相談</a>、<a href="/form/" rel="noopener">AI査定（無料）</a>、お電話（<a href="tel:0727028043" rel="noopener">072-702-8043</a>）のいずれからでもお気軽にご連絡ください。</p>
+  <div class="cms-tags"><span>#住所変更登記</span><span>#登記義務化</span><span>#スマート変更登記</span></div>
+  
+  <div class="cms-cta">
+    <p style="margin-bottom:8px;font-weight:700">不動産のご相談は、お気軽に</p>
+    <a href="/form/">無料でAI査定</a>
+    <a class="alt" href="tel:0727028043">072-702-8043</a>
+  </div>
+  
+  <h2 class="cms-h2">対応エリアの成約実績</h2>
+<div class="cms-grid"><article class="cms-card rs-card">
+  
+  <div class="cms-card-body">
+    <div class="rs-badges"><span class="cms-badge sold">成約済</span><span class="rs-badge">土地</span><span class="rs-badge">2026年9月成約</span></div>
+    
+    <h3>川西市 西多田二丁目の土地</h3>
+    
+    <div class="rs-price"><span class="rs-price-label">成約価格</span><span class="rs-price-num">1,900</span><span class="rs-price-unit">万円</span></div>
+    <ul class="cms-specs"><li><b>所在地</b>川西市 西多田二丁目</li><li><b>土地面積</b>256.85㎡</li><li><b>最寄駅</b>多田（直線約830m）</li></ul>
+    <div class="rs-point"><b>ポイント</b>変形・縄縮み</div>
+    
+  </div>
+</article>
+<article class="cms-card rs-card">
+  
+  <div class="cms-card-body">
+    <div class="rs-badges"><span class="cms-badge sold">成約済</span><span class="rs-badge">戸建</span><span class="rs-badge">2025年5月成約</span></div>
+    <div class="rs-tags"><span class="rs-tag">リフォームあり</span><span class="rs-tag">私道負担</span></div>
+    <h3>門真市 宮野町の戸建</h3>
+    
+    <div class="rs-price"><span class="rs-price-label">成約価格</span><span class="rs-price-num">388</span><span class="rs-price-unit">万円</span></div>
+    <ul class="cms-specs"><li><b>所在地</b>門真市 宮野町</li><li><b>土地面積</b>22.07㎡</li><li><b>建物面積</b>34.04㎡</li><li><b>建築年</b>1983年</li><li><b>構造</b>木造</li><li><b>最寄駅</b>萱島（直線約470m）</li><li><b>私道負担</b>2.55㎡</li></ul>
+    <div class="rs-point"><b>ポイント</b>土地面積 24.62 ㎡（内、私道負担部分 2.55 ㎡）・リフォームあり</div>
+    
+  </div>
+</article></div>
+<p class="cms-note"><a href="/results/">成約実績一覧を見る →</a>　<a href="/area/">対応エリアの一覧を見る →</a></p>
+  <nav aria-label="エリア別の相場・売却情報">
+  <h2 class="cms-h2">お住まいのエリアの相場・売却情報</h2>
+  <p class="cms-note" style="margin-bottom:0">売却や空き家の処分を考えるときは、物件のある市・町の相場感もあわせてご確認ください。そのエリアの相場の目安や、売却の進め方をエリアごとにまとめています。</p>
+  <div class="cms-chips"><a class="cms-chip" href="/area/kawanishi/" data-track="post-to-area">川西市の不動産売却・空き家査定と相場</a><a class="cms-chip" href="/area/itami/" data-track="post-to-area">伊丹市の不動産売却・空き家査定と相場</a><a class="cms-chip" href="/area/takarazuka/" data-track="post-to-area">宝塚市の不動産売却・空き家査定と相場</a><a class="cms-chip" href="/area/inagawa/" data-track="post-to-area">猪名川町の不動産売却・空き家査定と相場</a><a class="cms-chip" href="/data/kawanishi/" data-track="post-to-area-data">川西市の地区別 坪単価・相場データ</a><a class="cms-chip" href="/area/" data-track="post-to-area-index">対応エリアの一覧</a></div>
+</nav>
+  <aside class="cms-author">
+  <p class="cms-author-label">監修</p>
+  <p class="cms-author-name">瀧 幸治<span>（代表・宅地建物取引士）</span></p>
+  <p class="cms-author-org">合同会社エージェントエール<br>宅地建物取引業者 兵庫県知事（1）第300618号</p>
+  <p class="cms-author-link"><a href="/staff/koji/">代表プロフィールを見る →</a></p>
+</aside>
+  <section class="cms-comments" id="comments">
+  <h2 class="cms-h2">コメント</h2>
+  <p class="cms-comments-none">まだコメントはありません。最初のコメントをお待ちしています。</p>
+  <form class="cms-comment-form" id="cmtForm" novalidate>
+    <p class="cms-comment-note">感想や質問をどうぞ。コメントは確認後に表示されます。個人情報（住所・電話番号など）は書かないでください。</p>
+    <label>お名前（任意）<input type="text" id="cmtName" maxlength="20" placeholder="ニックネーム可"></label>
+    <label>コメント<textarea id="cmtText" rows="4" maxlength="1000" required placeholder="この記事についての感想・質問"></textarea></label>
+    <input type="text" id="cmtWebsite" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="cms-comment-btn">コメントを送る</button>
+    <p class="cms-comment-done" id="cmtDone" hidden>ありがとうございます。コメントを受け付けました。確認後にこのページへ表示されます。</p>
+    <p class="cms-comment-err" id="cmtErr" hidden>送信できませんでした。少し時間をおいてもう一度お試しください。</p>
+  </form>
+  <script>
+  (function(){var t0=Date.now();var f=document.getElementById('cmtForm');if(!f)return;
+  f.addEventListener('submit',function(ev){ev.preventDefault();
+    var name=document.getElementById('cmtName').value.trim();
+    var text=document.getElementById('cmtText').value.trim();
+    var web=document.getElementById('cmtWebsite').value;
+    var err=document.getElementById('cmtErr');
+    if(!text){err.hidden=false;return;}
+    fetch('https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'comment',post:'jusho-henko-touki-gimuka',name:name,text:text,website:web,elapsed:Date.now()-t0})})
+    .then(function(){f.querySelectorAll('input,textarea,button').forEach(function(el){el.disabled=true;});document.getElementById('cmtDone').hidden=false;err.hidden=true;})
+    .catch(function(){err.hidden=false;});
+  });})();
+  </script>
+</section>
+  <h2 class="cms-h2">あわせて読みたい</h2><div class="cms-grid"><article class="cms-card">
+  <a class="cms-card-img" href="/blog/souzoku-tochi-kokko-kizoku/"><div class="cms-card-noimg">AGEnt-YeLL</div></a>
+  <div class="cms-card-body">
+    <div class="cms-post-meta"><span class="cms-cat">空き家・相続</span><time datetime="2026-12-12">2026年12月12日</time></div>
+    <h3><a href="/blog/souzoku-tochi-kokko-kizoku/">相続した土地を国に引き取ってもらえる？相続土地国庫帰属制度の条件・費用・手続き</a></h3>
+    <p class="cms-note" style="margin:0">相続した土地の管理に困っている方へ。2023年4月27日に始まった相続土地国庫帰属制度について、申請できる人、国が引き取れない土地の条件、審査手数料1筆14,0</p>
+    <a class="cms-btn" href="/blog/souzoku-tochi-kokko-kizoku/">続きを読む</a>
+  </div>
+</article>
+<article class="cms-card">
+  <a class="cms-card-img" href="/blog/zeikin-6bai/"><div class="cms-card-noimg">AGEnt-YeLL</div></a>
+  <div class="cms-card-body">
+    <div class="cms-post-meta"><span class="cms-cat">空き家・相続 / 空き家の管理</span><time datetime="2026-12-05">2026年12月5日</time></div>
+    <1><a href="/blog/zeikin-6bai/">空き家の固定資産税が6倍になるのはいつから？｜仕組みと回避策を解説</a></1>
+    <p class="cms-note" style="margin:0">「空き家は固定資産税が6倍になる」という話を聞いて不安になった方へ。結論から言うと、空き家になった瞬間に上がるわけではありません。上がる条件と時期、上がる前にできる対策を整理します。</p>
+    <a class="cms-btn" href="/blog/zeikin-6bai/">続きを読む</a>
+  </div>
+</article>
+<article class="cms-card">
+  <a class="cms-card-img" href="/blog/kaitori-chukai-2/"><img src="https://agentyell.jp/assets/img/blog-kaitori-vs-chukai-02-eyecatch.webp" alt="空き家売却は入口が9割！北摂・京阪・東大阪の実績と失敗しない相談先【後編】" loading="lazy" referrerpolicy="no-referrer"></a>
+  <div class="cms-card-body">
+    <div class="cms-post-meta"><span class="cms-cat">空き家・相続 / 活用と処分</span><time datetime="2026-12-05">2026年12月5日</time></div>
+    <2><a href="/blog/kaitori-chukai-2/">空き家売却は入口が9割！北摂・京阪・東大阪の実績と失敗しない相談先【後編】</a></2>
+    <p class="cms-note" style="margin:0">空き家売却は出口より「入口の整え方」が9割。解体判断や市役所相談の限界、囲い込みゼロの売却法を解説。川西市・北摂・京阪・東大阪の12地域実績とFAQも公開。</p>
+    <a class="cms-btn" href="/blog/kaitori-chukai-2/">続きを読む</a>
+  </div>
+</article>
+<article class="cms-card">
+  <a class="cms-card-img" href="/blog/kaitori-chukai-1/"><img src="https://agentyell.jp/assets/img/blog-kaitori-vs-chukai-01-eyecatch.webp" alt="空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】" loading="lazy" referrerpolicy="no-referrer"></a>
+  <div class="cms-card-body">
+    <div class="cms-post-meta"><span class="cms-cat">空き家・相続 / 活用と処分</span><time datetime="2026-12-04">2026年12月4日</time></div>
+    <3><a href="/blog/kaitori-chukai-1/">空き家売却は買取vs仲介どっちが得？放置リスクと3000万円控除の罠【前編】</a></3>
+    <p class="cms-note" style="margin:0">空き家売却は買取と仲介どちらが得？ブランド品売却の例えで仕組みを徹底比較。2027年期限の相続登記義務化や3000万円特別控除の注意点も分かりやすく解説します。</p>
+    <a class="cms-btn" href="/blog/kaitori-chukai-1/">続きを読む</a>
+  </div>
+</article></div>
+</article>
+</main>
+<!-- Float Button Container -->
+    <div class="float-btn-container">
+        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="float-btn float-btn-line" data-track="float-line" title="LINEで相談">LINE<br>相談</a>
+        <a href="/form/" class="float-btn float-btn-inquiry" data-track="float-inquiry" title="無料査定">無料<br>査定</a>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="ft">
+  <div class="ft-in">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <p class="ft-logo"><span><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55"></picture></span></p>
+        <p class="ft-name">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
+        <p>〒666-0017 兵庫県川西市火打1丁目20-10-1105</p>
+        <p>TEL: <a href="tel:0727028043">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
+        <p class="ft-sales">営業・業者の方のご連絡はコチラ: <a href="tel:09081616489">090-8161-6489</a></p>
+      </div>
+      <nav class="ft-links" aria-label="フッターナビゲーション">
+        <a href="/">トップ</a><a href="/about/">会社概要</a><a href="/akiya/">空き家売却</a><a href="/area/">対応エリア</a><a href="/buyer/">購入をお考えの方</a><a href="/sell/">売物件一覧</a><a href="/voice/">お客様の声</a><a href="/staff/koji/">スタッフ紹介</a><a href="/for-agent/">不動産業者様へ</a><a href="/form/">AI査定</a><a href="/blog/">コラム</a><a href="/results/">成約実績</a><a href="/data/">地区別データ</a>
+      </nav>
+    </div>
+    <p class="ft-sns-label">公式SNS（DM・メッセージでそのまま相談できます）</p>
+    <p class="ft-sns"><a href="https://lin.ee/lTGIkc2" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.85);text-decoration:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:13px;line-height:1" aria-label="公式LINEで相談"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M12 3C6.5 3 2 6.6 2 11c0 4 3.5 7.3 8.2 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.6 8.2-6.1 1.5-1.7 1.9-3.3 1.9-4.8C22 6.6 17.5 3 12 3z"/></svg>LINEで相談</a><a href="https://www.instagram.com/agentyell/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.85);text-decoration:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:13px;line-height:1" aria-label="公式Instagram"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>Instagram</a><a href="https://www.facebook.com/profile.php?id=61597286790767" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.85);text-decoration:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:13px;line-height:1" aria-label="公式Facebook"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.6-.1-1.4-.2-2.2-.2-2.2 0-3.7 1.3-3.7 3.8V11H8v3h2.5v7h3z"/></svg>Facebook</a><a href="https://note.com/agentyell" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.85);text-decoration:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:13px;line-height:1" aria-label="公式note"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M5 3h11l3 3v15H5V3zm2 2v14h10V7.4L14.6 5H7zm2.5 11.5v-7h2l3 4.4v-4.4h2v7h-2l-3-4.4v4.4h-2z"/></svg>note</a><a href="https://www.tiktok.com/@agentyell" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.85);text-decoration:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:13px;line-height:1" aria-label="公式TikTok"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.8v3c-1.6 0-3-.5-4.1-1.3v6.3c0 3.4-2.4 5.7-5.6 5.7A5.4 5.4 0 0 1 5.5 15c0-3.1 2.6-5.5 5.9-5.3v3.1c-1.5-.3-2.8.7-2.8 2.2 0 1.3 1 2.3 2.3 2.3 1.4 0 2.5-1.1 2.5-2.8V3h3.2z"/></svg>TikTok</a><a href="https://www.youtube.com/@agentyell" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;color:rgba(255,255,255,.85);text-decoration:none;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;font-size:13px;line-height:1" aria-label="公式YouTube"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z"/></svg>YouTube</a></p>
+    <div class="ft-legal">
+      <p>宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
+      <p>当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
+      <p class="ft-legal-links"><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a><a href="/sitemap/">サイトマップ</a></p>
+      <p class="ft-copy">&copy; 2026 合同会社エージェントエール. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<nav class="m-cta" aria-label="スマホ用クイック連絡">
+  <a href="tel:0727028043" data-track="bar-tel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener" data-track="bar-line"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>LINEで相談</a>
+  <a href="/form/" class="primary" data-track="bar-form"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h17"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg></span>無料AI査定</a>
+</nav>
+<script>
+        // Float Button: Show/Hide on Scroll
+        window.addEventListener('scroll', () => {
+            const container = document.querySelector('.float-btn-container');
+            if (window.scrollY >= 400) {
+                document.body.classList.add('scroll-down');
+            } else {
+                document.body.classList.remove('scroll-down');
+            }
+        });
+    </script>
+</body>
+</html>

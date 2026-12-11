@@ -19,6 +19,11 @@ const CONSULTS = {
   kyoto: '京町家・長屋・借地権付きなど、権利関係や景観規制の確認が必要な物件の相談が中心です。'
 };
 
+const CITY_NOTES = {
+  // 京都市公式案内(2026-12-12確認): 課税開始は令和12年度予定(令和11年度から1年延期)。売却で回避等の断定は書かない。
+  kyoto: '<p style="font-size:14.5px;line-height:1.9;margin:14px 0"><b>京都市の「非居住住宅利活用促進税」について：</b>いわゆる「空き家税」と呼ばれる京都市独自の税で、課税開始は令和12年度（2030年度、令和12年1月1日の利用状況によるもの）から予定されています。当初の令和11年度予定から、システム開発の影響で1年延期されています。対象になるかどうかや税額は物件の利用状況などによって異なるため、詳しくは<a href="https://www.city.kyoto.lg.jp/gyozai/page/0000296672.html" target="_blank" rel="noopener">京都市の公式案内</a>をご確認のうえ、京都市行財政局税務部税制課へお問い合わせください。</p>'
+};
+
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -112,6 +117,7 @@ function sectionHtml(item, results, reviewsByCase, cases, neighbors) {
     cases.forEach((c) => parts.push(caseCard(c)));
     parts.push('<p class="town-src">出典：国土交通省「不動産取引価格情報」（他社の取引を含みます）</p>');
   }
+  if (CITY_NOTES[item.slug]) parts.push(CITY_NOTES[item.slug]);
   parts.push(nextNavHtml(item, neighbors));
   parts.push('</div>');
   parts.push('</section>');
