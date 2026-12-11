@@ -860,7 +860,9 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
     log.push(`ブログ ${posts.length}件`);
   }
   if (reviews) {
-    wr('voice/index.html', inject(rd('voice/index.html'), 'REVIEWS', reviews.map((r) => reviewHtml(r, dealByCase, dealByResult)).join('\n')));
+    // 承認済み口コミ0件のときは空状態文を出す（voice/index.html の静的表示と同期。裏付けのない声で埋めない）
+    const REVIEWS_EMPTY = '<p class="voice-empty" style="grid-column:1/-1;background:#fff;border:1.5px dashed var(--border);border-radius:12px;padding:28px 22px;text-align:center;font-size:15px;line-height:1.9;color:var(--muted)">現在、掲載の許可をいただいたお客様の声はまだありません。<br>いただいた声は、ご本人に掲載の許可を確認したうえで、こちらに掲載します。</p>';
+    wr('voice/index.html', inject(rd('voice/index.html'), 'REVIEWS', reviews.length ? reviews.map((r) => reviewHtml(r, dealByCase, dealByResult)).join('\n') : REVIEWS_EMPTY));
     log.push(`口コミ ${reviews.length}件`);
   }
   if (props || posts) updateSitemap(props || [], posts || [], cats, areas, !!((resultsApi && resultsApi.length) || seedCount));
