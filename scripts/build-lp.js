@@ -433,14 +433,14 @@ function lpZeikin(D) {
     ? `<p class="lp-stat-line">当社の戸建ての成約実績${withYear.length}件のうち、<b>${old.length}件</b>は1985年以前に建てられた家でした。</p>`
     : '';
   const main = `
-${sec('fv', 'lp-fv lp-hero lp-hero-photo lp-hero-zeikin', `${kicker('空き家の固定資産税が気になる方へ')}
+${sec('fv', 'lp-fv lp-hero lp-hero-photo lp-hero-zeikin', `${kicker('空き家の固定資産税（土地部分）が気になる方へ')}
 <p class="lp-bignum" aria-hidden="true">6<em>倍</em></p>
-<h1 class="lp-h1">固定資産税が<br><em>“6倍”</em>になるのは、<br>どんな家か</h1>
+<h1 class="lp-h1">土地の固定資産税が<br><em>“最大約6倍”</em>になるのは、<br>どんな家か</h1>
 ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: old.length, unit: '件', label: '1985年以前の家の成約' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
-<p class="lp-lead">空き家になった瞬間に6倍になるわけではありません。上がる条件と時期、上がる前にできることを、まず事実として整理します。ご自宅が対象になりそうかは、5つの質問で目安が分かります。</p>
+<p class="lp-lead">空き家になった瞬間に上がるわけではありません。勧告を受けると土地部分が最大約6倍、家全体では数倍（最大約4倍強）になる場合があります。上がる条件と時期、上がる前にできることを、まず事実として整理します。ご自宅が対象になりそうかは、5つの質問で目安が分かります。</p>
 ${lpFig('/assets/img/akiya-overgrown.webp', '草木に覆われた空き家', true)}
 ${ctaBlock('fv', 'まず30秒で、ご自宅のリスクの目安を。', [ctaLink('checker', 'fv', { primary: true }), ctaLink('phone', 'fv', { label: '電話で聞いてみる' })])}
-${next('「6倍」の仕組みを3行で', 'how')}`)}
+${next('土地部分が最大約6倍になる仕組みを3行で', 'how')}`)}
 
 ${sec('how', '', `${kicker('仕組み')}
 <h2 class="lp-h2">税金が上がるのは、<br>「勧告」を受けた翌年度から</h2>
@@ -452,12 +452,12 @@ ${sec('how', '', `${kicker('仕組み')}
   <li><b>命令 → 行政代執行</b></li>
 </ol>
 <div class="lp-facts">
-  <div><p class="lp-facts-h">なぜ「6倍」なのか</p><p>家が建っている土地は「住宅用地の特例」で、固定資産税の課税標準が200㎡以下の部分は6分の1、200㎡を超える部分は3分の1に軽減されています。勧告でこの特例が外れると軽減前に戻るため、200㎡以下の部分では最大6倍（都市計画税は最大3倍）になります。</p></div>
-  <div><p class="lp-facts-h">上がるのは土地の分だけ</p><p>建物の固定資産税は変わりません。納税額の合計がそのまま6倍になるわけではありません。</p></div>
+  <div><p class="lp-facts-h">なぜ「最大約6倍」なのか</p><p>家が建っている土地は「住宅用地の特例」で、固定資産税の課税標準が200㎡以下の部分は6分の1、200㎡を超える部分は3分の1に軽減されています。勧告でこの特例が外れると軽減前に戻るため、200㎡以下の部分では土地部分の固定資産税が最大約6倍（都市計画税は最大約3倍）になります。</p></div>
+  <div><p class="lp-facts-h">上がるのは土地の分だけ</p><p>建物の固定資産税は変わりません。家全体の納税額がそのまま6倍になるわけではなく、数倍（最大約4倍強）になる場合があります。</p></div>
   <div><p class="lp-facts-h">2023年の法改正で対象が広がった</p><p>2023年12月13日施行の改正空家法で「管理不全空家等」が新設され、放置すれば特定空家等になるおそれがある段階でも、勧告を受けると特例が外れるようになりました。</p></div>
   <div><p class="lp-facts-h">解体すれば安くなる、とは限らない</p><p>家を取り壊すと建物分の税はなくなりますが、土地は住宅用地特例の対象外になり、土地の税額は上がります。解体の前に試算が必要です。</p></div>
 </div>
-<p class="lp-note">参考：<a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000138.html" target="_blank" rel="noopener">国土交通省「空家等対策の推進に関する特別措置法」関連情報</a>／詳しい解説はコラム<a href="/blog/zeikin-6bai/">空き家の固定資産税が6倍になるのはいつから？</a>。個別の税額は、市区町村の資産税担当課でご確認ください。</p>
+<p class="lp-note">参考：<a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000138.html" target="_blank" rel="noopener">国土交通省「空家等対策の推進に関する特別措置法」関連情報</a>／詳しい解説はコラム<a href="/blog/zeikin-6bai/">空き家の固定資産税、土地部分は最大約6倍になるのはいつから？</a>。個別の税額は、市区町村の資産税担当課でご確認ください。</p>
 ${next('ご自宅はどうか、チェックしてみる', 'check')}`)}
 
 ${sec('check', 'lp-sec-warm', `${kicker('体験する')}
@@ -493,9 +493,9 @@ ${sec('end', 'lp-sec-navy', `<h2 class="lp-h2">売るといくらかを知って
 ${ctaBlock('end', '', [ctaLink('assess', 'end', { primary: true }), ctaLink('phone', 'end')])}
 <p class="lp-links">あわせて見る：<a href="/tools/tax-check/">空き家リスク簡易チェック</a>／<a href="/akiya/">空き家売却の総合ページ</a>／<a href="/results/">成約実績</a></p>`)}
 `;
-  return page({ lp: 'zeikin', crumb: '固定資産税6倍リスクの相談',
-    title: '固定資産税が6倍になる空き家の条件と、持ち続けるコスト｜AGEnt-YeLL',
-    desc: '空き家の固定資産税が最大6倍になるのは、特定空家等・管理不全空家等として勧告を受けた翌年度から。仕組み・2023年改正のポイント・解体の注意点を整理し、5問のリスクチェックと地区相場、成約実績で判断材料をお渡しします。相談・査定は無料です。',
+  return page({ lp: 'zeikin', crumb: '固定資産税が上がるリスクの相談',
+    title: '空き家の固定資産税、土地部分は最大約6倍になる条件と、持ち続けるコスト｜AGEnt-YeLL',
+    desc: '空き家の固定資産税は、特定空家等・管理不全空家等として勧告を受けた翌年度から、土地部分が最大約6倍、家全体では数倍（最大約4倍強）になる場合があります。仕組み・2023年改正のポイント・解体の注意点を整理し、5問のリスクチェックと地区相場、成約実績で判断材料をお渡しします。相談・査定は無料です。',
     main });
 }
 
@@ -686,7 +686,7 @@ ${sec('after', '', `${kicker('手続きの事実')}
 <dl class="lp-timeline">
   <div><dt>相続登記</dt><dd>2024年4月1日から義務になりました。相続を知った日から3年以内に申請が必要で、それより前に相続した不動産は2027年3月31日までが期限です。正当な理由なく怠ると10万円以下の過料の対象になります。<a href="https://www.moj.go.jp/MINJI/minji05_00599.html" target="_blank" rel="noopener">法務省</a></dd></div>
   <div><dt>兄弟姉妹との共有</dt><dd>共有のまま売るには、共有者全員の合意と手続きへの協力が必要です。人数が多いほど、遠方に住んでいるほど時間がかかります。</dd></div>
-  <div><dt>固定資産税と管理</dt><dd>住む人がいなくても、税金と管理（換気・草刈り・郵便物）は続きます。管理が行き届かないと、税額が上がる場合もあります（<a href="/lp/zeikin/">固定資産税6倍リスク</a>）。</dd></div>
+  <div><dt>固定資産税と管理</dt><dd>住む人がいなくても、税金と管理（換気・草刈り・郵便物）は続きます。管理が行き届かないと、税額が上がる場合もあります（<a href="/lp/zeikin/">固定資産税が上がるリスク</a>）。</dd></div>
   <div><dt>近所との関係</dt><dd>草木の越境や建物の傷みについて、連絡が来る先は所有者です。</dd></div>
 </dl>
 ${next('売るなら知っておきたい「期限」', 'limit')}`)}
@@ -741,7 +741,7 @@ ${next('ご相談はこちらから', 'end')}`)}
 
 ${sec('end', 'lp-sec-navy', `<h2 class="lp-h2">売るかどうかは、<br>価格を知ってから決めてください</h2>
 ${ctaBlock('end', '', [ctaLink('assess', 'end', { primary: true }), ctaLink('phone', 'end')], callbackForm('end'))}
-<p class="lp-links">あわせて見る：<a href="/results/">成約実績</a>／<a href="/voice/">お客様の声</a>／<a href="/blog/zeikin-6bai/">空き家の固定資産税が6倍になるのはいつから？</a></p>`)}
+<p class="lp-links">あわせて見る：<a href="/results/">成約実績</a>／<a href="/voice/">お客様の声</a>／<a href="/blog/zeikin-6bai/">空き家の固定資産税、土地部分は最大約6倍になるのはいつから？</a></p>`)}
 `;
   return page({ lp: 'sozoku', crumb: '相続した実家の売却相談',
     title: '相続した実家を売るなら｜3,000万円特例の期限と、相続人が遠方でも進める手順 AGEnt-YeLL',

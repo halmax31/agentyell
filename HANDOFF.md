@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-12: HP文言2件（BERGER、Taki指示）。①/results/ 見出しを「売れないと言われた家にも、理由がある。」へ（title/OG/desc・build-cms.js生成元同期、サブ文も重複回避で調整）。②「最大6倍」表現を全点検し正確化：勧告前提・土地部分は最大約6倍、家全体では数倍（最大約4倍強）になる場合がある、の型へ統一（akiya/・index・tools/tax-check・lp/zeikin・lp/sozoku・blog/zeikin-6bai他カード・assets/revamp.js・build-cms.js・build-lp.js）。ブログ本文/タイトル/概要はシート生成のため build-cms.js の TITLE_FIX/SUMMARY_FIX/DESC_FIX/fixBodyHtml(TAX6_FIX) で吸収済み（シート側の直接修正は不要だが、直せば上書きは無害）。引用・「6倍の誤解を解く」文脈（kanri-fuzen）は意図的に残置。エリアページの6倍系（1.6/2.6/736倍）は土地単価の話で対象外。テスト空間で build-cms 再生成し旧文言が戻らないことを確認。verify-site 232/232。
+
 - 2026-12-12: 対応エリア表現の是正＋時間外バナー削除（BERGER、Taki指示）。「川西だけ」と誤解されないよう、標準表現を「拠点は兵庫県川西市。対応は兵庫・大阪・京都を中心に、奈良・滋賀・和歌山など関西の物件もまずはご相談ください。メインエリアは11市・町」に統一（トップtitle/hero/帯/エリア節、/area/冒頭・FAQ、/about/、/akiya/、/form/、/links/、全78ページフッター、geo-area.js、build-cms.js生成元）。トップの地区数countup 2115→2144・10市→11市町も是正。「父（瀧幸治）が連絡します」時間外バナー（track.js）を削除。verify-site 232/232。
 
 - 2026-12-11: SEO/AIO改善4件（BERGER）。エリア5市（大阪・伊丹・神戸・宝塚・川西）title数値型・地区相場の読み方セクション・FAQ6問・内部リンク追加、「格安」タグ全エリア除去＋bake-town恒久除外、京都/寝屋川JSON-LD府県是正。/akiya/ title地名先頭化。旧detailNNNN記事23件を内容一致コラムへ308（従来は形式不一致で404、AI概要引用14件含む）。コラム末尾エリア導線をbuild-cms自動追加。verify 218/218、Gemini法務チェック問題なし（Claude確認は未実施）。残: 相続土地国庫帰属・住所変更登記義務化コラム新規化で転送先差し替え、/akiya/カニバリ監視。
