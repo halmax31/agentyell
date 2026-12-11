@@ -89,6 +89,29 @@ function bakeRanking(html, city) {
   return { html: out, count: top.length };
 }
 
+/* 地区相場を見た直後の一手（LINE相談／地区名引き継ぎAI査定）。
+   相場表の直後・FAQの直前に冪等注入する。再生成（build-cms経由）でも消えない。 */
+const AREA_CTA_MARK = '<!-- area-next-step -->';
+function areaNextStep(html, cityName) {
+  if (html.includes(AREA_CTA_MARK)) return html;
+  const block = AREA_CTA_MARK + `
+<section style="background:linear-gradient(135deg,var(--navy-d,#0F2660),var(--navy,#1C3B8C));color:#fff;padding:44px 5%;text-align:center" data-section="area-next-step">
+  <div style="max-width:640px;margin:0 auto">
+    <h2 style="font-family:var(--serif,serif);font-size:clamp(18px,2.4vw,26px);line-height:1.55;margin-bottom:12px">${esc(cityName)}の相場を見て、<br>「うちはいくら？」と思ったら。</h2>
+    <p style="font-size:14.5px;line-height:1.9;color:rgba(255,255,255,.88);margin-bottom:24px">地区の相場はあくまで目安です。同じ地区でも、道路付け・形・建物の状態で価格は変わります。売るかどうか決めていなくて大丈夫です。まずは個別の数字を知ってから考えてください。相談・査定は無料、売却の義務はありません。</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="/form/?city=${encodeURIComponent(cityName)}" class="btn btn-pk" data-track="area-next-form">この地区で無料AI査定 →</a>
+      <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="btn btn-gw" target="_blank" rel="noopener" data-track="area-next-line">LINEで相談する</a>
+    </div>
+    <p style="font-size:13px;color:rgba(255,255,255,.65);margin-top:16px">電話でもどうぞ：<a href="tel:0727028043" data-track="area-next-tel" style="color:#fff;text-decoration:underline">072-702-8043</a>（平日・土 10:00〜19:00）</p>
+  </div>
+</section>
+`;
+  const anchor = '<section class="faq-sec"';
+  if (!html.includes(anchor)) return html;
+  return html.replace(anchor, block + anchor);
+}
+
 function bakeAll(root) {
   const log = [];
   try {
@@ -102,6 +125,7 @@ function bakeAll(root) {
       const html = fs.readFileSync(file, 'utf8');
       if (!html.includes('dist-tbody')) continue;
       const r = bakeDistrictTable(html, cities[slug]);
+      r.html = areaNextStep(r.html, cities[slug].city || slug);
       if (r.html !== html) {
         fs.writeFileSync(file, r.html);
         log.push(slug + ': ' + r.picked + '/' + r.total + '地区を静的焼き込み' + (r.excerpt ? '（抜粋）' : ''));

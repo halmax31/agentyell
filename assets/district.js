@@ -21,7 +21,7 @@
     .then(function (data) {
       var city = data && data.cities ? data.cities[slug] : null;
       if (!city) return;
-      if (calcRoot) { try { initCalc(calcRoot, city.districts, fmt, man); } catch (e) { /* 他の機能を止めない */ } }
+      if (calcRoot) { try { initCalc(calcRoot, city.districts, fmt, man, city.city); } catch (e) { /* 他の機能を止めない */ } }
       if (tableRoot) { try { initTable(tableRoot, city.districts, fmt); } catch (e) { /* 同上 */ } }
     })
     .catch(function () {
@@ -29,7 +29,7 @@
       if (note) note.textContent = '地区データの読み込みに失敗しました。時間をおいて、もう一度ご覧ください。';
     });
 
-  function initCalc(root, districts, fmt, man) {
+  function initCalc(root, districts, fmt, man, cityName) {
     var sel = root.querySelector('.dist-select');
     var areaInput = root.querySelector('.dist-area');
     var elMedian = root.querySelector('.dist-median');
@@ -73,7 +73,7 @@
           man(d.q25 * area) + '〜' + man(d.q75 * area) + ' の範囲に収まります。' +
           (d.n < 5 ? 'この地区は取引事例が少ないため、参考値としてご覧ください。' : '');
       }
-      if (cta) cta.href = '/form/?area=' + encodeURIComponent(area) + '&estimate=' + Math.round(est);
+      if (cta) cta.href = '/form/?city=' + encodeURIComponent(cityName || '') + '&district=' + encodeURIComponent(d.name) + '&area=' + encodeURIComponent(area) + '&estimate=' + Math.round(est);
       if (result) result.classList.add('show');
     }
     sel.addEventListener('change', update);

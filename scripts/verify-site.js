@@ -28,6 +28,8 @@ const PAGES = [
   'area/takarazuka/index.html', 'buyer/index.html', 'for-agent/index.html',
   'form/index.html', 'privacy/index.html', 'sell/index.html', 'staff/koji/index.html',
   'voice/index.html', 'terms/index.html', 'blog/index.html',
+  // IGプロフィール用リンク集（noindex。2026-12-11 追加）
+  'links/index.html',
   // 集客用LP（scripts/build-lp.js が生成。2026-12-06 追加）
   'lp/kaitori/index.html', 'lp/zeikin/index.html', 'lp/urenai/index.html',
   'lp/norikae/index.html',

@@ -648,6 +648,20 @@ window.addEventListener('load',function(){
     document.getElementById('f-land-unit').value = 'm2';
   }
   
+  // 地区相場ページからの引き継ぎ（地区名を住所欄へ。郵便番号が分からなくても進める）
+  var dCity = params.get('city') || '';
+  if(district || dCity){
+    if(dCity){ document.getElementById('f-city').value = dCity; }
+    document.getElementById('city-f').style.display='';
+    document.getElementById('addr-f').style.display='';
+    var fAddr = document.getElementById('f-addr');
+    if(fAddr && !fAddr.value){ fAddr.value = district; }
+    var db = document.createElement('div');
+    db.style.cssText = 'background:#EEF2FB;border-radius:8px;padding:11px;font-size:13px;color:#1C3B8C;margin-bottom:10px;border-left:3px solid #E84080;';
+    db.textContent = '📍 ' + (dCity ? dCity + ' ' : '') + (district || '') + ' の相場ページから来ていただきました。' + (district ? '地区名を引き継いでいます。' : '') + '番地まで入れると精度が上がります。';
+    document.getElementById('form-section').insertBefore(db, document.getElementById('form-section').firstChild);
+  }
+
   // 参考査定額をバナーとして表示（任意）
   if(estimate && !isNaN(estimate)){
     var estHTML = '📍 エリア計算から：<strong>¥' + Math.round(estimate/10000) + '万</strong>（参考値）';
@@ -1215,6 +1229,34 @@ function sendViaLine(){
   });
 })();
 </script>
+
+<!-- 手数料・費用の明示（トラックA 2026-12-11）: 法定上限と価格帯別計算例。事実のみ -->
+<section id="fee" data-section="fee" style="max-width:760px;margin:0 auto;padding:8px 5% 56px">
+  <div style="background:#fff;border:1.5px solid #E0DDD5;border-radius:14px;padding:26px 22px">
+    <h2 style="font-size:19px;color:#0F2660;margin-bottom:10px">費用について、正直に。</h2>
+    <p style="font-size:14.5px;line-height:1.9">相談・AI査定・正式査定は<b>無料</b>です。費用が発生するのは、売却が成約したときの<b>仲介手数料だけ</b>です。金額は宅地建物取引業法第46条に基づく国土交通大臣の告示で<b>上限</b>が定められていて、それを超えて受け取ることはできません。</p>
+    <p style="font-size:14.5px;line-height:1.9;margin-top:10px">上限の計算式（売却価格400万円超の場合）：<b>売却価格 × 3% ＋ 6万円 ＋ 消費税</b></p>
+    <div style="overflow-x:auto;margin:16px 0 6px">
+    <table style="width:100%;border-collapse:collapse;font-size:14px;min-width:420px">
+      <thead><tr>
+        <th style="text-align:left;padding:9px 10px;background:#F8F5F0;border:1px solid #E0DDD5">売却価格</th>
+        <th style="text-align:right;padding:9px 10px;background:#F8F5F0;border:1px solid #E0DDD5">仲介手数料の上限（税込）</th>
+      </tr></thead>
+      <tbody>
+        <tr><td style="padding:9px 10px;border:1px solid #E0DDD5">300万円</td><td style="padding:9px 10px;border:1px solid #E0DDD5;text-align:right">15万4,000円 ※</td></tr>
+        <tr><td style="padding:9px 10px;border:1px solid #E0DDD5">500万円</td><td style="padding:9px 10px;border:1px solid #E0DDD5;text-align:right">23万1,000円 ※</td></tr>
+        <tr><td style="padding:9px 10px;border:1px solid #E0DDD5">800万円</td><td style="padding:9px 10px;border:1px solid #E0DDD5;text-align:right">33万円</td></tr>
+        <tr><td style="padding:9px 10px;border:1px solid #E0DDD5">1,000万円</td><td style="padding:9px 10px;border:1px solid #E0DDD5;text-align:right">39万6,000円</td></tr>
+        <tr><td style="padding:9px 10px;border:1px solid #E0DDD5">2,000万円</td><td style="padding:9px 10px;border:1px solid #E0DDD5;text-align:right">72万6,000円</td></tr>
+        <tr><td style="padding:9px 10px;border:1px solid #E0DDD5">3,000万円</td><td style="padding:9px 10px;border:1px solid #E0DDD5;text-align:right">105万6,000円</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:12.5px;color:#5a5a6a;line-height:1.8">※ 売却価格800万円以下の物件には、2024年7月1日から「低廉な空家等」の特例があり、媒介契約のときに事前に説明して合意した場合に限り、上限が33万円（税込）まで認められています。表の300万円・500万円は特例を使わない場合の上限です。</p>
+    <p style="font-size:14.5px;line-height:1.9;margin-top:12px">実際の手数料額は、上限の範囲内で、<b>媒介契約を結ぶ前に必ずご説明して、合意のうえで</b>決めます。成約しなければ手数料は発生しません。それ以外の費用（解体・測量・登記など）が必要になる場合は、かかる前に必ずご説明します。</p>
+    <p style="font-size:12.5px;color:#5a5a6a;line-height:1.8;margin-top:10px">出典：<a href="https://www.mlit.go.jp/totikensangyo/const/1_6_bf_000013.html" target="_blank" rel="noopener" style="text-decoration:underline">国土交通省「不動産取引に関するお知らせ（仲介手数料について）」</a></p>
+  </div>
+</section>
 
 </main>
 <footer style="background:#0f2456;color:rgba(255,255,255,.55);padding:32px 5% 20px;font-size:13.5px;line-height:1.9;text-align:center">
