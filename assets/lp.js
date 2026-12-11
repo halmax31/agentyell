@@ -25,9 +25,11 @@
   var FROM = '';
   try { FROM = new URLSearchParams(location.search).get('from') || ''; } catch (e) {}
   if (SHINDAN[FROM]) {
-    if (typeof gtag === 'function') gtag('event', 'diag_lp_view', { lp: LP, from: FROM, page: location.pathname });
+    var dq2 = '', dq3 = '', dcode = '';
+    try { var dsp = new URLSearchParams(location.search); dq2 = dsp.get('q2') || ''; dq3 = dsp.get('q3') || ''; dcode = (dsp.get('ds') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12); } catch (e) {}
+    if (typeof gtag === 'function') gtag('event', 'diag_lp_view', { lp: LP, from: FROM, diag_q2: dq2, diag_q3: dq3, diag_code: dcode, page: location.pathname });
     if (typeof window.clarity === 'function') { window.clarity('event', 'diag-lp-view'); window.clarity('set', 'diag_from', FROM); }
-    var lineText = '診断で「' + SHINDAN[FROM] + '」を選びました。相談したいです。';
+    var lineText = '診断で「' + SHINDAN[FROM] + '」を選びました' + (dcode ? '（診断コード：' + dcode + '）' : '') + '。相談したいです。';
     var lineHref = 'https://line.me/R/oaMessage/@181zlaqz/?' + encodeURIComponent(lineText);
     Array.prototype.forEach.call(document.querySelectorAll('a[href*="liff.line.me"],a[href*="lin.ee"]'), function (a) {
       a.setAttribute('href', lineHref);

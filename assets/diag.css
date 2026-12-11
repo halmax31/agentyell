@@ -41,3 +41,51 @@
 .diag-chat-send{flex:none;min-width:64px;min-height:52px;border:none;border-radius:12px;background:#E84080;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
 .diag-chat-send:disabled{opacity:.5}
 .diag-chat-line{display:block;margin:10px 0 4px 44px;text-align:center;padding:14px;border-radius:11px;background:#06C755;color:#fff;font-size:15px;font-weight:800;text-decoration:none;min-height:52px;box-sizing:border-box}
+
+/* 2026-12-12 A〜E: 入口チップ・絵カード・進捗・グラフ・保存 */
+.diag-entry-main img{width:56px;height:56px}
+.diag-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.diag-badges span{font-size:12px;font-weight:800;color:#E84080;background:#FFF0F5;border-radius:999px;padding:4px 10px}
+.diag-entry-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.diag-entry-chips button{min-height:44px;padding:10px 14px;border-radius:999px;border:2px solid #1C3B8C;background:#fff;color:#0F2660;font-size:14px;font-weight:800;cursor:pointer}
+.diag-entry-chips button:active{background:#eef2fb}
+.diag-progress{font-size:13px;color:#E84080;font-weight:800;margin-left:auto;margin-right:4px;letter-spacing:2px}
+.diag-stamp{width:54px;height:54px;object-fit:contain;display:block;margin-top:6px}
+.diag-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px 44px}
+.diag-card{border:2px solid #1C3B8C;border-radius:14px;background:#fff;padding:0 0 12px;overflow:hidden;cursor:pointer;text-align:center;color:#0F2660;min-height:64px;transition:transform .18s}
+.diag-card img{width:100%;height:74px;object-fit:cover;display:block;margin-bottom:8px}
+.diag-card strong{display:block;font-size:15px;line-height:1.45;padding:0 8px}
+.diag-card:active{transform:scale(.97)}
+.diag-card.picked{border-color:#E84080;background:#FFF0F5;transform:scale(1.04)}
+.diag-summary{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.diag-summary span{font-size:12.5px;font-weight:800;color:#1C3B8C;background:#EEF2FB;border-radius:999px;padding:5px 11px}
+.diag-check{background:#F8F5F0;border-radius:12px;padding:12px 14px;margin:12px 0}
+.diag-check strong{color:#E84080;font-size:13px}
+.diag-check ul{margin:8px 0;padding-left:20px;font-size:14px;line-height:1.8;color:#1c2b4a}
+.diag-check p.diag-check-note{font-size:12.5px;margin:0}
+.diag-steps{display:flex;gap:6px;list-style:none;margin:12px 0;padding:0;counter-reset:ds}
+.diag-steps li{flex:1;text-align:center;font-size:12px;font-weight:700;color:#0F2660;background:#EEF2FB;border-radius:10px;padding:22px 4px 8px;position:relative;line-height:1.4}
+.diag-steps li::before{counter-increment:ds;content:counter(ds);position:absolute;top:5px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:#E84080;color:#fff;font-size:11px;line-height:16px}
+.diag-share{display:flex;gap:8px;margin-top:12px}
+.diag-share button,.diag-share a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.diag-share button{border:2px solid #1C3B8C;background:#fff;color:#0F2660}
+.diag-share a{background:#06C755;color:#fff}
+.diag-result p.diag-privacy{font-size:11.5px;margin:10px 0 0}
+.diag-graph{margin:12px 0}
+.diag-graph-title{font-weight:800;color:#0F2660}
+.diag-city-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.diag-city-chips button{min-height:40px;padding:8px 12px;border-radius:999px;border:1.5px solid #1C3B8C;background:#fff;color:#0F2660;font-size:13.5px;font-weight:700;cursor:pointer}
+.diag-city-chips button.on{background:#1C3B8C;color:#fff}
+.diag-graph-hint{font-size:13.5px}
+.diag-graph-big{font-size:16px;color:#0F2660}
+.diag-graph-big strong{font-size:30px;color:#E84080}
+.diag-bar{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12.5px}
+.diag-bar .nm{width:34%;color:#1c2b4a;font-weight:700;line-height:1.35}
+.diag-bar .nm small{display:block;color:#5b6b8c;font-weight:500}
+.diag-bar .track{flex:1;height:16px;background:#EEF2FB;border-radius:99px;overflow:hidden}
+.diag-bar .fill{display:block;height:100%;background:#9db4e4;border-radius:99px;transition:width .7s ease}
+.diag-bar.mid .fill{background:#E84080}
+.diag-bar .val{width:26%;text-align:right;font-weight:800;color:#0F2660}
+.diag-result p.diag-graph-note{font-size:11px;line-height:1.65;margin-top:10px}
+@media(max-width:380px){.diag-cards{margin-left:0}.diag-result{margin-left:0}.diag-opts{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.diag-card,.diag-bar .fill{transition:none}}

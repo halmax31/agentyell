@@ -145,3 +145,12 @@
     ga('faq_open', { faq_index: idx });
   }, true);
 })();
+/* エールくん診断からの着地計測（回答コードのみ。個人情報なし） */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search);
+    if (p.get('diag') === '1' && typeof gtag === 'function') {
+      gtag('event', 'diag_landing', { diag_q1: p.get('q1') || '', diag_q2: p.get('q2') || '', diag_q3: p.get('q3') || '', diag_code: (p.get('ds') || '').slice(0, 12), page: location.pathname });
+    }
+  } catch (e) {}
+})();

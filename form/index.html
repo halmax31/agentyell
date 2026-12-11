@@ -272,9 +272,9 @@ select{
 <link rel="stylesheet" href="/assets/impact.css?v=20261211c">
 <link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
 <script src="/assets/megamenu.js?v=20261211b" defer></script>
-<script src="/assets/track.js?v=20261211c" defer></script>
-<link rel="stylesheet" href="/assets/diag.css?v=20261211c">
-<script src="/assets/diag.js?v=20261211d" defer></script>
+<script src="/assets/track.js?v=20261212a" defer></script>
+<link rel="stylesheet" href="/assets/diag.css?v=20261212a">
+<script src="/assets/diag.js?v=20261212a" defer></script>
 </head>
 <body>
 <main>
@@ -890,6 +890,25 @@ window.addEventListener('load',function(){
       tsec.insertBefore(tb, tsec.firstChild);
     }
   }
+
+// ◆ エールくん診断からの引き継ぎ（回答を備考へ。個人情報は含まない）
+if(params.get('diag')==='1'){
+var dgQ1={sozoku:'親が亡くなって実家が残った',akiya:'空き家になって管理が大変',urenai:'売れるか分からない家がある',zeikin:'売ったら税金が心配'}[params.get('q1')]||'';
+var dgQ2={'sozoku-within1y':'亡くなって1年以内','sozoku-1to3y':'亡くなって1〜3年','sozoku-over3y':'亡くなって3年以上/不明','akiya-luggage':'荷物が多い','akiya-far':'遠くて見に行けない','akiya-grass':'草木・近所が心配','urenai-rejected':'他社に断られた','urenai-rebuild':'再建築不可と言われた','urenai-none':'まだ未相談','zeikin-lived':'住んでいた家','zeikin-longempty':'空き家が長い','zeikin-undecided':'まだ未定'}[params.get('q1')+'-'+params.get('q2')]||'';
+var dgQ3={price:'いくらか知りたい',talk:'話を聞いてほしい',learn:'税金・手順を知りたい'}[params.get('q3')]||'';
+var dgCode=(params.get('ds')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,12);
+if(dgQ1){
+var dgNote='【エールくん診断】'+dgQ1+(dgQ2?'／'+dgQ2:'')+(dgQ3?'／'+dgQ3:'')+(dgCode?'（診断コード：'+dgCode+'）':'');
+var dgEl=document.getElementById('f-note');
+if(dgEl&&!dgEl.value) dgEl.value=dgNote;
+var dgb=document.createElement('div');
+dgb.style.cssText='background:#FFF4F7;border:1.5px solid #E84080;border-radius:8px;padding:12px 14px;font-size:13.5px;color:#333;margin-bottom:12px;line-height:1.7';
+dgb.textContent='✓ エールくん診断の回答を引き継ぎました。内容は下の「備考・ご相談内容」に入っています（送信するまでは当社に届きません）。';
+var dgsec=document.getElementById('form-section');
+dgsec.insertBefore(dgb, dgsec.firstChild);
+if(typeof gtag==='function') gtag('event','diag_form_view',{diag_q1:params.get('q1'),diag_q2:params.get('q2'),diag_q3:params.get('q3'),diag_code:dgCode});
+}
+}
 
   updatePrec();
 });
