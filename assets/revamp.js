@@ -407,6 +407,7 @@
       var total = 0;
       var hasCritical = false;
       var firstUnanswered = null;
+      var answers = [];
 
       questions.forEach(function (q) {
         q.classList.remove('tc-q-error');
@@ -417,6 +418,7 @@
         }
         var value = parseInt(checked.value, 10);
         if (!isNaN(value)) total += value;
+        answers.push(isNaN(value) ? 0 : value);
         if (isCritical(checked)) hasCritical = true;
       });
 
@@ -444,6 +446,11 @@
       }
       result.setAttribute('data-level', level);
       if (descEl) descEl.textContent = text.desc;
+      /* 査定フォームへ結果を引き継ぐ（リスク判定＋回答値。個人情報は含まない） */
+      var cta = result.querySelector('.tc-cta');
+      if (cta) {
+        cta.href = '/form/?taxcheck=1&risk=' + level + '&tc=' + answers.join('-');
+      }
       result.hidden = false;
       if (barFill) {
         if (REDUCED_MOTION) {

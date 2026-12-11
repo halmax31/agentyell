@@ -494,6 +494,12 @@ select{
         </select>
       </div>
 
+      <div class="field">
+        <label for="f-note"><span class="opt">任意</span> 備考・ご相談内容</label>
+        <textarea id="f-note" rows="4" maxlength="1000" placeholder="気になっていること、ご希望などがあればご記入ください" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:15px;font-family:inherit;"></textarea>
+        <div class="hint">固定資産税チェッカーから来た方は、チェック結果が自動で入っています（そのまま送れます。書き足し・修正もできます）</div>
+      </div>
+
       <!-- ご連絡先（メールで受け取る場合だけ使う） -->
       <div class="contact-opt" id="contact-opt">
         <div class="field">
@@ -835,6 +841,41 @@ window.addEventListener('load',function(){
     }
   }
 
+  // ◆ 固定資産税チェッカーからの引き継ぎ（リスク判定＋回答を備考へ、物件状態へ反映）
+  if(params.get('taxcheck')==='1'){
+    var tcRisk=params.get('risk');
+    var tcAns=(params.get('tc')||'').split('-').map(function(v){return parseInt(v,10);});
+    var tcLabels=[
+      {q:'建物の状態',a:{2:'倒壊や大きな破損のおそれがある箇所がある',1:'傷みはあるが、倒壊のおそれはない',0:'目立つ傷みはない'}},
+      {q:'管理の頻度',a:{2:'1年以上、ほとんど行けていない',1:'年に数回は様子を見に行っている',0:'月に1回以上、管理できている'}},
+      {q:'周辺への影響',a:{2:'雑草や樹木のはみ出し、ゴミの放置などがある',1:'一部、気になるところがある',0:'周辺に迷惑はかかっていない'}},
+      {q:'自治体からの連絡',a:{3:'「特定空家等」に関する通知や、指導・勧告を受けたことがある',1:'空き家に関する調査票や案内が届いたことがある',0:'何も届いていない'}},
+      {q:'空き家になってからの期間',a:{2:'5年以上',1:'1〜5年',0:'1年未満'}}
+    ];
+    var tcRiskLabel={low:'低',mid:'中',high:'高'}[tcRisk]||'';
+    var tcLines=[];
+    tcAns.forEach(function(v,i){
+      if(tcLabels[i]&&tcLabels[i].a[v]) tcLines.push('・'+tcLabels[i].q+'：'+tcLabels[i].a[v]);
+    });
+    if(tcRiskLabel||tcLines.length){
+      var tcNote='【固定資産税チェッカー結果】リスク：'+(tcRiskLabel||'―')+'\n'+tcLines.join('\n');
+      var noteEl=document.getElementById('f-note');
+      if(noteEl&&!noteEl.value) noteEl.value=tcNote;
+      // 物件種別は一戸建を初期値に（空き家前提。変更可）
+      var typeEl=document.getElementById('f-type');
+      if(typeEl&&!typeEl.value) typeEl.value='一戸建';
+      // Q1（建物の状態）を物件状態へ反映
+      var condEl=document.getElementById('f-cond');
+      var condMap={2:'要修繕',1:'普通',0:'良好'};
+      if(condEl&&!condEl.value&&condMap[tcAns[0]]) condEl.value=condMap[tcAns[0]];
+      var tb=document.createElement('div');
+      tb.style.cssText='background:#FFF4F7;border:1.5px solid #E84080;border-radius:8px;padding:12px 14px;font-size:13.5px;color:#333;margin-bottom:12px;line-height:1.7';
+      tb.textContent='✓ 固定資産税チェッカーの結果（リスク：'+(tcRiskLabel||'―')+'）を引き継ぎました。回答内容は下の「備考・ご相談内容」に自動で入っています。あとは住所などを入れると査定できます。';
+      var tsec=document.getElementById('form-section');
+      tsec.insertBefore(tb, tsec.firstChild);
+    }
+  }
+
   updatePrec();
 });
 
@@ -1054,6 +1095,7 @@ function doAssess(){
     struct:document.getElementById('f-struct').value,
     cond:document.getElementById('f-cond').value,
     type:type,
+    note:document.getElementById('f-note').value.trim().substring(0,1000),
     precScore:String(precScore)
   };
   
@@ -1291,8 +1333,9 @@ function sendViaLine(){
     '建物面積：'+data.bldg+'m²\n'+
     '築年数：'+data.age+'年\n'+
     '構造：'+data.struct+'\n'+
-    'コンディション：'+data.cond+'\n\n'+
-    '上記の情報をもとに、査定をお進めさせていただきます。';
+    'コンディション：'+data.cond+'\n'+
+    (document.getElementById('f-note').value.trim()?('備考：\n'+document.getElementById('f-note').value.trim()+'\n'):'')+
+    '\n上記の情報をもとに、査定をお進めさせていただきます。';
   
   window.open('https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz&message='+encodeURIComponent(msg),'_blank');
 }
