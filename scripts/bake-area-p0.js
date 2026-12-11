@@ -125,7 +125,8 @@ function blocks(slug) {
   const rank = [...pool].sort((a, b) => b.median - a.median).slice(0, 5);
   const barW = v => Math.max(4, Math.round(Math.sqrt(v / hiR.median) * 100)); // 平方根スケール（開きが大きい市でもバーが見える）
 
-  const fv = `<!--P0-FV-->${CSS}<div class="p0-progress" aria-hidden="true"></div><section class="p0-sec p0-reveal" data-section="p0-fv"><div class="wrap">
+  const bgImg = fs.existsSync(path.join(ROOT, 'assets/img', `area-bg-${slug}.webp`)) ? `/assets/img/area-bg-${slug}.webp` : '/assets/img/area-bg-residential-street.webp';
+  const fv = `<!--P0-FV-->${CSS}<div class="p0-progress" aria-hidden="true"></div><section class="p0-sec p0-reveal" data-section="p0-fv" style="background-image:linear-gradient(rgba(255,252,248,.92),rgba(255,252,248,.97)),url('${bgImg}');background-size:cover;background-position:center"><div class="wrap">
 ${eeru('ぼく、エールくん。このページはぼくが案内するよ！')}
 <h2 class="p0-hook">${city}の土地、地区で<em>約${ratioJ}倍</em>違います。</h2>
 <p class="p0-lead">同じ${city}でも、地区が違えば価格は別物。あなたの地区はどこらへんか、まず感覚で見てください（実取引${fmt(total)}件・${updatedJ}時点）。</p>
