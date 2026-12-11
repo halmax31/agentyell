@@ -240,7 +240,7 @@ td strong{color:var(--navy-d);font-weight:700}
   gtag('config', 'G-1JHXRYR3V4');
 </script>
 <link rel="stylesheet" href="/assets/mobile.css">
-<link rel="stylesheet" href="/assets/revamp.css?v=20261212">
+<link rel="stylesheet" href="/assets/revamp.css?v=20261212b">
 <link rel="stylesheet" href="/assets/impact.css?v=20261211c">
 <link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
 <script src="/assets/megamenu.js?v=20261211b" defer></script>
@@ -318,7 +318,7 @@ td strong{color:var(--navy-d);font-weight:700}
 
 
 <section class="hero hero-photo hero-photo-sm" data-section="hero">
-  <picture class="hero-bg" aria-hidden="true"><source srcset="/assets/img/area-neyagawa.webp" type="image/webp"><img src="/assets/img/area-neyagawa.webp" alt="" width="1080" height="720" fetchpriority="high"></picture>
+  
   <div class="wrap hero-in">
     <div class="hero-badge">
       <span class="hero-badge-dot"></span>
@@ -335,19 +335,7 @@ td strong{color:var(--navy-d);font-weight:700}
   <div class="hero-deco"></div>
 </section>
 
-<!-- STRIP SECTION -->
-<section class="strip">
-  <div class="strip-in">
-    <div class="strip-item">
-      <div class="strip-num" id="strip-count">公的<span class="u">データ</span></div>
-      <div class="strip-lbl">国土交通省の実取引データを使用<br><span style="font-size:13px;opacity:.7">（兵庫・大阪・奈良・京都など）</span></div>
-    </div>
-    <div class="strip-item">
-      <div class="strip-num">無料<span class="u">相談</span></div>
-      <div class="strip-lbl">初回査定料</div>
-    </div>
-  </div>
-</section>
+
 
 <!--P0-FV--><style>
 .p0-sec{padding:44px 0}.p0-sec .wrap{max-width:880px;margin:0 auto;padding:0 20px}
@@ -380,16 +368,33 @@ td strong{color:var(--navy-d);font-weight:700}
 .p0-steps{counter-reset:p0s;margin:16px 0;padding:0;list-style:none}
 .p0-steps li{position:relative;padding:0 0 20px 46px;font-size:15px;line-height:1.85}
 .p0-steps li::before{counter-increment:p0s;content:counter(p0s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#1C3B8C;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-@media(max-width:640px){.p0-check{grid-template-columns:1fr}.p0-cards{grid-template-columns:1fr}.p0-nums{grid-template-columns:repeat(3,1fr);gap:8px}}
+.p0-needs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.p0-need{display:block;border:1px solid #e3e6ee;border-top:4px solid #1C3B8C;border-radius:14px;padding:16px 14px;background:#fff;text-decoration:none;color:#1F2430}
+.p0-need:nth-child(2){border-top-color:#E84080}.p0-need:nth-child(3){border-top-color:#06C755}
+.p0-need small{display:block;font-size:12px;font-weight:800;color:#888;letter-spacing:.08em}
+.p0-need b{display:block;font-size:16.5px;margin:4px 0 8px;color:#0F2660}
+.p0-need .ans{display:block;font-size:14px;line-height:1.75;color:#444}
+.p0-need .ans strong{color:#1C3B8C;font-size:17px}
+.p0-need .go{display:block;margin-top:10px;font-size:13.5px;font-weight:800;color:#E84080}
+@media(max-width:640px){.p0-check{grid-template-columns:1fr}.p0-cards{grid-template-columns:1fr}.p0-nums{grid-template-columns:repeat(3,1fr);gap:8px}.p0-needs{grid-template-columns:1fr}}
+.p0-nav{padding:10px 0 4px}.p0-nav .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.p0-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.p0-chips::-webkit-scrollbar{display:none}
+.p0-chips a{flex:none;min-height:44px;display:flex;align-items:center;padding:10px 18px;border:1.5px solid #1C3B8C;border-radius:999px;color:#1C3B8C;font-weight:700;font-size:14.5px;text-decoration:none;background:#fff}
+.p0-calc-entry{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px solid #E84080;border-radius:14px;padding:14px 18px;text-decoration:none;color:#1F2430;background:#FFF5F9;margin:0 0 12px}
+.p0-calc-entry b{display:block;font-size:16px;color:#C2185B}
+.p0-calc-entry small{font-size:13px;color:#555}
+.p0-calc-entry .arr{font-size:20px;font-weight:800;color:#E84080;flex:none}
+#market,#district-table,#sell-method,#cost,#flow,#faq,#calc{scroll-margin-top:84px}
 </style><section class="p0-sec" data-section="p0-fv"><div class="wrap">
 <h2 class="p0-h2">寝屋川市の家、売らなくても大丈夫です。まずは価格だけ知ってください。</h2>
 <p class="p0-lead">国土交通省の実取引データをもとに、寝屋川市の相場を地区ごとにまとめました（2026年12月12日時点）。数字を見てから、売る・貸す・持ち続けるを一緒に考えましょう。</p>
-<div class="p0-nums">
-<div class="p0-num"><b>103地区</b><span>相場データのある地区</span></div>
-<div class="p0-num"><b>762件</b><span>集計した土地取引</span></div>
-<div class="p0-num"><b>約446,282円</b><span>坪単価（地区中央値の真ん中）</span></div>
+<div class="p0-needs">
+<a class="p0-need" href="#calc" data-track="p0-need-price"><small>知りたいこと 1</small><b>自分の家はいくら？</b><span class="ans">寝屋川市の土地は<strong>1坪 約446,282円</strong>が真ん中の水準。30坪なら土地だけで約1,339万円が目安です（地区で大きく変わります）。</span><span class="go">地区を選んで計算する →</span></a>
+<a class="p0-need" href="#p0-compare" data-track="p0-need-sell"><small>知りたいこと 2</small><b>そもそも売れる？</b><span class="ans">寝屋川市では<strong>762件</strong>の土地取引を確認しています。古い家・荷物そのままでも、売り方次第で進められる場合があります。</span><span class="go">仲介と買取を比べる →</span></a>
+<a class="p0-need" href="#p0-cost" data-track="p0-need-cost"><small>知りたいこと 3</small><b>費用はいくらかかる？</b><span class="ans">主な費用は仲介手数料で上限があります。例えば<strong>1,000万円で売れたら上限39.6万円</strong>（税込）。売れなければ手数料は発生しません。</span><span class="go">費用の内訳を見る →</span></a>
 </div>
-<div class="p0-badges"><span>宅地建物取引士が直接対応</span><span>相談・査定 無料</span><span>売却義務なし</span><span>荷物・名義そのままで相談可</span></div>
+<div class="p0-badges"><span>宅地建物取引士が直接対応</span><span>売却義務なし</span><span>荷物・名義そのままで相談可</span></div>
 <div class="p0-person"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" width="64" height="64" loading="lazy">
 <p><b>代表・宅地建物取引士　瀧幸治</b><br>川西市火打の事務所で、一人で対応しています。分からないことは、分からないままにしません。</p></div>
 <div class="p0-cta">
@@ -397,7 +402,10 @@ td strong{color:var(--navy-d);font-weight:700}
 <a class="a2" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="p0-fv-line">LINEで相談</a>
 <a class="a3" href="tel:0727028043" data-track="p0-fv-tel">電話 072-702-8043</a>
 </div><p class="p0-note">相談・査定は無料で、売却の義務はありません。売るかどうかは、価格を知ってから決められます。</p>
-</div></section><!--/P0-FV--><!--P0-WORRY--><section class="p0-sec" data-section="p0-worry"><div class="wrap">
+</div></section><!--/P0-FV--><!--P0-NAV--><nav class="p0-nav" aria-label="このページの目次"><div class="wrap">
+<div class="p0-chips"><a href="#market">相場</a><a href="#district-table">地区表</a><a href="#sell-method">売り方</a><a href="#cost">費用</a><a href="#flow">流れ</a><a href="#faq">FAQ</a></div>
+<a class="p0-calc-entry" href="#calc" data-track="p0-calc-entry"><span><b>地区を選んで簡易計算</b><small>地区と土地面積を選ぶだけ。名前・電話番号は不要です</small></span><span class="arr" aria-hidden="true">→</span></a>
+</div></nav><!--/P0-NAV--><!--P0-WORRY--><section class="p0-sec" data-section="p0-worry"><div class="wrap">
 <h2 class="p0-h2">こんな状態でも、相談から始められます</h2>
 <div class="p0-check">
 <div>相続した実家が空き家のままになっている</div>
@@ -408,7 +416,7 @@ td strong{color:var(--navy-d);font-weight:700}
 <div>解体すべきか、そのまま売れるか分からない</div>
 </div>
 <p class="p0-lead">当てはまるものがあれば、その状態のままご相談ください。進め方は物件ごとに異なりますので、状況を伺ってから選択肢を整理します。</p>
-</div></section><!--/P0-WORRY--><!--P0-CARDS--><section class="p0-sec" data-section="p0-cards"><div class="wrap">
+</div></section><!--/P0-WORRY--><!--P0-CARDS--><section class="p0-sec" id="market" data-section="p0-cards"><div class="wrap">
 <h2 class="p0-h2">寝屋川市の相場、種別ごとに見る</h2>
 <div class="p0-cards">
 <div class="p0-card"><h3>土地</h3><b>約446,282円/坪</b><p>地区中央値の真ん中（103地区・762件の土地取引から集計）。地区により35,294円/㎡（太間東町）から466,667円/㎡（香里新町）まで幅があります。</p></div>
@@ -479,7 +487,7 @@ td strong{color:var(--navy-d);font-weight:700}
   </div>
 </section>
 
-<section class="table-sec" data-section="district-data" data-district-table data-city="neyagawa">
+<section class="table-sec" id="district-table" data-section="district-data" data-district-table data-city="neyagawa">
   <div class="wrap">
     <div class="lbl rv">地区別単価一覧</div>
     <h2 class="h2 rv">寝屋川市の<span class="pk">地区別単価一覧</span></h2>
@@ -487,7 +495,7 @@ td strong{color:var(--navy-d);font-weight:700}
     <div class="search-wrap">
       <input type="text" class="dist-search" placeholder="地区名で検索" style="width:100%;max-width:400px;padding:11px 14px;font-size:16px;border:1.5px solid var(--border);border-radius:var(--r);font-family:var(--sans)">
     </div>
-    <p class="dist-scroll-hint">表の中を上下にスクロールできます ↓</p>
+    <p class="dist-scroll-hint">表は上下・左右にスクロールできます ↕ ↔</p>
     <div class="dist-table-wrap" tabindex="0" role="region" aria-label="地区別単価一覧（スクロールできます）">
       <table>
         <thead>
@@ -614,7 +622,7 @@ td strong{color:var(--navy-d);font-weight:700}
 
 <!-- FAQ - 結論ファースト -->
 <!-- area-next-step -->
-<!--P0-MID--><section class="p0-sec" data-section="p0-compare"><div class="wrap">
+<!--P0-MID--><section class="p0-sec" id="p0-compare" data-section="p0-compare"><div class="wrap">
 <h2 class="p0-h2">仲介と買取、どちらが合うか</h2>
 <p class="p0-lead">一般的な違いは次のとおりです。どちらが合うかは、期限と物件の状態で変わります。</p>
 <table class="p0-table"><tr><th></th><th>仲介（市場で買主を探す）</th><th>買取（業者が直接買う）</th></tr>
@@ -624,7 +632,7 @@ td strong{color:var(--navy-d);font-weight:700}
 <tr><th>費用</th><td>契約成立時に仲介手数料が発生します</td><td>仲介手数料は発生しません</td></tr></table>
 <p class="p0-note">当社で買取できるかどうかは物件ごとに異なります。まずは状況を伺い、両方の選択肢を比べてご提案します。</p>
 </div></section>
-<section class="p0-sec" data-section="p0-cost"><div class="wrap">
+<section class="p0-sec" id="p0-cost" data-section="p0-cost"><div class="wrap">
 <h2 class="p0-h2">売却にかかる費用</h2>
 <p class="p0-lead">主な費用は仲介手数料です。法律で上限が決まっており、売買価格（税抜）に応じて次の計算になります。</p>
 <table class="p0-table"><tr><th>売買価格</th><th>仲介手数料の上限</th></tr>
@@ -637,7 +645,7 @@ td strong{color:var(--navy-d);font-weight:700}
 <li>譲渡所得税などの税金は、保有期間や特例の適用で変わります。個別の税額は税理士または税務署への確認をおすすめします。</li>
 </ul>
 </div></section>
-<section class="p0-sec" data-section="p0-flow"><div class="wrap">
+<section class="p0-sec" id="flow" data-section="p0-flow"><div class="wrap">
 <h2 class="p0-h2">相談から売却までの流れ</h2>
 <ol class="p0-steps">
 <li><b>相談</b>（電話・LINE・フォーム）— 状況を伺います。価格だけ知りたい、でも大丈夫です。</li>
@@ -672,7 +680,7 @@ td strong{color:var(--navy-d);font-weight:700}
     <p style="font-size:13px;color:rgba(255,255,255,.65);margin-top:16px">電話でもどうぞ：<a href="tel:0727028043" data-track="area-next-tel" style="color:#fff;text-decoration:underline">072-702-8043</a>（平日・土 10:00〜19:00）</p>
   </div>
 </section>
-<section class="faq-sec" data-section="faq">
+<section class="faq-sec" id="faq" data-section="faq">
   <div class="wrap">
     <div class="lbl rv">よくある質問</div>
     <h2 class="h2 rv">寝屋川市での<span class="pk">売却についてのQ&A</span></h2>
@@ -880,7 +888,7 @@ td strong{color:var(--navy-d);font-weight:700}
 </div>
 
 
-<script src="/assets/district.js?v=20261211c" defer></script>
+<script src="/assets/district.js?v=20261212" defer></script>
 <script src="/assets/revamp.js" defer></script>
 <nav class="m-cta" aria-label="スマホ用クイック連絡">
   <a href="tel:0727028043" data-track="bar-tel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>電話する</a>

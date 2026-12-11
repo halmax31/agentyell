@@ -44,7 +44,24 @@ const CSS = `<style>
 .p0-steps{counter-reset:p0s;margin:16px 0;padding:0;list-style:none}
 .p0-steps li{position:relative;padding:0 0 20px 46px;font-size:15px;line-height:1.85}
 .p0-steps li::before{counter-increment:p0s;content:counter(p0s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#1C3B8C;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
-@media(max-width:640px){.p0-check{grid-template-columns:1fr}.p0-cards{grid-template-columns:1fr}.p0-nums{grid-template-columns:repeat(3,1fr);gap:8px}}
+.p0-needs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.p0-need{display:block;border:1px solid #e3e6ee;border-top:4px solid #1C3B8C;border-radius:14px;padding:16px 14px;background:#fff;text-decoration:none;color:#1F2430}
+.p0-need:nth-child(2){border-top-color:#E84080}.p0-need:nth-child(3){border-top-color:#06C755}
+.p0-need small{display:block;font-size:12px;font-weight:800;color:#888;letter-spacing:.08em}
+.p0-need b{display:block;font-size:16.5px;margin:4px 0 8px;color:#0F2660}
+.p0-need .ans{display:block;font-size:14px;line-height:1.75;color:#444}
+.p0-need .ans strong{color:#1C3B8C;font-size:17px}
+.p0-need .go{display:block;margin-top:10px;font-size:13.5px;font-weight:800;color:#E84080}
+@media(max-width:640px){.p0-check{grid-template-columns:1fr}.p0-cards{grid-template-columns:1fr}.p0-nums{grid-template-columns:repeat(3,1fr);gap:8px}.p0-needs{grid-template-columns:1fr}}
+.p0-nav{padding:10px 0 4px}.p0-nav .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.p0-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.p0-chips::-webkit-scrollbar{display:none}
+.p0-chips a{flex:none;min-height:44px;display:flex;align-items:center;padding:10px 18px;border:1.5px solid #1C3B8C;border-radius:999px;color:#1C3B8C;font-weight:700;font-size:14.5px;text-decoration:none;background:#fff}
+.p0-calc-entry{display:flex;justify-content:space-between;align-items:center;gap:12px;border:2px solid #E84080;border-radius:14px;padding:14px 18px;text-decoration:none;color:#1F2430;background:#FFF5F9;margin:0 0 12px}
+.p0-calc-entry b{display:block;font-size:16px;color:#C2185B}
+.p0-calc-entry small{font-size:13px;color:#555}
+.p0-calc-entry .arr{font-size:20px;font-weight:800;color:#E84080;flex:none}
+#market,#district-table,#sell-method,#cost,#flow,#faq,#calc{scroll-margin-top:84px}
 </style>`;
 
 function cta(city, pos) {
@@ -68,16 +85,22 @@ function blocks(slug) {
   const fv = `<!--P0-FV-->${CSS}<section class="p0-sec" data-section="p0-fv"><div class="wrap">
 <h2 class="p0-h2">${city}の家、売らなくても大丈夫です。まずは価格だけ知ってください。</h2>
 <p class="p0-lead">国土交通省の実取引データをもとに、${city}の相場を地区ごとにまとめました（${updatedJ}時点）。数字を見てから、売る・貸す・持ち続けるを一緒に考えましょう。</p>
-<div class="p0-nums">
-<div class="p0-num"><b>${fmt(ds.length)}地区</b><span>相場データのある地区</span></div>
-<div class="p0-num"><b>${fmt(total)}件</b><span>集計した土地取引</span></div>
-<div class="p0-num"><b>約${fmt(tsubo)}円</b><span>坪単価（地区中央値の真ん中）</span></div>
+<div class="p0-needs">
+<a class="p0-need" href="#calc" data-track="p0-need-price"><small>知りたいこと 1</small><b>自分の家はいくら？</b><span class="ans">${city}の土地は<strong>1坪 約${fmt(tsubo)}円</strong>が真ん中の水準。30坪なら土地だけで約${fmt(tsubo*30/10000)}万円が目安です（地区で大きく変わります）。</span><span class="go">地区を選んで計算する →</span></a>
+<a class="p0-need" href="#p0-compare" data-track="p0-need-sell"><small>知りたいこと 2</small><b>そもそも売れる？</b><span class="ans">${city}では<strong>${fmt(total)}件</strong>の土地取引を確認しています。古い家・荷物そのままでも、売り方次第で進められる場合があります。</span><span class="go">仲介と買取を比べる →</span></a>
+<a class="p0-need" href="#p0-cost" data-track="p0-need-cost"><small>知りたいこと 3</small><b>費用はいくらかかる？</b><span class="ans">主な費用は仲介手数料で上限があります。例えば<strong>1,000万円で売れたら上限39.6万円</strong>（税込）。売れなければ手数料は発生しません。</span><span class="go">費用の内訳を見る →</span></a>
 </div>
-<div class="p0-badges"><span>宅地建物取引士が直接対応</span><span>相談・査定 無料</span><span>売却義務なし</span><span>荷物・名義そのままで相談可</span></div>
+<div class="p0-badges"><span>宅地建物取引士が直接対応</span><span>売却義務なし</span><span>荷物・名義そのままで相談可</span></div>
 <div class="p0-person"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" width="64" height="64" loading="lazy">
 <p><b>代表・宅地建物取引士　瀧幸治</b><br>川西市火打の事務所で、一人で対応しています。分からないことは、分からないままにしません。</p></div>
 ${cta(city, 'fv')}
 </div></section><!--/P0-FV-->`;
+
+  // チップ目次6個＋簡易計算入口（FV直下。視線を1本に、計算は既存#calcへ）
+  const nav = `<!--P0-NAV--><nav class="p0-nav" aria-label="このページの目次"><div class="wrap">
+<div class="p0-chips"><a href="#market">相場</a><a href="#district-table">地区表</a><a href="#sell-method">売り方</a><a href="#cost">費用</a><a href="#flow">流れ</a><a href="#faq">FAQ</a></div>
+<a class="p0-calc-entry" href="#calc" data-track="p0-calc-entry"><span><b>地区を選んで簡易計算</b><small>地区と土地面積を選ぶだけ。名前・電話番号は不要です</small></span><span class="arr" aria-hidden="true">→</span></a>
+</div></nav><!--/P0-NAV-->`;
 
   const worry = `<!--P0-WORRY--><section class="p0-sec" data-section="p0-worry"><div class="wrap">
 <h2 class="p0-h2">こんな状態でも、相談から始められます</h2>
@@ -92,7 +115,7 @@ ${cta(city, 'fv')}
 <p class="p0-lead">当てはまるものがあれば、その状態のままご相談ください。進め方は物件ごとに異なりますので、状況を伺ってから選択肢を整理します。</p>
 </div></section><!--/P0-WORRY-->`;
 
-  const cards = `<!--P0-CARDS--><section class="p0-sec" data-section="p0-cards"><div class="wrap">
+  const cards = `<!--P0-CARDS--><section class="p0-sec" id="market" data-section="p0-cards"><div class="wrap">
 <h2 class="p0-h2">${city}の相場、種別ごとに見る</h2>
 <div class="p0-cards">
 <div class="p0-card"><h3>土地</h3><b>約${fmt(tsubo)}円/坪</b><p>地区中央値の真ん中（${ds.length}地区・${fmt(total)}件の土地取引から集計）。地区により${fmt(lo.median)}円/㎡（${lo.name}）から${fmt(hi.median)}円/㎡（${hi.name}）まで幅があります。</p></div>
@@ -108,7 +131,7 @@ ${cta(city, 'fv')}
 </ul>
 </div></section><!--/P0-CARDS-->`;
 
-  const mid = `<!--P0-MID--><section class="p0-sec" data-section="p0-compare"><div class="wrap">
+  const mid = `<!--P0-MID--><section class="p0-sec" id="p0-compare" data-section="p0-compare"><div class="wrap">
 <h2 class="p0-h2">仲介と買取、どちらが合うか</h2>
 <p class="p0-lead">一般的な違いは次のとおりです。どちらが合うかは、期限と物件の状態で変わります。</p>
 <table class="p0-table"><tr><th></th><th>仲介（市場で買主を探す）</th><th>買取（業者が直接買う）</th></tr>
@@ -118,7 +141,7 @@ ${cta(city, 'fv')}
 <tr><th>費用</th><td>契約成立時に仲介手数料が発生します</td><td>仲介手数料は発生しません</td></tr></table>
 <p class="p0-note">当社で買取できるかどうかは物件ごとに異なります。まずは状況を伺い、両方の選択肢を比べてご提案します。</p>
 </div></section>
-<section class="p0-sec" data-section="p0-cost"><div class="wrap">
+<section class="p0-sec" id="p0-cost" data-section="p0-cost"><div class="wrap">
 <h2 class="p0-h2">売却にかかる費用</h2>
 <p class="p0-lead">主な費用は仲介手数料です。法律で上限が決まっており、売買価格（税抜）に応じて次の計算になります。</p>
 <table class="p0-table"><tr><th>売買価格</th><th>仲介手数料の上限</th></tr>
@@ -131,7 +154,7 @@ ${cta(city, 'fv')}
 <li>譲渡所得税などの税金は、保有期間や特例の適用で変わります。個別の税額は税理士または税務署への確認をおすすめします。</li>
 </ul>
 </div></section>
-<section class="p0-sec" data-section="p0-flow"><div class="wrap">
+<section class="p0-sec" id="flow" data-section="p0-flow"><div class="wrap">
 <h2 class="p0-h2">相談から売却までの流れ</h2>
 <ol class="p0-steps">
 <li><b>相談</b>（電話・LINE・フォーム）— 状況を伺います。価格だけ知りたい、でも大丈夫です。</li>
@@ -164,7 +187,7 @@ ${cta(city, 'flow')}
 </table>
 </div></section><!--/P0-COMPANY-->`;
 
-  return { fv, worry, cards, mid, company };
+  return { fv, nav, worry, cards, mid, company };
 }
 
 function strip(html, tag) {
@@ -176,13 +199,24 @@ for (const slug of Object.keys(stats.cities)) {
   const file = path.join(ROOT, 'area', slug, 'index.html');
   if (!fs.existsSync(file)) { console.log('skip(no file)', slug); continue; }
   let html = fs.readFileSync(file, 'utf8');
-  for (const t of ['FV', 'WORRY', 'CARDS', 'MID', 'COMPANY']) html = strip(html, t);
+  for (const t of ['FV', 'NAV', 'WORRY', 'CARDS', 'MID', 'COMPANY']) html = strip(html, t);
+  // FVの最初の画像と「公的データ・無料」の帯は出さない（2026-12-12 Taki指示）
+  html = html.replace(/<picture class="hero-bg"[\s\S]*?<\/picture>/g, '');
+  html = html.replace(/<figure class="photo-band">[\s\S]*?<\/figure>/g, '');
+  html = html.replace(/<!-- STRIP SECTION -->[\s\S]*?<section class="strip">[\s\S]*?<\/section>/g, '');
   const b = blocks(slug);
+  html = html.replace('<section class="table-sec" data-section="district-data"',
+    '<section class="table-sec" id="district-table" data-section="district-data"');
+  html = html.replace('<section class="faq-sec" data-section="faq">',
+    '<section class="faq-sec" id="faq" data-section="faq">');
+  html = html.replace('表の中を上下にスクロールできます ↓', '表は上下・左右にスクロールできます ↕ ↔');
+  html = html.replace(/revamp\.css\?v=[0-9a-z]+/g, 'revamp.css?v=20261212b');
+  html = html.replace(/district\.js\?v=[0-9a-z]+/g, 'district.js?v=20261212');
   // FV+悩み: heroセクション直後（strip/photo-bandの前ではなく calc-sec の前に入れ、視線を一直線に）
   const calcIdx = html.indexOf('<section class="calc-sec"');
   const tableIdx = html.indexOf('<section class="table-sec"');
   if (calcIdx < 0 || tableIdx < 0) { console.log('skip(no anchor)', slug); continue; }
-  html = html.slice(0, calcIdx) + b.fv + b.worry + b.cards + html.slice(calcIdx);
+  html = html.slice(0, calcIdx) + b.fv + b.nav + b.worry + b.cards + html.slice(calcIdx);
   // MID: 単価表セクションの直後 = 次の <section の前
   const t2 = html.indexOf('<section class="table-sec"');
   const nextSec = html.indexOf('<section', t2 + 10);
