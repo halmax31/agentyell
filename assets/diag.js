@@ -118,7 +118,8 @@
 
   /* トップでは入口ブロック（悩みボタン）を出さず、丸い追従アイコンで話しかける形にする（2026-12-12 Taki指示） */
   var isTop = location.pathname === '/';
-  if (isTop) {
+  if (true) {
+    var fabWrap = el('div', 'diag-fab-wrap');
     var fab = el('button', 'diag-fab');
     fab.type = 'button';
     fab.setAttribute('data-track', 'diag-open');
@@ -126,8 +127,16 @@
     var fabImg = el('img'); fabImg.src = ICON; fabImg.alt = ''; fabImg.loading = 'lazy';
     fab.appendChild(fabImg);
     fab.appendChild(el('span', 'diag-fab-label', '相談する'));
-    document.body.appendChild(fab);
+    fabWrap.appendChild(fab);
+    fabWrap.appendChild(el('span', 'diag-fab-bubble', '困ったら押してね'));
+    document.body.appendChild(fabWrap);
     entryBtn = fab;
+    if (!isTop) {
+      var needs2 = document.getElementById('needs');
+      var main2 = document.querySelector('main');
+      if (needs2 && needs2.parentNode) needs2.parentNode.insertBefore(entry, needs2);
+      else if (main2) main2.appendChild(entry);
+    }
   } else {
     var needs = document.getElementById('needs');
     var main = document.querySelector('main');
@@ -175,7 +184,7 @@
     sheet.classList.add('open');
     document.body.style.overflow = 'hidden';
     track('open');
-    if (!started) { started = true; q1(); }
+    if (!started) { started = true; genreStep(); }
     closeBtn.focus();
   }
   function openWith(q1id) {
@@ -262,7 +271,7 @@
       track('restart');
       body.innerHTML = '';
       answers = {};
-      q1();
+      genreStep();
     });
     body.appendChild(b);
     scrollDown();
@@ -279,7 +288,52 @@
     return br.opts.filter(function (o) { return o.id === answers.q2; })[0] || null;
   }
 
-  function q1() {
+
+  var GENRES = [
+    {id:'sell',label:'売りたい',branch:'urenai'},
+    {id:'buy',label:'買いたい',href:'/buyer/',title:'買いたい方へ',desc:'売物件や、買うときの相談はこちらだよ。'},
+    {id:'consult',label:'相談したい',href:'LINE',title:'LINEで話してみる',desc:'売る売らない関係ないよ。相談だけでも大歓迎。'},
+    {id:'anxiety',label:'不安がある',branch:null},
+    {id:'find',label:'不動産屋を探したい',href:'/about/',title:'会社について',desc:'代表や免許、成約実績を見てみてね。'},
+    {id:'sozoku',label:'相続で困ってる',branch:'sozoku'},
+    {id:'akiya',label:'空き家がある',branch:'akiya'},
+    {id:'price',label:'相場を知りたい',href:'/area/',title:'地区の相場',desc:'11市・町の地区ごとの相場が見られるよ。'},
+    {id:'zeikin',label:'税金が心配',branch:'zeikin'},
+    {id:'other',label:'その他',href:'LINE',title:'LINEで話してみる',desc:'何でも聞いてね。相談だけでも大歓迎。'}
+  ];
+  function genreStep(){
+    setProgress(1);
+    bubble('エールくんだよ、今日はどうしたの？\n近いものを押してね。');
+    var wrap=el('div','diag-genres');
+    GENRES.forEach(function(g){
+      var b=el('button','',g.label); b.type='button';
+      b.setAttribute('data-track','diag-genre-'+g.id);
+      b.addEventListener('click',function(){
+        if(wrap.classList.contains('done'))return; wrap.classList.add('done');
+        track('diag-genre-'+g.id); clarityTag('diag_genre',g.id);
+        bubble(g.label,true); wrap.remove();
+        answers.genre=g.id;
+        if(g.branch){ pickQ1(g.branch,false); }
+        else if(g.id==='anxiety'){ setTimeout(q1cards,300); }
+        else { setTimeout(function(){ genreLanding(g); },300); }
+      });
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap); scrollDown();
+  }
+  function genreLanding(g){
+    setProgress(4);
+    var card=el('div','diag-result');
+    card.appendChild(el('h3','',g.title));
+    card.appendChild(el('p','',g.desc));
+    var a=el('a','diag-cta'+(g.href==='LINE'?' line':''), g.href==='LINE'?'LINEで相談する':'見てみる');
+    a.href = g.href==='LINE' ? LINE_URL : g.href;
+    if(g.href==='LINE'){a.target='_blank';a.rel='noopener';}
+    a.setAttribute('data-track','diag-genre-cta-'+g.id);
+    card.appendChild(a); body.appendChild(card);
+    restartBtn(); scrollDown();
+  }
+  function q1cards() {
     setProgress(1);
     bubble('エールくんだよ、今日は何話す？\n近いものを選んでね。');
     var list = Q1.map(function (c) {
@@ -335,7 +389,7 @@
     track('chat-open');
     bubble('いいよ、話そう！\n相場の見方や売却の手順、空き家の管理のこと、雑談でも大歓迎だよ。');
     var note = el('p', 'diag-chat-note');
-    note.appendChild(document.createTextNode('本チャットは、AIマスコット「エールくん」が回答する自動応答です。代表本人や有資格者による回答ではありません。お名前・ご住所・電話番号・マイナンバーなどの個人情報は入力しないでください。入力内容は回答生成のためGoogleのAIサービスに送信されます。会話内容は、品質改善と不適切な回答の確認のため記録され、6か月程度で削除されます。詳しくは'));
+    note.appendChild(document.createTextNode('本チャットは、AIマスコット「エールくん」が回答する自動応答です。代表本人や有資格者による回答ではありません。エールくんの回答は一般的な情報です。税金・登記・法律・境界の個別の判断は、それぞれの専門家にご確認ください。金額の査定や税額の計算はできません。お名前・ご住所・電話番号・マイナンバーなどの個人情報は入力しないでください。入力内容は、回答を作るためにGoogle LLC（米国）のAIサービスに送信されます。Googleは、当社との契約上、この内容をAIの学習には使いません。会話内容は、品質改善と不適切な回答の確認のため記録され、6か月で削除されます。詳しくは'));
     var pp = el('a', '', 'プライバシーポリシー');
     pp.href = '/privacy/'; pp.target = '_blank'; pp.rel = 'noopener';
     note.appendChild(pp);
