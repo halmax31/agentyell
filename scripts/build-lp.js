@@ -129,7 +129,8 @@ function lpOffer(lp) {
   return `<div class="lp-offer"><p class="lp-offer-h">相談すると、まずこれが分かります</p><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="lp-offer-s">相談・査定は無料。売るかどうかは、その後に決めてください。</p></div>`;
 }
 // 査定入口2パターン（AI査定が主役／写真は追加選択肢）左右スワイプ切替 2026-12-12 Taki指示
-function lpSateiSwitch() {
+// short=true は改修雛形（相続LP）用の短文版。計測属性（data-lp-cta/kind）は同じ
+function lpSateiSwitch(short) {
   return `<div class="ssw ssw-lp" data-ssw>
 <div class="ssw-tabs" role="tablist" aria-label="査定の方法">
 <button type="button" class="ssw-tab" role="tab" aria-selected="true">AI査定</button>
@@ -141,7 +142,9 @@ function lpSateiSwitch() {
 <a href="/form/" class="ssw-btn ssw-btn-ai" data-lp-cta="fv" data-kind="assess">無料でAI査定する<small>相談・査定は無料／売却の義務はありません</small></a>
 </section>
 <section class="ssw-panel" aria-label="写真があれば">
-<p><b>写真があれば査定が楽になって、目安も出しやすくなります。</b>あれば、外観写真と住所をLINEで送ってください。名前・電話番号は不要です。概算の目安は原則として翌営業日までに代表からお返しします（現地確認後に確定します）。</p>
+${short
+  ? '<p><b>写真があれば査定が楽になります。</b>外観写真と住所をLINEで送ってください。名前・電話番号は不要です。</p>'
+  : '<p><b>写真があれば査定が楽になって、目安も出しやすくなります。</b>あれば、外観写真と住所をLINEで送ってください。名前・電話番号は不要です。概算の目安は原則として翌営業日までに代表からお返しします（現地確認後に確定します）。</p>'}
 <a href="${LINE_URL}" class="ssw-btn ssw-btn-line" target="_blank" rel="noopener" data-lp-cta="fv" data-kind="photo-line">LINEで写真を送る<small>相談だけでも大歓迎です</small></a>
 </section>
 </div>
@@ -180,18 +183,21 @@ function lpFaqSec() {
 <li>価格の幅と選択肢を整理してお渡しします。<b>売るかどうかは、その後に決めてください。</b></li></ol></div>`);
 }
 
-function page({ lp, title, desc, crumb, main }) {
+function page({ lp, title, desc, crumb, main, variant }) {
+  // variant='v2'：改修雛形（2026-12-12 相続LP）。白ヘッダー帯・FV成果物・声/FAQ自動差し込みを使わず、
+  // main 側で完結させる。他LPは現行維持（雛形確認後に横展開）。
+  const v2 = variant === 'v2';
   const speech = LP_EERU_SPEECH[lp];
-  if (speech && !main.includes('<!--EERU-INTENT-->')) {
+  if (!v2 && speech && !main.includes('<!--EERU-INTENT-->')) {
     main = main.replace(/<p class="lp-lead">[\s\S]*?<\/p>/, (m) =>
       m + `\n<!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>${speech}</p></div><!--/EERU-INTENT-->`);
   }
   // FV成果物3点をFVのCTA直前に、声・代表・FAQ・CTA後の流れを締めセクションの直前に差し込む
-  if (LP_OFFER[lp] && !main.includes('lp-offer')) {
+  if (!v2 && LP_OFFER[lp] && !main.includes('lp-offer')) {
     if (main.includes('<div class="lp-cta lp-cta-fv">')) main = main.replace('<div class="lp-cta lp-cta-fv">', lpOffer(lp) + '\n' + lpSateiSwitch() + '\n<div class="lp-cta lp-cta-fv">');
     else main = main.replace(/<p class="lp-next">/, lpOffer(lp) + '\n' + lpSateiSwitch() + '\n<p class="lp-next">');
   }
-  if (!main.includes('id="trust"')) {
+  if (!v2 && !main.includes('id="trust"')) {
     main = main.replace('<section id="end"', lpTrustSec() + '\n' + lpFaqSec() + '\n<section id="end"');
   }
   const p = `/lp/${lp}/`;
@@ -215,12 +221,12 @@ function page({ lp, title, desc, crumb, main }) {
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${img}">`,
     '<link rel="stylesheet" href="/assets/cms.css">',
-    '<link rel="stylesheet" href="/assets/lp.css?v=20261212e">',
-    LP_OFFER[lp] ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261212a">' : '',
-    heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : '',
+    `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261212f' : '20261212e'}">`,
+    (LP_OFFER[lp] || v2) ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261212a">' : '',
+    heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
-  return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n${LP_HEAD}\n<main class="lp">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${LP_OFFER[lp] ? '<script src="/assets/satei-switch.js?v=20261212a" defer></script>\n' : ''}<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
+  return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n${v2 ? '' : LP_HEAD + '\n'}<main class="lp">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${(LP_OFFER[lp] || v2) ? '<script src="/assets/satei-switch.js?v=20261212a" defer></script>\n' : ''}<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
 }
 
 // ---------- CTA ----------
@@ -770,92 +776,108 @@ ${ctaBlock('end', '相談したからといって依頼義務はありません�
 }
 
 // =====================================================================
-// LP1 相続した実家  /lp/sozoku/
+// LP1 相続した実家 /lp/sozoku/（改修雛形 v2 2026-12-12 Taki承認）
+// 明るいFV＋5セクション・可視2,000字以下。白ヘッダー帯なし（ロゴ・電話はFV隅）。
+// エールくんが各セクション冒頭で1行案内。決め台詞は締めのCTA内1回のみ（ctaBlock('end')）。
+// 数値・事例・声は実データのみ。法務表現は従来の法務修正済み文面を流用し、
+// 条件詳細・出典はコラムと脚注1行へ逃がす。
 // =====================================================================
+const eeruGuide = (text) => `<div class="lp2-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="264" height="264" loading="lazy"><p>${esc(text)}</p></div>`;
+
 function lpSozoku(D) {
-  const R = D.results;
-  // 相続事例: 記録に「相続」と明記されたものだけ（それ以外を相続事例と呼ばない）
-  const sozoku = R.filter((r) => tagsOf(r).some((t) => t.id === 'sozoku'));
-  const used = new Set(sozoku);
-  const withYear = R.filter((r) => Number(r.builtYear) > 0 && Number(r.builtYear) <= 1985);
-  const sub = pickCases(withYear.length ? withYear : R, withYear.length ? null : 'kyosho', [], 2, used);
-  const subTags = Array.from(new Set(sub.flatMap((r) => tagsOf(r).filter((t) => t.wakeari && t.id !== 'sozoku').map((t) => t.label)))).slice(0, 3);
-  const subTitle = withYear.length ? '築40年を超える家でも売れた実績' : `${subTags.join('・') || '条件のある家'}でも売れた実績`;
-  const main = `
-${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker('親の家を相続した方へ')}
-<h1 class="lp-h1">相続した実家、<br><em>置いたまま</em>のほうが<br>高くつくことも</h1>
-${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: sozoku.length, unit: '件', label: '相続と記録された成約' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
-<p class="lp-lead">特例の期限・固定資産税・管理の手間。売るかどうかは、相場と条件を知ってから決められます。</p>
-${lpFig('/assets/img/akiya-old-wooden-house.webp', '相続した実家の古い木造住宅', true)}
-${ctaBlock('fv', '', [ctaLink('assess', 'fv', { primary: true, label: 'まず実家の価格を知る（無料AI査定）' }), ctaLink('phone', 'fv')])}
-${next('相続のあとに起きること', 'after')}`)}
-
-${sec('after', '', `${kicker('手続きの事実')}
-<h2 class="lp-h2">相続のあと、<br>実家について起きること</h2>
-<dl class="lp-timeline">
-  <div><dt>相続登記</dt><dd>2024年4月1日から義務になりました。相続を知った日から3年以内に申請が必要で、それより前に相続した不動産は2027年3月31日までが期限です。正当な理由なく怠ると10万円以下の過料の対象になります。<a href="https://www.moj.go.jp/MINJI/minji05_00599.html" target="_blank" rel="noopener">法務省</a></dd></div>
-  <div><dt>兄弟姉妹との共有</dt><dd>共有のまま売るには、共有者全員の合意と手続きへの協力が必要です。人数が多いほど、遠方に住んでいるほど時間がかかります。</dd></div>
-  <div><dt>固定資産税と管理</dt><dd>住む人がいなくても、税金と管理（換気・草刈り・郵便物）は続きます。管理が行き届かないと、税額が上がる場合もあります（<a href="/lp/zeikin/">固定資産税が上がるリスク</a>）。</dd></div>
-  <div><dt>近所との関係</dt><dd>草木の越境や建物の傷みについて、連絡が来る先は所有者です。</dd></div>
-</dl>
-${next('売るなら知っておきたい「期限」', 'limit')}`)}
-
-${sec('limit', 'lp-sec-warm', `${kicker('期限の話')}
-<h2 class="lp-h2">3,000万円特別控除には、<br>売る期限があります</h2>
-<p class="lp-body">相続した実家（空き家）を売ったとき、条件を満たすと譲渡所得から最大3,000万円を控除できる特例があります（被相続人の居住用財産（空き家）に係る譲渡所得の特別控除）。</p>
-<div class="lp-limit">
-  <p class="lp-limit-h">売る期限</p>
-  <p class="lp-limit-v">相続から3年を経過する日の属する年の<em>12月31日</em>まで</p>
-  <p class="lp-limit-s">この期限を過ぎると、他の条件を満たしていても使えません。</p>
+const R = D.results;
+// 事例1件：記録に「相続」と明記されたものを優先。無ければ条件のある家の成約を、
+// 相続事例とは呼ばずにそのまま出す（捏造しない）
+const sozokuCase = R.find((r) => tagsOf(r).some((t) => t.id === 'sozoku'));
+const ev = sozokuCase
+|| R.find((r) => isWakeari(r) && Number(r.builtYear) > 0 && Number(r.builtYear) <= 1985)
+|| R.find((r) => isWakeari(r))
+|| R[0];
+const evLabel = sozokuCase
+? '相続と記録された成約です。'
+: '条件のある家の成約です（相続物件かは未記録）。';
+// 声1件：/voice/ 掲載原文から文単位で1文だけ切り取る
+const voice = LP_VOICES[1];
+const voiceOne = voice.text.split('。')[0] + '。';
+const checks = [
+'名義が親のまま（相続登記がまだ）',
+'家財や仏壇が残っている',
+'兄弟で意見がまとまらない',
+'遠方で、なかなか通えない',
+'雨漏り・再建築不可など、条件がある',
+];
+const compare = [
+['価格', '相場に近い価格を目指せる場合がある', '相場より低くなりやすい'],
+['期間', '買主が見つかるまで数か月かかることも', '契約までが早い傾向'],
+['家財', '片付けが必要なことが多い', 'そのまま渡せることが多い'],
+['近所に知られるか', '売出情報が出る', '出さずに進められることが多い'],
+['手数料', '成約時に仲介手数料（法定上限内）', '仲介手数料はかからない'],
+];
+const faq = [
+['名義が親のままでも査定できますか？',
+'できます。登記の前でも価格の目安と進め方を整理できます。契約までには登記が必要なため、司法書士をご紹介します。'],
+['家財や仏壇が残っていても大丈夫ですか？',
+'大丈夫です。そのままでご相談ください。片付ける前の方が無駄な費用をかけずに済むことが多いです。仏壇の扱いも一緒に考えます。'],
+['相談したら、売らなきゃいけないですか？',
+'いいえ。相談・AI査定は無料で、売却の義務はありません。価格と選択肢を整理したうえで、売らないという結論でも構いません。'],
+];
+const main = `
+${sec('fv', 'lp-fv lp2-fv', `<div class="lp2-fv-top">
+<a href="/" class="lp2-logo" aria-label="AGEnt-YeLL トップへ"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL エージェントエール" width="1000" height="287"></picture></a>
+<a class="lp2-tel" href="tel:${TEL}" data-lp-cta="header" data-kind="phone">電話で相談 <b>${TEL_DISP}</b><small>10:00〜19:00／日曜・祝日休み</small></a>
 </div>
-<ul class="lp-checks">
-  <li><b>昭和56年5月31日以前に建てられた家</b>（区分所有のマンションは対象外）で、亡くなる直前に親御さん以外が住んでいなかったこと。</li>
-  <li><b>耐震リフォームをするか、家を取り壊すこと。</b>売却の翌年2月15日までに耐震基準に適合させる・取り壊す形も対象になります。</li>
-  <li><b>売却代金が1億円以下であること。</b></li>
-  <li><b>相続人が3人以上の場合、控除は1人あたり2,000万円まで</b>（2024年以降の売却）。</li>
-  <li>特例が使えるのは2027年12月31日までの売却です（現行制度）。市区町村の「被相続人居住用家屋等確認書」と確定申告が必要です。</li>
-</ul>
-<p class="lp-note">参考：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3306.htm" target="_blank" rel="noopener">国税庁 No.3306 被相続人の居住用財産（空き家）を売ったときの特例</a>／詳しい解説はコラム<a href="/blog/sozoku-tokurei/">相続した空き家を売るときの3,000万円特別控除</a>。個別の税務判断は税理士にご確認ください。</p>
-${next('相続した家を売った事例', 'ev')}`)}
+<div class="lp2-fv-main">
+<div class="lp2-fv-text">
+${kicker('親の家を相続した方へ')}
+<h1 class="lp-h1">相続した実家、<em>そのまま</em>で相談できます</h1>
+<p class="lp-lead">売るかどうかは、価格と期限を知ってから決めてください。</p>
+<p class="lp2-stat">成約実績 <b><span data-countup="${R.length}">${num(R.length, 0)}</span><small>件</small></b></p>
+</div>
+<img class="lp2-eeru" src="/assets/img/ailekun.webp" alt="エールくん" width="264" height="264" fetchpriority="high">
+</div>
+${lpSateiSwitch(true)}`)}
 
-${sec('ev', '', `${kicker('証拠')}
-${sozoku.length ? `<h2 class="lp-h2">相続した家の、成約事例</h2>
-<div class="lp-cases">${sozoku.map((r) => caseCard(r, { big: true })).join('\n')}</div>` : ''}
-${sub.length ? `<h3 class="lp-h3">${esc(subTitle)}</h3>
-<p class="lp-body">相続のご相談で多い「小さい・条件がある」家の成約実績です。これらは相続物件かどうかを記録していない実績で、相続事例として載せているものではありません。</p>
-<div class="lp-cases lp-cases-2">${sub.map((r) => caseCard(r)).join('\n')}</div>` : ''}
-${RESULTS_NOTE}
-<p class="lp-more"><a href="/results/">すべての成約実績を見る →</a></p>
-${ctaBlock('middle', '兄弟で話し合う前に、まず状況の整理から。LINEでも相談できます。', [ctaLink('line', 'middle', { primary: true })])}
-${next('相談から売却までの進め方', 'flow')}`)}
+${sec('check', 'lp2-sec', `${eeruGuide('まず、当てはまるか見てみよう。')}
+<h2 class="lp-h2">当てはまる？チェック</h2>
+<ul class="lp2-checks">${checks.map((c) => `<li><span class="lp2-yes">YES</span>${esc(c)}</li>`).join('')}</ul>
+<p class="lp2-ok"><b>1つでも当てはまれば、そのままで相談OKです。</b>済ませてからでなくて大丈夫です。</p>`)}
 
-${sec('flow', 'lp-sec-warm', `${kicker('進め方')}
-<h2 class="lp-h2">相続人が複数でも、遠方でも、<br>進め方は同じです</h2>
-${lpFig('/assets/img/about-meeting.webp', '家族で相続の進め方を相談する様子')}
-<ol class="lp-steps">
-  <li><b>相談</b><span>名義が親のまま（相続登記の前）でも大丈夫です。</span></li>
-  <li><b>現地確認</b><span>遠方にお住まいの場合は、現地確認や役所調査からお任せいただけます。</span></li>
-  <li><b>査定</b><span>地域の取引データと物件の条件から、根拠のある価格をお出しします。</span></li>
-  <li><b>売り方の選択</b><span>仲介と買取、両方の手残りを並べてから選んでいただきます。</span></li>
-  <li><b>契約・決済</b><span>相続登記や税金は、司法書士・税理士をご紹介し、段取りを整理します。</span></li>
+${sec('limit', 'lp2-sec lp-sec-warm', `${eeruGuide('次は期限の話だよ。')}
+<h2 class="lp-h2">相続後の期限、3つだけ</h2>
+<ol class="lp2-tl">
+<li><p class="lp2-tl-when"><b>3</b>か月以内</p><p class="lp2-tl-what"><b>相続放棄</b><span>相続の開始を知った時から。家庭裁判所へ申述します。</span></p></li>
+<li><p class="lp2-tl-when"><b>10</b>か月以内</p><p class="lp2-tl-what"><b>相続税の申告・納付</b><span>相続の開始を知った日の翌日から。対象になる場合のみ。</span></p></li>
+<li><p class="lp2-tl-when"><b>3</b>年以内</p><p class="lp2-tl-what"><b>相続登記／3,000万円控除</b><span>登記は相続を知った日から3年以内。控除は相続から3年を経過する日の属する年の12月31日までの売却が条件です。</span></p></li>
 </ol>
-<p class="lp-body">ご連絡は電話・LINE・郵送など、ご家族それぞれの都合に合わせます。</p>
-${next('まず、実家のある地区の相場だけ知る', 'market')}`)}
+<p class="lp-note">※ 特例が使えるのは2027年12月31日までの売却です（現行制度）。それより前に相続した不動産の登記は2027年3月31日までで、正当な理由なく怠ると10万円以下の過料の対象になります。条件の詳細は<a href="/blog/sozoku-tokurei/">3,000万円特別控除のコラム</a>へ。個別の税務判断は税理士にご確認ください（参考：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3306.htm" target="_blank" rel="noopener">国税庁 No.3306</a>／<a href="https://www.moj.go.jp/MINJI/minji05_00599.html" target="_blank" rel="noopener">法務省</a>）。</p>`)}
 
-${sec('market', '', `${kicker('相場を知る')}
-<h2 class="lp-h2">実家のある地区の、取引相場</h2>
-<p class="lp-body">売るかどうかを決める前に、まず相場だけ確認しておく方法もあります。市と地区を選ぶと、国土交通省の取引データから集計した地区の相場が出ます。</p>
-${districtWidget(D, { city: 'kawanishi', withArea: true, position: 'middle' })}
-${next('ご相談はこちらから', 'end')}`)}
+${sec('compare', 'lp2-sec', `${eeruGuide('売り方は2つ。比べてみよう。')}
+<h2 class="lp-h2">仲介と買取、違いはここ</h2>
+<div class="lp-ledger-wrap"><table class="lp-compare lp2-compare">
+<thead><tr><th></th><th>仲介<small>一般の買主を探す</small></th><th>買取<small>不動産会社が直接買う</small></th></tr></thead>
+<tbody>${compare.map((r) => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody>
+</table></div>
+<p class="lp-note">※ 一般的な傾向で、物件・地域・時期によって変わります。両方の手残りを並べてから選んでください。詳しくはコラム<a href="/blog/kaitori-chukai-1/">空き家売却は買取vs仲介どっちが得？</a>へ。</p>`)}
 
-${sec('end', 'lp-sec-navy', `<h2 class="lp-h2">売るかどうかは、<br>価格を知ってから決めてください</h2>
-${ctaBlock('end', '', [ctaLink('assess', 'end', { primary: true }), ctaLink('phone', 'end')], callbackForm('end'))}
-<p class="lp-links">あわせて見る：<a href="/results/">成約実績</a>／<a href="/voice/">お客様の声</a>／<a href="/blog/zeikin-6bai/">空き家の固定資産税、土地部分は最大約6倍になるのはいつから？</a></p>`)}
+${sec('trust', 'lp2-sec lp-sec-warm', `${eeruGuide('うちのことも、少しだけ。')}
+<h2 class="lp-h2">声の数より、成約の事実で</h2>
+<p class="lp-body">${esc(evLabel)}</p>
+<div class="lp-cases">${caseCard(ev, { big: true})}</div>
+<p class="lp-note">※ 成約実績は、売主様・買主様の同意を得たものだけを掲載しています。所在地は町名までです。<a href="/results/">すべての成約実績を見る →</a></p>
+<div class="lp-rep"><img src="/assets/img/koji-rep.jpg" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
+<div><p class="lp-rep-name">代表　瀧幸治<span>宅地建物取引士（国家資格）／兵庫県知事免許（1）第300618号</span></p>
+<p>知識はAI、成約数は大手、経験は老舗に敵いません。「分からない」を調べずに終わらせないのが、うちの約束です。</p></div></div>
+<figure class="lp-voice lp2-voice"><blockquote>${esc(voiceOne)}</blockquote><figcaption>${esc(voice.kind)}　${esc(voice.name)}　<a href="/voice/">すべてのお客様の声を見る →</a></figcaption></figure>`)}
+
+${sec('faq', 'lp2-sec lp2-end', `${eeruGuide('最後に、よくある不安だよ。')}
+<h2 class="lp-h2">気になること、3つ</h2>
+<div class="lp-faq">${faq.map((f) => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>
+${ctaBlock('end', '相談だけでも大歓迎です。', [ctaLink('line', 'end', { primary: true}), ctaLink('assess', 'end'), ctaLink('phone', 'end')], callbackForm('end'))}`)}
 `;
-  return page({ lp: 'sozoku', crumb: '相続した実家の売却相談',
-    title: '相続した実家を売るなら｜3,000万円特例の期限と、相続人が遠方でも進める手順 AGEnt-YeLL',
-    desc: '相続した実家の売却相談。相続登記の義務化、3,000万円特別控除の条件と期限（国税庁の情報にもとづく）、相続人が複数・遠方でも進める手順、地区の取引相場と成約事例をまとめました。売るかどうか決まっていなくても、相談・AI査定は無料です。',
-    main });
+return page({ lp: 'sozoku', variant: 'v2', crumb: '相続した実家の売却相談',
+title: '相続した実家を売るなら｜3,000万円特例の期限と仲介・買取の比較 AGEnt-YeLL',
+desc: '相続した実家の売却相談。名義が親のまま・家財や仏壇が残っていても、そのままで相談できます。相続後の期限（放棄・相続税・登記と3,000万円控除）、仲介と買取の比較、成約事例をまとめました。相談・AI査定は無料で、売却の義務はありません。',
+main});
 }
 
 // =====================================================================

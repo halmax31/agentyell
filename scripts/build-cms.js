@@ -735,15 +735,45 @@ function legalSafeReply(reply) {
     .replace(/売れない物はありませんので精一杯やらせていただきます/g, '売り方を一緒に考えて精一杯やらせていただきます');
 }
 const stars = (n) => n >= 1 && n <= 5 ? '★'.repeat(n) + '☆'.repeat(5 - n) : '';
+// 声の抜粋（2026-12-12）: 90字で機械的に切ると文の途中で途切れるため、句点（。！？）で文単位に切る。
+// 原文は改変しない。省略したときは「…」を付け、呼び出し側で /voice/ の全文へリンクする。
+function voiceExcerpt(text, max) {
+  const limit = max || 90;
+  const t = String(text || '').trim();
+  if (t.length <= limit) return { text: t, truncated: false };
+  const head = t.slice(0, limit);
+  const idx = Math.max(head.lastIndexOf('。'), head.lastIndexOf('！'), head.lastIndexOf('？'));
+  if (idx >= 29) return { text: head.slice(0, idx + 1), truncated: true };
+  // 最初の文自体が長い場合は、次の句点まで伸ばす（上限170字。超える場合のみ従来どおり切る）
+  const next = t.slice(limit).search(/[。！？]/);
+  if (next >= 0 && limit + next < 170) return { text: t.slice(0, limit + next + 1), truncated: limit + next + 1 < t.length };
+  return { text: head, truncated: true };
+}
+const excerptHtml = (text) => { const e = voiceExcerpt(text); return esc(e.text) + (e.truncated ? '…' : ''); };
+// 口コミの成約紐づけ表示（2026-12-12 Taki確認済みの3件のみ。地区＋種別まで、価格・年月は出さない）
+// シート（口コミ）が正本で、ラベルに地区・種別が入っていないため、生成側でここだけ補完する。
+// 西岡様・OT様は紐づけ未確認のため推定表示しない。シート側に項目ができたらそちらへ移す。
+const VOICE_DEAL_LABEL = {
+  '川西市のK様': '川西市南花屋敷の土地',
+  'K様': '川西市南花屋敷の土地',
+  '寺田モータース様': '尼崎市大庄西町の戸建',
+  'L様': '中古タウンハウス',
+};
+const voiceDealLabel = (label) => VOICE_DEAL_LABEL[String(label || '').trim()] || '';
+const voiceLabelHtml = (label) => {
+  const deal = voiceDealLabel(label);
+  return esc(label || '') + (deal ? `<span style="display:block;font-size:12.5px;color:var(--muted,#5a5a6a);font-weight:500;margin-top:2px">${esc(deal)}</span>` : '');
+};
 function reviewHtml(r, dealByCase, dealByResult) {
   const deal = (r.caseId && dealByCase ? dealByCase[r.caseId] : null) || (r.resultId && dealByResult ? dealByResult[r.resultId] : null);
+  const dealLabel = voiceDealLabel(r.label);
   return `<article class="vc rv">
   ${r.kind ? `<span class="vc-kind">${esc(r.kind)}</span>` : ''}
   ${stars(r.rating) ? `<div class="vc-stars"><a href="#review-form" title="口コミを投稿する">${stars(r.rating)}</a></div>` : ''}
   <p class="vc-text">${esc(r.text).replace(/\n/g, '<br>')}</p>
-  <div class="vc-meta"><div class="vc-who">${esc(r.label)}${r.date ? `<span>${jpDate(r.date)} 投稿</span>` : ''}</div></div>
+  <div class="vc-meta"><div class="vc-who">${voiceLabelHtml(r.label)}${r.date ? `<span>${jpDate(r.date)} 投稿</span>` : ''}</div></div>
   ${r.reply ? `<div class="vc-reply"><b>AGEnt-YeLLより：</b>${esc(legalSafeReply(r.reply)).replace(/\n/g, '<br>')}</div>` : ''}
-  ${deal ? `<a href="/results/" style="display:block;margin-top:10px;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px;text-decoration:none;color:inherit">成約事例：${esc(deal.city)}${esc(deal.town)}・${esc(deal.type)}・成約価格 <b>${Number(deal.priceMan || 0).toLocaleString('ja-JP')}万円</b></a>` : ''}
+  ${deal ? `<a href="/results/" style="display:block;margin-top:10px;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px;text-decoration:none;color:inherit">成約事例：${esc(deal.city)}${esc(deal.town)}・${esc(deal.type)}${dealLabel ? '' : `・成約価格 <b>${Number(deal.priceMan || 0).toLocaleString('ja-JP')}万円</b>`}</a>` : ''}
 </article>`;
 }
 
@@ -806,7 +836,7 @@ function resultCard(r, reviewsByCase, h) {
   const priceHtml = pm ? `<span class="rs-price-num">${esc(pm[1])}</span><span class="rs-price-unit">${esc(pm[2])}</span>` : esc(r.priceText);
   const rv = r.caseNo && reviewsByCase ? reviewsByCase[r.caseNo] : null;
   const v = rv ? { rating: rv.rating, text: rv.text, label: rv.label } : r.voice;
-  const voice = v ? `<div class="rs-voice">お客様の声（${esc(stars(v.rating))}）：「${esc(String(v.text || '').slice(0, 90))}」<span> ― ${esc(v.label || '')}</span><br><a href="/voice/">お客様の声を見る →</a></div>` : '';
+  const voice = v ? `<div class="rs-voice">お客様の声（抜粋${stars(v.rating) ? '・' + esc(stars(v.rating)) : ''}）：「${excerptHtml(v.text)}」<span> ― ${voiceLabelHtml(v.label)}</span><br><a href="/voice/">お客様の声の全文を見る →</a></div>` : '';
   const tags = resultTags(r);
   const tagsHtml = tags.length ? `<div class="rs-tags">${tags.map((t) => `<span class="rs-tag">${esc(t)}</span>`).join('')}</div>` : '';
   const hitokoto = r.hitokoto ? `<p class="rs-hitokoto">「${esc(r.hitokoto)}」</p>` : '';
@@ -901,10 +931,11 @@ function topResultsStrip(list, reviewsByCase, reviews) {
   if (!v && reviews) { const rv = reviews.find((x) => x.text); if (rv) v = { rating: rv.rating, text: rv.text, label: rv.label }; }
   const voiceHtml = v ? `<blockquote class="trs-voice">
       ${stars(v.rating) ? `<p class="trs-voice-stars" aria-hidden="true">${stars(v.rating)}</p>` : ''}
-      <p class="trs-voice-text">「${esc(String(v.text || '').slice(0, 90))}」</p>
-      ${v.label ? `<cite class="trs-voice-who">${esc(v.label)}</cite>` : ''}
+      <p class="trs-voice-text">「${excerptHtml(v.text)}」</p>
+      ${v.label ? `<cite class="trs-voice-who">${voiceLabelHtml(v.label)}</cite>` : ''}
+      <p style="margin:8px 0 0;font-size:13px"><a href="/voice/" data-track="top-voice-full" style="font-weight:700;color:var(--navy)">お客様の声の全文を見る →</a></p>
     </blockquote>` : '';
-  return `<section class="trs" aria-label="成約実績">
+  return `<section class="trs" aria-label="成約実績" data-section="results">
   <div class="trs-in">
     <div class="trs-stats">
       <p class="trs-eyebrow">成約実績</p>
