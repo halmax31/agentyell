@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-13: 案内図カード/LP CTA計測の点検＋不足補完（BERGER）。トップ案内図6枚は既に data-track=guide-sozoku/akiya/urenai/area/fee/about 付きで本番配信済み・track.js委譲で cta_click(track=guide-*)＋Clarity送信をスタブDOMテストで実証（カード別クリック率は cta_click×track÷トップ表示で算出可。GA4管理画面で見るにはカスタムディメンション track 登録が引き続き必要＝research/ga4-custom-dimensions-register.py、ハルマ作業）。LP CTAは data-lp-cta→lp_cta(lp/position/kind) が全11LPに有ったが、スマホ固定バー（電話/LINE/案内図）が lp_cta から漏れていたため日本語LP8本＋生成元 build-lp.js の MCTA_HTML に data-lp-cta=bar/data-kind=phone|line|guide を追加（data-track=bar-* は系列維持のため併存）。urenai末尾「無料AI査定」リンクの未計測も data-lp-cta=links/kind=assess で補完。属性追加のみ・見た目変更なし。テスト空間スタブDOM 5/5→verify-site 236/236。
+
 - 2026-12-12: 投稿別漏斗計測を実装（BERGER）。プロフィール遷移→リンククリック→LINE追加→査定開始を投稿別に集計する形に。穴4件を修正：①LINE follow（友だち追加）がwebhookで捨てられ未記録→「LINE漏斗ログ」シートに line_follow/unfollow/line_assess_start/complete を記録（IDはハッシュのみ）②utm_content（投稿ID）が無く投稿別に割れない→track.jsが流入UTMをfirst-touch保持し cta/links/line_tap等に attr_* 付与＋投稿別着地 funnel_landing ③/links/内部リンクの固定utm_source=instagram上書き→流入UTM引き継ぎ ④LINE査定開始が未記録→開始ログ追加。計測シートに「投稿別漏斗日次」「投稿インサイト入力」タブ追加（日次ループ相乗り、IGプロフィール遷移は入力タブ転記方式）。scripts/utm-link.js（投稿別リンク生成）・scripts/test-funnel.js（23件）新設。テスト空間→gas-copy push→本番GAS@158/@159、verify-site 236/236。限界：プロフィールリンク経由とLINE追加は投稿別に割れない（全体実測＋line_tapで読む）。残：GA4カスタムディメンション attr_* 登録（ハルマ作業、register.py追加済み）、投稿別リンクの実運用、日次ループへのIG転記追加。詳細 research/funnel-measurement-2026-12-12.md。
 
 - 2026-12-12: 旧HPお客様の声5件移行の受け皿を実装（BERGER）。Wayback旧/voice/にOT様・L様・川西市のK様・寺田モータース様・門真市の西岡様の5件を確認。地域・年代・評価が無い旧形式でも承認済み本文があればAPI掲載でき、表示名は旧表記そのまま。LINE口コミ返信は承認済み件数をシートから動的表示（0件時は従来の正直文言）。テストシート旧形式5件→テストGAS@36 API 5件→テストビルド/voice/5名表示、LINE単体429件パス、本番GAS@156/@157反映。⚠️残: Wayback詳細5件の原文・店舗返信をブラウザでクリック取得し、本番シート投入→build-cms→/voice/・LINE実測。原文未取得のため本番シート・公開ページへ声本文は未投入（要約の転載禁止）。
