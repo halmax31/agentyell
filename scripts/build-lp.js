@@ -168,14 +168,14 @@ const LP_FAQ = [
   ['売るかどうか決まっていなくても相談できますか？', 'できます。むしろ決める前の方が、選択肢が多く残ります。価格の幅と選択肢を整理したうえで、売らないという結論でも構いません。'],
   ['遠方に住んでいても大丈夫ですか？', '大丈夫です。現地確認や役所の調査はこちらで行い、ご連絡は電話・LINE・郵送など、ご都合に合わせます。'],
   ['相談や査定に費用はかかりますか？', 'かかりません。相談・AI査定は無料で、売却の義務もありません。実際に売却が成約した場合に、法定上限内の仲介手数料をいただきます。'],
-  ['連絡したら、返信はいつ来ますか？', '営業時間（10:00〜19:00／日曜・祝日除く）内に受け付けたものは、原則として翌営業日までにご連絡します。年末年始などの休業期間や、営業時間外に受け付けたものは、その次の営業日以降のご連絡になります。LINEは写真を送るだけでも大丈夫です。'],
+  ['連絡したら、返信はいつ来ますか？', '営業時間（10:00〜19:00／日曜・祝日除く）内に受け付けたものは、原則として翌営業日までにご連絡します。年末年始などの休業期間や、営業時間外に受け付けたものは、その次の営業日以降のご連絡になります。写真があれば、査定の目安も出しやすくなります。'],
 ];
 function lpFaqSec() {
   return sec('faq', '', `${kicker('よくある不安に、先にお答えします')}
 <h2 class="lp-h2">相談の前に、<br>気になること</h2>
 <div class="lp-faq">${LP_FAQ.map((f) => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>
 <div class="lp-after"><p class="lp-after-h">ボタンを押した後は、こうなります</p>
-<ol><li><b>LINE・電話・AI査定</b>のどれかで、状況をお聞かせください。写真だけでも大丈夫です。</li>
+<ol><li><b>LINE・電話・AI査定</b>のどれかで、状況をお聞かせください。写真があれば査定が楽になります。</li>
 <li><b>原則として翌営業日までに</b>、代表の瀧からご連絡します。しつこい営業はしません。</li>
 <li>価格の幅と選択肢を整理してお渡しします。<b>売るかどうかは、その後に決めてください。</b></li></ol></div>`);
 }
@@ -230,7 +230,7 @@ function ctaLink(kind, position, opt) {
   const cls = `lp-btn lp-btn-${kind}${o.primary ? ' is-primary' : ''}`;
   const attrs = `data-lp-cta="${position}" data-kind="${kind}"`;
   if (kind === 'phone') return `<a class="${cls}" href="tel:${TEL}" ${attrs}><span class="lp-btn-main">${esc(o.label || '電話で相談する')}</span><span class="lp-btn-sub">${TEL_DISP}（10:00〜19:00／日曜・祝日休み）</span></a>`;
-  if (kind === 'line') return `<a class="${cls}" href="${LINE_URL}" target="_blank" rel="noopener" ${attrs}><span class="lp-btn-main">${esc(o.label || 'LINEで相談する')}</span><span class="lp-btn-sub">${esc(o.sub || '写真を送るだけでもOK')}</span></a>`;
+  if (kind === 'line') return `<a class="${cls}" href="${LINE_URL}" target="_blank" rel="noopener" ${attrs}><span class="lp-btn-main">${esc(o.label || 'LINEで相談する')}</span><span class="lp-btn-sub">${esc(o.sub || '写真があれば査定が楽に')}</span></a>`;
   if (kind === 'checker') return `<a class="${cls}" href="/tools/tax-check/?from=lp-zeikin" ${attrs}><span class="lp-btn-main">${esc(o.label || '30秒でリスクをチェック')}</span><span class="lp-btn-sub">${esc(o.sub || '5つの質問・個人情報の入力なし')}</span></a>`;
   // assess
   return `<a class="${cls}" href="${esc(o.href || '/form/')}" ${attrs}><span class="lp-btn-main">${esc(o.label || '無料でAI査定する')}</span><span class="lp-btn-sub">${esc(o.sub || '相談・査定は無料／売却の義務はありません')}</span></a>`;
@@ -490,7 +490,7 @@ ${sec('ev', '', `${kicker('証拠')}
 <div class="lp-cases">${ev.map((r, i) => caseCard(r, { big: i === 0 })).join('\n')}</div>
 ${RESULTS_NOTE}
 <p class="lp-more"><a href="/results/">すべての成約実績を見る →</a></p>
-${ctaBlock('middle', '「うちの家はどっちが向く？」写真を送るだけで相談できます。', [ctaLink('line', 'middle', { primary: true })])}
+${ctaBlock('middle', '「うちの家はどっちが向く？」写真があれば査定が楽になります。', [ctaLink('line', 'middle', { primary: true })])}
 ${next('買取価格の目安は、地域の実取引から出します', 'market')}`)}
 
 ${sec('market', 'lp-sec-warm', `${kicker('地域の取引データ')}
