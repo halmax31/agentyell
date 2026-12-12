@@ -412,3 +412,53 @@ body[data-lp="sozoku"] .lp-sec::before{display:none}
   .lp2-tl-when b{font-size:30px}
   .lp2-guide p{font-size:13.5px;padding:6px 13px}
 }
+
+/* ===== 2026-12-12 Taki指示: 暖色統一・チェック可能・比較カード・幅崩れ =====
+   白背景の理由: セクション背景未指定でbodyの白がそのまま出ていた。
+   LP全体を暖白（#FFFBF5）にし、交互セクションは薄ピンク寄りに統一。カードの白は残す。 */
+.lp{background:#FFFBF5}
+.lp-sec-warm{background:#FFF1F6}
+.lp-fv{background:linear-gradient(180deg,#FFF9F0 0%,#FFF1F6 100%)}
+.lp2-end{background:linear-gradient(180deg,#FFFBF5 0%,#FFF1F6 100%)}
+.lp h1,.lp h2{text-wrap:balance;overflow-wrap:break-word}
+.lp p,.lp li,.lp td{overflow-wrap:break-word}
+.lp2-guide p{border-radius:14px}
+.lp2-check{display:flex;align-items:center;gap:12px;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lp2-checks li{padding:0}
+.lp2-check{padding:14px 16px;min-height:52px;box-sizing:border-box}
+.lp2-check-in{position:absolute;opacity:0;width:1px;height:1px}
+.lp2-box{flex:none;width:26px;height:26px;border:2.5px solid var(--pink,#E84080);border-radius:8px;background:#fff;position:relative;transition:background .15s}
+.lp2-check-in:checked + .lp2-box{background:var(--pink,#E84080)}
+.lp2-check-in:checked + .lp2-box::after{content:"";position:absolute;left:7px;top:3px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.lp2-check-in:focus-visible + .lp2-box{outline:3px solid rgba(232,64,128,.4);outline-offset:2px}
+.lp2-checks li:has(.lp2-check-in:checked){border-color:var(--pink,#E84080);background:#FFF3F7}
+.lp2-check-hint{margin-top:10px;font-size:13px;color:var(--lp-muted)}
+.lp2-vs{display:grid;gap:10px}
+.lp2-vs-head{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lp2-vs-head p{margin:0;text-align:center;font-weight:800;font-size:18px;border-radius:14px;padding:12px 6px;line-height:1.35}
+.lp2-vs-head small{display:block;font-size:11.5px;font-weight:600;opacity:.85;margin-top:2px}
+.lp2-vs-a{background:var(--navy,#1C3B8C);color:#fff}
+.lp2-vs-b{background:var(--pink,#E84080);color:#fff}
+.lp2-vs-row{background:#fff;border:1px solid var(--lp-line);border-radius:14px;padding:12px;box-shadow:0 3px 10px rgba(15,38,96,.05)}
+.lp2-vs-label{margin:0 0 8px;text-align:center;font-weight:800;color:var(--navy-d,#0F2660);font-size:14px;letter-spacing:.08em}
+.lp2-vs-cells{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lp2-vs-cell{margin:0;border-radius:10px;padding:11px 12px;font-size:14px;line-height:1.65;min-width:0}
+.lp2-vs-cell.is-a{background:#EEF2FB}
+.lp2-vs-cell.is-b{background:#FFF0F6}
+.lp2-voice-who{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.lp2-avatar{flex:none;width:52px;height:52px;border-radius:50%;background:#FFF1F6;border:2px solid #F5B8D0;display:grid;place-items:center;overflow:hidden}
+.lp2-avatar svg{width:40px;height:40px}
+.lp2-voice-who figcaption{font-weight:700;color:var(--navy-d,#0F2660)}
+.lp2-voice-link{margin:10px 0 0}
+.lp-voice blockquote{margin:0}
+@media (max-width:759px){
+  .lp-in{padding:0 16px}
+  .lp2-fv-main{gap:10px}
+  .lp2-tel b{font-size:14.5px}
+  .lp2-tl li{gap:12px}
+  .lp2-tl::before{left:37px}
+  .lp2-tl-when{width:76px}
+  .lp2-vs-cell{font-size:13.5px;padding:10px}
+  .lp-rep{flex-direction:column;gap:12px}
+  .lp-rep img{width:120px;height:auto}
+}

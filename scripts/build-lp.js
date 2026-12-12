@@ -134,17 +134,17 @@ function lpSateiSwitch(short) {
   return `<div class="ssw ssw-lp" data-ssw>
 <div class="ssw-tabs" role="tablist" aria-label="査定の方法">
 <button type="button" class="ssw-tab" role="tab" aria-selected="true">AI査定</button>
-<button type="button" class="ssw-tab" role="tab" aria-selected="false">写真があれば</button>
+<button type="button" class="ssw-tab" role="tab" aria-selected="false">LINEで相談</button>
 </div>
 <div class="ssw-track">
 <section class="ssw-panel" aria-label="AI査定">
 <p><b>約60秒で、価格の目安と根拠</b>が分かります。地区の実取引データが根拠です。</p>
 <a href="/form/" class="ssw-btn ssw-btn-ai" data-lp-cta="fv" data-kind="assess">無料でAI査定する<small>相談・査定は無料／売却の義務はありません</small></a>
 </section>
-<section class="ssw-panel" aria-label="写真があれば">
+<section class="ssw-panel" aria-label="LINEで相談">
 ${short
-  ? '<p><b>写真があれば査定が楽になります。</b>外観写真と住所をLINEで送ってください。名前・電話番号は不要です。</p>'
-  : '<p><b>写真があれば査定が楽になって、目安も出しやすくなります。</b>あれば、外観写真と住所をLINEで送ってください。名前・電話番号は不要です。概算の目安は原則として翌営業日までに代表からお返しします（現地確認後に確定します）。</p>'}
+  ? '<p><b>LINEで、そのままご相談ください。</b></p><p>外観写真と住所を送っていただけると、査定の目安も出しやすくなります。名前・電話番号は不要です。</p>'
+  : '<p><b>LINEで、そのままご相談ください。</b></p><p>外観写真と住所を送っていただけると、査定の目安も出しやすくなります。名前・電話番号は不要です。</p><p>概算の目安は原則として翌営業日までに代表からお返しします（現地確認後に確定します）。</p>'}
 <a href="${LINE_URL}" class="ssw-btn ssw-btn-line" target="_blank" rel="noopener" data-lp-cta="fv" data-kind="photo-line">LINEで写真を送る<small>相談だけでも大歓迎です</small></a>
 </section>
 </div>
@@ -155,30 +155,30 @@ ${short
 // お客様の声2件（/voice/ 掲載の原文のまま。スタッフ返信は載せない）＋代表写真
 const LP_VOICES = [
   { kind: '不動産オーナー', name: 'L様', text: '私は関西を中心に大家業をしている者です。先日、売却することにした物件があるのですが売却を決めた日から迅速に動いていただきとても助かりました。初めてお会いした時から、電話やメールのやり取りもとても丁寧でとても助かっています。他の会社では預かってくれないような小さな物件でもとても親身になって相談してくださりました。また次回も、是非エージェントエールさんにお願いしたいと考えています。今後ともよろしくお願い申し上げます。' },
-  { kind: '売主様', name: '門真市の西岡様', text: '依頼中もアフターフォローもすごく丁寧に対応していただきました。とても信頼、安心してお任せすることが出来ました。ありがとうございました。' },
+  { kind: '売主', name: '門真市の西岡様', text: '依頼中もアフターフォローもすごく丁寧に対応していただきました。とても信頼、安心してお任せすることが出来ました。ありがとうございました。' },
 ];
 function lpTrustSec() {
   return sec('trust', 'lp-sec-warm', `${kicker('お客様の声と、代表のこと')}
 <h2 class="lp-h2">声の数より、<br>成約の事実で選んでください</h2>
-<div class="lp-voices">${LP_VOICES.map((v) => `<figure class="lp-voice"><blockquote>${esc(v.text)}</blockquote><figcaption>${esc(v.kind)}　${esc(v.name)}</figcaption></figure>`).join('')}</div>
+<div class="lp-voices">${LP_VOICES.map((v) => `<figure class="lp-voice"><div class="lp2-voice-who"><span class="lp2-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="8" fill="#F5B8D0"/><path d="M8 42c2-8 8-12 16-12s14 4 16 12" fill="#1C3B8C"/></svg></span><figcaption>${esc(v.kind)}　${esc(v.name)}</figcaption></div><blockquote>${esc(v.text)}</blockquote></figure>`).join('')}</div>
 <p class="lp-note">掲載の許可をいただいた声のうち2件を、原文のまま抜粋しています（全件は下のリンクから）。<a href="/voice/">すべてのお客様の声を見る →</a></p>
 <div class="lp-rep"><img src="/assets/img/koji-rep.jpg" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
 <div><p class="lp-rep-name">代表　瀧幸治<span>宅地建物取引士（国家資格）</span></p>
-<p>正直に言います。知識はAI、成約数は大手、経験は老舗に敵いません。それでも「分からない」を調べずに終わらせないこと、一人で急がず伴走することは、うちの約束です。相談だけでも大歓迎です。</p></div></div>`);
+<p>正直に言います。知識はAI、成約数は大手、経験は老舗に敵いません。</p><p>それでも「分からない」を調べずに終わらせないこと、一人で急がず伴走することは、うちの約束です。</p><p>相談だけでも大歓迎です。</p></div></div>`);
 }
 const LP_FAQ = [
   ['査定や相談をしたら、営業の電話がたくさん来ますか？', 'たくさん来ることはありません。最初のご連絡のあとは、ご希望の方法と頻度に合わせます。「もう連絡しないで」と言っていただければ、そこで止めます。'],
   ['売るかどうか決まっていなくても相談できますか？', 'できます。むしろ決める前の方が、選択肢が多く残ります。価格の幅と選択肢を整理したうえで、売らないという結論でも構いません。'],
   ['遠方に住んでいても大丈夫ですか？', '大丈夫です。現地確認や役所の調査はこちらで行い、ご連絡は電話・LINE・郵送など、ご都合に合わせます。'],
   ['相談や査定に費用はかかりますか？', 'かかりません。相談・AI査定は無料で、売却の義務もありません。実際に売却が成約した場合に、法定上限内の仲介手数料をいただきます。'],
-  ['連絡したら、返信はいつ来ますか？', '営業時間（10:00〜19:00／日曜・祝日除く）内に受け付けたものは、原則として翌営業日までにご連絡します。年末年始などの休業期間や、営業時間外に受け付けたものは、その次の営業日以降のご連絡になります。写真があれば、査定の目安も出しやすくなります。'],
+  ['連絡したら、返信はいつ来ますか？', '営業時間（10:00〜19:00／日曜・祝日除く）内に受け付けたものは、原則として翌営業日までにご連絡します。<br>年末年始などの休業期間や、営業時間外に受け付けたものは、その次の営業日以降のご連絡になります。<br>外観写真を送っていただけると、査定の目安も出しやすくなります。'],
 ];
 function lpFaqSec() {
   return sec('faq', '', `${kicker('よくある不安に、先にお答えします')}
 <h2 class="lp-h2">相談の前に、<br>気になること</h2>
-<div class="lp-faq">${LP_FAQ.map((f) => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>
+<div class="lp-faq">${LP_FAQ.map((f) => `<details open><summary>${esc(f[0])}</summary><p>${esc(f[1]).replace(/&lt;br&gt;/g, '<br>')}</p></details>`).join('')}</div>
 <div class="lp-after"><p class="lp-after-h">ボタンを押した後は、こうなります</p>
-<ol><li><b>LINE・電話・AI査定</b>のどれかで、状況をお聞かせください。写真があれば査定が楽になります。</li>
+<ol><li><b>LINE・電話・AI査定</b>のどれかで、状況をお聞かせください。外観写真があると、査定の目安も出しやすくなります。</li>
 <li><b>原則として翌営業日までに</b>、代表の瀧からご連絡します。しつこい営業はしません。</li>
 <li>価格の幅と選択肢を整理してお渡しします。<b>売るかどうかは、その後に決めてください。</b></li></ol></div>`);
 }
@@ -221,7 +221,7 @@ function page({ lp, title, desc, crumb, main, variant }) {
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${img}">`,
     '<link rel="stylesheet" href="/assets/cms.css">',
-    `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261212f' : '20261212e'}">`,
+    `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261212g' : '20261212g'}">`,
     (LP_OFFER[lp] || v2) ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261212a">' : '',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
@@ -236,7 +236,7 @@ function ctaLink(kind, position, opt) {
   const cls = `lp-btn lp-btn-${kind}${o.primary ? ' is-primary' : ''}`;
   const attrs = `data-lp-cta="${position}" data-kind="${kind}"`;
   if (kind === 'phone') return `<a class="${cls}" href="tel:${TEL}" ${attrs}><span class="lp-btn-main">${esc(o.label || '電話で相談する')}</span><span class="lp-btn-sub">${TEL_DISP}（10:00〜19:00／日曜・祝日休み）</span></a>`;
-  if (kind === 'line') return `<a class="${cls}" href="${LINE_URL}" target="_blank" rel="noopener" ${attrs}><span class="lp-btn-main">${esc(o.label || 'LINEで相談する')}</span><span class="lp-btn-sub">${esc(o.sub || '写真があれば査定が楽に')}</span></a>`;
+  if (kind === 'line') return `<a class="${cls}" href="${LINE_URL}" target="_blank" rel="noopener" ${attrs}><span class="lp-btn-main">${esc(o.label || 'LINEで相談する')}</span><span class="lp-btn-sub">${esc(o.sub || '外観写真があると目安も出しやすく')}</span></a>`;
   if (kind === 'checker') return `<a class="${cls}" href="/tools/tax-check/?from=lp-zeikin" ${attrs}><span class="lp-btn-main">${esc(o.label || '30秒でリスクをチェック')}</span><span class="lp-btn-sub">${esc(o.sub || '5つの質問・個人情報の入力なし')}</span></a>`;
   // assess
   return `<a class="${cls}" href="${esc(o.href || '/form/')}" ${attrs}><span class="lp-btn-main">${esc(o.label || '無料でAI査定する')}</span><span class="lp-btn-sub">${esc(o.sub || '相談・査定は無料／売却の義務はありません')}</span></a>`;
@@ -496,7 +496,7 @@ ${sec('ev', '', `${kicker('証拠')}
 <div class="lp-cases">${ev.map((r, i) => caseCard(r, { big: i === 0 })).join('\n')}</div>
 ${RESULTS_NOTE}
 <p class="lp-more"><a href="/results/">すべての成約実績を見る →</a></p>
-${ctaBlock('middle', '「うちの家はどっちが向く？」写真があれば査定が楽になります。', [ctaLink('line', 'middle', { primary: true })])}
+${ctaBlock('middle', '「うちの家はどっちが向く？」LINEでご相談ください。', [ctaLink('line', 'middle', { primary: true })])}
 ${next('買取価格の目安は、地域の実取引から出します', 'market')}`)}
 
 ${sec('market', 'lp-sec-warm', `${kicker('地域の取引データ')}
@@ -749,7 +749,6 @@ ${next('売れた理由', 'reason')}`)}
 
 ${sec('reason', '', `${kicker('売れた理由')}
 ${reasonSec}
-${RESULTS_NOTE}
 ${next('相談から売却までの進め方', 'flow')}`)}
 
 ${sec('flow', 'lp-sec-warm', `${kicker('進め方')}
@@ -782,7 +781,7 @@ ${ctaBlock('end', '相談したからといって依頼義務はありません�
 // 数値・事例・声は実データのみ。法務表現は従来の法務修正済み文面を流用し、
 // 条件詳細・出典はコラムと脚注1行へ逃がす。
 // =====================================================================
-const eeruGuide = (text) => `<div class="lp2-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="264" height="264" loading="lazy"><p>${esc(text)}</p></div>`;
+const eeruGuide = (text) => `<div class="lp2-guide"><p>${esc(text)}</p></div>`;
 
 function lpSozoku(D) {
 const R = D.results;
@@ -829,7 +828,7 @@ ${sec('fv', 'lp-fv lp2-fv', `<div class="lp2-fv-top">
 <div class="lp2-fv-main">
 <div class="lp2-fv-text">
 ${kicker('親の家を相続した方へ')}
-<h1 class="lp-h1">相続した実家、<em>そのまま</em>で相談できます</h1>
+<h1 class="lp-h1">相続した実家、<br><em>そのまま</em>で相談できます</h1>
 <p class="lp-lead">売るかどうかは、価格と期限を知ってから決めてください。</p>
 <p class="lp2-stat">成約実績 <b><span data-countup="${R.length}">${num(R.length, 0)}</span><small>件</small></b></p>
 </div>
@@ -839,11 +838,12 @@ ${lpSateiSwitch(true)}`)}
 
 ${sec('check', 'lp2-sec', `${eeruGuide('まず、当てはまるか見てみよう。')}
 <h2 class="lp-h2">当てはまる？チェック</h2>
-<ul class="lp2-checks">${checks.map((c) => `<li><span class="lp2-yes">YES</span>${esc(c)}</li>`).join('')}</ul>
+<ul class="lp2-checks">${checks.map((c) => `<li><label class="lp2-check"><input type="checkbox" class="lp2-check-in"><span class="lp2-box" aria-hidden="true"></span><span>${esc(c)}</span></label></li>`).join('')}</ul>
+<p class="lp2-check-hint">当てはまるものにチェックしてみてください。</p>
 <p class="lp2-ok"><b>1つでも当てはまれば、そのままで相談OKです。</b>済ませてからでなくて大丈夫です。</p>`)}
 
 ${sec('limit', 'lp2-sec lp-sec-warm', `${eeruGuide('次は期限の話だよ。')}
-<h2 class="lp-h2">相続後の期限、3つだけ</h2>
+<h2 class="lp-h2">相続の期限は3つ。</h2>
 <ol class="lp2-tl">
 <li><p class="lp2-tl-when"><b>3</b>か月以内</p><p class="lp2-tl-what"><b>相続放棄</b><span>相続の開始を知った時から。家庭裁判所へ申述します。</span></p></li>
 <li><p class="lp2-tl-when"><b>10</b>か月以内</p><p class="lp2-tl-what"><b>相続税の申告・納付</b><span>相続の開始を知った日の翌日から。対象になる場合のみ。</span></p></li>
@@ -853,10 +853,10 @@ ${sec('limit', 'lp2-sec lp-sec-warm', `${eeruGuide('次は期限の話だよ。'
 
 ${sec('compare', 'lp2-sec', `${eeruGuide('売り方は2つ。比べてみよう。')}
 <h2 class="lp-h2">仲介と買取、違いはここ</h2>
-<div class="lp-ledger-wrap"><table class="lp-compare lp2-compare">
-<thead><tr><th></th><th>仲介<small>一般の買主を探す</small></th><th>買取<small>不動産会社が直接買う</small></th></tr></thead>
-<tbody>${compare.map((r) => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody>
-</table></div>
+<div class="lp2-vs">
+<div class="lp2-vs-head"><p class="lp2-vs-a">仲介<small>一般の買主を探す</small></p><p class="lp2-vs-b">買取<small>不動産会社が直接買う</small></p></div>
+${compare.map((r) => `<div class="lp2-vs-row"><p class="lp2-vs-label">${esc(r[0])}</p><div class="lp2-vs-cells"><p class="lp2-vs-cell is-a">${esc(r[1])}</p><p class="lp2-vs-cell is-b">${esc(r[2])}</p></div></div>`).join('')}
+</div>
 <p class="lp-note">※ 一般的な傾向で、物件・地域・時期によって変わります。両方の手残りを並べてから選んでください。詳しくはコラム<a href="/blog/kaitori-chukai-1/">空き家売却は買取vs仲介どっちが得？</a>へ。</p>`)}
 
 ${sec('trust', 'lp2-sec lp-sec-warm', `${eeruGuide('うちのことも、少しだけ。')}
@@ -867,11 +867,11 @@ ${sec('trust', 'lp2-sec lp-sec-warm', `${eeruGuide('うちのことも、少し�
 <div class="lp-rep"><img src="/assets/img/koji-rep.jpg" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
 <div><p class="lp-rep-name">代表　瀧幸治<span>宅地建物取引士（国家資格）／兵庫県知事免許（1）第300618号</span></p>
 <p>知識はAI、成約数は大手、経験は老舗に敵いません。「分からない」を調べずに終わらせないのが、うちの約束です。</p></div></div>
-<figure class="lp-voice lp2-voice"><blockquote>${esc(voiceOne)}</blockquote><figcaption>${esc(voice.kind)}　${esc(voice.name)}　<a href="/voice/">すべてのお客様の声を見る →</a></figcaption></figure>`)}
+<figure class="lp-voice lp2-voice"><div class="lp2-voice-who"><span class="lp2-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="8" fill="#F5B8D0"/><path d="M8 42c2-8 8-12 16-12s14 4 16 12" fill="#1C3B8C"/></svg></span><figcaption>${esc(voice.kind)}　${esc(voice.name)}</figcaption></div><blockquote>${esc(voiceOne)}</blockquote><p class="lp2-voice-link"><a href="/voice/">すべてのお客様の声を見る →</a></p></figure>`)}
 
 ${sec('faq', 'lp2-sec lp2-end', `${eeruGuide('最後に、よくある不安だよ。')}
 <h2 class="lp-h2">気になること、3つ</h2>
-<div class="lp-faq">${faq.map((f) => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>
+<div class="lp-faq">${faq.map((f) => `<details open><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>
 ${ctaBlock('end', '相談だけでも大歓迎です。', [ctaLink('line', 'end', { primary: true}), ctaLink('assess', 'end'), ctaLink('phone', 'end')], callbackForm('end'))}`)}
 `;
 return page({ lp: 'sozoku', variant: 'v2', crumb: '相続した実家の売却相談',
@@ -955,7 +955,7 @@ ${sec('safe', 'lp-sec-warm', `${kicker('安心')}
 ${lpFig('/assets/img/hero-residential-street.webp', '住宅街の街並み')}
 <ul class="lp-checks">
   <li><b>費用はかかりません。</b>査定・相談は無料で、売却の義務もありません。</li>
-  <li><b>しつこい営業はしません。</b>ご連絡の方法・時間帯はご希望に合わせます。</li>
+  <li><b>ご連絡はご希望に合わせます。</b>方法・時間帯をお知らせください。</li>
   <li><b>個人情報の取り扱い</b>お預かりする情報の扱いは<a href="/privacy/">プライバシーポリシー</a>に定めています。</li>
 </ul>
 ${next('AI査定へ', 'end')}`)}
@@ -1302,7 +1302,7 @@ function pageIntl(lang, L, main) {
     hreflang,
     L.font ? `<link rel="preload" as="style" href="${L.font}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="${L.font}" rel="stylesheet"></noscript>` : '',
     L.heroImg ? `<link rel="preload" as="image" href="${L.heroImg}" fetchpriority="high">` : '',
-    '<link rel="stylesheet" href="/assets/lp-intl.css">',
+    '<link rel="stylesheet" href="/assets/lp-intl.css?v=20261212g">',
     jld(crumbLd([['AGEnt-YeLL', '/'], [L.crumb, p]])),
   ].filter(Boolean).join('\n');
   const langNav = [['en', 'English'], ['zh', '简体中文'], ['ko', '한국어']]
@@ -1633,7 +1633,7 @@ function ixTrust(lang) {
   const T = IX_TRUST[lang];
   return ixSec('trust', '', `${ixKick(T.kicker)}<h2 class="ix-h2">${T.h2}</h2>
 <div class="ix-rep"><img src="/assets/img/koji-rep.jpg" alt="Koji Taki" width="504" height="672" loading="lazy"><p>${T.rep}</p></div>
-<div class="ix-faq">${T.faq.map((f) => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>`);
+<div class="ix-faq">${T.faq.map((f) => `<details open><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>`);
 }
 
 // ---------- 外国人LPの組み立て ----------

@@ -768,7 +768,7 @@ function reviewHtml(r, dealByCase, dealByResult) {
   const deal = (r.caseId && dealByCase ? dealByCase[r.caseId] : null) || (r.resultId && dealByResult ? dealByResult[r.resultId] : null);
   const dealLabel = voiceDealLabel(r.label);
   return `<article class="vc rv">
-  ${r.kind ? `<span class="vc-kind">${esc(r.kind)}</span>` : ''}
+  ${r.kind ? `<span class="vc-kind">${esc(String(r.kind).replace(/様$/, ''))}</span>` : ''}
   ${stars(r.rating) ? `<div class="vc-stars"><a href="#review-form" title="口コミを投稿する">${stars(r.rating)}</a></div>` : ''}
   <p class="vc-text">${esc(r.text).replace(/\n/g, '<br>')}</p>
   <div class="vc-meta"><div class="vc-who">${voiceLabelHtml(r.label)}${r.date ? `<span>${jpDate(r.date)} 投稿</span>` : ''}</div></div>
