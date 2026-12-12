@@ -227,7 +227,7 @@
   }
   /* A: 絵カード選択（2列グリッド、選択で弾む） */
   function cards(list, onPick) {
-    var wrap = el('div', 'diag-cards');
+    var wrap = el('div', 'diag-cards diag-cards-' + list.length);
     list.forEach(function (c) {
       var b = el('button', 'diag-card');
       b.type = 'button';

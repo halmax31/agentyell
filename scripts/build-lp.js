@@ -951,7 +951,7 @@ ${ev.map((x) => `<div class="lp-vs-row">
 ${next('安心してお使いいただくために', 'safe')}`) : ''}
 
 ${sec('safe', 'lp-sec-warm', `${kicker('安心')}
-<h2 class="lp-h2">査定だけでも、<br>お気軽にどうぞ</h2>
+<h2 class="lp-h2">査定だけのご相談も、<br>可能です</h2>
 ${lpFig('/assets/img/hero-residential-street.webp', '住宅街の街並み')}
 <ul class="lp-checks">
   <li><b>費用はかかりません。</b>査定・相談は無料で、売却の義務もありません。</li>

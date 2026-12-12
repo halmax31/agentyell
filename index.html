@@ -398,6 +398,18 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 .satei-sec .h2{color:#fff}
 .satei-sec .ssw{max-width:640px;margin:18px auto 0}
 .satei-sec .hero-district{max-width:640px;margin:22px auto 0}
+.hd-embed{margin-top:4px}
+.hd-embed .hd-embed-lead{font-size:13.5px;font-weight:700;color:var(--navy-d);margin:0 0 10px;line-height:1.6}
+.hd-embed .hd-embed-lead small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.hd-embed .hd-row input{border:2px solid var(--border);background:#FFFCF8;color:var(--text)}
+.hd-embed .hd-row input[aria-invalid="true"]{border-color:var(--pink);background:#FFF0F5}
+.hd-embed .hd-row2 select,.hd-embed .hd-row2 input{border:2px solid var(--border);background:#FFFCF8}
+.hd-embed-submit{width:100%;border:none;cursor:pointer;font-family:var(--sans);margin-top:12px}
+.hd-embed .hd-suggest{border:1.5px solid var(--border);margin-top:8px}
+.hd-embed .hd-result{background:#FFFCF8;border:1.5px solid #f0d7e2}
+.hd-embed .hd-cities-label{color:var(--muted)}
+.hd-embed .hd-cities a{border-color:var(--border);color:var(--navy-d);background:#fff}
+.hd-embed .hd-cities a:active{background:#FFF0F5}
 .ssw-panel p{margin:0 0 10px;line-height:1.85}
 .ssw-panel p:last-of-type{margin-bottom:14px}
 .guide-sec{background:#fff;padding:44px 0 48px}
@@ -435,8 +447,8 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 <link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
 <script src="/assets/megamenu.js?v=20261211b" defer></script>
 <script src="/assets/track.js?v=20261212b" defer></script>
-<link rel="stylesheet" href="/assets/diag.css?v=20261212c">
-<script src="/assets/diag.js?v=20261212c" defer></script>
+<link rel="stylesheet" href="/assets/diag.css?v=20261212d">
+<script src="/assets/diag.js?v=20261212d" defer></script>
 <link rel="stylesheet" href="/assets/geo-area.css">
 <link rel="stylesheet" href="/assets/satei-switch.css?v=20261212a">
 <script src="/assets/satei-switch.js?v=20261212a" defer></script>
@@ -517,7 +529,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
       <div class="hero-lead"><p>まず価格を知ってから決めたい方へ。</p><p>取引データから、相場を正直にお伝えします。</p><p>売るかどうかは、査定を見てからで大丈夫です。</p></div>
       <p class="hero-nums"><b>国土交通省の実取引データ</b>｜メイン<b>11市・町</b>・2,144地区の相場｜相談<b>0円</b>｜代表の宅建士<b>1人</b>が一貫担当</p>
       <script>
-      (function(){
+      document.addEventListener('DOMContentLoaded',function(){
         var input=document.getElementById('hdInput'),sug=document.getElementById('hdSuggest'),res=document.getElementById('hdResult'),data=null,loading=false;
         function trackSearch(result,via){ // 入力した地区名は送らない。ヒット/ミスと経路だけ
           if(typeof gtag==='function')gtag('event','district_search',{page:location.pathname,result:result,via:via});
@@ -539,9 +551,9 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
           sug.hidden=false;
           Array.prototype.forEach.call(sug.querySelectorAll('button'),function(b){b.addEventListener('click',function(){trackSearch('hit','suggest');input.value=ms[+b.dataset.i].d.name;show(ms[+b.dataset.i])})})}
         input.addEventListener('input',function(){load();render(input.value.trim())});
-        document.getElementById('hdForm').addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();if(!q)return;load();
+        document.getElementById('hdForm').addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();if(!q){input.focus();input.setAttribute('aria-invalid','true');return}input.removeAttribute('aria-invalid');load();
           var ms=matches(q);if(ms.length){trackSearch('hit','submit');show(ms[0])}else{trackSearch('miss','submit');res.hidden=false;res.innerHTML='<p class="hd-place">「'+q.replace(/[<>&"]/g,'')+'」の地区データが見つかりませんでした</p><p class="hd-price">地区データはメイン11市・町分です。データがない地域の物件も、まずはご相談ください。</p><div class="hd-btns"><a class="hd-more" href="/area/">対応エリア・地区別相場を見る</a><a class="hd-go" data-track="hero-district-miss-to-form" href="/form/?refill=1&addr='+encodeURIComponent(q)+extra()+'">入力した地区で無料AI査定</a></div>'}});
-      })();
+      });
       </script>
     </div>
   </div>
@@ -617,7 +629,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 <section class="satei-sec" id="satei" data-section="satei" aria-label="価格を知る">
   <div class="wrap">
     <p class="lead rv" style="color:var(--pink);font-weight:700;margin:0">価格を知る</p>
-    <h2 class="h2 rv">まず、<span style="color:var(--pink)">いくらくらいか</span>から。</h2>
+    <h2 class="h2 rv">まずは、<span style="color:var(--pink)">価格の目安</span>から。</h2>
     <div class="guide-head rv">
       <img src="/assets/img/ailekun.webp" alt="エールくん" width="52" height="52" loading="lazy">
       <p>AI査定でも、LINE相談でも大丈夫。好きな方を選んでね。</p>
@@ -630,22 +642,12 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
         <div class="ssw-track">
           <section class="ssw-panel" aria-label="AI査定">
             <p><b>約60秒で、価格の目安と根拠</b>が分かります。</p><p>根拠は、地区の実取引データです。</p>
-            <a href="/form/" class="ssw-btn ssw-btn-ai" data-track="hero-form">無料AI査定をする<small>相談・査定は無料／売却の義務はありません</small></a>
-          </section>
-          <section class="ssw-panel" aria-label="LINEで相談">
-            <p><b>LINEで、そのままご相談ください。</b></p><p>外観写真と住所を送っていただけると、査定が進めやすく、目安も出しやすくなります。</p><p>名前・電話番号は不要です。概算の目安は原則として翌営業日までに代表からお返しします（現地確認後に確定します）。</p>
-            <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="ssw-btn ssw-btn-line" target="_blank" rel="noopener" data-track="hero-line-photo">LINEで写真を送る<small>相談だけでも大歓迎です</small></a>
-          </section>
-        </div>
-        <p class="ssw-hint">← スワイプで切り替え →</p>
-        <div class="ssw-dots" aria-hidden="true"><span class="ssw-dot on"></span><span class="ssw-dot"></span></div>
-      </div>
-      <div class="hero-district">
-        <p>地区名を入れるだけ。そのまま無料AI査定に進めます。<small>個人情報は不要です。例：清和台東、南花屋敷、火打</small></p>
-        <form class="hd-row" id="hdForm">
+      <div class="hd-embed">
+        <p class="hd-embed-lead">地区名を入力すると、その場で価格の目安を確認できます。<small>個人情報は不要です。例：清和台東、南花屋敷、火打</small></p>
+        <form id="hdForm">
+        <div class="hd-row">
           <input type="text" id="hdInput" placeholder="地区名（例：清和台東）" aria-label="相場を見たい地区名" autocomplete="off">
-          <button type="submit" data-track="hero-district-search">相場を見る</button>
-        </form>
+        </div>
         <div class="hd-row2">
           <select id="hdType" aria-label="物件の種類（任意）">
             <option value="">種類（任意）</option>
@@ -656,12 +658,23 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
           </select>
           <input type="number" id="hdLand" min="0" step="0.1" inputmode="decimal" placeholder="土地面積㎡（任意）" aria-label="土地面積（平方メートル、任意）">
         </div>
+        <button type="submit" class="ssw-btn ssw-btn-ai hd-embed-submit" data-track="hero-form">無料AI査定をする<small>相談・査定は無料／売却の義務はありません</small></button>
+        <ul class="hd-suggest" id="hdSuggest" hidden></ul>
+        <div class="hd-result" id="hdResult" hidden></div>
+        </form>
         <p class="hd-cities-label">市・町から選ぶ（メイン11市・町）</p>
         <div class="hd-cities">
           <a href="/area/kawanishi/#calc" data-track="hero-city-kawanishi">川西市</a><a href="/area/inagawa/#calc" data-track="hero-city-inagawa">猪名川町</a><a href="/area/takarazuka/#calc" data-track="hero-city-takarazuka">宝塚市</a><a href="/area/itami/#calc" data-track="hero-city-itami">伊丹市</a><a href="/area/amagasaki/#calc" data-track="hero-city-amagasaki">尼崎市</a><a href="/area/kobe/#calc" data-track="hero-city-kobe">神戸市</a><a href="/area/osaka/#calc" data-track="hero-city-osaka">大阪市</a><a href="/area/nishinomiya/#calc" data-track="hero-city-nishinomiya">西宮市</a><a href="/area/neyagawa/#calc" data-track="hero-city-neyagawa">寝屋川市</a><a href="/area/kyoto/#calc" data-track="hero-city-kyoto">京都市</a><a href="/area/ikeda/#calc" data-track="hero-city-ikeda">池田市</a>
         </div>
-        <ul class="hd-suggest" id="hdSuggest" hidden></ul>
-        <div class="hd-result" id="hdResult" hidden></div>
+      </div>
+          </section>
+          <section class="ssw-panel" aria-label="LINEで相談">
+            <p><b>LINEで、そのままご相談ください。</b></p><p>外観写真と住所を送っていただけると、査定が進めやすく、目安も出しやすくなります。</p><p>名前・電話番号は不要です。概算の目安は原則として翌営業日までに代表からお返しします（現地確認後に確定します）。</p>
+            <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="ssw-btn ssw-btn-line" target="_blank" rel="noopener" data-track="hero-line-photo">LINEで写真を送る<small>相談だけでも大歓迎です</small></a>
+          </section>
+        </div>
+        <p class="ssw-hint">← スワイプで切り替え →</p>
+        <div class="ssw-dots" aria-hidden="true"><span class="ssw-dot on"></span><span class="ssw-dot"></span></div>
       </div>
   </div>
 </section>
@@ -700,7 +713,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
   <span id="services"></span><span id="areas"></span>
   <div class="wrap">
     <p class="lead rv" style="color:var(--pink);font-weight:700;margin:0">案内図</p>
-    <h2 class="h2 rv">当てはまるものから、<span style="color:var(--pink)">どうぞ。</span></h2>
+    <h2 class="h2 rv">困りごとから、<span style="color:var(--pink)">選んでください。</span></h2>
     <div class="guide-head rv">
       <img src="/assets/img/ailekun.webp" alt="エールくん" width="52" height="52" loading="lazy">
       <p>ぼく、エールくん。困りごとに合うページへ案内するよ。迷ったら相談だけでも大丈夫。</p>
