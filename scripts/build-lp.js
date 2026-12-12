@@ -126,7 +126,7 @@ const LP_OFFER = {
 function lpOffer(lp) {
   const items = LP_OFFER[lp];
   if (!items) return '';
-  return `<div class="lp-offer"><p class="lp-offer-h">相談すると、まずこれが分かります</p><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="lp-offer-s">相談・査定は無料。売るかどうかは、その後に決めてください。</p></div>`;
+  return `<div class="lp-offer"><p class="lp-offer-h">相談すると、まずこれが分かります</p><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="lp-offer-s">相談・査定は無料。売るかどうかは、その後に決めてください。LINEなら外観写真1枚＋住所だけでOK（名前・電話番号は不要、概算の目安は原則として翌営業日まで）。</p></div>`;
 }
 // お客様の声2件（/voice/ 掲載の原文のまま。スタッフ返信は載せない）＋代表写真
 const LP_VOICES = [
