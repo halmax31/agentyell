@@ -373,12 +373,13 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 .guide-title span{color:var(--pink)}
 .guide-sub{font-size:13px;color:var(--muted);line-height:1.75;margin-top:4px}
 .guide-more{font-size:13px;font-weight:700;color:var(--pink);margin-top:8px}
-.guide-other{margin-top:18px}
+.guide-other{margin-top:18px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px}
 .guide-other h3{font-size:15px;color:var(--navy-d);margin:0 0 10px}
-.guide-other-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.guide-other-grid a{display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 8px;font-size:13.5px;font-weight:700;color:var(--navy);line-height:1.45;min-height:48px}
-.guide-other-grid a:hover{border-color:var(--pink);color:var(--pink)}
-@media(max-width:820px){.guide-other-grid{grid-template-columns:1fr 1fr}}
+.guide-other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.guide-other-group h4{font-size:12.5px;color:var(--pink);margin:0 0 6px}
+.guide-other-group a{display:block;font-size:13.5px;font-weight:700;color:var(--navy);line-height:1.5;padding:5px 0}
+.guide-other-group a:hover{color:var(--pink);text-decoration:underline}
+@media(max-width:820px){.guide-other-grid{grid-template-columns:1fr;gap:10px}.guide-other-group a{padding:7px 0}}
 .guide-flow{margin-top:14px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 18px;font-size:14px;line-height:1.9}
 .guide-flow b{color:var(--navy-d)}
 @media(max-width:820px){.guide-grid{grid-template-columns:1fr 1fr;gap:10px}.guide-card img{height:82px}.guide-body{padding:11px 12px 13px}.guide-title{font-size:15px}.guide-sub{font-size:12.5px}}
@@ -752,45 +753,51 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
     <div class="guide-grid">
       <a class="guide-card rv" href="/lp/sozoku/" data-track="guide-sozoku">
         <img src="/assets/img/akiya-interior.webp" alt="" loading="lazy">
-        <div class="guide-body"><p class="guide-title">相続した実家<span>をどうする</span></p><p class="guide-sub">登記がまだ・遠方・特例の期限。進め方を整理します。</p><p class="guide-more">相続の相談ページへ →</p></div>
+        <div class="guide-body"><p class="guide-title">相続した実家、<span>どうしたらいい？</span></p><p class="guide-sub">登記がまだ・遠方・特例の期限。進め方を整理します。</p><p class="guide-more">相続の相談ページへ →</p></div>
       </a>
       <a class="guide-card rv" data-d="1" href="/akiya/" data-track="guide-akiya">
         <img src="/assets/img/akiya-old-wooden-house.webp" alt="" loading="lazy">
-        <div class="guide-body"><p class="guide-title">空き家<span>で困っている</span></p><p class="guide-sub">荷物がそのまま・解体すべきか・税金が心配な方へ。</p><p class="guide-more">空き家売却のページへ →</p></div>
+        <div class="guide-body"><p class="guide-title">空き家を<span>置いたままにしている</span></p><p class="guide-sub">荷物がそのまま・解体すべきか・税金が心配な方へ。</p><p class="guide-more">空き家売却のページへ →</p></div>
       </a>
       <a class="guide-card rv" data-d="2" href="/lp/urenai/" data-track="guide-urenai">
         <img src="/assets/img/sell-house-exterior.webp" alt="" loading="lazy">
-        <div class="guide-body"><p class="guide-title">売れない<span>と言われた</span></p><p class="guide-sub">他社で断られた・再建築不可など、条件が悪い物件も。</p><p class="guide-more">売れない家の相談へ →</p></div>
+        <div class="guide-body"><p class="guide-title">他社で<span>断られてしまった</span></p><p class="guide-sub">他社で断られた・再建築不可など、条件が悪い物件も。</p><p class="guide-more">売れない家の相談へ →</p></div>
       </a>
       <a class="guide-card rv" href="/area/" data-track="guide-area">
         <img src="/assets/img/area-kawanishi.webp" alt="" loading="lazy">
-        <div class="guide-body"><p class="guide-title">相場<span>を知りたい</span></p><p class="guide-sub">11市・町、2,144地区。国土交通省の実取引データから。</p><p class="guide-more">地区別の相場を見る →</p></div>
+        <div class="guide-body"><p class="guide-title">この家、<span>いくらくらい？</span></p><p class="guide-sub">11市・町、2,144地区。国土交通省の実取引データから。</p><p class="guide-more">地区別の相場を見る →</p></div>
       </a>
       <a class="guide-card rv" data-d="1" href="/area/kawanishi/" data-track="guide-fee">
         <img src="/assets/img/form-documents.webp" alt="" loading="lazy">
-        <div class="guide-body"><p class="guide-title">手順と費用<span>を確認</span></p><p class="guide-sub">相談・査定は無料。手数料の上限と計算例はこちら。</p><p class="guide-more">相場と費用の目安を見る →</p></div>
+        <div class="guide-body"><p class="guide-title">手順と費用が<span>分からない</span></p><p class="guide-sub">相談・査定は無料。手数料の上限と計算例はこちら。</p><p class="guide-more">相場と費用の目安を見る →</p></div>
       </a>
       <a class="guide-card rv" data-d="2" href="/about/" data-track="guide-about">
         <img src="/assets/img/about-meeting.webp" alt="" loading="lazy">
-        <div class="guide-body"><p class="guide-title">会社<span>について</span></p><p class="guide-sub">代表・免許・対応エリア。どんな会社か先に確認を。</p><p class="guide-more">会社概要を見る →</p></div>
+        <div class="guide-body"><p class="guide-title">相談して<span>大丈夫な会社か</span></p><p class="guide-sub">代表・免許・対応エリア。どんな会社か先に確認を。</p><p class="guide-more">会社概要を見る →</p></div>
       </a>
     </div>
     <div class="guide-flow rv"><p><b>相談の流れ</b></p><p>① 話を聞く（売るか未定でOK）</p><p>② 実取引データで価格を知る</p><p>③ 売る・売らないは、その後に決める</p><p>急かすことはしません。</p></div>
     <div class="guide-other rv">
       <h3>その他のページ</h3>
       <nav class="guide-other-grid" aria-label="その他のページ">
-        <a href="/akiya/kanri/" data-track="guide-kanri">空き家管理</a>
-        <a href="/akiya/shien-hojin/" data-track="guide-shien">支援法人について</a>
-        <a href="/tools/tax-check/" data-track="guide-tax">固定資産税チェック</a>
-        <a href="/lp/norikae/" data-track="guide-norikae">販売中の家の原因診断</a>
-        <a href="/buyer/" data-track="guide-buyer">買いたい方</a>
-        <a href="/sell/" data-track="guide-sell">売物件一覧</a>
-        <a href="/for-agent/" data-track="guide-agent">業者・士業の方</a>
-        <a href="/blog/" data-track="guide-blog">コラム</a>
-        <a href="/links/" data-track="guide-links">リンク集</a>
-        <a href="/lp/buy-japan/" data-track="guide-intl-en">English</a>
-        <a href="/lp/buy-japan/zh/" data-track="guide-intl-zh">中文</a>
-        <a href="/lp/buy-japan/ko/" data-track="guide-intl-ko">한국어</a>
+        <div class="guide-other-group">
+          <h4>買う方へ</h4>
+          <a href="/buyer/" data-track="guide-buyer">買いたい方</a>
+          <a href="/sell/" data-track="guide-sell">売物件一覧</a>
+        </div>
+        <div class="guide-other-group">
+          <h4>業者・専門家の方へ</h4>
+          <a href="/for-agent/" data-track="guide-agent">業者・士業の方</a>
+          <a href="/akiya/shien-hojin/" data-track="guide-shien">支援法人について</a>
+        </div>
+        <div class="guide-other-group">
+          <h4>ツール・制度</h4>
+          <a href="/akiya/kanri/" data-track="guide-kanri">空き家管理</a>
+          <a href="/tools/tax-check/" data-track="guide-tax">固定資産税チェック</a>
+          <a href="/lp/norikae/" data-track="guide-norikae">販売中の家の原因診断</a>
+          <a href="/blog/" data-track="guide-blog">コラム</a>
+          <a href="/links/" data-track="guide-links">リンク集</a>
+        </div>
       </nav>
     </div>
   </div>
@@ -818,7 +825,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
     <div class="ft-legal">
       <p>宅地建物取引業 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
       <p>当サイトの写真には、地域の雰囲気を伝えるためのイメージ写真が含まれます。物件・事例の写真については各ページに明記しています。</p>
-      <p class="ft-legal-links"><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a><a href="/sitemap/">サイトマップ</a></p>
+      <p class="ft-legal-links"><a href="/privacy/">プライバシーポリシー</a><a href="/terms/">利用規約</a><a href="/sitemap/">サイトマップ</a><a href="/lp/buy-japan/" data-track="footer-intl-en">English</a><a href="/lp/buy-japan/zh/" data-track="footer-intl-zh">中文</a><a href="/lp/buy-japan/ko/" data-track="footer-intl-ko">한국어</a></p>
       <p class="ft-copy">&copy; 2026 合同会社エージェントエール. All rights reserved.</p>
     </div>
   </div>
