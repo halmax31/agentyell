@@ -116,11 +116,25 @@
   });
   entry.appendChild(chips);
 
-  var needs = document.getElementById('needs');
-  var main = document.querySelector('main');
-  if (needs && needs.parentNode) needs.parentNode.insertBefore(entry, needs);
-  else if (main) main.appendChild(entry);
-  else return;
+  /* トップでは入口ブロック（悩みボタン）を出さず、丸い追従アイコンで話しかける形にする（2026-12-12 Taki指示） */
+  var isTop = location.pathname === '/';
+  if (isTop) {
+    var fab = el('button', 'diag-fab');
+    fab.type = 'button';
+    fab.setAttribute('data-track', 'diag-open');
+    fab.setAttribute('aria-label', 'エールくんに相談する');
+    var fabImg = el('img'); fabImg.src = ICON; fabImg.alt = ''; fabImg.loading = 'lazy';
+    fab.appendChild(fabImg);
+    fab.appendChild(el('span', 'diag-fab-label', '相談する'));
+    document.body.appendChild(fab);
+    entryBtn = fab;
+  } else {
+    var needs = document.getElementById('needs');
+    var main = document.querySelector('main');
+    if (needs && needs.parentNode) needs.parentNode.insertBefore(entry, needs);
+    else if (main) main.appendChild(entry);
+    else return;
+  }
 
   /* ---------- シート ---------- */
   var overlay = el('div', 'diag-overlay');
