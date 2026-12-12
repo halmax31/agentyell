@@ -280,6 +280,28 @@
     });
   });
 
+  // ---------- 7. 当てはまる？チェック（/lp/sozoku/。押した反応をその場で返す。回答はページ内だけで完結し、送信しない） ----------
+  Array.prototype.forEach.call(document.querySelectorAll('.lp2-checks'), function (list) {
+    var boxes = Array.prototype.slice.call(list.querySelectorAll('.lp2-check-in'));
+    var sec = list.closest ? list.closest('section') : null;
+    var hint = sec ? sec.querySelector('.lp2-check-hint') : null;
+    if (!boxes.length || !hint) return;
+    hint.setAttribute('aria-live', 'polite');
+    var fired = false;
+    function update() {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      hint.textContent = n
+        ? n + '個当てはまりました。1つでも当てはまれば、そのままで相談OKです。この下の相談ボタンからどうぞ。'
+        : '当てはまるものにチェックしてみてください。';
+      if (n && !fired) {
+        fired = true;
+        if (typeof gtag === 'function') gtag('event', 'lp_check', { lp: LP, check_count: n });
+        if (typeof window.clarity === 'function') window.clarity('event', 'lp_check');
+      }
+    }
+    boxes.forEach(function (b) { b.addEventListener('change', update); });
+  });
+
   // ---------- 4. 地域の取引事例 ----------
   Array.prototype.forEach.call(document.querySelectorAll('[data-lp-ac]'), function (root) {
     var sel = root.querySelector('.lp-ac-city');
