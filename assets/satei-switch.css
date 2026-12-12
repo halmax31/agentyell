@@ -1,15 +1,16 @@
 /* 査定入口2パターン切替（AI査定／写真があれば）2026-12-12 Taki指示
    主役はAI査定。写真は「そういうのもあるよ」程度の追加選択肢。
    左右スワイプ（scroll-snap）＋タブタップ両対応。JSなしでもスワイプ可。 */
-.ssw{max-width:520px;margin:0 auto 18px;text-align:left}
-.ssw,.ssw *{box-sizing:border-box}
+.ssw{width:100%;max-width:520px;margin:0 auto 18px;text-align:left;min-width:0}
+.ssw,.ssw *{box-sizing:border-box;min-width:0;max-width:100%}
 .ssw-tabs{display:flex;gap:4px;background:rgba(28,59,140,.10);border:1.5px solid rgba(28,59,140,.18);border-radius:999px;padding:4px}
 .ssw-tab{flex:1;appearance:none;border:0;background:transparent;font:inherit;font-size:14.5px;font-weight:700;color:#1C3B8C;padding:9px 6px;border-radius:999px;cursor:pointer;line-height:1.3}
 .ssw-tab[aria-selected="true"]{background:#1C3B8C;color:#fff;box-shadow:0 3px 10px rgba(15,38,96,.25)}
 .ssw-tab:focus-visible{outline:3px solid #E84080;outline-offset:2px}
-.ssw-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:16px;margin-top:10px}
+.ssw-track{display:flex;width:100%;max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:16px;margin-top:10px}
 .ssw-track::-webkit-scrollbar{display:none}
-.ssw-panel{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;background:#fff;border:1.5px solid #E0DDD5;border-radius:16px;padding:16px;box-sizing:border-box}
+.ssw-panel{flex:0 0 100%;width:100%;max-width:100%;min-width:0;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:#fff;border:1.5px solid #E0DDD5;border-radius:16px;padding:16px;box-sizing:border-box}
+.ssw-panel input,.ssw-panel select,.ssw-panel button{max-width:100%}
 .ssw-panel p{font-size:14px;line-height:1.7;color:#1a1a2e;margin:0 0 12px}
 .ssw-panel p b{color:#0F2660}
 .ssw-btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:16px;line-height:1.4;padding:14px 12px;border-radius:12px;color:#fff}

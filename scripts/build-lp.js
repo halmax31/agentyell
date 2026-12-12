@@ -222,11 +222,11 @@ function page({ lp, title, desc, crumb, main, variant }) {
     `<meta name="twitter:image" content="${img}">`,
     '<link rel="stylesheet" href="/assets/cms.css">',
     `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261212g' : '20261212g'}">`,
-    (LP_OFFER[lp] || v2) ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261212a">' : '',
+    (LP_OFFER[lp] || v2) ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261213a">' : '',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
-  return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n${v2 ? '' : LP_HEAD + '\n'}<main class="lp">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${(LP_OFFER[lp] || v2) ? '<script src="/assets/satei-switch.js?v=20261212a" defer></script>\n' : ''}<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
+  return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n${v2 ? '' : LP_HEAD + '\n'}<main class="lp">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${(LP_OFFER[lp] || v2) ? '<script src="/assets/satei-switch.js?v=20261213a" defer></script>\n' : ''}<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
 }
 
 // ---------- CTA ----------
