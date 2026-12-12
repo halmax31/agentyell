@@ -1,0 +1,35 @@
+/* 査定入口2パターン切替（AI査定／写真でもOK）2026-12-12 Taki指示
+   主役はAI査定。写真は「そういうのもあるよ」程度の追加選択肢。
+   左右スワイプ（scroll-snap）＋タブタップ両対応。JSなしでもスワイプ可。 */
+.ssw{max-width:520px;margin:0 auto 18px;text-align:left}
+.ssw,.ssw *{box-sizing:border-box}
+.ssw-tabs{display:flex;gap:4px;background:rgba(28,59,140,.10);border:1.5px solid rgba(28,59,140,.18);border-radius:999px;padding:4px}
+.ssw-tab{flex:1;appearance:none;border:0;background:transparent;font:inherit;font-size:14.5px;font-weight:700;color:#1C3B8C;padding:9px 6px;border-radius:999px;cursor:pointer;line-height:1.3}
+.ssw-tab[aria-selected="true"]{background:#1C3B8C;color:#fff;box-shadow:0 3px 10px rgba(15,38,96,.25)}
+.ssw-tab:focus-visible{outline:3px solid #E84080;outline-offset:2px}
+.ssw-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:16px;margin-top:10px}
+.ssw-track::-webkit-scrollbar{display:none}
+.ssw-panel{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;background:#fff;border:1.5px solid #E0DDD5;border-radius:16px;padding:16px;box-sizing:border-box}
+.ssw-panel p{font-size:14px;line-height:1.7;color:#1a1a2e;margin:0 0 12px}
+.ssw-panel p b{color:#0F2660}
+.ssw-btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:16px;line-height:1.4;padding:14px 12px;border-radius:12px;color:#fff}
+.ssw-btn small{display:block;font-size:12px;font-weight:400;opacity:.9;margin-top:2px}
+.ssw-btn-ai{background:#E84080}
+.ssw-btn-line{background:#06C755}
+.ssw-btn:active{transform:scale(.99)}
+.ssw-hint{text-align:center;font-size:12px;color:#5a5a6a;margin-top:8px}
+.ssw-dots{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.ssw-dot{width:7px;height:7px;border-radius:50%;background:rgba(28,59,140,.25)}
+.ssw-dot.on{background:#1C3B8C}
+/* トップhero（暗い写真背景）用 */
+.ssw-hero{margin:0 0 24px;max-width:430px}
+.ssw-hero .ssw-tabs{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35)}
+.ssw-hero .ssw-tab{color:#fff}
+.ssw-hero .ssw-tab[aria-selected="true"]{background:#fff;color:#0F2660}
+.ssw-hero .ssw-hint{color:rgba(255,255,255,.85)}
+.ssw-hero .ssw-dot{background:rgba(255,255,255,.4)}
+.ssw-hero .ssw-dot.on{background:#fff}
+/* LP FV用に少し詰める */
+.ssw-lp{margin:14px auto 4px}
+.ssw-lp .ssw-panel{padding:14px}
+@media (prefers-reduced-motion:reduce){.ssw-btn:active{transform:none}}

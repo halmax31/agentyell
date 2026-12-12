@@ -126,7 +126,28 @@ const LP_OFFER = {
 function lpOffer(lp) {
   const items = LP_OFFER[lp];
   if (!items) return '';
-  return `<div class="lp-offer"><p class="lp-offer-h">相談すると、まずこれが分かります</p><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="lp-offer-s">相談・査定は無料。売るかどうかは、その後に決めてください。LINEなら外観写真1枚＋住所だけでOK（名前・電話番号は不要、概算の目安は原則として翌営業日まで）。</p></div>`;
+  return `<div class="lp-offer"><p class="lp-offer-h">相談すると、まずこれが分かります</p><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="lp-offer-s">相談・査定は無料。売るかどうかは、その後に決めてください。</p></div>`;
+}
+// 査定入口2パターン（AI査定が主役／写真は追加選択肢）左右スワイプ切替 2026-12-12 Taki指示
+function lpSateiSwitch() {
+  return `<div class="ssw ssw-lp" data-ssw>
+<div class="ssw-tabs" role="tablist" aria-label="査定の方法">
+<button type="button" class="ssw-tab" role="tab" aria-selected="true">AI査定</button>
+<button type="button" class="ssw-tab" role="tab" aria-selected="false">写真でもOK</button>
+</div>
+<div class="ssw-track">
+<section class="ssw-panel" aria-label="AI査定">
+<p><b>約60秒で、価格の目安と根拠</b>が分かります。地区の実取引データが根拠です。</p>
+<a href="/form/" class="ssw-btn ssw-btn-ai" data-lp-cta="fv" data-kind="assess">無料でAI査定する<small>相談・査定は無料／売却の義務はありません</small></a>
+</section>
+<section class="ssw-panel" aria-label="写真で相談">
+<p>入力が面倒な方は、<b>外観写真1枚＋住所をLINEで送るだけ</b>でも大丈夫です。名前・電話番号は不要。概算の目安は原則として翌営業日までに代表からお返しします（現地確認後に確定します）。</p>
+<a href="${LINE_URL}" class="ssw-btn ssw-btn-line" target="_blank" rel="noopener" data-lp-cta="fv" data-kind="photo-line">LINEで写真を送る<small>相談だけでも大歓迎です</small></a>
+</section>
+</div>
+<p class="ssw-hint">← スワイプで切り替え →</p>
+<div class="ssw-dots" aria-hidden="true"><span class="ssw-dot on"></span><span class="ssw-dot"></span></div>
+</div>`;
 }
 // お客様の声2件（/voice/ 掲載の原文のまま。スタッフ返信は載せない）＋代表写真
 const LP_VOICES = [
@@ -167,8 +188,8 @@ function page({ lp, title, desc, crumb, main }) {
   }
   // FV成果物3点をFVのCTA直前に、声・代表・FAQ・CTA後の流れを締めセクションの直前に差し込む
   if (LP_OFFER[lp] && !main.includes('lp-offer')) {
-    if (main.includes('<div class="lp-cta lp-cta-fv">')) main = main.replace('<div class="lp-cta lp-cta-fv">', lpOffer(lp) + '\n<div class="lp-cta lp-cta-fv">');
-    else main = main.replace(/<p class="lp-next">/, lpOffer(lp) + '\n<p class="lp-next">');
+    if (main.includes('<div class="lp-cta lp-cta-fv">')) main = main.replace('<div class="lp-cta lp-cta-fv">', lpOffer(lp) + '\n' + lpSateiSwitch() + '\n<div class="lp-cta lp-cta-fv">');
+    else main = main.replace(/<p class="lp-next">/, lpOffer(lp) + '\n' + lpSateiSwitch() + '\n<p class="lp-next">');
   }
   if (!main.includes('id="trust"')) {
     main = main.replace('<section id="end"', lpTrustSec() + '\n' + lpFaqSec() + '\n<section id="end"');
@@ -195,10 +216,11 @@ function page({ lp, title, desc, crumb, main }) {
     `<meta name="twitter:image" content="${img}">`,
     '<link rel="stylesheet" href="/assets/cms.css">',
     '<link rel="stylesheet" href="/assets/lp.css?v=20261212e">',
+    LP_OFFER[lp] ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261212a">' : '',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : '',
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
-  return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n${LP_HEAD}\n<main class="lp">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
+  return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n${LP_HEAD}\n<main class="lp">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${LP_OFFER[lp] ? '<script src="/assets/satei-switch.js?v=20261212a" defer></script>\n' : ''}<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
 }
 
 // ---------- CTA ----------
