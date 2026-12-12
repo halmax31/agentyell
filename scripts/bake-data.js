@@ -154,7 +154,7 @@ function loadTemplate(root) {
 const MCTA_HTML = `<nav class="m-cta" aria-label="スマホ用クイック連絡">
   <a href="tel:0727028043" data-track="bar-tel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>電話する</a>
   <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener" data-track="bar-line"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>LINEで相談</a>
-  <a href="/form/" class="primary" data-track="bar-form"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h17"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg></span>無料AI査定</a>
+  <a href="/#needs" class="primary" data-track="bar-guide"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h17"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg></span>案内図</a>
 </nav>`;
 
 const PAGE_CSS = `<style>
@@ -271,7 +271,7 @@ function buildMain(data, results) {
     out.push('<section class="data-sec" id="' + r.slug + '">');
     out.push('<h2 class="cms-h2">' + esc(r.city) + 'の地区別 坪単価・相場データ</h2>');
     out.push('<p class="data-city-lead">' + esc(r.city) + 'の全' + r.districts.length + '地区・取引' + fmt(r.totalN) + '件分です（中央値の高い順）。' +
-      esc(r.city) + 'での売却の進め方は<a href="/area/' + r.slug + '/">' + esc(r.city) + 'のエリアページ</a>、ご自宅の個別の価格は<a href="/form/">無料AI査定</a>でご確認いただけます。</p>');
+      esc(r.city) + 'での売却の進め方は<a href="/area/' + r.slug + '/">' + esc(r.city) + 'のエリアページ</a>、ご自宅の個別の価格は無料AI査定でご確認いただけます。</p>');
     out.push('<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(r.city) + 'の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr>' +
       '<th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th>' +
       '<th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>');
@@ -456,7 +456,7 @@ function buildCityMain(data, slug, results) {
     (top ? '中央値が最も高いのは' + esc(top.name) + '（坪単価 ' + manTop + '万円/坪）です。' : '') +
     esc(data.source || '') + 'をもとにした公表データの集計です。</p>');
   out.push('<p style="font-size:15.5px;line-height:1.95;max-width:760px">' + esc(c.city) + 'の全' + ds.length + '地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。' +
-    esc(c.city) + 'での売却の進め方は<a href="/area/' + slug + '/">' + esc(c.city) + 'のエリアページ</a>、ご自宅の個別の価格は<a href="/form/">無料AI査定</a>でご確認いただけます。</p>');
+    esc(c.city) + 'での売却の進め方は<a href="/area/' + slug + '/">' + esc(c.city) + 'のエリアページ</a>、ご自宅の個別の価格は無料AI査定でご確認いただけます。</p>');
 
   out.push('<div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">');
   out.push('<div class="rs-stat"><div class="rs-stat-num">' + ds.length + '<small>地区</small></div><div class="rs-stat-label">対象地区数</div></div>');

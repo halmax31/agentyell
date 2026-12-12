@@ -85,7 +85,7 @@ function loadTemplate() {
 const MCTA_HTML = `<nav class="m-cta" aria-label="スマホ用クイック連絡">
   <a href="tel:${TEL}" data-track="bar-tel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>電話する</a>
   <a href="${LINE_URL}" class="line" target="_blank" rel="noopener" data-track="bar-line"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>LINEで相談</a>
-  <a href="/form/" class="primary" data-track="bar-form"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h17"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg></span>無料AI査定</a>
+  <a href="/#needs" class="primary" data-track="bar-guide"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h17"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg></span>案内図</a>
 </nav>`;
 
 // エールくん意図別トーク（docs/eeru-intent-map.md）。LP＝特定の悩みを受け止めて比べる材料へ
@@ -625,7 +625,7 @@ ${sec('fv', 'lp-fv lp-hero', `${kicker('家を売ったら、税金はどうな�
 <h1 class="lp-h1">売ったときの税金は、<br><em>利益が出た分</em>にかかります</h1>
 ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
 <p class="lp-lead">売却価格そのものに税金がかかるわけではありません。買ったときの費用などを差し引いて、利益（譲渡所得）が出た場合に、その分へ課税される仕組みです。ここでは一般的な仕組みと、よく使われる特例の概要だけを整理します。ご自身の場合にいくらかかるかは、税理士や税務署でご確認ください。</p>
-${ctaBlock('fv', 'まず、仕組みを3分で。', [ctaLink('line', 'fv', { primary: true, label: 'LINEで相談する', sub: '売るかどうか未定でもOK' }), ctaLink('assess', 'fv')])}
+${ctaBlock('fv', 'まず、仕組みを3分で。', [ctaLink('line', 'fv', { primary: true, label: 'LINEで相談する', sub: '売るかどうか未定でもOK' })])}
 ${next('税金が決まる3つの要素', 'how')}`)}
 
 ${sec('how', '', `${kicker('仕組み')}
@@ -722,7 +722,7 @@ ${sec('fv', 'lp-fv lp-fv-urenai lp-hero lp-hero-photo', `${kicker('他社で断�
 ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: wake, unit: '件', label: '訳あり条件の成約' }, { n: tc.length, unit: '種類', label: '条件の内訳' }])}
 <p class="lp-lead">最後にたどり着く相談先でありたい。当社の成約実績<b>${R.length}件</b>のうち<b>${wake}件</b>は、再建築不可・私道負担・相続した空き家など、売りにくい条件を抱えた家と土地でした（条件別の内訳は下の「証拠」で全件分を紹介しています）。</p>
 ${lpFig('/assets/img/area-residential-street-1080.webp', '住宅が並ぶ街並み', true)}
-${ctaBlock('fv', '', [ctaLink('phone', 'fv', { primary: true, label: '断られた家のことを電話で相談する' }), ctaLink('assess', 'fv')])}
+${ctaBlock('fv', '', [ctaLink('phone', 'fv', { primary: true, label: '断られた家のことを電話で相談する' })])}
 ${next('なぜ「売れない」と言われるのか', 'why')}`)}
 
 ${sec('why', '', `${kicker('売れない理由の類型')}
@@ -932,7 +932,6 @@ ${sec('gap', 'lp-sec-warm', `${kicker('正直に')}
 <h2 class="lp-h2">AI査定は目安。<br>最後は現地と条件で決まります</h2>
 ${diffHtml}
 <p class="lp-body">AI査定は、地区の取引データと入力いただいた条件から計算する概算です。不動産鑑定士による鑑定評価ではありません。現地を見て、道路・境界・建物の状態を確認してから、根拠のある査定額をお出しします。</p>
-${ctaBlock('middle', '', [ctaLink('assess', 'middle', { primary: true })])}
 ${next('相場と、実際の成約価格の関係', 'ev')}`)}
 
 ${ev.length ? sec('ev', '', `${kicker('証拠')}
@@ -1016,7 +1015,7 @@ function quizHtml() {
     </div>
     <div class="lp-quiz-result" data-quiz-result>
       <p class="lp-quiz-msg" data-quiz-msg>1つでも「はい」があった方は、売れない原因が家そのものではなく、価格設定や売り方の側にある可能性があります。原因の診断は無料です。うちに相談してみたら？</p>
-      ${ctaBlock('quiz', '', [ctaLink('line', 'quiz', { primary: true, label: 'LINEで売れない原因を診断する', sub: '今の担当者に知られずに相談できます' }), ctaLink('assess', 'quiz', { label: 'まず相場の答え合わせ（無料AI査定）' })])}
+      ${ctaBlock('quiz', '', [ctaLink('line', 'quiz', { primary: true, label: 'LINEで売れない原因を診断する', sub: '今の担当者に知られずに相談できます' })])}
     </div>
   </div>`;
 }
@@ -1141,7 +1140,7 @@ ${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker(`${esc(cfg.cityName)}で家
 ${statBand([{ n: R.length, unit: '件', label: `${cfg.cityName}での成約実績` }, { n: dists.length, unit: '地区', label: '市内の地区相場' }, { n: cases.length, unit: '件', label: '地域の訳あり取引事例' }])}
 <p class="lp-lead">${R.length ? `${esc(cfg.cityName)}での当社の成約実績は<b>${R.length}件</b>。` : ''}${st ? `市内<b>${dists.length}地区</b>の実取引データから、地区ごとの相場をお見せします。` : ''}</p>
 ${lpFig(`/assets/img/area-${cfg.slug}.webp`, `${cfg.cityName}の街並み`, true)}
-${ctaBlock('fv', '', [ctaLink('assess', 'fv', { primary: true, label: `${cfg.cityName}の家を無料でAI査定`, href: '/form/' }), ctaLink('phone', 'fv')])}
+${ctaBlock('fv', '', [ctaLink('phone', 'fv', { primary: true })])}
 ${next(`${esc(cfg.cityName)}はどんな街か`, 'town')}`)}
 
 ${featureLines.length || area.station || area.school ? sec('town', '', `${kicker('地域を知る')}
