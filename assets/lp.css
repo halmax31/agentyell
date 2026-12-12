@@ -14,6 +14,8 @@ main.lp{max-width:none!important;padding:0!important;margin:0!important}
 .lp-in{max-width:880px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
 .lp-kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--pink,#E84080);border-radius:999px;padding:4px 14px;margin-bottom:14px}
 .lp-sec-warm .lp-kicker{background:var(--navy,#1C3B8C)}
+/* 動的LP ?area= の差し込み行（assets/lp.js が許可リストの市名だけを入れる） */
+.lp-area-line{display:inline-block;font-size:14px;font-weight:700;color:var(--navy,#1C3B8C);background:#FDE7F0;border:1px solid #F5B8D0;border-radius:999px;padding:4px 14px;margin:0 0 12px}
 .lp-h1{font-family:var(--serif,'Noto Serif JP',serif);font-size:34px;line-height:1.4;font-weight:700;color:var(--navy-d,#0F2660);margin-bottom:18px;letter-spacing:.01em}
 .lp-h1 em,.lp-h2 em{font-style:normal;color:var(--pink,#E84080)}
 .lp-h2{font-family:var(--serif,'Noto Serif JP',serif);font-size:26px;line-height:1.5;font-weight:700;color:var(--navy-d,#0F2660);margin-bottom:20px}

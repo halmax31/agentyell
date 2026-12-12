@@ -1,4 +1,8 @@
 /* 集客用LP（/lp/<slug>/）のクライアント処理 — scripts/build-lp.js とセット
+ *  0. 動的LPパラメータ ?area=<11エリアのスラッグ>&creative=001（2026-12-12）
+ *     area は許可リスト外を無視し、見出し上に「○○市の方へ」を textContent で差し込み、
+ *     地区相場・取引事例ウィジェットの市を初期選択する。creative は3桁数字のみ計測用に保持。
+ *     パラメータなし／不正値では表示・挙動とも従来と完全一致。canonical/noindex は不変。
  *  1. GA4 lp_cta（lp / position / kind）… data-lp-cta を持つ要素のクリックで送る
  *     ※ phone_tap / mail_tap は assets/track.js、assess_complete はフォーム側、callback_submit は下の折り返し送信で発火
  *  2. 折り返し依頼（電話番号だけ）… トップページと同じ GAS 受け口（type:'callback'）
@@ -44,12 +48,54 @@
     }
   }
 
+  // ---------- 0b. 動的LPパラメータ ?area=&creative= ----------
+  var LP_AREAS = { kawanishi: '川西市', inagawa: '猪名川町', takarazuka: '宝塚市', itami: '伊丹市',
+    amagasaki: '尼崎市', kobe: '神戸市', osaka: '大阪市', nishinomiya: '西宮市',
+    neyagawa: '寝屋川市', kyoto: '京都市', ikeda: '池田市' };
+  var AREA = '', CREATIVE = '';
+  try {
+    var vsp = new URLSearchParams(location.search);
+    var va = vsp.get('area') || '';
+    // 市特化LP（/lp/kawanishi/）では他市の差し込みをしない（本文と食い違うため）
+    if (Object.prototype.hasOwnProperty.call(LP_AREAS, va) && !(LP_AREAS[LP] && va !== LP)) AREA = va;
+    var vc = vsp.get('creative') || '';
+    if (/^[0-9]{3}$/.test(vc)) CREATIVE = vc;
+  } catch (e) {}
+  if (AREA || CREATIVE) {
+    if (typeof gtag === 'function') gtag('event', 'lp_variant', { lp: LP, area: AREA, creative: CREATIVE, page: location.pathname });
+    if (typeof window.clarity === 'function') { window.clarity('set', 'lp_area', AREA); window.clarity('set', 'lp_creative', CREATIVE); }
+    // 査定フォームへ引き継ぐ（計測の紐付け用。表示は変えない）
+    Array.prototype.forEach.call(document.querySelectorAll('a[href^="/form/"]'), function (a) {
+      try {
+        var u = new URL(a.getAttribute('href'), location.origin);
+        if (AREA && !u.searchParams.get('area')) u.searchParams.set('area', AREA);
+        if (CREATIVE && !u.searchParams.get('creative')) u.searchParams.set('creative', CREATIVE);
+        a.setAttribute('href', u.pathname + u.search);
+      } catch (e) {}
+    });
+  }
+  if (AREA && LP.indexOf('buy-japan') !== 0) {
+    var h1 = document.querySelector('.lp-h1');
+    if (h1 && h1.parentNode) {
+      var areaLine = document.createElement('p');
+      areaLine.className = 'lp-area-line';
+      areaLine.textContent = LP_AREAS[AREA] + 'の方へ';
+      h1.parentNode.insertBefore(areaLine, h1);
+    }
+    // 地区相場ウィジェットの市を初期選択（下の初期化がこの値を読む）
+    Array.prototype.forEach.call(document.querySelectorAll('.lp-dist-city'), function (sel) {
+      if (sel.tagName === 'SELECT' && sel.querySelector('option[value="' + AREA + '"]')) sel.value = AREA;
+    });
+  }
+
   // ---------- 1. lp_cta ----------
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('[data-lp-cta]') : null;
     if (!el) return;
     var params = { lp: LP, position: el.getAttribute('data-lp-cta'), kind: el.getAttribute('data-kind') };
     if (SHINDAN[FROM]) params.from = FROM;
+    if (AREA) params.area = AREA;
+    if (CREATIVE) params.creative = CREATIVE;
     if (typeof gtag === 'function') gtag('event', 'lp_cta', params);
     if (typeof window.clarity === 'function') window.clarity('event', 'lp_cta_' + params.kind + '_' + params.position);
   }, true);
@@ -249,5 +295,10 @@
           '</td><td>' + esc((x.tags || []).join('・')) + '</td><td>' + esc(x.period || '') + '</td></tr>';
       }).join('');
     });
+    // ?area= 指定時は取引事例の市も初期選択する（許可リスト済みの AREA のみ）
+    if (AREA && sel.querySelector('option[value="' + AREA + '"]') && sel.value !== AREA) {
+      sel.value = AREA;
+      sel.dispatchEvent(new Event('change'));
+    }
   });
 })();

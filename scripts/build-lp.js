@@ -23,6 +23,9 @@
  *
  * 呼び出し:
  *   build-cms.js から buildAll(outDir, data) を呼ぶ（ビルド時に最新データで再生成）。
+ *   動的LPパラメータ（?area=<11エリア>&creative=001）は assets/lp.js が許可リスト方式で処理する。
+ *   生成HTML側に差し込み口は不要（パラメータなしでは従来表示と完全一致、canonical/noindex不変）。
+ *   エリアを増やしたら lp.js の LP_AREAS にも1行足すこと。
  *   単体で試す: node scripts/build-lp.js            … API から取得して OUT（既定はリポジトリ直下）に書く
  *               LP_FIXTURE=<dir> node scripts/build-lp.js … results.json / areas.json / areaCases_<slug>.json を使う
  *               LP_CITY_DEMO=1 … テンプレ確認用に、LP_CITIES 以外の市（猪名川町）も生成する（コミットしない）
