@@ -99,11 +99,79 @@ const LP_EERU_SPEECH = {
   norikae: 'ぼく、エールくん。売れないまま時間だけ過ぎるの、つらいよね。原因を分けて見ていこう。',
   kawanishi: 'ぼく、エールくん。川西の家、“この地区ではいくら？”だよね。相場から見ていこう。',
 };
+
+// ---------- LP構造改善 2026-12-12（簡素ヘッダー/フッター・FV成果物・声と代表・FAQ・CTA後の流れ） ----------
+// 煽り・限定・誇張は入れない。構造だけLP化し、トーンは正直なまま（Taki了承）。
+const LP_HEAD = `<header class="lp-head"><div class="lp-head-in">
+<a href="/" class="lp-head-logo" aria-label="AGEnt-YeLL トップへ"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL エージェントエール" width="1000" height="287"></picture></a>
+<a class="lp-head-tel" href="tel:${TEL}" data-lp-cta="header" data-kind="phone"><span>電話で相談</span><b>${TEL_DISP}</b><small>10:00〜19:00／日曜・祝日休み</small></a>
+</div></header>`;
+const LP_FOOT = `<footer class="lp-foot"><div class="lp-in">
+<p class="lp-foot-name">合同会社エージェントエール（AGEnt-YeLL）</p>
+<p>〒666-0017 兵庫県川西市火打1丁目20-10-1105／TEL ${TEL_DISP}（10:00〜19:00／日曜・祝日休み）</p>
+<p>宅地建物取引業者 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
+<p class="lp-foot-links"><a href="/about/">会社概要</a>／<a href="/privacy/">プライバシーポリシー</a>／<a href="/">トップページ</a></p>
+</div></footer>`;
+// FVで「もらえるもの3点」を具体化（LPごとに調整。価格の幅＋選択肢整理が基本形）
+const LP_OFFER = {
+  sozoku: ['実家の価格の幅（地区の実取引データが根拠）', '売る・貸す・持ち続ける、選択肢の整理', '特例の期限に間に合うかの段取り'],
+  urenai: ['断られた理由の診断（条件のどこが問題か）', '条件に合った売り方と買い手の探し方', '価格の幅と、買取も含めた手残りの比較'],
+  satei: ['地区の相場（中央値と、中央の約半数が入る幅）', 'あなたの家のAI査定額（約60秒）', '査定額の根拠になった取引データ'],
+  kawanishi: ['川西市の地区別相場（実取引データ）', 'あなたの家の価格の幅（AI査定）', '仲介と買取、両方の手残りの比較'],
+  zeikin: ['指定リスクの目安（5問チェック）', '持ち続けるコストの整理', '売る場合の価格の幅'],
+  'baikyaku-zeikin': ['税金の仕組みの整理（一般的な制度の概要）', '売る場合の価格の幅', '税理士へ相談する前の段取り'],
+  kaitori: ['買取価格と、その根拠（地域の取引データ）', '仲介で売った場合との手残りの比較', '残置物そのまま・現状渡しの可否'],
+  norikae: ['売れない原因の診断（価格か、売り方か）', '地区の相場との答え合わせ', '今の契約の見直し方の整理'],
+};
+function lpOffer(lp) {
+  const items = LP_OFFER[lp];
+  if (!items) return '';
+  return `<div class="lp-offer"><p class="lp-offer-h">相談すると、まずこれが分かります</p><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="lp-offer-s">相談・査定は無料。売るかどうかは、その後に決めてください。</p></div>`;
+}
+// お客様の声2件（/voice/ 掲載の原文のまま。スタッフ返信は載せない）＋代表写真
+const LP_VOICES = [
+  { kind: '不動産オーナー', name: 'L様', text: '私は関西を中心に大家業をしている者です。先日、売却することにした物件があるのですが売却を決めた日から迅速に動いていただきとても助かりました。初めてお会いした時から、電話やメールのやり取りもとても丁寧でとても助かっています。他の会社では預かってくれないような小さな物件でもとても親身になって相談してくださりました。また次回も、是非エージェントエールさんにお願いしたいと考えています。今後ともよろしくお願い申し上げます。' },
+  { kind: '売主様', name: '門真市の西岡様', text: '依頼中もアフターフォローもすごく丁寧に対応していただきました。とても信頼、安心してお任せすることが出来ました。ありがとうございました。' },
+];
+function lpTrustSec() {
+  return sec('trust', 'lp-sec-warm', `${kicker('お客様の声と、代表のこと')}
+<h2 class="lp-h2">声の数より、<br>成約の事実で選んでください</h2>
+<div class="lp-voices">${LP_VOICES.map((v) => `<figure class="lp-voice"><blockquote>${esc(v.text)}</blockquote><figcaption>${esc(v.kind)}　${esc(v.name)}</figcaption></figure>`).join('')}</div>
+<p class="lp-note">お客様の声は、ご本人に掲載の許可をいただいたものだけを、原文のまま載せています。<a href="/voice/">すべてのお客様の声を見る →</a></p>
+<div class="lp-rep"><img src="/assets/img/koji-rep.jpg" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
+<div><p class="lp-rep-name">代表　瀧幸治<span>宅地建物取引士（国家資格）</span></p>
+<p>正直に言います。知識はAI、成約数は大手、経験は老舗に敵いません。それでも「分からない」を調べずに終わらせないこと、一人で急がず伴走することは、うちの約束です。相談だけでも大歓迎です。</p></div></div>`);
+}
+const LP_FAQ = [
+  ['査定や相談をしたら、営業の電話がたくさん来ますか？', '来ません。ご連絡の方法と時間帯は、ご希望に合わせます。「もう連絡しないで」と言っていただければ、そこで止めます。'],
+  ['売るかどうか決まっていなくても相談できますか？', 'できます。むしろ決める前の方が、選択肢が多く残ります。価格の幅と選択肢を整理したうえで、売らないという結論でも構いません。'],
+  ['遠方に住んでいても大丈夫ですか？', '大丈夫です。現地確認や役所の調査はこちらで行い、ご連絡は電話・LINE・郵送など、ご都合に合わせます。'],
+  ['相談や査定に費用はかかりますか？', 'かかりません。相談・AI査定は無料で、売却の義務もありません。実際に売却が成約した場合に、法定上限内の仲介手数料をいただきます。'],
+  ['連絡したら、返信はいつ来ますか？', '営業時間（10:00〜19:00／日曜・祝日除く）内に受け付けたものは、原則として翌営業日までにご連絡します。LINEは写真を送るだけでも大丈夫です。'],
+];
+function lpFaqSec() {
+  return sec('faq', '', `${kicker('よくある不安に、先にお答えします')}
+<h2 class="lp-h2">相談の前に、<br>気になること</h2>
+<div class="lp-faq">${LP_FAQ.map((f) => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>
+<div class="lp-after"><p class="lp-after-h">ボタンを押した後は、こうなります</p>
+<ol><li><b>LINE・電話・AI査定</b>のどれかで、状況をお聞かせください。写真だけでも大丈夫です。</li>
+<li><b>翌営業日までに</b>代表の瀧からご連絡します。しつこい営業はしません。</li>
+<li>価格の幅と選択肢を整理してお渡しします。<b>売るかどうかは、その後に決めてください。</b></li></ol></div>`);
+}
+
 function page({ lp, title, desc, crumb, main }) {
   const speech = LP_EERU_SPEECH[lp];
   if (speech && !main.includes('<!--EERU-INTENT-->')) {
     main = main.replace(/<p class="lp-lead">[\s\S]*?<\/p>/, (m) =>
       m + `\n<!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>${speech}</p></div><!--/EERU-INTENT-->`);
+  }
+  // FV成果物3点をFVのCTA直前に、声・代表・FAQ・CTA後の流れを締めセクションの直前に差し込む
+  if (LP_OFFER[lp] && !main.includes('lp-offer')) {
+    if (main.includes('<div class="lp-cta lp-cta-fv">')) main = main.replace('<div class="lp-cta lp-cta-fv">', lpOffer(lp) + '\n<div class="lp-cta lp-cta-fv">');
+    else main = main.replace(/<p class="lp-next">/, lpOffer(lp) + '\n<p class="lp-next">');
+  }
+  if (!main.includes('id="trust"')) {
+    main = main.replace('<section id="end"', lpTrustSec() + '\n' + lpFaqSec() + '\n<section id="end"');
   }
   const p = `/lp/${lp}/`;
   const url = SITE + p, img = SITE + '/assets/og.png';
@@ -130,7 +198,7 @@ function page({ lp, title, desc, crumb, main }) {
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : '',
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
-  return `${TPL.head}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n${TPL.header}\n<main class="lp">\n${main}\n</main>\n${TPL.footer}\n${MCTA_HTML}\n${TPL.script}\n<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
+  return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n${LP_HEAD}\n<main class="lp">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
 }
 
 // ---------- CTA ----------
@@ -1498,6 +1566,32 @@ IX_COPY.ko = (S) => ({
   },
 });
 
+
+// buy-japan: 代表写真＋FAQ（可能な範囲。声は原文性を守るため翻訳掲載しない）
+const IX_TRUST = {
+  en: { kicker: 'WHO YOU DEAL WITH', h2: 'A small, licensed agency — and the owner answers',
+    rep: 'Koji Taki, representative and licensed real-estate agent. Honestly: our knowledge leans on AI, our deal count cannot match the majors, and our history cannot match the old firms. What we promise is to never leave a question unexamined, and to walk with you at your pace.',
+    faq: [['Will I get pushy sales calls?', 'No. We contact you the way and at the times you prefer, and stop when you say stop.'],
+      ['Can I ask before deciding to buy?', 'Yes. A frank first read on what your budget can buy here is free, with no obligation.'],
+      ['How fast do you reply?', 'We reply to email within one business day in principle (office hours 10:00–19:00 JST, closed Sundays and holidays).']] },
+  zh: { kicker: '与您对接的人', h2: '小型持牌中介，由代表亲自回复',
+    rep: '代表瀧幸治，持牌宅地建物取引士。坦率地说：我们的知识靠AI，成交量比不过大公司，资历比不过老牌公司。我们承诺的是：不把“不知道”留着不管，并按您的节奏陪您走完全程。',
+    faq: [['会接到强行推销的电话吗？', '不会。我们按您希望的方式和时间联系，您说停就停。'],
+      ['还没决定买，可以先咨询吗？', '可以。我们会坦率告诉您这个预算在这里能买到什么样的房产，咨询免费，无任何义务。'],
+      ['回复要多久？', '原则上在1个工作日内回复邮件（日本时间10:00–19:00，周日及节假日休息）。']] },
+  ko: { kicker: '상담 담당', h2: '작은 공인 중개사, 대표가 직접 답합니다',
+    rep: '대표 다키 고지, 공인 택지건물거래사. 솔직히 말씀드리면 지식은 AI, 거래 건수는 대형사, 경력은 오래된 회사를 이길 수 없습니다. 대신 ‘모른다’를 그냥 두지 않고, 고객의 속도에 맞춰 함께 가는 것을 약속합니다.',
+    faq: [['강매 전화가 오나요?', '오지 않습니다. 원하시는 방식과 시간에 맞춰 연락하고, 중단 요청 시 바로 멈춥니다.'],
+      ['구매를 결정하기 전에 상담할 수 있나요?', '네. 예산으로 이곳에서 무엇을 살 수 있는지 솔직하게 알려드립니다. 상담은 무료이며 의무는 없습니다.'],
+      ['답장은 얼마나 걸리나요?', '원칙적으로 영업일 기준 1일 이내에 이메일로 답장합니다(일본 시간 10:00–19:00, 일요일·공휴일 휴무).']] },
+};
+function ixTrust(lang) {
+  const T = IX_TRUST[lang];
+  return ixSec('trust', '', `${ixKick(T.kicker)}<h2 class="ix-h2">${T.h2}</h2>
+<div class="ix-rep"><img src="/assets/img/koji-rep.jpg" alt="Koji Taki" width="504" height="672" loading="lazy"><p>${T.rep}</p></div>
+<div class="ix-faq">${T.faq.map((f) => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>`);
+}
+
 // ---------- 外国人LPの組み立て ----------
 function lpBuyIntl(D, lang) {
   if (!TPL) loadTemplate();
@@ -1517,7 +1611,7 @@ function lpBuyIntl(D, lang) {
     steps: (cls) => ixSteps(L, cls),
     notes: (cls) => ixNotes(L, cls),
   };
-  const main = ixHero(L) + '\n' + order.map((k, i) => render[k](i % 2 ? 'ix-sec-warm' : '')).join('\n') + '\n' + ixEnd(L);
+  const main = ixHero(L) + '\n' + order.map((k, i) => render[k](i % 2 ? 'ix-sec-warm' : '')).join('\n') + '\n' + ixTrust(lang) + '\n' + ixEnd(L);
   return pageIntl(lang, L, main);
 }
 

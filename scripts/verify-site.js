@@ -107,8 +107,10 @@ for (const p of PAGES) {
   const count090 = (p) => (readPage(p).match(/tel:09081616489/g) || []).length;
   const dedicated090 = ['about/index.html', 'for-agent/index.html'];
   // links/ はヘッダー・フッターなしの単独ページ（電話カードは072のみ）なので090掲載なしが正
-  const intl090 = ['lp/buy-japan/index.html', 'lp/buy-japan/zh/index.html', 'lp/buy-japan/ko/index.html', 'links/index.html'];
-  const bad090 = PAGES.filter(p => intl090.includes(p) ? count090(p) !== 0
+  // LPは2026-12-12に簡素ヘッダー（ロゴ＋072のみ）へ変更したため、LP全ページも090掲載なしが正
+  const intl090 = ['links/index.html'];
+  const isLp090 = (p) => p.startsWith('lp/');
+  const bad090 = PAGES.filter(p => (intl090.includes(p) || isLp090(p)) ? count090(p) !== 0
     : dedicated090.includes(p) ? count090(p) !== 3 : count090(p) !== 2);
   if (bad090.length === 0) {
     pass('090番号の掲載範囲が正しい (ヘッダー営業電話＋フッター注記＋about/for-agentの営業電話枠)');

@@ -130,3 +130,9 @@
   .ix{padding-bottom:0}
   .ix-foot{padding-bottom:110px}
 }
+.ix-rep{display:flex;gap:16px;align-items:flex-start;margin:14px 0}
+.ix-rep img{width:96px;height:auto;border-radius:10px;flex:none}
+.ix-faq{display:grid;gap:10px;margin-top:14px}
+.ix-faq details{border:1px solid #E0DDD5;border-radius:12px;padding:4px 16px;background:#fff}
+.ix-faq summary{font-weight:700;padding:12px 0;cursor:pointer}
+.ix-faq details p{padding:0 0 14px}
