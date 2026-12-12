@@ -103,6 +103,10 @@ a{color:inherit;text-decoration:none}
 .hnav a{font-size:14.5px;font-weight:500;color:var(--muted);transition:color .2s}
 .hnav a:hover{color:var(--navy-d)}
 .hact{display:flex;gap:12px;align-items:center}
+.lang-pill{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--border,#E0DDD5);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:700;white-space:nowrap;flex:none;background:#fff}
+.lang-pill a{color:var(--navy-d,#0F2660);padding:2px 3px}
+.lang-pill a:hover{color:var(--pink,#E84080)}
+.lang-pill .sep{color:#C9C4B8;font-weight:400}
 .htel{font-size:14.5px;font-weight:700;color:var(--navy-d)}
 .btn-hdr{background:var(--pink);color:#fff;padding:10px 20px;border-radius:var(--r);font-size:13.5px;font-weight:700;white-space:nowrap}
 
@@ -528,6 +532,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
       </div>
     </nav>
     <div class="hact">
+      <nav class="lang-pill" aria-label="Language"><a href="/lp/buy-japan/" hreflang="en" data-track="header-intl-en">EN</a><span class="sep">/</span><a href="/lp/buy-japan/zh/" hreflang="zh" data-track="header-intl-zh">中文</a><span class="sep">/</span><a href="/lp/buy-japan/ko/" hreflang="ko" data-track="header-intl-ko">한국어</a></nav>
       <a href="tel:09081616489" class="hdr-sales" data-track="header-sales"><span>営業電話はコチラ</span><b>090-8161-6489</b></a>
       <div>
         <a href="tel:0727028043" class="htel">072-702-8043</a>
@@ -908,11 +913,12 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   // 数字カウントアップ（実データの数字のみ。表示値は元のテキストに戻す）
   var nums=document.querySelectorAll('.hero-nums b,.trs-badge b,.trs-nums b');
   function count(el){
-    var raw=el.textContent.replace(/,/g,''),end=parseFloat(raw);
-    if(isNaN(end)||reduced)return;
+    var orig=el.textContent,m=orig.replace(/,/g,'').match(/^(\D*)([0-9]+(?:\.[0-9]+)?)(\D*)$/);
+    if(!m||reduced)return;
+    var end=parseFloat(m[2]);if(isNaN(end))return;
     var t0=null,dur=900;
     function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),v=Math.round(end*(1-Math.pow(1-k,3)));
-      el.textContent=v.toLocaleString('ja-JP');if(k<1)requestAnimationFrame(step);else el.textContent=Number(raw).toLocaleString('ja-JP');}
+      el.textContent=m[1]+v.toLocaleString('ja-JP')+m[3];if(k<1)requestAnimationFrame(step);else el.textContent=orig;}
     requestAnimationFrame(step);
   }
   if('IntersectionObserver' in window){
