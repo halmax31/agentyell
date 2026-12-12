@@ -330,3 +330,15 @@ main.lp{max-width:none!important;padding:0!important;margin:0!important}
 .lp-after-h{font-weight:800;color:var(--navy-d,#0F2660);margin-bottom:10px}
 .lp-after ol{margin:0;padding-left:1.4em;display:grid;gap:8px;font-size:14.5px;line-height:1.8}
 @media (min-width:760px){.lp-voices{grid-template-columns:1fr 1fr}.lp-head-logo img{height:40px}.lp-rep img{width:132px}}
+
+/* モバイルFV圧縮 2026-12-12：CTAを1画面内へ（実機相当確認） */
+@media (max-width:759px){
+  .lp-fv{padding:22px 0 26px}
+  .lp-fv .lp-h1{font-size:29px;line-height:1.35;margin-bottom:12px}
+  .lp-fv .lp-kicker{margin-bottom:10px}
+  .lp-fv .lp-lead{font-size:15px;line-height:1.7;margin-bottom:12px}
+  .lp-fv .cms-guide{display:none}
+  .lp-offer{padding:12px 14px;margin:14px 0 2px}
+  .lp-offer li{line-height:1.45}
+  .lp-offer-s{margin-top:6px}
+}

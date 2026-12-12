@@ -194,7 +194,7 @@ function page({ lp, title, desc, crumb, main }) {
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${img}">`,
     '<link rel="stylesheet" href="/assets/cms.css">',
-    '<link rel="stylesheet" href="/assets/lp.css">',
+    '<link rel="stylesheet" href="/assets/lp.css?v=20261212e">',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : '',
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
