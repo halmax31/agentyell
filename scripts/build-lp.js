@@ -114,7 +114,7 @@ const LP_FOOT = `<footer class="lp-foot"><div class="lp-in">
 </div></footer>`;
 // FVで「もらえるもの3点」を具体化（LPごとに調整。価格の幅＋選択肢整理が基本形）
 const LP_OFFER = {
-  sozoku: ['実家の価格の幅（地区の実取引データが根拠）', '売る・貸す・持ち続ける、選択肢の整理', '特例の期限に間に合うかの段取り'],
+  sozoku: ['実家の価格の幅（地区の実取引データが根拠）', '売る・貸す・持ち続ける、選択肢の整理', '特例の期限を意識した、売却スケジュールの整理（使えるかの判断は税理士が行います）'],
   urenai: ['断られた理由の診断（条件のどこが問題か）', '条件に合った売り方と買い手の探し方', '価格の幅と、買取も含めた手残りの比較'],
   satei: ['地区の相場（中央値と、中央の約半数が入る幅）', 'あなたの家のAI査定額（約60秒）', '査定額の根拠になった取引データ'],
   kawanishi: ['川西市の地区別相場（実取引データ）', 'あなたの家の価格の幅（AI査定）', '仲介と買取、両方の手残りの比較'],
@@ -137,17 +137,17 @@ function lpTrustSec() {
   return sec('trust', 'lp-sec-warm', `${kicker('お客様の声と、代表のこと')}
 <h2 class="lp-h2">声の数より、<br>成約の事実で選んでください</h2>
 <div class="lp-voices">${LP_VOICES.map((v) => `<figure class="lp-voice"><blockquote>${esc(v.text)}</blockquote><figcaption>${esc(v.kind)}　${esc(v.name)}</figcaption></figure>`).join('')}</div>
-<p class="lp-note">お客様の声は、ご本人に掲載の許可をいただいたものだけを、原文のまま載せています。<a href="/voice/">すべてのお客様の声を見る →</a></p>
+<p class="lp-note">掲載の許可をいただいた声のうち2件を、原文のまま抜粋しています（全件は下のリンクから）。<a href="/voice/">すべてのお客様の声を見る →</a></p>
 <div class="lp-rep"><img src="/assets/img/koji-rep.jpg" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
 <div><p class="lp-rep-name">代表　瀧幸治<span>宅地建物取引士（国家資格）</span></p>
 <p>正直に言います。知識はAI、成約数は大手、経験は老舗に敵いません。それでも「分からない」を調べずに終わらせないこと、一人で急がず伴走することは、うちの約束です。相談だけでも大歓迎です。</p></div></div>`);
 }
 const LP_FAQ = [
-  ['査定や相談をしたら、営業の電話がたくさん来ますか？', '来ません。ご連絡の方法と時間帯は、ご希望に合わせます。「もう連絡しないで」と言っていただければ、そこで止めます。'],
+  ['査定や相談をしたら、営業の電話がたくさん来ますか？', 'たくさん来ることはありません。最初のご連絡のあとは、ご希望の方法と頻度に合わせます。「もう連絡しないで」と言っていただければ、そこで止めます。'],
   ['売るかどうか決まっていなくても相談できますか？', 'できます。むしろ決める前の方が、選択肢が多く残ります。価格の幅と選択肢を整理したうえで、売らないという結論でも構いません。'],
   ['遠方に住んでいても大丈夫ですか？', '大丈夫です。現地確認や役所の調査はこちらで行い、ご連絡は電話・LINE・郵送など、ご都合に合わせます。'],
   ['相談や査定に費用はかかりますか？', 'かかりません。相談・AI査定は無料で、売却の義務もありません。実際に売却が成約した場合に、法定上限内の仲介手数料をいただきます。'],
-  ['連絡したら、返信はいつ来ますか？', '営業時間（10:00〜19:00／日曜・祝日除く）内に受け付けたものは、原則として翌営業日までにご連絡します。LINEは写真を送るだけでも大丈夫です。'],
+  ['連絡したら、返信はいつ来ますか？', '営業時間（10:00〜19:00／日曜・祝日除く）内に受け付けたものは、原則として翌営業日までにご連絡します。年末年始などの休業期間や、営業時間外に受け付けたものは、その次の営業日以降のご連絡になります。LINEは写真を送るだけでも大丈夫です。'],
 ];
 function lpFaqSec() {
   return sec('faq', '', `${kicker('よくある不安に、先にお答えします')}
@@ -155,7 +155,7 @@ function lpFaqSec() {
 <div class="lp-faq">${LP_FAQ.map((f) => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>
 <div class="lp-after"><p class="lp-after-h">ボタンを押した後は、こうなります</p>
 <ol><li><b>LINE・電話・AI査定</b>のどれかで、状況をお聞かせください。写真だけでも大丈夫です。</li>
-<li><b>翌営業日までに</b>代表の瀧からご連絡します。しつこい営業はしません。</li>
+<li><b>原則として翌営業日までに</b>、代表の瀧からご連絡します。しつこい営業はしません。</li>
 <li>価格の幅と選択肢を整理してお渡しします。<b>売るかどうかは、その後に決めてください。</b></li></ol></div>`);
 }
 
@@ -761,7 +761,7 @@ function lpSozoku(D) {
   const subTitle = withYear.length ? '築40年を超える家でも売れた実績' : `${subTags.join('・') || '条件のある家'}でも売れた実績`;
   const main = `
 ${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker('親の家を相続した方へ')}
-<h1 class="lp-h1">相続した実家、<br><em>置いたまま</em>が<br>一番高くつく</h1>
+<h1 class="lp-h1">相続した実家、<br><em>置いたまま</em>のほうが<br>高くつくことも</h1>
 ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: sozoku.length, unit: '件', label: '相続と記録された成約' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
 <p class="lp-lead">特例の期限・固定資産税・管理の手間。売るかどうかは、相場と条件を知ってから決められます。</p>
 ${lpFig('/assets/img/akiya-old-wooden-house.webp', '相続した実家の古い木造住宅', true)}
@@ -1571,19 +1571,19 @@ IX_COPY.ko = (S) => ({
 const IX_TRUST = {
   en: { kicker: 'WHO YOU DEAL WITH', h2: 'A small, licensed agency — and the owner answers',
     rep: 'Koji Taki, representative and licensed real-estate agent. Honestly: our knowledge leans on AI, our deal count cannot match the majors, and our history cannot match the old firms. What we promise is to never leave a question unexamined, and to walk with you at your pace.',
-    faq: [['Will I get pushy sales calls?', 'No. We contact you the way and at the times you prefer, and stop when you say stop.'],
+    faq: [['Will I get pushy sales calls?', 'We will not keep calling you. We contact you the way and at the times you prefer. Tell us to stop and we will.'],
       ['Can I ask before deciding to buy?', 'Yes. A frank first read on what your budget can buy here is free, with no obligation.'],
-      ['How fast do you reply?', 'We reply to email within one business day in principle (office hours 10:00–19:00 JST, closed Sundays and holidays).']] },
+      ['How fast do you reply?', 'In principle, we reply to email within one business day (office hours 10:00–19:00 JST, closed Sundays and holidays). Messages received outside office hours or during year-end/New Year holidays are answered from the next business day.']] },
   zh: { kicker: '与您对接的人', h2: '小型持牌中介，由代表亲自回复',
     rep: '代表瀧幸治，持牌宅地建物取引士。坦率地说：我们的知识靠AI，成交量比不过大公司，资历比不过老牌公司。我们承诺的是：不把“不知道”留着不管，并按您的节奏陪您走完全程。',
-    faq: [['会接到强行推销的电话吗？', '不会。我们按您希望的方式和时间联系，您说停就停。'],
+    faq: [['会接到强行推销的电话吗？', '我们不会反复打电话推销。首次联系后，按您希望的方式和频率联系。您说停，我们就停。'],
       ['还没决定买，可以先咨询吗？', '可以。我们会坦率告诉您这个预算在这里能买到什么样的房产，咨询免费，无任何义务。'],
-      ['回复要多久？', '原则上在1个工作日内回复邮件（日本时间10:00–19:00，周日及节假日休息）。']] },
+      ['回复要多久？', '原则上在1个工作日内回复邮件（日本时间10:00–19:00，周日及节假日休息）。营业时间外或年末年初假期收到的邮件，将从下一个工作日起回复。']] },
   ko: { kicker: '상담 담당', h2: '작은 공인 중개사, 대표가 직접 답합니다',
     rep: '대표 다키 고지, 공인 택지건물거래사. 솔직히 말씀드리면 지식은 AI, 거래 건수는 대형사, 경력은 오래된 회사를 이길 수 없습니다. 대신 ‘모른다’를 그냥 두지 않고, 고객의 속도에 맞춰 함께 가는 것을 약속합니다.',
-    faq: [['강매 전화가 오나요?', '오지 않습니다. 원하시는 방식과 시간에 맞춰 연락하고, 중단 요청 시 바로 멈춥니다.'],
+    faq: [['강매 전화가 오나요?', '반복해서 전화하지 않습니다. 첫 연락 이후에는 원하시는 방식과 빈도에 맞춰 연락합니다. 중단 요청 시 바로 멈춥니다.'],
       ['구매를 결정하기 전에 상담할 수 있나요?', '네. 예산으로 이곳에서 무엇을 살 수 있는지 솔직하게 알려드립니다. 상담은 무료이며 의무는 없습니다.'],
-      ['답장은 얼마나 걸리나요?', '원칙적으로 영업일 기준 1일 이내에 이메일로 답장합니다(일본 시간 10:00–19:00, 일요일·공휴일 휴무).']] },
+      ['답장은 얼마나 걸리나요?', '원칙적으로 영업일 기준 1일 이내에 이메일로 답장합니다(일본 시간 10:00–19:00, 일요일·공휴일 휴무). 영업시간 외나 연말연시 휴무 기간에 받은 메일은 다음 영업일 이후에 답장합니다.']] },
 };
 function ixTrust(lang) {
   const T = IX_TRUST[lang];

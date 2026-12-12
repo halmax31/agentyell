@@ -724,6 +724,16 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
 }
 
 // ---------- 口コミ ----------
+// 法務・個人情報優先の差し替え（2026-12-12 Claude法務チェック、記録: research/lp-legal-fixes-2026-12-12.md）
+// シート側の原文が残っていても、生成時に必ずこの形にする（再生成で戻らないためのガード）。
+// L様スタッフ返信: 「売れない物はありませんので」→「売り方を一緒に考えて精一杯やらせていただきます!!」、
+// お客様個人情報（第一号のお客様・20代・アパレル・東京大阪を行き来する実業家）は削除。
+function legalSafeReply(reply) {
+  return String(reply || '')
+    .replace(/弊社の記念すべき第一号のお客様です！\n?/g, '')
+    .replace(/初めてお会いした時、20代という若さに驚きました。[^\n]*実業家です。/g, '')
+    .replace(/売れない物はありませんので精一杯やらせていただきます/g, '売り方を一緒に考えて精一杯やらせていただきます');
+}
 const stars = (n) => n >= 1 && n <= 5 ? '★'.repeat(n) + '☆'.repeat(5 - n) : '';
 function reviewHtml(r, dealByCase, dealByResult) {
   const deal = (r.caseId && dealByCase ? dealByCase[r.caseId] : null) || (r.resultId && dealByResult ? dealByResult[r.resultId] : null);
@@ -732,14 +742,14 @@ function reviewHtml(r, dealByCase, dealByResult) {
   ${stars(r.rating) ? `<div class="vc-stars"><a href="#review-form" title="口コミを投稿する">${stars(r.rating)}</a></div>` : ''}
   <p class="vc-text">${esc(r.text).replace(/\n/g, '<br>')}</p>
   <div class="vc-meta"><div class="vc-who">${esc(r.label)}${r.date ? `<span>${jpDate(r.date)} 投稿</span>` : ''}</div></div>
-  ${r.reply ? `<div class="vc-reply"><b>AGEnt-YeLLより：</b>${esc(r.reply).replace(/\n/g, '<br>')}</div>` : ''}
+  ${r.reply ? `<div class="vc-reply"><b>AGEnt-YeLLより：</b>${esc(legalSafeReply(r.reply)).replace(/\n/g, '<br>')}</div>` : ''}
   ${deal ? `<a href="/results/" style="display:block;margin-top:10px;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:13.5px;text-decoration:none;color:inherit">成約事例：${esc(deal.city)}${esc(deal.town)}・${esc(deal.type)}・成約価格 <b>${Number(deal.priceMan || 0).toLocaleString('ja-JP')}万円</b></a>` : ''}
 </article>`;
 }
 
 // ---------- 記事 → 集客用LP への本文リンク（導線マップの穴「ブログ記事→LPへの本文リンクなし」の解消） ----------
 const POST_LP = {
-  'sozoku-akiya-tokurei': ['/lp/sozoku/', '相続した実家、置いたままが一番高くつく', '特例の期限・相続人が遠方の場合の進め方・相続した家の成約事例をまとめています。'],
+  'sozoku-akiya-tokurei': ['/lp/sozoku/', '相続した実家、置いたままのほうが高くつくことも', '特例の期限・相続人が遠方の場合の進め方・相続した家の成約事例をまとめています。'],
   'akiya-kaitori-vs-chukai-01': ['/lp/kaitori/', '空き家の買取、仲介との違いは“手残り”で比べる', '買取が向く条件と、当社が成約させてきた訳あり物件の実績を見る。'],
   'akiya-kaitori-vs-chukai-02': ['/lp/kaitori/', '空き家の買取、仲介との違いは“手残り”で比べる', '買取が向く条件と、当社が成約させてきた訳あり物件の実績を見る。'],
   'akiya-koteishisanzei-6bai': ['/lp/zeikin/', '土地の固定資産税が“最大約6倍”になるのは、どんな家か', 'リスクチェック・持ち続けるコスト・地区相場・成約実績で、判断材料をまとめています。'],
