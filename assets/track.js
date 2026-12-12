@@ -16,7 +16,7 @@
     var href = a.getAttribute('href') || '';
     var placement = a.getAttribute('data-track') || 'none';
     if (href.indexOf('tel:') === 0) {
-      if (typeof gtag === 'function') gtag('event', 'phone_tap', { page: location.pathname, placement: placement });
+      if (typeof gtag === 'function') gtag('event', 'phone_tap', Object.assign({ page: location.pathname, placement: placement }, window.__aeAttr ? window.__aeAttr() : {}));
       if (typeof fbq === 'function') fbq('track', 'Contact', { content_name: 'phone', content_category: location.pathname });
       var isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
       if (!isTouch) {
@@ -27,9 +27,9 @@
         alert('電話番号 ' + fmtTel(digits) + ' をコピーしました。\nお使いの電話からおかけください（平日・土 10:00〜19:00）。');
       }
     } else if (href.indexOf('mailto:') === 0) {
-      if (typeof gtag === 'function') gtag('event', 'mail_tap', { page: location.pathname, placement: placement });
+      if (typeof gtag === 'function') gtag('event', 'mail_tap', Object.assign({ page: location.pathname, placement: placement }, window.__aeAttr ? window.__aeAttr() : {}));
     } else {
-      if (typeof gtag === 'function') gtag('event', 'line_tap', { page: location.pathname, placement: placement });
+      if (typeof gtag === 'function') gtag('event', 'line_tap', Object.assign({ page: location.pathname, placement: placement }, window.__aeAttr ? window.__aeAttr() : {}));
       if (typeof fbq === 'function') fbq('track', 'Contact', { content_name: 'line', content_category: location.pathname });
     }
   }, true);
@@ -51,6 +51,7 @@
   function ga(name, params) {
     if (typeof gtag !== 'function') return;
     var p = { page: location.pathname };
+    if (window.__aeAttr) { var at = window.__aeAttr(); for (var ak in at) p[ak] = at[ak]; }
     if (params) for (var k in params) p[k] = params[k];
     gtag('event', name, p);
   }
@@ -153,4 +154,80 @@
       gtag('event', 'diag_landing', { diag_q1: p.get('q1') || '', diag_q2: p.get('q2') || '', diag_q3: p.get('q3') || '', diag_code: (p.get('ds') || '').slice(0, 12), page: location.pathname });
     }
   } catch (e) {}
+})();
+
+/* 投稿別漏斗計測（2026-12-12）: プロフィール遷移→リンククリック→LINE追加→査定開始
+ * 流入UTM（utm_source/medium/campaign/content）をセッション内 first-touch で保持し、
+ * cta_click / links_click / line_tap 等に attr_* として付ける。utm_content=投稿ID
+ * （例 reel-07 / post-08）が投稿別集計のキー。プロフィールリンク経由は投稿IDが
+ * 付かないため attr_post=none になる（投稿別はストーリーのリンクスタンプ・
+ * コメント欄リンク等、投稿ごとに貼れる場所で utm_content を付けて初めて分かれる）。
+ * 送るのは媒体名・投稿IDだけ。個人情報・入力値は送らない。
+ * 内部除外端末では GA4 自体が無効化されているため、ここでも送信は発生しない
+ * （gtag は dataLayer に積むだけで ga-disable により送信されない。既存計測と同じ扱い）。
+ * /links/ では内部リンクのUTMを流入UTMで上書きし、TikTok/YouTube流入が
+ * 従来の固定値 utm_source=instagram に化けるのを防ぐ（流入UTMが無い場合は従来値のまま）。 */
+(function () {
+  function clean(v) {
+    v = String(v || '').toLowerCase();
+    return /^[a-z0-9][a-z0-9_-]{0,39}$/.test(v) ? v : '';
+  }
+  var attr = null;
+  try {
+    var q = new URLSearchParams(location.search);
+    var cur = {
+      source: clean(q.get('utm_source')), medium: clean(q.get('utm_medium')),
+      campaign: clean(q.get('utm_campaign')), post: clean(q.get('utm_content'))
+    };
+    var stored = null;
+    try { stored = JSON.parse(sessionStorage.getItem('ae_attr') || 'null'); } catch (e) {}
+    if (cur.source || cur.post) {
+      attr = cur;
+      try { sessionStorage.setItem('ae_attr', JSON.stringify(attr)); } catch (e) {}
+    } else {
+      attr = stored;
+    }
+  } catch (e) {}
+  window.__aeAttr = function () {
+    if (!attr || (!attr.source && !attr.post)) return {};
+    return {
+      attr_source: attr.source || 'none', attr_medium: attr.medium || 'none',
+      attr_campaign: attr.campaign || 'none', attr_post: attr.post || 'none'
+    };
+  };
+  if (!attr || (!attr.source && !attr.post)) return;
+
+  // Clarity録画の絞り込み用タグ（媒体名・投稿IDのみ）
+  try {
+    if (typeof window.clarity === 'function') {
+      if (attr.source) window.clarity('set', 'attr_source', attr.source);
+      if (attr.post) window.clarity('set', 'attr_post', attr.post);
+    }
+  } catch (e) {}
+
+  // 投稿別リンクからの着地（セッション×投稿で1回だけ）
+  try {
+    if (attr.post && typeof gtag === 'function') {
+      var key = 'ae_funnel_landing_' + attr.post;
+      if (!sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key, '1');
+        var p = window.__aeAttr(); p.page = location.pathname;
+        gtag('event', 'funnel_landing', p);
+      }
+    }
+  } catch (e) {}
+
+  // /links/ の内部リンクへ流入UTMを引き継ぐ（固定instagram上書きの是正）
+  if (location.pathname === '/links/' || location.pathname === '/links') {
+    document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+      try {
+        var u = new URL(a.getAttribute('href'), location.origin);
+        if (attr.source) u.searchParams.set('utm_source', attr.source);
+        if (attr.medium) u.searchParams.set('utm_medium', attr.medium);
+        if (attr.campaign) u.searchParams.set('utm_campaign', attr.campaign);
+        if (attr.post) u.searchParams.set('utm_content', attr.post);
+        a.setAttribute('href', u.pathname + u.search + u.hash);
+      } catch (e) {}
+    });
+  }
 })();
