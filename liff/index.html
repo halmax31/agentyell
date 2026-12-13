@@ -13,6 +13,8 @@ var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/m
 (function () {
   var msg = document.getElementById('msg');
   var q = new URLSearchParams(location.search);
+  if (q.get('progress_token')) { location.href = 'https://agentyell.jp/progress/?t='
+    + encodeURIComponent(q.get('progress_token')) + '&via=line'; return; }
   if (!LIFF_ID || LIFF_ID.indexOf('__') === 0) { msg.textContent = '準備中だよ。LINEで「相続」と送ってね。'; return; }
   liff.init({ liffId: LIFF_ID }).then(function () {
     if (!liff.isLoggedIn()) { liff.login(); return; }

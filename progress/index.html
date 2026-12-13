@@ -8,38 +8,89 @@ body{font-family:-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;background
 .lead{font-size:15px;line-height:1.8}.card{background:#fff;border:1px solid #E3DCCB;border-radius:14px;padding:8px 16px;margin:16px 0}
 label{display:flex;gap:12px;align-items:center;padding:14px 2px;border-bottom:1px solid #EFE9DC;font-size:16px;line-height:1.6;cursor:pointer}
 label:last-child{border-bottom:none}input[type=checkbox]{width:26px;height:26px;accent-color:#E84080;flex:none}
-.bar{height:12px;background:#E9E2D2;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#E84080;width:0;transition:width .3s}
-button{width:100%;padding:16px;font-size:17px;font-weight:800;color:#fff;background:#E84080;border:none;border-radius:12px;cursor:pointer}
-button:disabled{background:#C9C9D2}.mail{width:100%;box-sizing:border-box;padding:13px;font-size:16px;border:1px solid #E3DCCB;border-radius:10px;margin:6px 0 14px}
+label.done{color:#9A9AA6;cursor:default}
+label.done.txt{text-decoration:line-through}
+label.done input{accent-color:#B9B9C2}
+label.picked{background:#FFF4F8}
+.badge{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:#9A9AA6}
+.bar{height:12px;background:#E9E2D2;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#E84080;width:0;transition:width.3s}
+button,.btn{display:block;width:100%;box-sizing:border-box;padding:16px;font-size:17px;font-weight:800;color:#fff;background:#E84080;border:none;border-radius:12px;cursor:pointer;text-align:center;text-decoration:none;margin:0 0 10px}
+button:disabled{background:#C9C9D2}.btn.line{background:#06C755}.btn.gray{background:#8A8A96}
+.btn small{display:block;font-size:12px;font-weight:400;margin-top:4px}
+.mail{width:100%;box-sizing:border-box;padding:13px;font-size:16px;border:1px solid #E3DCCB;border-radius:10px;margin:6px 0 14px}
 #msg{font-size:16px;line-height:1.8;text-align:center}.small{color:#5A5A6A;font-size:13px;line-height:1.7}
+h2{font-size:17px;color:#1C3B8C;border-left:5px solid #E84080;padding-left:12px;margin:28px 0 12px}
 </style></head><body><div class="wrap">
 <h1>エールくんの進捗管理</h1>
-<p class="lead">できてる項目にチェックして、まとめて送ってね。相談が必要なら、いつでも<a href="https://lin.ee/lTGIkc2">LINE</a>か電話 072-702-8043 へ。</p>
+<p class="lead">できてる項目にチェックを入れて、まとめて送ってね。チェックしただけではまだ送られないよ。すでにできた項目はグレーで斜線が入っているよ。</p>
 <div class="bar"><i id="fill"></i></div><p class="small" id="count"></p>
 <div class="card" id="list"><p>読み込んでいるよ…</p></div>
 <div id="mailbox" hidden><label style="border:none;padding-bottom:0">進捗メールを受け取るアドレス（任意）</label>
 <input class="mail" id="email" type="email" placeholder="example@mail.jp"></div>
-<button id="send" disabled>できてる項目をまとめて送る</button>
+<button id="send" disabled>チェックして進捗をまとめて送る</button>
+<a class="btn line" id="linebtn" href="https://lin.ee/lTGIkc2">LINEで進捗を送る</a>
 <p id="msg"></p>
+<div id="consult" hidden>
+<h2>返信はこのまま送信ください</h2>
+<p class="small">下のボタンを押すと、返信の下書きが自動で入ります。そのまま送信するだけでOKです。</p>
+<div id="consultbtns"></div>
+<a class="btn line" href="https://lin.ee/lTGIkc2">LINEで相談する</a>
+<a class="btn" style="background:#1C3B8C" href="tel:0727028043">電話 072-702-8043</a>
+</div>
 </div><script>
 var GAS='https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
 var token=new URLSearchParams(location.search).get('t')||'';
 var list=document.getElementById('list'),send=document.getElementById('send'),msg=document.getElementById('msg');
 function post(body){return fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(function(r){return r.json();});}
-function refresh(){var boxes=list.querySelectorAll('input:checked'),all=list.querySelectorAll('input');
-document.getElementById('fill').style.width=(all.length?boxes.length/all.length*100:0)+'%';
-document.getElementById('count').textContent='進み具合 '+boxes.length+' / '+all.length+' つ';}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function refresh(){
+var all=list.querySelectorAll('input'),checked=list.querySelectorAll('input:checked'),
+fresh=list.querySelectorAll('input:checked:not(:disabled)');
+document.getElementById('fill').style.width=(all.length?checked.length/all.length*100:0)+'%';
+document.getElementById('count').textContent='進み具合 '+checked.length+' / '+all.length+' つ'
++(fresh.length?'（新しくチェック '+fresh.length+' つ）':'');
+send.disabled=!fresh.length;
+send.textContent=fresh.length?'進捗をまとめて送る（新しく'+fresh.length+'つ）':'チェックして進捗をまとめて送る';
+[].forEach.call(all,function(b){b.closest('label').classList.toggle('picked',b.checked&&!b.disabled);});
+}
+function consultBtns(){
+var verbs=[['SOUDAN','相談したい','このまま送信するだけで、担当から返信します',false],
+['SHIRYO','次の資料がほしい','手順と期限をまとめたメールが自動で届きます',false],
+['DENWA','電話で相談したい','電話番号を書いて送信してください',false],
+['STOP','案内は不要','今後のご案内を止めます',true]];
+document.getElementById('consultbtns').innerHTML=verbs.map(function(v){
+var body='\n※このまま送信ください（上の行は消さないでください）\n\n'
++(v[0]==='SOUDAN'?'相談したいです。\n\nお名前：\n今の状況（一言でOK）：'
+:v[0]==='DENWA'?'電話で相談したいです。\n\nお名前：\n電話番号：\nつながりやすい時間帯：'
+:v[0]==='SHIRYO'?'次の資料をください。':'今後の案内は不要です。');
+return '<a class="btn'+(v[3]?' gray':'')+'" href="mailto:hello@agentyell.jp?subject='
++encodeURIComponent('Re: エールくんから：進捗管理')+'&body='+encodeURIComponent(body)+'">「'
++v[1]+'」と返信する<small>'+v[2]+'</small></a>';}).join('');
+document.getElementById('consult').hidden=false;
+}
+if(token)document.getElementById('linebtn').href=
+'https://liff.line.me/2013154328-0TpJdzv3?progress_token='+encodeURIComponent(token);
 post({type:'progress_get',token:token}).then(function(j){
 if(!j||!j.ok){list.innerHTML='<p>リンクが見つからなかったよ。メールやLINEのリンクから開いてね。</p>';return;}
 document.querySelector('h1').textContent=j.title;
 list.innerHTML=j.lines.map(function(s,i){
-return '<label><input type="checkbox" value="'+(i+1)+'"'+(j.done.indexOf(i+1)>=0?' checked':'')+'>'+s.replace(/</g,'&lt;')+'</label>';}).join('');
+var done=j.done.indexOf(i+1)>=0;
+return '<label class="'+(done?'done':'')+'"><input type="checkbox" value="'+(i+1)+'"'
++(done?' checked disabled':'')+'><span class="txt">'+esc(s)+'</span>'
++(done?'<span class="badge">できたね</span>':'')+'</label>';}).join('');
 if(!j.hasEmail)document.getElementById('mailbox').hidden=false;
-list.addEventListener('change',refresh);refresh();send.disabled=false;
+list.addEventListener('change',refresh);refresh();consultBtns();
 }).catch(function(){list.innerHTML='<p>読み込めなかったよ。少し待って開き直してね。</p>';});
 send.onclick=function(){send.disabled=true;msg.textContent='送っているよ…';
 var done=[].map.call(list.querySelectorAll('input:checked'),function(b){return parseInt(b.value,10);});
 post({type:'progress_update',token:token,done:done,email:document.getElementById('email').value})
-.then(function(j){msg.textContent=(j&&j.ok)?'記録したよ。進捗メールも送ったよ。相談だけでもOKだよ。':'送れなかったよ。もう一度押してね。';send.disabled=false;})
-.catch(function(){msg.textContent='送れなかったよ。もう一度押してね。';send.disabled=false;});};
+.then(function(j){
+if(j&&j.ok){
+[].forEach.call(list.querySelectorAll('input:checked:not(:disabled)'),function(b){
+b.disabled=true;var lb=b.closest('label');lb.classList.remove('picked');lb.classList.add('done');
+lb.insertAdjacentHTML('beforeend','<span class="badge">できたね</span>');});
+msg.textContent='記録したよ。進捗メールも送ったよ。相談だけでもOKだよ。';
+}else msg.textContent='送れなかったよ。もう一度押してね。';
+refresh();})
+.catch(function(){msg.textContent='送れなかったよ。もう一度押してね。';refresh();});};
 </script></body></html>
