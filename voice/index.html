@@ -167,28 +167,55 @@ footer a{color:rgba(255,255,255,.5)}
 .logo,.hlogo{display:inline-flex;align-items:center;gap:10px}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
 .logo-mark{width:36px;height:36px;border-radius:8px;display:block;flex:none}
 
-/* 口コミチャット（2026-12-14）: エールくん誘導。本人の言葉を並べるだけで、褒め言葉は足さない */
+/* 口コミチャット（2026-12-14 UI改善）: 会話パネル化・選択肢は1列カード・進捗表示。
+   エールくんは本人の言葉を並べるだけで、褒め言葉は足さない（文言・順序は不変） */
 .rvchat{display:none;margin-bottom:8px}
 .rvchat.on{display:block}
-.rvc-log{display:flex;flex-direction:column;gap:12px}
-.rvc-row{display:flex;gap:10px;align-items:flex-start}
+.rvc-panel{background:linear-gradient(180deg,#F7F3EA,#FCFAF4);border:1.5px solid #E7DFCE;border-radius:18px;padding:20px 18px 16px}
+.rvc-head{margin-bottom:18px}
+.rvc-head-row{display:flex;align-items:center;gap:10px}
+.rvc-head-av{width:40px;height:40px;object-fit:contain;flex:none;background:#fff;border:1.5px solid #E7DFCE;border-radius:50%;padding:3px}
+.rvc-name{font-size:15.5px;font-weight:700;color:var(--navy-d);letter-spacing:.02em}
+.rvc-step{margin-left:auto;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rvc-bar{height:6px;background:#E9E2D2;border-radius:999px;margin-top:12px;overflow:hidden}
+.rvc-bar span{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--navy),var(--pink));border-radius:999px;transition:width .45s var(--ease)}
+.rvc-log{display:flex;flex-direction:column;gap:14px}
+@keyframes rvcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rvc-row,.rvc-opts,.rvc-input{animation:rvcIn .35s var(--ease) both}
+.rvc-row{display:flex;gap:8px;align-items:flex-start}
 .rvc-row.me{justify-content:flex-end}
-.rvc-av{width:44px;height:44px;object-fit:contain;flex:none;background:#fff;border:1.5px solid var(--border);border-radius:50%;padding:3px}
-.rvc-bub{max-width:82%;background:var(--warm,#faf6ef);border:1.5px solid var(--border);border-radius:4px 16px 16px 16px;padding:12px 16px;font-size:15.5px;line-height:1.8;color:var(--ink,#222)}
-.rvc-row.me .rvc-bub{background:rgba(232,64,128,.08);border-color:rgba(232,64,128,.3);border-radius:16px 4px 16px 16px}
-.rvc-opts{display:flex;flex-wrap:wrap;gap:9px;margin:2px 0 4px 54px}
-.rvc-opt{background:#fff;border:2px solid var(--navy);color:var(--navy);font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;cursor:pointer;font-family:inherit}
-.rvc-opt:hover{background:var(--navy);color:#fff}
-.rvc-input{margin:2px 0 4px 54px}
-.rvc-input textarea,.rvc-input input[type=text]{width:100%;box-sizing:border-box;border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit;line-height:1.7}
-.rvc-next{margin-top:10px;background:var(--pink);color:#fff;border:none;padding:12px 28px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
-.rvc-next:disabled{opacity:.45;cursor:default}
-.rvc-skip{margin-left:12px;background:none;border:none;color:var(--muted);font-size:14px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:8px 2px}
-.rvc-confirm{display:flex;gap:9px;align-items:flex-start;margin:12px 0 0 54px;font-size:14.5px;line-height:1.7;cursor:pointer}
-.rvc-confirm input{width:20px;height:20px;flex:none;margin-top:2px}
-.rvc-toggle{text-align:center;margin:16px 0 0}
-.rvc-toggle button{background:none;border:none;color:var(--muted);font-size:14px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:8px}
-@media(max-width:800px){.rvc-opts,.rvc-input,.rvc-confirm{margin-left:0}.rvc-bub{max-width:86%}}
+.rvc-av{width:36px;height:36px;object-fit:contain;flex:none;background:#fff;border:1.5px solid #E7DFCE;border-radius:50%;padding:2px;margin-top:2px}
+.rvc-bub{max-width:calc(100% - 44px);background:#fff;border:1px solid #E9E2D2;border-radius:6px 18px 18px 18px;padding:12px 15px;font-size:16px;line-height:1.75;color:var(--text);box-shadow:0 1px 4px rgba(15,38,96,.07);overflow-wrap:anywhere}
+.rvc-row.me .rvc-bub{max-width:86%;background:var(--navy);border-color:var(--navy);color:#fff;border-radius:18px 6px 18px 18px;box-shadow:0 2px 8px rgba(28,59,140,.22)}
+.rvc-opts{display:flex;flex-direction:column;gap:8px}
+.rvc-opt{position:relative;display:flex;align-items:center;width:100%;min-height:52px;text-align:left;background:#fff;border:1.5px solid #D8DEEA;color:var(--navy-d);font-weight:700;font-size:15.5px;line-height:1.45;padding:12px 40px 12px 16px;border-radius:14px;cursor:pointer;font-family:inherit;transition:border-color .18s,background .18s,transform .12s}
+.rvc-opt::after{content:'\203A';position:absolute;right:16px;top:50%;transform:translateY(-54%);font-size:22px;font-weight:400;color:#9AA7C4;line-height:1}
+.rvc-opt:hover{border-color:var(--navy);background:#EEF2FB}
+.rvc-opt:active,.rvc-opt.sel{border-color:var(--pink);background:rgba(232,64,128,.07);transform:scale(.995)}
+.rvc-input textarea{width:100%;box-sizing:border-box;background:#fff;border:1.5px solid #D8DEEA;border-radius:14px;padding:13px 15px;font-size:16px;font-family:inherit;line-height:1.7;resize:vertical;outline:none;transition:border-color .18s,box-shadow .18s}
+.rvc-input textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(232,64,128,.16)}
+.rvc-actions{margin-top:12px;display:flex;flex-direction:column;gap:4px}
+.rvc-next{width:100%;min-height:56px;background:var(--pink);color:#fff;border:none;padding:14px 28px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(232,64,128,.28);transition:background .18s,transform .12s,opacity .18s}
+.rvc-next:hover:not(:disabled){background:var(--pink-l)}
+.rvc-next:active:not(:disabled){transform:scale(.99)}
+.rvc-next:disabled{opacity:.4;cursor:default;box-shadow:none}
+.rvc-skip{width:100%;min-height:48px;background:none;border:none;color:var(--muted);font-size:14.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit;padding:10px 2px}
+.rvc-confirm{display:flex;gap:11px;align-items:flex-start;margin-top:14px;background:#fff;border:1.5px solid #D8DEEA;border-radius:14px;padding:14px 15px;font-size:15px;line-height:1.7;cursor:pointer}
+.rvc-confirm input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:var(--pink);cursor:pointer}
+.rvc-input .form-note{margin-top:12px}
+.rvc-toggle{text-align:center;margin:10px 0 0}
+.rvc-toggle button{background:none;border:none;color:var(--muted);font-size:14.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit;padding:12px 16px;min-height:48px}
+.rvc-opt:focus-visible,.rvc-next:focus-visible,.rvc-skip:focus-visible,.rvc-toggle button:focus-visible{outline:3px solid rgba(232,64,128,.45);outline-offset:2px}
+@media(min-width:641px){.rvc-opts{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:600px){
+  .form-sec{padding:48px 0}
+  .form-box{padding:26px 14px 20px;border-radius:18px}
+  .form-title{font-size:20px}
+  .form-sub{font-size:15px;line-height:1.75;margin-bottom:20px}
+  .rvc-panel{padding:16px 10px 12px;border-radius:16px}
+  .rvc-head{margin-bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){.rvc-row,.rvc-opts,.rvc-input{animation:none}.rvc-bar span{transition:none}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
@@ -355,7 +382,17 @@ footer a{color:rgba(255,255,255,.5)}
       </div>
 
       <div class="rvchat" id="rvchat" aria-live="polite">
-        <div class="rvc-log" id="rvc-log"></div>
+        <div class="rvc-panel">
+          <div class="rvc-head">
+            <div class="rvc-head-row">
+              <img class="rvc-head-av" src="/assets/img/ailekun.webp" alt="" width="40" height="40">
+              <span class="rvc-name">エールくん</span>
+              <span class="rvc-step" id="rvc-step">1 / 5</span>
+            </div>
+            <div class="rvc-bar" aria-hidden="true"><span id="rvc-bar-fill"></span></div>
+          </div>
+          <div class="rvc-log" id="rvc-log"></div>
+        </div>
         <p class="rvc-toggle"><button type="button" id="rvc-to-form">いつものフォームで書く</button></p>
       </div>
       <form id="review-form-el" novalidate>
@@ -526,22 +563,34 @@ document.getElementById('gmap-post-btn').addEventListener('click',()=>{
   if(!chat||!log||!form)return;
   const st={who:'',status:'',good:'',concern:'',draft:''};
   const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function progress(n){
+    const fill=document.getElementById('rvc-bar-fill'),label=document.getElementById('rvc-step');
+    if(fill)fill.style.width=(n/5*100)+'%';
+    if(label)label.textContent=n+' / 5';
+  }
+  function reveal(el){
+    const r=el.getBoundingClientRect();
+    if(r.bottom>window.innerHeight-72)el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+  }
   function bub(text,me){
     const row=document.createElement('div');row.className='rvc-row'+(me?' me':'');
-    row.innerHTML=(me?'':'<img class="rvc-av" src="/assets/img/ailekun.webp" alt="エールくん" width="44" height="44">')+'<div class="rvc-bub">'+esc(text).replace(/\n/g,'<br>')+'</div>';
-    log.appendChild(row);row.scrollIntoView({behavior:'smooth',block:'nearest'});return row;
+    row.innerHTML=(me?'':'<img class="rvc-av" src="/assets/img/ailekun.webp" alt="エールくん" width="36" height="36">')+'<div class="rvc-bub">'+esc(text).replace(/\n/g,'<br>')+'</div>';
+    log.appendChild(row);reveal(row);return row;
   }
   function opts(list,fn){
     const box=document.createElement('div');box.className='rvc-opts';
     list.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='rvc-opt';b.textContent=o;
-      b.onclick=()=>{box.remove();bub(o,true);fn(o);};box.appendChild(b);});
-    log.appendChild(box);box.scrollIntoView({behavior:'smooth',block:'nearest'});
+      b.onclick=()=>{if(box.dataset.done)return;box.dataset.done='1';b.classList.add('sel');
+        setTimeout(()=>{box.remove();bub(o,true);fn(o);},reduced?0:180);};box.appendChild(b);});
+    log.appendChild(box);reveal(box);
   }
   function textIn(ph,btnLabel,allowSkip,fn){
     const box=document.createElement('div');box.className='rvc-input';
-    box.innerHTML='<textarea rows="3" maxlength="600" placeholder="'+esc(ph)+'"></textarea><div><button type="button" class="rvc-next">'+esc(btnLabel)+'</button>'+(allowSkip?'<button type="button" class="rvc-skip">ない・スキップ</button>':'')+'</div>';
-    log.appendChild(box);
-    const ta=box.querySelector('textarea');ta.focus();
+    box.innerHTML='<textarea rows="3" maxlength="600" placeholder="'+esc(ph)+'"></textarea><div class="rvc-actions"><button type="button" class="rvc-next">'+esc(btnLabel)+'</button>'+(allowSkip?'<button type="button" class="rvc-skip">ない・スキップ</button>':'')+'</div>';
+    log.appendChild(box);reveal(box);
+    const ta=box.querySelector('textarea');
+    if(window.matchMedia&&matchMedia('(pointer: fine)').matches)ta.focus();
     box.querySelector('.rvc-next').onclick=()=>{const v=ta.value.trim();if(!v){ta.focus();return;}box.remove();bub(v,true);fn(v);};
     const sk=box.querySelector('.rvc-skip');if(sk)sk.onclick=()=>{box.remove();bub('（スキップ）',true);fn('');};
   }
@@ -554,12 +603,13 @@ document.getElementById('gmap-post-btn').addEventListener('click',()=>{
     return '相談のみ';
   }
   function stepDraft(){
+    progress(5);
     st.draft=[sent(st.good),sent(st.concern)].filter(Boolean).join('\n');
     bub('ありがとう。あなたの言葉をそのまま並べたよ。これでどう？\n直したいところは自由に直してね。ぼくが言葉を足したりはしないよ。');
     const box=document.createElement('div');box.className='rvc-input';
     box.innerHTML='<textarea rows="4" maxlength="1000" aria-label="口コミ文面"></textarea>'
-      +'<label class="rvc-confirm" style="margin-left:0"><input type="checkbox" id="rvc-agree"><span>これは自分の実体験で、文面は自分で確認しました。星の数や内容の指定・特典がないことも分かりました。</span></label>'
-      +'<div><button type="button" class="rvc-next" disabled>この文面で投稿する</button></div>'
+      +'<label class="rvc-confirm"><input type="checkbox" id="rvc-agree"><span>これは自分の実体験で、文面は自分で確認しました。星の数や内容の指定・特典がないことも分かりました。</span></label>'
+      +'<div class="rvc-actions"><button type="button" class="rvc-next" disabled>この文面で投稿する</button></div>'
       +'<p class="form-note" style="text-align:left">投稿内容を確認し、掲載の許可が確認できたものを掲載します。個人が特定される情報は掲載しません。</p>';
     log.appendChild(box);
     const ta=box.querySelector('textarea');ta.value=st.draft;
@@ -573,22 +623,26 @@ document.getElementById('gmap-post-btn').addEventListener('click',()=>{
       form.style.display='';
       if(form.requestSubmit)form.requestSubmit();else form.dispatchEvent(new Event('submit',{cancelable:true}));
     };
-    box.scrollIntoView({behavior:'smooth',block:'nearest'});
+    reveal(box);
   }
   function stepConcern(){
+    progress(4);
     bub('逆に、気になった点や直してほしい点はある？\nなければスキップで大丈夫だよ。');
     textIn('気になった点があれば、そのまま書いてください','次へ',true,v=>{st.concern=v;if(!st.good&&!st.concern){bub('一言だけでも大丈夫だよ。全体の印象を教えてほしいな。');textIn('全体の印象を一言で','文面を作る',false,w=>{st.good=w;stepDraft();});}else stepDraft();});
   }
   function stepGood(){
+    progress(3);
     bub('どうだったか、簡単に教えてほしいな。\n良かった点があれば、あなたの言葉でそのまま書いてね。一言でも大丈夫。');
     textIn('一言でも大丈夫です。思いつかなければスキップしてね','次へ',true,v=>{st.good=v;stepConcern();});
   }
   function stepStatus(){
+    progress(2);
     bub('いまのステータスはどれに近い？');
     const list=st.who==='業者さん'?['お取引・やり取りをした','相談・打ち合わせをした','言いたくない']:['成約済み','売却・購入の途中','相談だけ','成約にはならなかった','言いたくない・覚えていない'];
     opts(list,v=>{st.status=v;stepGood();});
   }
   function stepWho(){
+    progress(1);
     bub('口コミを書いてほしいです。\nまずは、あなたはどちらですか？');
     opts(['売主','買主','売主・買主どちらも','家族・相続のことで相談した','査定だけ頼んだ','空き家・管理の相談をした','業者さん','その他（やり取りした）','ふらっと来た'],v=>{
       if(v==='ふらっと来た'){
