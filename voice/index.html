@@ -389,8 +389,8 @@ footer a{color:rgba(255,255,255,.5)}
         <div class="success-title">ありがとうございます！</div>
         <p class="success-text">ご感想を受け付けました。確認後にホームページに掲載します。</p>
         <div class="gmap-box">
-          <p class="success-text">よろしければ、Googleマップにもご感想を投稿いただけると励みになります（任意です）。<br>ボタンを押すと、入力した文面をコピーしてGoogleマップを開きます。貼り付けた文面は、そのまま自由に編集できます。</p>
-          <button type="button" class="btn-gmap" id="gmap-post-btn">Googleマップでも投稿する</button>
+          <p class="success-text">最後にもうひとつお願いです。Googleマップの口コミが、私たちにとって一番の励みになります。任意ではありますが、ぜひ投稿をお願いいたします。<br>ボタンを押すと、入力した文面をコピーしてGoogleマップを開きます。貼り付けた文面は、そのまま自由に編集できます。</p>
+          <a class="btn-gmap" id="gmap-post-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%82%A8%E3%83%BC%E3%83%AB%20%E5%B7%9D%E8%A5%BF%E5%B8%82" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Googleマップでも投稿する（ぜひお願いします）</a>
           <p class="form-note" id="gmap-msg" role="status" aria-live="polite"></p>
           <p class="form-note"><a href="https://www.google.com/maps/search/?api=1&query=%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%82%A8%E3%83%BC%E3%83%AB%20%E5%B7%9D%E8%A5%BF%E5%B8%82" target="_blank" rel="noopener">Googleマップが開かない場合はこちら</a></p>
         </div>
@@ -470,30 +470,22 @@ document.getElementById('review-form-el').addEventListener('submit',async(e)=>{
 
 // 投稿完了後：感想文をコピーして Googleマップ（当社検索結果）を開く
 const GMAP_URL='https://www.google.com/maps/search/?api=1&query=%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%82%A8%E3%83%BC%E3%83%AB%20%E5%B7%9D%E8%A5%BF%E5%B8%82';
-document.getElementById('gmap-post-btn').addEventListener('click',async()=>{
+document.getElementById('gmap-post-btn').addEventListener('click',()=>{
   const msg=document.getElementById('gmap-msg');
-  // ポップアップブロック回避：ユーザー操作の直後に先にタブを開く
-  const win=window.open('about:blank','_blank');
-  if(win)win.opener=null;
   let copied=false;
   if(submittedText){
-    try{
-      await navigator.clipboard.writeText(submittedText);
-      copied=true;
-    }catch(e){
-      const ta=document.createElement('textarea');
-      ta.value=submittedText;
-      ta.style.position='fixed';ta.style.opacity='0';
-      document.body.appendChild(ta);
-      ta.select();
-      try{copied=document.execCommand('copy');}catch(_){copied=false;}
-      ta.remove();
-    }
+    const ta=document.createElement('textarea');
+    ta.value=submittedText;
+    ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.focus();ta.select();
+    try{copied=document.execCommand('copy');}catch(_){copied=false;}
+    ta.remove();
+    if(!copied&&navigator.clipboard)navigator.clipboard.writeText(submittedText).catch(()=>{});
   }
   msg.textContent=copied
     ? 'ご感想をコピーしました。開いたGoogleマップの「クチコミ」から貼り付けて投稿してください。'
-    : 'コピーできませんでした。お手数ですが、ご感想の文面をコピーしてGoogleマップに貼り付けてください。';
-  if(win){win.location.href=GMAP_URL;}else{msg.textContent+=' 下のリンクからGoogleマップを開いてください。';}
+    : 'Googleマップを開きます。お手数ですが、ご感想の文面を貼り付けて投稿してください。';
   if(typeof window.clarity==='function')window.clarity('event','voice-gmap-click');
 });
 
