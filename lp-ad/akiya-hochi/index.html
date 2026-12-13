@@ -153,7 +153,7 @@ footer .brand{color:var(--ink);font-size:17px}
   <div class="hero-in">
     <span class="eyebrow">Vacant House</span>
     <h1>空き家、置いたままになっていませんか？</h1>
-    <p class="sub">売る・貸す・管理する。まず今の負担と選択肢を整理しましょう。</p>
+    <p class="sub">まだ住んでいる実家もOK。まず次にやること1つを整理しましょう。</p>
     <div class="hero-rule" aria-hidden="true"></div>
   </div>
 </header>
@@ -164,11 +164,11 @@ footer .brand{color:var(--ink);font-size:17px}
 </div>
 <div class="wrap">
 <section class="sec reveal" id="check">
-    <div class="sec-head"><span class="sec-num">01</span><div><span class="eyebrow">Check</span><h2>当てはまりますか？</h2></div></div><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">空き家のまま誰も住んでいない</span><span class="chk-n">01</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">草木や郵便物が心配になっている</span><span class="chk-n">02</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">荷物が残ったままになっている</span><span class="chk-n">03</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">近所に知られたくない</span><span class="chk-n">04</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">遠方で管理に行けない</span><span class="chk-n">05</span></label>
-  <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。</p></div>
+    <div class="sec-head"><span class="sec-num">01</span><div><span class="eyebrow">Check</span><h2>当てはまりますか？</h2></div></div><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">空き家のまま誰も住んでいない</span><span class="chk-n">01</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">草木や郵便物が心配になっている</span><span class="chk-n">02</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">荷物が残ったままになっている</span><span class="chk-n">03</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">近所に知られたくない</span><span class="chk-n">04</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">遠方で管理に行けない</span><span class="chk-n">05</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">まだ住んでいる実家で、荷物が多い</span><span class="chk-n">06</span></label>
+  <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">当てはまるものに印を付けてね。次にやること1つだけ整理するよ。相談の義務はないよ。</p></div>
   <div class="exitbox" id="exitbox" aria-live="polite">
     <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
-    <p class="exit-bubble" id="exitmsg">当てはまったね。チェックリストはLINEがおすすめだよ。</p></div>
+    <p class="exit-bubble" id="exitmsg">当てはまったね。次にやること1つから始めよう。チェックリストはLINEがおすすめだよ。</p></div>
 
         <a class="btn line" data-cta="line-check" href="https://lin.ee/lTGIkc2"><span>確認してLINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
     <div class="qrbox"><img src="https://qr-official.line.me/gs/M_181zlaqz_GW.png?oat_content=qr" alt="公式LINE QRコード" width="180" height="180" loading="lazy"><p>パソコンの方は、スマホで読み取るとLINEで友だち追加できます。<br>チェック結果は上のLINEボタンか、下のメールで受け取ってください。</p></div>
@@ -211,9 +211,9 @@ document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('
 var boxes=document.querySelectorAll('.chk input'),hint=document.getElementById('hint'),hnum=document.getElementById('hint-num');
 boxes.forEach(function(b){b.addEventListener('change',function(){var n=[].filter.call(boxes,function(x){return x.checked}).length;
   hnum.textContent=n;
-  hint.textContent=n? n+'つ当てはまりました。やることリストも'+n+'つになります。LINEがおすすめ、開けない人はメールでどうぞ。':'1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。';
+  hint.textContent=n? n+'つ当てはまりました。全部やらなくて大丈夫。次にやること1つだけ、チェックリストで渡すね。':'当てはまるものに印を付けてね。次にやること1つだけ整理するよ。相談の義務はないよ。';
   var eb=document.getElementById('exitbox');eb.classList.toggle('show',n>0);
-  if(n)document.getElementById('exitmsg').textContent=n+'つ当てはまったね。チェックリストはLINEがおすすめだよ。';
+  if(n)document.getElementById('exitmsg').textContent=n+'つ当てはまったね。次にやること1つから始めよう。チェックリストはLINEがおすすめだよ。';
   gtag('event','lp_check',{lp_slug:'akiya-hochi',count:n});});});
 var LIFF_ID='2013154328-0TpJdzv3',GAS_EP='https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
 function checkedItems(){return [].filter.call(boxes,function(x){return x.checked}).map(function(x){return x.closest('.chk').querySelector('.chk-t').textContent});}
