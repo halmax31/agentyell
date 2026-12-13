@@ -1161,10 +1161,15 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
       const areaLinks = [];
       if (fs.existsSync(path.join(ROOT, 'area', a.slug, 'index.html'))) areaLinks.push([`${a.city}の不動産売却・空き家査定と相場`, `/area/${a.slug}/`]);
       if (fs.existsSync(path.join(ROOT, 'data', a.slug, 'index.html'))) areaLinks.push([`${a.city}の地区別 坪単価・相場データ`, `/data/${a.slug}/`]);
+      // AI引用・検索から来た人を悩み別ページへ案内する（2026-12-14）。広告専用LPにはリンクしない。
+      const worryLinks = [['相続した実家をどうするか迷っている', '/lp/sozoku/', 'sozoku'], ['空き家を置いたままになっている', '/akiya/', 'akiya'], ['売れない・他社で断られた家がある', '/lp/urenai/', 'urenai']];
       const intro = areaLinks.length ? `<section>
   <h2 class="cms-h2">${esc(a.city)}で売却を考えている方へ</h2>
   <p style="font-size:15px;line-height:1.95">${esc(a.city)}の相場の目安や売却の進め方は、エリアページにまとめています。コラムとあわせてご覧ください。</p>
   <div class="cms-chips">${areaLinks.map((r) => `<a class="cms-chip" href="${r[1]}" data-track="blog-area-to-area">${esc(r[0])}</a>`).join('')}</div>
+  <p style="font-weight:700;font-size:16px;margin:18px 0 8px">次に気になることは？</p>
+  <div class="cms-chips">${worryLinks.map((r) => `<a class="cms-chip" href="${r[1]}" data-track="blog-area-worry-${r[2]}">${esc(r[0])}</a>`).join('')}</div>
+  <p style="font-size:13.5px;line-height:1.8;color:#555;margin:6px 0 0">売るかどうか決めていなくても大丈夫です。まずは状況に合うページで、進め方だけ確認してください。</p>
 </section>` : '';
       wr(`blog/area/${a.slug}/index.html`, blogListPage({
         title: `${a.city}の不動産コラム`, h1: `${a.city}の不動産コラム`, lead: `${a.city}の不動産（売却・購入・空き家・相続・暮らし）に関するコラムの一覧です。${a.city}の相談窓口や補助制度、地域の相場感など、地元で空き家や実家の処分・売却を考えるときに役立つ情報を、川西市火打に拠点を置く合同会社エージェントエールがまとめています。`, path: `/blog/area/${a.slug}/`,

@@ -41,6 +41,21 @@ const ymdJ = (s) => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/
 const num = (n) => (n == null || n === '') ? '' : Number(n).toLocaleString('ja-JP');
 const stars = (n) => n >= 1 && n <= 5 ? '★'.repeat(n) + '☆'.repeat(5 - n) : '';
 
+// AI引用・検索から相場だけ見て離脱する人向けの悩み別案内（2026-12-14）。
+// 相場の次の一手を「相続／空き家／売れない」の3択で示し、HP悩みページへ誘導する。
+// 広告専用LP(/lp-ad/)にはリンクしない（HPから到達させない運用のため）。
+function worryGuideHtml(source) {
+  const items = [
+    ['相続した実家をどうするか迷っている', '/lp/sozoku/', 'sozoku'],
+    ['空き家を置いたままになっている', '/akiya/', 'akiya'],
+    ['売れない・他社で断られた家がある', '/lp/urenai/', 'urenai'],
+  ];
+  return '<div style="max-width:760px;margin:18px 0 0"><p style="font-weight:700;font-size:16px;margin:0 0 8px">相場を見たあと、次に気になることは？</p>' +
+    '<div class="cms-chips">' + items.map((r) =>
+      '<a class="cms-chip" href="' + r[1] + '" data-track="data-worry-' + source + '-' + r[2] + '">' + r[0] + '</a>').join('') +
+    '</div><p style="font-size:13.5px;line-height:1.8;color:#555;margin:6px 0 0">売るかどうか決めていなくても大丈夫です。まずは状況に合うページで、進め方だけ確認してください。</p></div>';
+}
+
 /* ---------- 地区個別ページの対象(明示定義) ----------
    slug は地区名のローマ字読みを実装時に固定で定義する(自動生成の当て字はしない)。
    name: district-stats.json 内の地区名(完全一致で引く)
@@ -293,6 +308,7 @@ function buildMain(data, results) {
   out.push('<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">自分の家の価格を知りたい方へ</p>' +
     '<p style="font-size:14.5px;line-height:1.8;margin:0 0 8px">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p>' +
     '<a href="/form/">無料AI査定をする</a><a href="/area/" class="alt">エリアページを見る</a></div>');
+  out.push(worryGuideHtml('index'));
 
   out.push('</div>');
   return { html: out.join('\n'), totalDistricts, totalN, cityCount: rows.length };
@@ -396,6 +412,7 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
   out.push('<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">' + esc(def.name) + 'のご自宅の価格を知りたい方へ</p>' +
     '<p style="font-size:14.5px;line-height:1.8;margin:0 0 8px">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p>' +
     '<a href="/form/">無料AI査定をする</a><a href="/area/' + def.city + '/" class="alt">' + esc(cityName) + 'のエリアページを見る</a></div>');
+  out.push(worryGuideHtml('district'));
 
   out.push('</div>');
   return { html: out.join('\n'), district: d, cityName, results: mine };
@@ -484,6 +501,7 @@ function buildCityMain(data, slug, results) {
   out.push('<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">' + esc(c.city) + 'のご自宅の価格を知りたい方へ</p>' +
     '<p style="font-size:14.5px;line-height:1.8;margin:0 0 8px">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p>' +
     '<a href="/form/">無料AI査定をする</a><a href="/area/' + slug + '/" class="alt">' + esc(c.city) + 'のエリアページを見る</a></div>');
+  out.push(worryGuideHtml('city'));
 
   out.push('</div>');
   return { html: out.join('\n'), totalN, count: ds.length };
