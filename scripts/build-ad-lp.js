@@ -10,6 +10,11 @@ const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'ad-lp-data.json'), 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// 改行位置: PCと携帯で読みやすい切れ目を分ける。
+// brk=文節の切れ目に<wbr>（ブラウザが幅で選ぶ）/ head=見出しは携帯だけ読点で改行 / sent=本文はPCだけ文ごとに改行
+const brk = s => esc(s).replace(/([、。？！・／｜])/g, '$1<wbr>');
+const head = s => esc(s).replace(/、/g, '、<br class="br-sp">').replace(/。/g, '。<br class="br-sp">');
+const sent = s => esc(s).replace(/。/g, '。<br class="br-pc"><wbr>');
 const LINE = 'https://lin.ee/lTGIkc2', MAIL = 'mailto:hello@agentyell.jp';
 const HANDOVER = JSON.parse(fs.readFileSync(path.join(__dirname, 'lp-handover-config.json'), 'utf8'));
 
@@ -17,15 +22,15 @@ function page(d) {
   const front = !!d.trustFront; // いいとこ取り: B信頼・許可前倒しを本編に統合
   const measureSlug = d.slug;
   const checks = d.checklist.map((c, i) =>
-    `<label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">${esc(c)}</span><span class="chk-n">0${i + 1}</span></label>`).join('');
+    `<label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">${brk(c)}</span><span class="chk-n">0${i + 1}</span></label>`).join('');
   const timeline = d.timeline.map((t, i) =>
-    `<div class="tl"><div class="tl-when">${esc(t.when)}</div><div class="tl-body"><span class="tl-step">${esc(d.timelineLabel||'期限')} 0${i + 1}</span><p>${esc(t.what)}</p></div></div>`).join('');
+    `<div class="tl"><div class="tl-when">${esc(t.when)}</div><div class="tl-body"><span class="tl-step">${esc(d.timelineLabel||'期限')} 0${i + 1}</span><p>${sent(t.what)}</p></div></div>`).join('');
   const compare = d.compare.map((c, i) =>
-    `<div class="cmp cmp-${i}"><span class="cmp-en">${esc(c.en||(i===0?'BROKERAGE':'DIRECT BUY'))}</span><h3>${esc(c.name)}</h3><ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
+    `<div class="cmp cmp-${i}"><span class="cmp-en">${esc(c.en||(i===0?'BROKERAGE':'DIRECT BUY'))}</span><h3>${head(c.name)}</h3><ul>${c.points.map(p => `<li>${brk(p)}</li>`).join('')}</ul></div>`).join('');
   const faq = d.faq.map(f =>
-    `<details open><summary>${esc(f.q)}<span class="plus" aria-hidden="true">+</span></summary><p>${esc(f.a)}</p></details>`).join('');
+    `<details open><summary>${brk(f.q)}<span class="plus" aria-hidden="true">+</span></summary><p>${sent(f.a)}</p></details>`).join('');
   const sec = (num, en, title, body) => `<section class="sec reveal" ${num==='01'?'id="check"':''}>
-    <div class="sec-head"><span class="sec-num">${num}</span><div><span class="eyebrow">${en}</span><h2>${title}</h2></div></div>${body}</section>`;
+    <div class="sec-head"><span class="sec-num">${num}</span><div><span class="eyebrow">${en}</span><h2>${head(title)}</h2></div></div>${body}</section>`;
   return `<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -44,6 +49,14 @@ function page(d) {
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:#1b1b22;line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
+/* 改行位置（PC/携帯）: 見出しはバランス改行、本文は文節で折る。数字・電話・免許は割らない */
+h1,h2,h3,blockquote,.perm,.chk-t,summary,.exit-bubble{text-wrap:balance}
+body{line-break:strict;word-break:normal;overflow-wrap:break-word}
+.br-pc{display:none}.nb{white-space:nowrap}
+.stat b,.stat span,.tl-when,.btn span:first-child{white-space:nowrap}
+@media(min-width:900px){.br-sp{display:none}.br-pc{display:inline}.hero .sub{max-width:34em}}
+@media(max-width:430px){.hero h1{line-height:1.5}.sec-head h2{line-height:1.55}.final h2{line-height:1.65}}
+
 .serif{font-family:'Noto Serif JP',serif}
 .eyebrow{display:block;font-size:11px;letter-spacing:.42em;font-weight:700;color:var(--pink);text-transform:uppercase}
 /* ---------- hero : 全面写真 + 明朝大見出し + 縦書き ---------- */
@@ -180,8 +193,8 @@ footer .brand{color:var(--ink);font-size:17px}
   <p class="hero-v" aria-hidden="true">売る前に、まず整理を。</p>
   <div class="hero-in">
     <span class="eyebrow">${esc(d.eyebrow||'Inherited House')}</span>
-    <h1>${esc(d.headline)}</h1>
-    <p class="sub">${esc(d.sub)}</p>
+    <h1>${head(d.headline)}</h1>
+    <p class="sub">${sent(d.sub)}</p>
     <div class="hero-rule" aria-hidden="true"></div>
   </div>
 </header>
@@ -190,13 +203,13 @@ footer .brand{color:var(--ink);font-size:17px}
   <div class="stat"><b>1<i>人</i></b><span>代表が一貫担当</span></div>
   <div class="stat"><b>0<i>円</i></b><span>相談・査定</span></div>
 </div>
-${front?`<section class="fronttrust" aria-label="相談相手と安心材料"><div class="fronttrust-in"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治"><div><p class="who2"><b>代表　瀧幸治</b>（宅地建物取引士）<br>川西拠点・相談から成約まで一貫担当｜兵庫県知事免許（1）第300618号</p><p class="perm">${esc(d.trustFront.permission)}</p></div></div><div class="front-perms"><p>売らなくてもいい</p><p>電話は希望したときだけ</p><p>${esc(d.trustFront.unfinished)}</p></div></section>`:''}<div class="wrap">
+${front?`<section class="fronttrust" aria-label="相談相手と安心材料"><div class="fronttrust-in"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治"><div><p class="who2"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">川西拠点・相談から成約まで一貫担当</span><span class="nb">｜兵庫県知事免許（1）第300618号</span></p><p class="perm">${sent(d.trustFront.permission)}</p></div></div><div class="front-perms"><p>売らなくてもいい</p><p>電話は希望したときだけ</p><p>${brk(d.trustFront.unfinished)}</p></div></section>`:''}<div class="wrap">
 ${sec('01', 'Check', '当てはまりますか？', `${checks}
   <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">当てはまるものに印を付けてね。次にやること1つだけ整理するよ。相談の義務はないよ。</p></div>
   <div class="exitbox" id="exitbox" aria-live="polite">
     <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
     <p class="exit-bubble" id="exitmsg">当てはまったね。次にやること1つから始めよう。チェックリストはLINEがおすすめだよ。</p></div>
-${front?`<div class="sendex"><b>LINEで送るのは、これだけで大丈夫です</b>${esc(d.trustFront.sendExample)}<div class="flow3"><p><b>1. LINEで送る</b>市区町村と希望だけ</p><p><b>2. 順番を返す</b>次にやること1つを整理</p><p><b>3. 家族で判断</b>売る・売らないは後で</p></div></div>`:''}${d.taxDate?`<div class="taxdate"><p>税金の期限や、取得した時期が分かれば教えてね（任意）<small>分かれば期限に合わせて案内するよ。分からなければ空欄のままでOK。</small></p><div class="row"><select id="taxkind" aria-label="日付の種類"><option value="deadline">いつまで（期限）</option><option value="acquired">いつ取ったか（取得時期）</option></select><input type="date" id="taxdate" aria-label="税金の期限または取得時期"></div></div>`:''}
+${front?`<div class="sendex"><b>LINEで送るのは、これだけで大丈夫です</b>${sent(d.trustFront.sendExample)}<div class="flow3"><p><b>1. LINEで送る</b>市区町村と希望だけ</p><p><b>2. 順番を返す</b>次にやること1つを整理</p><p><b>3. 家族で判断</b>売る・売らないは後で</p></div></div>`:''}${d.taxDate?`<div class="taxdate"><p>税金の期限や、取得した時期が分かれば教えてね（任意）<small>分かれば期限に合わせて案内するよ。分からなければ空欄のままでOK。</small></p><div class="row"><select id="taxkind" aria-label="日付の種類"><option value="deadline">いつまで（期限）</option><option value="acquired">いつ取ったか（取得時期）</option></select><input type="date" id="taxdate" aria-label="税金の期限または取得時期"></div></div>`:''}
         <a class="btn line" data-cta="line-check" href="${LINE}"><span>確認してLINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
     <div class="qrbox"><img src="https://qr-official.line.me/gs/M_181zlaqz_GW.png?oat_content=qr" alt="公式LINE QRコード" width="180" height="180" loading="lazy"><p>パソコンの方は、スマホで読み取るとLINEで友だち追加できます。<br>チェック結果は上のLINEボタンか、下のメールで受け取ってください。</p></div>
     <p class="exit-or">LINEが開けない人はメールでどうぞ</p>
@@ -214,18 +227,18 @@ ${sec('04', 'Reassurance', 'まだ迷っていても大丈夫です', `<div clas
 ${sec('05', 'About Us', '相談相手について', `<div class="trust">
   <div class="trust-ph"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" loading="lazy"></div>
   <div><blockquote>「分からないことは、<br>一緒に考えていきましょう」</blockquote>
-  <p class="who"><b>代表　瀧幸治</b>（宅地建物取引士）<br>兵庫県知事免許（1）第300618号<br>知識はAI、成約数は大手、経験は老舗に敵いません。だからこそ、1件ずつ丁寧に向き合います。</p></div></div>`)}
+  <p class="who"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">兵庫県知事免許（1）第300618号</span><br>知識はAI、成約数は大手、経験は老舗に敵いません。<br class="br-pc">だからこそ、1件ずつ丁寧に向き合います。</p></div></div>`)}
 ${sec('06', 'Questions', 'よくある質問', faq)}
 </div>
 <section class="final reveal">
   <span class="eyebrow">Contact</span>
   <h2>少し安心できましたか？</h2>
-  <p>よければ、相談だけでもどうぞ。売る・売らないは、話を聞いてからで大丈夫です。</p>
+  <p>よければ、相談だけでもどうぞ。<br class="br-pc">売る・売らないは、話を聞いてからで大丈夫です。</p>
   <img class="eeru" src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
   <a class="btn line" id="final-line" data-cta="line-final" href="${LINE}"><span>LINEで相談する</span><span class="arr" aria-hidden="true">→</span></a>
   <a class="btn mail" href="#check"><span>当てはまるものを確認する</span><span class="arr" aria-hidden="true">↑</span></a>
 </section>
-<footer><span class="brand">AGEnt-YeLL</span><br>合同会社エージェントエール｜兵庫県川西市火打1-20-10-1105<br>営業時間 月〜土 10:00–19:00（日曜・祝日休み）${front?'<br>電話 <a href="tel:0727028043">072-702-8043</a>':''}</footer>
+<footer><span class="brand">AGEnt-YeLL</span><br><span class="nb">合同会社エージェントエール</span>｜<span class="nb">兵庫県川西市火打1-20-10-1105</span><br><span class="nb">営業時間 月〜土 10:00–19:00</span>（日曜・祝日休み）${front?'<br>電話 <a class="nb" href="tel:0727028043">072-702-8043</a>':''}</footer>
 <script>
 document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){
   gtag('event','cta_click',{lp_slug:'${measureSlug}',cta:a.dataset.cta});

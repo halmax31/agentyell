@@ -16,6 +16,14 @@
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:#1b1b22;line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
+/* 改行位置（PC/携帯）: 見出しはバランス改行、本文は文節で折る。数字・電話・免許は割らない */
+h1,h2,h3,blockquote,.perm,.chk-t,summary,.exit-bubble{text-wrap:balance}
+body{line-break:strict;word-break:normal;overflow-wrap:break-word}
+.br-pc{display:none}.nb{white-space:nowrap}
+.stat b,.stat span,.tl-when,.btn span:first-child{white-space:nowrap}
+@media(min-width:900px){.br-sp{display:none}.br-pc{display:inline}.hero .sub{max-width:34em}}
+@media(max-width:430px){.hero h1{line-height:1.5}.sec-head h2{line-height:1.55}.final h2{line-height:1.65}}
+
 .serif{font-family:'Noto Serif JP',serif}
 .eyebrow{display:block;font-size:11px;letter-spacing:.42em;font-weight:700;color:var(--pink);text-transform:uppercase}
 /* ---------- hero : 全面写真 + 明朝大見出し + 縦書き ---------- */
@@ -152,8 +160,8 @@ footer .brand{color:var(--ink);font-size:17px}
   <p class="hero-v" aria-hidden="true">売る前に、まず整理を。</p>
   <div class="hero-in">
     <span class="eyebrow">Inherited House</span>
-    <h1>相続した実家、置いたままになっていませんか？</h1>
-    <p class="sub">まだ住んでいる実家もOK。売る・売らないは後でいい。まず次にやること1つを整理しましょう。</p>
+    <h1>相続した実家、<br class="br-sp">置いたままになっていませんか？</h1>
+    <p class="sub">まだ住んでいる実家もOK。<br class="br-pc"><wbr>売る・売らないは後でいい。<br class="br-pc"><wbr>まず次にやること1つを整理しましょう。<br class="br-pc"><wbr></p>
     <div class="hero-rule" aria-hidden="true"></div>
   </div>
 </header>
@@ -164,7 +172,7 @@ footer .brand{color:var(--ink);font-size:17px}
 </div>
 <div class="wrap">
 <section class="sec reveal" id="check">
-    <div class="sec-head"><span class="sec-num">01</span><div><span class="eyebrow">Check</span><h2>当てはまりますか？</h2></div></div><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">実家が空き家のままになっている</span><span class="chk-n">01</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">相続登記がまだ終わっていない</span><span class="chk-n">02</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">兄弟姉妹と話がまとまっていない</span><span class="chk-n">03</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">遠方で管理に行けない</span><span class="chk-n">04</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">税金がいくらか分からない</span><span class="chk-n">05</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">親がまだ住んでいる実家で、先が心配</span><span class="chk-n">06</span></label>
+    <div class="sec-head"><span class="sec-num">01</span><div><span class="eyebrow">Check</span><h2>当てはまりますか？</h2></div></div><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">実家が空き家のままになっている</span><span class="chk-n">01</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">相続登記がまだ終わっていない</span><span class="chk-n">02</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">兄弟姉妹と話がまとまっていない</span><span class="chk-n">03</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">遠方で管理に行けない</span><span class="chk-n">04</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">税金がいくらか分からない</span><span class="chk-n">05</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">親がまだ住んでいる実家で、<wbr>先が心配</span><span class="chk-n">06</span></label>
   <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">当てはまるものに印を付けてね。次にやること1つだけ整理するよ。相談の義務はないよ。</p></div>
   <div class="exitbox" id="exitbox" aria-live="polite">
     <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
@@ -182,7 +190,7 @@ footer .brand{color:var(--ink);font-size:17px}
     <p class="note">相談だけでもOKです。しつこい営業はしません。</p>
   </div></section>
 <section class="sec reveal" >
-    <div class="sec-head"><span class="sec-num">02</span><div><span class="eyebrow">Deadline</span><h2>相続の期限は3つ</h2></div></div><div class="tl"><div class="tl-when">3か月</div><div class="tl-body"><span class="tl-step">期限 01</span><p>相続放棄を考えるなら、知った日から3か月以内が目安です。</p></div></div><div class="tl"><div class="tl-when">10か月</div><div class="tl-body"><span class="tl-step">期限 02</span><p>相続税の申告期限。対象かどうかは税理士が判断します。</p></div></div><div class="tl"><div class="tl-when">3年</div><div class="tl-body"><span class="tl-step">期限 03</span><p>相続した空き家を売る場合の税の特例には期限があります（2027年12月31日まで）。使えるかの判断は税理士が行います。</p></div></div></section>
+    <div class="sec-head"><span class="sec-num">02</span><div><span class="eyebrow">Deadline</span><h2>相続の期限は3つ</h2></div></div><div class="tl"><div class="tl-when">3か月</div><div class="tl-body"><span class="tl-step">期限 01</span><p>相続放棄を考えるなら、知った日から3か月以内が目安です。<br class="br-pc"><wbr></p></div></div><div class="tl"><div class="tl-when">10か月</div><div class="tl-body"><span class="tl-step">期限 02</span><p>相続税の申告期限。<br class="br-pc"><wbr>対象かどうかは税理士が判断します。<br class="br-pc"><wbr></p></div></div><div class="tl"><div class="tl-when">3年</div><div class="tl-body"><span class="tl-step">期限 03</span><p>相続した空き家を売る場合の税の特例には期限があります（2027年12月31日まで）。<br class="br-pc"><wbr>使えるかの判断は税理士が行います。<br class="br-pc"><wbr></p></div></div></section>
 <section class="sec reveal" >
     <div class="sec-head"><span class="sec-num">03</span><div><span class="eyebrow">Two Ways</span><h2>売り方を比べると</h2></div></div><div class="cmp cmp-0"><span class="cmp-en">BROKERAGE</span><h3>仲介で売る</h3><ul><li>市場価格に近い金額を目指せる</li><li>時間はかかることがある</li><li>荷物や片付けの相談もできる</li></ul></div><div class="cmp cmp-1"><span class="cmp-en">DIRECT BUY</span><h3>買取で売る</h3><ul><li>早く現金化できる</li><li>金額は仲介より低くなることが多い</li><li>そのままの状態で相談できる</li></ul></div></section>
 <section class="sec reveal" >
@@ -191,19 +199,19 @@ footer .brand{color:var(--ink);font-size:17px}
     <div class="sec-head"><span class="sec-num">05</span><div><span class="eyebrow">About Us</span><h2>相談相手について</h2></div></div><div class="trust">
   <div class="trust-ph"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" loading="lazy"></div>
   <div><blockquote>「分からないことは、<br>一緒に考えていきましょう」</blockquote>
-  <p class="who"><b>代表　瀧幸治</b>（宅地建物取引士）<br>兵庫県知事免許（1）第300618号<br>知識はAI、成約数は大手、経験は老舗に敵いません。だからこそ、1件ずつ丁寧に向き合います。</p></div></div></section>
+  <p class="who"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">兵庫県知事免許（1）第300618号</span><br>知識はAI、成約数は大手、経験は老舗に敵いません。<br class="br-pc">だからこそ、1件ずつ丁寧に向き合います。</p></div></div></section>
 <section class="sec reveal" >
-    <div class="sec-head"><span class="sec-num">06</span><div><span class="eyebrow">Questions</span><h2>よくある質問</h2></div></div><details open><summary>相談したら、しつこく営業されませんか？<span class="plus" aria-hidden="true">+</span></summary><p>しません。相談だけでもOKです。売る・売らないは、話を聞いてから決めてください。</p></details><details open><summary>遠方に住んでいても相談できますか？<span class="plus" aria-hidden="true">+</span></summary><p>できます。LINEやメールで、写真があれば査定が楽になります。</p></details><details open><summary>費用はいくらかかりますか？<span class="plus" aria-hidden="true">+</span></summary><p>相談・査定は無料です。売却が決まった場合の仲介手数料は、法令の上限の範囲で事前にご説明します。</p></details></section>
+    <div class="sec-head"><span class="sec-num">06</span><div><span class="eyebrow">Questions</span><h2>よくある質問</h2></div></div><details open><summary>相談したら、<wbr>しつこく営業されませんか？<wbr><span class="plus" aria-hidden="true">+</span></summary><p>しません。<br class="br-pc"><wbr>相談だけでもOKです。<br class="br-pc"><wbr>売る・売らないは、話を聞いてから決めてください。<br class="br-pc"><wbr></p></details><details open><summary>遠方に住んでいても相談できますか？<wbr><span class="plus" aria-hidden="true">+</span></summary><p>できます。<br class="br-pc"><wbr>LINEやメールで、写真があれば査定が楽になります。<br class="br-pc"><wbr></p></details><details open><summary>費用はいくらかかりますか？<wbr><span class="plus" aria-hidden="true">+</span></summary><p>相談・査定は無料です。<br class="br-pc"><wbr>売却が決まった場合の仲介手数料は、法令の上限の範囲で事前にご説明します。<br class="br-pc"><wbr></p></details></section>
 </div>
 <section class="final reveal">
   <span class="eyebrow">Contact</span>
   <h2>少し安心できましたか？</h2>
-  <p>よければ、相談だけでもどうぞ。売る・売らないは、話を聞いてからで大丈夫です。</p>
+  <p>よければ、相談だけでもどうぞ。<br class="br-pc">売る・売らないは、話を聞いてからで大丈夫です。</p>
   <img class="eeru" src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
   <a class="btn line" id="final-line" data-cta="line-final" href="https://lin.ee/lTGIkc2"><span>LINEで相談する</span><span class="arr" aria-hidden="true">→</span></a>
   <a class="btn mail" href="#check"><span>当てはまるものを確認する</span><span class="arr" aria-hidden="true">↑</span></a>
 </section>
-<footer><span class="brand">AGEnt-YeLL</span><br>合同会社エージェントエール｜兵庫県川西市火打1-20-10-1105<br>営業時間 月〜土 10:00–19:00（日曜・祝日休み）</footer>
+<footer><span class="brand">AGEnt-YeLL</span><br><span class="nb">合同会社エージェントエール</span>｜<span class="nb">兵庫県川西市火打1-20-10-1105</span><br><span class="nb">営業時間 月〜土 10:00–19:00</span>（日曜・祝日休み）</footer>
 <script>
 document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){
   gtag('event','cta_click',{lp_slug:'sozoku-jikka',cta:a.dataset.cta});

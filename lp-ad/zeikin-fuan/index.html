@@ -16,6 +16,14 @@
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:#1b1b22;line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
+/* 改行位置（PC/携帯）: 見出しはバランス改行、本文は文節で折る。数字・電話・免許は割らない */
+h1,h2,h3,blockquote,.perm,.chk-t,summary,.exit-bubble{text-wrap:balance}
+body{line-break:strict;word-break:normal;overflow-wrap:break-word}
+.br-pc{display:none}.nb{white-space:nowrap}
+.stat b,.stat span,.tl-when,.btn span:first-child{white-space:nowrap}
+@media(min-width:900px){.br-sp{display:none}.br-pc{display:inline}.hero .sub{max-width:34em}}
+@media(max-width:430px){.hero h1{line-height:1.5}.sec-head h2{line-height:1.55}.final h2{line-height:1.65}}
+
 .serif{font-family:'Noto Serif JP',serif}
 .eyebrow{display:block;font-size:11px;letter-spacing:.42em;font-weight:700;color:var(--pink);text-transform:uppercase}
 /* ---------- hero : 全面写真 + 明朝大見出し + 縦書き ---------- */
@@ -152,8 +160,8 @@ footer .brand{color:var(--ink);font-size:17px}
   <p class="hero-v" aria-hidden="true">売る前に、まず整理を。</p>
   <div class="hero-in">
     <span class="eyebrow">Tax Concerns</span>
-    <h1>家の税金、不安なままになっていませんか？</h1>
-    <p class="sub">税額や特例が使えるかの判断は税理士が行います。まず期限と書類を整理しましょう。</p>
+    <h1>家の税金、<br class="br-sp">不安なままになっていませんか？</h1>
+    <p class="sub">税額や特例が使えるかの判断は税理士が行います。<br class="br-pc"><wbr>まず期限と書類を整理しましょう。<br class="br-pc"><wbr></p>
     <div class="hero-rule" aria-hidden="true"></div>
   </div>
 </header>
@@ -182,7 +190,7 @@ footer .brand{color:var(--ink);font-size:17px}
     <p class="note">相談だけでもOKです。しつこい営業はしません。</p>
   </div></section>
 <section class="sec reveal" >
-    <div class="sec-head"><span class="sec-num">02</span><div><span class="eyebrow">Deadline</span><h2>税金の確認の流れ</h2></div></div><div class="tl"><div class="tl-when">売る前</div><div class="tl-body"><span class="tl-step">確認 01</span><p>特例や期限の対象かどうかは、売る前に税理士へ確認するのが安心です。</p></div></div><div class="tl"><div class="tl-when">売った年</div><div class="tl-body"><span class="tl-step">確認 02</span><p>売却の時期により、申告に必要な書類が変わる場合があります。</p></div></div><div class="tl"><div class="tl-when">翌年</div><div class="tl-body"><span class="tl-step">確認 03</span><p>譲渡所得の申告は原則として翌年の確定申告で行います。対象かどうかは税理士が判断します。</p></div></div></section>
+    <div class="sec-head"><span class="sec-num">02</span><div><span class="eyebrow">Deadline</span><h2>税金の確認の流れ</h2></div></div><div class="tl"><div class="tl-when">売る前</div><div class="tl-body"><span class="tl-step">確認 01</span><p>特例や期限の対象かどうかは、売る前に税理士へ確認するのが安心です。<br class="br-pc"><wbr></p></div></div><div class="tl"><div class="tl-when">売った年</div><div class="tl-body"><span class="tl-step">確認 02</span><p>売却の時期により、申告に必要な書類が変わる場合があります。<br class="br-pc"><wbr></p></div></div><div class="tl"><div class="tl-when">翌年</div><div class="tl-body"><span class="tl-step">確認 03</span><p>譲渡所得の申告は原則として翌年の確定申告で行います。<br class="br-pc"><wbr>対象かどうかは税理士が判断します。<br class="br-pc"><wbr></p></div></div></section>
 <section class="sec reveal" >
     <div class="sec-head"><span class="sec-num">03</span><div><span class="eyebrow">Two Ways</span><h2>売り方を比べると</h2></div></div><div class="cmp cmp-0"><span class="cmp-en">DEADLINE KNOWN</span><h3>期限が分かっている</h3><ul><li>期限から逆算して準備できる</li><li>書類集めを先に進められる</li><li>税理士への相談時期を決めやすい</li></ul></div><div class="cmp cmp-1"><span class="cmp-en">DEADLINE UNKNOWN</span><h3>期限が分からない</h3><ul><li>取得した時期から整理する</li><li>書類の有無を確認する</li><li>税理士に期限を確認する</li></ul></div></section>
 <section class="sec reveal" >
@@ -191,19 +199,19 @@ footer .brand{color:var(--ink);font-size:17px}
     <div class="sec-head"><span class="sec-num">05</span><div><span class="eyebrow">About Us</span><h2>相談相手について</h2></div></div><div class="trust">
   <div class="trust-ph"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" loading="lazy"></div>
   <div><blockquote>「分からないことは、<br>一緒に考えていきましょう」</blockquote>
-  <p class="who"><b>代表　瀧幸治</b>（宅地建物取引士）<br>兵庫県知事免許（1）第300618号<br>知識はAI、成約数は大手、経験は老舗に敵いません。だからこそ、1件ずつ丁寧に向き合います。</p></div></div></section>
+  <p class="who"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">兵庫県知事免許（1）第300618号</span><br>知識はAI、成約数は大手、経験は老舗に敵いません。<br class="br-pc">だからこそ、1件ずつ丁寧に向き合います。</p></div></div></section>
 <section class="sec reveal" >
-    <div class="sec-head"><span class="sec-num">06</span><div><span class="eyebrow">Questions</span><h2>よくある質問</h2></div></div><details open><summary>税額を計算してもらえますか？<span class="plus" aria-hidden="true">+</span></summary><p>税額の計算や特例が使えるかの判断は税理士が行います。当社では期限と書類の整理、売却の進め方をご案内します。</p></details><details open><summary>期限が分からなくても大丈夫ですか？<span class="plus" aria-hidden="true">+</span></summary><p>大丈夫です。取得した時期が分かれば整理の手がかりになります。分からなければ、そのまま送ってください。</p></details><details open><summary>相談したら売らなければいけませんか？<span class="plus" aria-hidden="true">+</span></summary><p>いいえ。相談だけでもOKです。売る・売らないは、話を聞いてから決めてください。</p></details></section>
+    <div class="sec-head"><span class="sec-num">06</span><div><span class="eyebrow">Questions</span><h2>よくある質問</h2></div></div><details open><summary>税額を計算してもらえますか？<wbr><span class="plus" aria-hidden="true">+</span></summary><p>税額の計算や特例が使えるかの判断は税理士が行います。<br class="br-pc"><wbr>当社では期限と書類の整理、売却の進め方をご案内します。<br class="br-pc"><wbr></p></details><details open><summary>期限が分からなくても大丈夫ですか？<wbr><span class="plus" aria-hidden="true">+</span></summary><p>大丈夫です。<br class="br-pc"><wbr>取得した時期が分かれば整理の手がかりになります。<br class="br-pc"><wbr>分からなければ、そのまま送ってください。<br class="br-pc"><wbr></p></details><details open><summary>相談したら売らなければいけませんか？<wbr><span class="plus" aria-hidden="true">+</span></summary><p>いいえ。<br class="br-pc"><wbr>相談だけでもOKです。<br class="br-pc"><wbr>売る・売らないは、話を聞いてから決めてください。<br class="br-pc"><wbr></p></details></section>
 </div>
 <section class="final reveal">
   <span class="eyebrow">Contact</span>
   <h2>少し安心できましたか？</h2>
-  <p>よければ、相談だけでもどうぞ。売る・売らないは、話を聞いてからで大丈夫です。</p>
+  <p>よければ、相談だけでもどうぞ。<br class="br-pc">売る・売らないは、話を聞いてからで大丈夫です。</p>
   <img class="eeru" src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
   <a class="btn line" id="final-line" data-cta="line-final" href="https://lin.ee/lTGIkc2"><span>LINEで相談する</span><span class="arr" aria-hidden="true">→</span></a>
   <a class="btn mail" href="#check"><span>当てはまるものを確認する</span><span class="arr" aria-hidden="true">↑</span></a>
 </section>
-<footer><span class="brand">AGEnt-YeLL</span><br>合同会社エージェントエール｜兵庫県川西市火打1-20-10-1105<br>営業時間 月〜土 10:00–19:00（日曜・祝日休み）</footer>
+<footer><span class="brand">AGEnt-YeLL</span><br><span class="nb">合同会社エージェントエール</span>｜<span class="nb">兵庫県川西市火打1-20-10-1105</span><br><span class="nb">営業時間 月〜土 10:00–19:00</span>（日曜・祝日休み）</footer>
 <script>
 document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){
   gtag('event','cta_click',{lp_slug:'zeikin-fuan',cta:a.dataset.cta});

@@ -9,18 +9,22 @@ setValues(v) { v.forEach((row, i) => { self.rows[r - 1 + i] = self.rows[r - 1 + 
 row.forEach((x, j) => self.rows[r - 1 + i][c - 1 + j] = x);});},
 getValues() { const out = []; for (let i = 0; i < (nr || 1); i++) { const row = [];
 for (let j = 0; j < (nc || 1); j++) row.push((self.rows[r - 1 + i] || [])[c - 1 + j]?? ''); out.push(row);} return out;},
+getValue() { return (self.rows[r - 1] || [])[c - 1] ?? ''; },
 setValue(v) { self.rows[r - 1] = self.rows[r - 1] || []; self.rows[r - 1][c - 1] = v;}, clearContent() { for(let i=0;i<(nr||1);i++) for(let j=0;j<(nc||1);j++){ if(self.rows[r-1+i]) self.rows[r-1+i][c-1+j]=''; } },
+setDataValidation(rule) { self.validations = self.validations || []; self.validations.push({r,c,nr,nc,values:rule&&rule.values}); return this;},
 setBackground() { return this;}, setFontColor() { return this;}, setFontWeight() { return this;}};},
-appendRow(row) { this.rows.push(row.slice());}, setFrozenRows() {}};
+appendRow(row) { this.rows.push(row.slice());}, setFrozenRows() {}, setColumnWidth() {}};
 }
 const sent = [], cases = [], linePushes = [];
 let pollThreads = []; const pollLabel = { name: 'AY-CMD処理済' };
 const ctx = {
 console, Logger: { log() {}}, SS_ID: 'test', MAIL_FROM: 'hello@agentyell.jp',
 Utilities: { getUuid: (() => { let n=0; return () => 'abcdef01'+String(++n).padStart(2,'0')+'-4567-89ab-cdef-0123456789ab'; })()},
-LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {}})},
+LockService: { getScriptLock: () => ({ waitLock() {}, tryLock() { return true; }, releaseLock() {}})},
 SpreadsheetApp: { openById: () => ({ getSheetByName: n => sheets[n] || null,
-insertSheet: n => (sheets[n] = mkSheet(n))})},
+insertSheet: n => (sheets[n] = mkSheet(n))}),
+newDataValidation: () => { const b = { values: [], requireValueInList(v) { b.values = v; return b; },
+setAllowInvalid() { return b; }, setHelpText() { return b; }, build() { return b; } }; return b; }},
 GmailApp: { sendEmail: (to, s, t, o) => sent.push({ to, s, t, html: o && o.htmlBody}),
 getUserLabelByName: () => pollLabel, createLabel: () => pollLabel,
 search: () => pollThreads},
@@ -30,13 +34,27 @@ return { get: k => m[k] || null, put: (k, v) => { m[k] = v; } }; }},
 MailApp: { sendEmail: o => sent.push({ to: o.to, s: o.subject, t: o.body})},
 cell_: v => v, mailFooter_: () => 'FOOTER', mailShell_: h => '<html>' + h + '</html>',
 saveQuickAssessCase_: (...a) => { cases.push(a); return '042';},
-PropertiesService: { getScriptProperties: () => ({ getProperty: k => k === 'LINE_ACCESS_TOKEN' ? 'test-token' : null })},
+PropertiesService: { getScriptProperties: () => { const p = ctx._props || (ctx._props = {});
+return { getProperty: k => k === 'LINE_ACCESS_TOKEN' ? 'test-token' : (p[k] || null),
+setProperty: (k, v) => { p[k] = v; } }; }},
 quickAssessFromStats: (city,district,land) => district.includes('データなし') ? null :
 ({amount: land?12000000:0, lower:10000000, upper:14000000, unitPrice:200000, samples:20, level:district?'district':'city'}),
 assessLimits_: () => ({minUnit:5000,maxUnit:1500000,minSamples:5,minCitySamples:30}),
-UrlFetchApp: { fetch: (url, o) => { linePushes.push({ url, body: JSON.parse(o.payload)}); return { getResponseCode: () => 200 };}},
+UrlFetchApp: { fetch: (url, o) => {
+if (url.includes('/v2/bot/followers/ids')) {
+  const ids = ['U'+'1'.repeat(32), 'U'+'2'.repeat(32)];
+  return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ userIds: ids }) };
+}
+if (url.includes('/v2/bot/profile/')) {
+  const id = decodeURIComponent(url.split('/').pop());
+  if (id === 'U'+'9'.repeat(32)) return { getResponseCode: () => 404, getContentText: () => '{}' };
+  return { getResponseCode: () => 200,
+    getContentText: () => JSON.stringify({ displayName: '表示名' + id.slice(-2) }) };
+}
+linePushes.push({ url, body: JSON.parse(o.payload)}); return { getResponseCode: () => 200 };}},
 };
 vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(__dirname + '/../gas-copy/CustomerDb.js', 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(__dirname + '/../gas-copy/LiffLp.js', 'utf8'), ctx);
 vm.runInContext(fs.readFileSync(__dirname + '/../gas-copy/MailCommand.js', 'utf8'), ctx);
 
@@ -94,6 +112,7 @@ assert.ok(JSON.stringify(linePushes[linePushes.length-1].body.messages[0]).inclu
 assert.strictEqual(linePushes[linePushes.length-1].body.messages[0].type,'flex','LINEは画像付きFlexカード');
 assert.ok(JSON.stringify(linePushes[linePushes.length-1].body.messages[0]).includes('progress-card.png'),'管理画面画像');
 assert.ok(JSON.stringify(linePushes[linePushes.length-1].body.messages[0]).includes('管理画面で進捗を送る'),'ボタンタップで次へ');
+assert.ok(JSON.stringify(linePushes[linePushes.length-1].body.messages[0]).includes('メールは送らず、LINEで連絡するね'),'LINE連携後はメール停止をLINEで連絡');
 assert.ok(!ctx.mailCmdProgressLink_({token: linkToken, userId: 'bad'}).ok, 'progress_link bad_user');
 const conflictRes = ctx.mailCmdProgressLink_({token: linkToken, userId: 'U'+'e'.repeat(32)});
 assert.ok(conflictRes.conflict && !conflictRes.linePushed, '別LINE競合時は進捗を送らない');
@@ -103,7 +122,7 @@ assert.ok(liff.includes('lp_mail') && liff.includes('メールで受け取る'),
 assert.ok(!/>1\.</.test(mail.html), '番号列挙なし');
 const lineText = ctx.lpChecklistText_('sozoku-jikka', 1, ['実家が空き家のままになっている']);
 assert.ok(lineText.includes('流入元LP: 相続した実家の整理チェックリスト（sozoku-jikka）'), 'LINEに流入元LP表示');
-assert.ok(lineText.includes('やることは1つ') && lineText.includes('まずは「空き家の管理を決める」'), 'LINE短文・次の一手のみ');
+assert.ok(lineText.includes('次にやることは1つだけ') && lineText.includes('「空き家の管理を決める」から'), 'LINE短文・次の一手のみ');
 assert.ok(lineText.length<160 && !lineText.includes('□'), 'LINE文短縮・リスト列挙なし');
 // 当てはまった数で項目数が増える＋やる順
 const todos3 = ctx.lpTodosFor_(ctx.LP_CHECKLISTS_['sozoku-jikka'],
@@ -163,9 +182,9 @@ assert.strictEqual(lrow[2],'line@example.jp'); assert.strictEqual(lrow[13],'LINE
 // 進捗ページAPI 一括更新＋再送信
 const pg = ctx.mailCmdProgressGet_({token:token2});
 assert.strictEqual(pg.ok,true); assert.deepStrictEqual(JSON.parse(JSON.stringify(pg.done)),[1,3,5]);
-const pu = ctx.mailCmdProgressUpdate_({token:token2,done:[1,2,3,4,5]});
-assert.strictEqual(pu.ok,true); assert.strictEqual(pu.done.length,5); assert.strictEqual(pu.total,5);
-assert.ok(sent.some(m=>m.to==='bulk@example.jp'&&/進捗 5\/5/.test(m.s)),'完了で進捗再送信');
+const pu = ctx.mailCmdProgressUpdate_({token:token2,done:[1,2,3,4,5,6]});
+assert.strictEqual(pu.ok,true); assert.strictEqual(pu.done.length,6); assert.strictEqual(pu.total,6);
+assert.ok(sent.some(m=>m.to==='bulk@example.jp'&&/進捗 6\/6/.test(m.s)),'完了で進捗再送信');
 // 開封・再開封
 ctx.mailCmdOpen_(token2); ctx.mailCmdOpen_(token2);
 const brow = sheets['メールコマンド'].rows.find(r=>r[0]===token2);
@@ -198,6 +217,7 @@ ctx.mailCmdProgressLink_({token:lineToken,userId:'U'+'d'.repeat(32)});
 assert.strictEqual(linePushes.length,pushesBefore+1,'同じ進捗は二重送信しない');
 const puLine = ctx.mailCmdProgressUpdate_({token:lineToken,done:[1,2]});
 assert.strictEqual(puLine.linePushed,true,'連携後の更新でもLINEへ成功通知');
+assert.ok(!sent.some(m=>m.to==='linepush@example.jp'&&/進捗 2\/5/.test(m.s)),'LINE連携後は進捗メールを送らない');
 assert.strictEqual(linePushes.length,pushesBefore+2);
 assert.strictEqual(ctx.mailCmdFire_({token:lineToken,verb:'TODO3'},'linepush@example.jp','',''),'todo_done');
 assert.strictEqual(linePushes.length,pushesBefore+3,'メール返信の進捗でもLINEへ成功通知');
@@ -313,9 +333,9 @@ const tStall=ctx.mailCmdIssue_('stall@example.jp','sozoku-jikka',1,['実家が�
 const stallRow=sheets['メールコマンド'].rows.find(r=>r[0]===tStall);
 stallRow[17]=new Date(Date.now()-15*86400000); stallRow[6]='資料送信済'; stallRow[11]='';
 ctx.mailCmdRefreshList_();
-assert.ok(sheets['進捗止まり一覧'].rows.some(r=>r[0]===tStall&&r[17]==='停滞7日以上'),'進捗止まり一覧');
+assert.ok(sheets['進捗止まり一覧'].rows.some(r=>r[0]===tStall&&r[19]==='停滞7日以上'),'進捗止まり一覧');
 assert.ok(sheets['顧客管理一覧'].rows[0].includes('停滞判定')&&sheets['顧客管理一覧'].rows[0].includes('査定結果'),'一覧に停滞・実験列');
-assert.ok(sheets['顧客管理一覧'].rows.some(r=>r[0]===tExp&&/1,200万円/.test(String(r[20]))),'スプシに査定進捗');
+assert.ok(sheets['顧客管理一覧'].rows.some(r=>r[0]===tExp&&/1,200万円/.test(String(r[22]))),'スプシに査定進捗');
 
 // シート状態・ログ
 sheets['メールコマンド'].rows[1][6]='案内停止';
@@ -328,7 +348,7 @@ assert.ok(sent.some(m => m.to === 'hello@agentyell.jp' && /LPメール相談/.te
 for (const slug of ['akiya-hochi','urenai-ie','zeikin-fuan']) {
   assert.ok(ctx.LP_CHECKLISTS_[slug], slug+' checklist');
   const items = Object.keys(ctx.LP_CHECKLISTS_[slug].itemAdvice);
-  assert.strictEqual(items.length, 5, slug+' 5項目');
+  assert.ok(items.length >= 5, slug+' 5項目以上');
   const m = ctx.lpBuildMail_(slug, 2, items.slice(0,2), null, 'AYTEST000001');
   assert.ok(m.html.includes('action=mail_open') && m.html.includes('&b='), slug+' beacon id');
   assert.ok(m.html.includes('width="1" height="1"'), slug+' beacon 1x1');
@@ -385,5 +405,67 @@ for (const slug of ['akiya-hochi','urenai-ie','zeikin-fuan']) {
 const zeikinHtml=fs.readFileSync(__dirname+'/../lp-ad/zeikin-fuan/index.html','utf8');
 assert.ok(zeikinHtml.includes('id="taxdate"') && zeikinHtml.includes('任意'),'税金LP任意入力');
 assert.ok(!fs.readFileSync(__dirname+'/../lp-ad/akiya-hochi/index.html','utf8').includes('id="taxdate"'),'税金以外に日付欄なし');
+
+// --- 顧客DB（LINE友だち全員・区分プルダウン・案件DB同期）---
+const custUid = 'U' + '3'.repeat(32);
+ctx.customerDbUpsert_({lineUserId:custUid, category:'未分類', source:'LINE友だち追加',
+  lineStatus:'友だち', activity:true, fetchProfile:true});
+let custRow = sheets['顧客DB'].rows.find(r=>r[5]===custUid);
+assert.ok(custRow && custRow[4]==='友だち' && custRow[3].includes('表示名'),'LINE友だち登録+表示名');
+assert.ok(sheets['顧客DB'].validations.some(v=>v.c===2&&v.values.includes('売主')&&v.values.includes('買主')),'区分プルダウン');
+custRow[1]='売主'; // 父が手で区分を直した想定
+ctx.customerDbUpsert_({lineUserId:custUid, category:'相談者', source:'LP', lineStatus:'ブロック', activity:true});
+custRow = sheets['顧客DB'].rows.find(r=>r[5]===custUid);
+assert.strictEqual(custRow[1],'売主','手入力区分は同期で消えない');
+assert.strictEqual(custRow[4],'ブロック','ブロック状態');
+ctx.customerDbUpsert_({lineUserId:custUid, source:'LINEブロック解除', lineStatus:'友だち', activity:true, fetchProfile:true});
+assert.strictEqual(sheets['顧客DB'].rows.find(r=>r[5]===custUid)[4],'友だち','ブロック解除で友だちに戻る');
+// 案件DB既存行（売主+買主名+LINE ID）を壊さず同期
+sheets['案件DB'] = mkSheet('案件DB');
+const caseHead = new Array(50).fill(''); caseHead[0]='A:案件番号'; caseHead[44]='AS:流入元';
+caseHead[45]='AT:LINEユーザーID'; caseHead[46]='AU:LINE入力状況';
+sheets['案件DB'].rows.push(caseHead);
+const caseRow = new Array(50).fill('');
+caseRow[0]='099'; caseRow[2]='売主テスト'; caseRow[4]='seller@example.jp'; caseRow[26]='買主テスト';
+caseRow[44]='LINE'; caseRow[45]=custUid;
+sheets['案件DB'].rows.push(caseRow);
+const sync1 = ctx.customerDbSyncAll_();
+assert.strictEqual(sync1.followersApi,'ok'); assert.strictEqual(sync1.followers,2,'友だち一覧API');
+assert.ok(sheets['顧客DB'].rows.some(r=>r[5]==='U'+'1'.repeat(32)&&r[4]==='友だち'),'友だち全員DB登録1');
+assert.ok(sheets['顧客DB'].rows.some(r=>r[5]==='U'+'2'.repeat(32)&&r[4]==='友だち'),'友だち全員DB登録2');
+assert.ok(sheets['顧客DB'].rows.some(r=>r[2]==='買主テスト'&&r[1]==='買主'),'買主区分');
+assert.strictEqual(sheets['案件DB'].rows[1][48],'友だち','案件DB AW LINE追加状態');
+assert.strictEqual(sheets['案件DB'].rows[1][49],'売主','案件DB AX 顧客区分');
+assert.ok(sheets['案件DB'].validations.some(v=>v.c===50&&v.values.includes('買主')),'案件DB区分プルダウン');
+const custCount1 = sheets['顧客DB'].rows.length;
+ctx.customerDbSyncAll_();
+assert.strictEqual(sheets['顧客DB'].rows.length,custCount1,'再同期で重複登録しない');
+ctx.mailCmdRefreshList_();
+assert.ok(sheets['顧客管理一覧'].rows[0].includes('LINE追加状態')&&sheets['顧客管理一覧'].rows[0].includes('区分'),'顧客一覧にLINE状態・区分');
+assert.ok(sheets['顧客管理一覧'].rows.some(r=>r[0]===linkToken&&r[2]==='友だち'&&r[3]==='相談者'),'一覧に連携済み状態・区分');
+
+// --- CMS（父）が顧客進捗をチェック／訂正 ---
+const tStaff=ctx.mailCmdIssue_('staff@example.jp','akiya-kaitori',6,
+ ['できるだけ早く手放したい','片付けや内覧の対応が負担に感じる','近所に売ることを知られたくない','価格より、手間と確実さを優先したい','仲介で何か月もかかるのが不安','まず買取価格だけ知りたい']);
+const staffTodos=ctx.mailCmdTodos_('akiya-kaitori',sheets['メールコマンド'].rows.find(r=>r[0]===tStaff)[5]);
+assert.strictEqual(staffTodos.length,6,'空き家買取6項目');
+const sentBeforeStaff=sent.filter(m=>m.to==='staff@example.jp').length;
+const staffRes=ctx.mailCmdStaffProgressUpdate_(tStaff,[1,2,99]);
+assert.ok(staffRes.success&&staffRes.done.join(',')==='1,2'&&staffRes.notified,'担当チェックで保存+本人通知');
+assert.strictEqual(sheets['メールコマンド'].rows.find(r=>r[0]===tStaff)[11],'1,2');
+assert.strictEqual(sent.filter(m=>m.to==='staff@example.jp').length,sentBeforeStaff+1,'新規進捗だけメール通知');
+const staffFix=ctx.mailCmdStaffProgressUpdate_(tStaff,[2]);
+assert.ok(staffFix.success&&staffFix.done.join(',')==='2'&&!staffFix.notified,'訂正（外す）では通知しない');
+assert.strictEqual(sent.filter(m=>m.to==='staff@example.jp').length,sentBeforeStaff+1);
+assert.ok(!ctx.mailCmdStaffProgressUpdate_('AY0000000000',[1]).success,'担当更新 bad_token');
+const adminHtml=fs.readFileSync(__dirname+'/../gas-prod/admin.html','utf8');
+new Function(adminHtml.match(/<script>([\s\S]*)<\/script>/)[1]); // CMS JS構文エラーで固まらない
+assert.ok(adminHtml.includes('顧客進捗')&&adminHtml.includes('cmsSetCustomerProgress')&&adminHtml.includes('進捗を保存する'),'CMS顧客進捗UI');
+const lpGen=fs.readFileSync(__dirname+'/../scripts/build-ad-lp.js','utf8');
+assert.ok(lpGen.includes('br-sp')&&lpGen.includes('br-pc')&&lpGen.includes('text-wrap:balance'),'LP改行PC/携帯');
+for(const slug of ['sozoku-jikka','akiya-hochi','urenai-ie','zeikin-fuan','akiya-kaitori','nimotsu-sonomama']){
+  const h=fs.readFileSync(__dirname+'/../lp-ad/'+slug+'/index.html','utf8');
+  assert.ok(h.includes('text-wrap:balance')&&h.includes('br-sp'),'LP改行 '+slug);
+}
 
 console.log('test-mail-command: ALL PASS (' + sent.length + ' mails, log ' + sheets['メールコマンドログ'].rows.length + ' rows)');

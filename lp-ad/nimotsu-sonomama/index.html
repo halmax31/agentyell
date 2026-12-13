@@ -16,6 +16,14 @@
 html{scroll-behavior:smooth}
 body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:#1b1b22;line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
+/* 改行位置（PC/携帯）: 見出しはバランス改行、本文は文節で折る。数字・電話・免許は割らない */
+h1,h2,h3,blockquote,.perm,.chk-t,summary,.exit-bubble{text-wrap:balance}
+body{line-break:strict;word-break:normal;overflow-wrap:break-word}
+.br-pc{display:none}.nb{white-space:nowrap}
+.stat b,.stat span,.tl-when,.btn span:first-child{white-space:nowrap}
+@media(min-width:900px){.br-sp{display:none}.br-pc{display:inline}.hero .sub{max-width:34em}}
+@media(max-width:430px){.hero h1{line-height:1.5}.sec-head h2{line-height:1.55}.final h2{line-height:1.65}}
+
 .serif{font-family:'Noto Serif JP',serif}
 .eyebrow{display:block;font-size:11px;letter-spacing:.42em;font-weight:700;color:var(--pink);text-transform:uppercase}
 /* ---------- hero : 全面写真 + 明朝大見出し + 縦書き ---------- */
@@ -152,8 +160,8 @@ footer .brand{color:var(--ink);font-size:17px}
   <p class="hero-v" aria-hidden="true">売る前に、まず整理を。</p>
   <div class="hero-in">
     <span class="eyebrow">Belongings Left Behind</span>
-    <h1>荷物そのまま、売れるかどうかから整理しませんか？</h1>
-    <p class="sub">片付けてからでなくて大丈夫。残したまま売る場合と、片付けて売る場合、手取りで比べましょう。</p>
+    <h1>荷物そのまま、<br class="br-sp">売れるかどうかから整理しませんか？</h1>
+    <p class="sub">片付けてからでなくて大丈夫。<br class="br-pc"><wbr>残したまま売る場合と、片付けて売る場合、手取りで比べましょう。<br class="br-pc"><wbr></p>
     <div class="hero-rule" aria-hidden="true"></div>
   </div>
 </header>
@@ -162,14 +170,14 @@ footer .brand{color:var(--ink);font-size:17px}
   <div class="stat"><b>1<i>人</i></b><span>代表が一貫担当</span></div>
   <div class="stat"><b>0<i>円</i></b><span>相談・査定</span></div>
 </div>
-<section class="fronttrust" aria-label="相談相手と安心材料"><div class="fronttrust-in"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治"><div><p class="who2"><b>代表　瀧幸治</b>（宅地建物取引士）<br>川西拠点・相談から成約まで一貫担当｜兵庫県知事免許（1）第300618号</p><p class="perm">売るか決めていなくても大丈夫です。片付ける前でも構いません。</p></div></div><div class="front-perms"><p>売らなくてもいい</p><p>電話は希望したときだけ</p><p>荷物そのまま・名義が親のままでも相談できます</p></div></section><div class="wrap">
+<section class="fronttrust" aria-label="相談相手と安心材料"><div class="fronttrust-in"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治"><div><p class="who2"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">川西拠点・相談から成約まで一貫担当</span><span class="nb">｜兵庫県知事免許（1）第300618号</span></p><p class="perm">売るか決めていなくても大丈夫です。<br class="br-pc"><wbr>片付ける前でも構いません。<br class="br-pc"><wbr></p></div></div><div class="front-perms"><p>売らなくてもいい</p><p>電話は希望したときだけ</p><p>荷物そのまま・<wbr>名義が親のままでも相談できます</p></div></section><div class="wrap">
 <section class="sec reveal" id="check">
-    <div class="sec-head"><span class="sec-num">01</span><div><span class="eyebrow">Check</span><h2>当てはまりますか？</h2></div></div><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">家具・家電・衣類がそのまま残っている</span><span class="chk-n">01</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">片付けの見積もりが高くて止まっている</span><span class="chk-n">02</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">仏壇・位牌・写真など、捨てられない物がある</span><span class="chk-n">03</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">遠方で片付けに通えない</span><span class="chk-n">04</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">相続放棄するかどうか、まだ決めていない</span><span class="chk-n">05</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">荷物の中に権利書や貴重品があるか分からない</span><span class="chk-n">06</span></label>
+    <div class="sec-head"><span class="sec-num">01</span><div><span class="eyebrow">Check</span><h2>当てはまりますか？</h2></div></div><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">家具・<wbr>家電・<wbr>衣類がそのまま残っている</span><span class="chk-n">01</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">片付けの見積もりが高くて止まっている</span><span class="chk-n">02</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">仏壇・<wbr>位牌・<wbr>写真など、<wbr>捨てられない物がある</span><span class="chk-n">03</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">遠方で片付けに通えない</span><span class="chk-n">04</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">相続放棄するかどうか、<wbr>まだ決めていない</span><span class="chk-n">05</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">荷物の中に権利書や貴重品があるか分からない</span><span class="chk-n">06</span></label>
   <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">当てはまるものに印を付けてね。次にやること1つだけ整理するよ。相談の義務はないよ。</p></div>
   <div class="exitbox" id="exitbox" aria-live="polite">
     <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
     <p class="exit-bubble" id="exitmsg">当てはまったね。次にやること1つから始めよう。チェックリストはLINEがおすすめだよ。</p></div>
-<div class="sendex"><b>LINEで送るのは、これだけで大丈夫です</b>例：「川西市の実家に荷物が残っています。片付ける前に相談したいです」— 市区町村までで大丈夫です。<div class="flow3"><p><b>1. LINEで送る</b>市区町村と希望だけ</p><p><b>2. 順番を返す</b>次にやること1つを整理</p><p><b>3. 家族で判断</b>売る・売らないは後で</p></div></div>
+<div class="sendex"><b>LINEで送るのは、これだけで大丈夫です</b>例：「川西市の実家に荷物が残っています。<br class="br-pc"><wbr>片付ける前に相談したいです」— 市区町村までで大丈夫です。<br class="br-pc"><wbr><div class="flow3"><p><b>1. LINEで送る</b>市区町村と希望だけ</p><p><b>2. 順番を返す</b>次にやること1つを整理</p><p><b>3. 家族で判断</b>売る・売らないは後で</p></div></div>
         <a class="btn line" data-cta="line-check" href="https://lin.ee/lTGIkc2"><span>確認してLINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
     <div class="qrbox"><img src="https://qr-official.line.me/gs/M_181zlaqz_GW.png?oat_content=qr" alt="公式LINE QRコード" width="180" height="180" loading="lazy"><p>パソコンの方は、スマホで読み取るとLINEで友だち追加できます。<br>チェック結果は上のLINEボタンか、下のメールで受け取ってください。</p></div>
     <p class="exit-or">LINEが開けない人はメールでどうぞ</p>
@@ -182,28 +190,28 @@ footer .brand{color:var(--ink);font-size:17px}
     <p class="note">相談だけでもOKです。しつこい営業はしません。</p>
   </div></section>
 <section class="sec reveal" >
-    <div class="sec-head"><span class="sec-num">02</span><div><span class="eyebrow">Deadline</span><h2>捨てる前に止まる3か所</h2></div></div><div class="tl"><div class="tl-when">放棄</div><div class="tl-body"><span class="tl-step">順番 01</span><p>相続放棄を考えている間は、荷物の処分を急がないでください。処分のしかたによっては相続を認めたとみなされる場合があります。判断は弁護士へ。</p></div></div><div class="tl"><div class="tl-when">貴重品</div><div class="tl-body"><span class="tl-step">順番 02</span><p>権利書・通帳・印鑑・写真・仏壇まわりは、処分の前に分けて確認します。</p></div></div><div class="tl"><div class="tl-when">売り方</div><div class="tl-body"><span class="tl-step">順番 03</span><p>仲介は引き渡しまでに空にする約束が多いです。買取は現況のまま引き渡せる場合がありますが、処分費は買取価格に反映されます。</p></div></div></section>
+    <div class="sec-head"><span class="sec-num">02</span><div><span class="eyebrow">Deadline</span><h2>捨てる前に止まる3か所</h2></div></div><div class="tl"><div class="tl-when">放棄</div><div class="tl-body"><span class="tl-step">順番 01</span><p>相続放棄を考えている間は、荷物の処分を急がないでください。<br class="br-pc"><wbr>処分のしかたによっては相続を認めたとみなされる場合があります。<br class="br-pc"><wbr>判断は弁護士へ。<br class="br-pc"><wbr></p></div></div><div class="tl"><div class="tl-when">貴重品</div><div class="tl-body"><span class="tl-step">順番 02</span><p>権利書・通帳・印鑑・写真・仏壇まわりは、処分の前に分けて確認します。<br class="br-pc"><wbr></p></div></div><div class="tl"><div class="tl-when">売り方</div><div class="tl-body"><span class="tl-step">順番 03</span><p>仲介は引き渡しまでに空にする約束が多いです。<br class="br-pc"><wbr>買取は現況のまま引き渡せる場合がありますが、処分費は買取価格に反映されます。<br class="br-pc"><wbr></p></div></div></section>
 <section class="sec reveal" >
-    <div class="sec-head"><span class="sec-num">03</span><div><span class="eyebrow">Two Ways</span><h2>売り方を比べると</h2></div></div><div class="cmp cmp-0"><span class="cmp-en">CLEAR &amp; BROKERAGE</span><h3>片付けて仲介で売る</h3><ul><li>買主が部屋を確認しやすい</li><li>片付け費用と時間は売主負担</li><li>手取りは費用を引いて比べる</li></ul></div><div class="cmp cmp-1"><span class="cmp-en">AS-IS BUYOUT</span><h3>荷物そのまま買取で売る</h3><ul><li>分別・搬出の手間を減らせる場合がある</li><li>処分費分、価格は低くなることが多い</li><li>残す物と責任範囲を契約書に書く</li></ul></div></section>
+    <div class="sec-head"><span class="sec-num">03</span><div><span class="eyebrow">Two Ways</span><h2>売り方を比べると</h2></div></div><div class="cmp cmp-0"><span class="cmp-en">CLEAR &amp; BROKERAGE</span><h3>片付けて仲介で売る</h3><ul><li>買主が部屋を確認しやすい</li><li>片付け費用と時間は売主負担</li><li>手取りは費用を引いて比べる</li></ul></div><div class="cmp cmp-1"><span class="cmp-en">AS-IS BUYOUT</span><h3>荷物そのまま買取で売る</h3><ul><li>分別・<wbr>搬出の手間を減らせる場合がある</li><li>処分費分、<wbr>価格は低くなることが多い</li><li>残す物と責任範囲を契約書に書く</li></ul></div></section>
 <section class="sec reveal" >
     <div class="sec-head"><span class="sec-num">04</span><div><span class="eyebrow">Reassurance</span><h2>まだ迷っていても大丈夫です</h2></div></div><div class="reassure"><video controls preload="none" poster="/assets/video/about-top60-poster.jpg" playsinline src="/assets/video/about-top60.mp4" aria-label="代表紹介動画（約60秒）"></video><div class="reassure-points"><p><b>売る・売らないは後でいい</b><span>まずは期限と選択肢を整理します。</span></p><p><b>相談だけでも歓迎</b><span>話を聞いてから決めてください。</span></p><p><b>しつこい営業はしません</b><span>代表が1件ずつ向き合います。</span></p></div></div></section>
 <section class="sec reveal" >
     <div class="sec-head"><span class="sec-num">05</span><div><span class="eyebrow">About Us</span><h2>相談相手について</h2></div></div><div class="trust">
   <div class="trust-ph"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" loading="lazy"></div>
   <div><blockquote>「分からないことは、<br>一緒に考えていきましょう」</blockquote>
-  <p class="who"><b>代表　瀧幸治</b>（宅地建物取引士）<br>兵庫県知事免許（1）第300618号<br>知識はAI、成約数は大手、経験は老舗に敵いません。だからこそ、1件ずつ丁寧に向き合います。</p></div></div></section>
+  <p class="who"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">兵庫県知事免許（1）第300618号</span><br>知識はAI、成約数は大手、経験は老舗に敵いません。<br class="br-pc">だからこそ、1件ずつ丁寧に向き合います。</p></div></div></section>
 <section class="sec reveal" >
-    <div class="sec-head"><span class="sec-num">06</span><div><span class="eyebrow">Questions</span><h2>よくある質問</h2></div></div><details open><summary>荷物が残っていても査定できますか？<span class="plus" aria-hidden="true">+</span></summary><p>できます。写真があれば状況の確認が楽になります。価格は現地と条件で変わります。</p></details><details open><summary>片付け費用は無料になりますか？<span class="plus" aria-hidden="true">+</span></summary><p>無料とは限りません。買取では処分費が価格に反映されるのが一般的です。片付けて売る場合と手取りで比べてご案内します。</p></details><details open><summary>相談したら売らなければいけませんか？<span class="plus" aria-hidden="true">+</span></summary><p>いいえ。相談だけでもOKです。売る・売らないは、話を聞いてから決めてください。</p></details></section>
+    <div class="sec-head"><span class="sec-num">06</span><div><span class="eyebrow">Questions</span><h2>よくある質問</h2></div></div><details open><summary>荷物が残っていても査定できますか？<wbr><span class="plus" aria-hidden="true">+</span></summary><p>できます。<br class="br-pc"><wbr>写真があれば状況の確認が楽になります。<br class="br-pc"><wbr>価格は現地と条件で変わります。<br class="br-pc"><wbr></p></details><details open><summary>片付け費用は無料になりますか？<wbr><span class="plus" aria-hidden="true">+</span></summary><p>無料とは限りません。<br class="br-pc"><wbr>買取では処分費が価格に反映されるのが一般的です。<br class="br-pc"><wbr>片付けて売る場合と手取りで比べてご案内します。<br class="br-pc"><wbr></p></details><details open><summary>相談したら売らなければいけませんか？<wbr><span class="plus" aria-hidden="true">+</span></summary><p>いいえ。<br class="br-pc"><wbr>相談だけでもOKです。<br class="br-pc"><wbr>売る・売らないは、話を聞いてから決めてください。<br class="br-pc"><wbr></p></details></section>
 </div>
 <section class="final reveal">
   <span class="eyebrow">Contact</span>
   <h2>少し安心できましたか？</h2>
-  <p>よければ、相談だけでもどうぞ。売る・売らないは、話を聞いてからで大丈夫です。</p>
+  <p>よければ、相談だけでもどうぞ。<br class="br-pc">売る・売らないは、話を聞いてからで大丈夫です。</p>
   <img class="eeru" src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
   <a class="btn line" id="final-line" data-cta="line-final" href="https://lin.ee/lTGIkc2"><span>LINEで相談する</span><span class="arr" aria-hidden="true">→</span></a>
   <a class="btn mail" href="#check"><span>当てはまるものを確認する</span><span class="arr" aria-hidden="true">↑</span></a>
 </section>
-<footer><span class="brand">AGEnt-YeLL</span><br>合同会社エージェントエール｜兵庫県川西市火打1-20-10-1105<br>営業時間 月〜土 10:00–19:00（日曜・祝日休み）<br>電話 <a href="tel:0727028043">072-702-8043</a></footer>
+<footer><span class="brand">AGEnt-YeLL</span><br><span class="nb">合同会社エージェントエール</span>｜<span class="nb">兵庫県川西市火打1-20-10-1105</span><br><span class="nb">営業時間 月〜土 10:00–19:00</span>（日曜・祝日休み）<br>電話 <a class="nb" href="tel:0727028043">072-702-8043</a></footer>
 <script>
 document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){
   gtag('event','cta_click',{lp_slug:'nimotsu-sonomama',cta:a.dataset.cta});
