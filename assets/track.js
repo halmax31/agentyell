@@ -231,3 +231,89 @@
     });
   }
 })();
+
+/* 離脱時アンケート（2026-12-14）: エールくんが一言だけ聞く。30日に1回まで、閉じたら出さない。
+* 広告LP・LIFF・進捗・フォームでは出さない（流れを邪魔しない）。LINE/電話タップ済みも出さない。
+* 回答はコメント受付（記事ID=exit-survey:パス）へ。個人情報は聞かない。 */
+(function () {
+var path = location.pathname;
+if (/^\/(lp-ad|liff|progress|form)\//.test(path)) return;
+var KEY = 'ae_exit_survey_at';
+try {
+var last = parseInt(localStorage.getItem(KEY) || '0', 10);
+if (Date.now() - last < 30 * 24 * 3600 * 1000) return;
+} catch (e) {}
+var started = Date.now(), shown = false, acted = false, maxScroll = 0, lastY = scrollY, upFast = 0;
+document.addEventListener('click', function (e) {
+var a = e.target && e.target.closest? e.target.closest('a[href^="tel:"],a[href*="line.me"],a[href*="lin.ee"]'): null;
+if (a) acted = true;
+}, true);
+function show() {
+if (shown || acted || Date.now() - started < 20000) return;
+shown = true;
+try { localStorage.setItem(KEY, String(Date.now()));} catch (e) {}
+var css = document.createElement('style');
+css.textContent = '.ae-exit{position:fixed;inset:0;background:rgba(2,8,32,.55);z-index:900;display:flex;align-items:flex-end;justify-content:center;padding:16px}'
++ '.ae-exit-card{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:22px;box-sizing:border-box;max-height:88vh;overflow:auto}'
++ '.ae-exit-head{display:flex;gap:12px;align-items:flex-start}.ae-exit-head img{width:52px;height:52px;object-fit:contain;flex:none}'
++ '.ae-exit-q{background:#faf6ef;border:1.5px solid #e5ddd0;border-radius:4px 16px 16px 16px;padding:12px 16px;font-size:16px;line-height:1.8}'
++ '.ae-exit-opts{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 0}'
++ '.ae-exit-opt{background:#fff;border:2px solid #1c3b8c;color:#1c3b8c;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;cursor:pointer;font-family:inherit}'
++ '.ae-exit-opt:hover{background:#1c3b8c;color:#fff}'
++ '.ae-exit textarea{width:100%;box-sizing:border-box;border:1.5px solid #e5ddd0;border-radius:12px;padding:12px;font-size:16px;font-family:inherit;margin-top:14px}'
++ '.ae-exit-send{margin-top:12px;background:#e84080;color:#fff;border:none;padding:12px 28px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}'
++ '.ae-exit-close{margin:12px 0 0;background:none;border:none;color:#777;font-size:14px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:8px 2px}';
+document.head.appendChild(css);
+var wrap = document.createElement('div');
+wrap.className = 'ae-exit'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-label', '離脱時アンケート');
+wrap.innerHTML = '<div class="ae-exit-card"><div class="ae-exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん">'
++ '<div class="ae-exit-q">帰る前に一言だけ聞かせて。探してた情報は見つかった？</div></div>'
++ '<div class="ae-exit-opts"></div><div class="ae-exit-free" style="display:none">'
++ '<textarea rows="2" maxlength="300" placeholder="よければ一言（任意・個人情報は書かないでね）"></textarea>'
++ '<button type="button" class="ae-exit-send">送る</button></div>'
++ '<button type="button" class="ae-exit-close">閉じる</button></div>';
+document.body.appendChild(wrap);
+var answer = '';
+var opts = ['見つかった', '見つからなかった', 'まだ迷ってる', '相談するか考え中', '家族と相談してから', 'ただ見てただけ', 'その他'];
+var box = wrap.querySelector('.ae-exit-opts');
+opts.forEach(function (o) {
+var b = document.createElement('button'); b.type = 'button'; b.className = 'ae-exit-opt'; b.textContent = o;
+b.onclick = function () {
+answer = o; box.style.display = 'none';
+wrap.querySelector('.ae-exit-q').textContent = 'ありがとう。よければ一言だけ、理由や気になったことを教えてね。';
+wrap.querySelector('.ae-exit-free').style.display = '';
+};
+box.appendChild(b);
+});
+function close() { wrap.remove();}
+wrap.querySelector('.ae-exit-close').onclick = close;
+wrap.addEventListener('click', function (e) { if (e.target === wrap) close();});
+wrap.querySelector('.ae-exit-send').onclick = function () {
+var free = wrap.querySelector('textarea').value.trim();
+var text = '' + answer + (free? '／' + free: '');
+try {
+fetch('https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec', {
+method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8'},
+body: JSON.stringify({ type: 'comment', post: 'exit-survey:' + path, name: '離脱アンケート', text: text, website: '', elapsed: Date.now() - started})
+}).catch(function () {});
+} catch (e) {}
+if (typeof gtag === 'function') gtag('event', 'exit_survey', { page: path, answer: answer});
+if (typeof window.clarity === 'function') window.clarity('event', 'exit-survey');
+wrap.querySelector('.ae-exit-q').textContent = 'ありがとう！参考にするね。';
+wrap.querySelector('.ae-exit-free').style.display = 'none';
+setTimeout(close, 1200);
+};
+}
+// PC: 画面上へマウスが抜けたら（閉じる・アドレスバー方向）
+document.addEventListener('mouseout', function (e) {
+if (!e.relatedTarget && e.clientY < 8) show();
+});
+// スマホ: 下まで読んだあと一気に上へ戻ったら
+window.addEventListener('scroll', function () {
+var y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+if (h > 0) maxScroll = Math.max(maxScroll, y / h);
+if (y < lastY - 60) upFast++; else if (y > lastY) upFast = 0;
+lastY = y;
+if (maxScroll > 0.6 && upFast >= 3 && y < innerHeight) show();
+}, { passive: true});
+})();

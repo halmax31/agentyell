@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幸治ダッシュボード | AGEnt-YeLL</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+:root{--bg:#060d1c;--panel:#0d1829;--panel2:#111e35;--border:#1e2d4a;--border2:#2a3d5a;--navy:#0B2E78;--pink:#E91E8C;--cyan:#00c8ff;--green:#00e676;--amber:#ffab40;--red:#ff5252;--text:#c8d8f0;--text2:#6a84a8;--text3:#3a5070;--text4:#1e3050;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);font-family:'Noto Sans JP','JetBrains Mono',monospace;color:var(--text);height:100vh;overflow:hidden;display:flex;flex-direction:column;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:var(--panel);border-bottom:1px solid var(--border);flex-shrink:0;height:44px;}
+.tb-left{display:flex;align-items:center;gap:10px;}
+.tb-logo{width:28px;height:28px;background:rgba(233,30,140,.2);border:0.5px solid rgba(233,30,140,.3);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--pink);font-weight:700;}
+.tb-name{font-size:12px;font-weight:700;color:var(--pink);letter-spacing:.1em;}
+.tb-sub{font-size:9px;color:var(--text3);letter-spacing:.1em;margin-left:4px;}
+.tb-right{display:flex;align-items:center;gap:14px;font-size:9px;color:var(--text2);}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;margin-right:4px;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.content{display:grid;grid-template-columns:240px 1fr;flex:1;overflow:hidden;}
+.sidebar{background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;}
+.sb-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:8px;border-bottom:1px solid var(--border);}
+.stat{background:var(--panel2);border:0.5px solid var(--border);border-radius:3px;padding:6px;text-align:center;}
+.stat-n{font-size:18px;font-weight:700;display:block;letter-spacing:-.02em;}
+.stat-l{font-size:7px;color:var(--text2);display:block;margin-top:1px;letter-spacing:.06em;}
+.sb-label{padding:5px 10px 3px;font-size:8px;color:var(--text3);letter-spacing:.14em;}
+.sb-search{padding:6px 8px;border-bottom:1px solid var(--border);}
+.sb-search input{width:100%;background:var(--panel2);border:0.5px solid var(--border);color:var(--text);padding:5px 8px;font-size:9px;border-radius:3px;font-family:inherit;outline:none;}
+.sb-search input:focus{border-color:var(--cyan);}
+.case-list{flex:1;overflow-y:auto;}
+.case-list::-webkit-scrollbar{width:3px;}
+.case-list::-webkit-scrollbar-thumb{background:var(--border2);}
+.ci{padding:8px 10px;border-bottom:0.5px solid var(--border);cursor:pointer;transition:background .12s;border-left:2px solid transparent;}
+.ci:hover{background:var(--panel2);}
+.ci.active{background:rgba(11,46,120,.25);border-left-color:var(--pink);}
+.ci-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px;}
+.ci-id{font-size:9px;color:var(--cyan);letter-spacing:.08em;font-weight:700;}
+.ci-date{font-size:8px;color:var(--text3);}
+.ci-name{font-size:11px;font-weight:700;color:var(--text);margin-bottom:1px;}
+.ci-addr{font-size:8px;color:var(--text2);}
+.ci-st{font-size:7px;padding:1px 6px;border-radius:2px;display:inline-block;margin-top:2px;letter-spacing:.06em;font-weight:700;}
+.s-ai{background:rgba(0,200,255,.12);color:var(--cyan);}
+.s-call-ok{background:rgba(0,230,118,.12);color:var(--green);}
+.s-call-wait{background:rgba(255,171,64,.12);color:var(--amber);}
+.s-assess{background:rgba(11,46,120,.3);color:#7baaf7;}
+.s-listed{background:rgba(233,30,140,.12);color:var(--pink);}
+.s-active{background:rgba(255,171,64,.15);color:var(--amber);}
+.s-offer{background:rgba(0,200,255,.15);color:var(--cyan);}
+.s-contract{background:rgba(0,230,118,.15);color:var(--green);}
+.s-closed{background:rgba(0,230,118,.08);color:#4caf50;}
+.s-lost{background:rgba(255,82,82,.12);color:var(--red);}
+.main{overflow:hidden;display:flex;flex-direction:column;}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text3);}
+.empty-state i{font-size:48px;margin-bottom:12px;color:var(--text4);}
+.empty-state p{font-size:12px;letter-spacing:.06em;}
+.mp-header{padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.mph-left{display:flex;align-items:center;gap:10px;}
+.case-badge{font-size:10px;color:var(--cyan);font-weight:700;letter-spacing:.1em;padding:2px 8px;border:0.5px solid rgba(0,200,255,.3);border-radius:2px;}
+.case-name-h{font-size:14px;font-weight:700;color:#fff;}
+.case-addr-h{font-size:9px;color:var(--text2);}
+.phase-row{display:flex;gap:2px;}
+.ph{padding:2px 8px;border-radius:2px;font-size:7px;font-weight:700;letter-spacing:.08em;}
+.ph-done{background:rgba(0,200,255,.08);color:var(--text3);border:0.5px solid var(--border);}
+.ph-active{background:var(--pink);color:#fff;}
+.ph-todo{background:var(--panel2);color:var(--text3);border:0.5px solid var(--border);}
+.mp-body{flex:1;overflow-y:auto;padding:10px 12px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-auto-rows:min-content;gap:8px;}
+.mp-body::-webkit-scrollbar{width:3px;}
+.mp-body::-webkit-scrollbar-thumb{background:var(--border2);}
+.card{background:var(--panel);border:0.5px solid var(--border);border-radius:4px;padding:10px 12px;}
+.card.col2{grid-column:span 2;}
+.card-hd{display:flex;align-items:center;gap:6px;margin-bottom:8px;padding-bottom:5px;border-bottom:0.5px solid var(--border);}
+.card-hd i{font-size:13px;color:var(--text2);}
+.card-hd span{font-size:8px;font-weight:700;letter-spacing:.14em;color:var(--text2);}
+.ir{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;border-bottom:0.5px solid rgba(30,45,74,.5);}
+.ir:last-child{border:none;}
+.ik{font-size:8px;color:var(--text2);}
+.iv{font-size:9px;font-weight:700;color:var(--text);}
+.iv.link{color:var(--cyan);cursor:pointer;text-decoration:none;}
+.ai-num{font-size:22px;font-weight:700;color:var(--cyan);letter-spacing:-.02em;text-align:center;padding:4px 0;}
+.ai-yen{font-size:11px;color:var(--text2);}
+.range-row{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:8px;}
+.rbar{flex:1;height:3px;background:var(--panel2);border-radius:2px;position:relative;}
+.rbar-fill{height:100%;background:var(--navy);border-radius:2px;}
+.rbar-mark{position:absolute;top:-5px;left:50%;width:2px;height:13px;background:var(--pink);}
+.rlbl{color:var(--text3);}
+.rv{color:var(--text2);white-space:nowrap;}
+.mini-graph{display:flex;align-items:flex-end;gap:2px;height:44px;margin-top:6px;padding:0 2px;}
+.mgb{flex:1;border-radius:1px 1px 0 0;}
+.mgb.active{outline:1px solid var(--pink);outline-offset:1px;}
+.gn{font-size:7px;color:var(--text3);text-align:center;margin-top:3px;}
+.factor-list{display:flex;flex-direction:column;gap:2px;}
+.fr{display:flex;align-items:center;gap:6px;padding:3px 0;border-bottom:0.5px solid rgba(30,45,74,.4);}
+.fr:last-child{border:none;}
+.fk{font-size:8px;color:var(--text2);flex:1;min-width:0;}
+.fbar{width:56px;height:4px;background:var(--panel2);border-radius:2px;position:relative;overflow:hidden;flex-shrink:0;}
+.fbar-c{position:absolute;left:50%;width:0.5px;height:100%;background:var(--text3);}
+.fbar-fill{height:100%;border-radius:2px;position:absolute;top:0;}
+.buff-fill{background:var(--green);right:50%;transform:scaleX(-1);transform-origin:right;}
+.debuff-fill{background:var(--red);left:50%;}
+.fval{font-size:8px;font-weight:700;min-width:36px;text-align:right;flex-shrink:0;}
+.buff-v{color:var(--green);}
+.debuff-v{color:var(--red);}
+.neu-v{color:var(--text2);}
+.factor-sum{background:var(--panel2);border-radius:3px;padding:4px 8px;display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:9px;font-weight:700;}
+label.flabel{display:block;font-size:8px;color:var(--text2);letter-spacing:.06em;margin-bottom:3px;}
+input.fi,select.fi,textarea.fi{width:100%;background:var(--panel2);border:0.5px solid var(--border);color:var(--text);padding:5px 8px;font-size:9px;border-radius:3px;font-family:inherit;outline:none;margin-bottom:6px;}
+input.fi:focus,select.fi:focus,textarea.fi:focus{border-color:var(--cyan);}
+textarea.fi{resize:vertical;min-height:56px;}
+.koji-amt-d{font-size:18px;font-weight:700;color:var(--pink);text-align:center;padding:4px 0;}
+.act-btn{display:flex;align-items:center;gap:7px;padding:7px 10px;border:0.5px solid var(--border);border-radius:3px;background:var(--panel2);cursor:pointer;transition:border-color .15s;margin-bottom:5px;width:100%;font-family:inherit;}
+.act-btn:hover{border-color:var(--cyan);}
+.act-btn i{font-size:14px;color:var(--text2);}
+.act-btn span{font-size:9px;font-weight:700;letter-spacing:.04em;color:var(--text2);}
+.act-primary{border-color:rgba(0,200,255,.4)!important;}
+.act-primary i,.act-primary span{color:var(--cyan)!important;}
+.act-pink{border-color:rgba(233,30,140,.3)!important;}
+.act-pink i,.act-pink span{color:var(--pink)!important;}
+.act-green{border-color:rgba(0,230,118,.3)!important;}
+.act-green i,.act-green span{color:var(--green)!important;}
+.act-danger{border-color:rgba(255,82,82,.3)!important;}
+.act-danger i,.act-danger span{color:var(--red)!important;}
+.dl{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:3px;border:0.5px solid var(--border);font-size:8px;color:var(--text2);cursor:pointer;transition:border-color .15s;margin-bottom:3px;text-decoration:none;}
+.dl:hover{border-color:var(--cyan);color:var(--cyan);}
+.dl i{font-size:12px;}
+.status-section{background:var(--panel2);border-radius:3px;padding:8px 10px;margin-bottom:8px;border-left:2px solid var(--pink);}
+.status-title{font-size:8px;font-weight:700;color:var(--pink);letter-spacing:.1em;margin-bottom:6px;}
+.toast{position:fixed;bottom:16px;right:16px;padding:10px 16px;border-radius:4px;font-size:11px;font-weight:700;z-index:999;display:none;border:0.5px solid;}
+.toast.success{background:rgba(0,230,118,.15);color:var(--green);border-color:rgba(0,230,118,.3);}
+.toast.error{background:rgba(255,82,82,.15);color:var(--red);border-color:rgba(255,82,82,.3);}
+.loading-row{display:flex;align-items:center;gap:8px;padding:20px;color:var(--text2);font-size:10px;}
+.spinner{width:16px;height:16px;border:1.5px solid var(--border);border-top-color:var(--cyan);border-radius:50%;animation:spin .6s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="tb-left">
+    <div class="tb-logo">A</div>
+    <div><span class="tb-name">AGEnt-YeLL</span><span class="tb-sub">// BRIEFING SYSTEM</span></div>
+  </div>
+  <div class="tb-right">
+    <span><span class="dot-live"></span>AI稼働中</span>
+    <span id="cnt-active" style="color:var(--cyan);">─ 件進行中</span>
+    <span id="clock">──────</span>
+  </div>
+</div>
+<div class="content">
+  <div class="sidebar">
+    <div class="sb-stats">
+      <div class="stat"><span class="stat-n" id="cnt-new" style="color:var(--pink);">─</span><span class="stat-l">新規</span></div>
+      <div class="stat"><span class="stat-n" id="cnt-prog" style="color:var(--cyan);">─</span><span class="stat-l">進行中</span></div>
+      <div class="stat"><span class="stat-n" id="cnt-done" style="color:var(--green);">─</span><span class="stat-l">成約</span></div>
+    </div>
+    <div class="sb-search"><input type="text" id="searchBox" placeholder="検索：名前・住所" oninput="filterCases()"></div>
+    <div class="sb-label">// ACTIVE CASES</div>
+    <div class="case-list" id="caseList"><div class="loading-row"><div class="spinner"></div>読み込み中...</div></div>
+  </div>
+  <div class="main" id="mainPanel">
+    <div class="empty-state"><i class="ti ti-target"></i><p>案件を選択してください</p></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var ALL=[],CUR=null;
+var STATUS_LIST=['AI査定完了','電話済（前向き）','電話済（様子見）','本査定中','媒介契約済','売却活動中','買付申込あり','売買契約済','引き渡し完了','失注'];
+var PHASE_MAP={'AI査定完了':0,'電話済（前向き）':1,'電話済（様子見）':1,'本査定中':2,'媒介契約済':3,'売却活動中':4,'買付申込あり':5,'売買契約済':6,'引き渡し完了':7,'失注':-1};
+var PHASE_NAMES=['AI査定','電話確認','本査定','媒介契約','売却活動','買付申込','売買契約','引き渡し'];
+function fmt(n){return n?Math.round(Number(n)).toLocaleString():'-';}
+function stcls(s){var m={'AI査定完了':'s-ai','電話済（前向き）':'s-call-ok','電話済（様子見）':'s-call-wait','本査定中':'s-assess','媒介契約済':'s-listed','売却活動中':'s-active','買付申込あり':'s-offer','売買契約済':'s-contract','引き渡し完了':'s-closed','失注':'s-lost'};return m[s]||'s-ai';}
+function clock(){var d=new Date();document.getElementById('clock').textContent=d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+setInterval(clock,30000);clock();
+function toast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+(type||'success');t.style.display='block';setTimeout(function(){t.style.display='none';},3000);}
+window.onload=function(){
+  google.script.run.withSuccessHandler(function(cases){
+    ALL=cases||[];renderList(ALL);
+    var n=ALL.filter(function(c){return c.status==='AI査定完了';}).length;
+    var p=ALL.filter(function(c){return c.status!=='引き渡し完了';}).length;
+    var d=ALL.filter(function(c){return c.status==='引き渡し完了';}).length;
+    document.getElementById('cnt-new').textContent=n;
+    document.getElementById('cnt-prog').textContent=p;
+    document.getElementById('cnt-done').textContent=d;
+    document.getElementById('cnt-active').textContent=p+' 件進行中';
+  }).withFailureHandler(function(e){
+    document.getElementById('caseList').innerHTML='<div style="padding:14px;color:var(--red);font-size:9px;">'+e.message+'</div>';
+  }).getCases();
+};
+function renderList(cases){
+  var el=document.getElementById('caseList');
+  if(!cases.length){el.innerHTML='<div style="padding:14px;text-align:center;color:var(--text3);font-size:9px;">案件なし</div>';return;}
+  el.innerHTML=cases.map(function(c){
+    return'<div class="ci'+(CUR&&CUR.id===c.id?' active':'')+'" onclick="sel(\''+c.id+'\')">'
+      +'<div class="ci-row"><span class="ci-id">#'+c.id+'</span><span class="ci-date">'+c.date+'</span></div>'
+      +'<div class="ci-name">'+c.name+' 様</div>'
+      +'<div class="ci-addr">'+c.city+c.district+'</div>'
+      +'<span class="ci-st '+stcls(c.status)+'">'+c.status+'</span></div>';
+  }).join('');
+}
+function filterCases(){
+  var q=document.getElementById('searchBox').value.toLowerCase();
+  renderList(q?ALL.filter(function(c){return(c.name+c.city+c.district+c.key).toLowerCase().includes(q);}):ALL);
+}
+function sel(id){
+  document.getElementById('mainPanel').innerHTML='<div class="loading-row" style="justify-content:center;height:100%;"><div class="spinner"></div>読み込み中...</div>';
+  google.script.run
+    .withSuccessHandler(function(d){if(!d)return;CUR=d;renderDetail(d);renderList(ALL);})
+    .withFailureHandler(function(e){document.getElementById('mainPanel').innerHTML='<div style="padding:20px;color:var(--red);font-size:10px;">'+e.message+'</div>';})
+    .getCaseDetailWithFactors(id);
+}
+function fr2(label,type,pct,vStr){
+  var fc=type==='buff'?'buff-fill':type==='debuff'?'debuff-fill':'';
+  var vc=type==='buff'?'buff-v':type==='debuff'?'debuff-v':'neu-v';
+  if(!vStr) vStr=type==='neutral'?'±0%':(type==='buff'?'+':'─')+pct+'%';
+  return'<div class="fr"><span class="fk">'+label+'</span><div class="fbar"><div class="fbar-c"></div>'+(fc?'<div class="fbar-fill '+fc+'" style="width:'+pct+'%;"></div>':'')+'</div><span class="fval '+vc+'">'+vStr+'</span></div>';
+}
+function buildFactorPanel(d){
+  var f=d.factors;
+  if(!f){
+    return fr2('駅距離補正（回帰）','debuff',30)+fr2('前面道路幅員','buff',20)+fr2('都市計画区域','buff',15)
+      +fr2('築年数デバフ','debuff',45)+fr2('形状・接道係数','buff',8)+fr2('事情係数','neutral',0)
+      +fr2('時点補正（市況）','buff',32)
+      +'<div style="font-size:8px;color:var(--text3);margin-top:4px;">※エンジンデータ取得中...</div>';
+  }
+  var p=function(v){return parseFloat(v)||0;};
+  var rows=[
+    {label:'駅距離補正（回帰）',val:-Math.abs(p(f.stationDebuff)),type:p(f.stationDebuff)>0?'debuff':'neutral'},
+    {label:'前面道路幅員',val:2.1,type:'buff'},
+    {label:'都市計画区域',val:p(f.urbanBuff),type:p(f.urbanBuff)>0?'buff':'neutral'},
+    {label:'築年数デバフ',val:p(f.chikuRate),type:p(f.chikuRate)<0?'debuff':'neutral'},
+    {label:'形状・接道係数',val:p(f.keijyoRate),type:p(f.keijyoRate)>0?'buff':p(f.keijyoRate)<0?'debuff':'neutral'},
+    {label:'事情係数',val:p(f.jijoRate),type:p(f.jijoRate)>0?'buff':p(f.jijoRate)<0?'debuff':'neutral'},
+    {label:'時点補正（市況）',val:p(f.jikanRate),type:p(f.jikanRate)>0?'buff':p(f.jikanRate)<0?'debuff':'neutral'}
+  ];
+  var html=rows.map(function(row){
+    var absVal=Math.abs(row.val);
+    var barPct=Math.min(absVal*3,50);
+    var sign=row.type==='neutral'?'±':row.val>=0?'+':'';
+    return fr2(row.label,row.type,barPct,sign+Math.abs(row.val).toFixed(1)+'%');
+  }).join('');
+  var baseStr=f.basePrice?Math.round(f.basePrice).toLocaleString()+' 円/m2':'計算中';
+  html+='<div class="factor-sum"><span style="color:var(--text2);">補正後ベース単価</span><span style="color:var(--cyan);">'+baseStr+'</span></div>';
+  html+='<div style="font-size:7px;color:var(--text3);margin-top:3px;">R2: '+(f.r2||'─')+'% / '+(f.mode||'─')+'モード</div>';
+  if(f.comment)html+='<div style="font-size:8px;color:var(--amber);margin-top:3px;">'+f.comment+'</div>';
+  return html;
+}
+function renderDetail(d){
+  var fa=d.city+d.district+(d.address||'');
+  var mu='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(fa);
+  var sv='https://maps.google.com/maps?q='+encodeURIComponent(fa)+'&layer=c';
+  var pi=PHASE_MAP[d.status]||0;
+  var phases=PHASE_NAMES.map(function(n,i){var c=i<pi?'ph-done':i===pi?'ph-active':'ph-todo';return'<span class="ph '+c+'">'+n+'</span>';}).join('');
+  var h='<div class="mp-header"><div class="mph-left"><span class="case-badge">#'+d.id+'</span><div><div class="case-name-h">'+d.name+' 様</div><div class="case-addr-h">'+d.city+d.district+(d.address?' '+d.address:'')+'</div></div></div><div class="phase-row">'+phases+'</div></div>';
+  h+='<div class="mp-body">';
+  h+='<div class="card"><div class="card-hd"><i class="ti ti-home" aria-hidden="true"></i><span>PROPERTY INFO</span></div>'
+    +'<div class="ir"><span class="ik">所在地</span><span><a class="iv link" href="'+mu+'" target="_blank">'+d.city+d.district+'</a> <a class="iv link" href="'+sv+'" target="_blank"><i class="ti ti-map-2" style="font-size:10px;"></i></a></span></div>'
+    +'<div class="ir"><span class="ik">土地</span><span class="iv">'+(d.landArea||'─')+' m2</span></div>'
+    +'<div class="ir"><span class="ik">建物</span><span class="iv">'+(d.buildingArea||'─')+' m2</span></div>'
+    +'<div class="ir"><span class="ik">構造/築</span><span class="iv">'+(d.structure||'─')+' / '+(d.age||'─')+'年</span></div>'
+    +'<div class="ir"><span class="ik">道路</span><span class="iv">'+(d.roadType||'─')+' '+(d.roadWidth||'─')+'m</span></div>'
+    +'<div class="ir"><span class="ik">都市計画</span><span class="iv">'+(d.urbanPlan||'─')+'</span></div>'
+    +'<div class="ir"><span class="ik">現況</span><span class="iv">'+(d.condition||'─')+'</span></div>'
+    +'<div class="ir"><span class="ik">TEL</span><a class="iv link" href="tel:'+d.tel+'">'+d.tel+'</a></div>'
+    +'<div class="ir"><span class="ik">受付</span><span class="iv" style="font-size:8px;">'+d.date+'</span></div>'
+    +'</div>';
+  h+='<div class="card"><div class="card-hd"><i class="ti ti-cpu" aria-hidden="true"></i><span>AI ASSESSMENT</span></div>'
+    +'<div class="ai-num">'+fmt(d.aiAssessment)+'<span class="ai-yen">円</span></div>'
+    +'<div class="range-row"><span class="rlbl">下</span><span class="rv">'+fmt(d.aiLower)+'</span><div class="rbar"><div class="rbar-fill"></div><div class="rbar-mark"></div></div><span class="rv">'+fmt(d.aiUpper)+'</span><span class="rlbl">上</span></div>'
+    +'<div class="mini-graph">'
+    +'<div class="mgb" style="height:20px;background:#1e2d4a;"></div>'
+    +'<div class="mgb" style="height:32px;background:#2a3d5a;"></div>'
+    +'<div class="mgb" style="height:44px;background:#3a5070;"></div>'
+    +'<div class="mgb active" style="height:52px;background:var(--navy);"></div>'
+    +'<div class="mgb" style="height:38px;background:#2a3d5a;"></div>'
+    +'<div class="mgb" style="height:22px;background:#1e2d4a;"></div>'
+    +'<div class="mgb" style="height:10px;background:#161e30;"></div>'
+    +'</div>'
+    +'<div class="gn">価格帯分布 (ピンク枠 = 査定額ポジション)</div></div>';
+  h+='<div class="card"><div class="card-hd"><i class="ti ti-adjustments" aria-hidden="true"></i><span>BUFF / DEBUFF</span></div>'
+    +'<div class="factor-list">'+buildFactorPanel(d)+'</div></div>';
+  h+='<div class="card col2"><div class="card-hd"><i class="ti ti-pencil" aria-hidden="true"></i><span>KOJI INPUT</span></div>'
+    +'<label class="flabel">ステータス変更</label>'
+    +'<select class="fi" id="f-status" onchange="onStChange(this.value)">'+STATUS_LIST.map(function(s){return'<option value="'+s+'"'+(s===d.status?' selected':'')+'>'+s+'</option>';}).join('')+'</select>'
+    +'<label class="flabel">幸治査定額（円）</label>'
+    +'<input class="fi" type="text" id="f-koji-amt" value="'+(d.kojiAssessment||'')+'" placeholder="例: 36,500,000">'
+    +'<div class="koji-amt-d" id="koji-display">'+(d.kojiAssessment?fmt(d.kojiAssessment)+'円':'─')+'</div>'
+    +'<label class="flabel">電話メモ・補正コメント</label>'
+    +'<textarea class="fi" id="f-koji-note" rows="3">'+(d.kojiNote||'')+'</textarea>'
+    +renderStInputs(d)+'</div>';
+  h+='<div class="card"><div class="card-hd"><i class="ti ti-folder-open" aria-hidden="true"></i><span>DRIVE</span></div><div>';
+  if(d.folderId){
+    var b='https://drive.google.com/drive/folders/';
+    h+='<a class="dl" href="'+b+d.folderId+'" target="_blank"><i class="ti ti-folder" style="color:var(--cyan);"></i>#'+d.id+' '+d.name+'</a>'
+      +'<a class="dl" href="'+b+d.folderId+'" target="_blank"><i class="ti ti-file-text"></i>01_査定</a>'
+      +'<a class="dl" href="'+b+d.folderId+'" target="_blank"><i class="ti ti-file-certificate"></i>02_媒介契約</a>'
+      +'<a class="dl" href="'+b+d.folderId+'" target="_blank"><i class="ti ti-home-search"></i>03_売却活動</a>'
+      +'<a class="dl" href="'+b+d.folderId+'" target="_blank"><i class="ti ti-writing-sign"></i>04_売買契約</a>';
+  } else {
+    h+='<div style="font-size:9px;color:var(--text3);">フォルダ未作成</div>';
+  }
+  h+='</div></div>';
+  h+='<div class="card"><div class="card-hd"><i class="ti ti-bolt" aria-hidden="true"></i><span>ACTIONS</span></div>'
+    +'<button class="act-btn act-primary" onclick="saveCurrent()"><i class="ti ti-device-floppy"></i><span>SAVE</span></button>'
+    +'<button class="act-btn act-pink" onclick="genDoc(\'satei\')"><i class="ti ti-file-plus"></i><span>AI査定書生成</span></button>'
+    +'<button class="act-btn" onclick="genDoc(\'baikai\')"><i class="ti ti-file-certificate"></i><span>媒介契約書生成</span></button>'
+    +'<button class="act-btn act-green" onclick="genDoc(\'reinz\')"><i class="ti ti-table"></i><span>レインズ補助シート</span></button>'
+    +'<button class="act-btn" onclick="sendMail()"><i class="ti ti-mail-forward"></i><span>査定メール送信</span></button>'
+    +'<button class="act-btn act-green" onclick="listProperty()"><i class="ti ti-building-store"></i><span>物件として掲載(下書き)</span></button>'
+    +'<button class="act-btn act-danger" onclick="setLost()"><i class="ti ti-x"></i><span>失注処理</span></button>'
+    +'</div>';
+  h+='</div>';
+  document.getElementById('mainPanel').innerHTML=h;
+  var ka=document.getElementById('f-koji-amt');
+  if(ka)ka.addEventListener('input',function(){
+    var v=this.value.replace(/,/g,'');var n=parseFloat(v);
+    var el=document.getElementById('koji-display');
+    if(el)el.textContent=isNaN(n)?'─':Math.round(n).toLocaleString()+'円';
+  });
+}
+function renderStInputs(d){
+  var s=d.status,h='<div class="status-section"><div class="status-title">// '+s.toUpperCase()+'</div>';
+  if(s==='本査定中')
+    h+='<label class="flabel">用途地域</label><input class="fi" id="f-zone" placeholder="例：第一種低層住居専用"><label class="flabel">建ぺい率/容積率</label><input class="fi" id="f-ber" placeholder="60% / 200%"><label class="flabel">特記事項</label><textarea class="fi" id="f-remarks" rows="2"></textarea>';
+  else if(s==='媒介契約済')
+    h+='<label class="flabel">媒介種別</label><select class="fi" id="f-mtype"><option value="">選択</option><option>専属専任媒介</option><option>専任媒介</option><option>一般媒介</option></select><label class="flabel">売出価格（円）</label><input class="fi" id="f-asking" value="'+(d.askingPrice||'')+'">';
+  else if(s==='売却活動中')
+    h+='<label class="flabel">内見日時</label><input class="fi" type="datetime-local" id="f-show-dt"><label class="flabel">来客・反応</label><textarea class="fi" id="f-show-note" rows="2"></textarea>';
+  else if(s==='買付申込あり')
+    h+='<label class="flabel">買主名</label><input class="fi" id="f-buyer" value="'+(d.buyerName||'')+'"><label class="flabel">申込金額（円）</label><input class="fi" id="f-offer-price">';
+  else if(s==='売買契約済')
+    h+='<label class="flabel">契約日</label><input class="fi" type="date" id="f-cdate" value="'+(d.contractDate||'')+'"><label class="flabel">決済予定日</label><input class="fi" type="date" id="f-sdate" value="'+(d.settlementDate||'')+'"><label class="flabel">買主名</label><input class="fi" id="f-buyer2" value="'+(d.buyerName||'')+'">';
+  else if(s==='引き渡し完了')
+    h+='<label class="flabel">成約価格（円）</label><input class="fi" id="f-final" value="'+(d.finalPrice||'')+'"><label class="flabel">仲介手数料（円）</label><input class="fi" id="f-comm" value="'+(d.commission||'')+'">';
+  else if(s==='AI査定完了')
+    h+='<div style="font-size:9px;color:var(--text2);line-height:1.6;">電話にてAI査定の説明と売却意向を確認。前向きなら「電話済（前向き）」へ更新してください。</div>';
+  return h+'</div>';
+}
+function onStChange(v){if(!CUR)return;CUR.status=v;var el=document.querySelector('.status-section');if(el)el.outerHTML=renderStInputs(CUR);}
+function gv(id){var e=document.getElementById(id);return e?e.value:'';}
+function saveCurrent(){
+  if(!CUR){toast('案件を選択してください','error');return;}
+  var data={id:CUR.id,kojiAssessment:gv('f-koji-amt'),kojiNote:gv('f-koji-note'),status:gv('f-status'),mediationType:gv('f-mtype'),askingPrice:gv('f-asking'),buyerName:gv('f-buyer')||gv('f-buyer2'),contractDate:gv('f-cdate'),settlementDate:gv('f-sdate'),finalPrice:gv('f-final'),commission:gv('f-comm')};
+  google.script.run.withSuccessHandler(function(r){
+    if(r.success){toast('保存完了','success');CUR.status=data.status;ALL.forEach(function(c){if(c.id===CUR.id)c.status=data.status;});renderList(ALL);}
+    else toast('保存失敗: '+r.error,'error');
+  }).saveCase(data);
+}
+function sendMail(){
+  if(!CUR){toast('案件を選択してください','error');return;}
+  toast('送信中...','success');
+  google.script.run.withSuccessHandler(function(r){toast(r.success?'送信完了':'送信失敗: '+r.error,r.success?'success':'error');}).sendCaseAssessmentEmail(CUR.id);
+}
+function genDoc(type){
+  if(!CUR){toast('案件を選択してください','error');return;}
+  toast(type+'を生成中...','success');
+  var fn={'satei':'generateSateiHTML','baikai':'generateBaikai','reinz':'generateReinzSheet'}[type];
+  if(!fn){toast('不明なタイプ','error');return;}
+  google.script.run
+    .withSuccessHandler(function(r){
+      if(r&&r.success){if(r.url)window.open(r.url,'_blank');toast('生成完了','success');}
+      else toast('生成失敗: '+(r?r.error:'err'),'error');
+    })
+    .withFailureHandler(function(e){toast('エラー: '+e.message,'error');})
+    [fn](CUR.id);
+}
+function listProperty(){
+  if(!CUR){toast('案件を選択してください','error');return;}
+  google.script.run.withSuccessHandler(function(r){
+    if(r&&r.success)toast(r.existed?('登録済みです: '+r.id):('物件シートに下書きを作りました: '+r.id+'  内容を確認して、公開を○にしてください'),'success');
+    else toast('失敗: '+(r?r.error:'err'),'error');
+  }).withFailureHandler(function(e){toast('エラー: '+e.message,'error');}).createPropertyFromCase(CUR.id);
+}
+function setLost(){
+  if(!CUR)return;
+  var reason=prompt('失注理由（任意）:');if(reason===null)return;
+  var data={id:CUR.id,status:'失注',lostReason:reason||'',kojiNote:gv('f-koji-note'),kojiAssessment:gv('f-koji-amt')};
+  google.script.run.withSuccessHandler(function(r){
+    if(r.success){toast('失注処理完了','success');ALL=ALL.filter(function(c){return c.id!==CUR.id;});CUR=null;renderList(ALL);document.getElementById('mainPanel').innerHTML='<div class="empty-state"><i class="ti ti-target"></i><p>案件を選択してください</p></div>';}
+    else toast('失敗','error');
+  }).saveCase(data);
+}
+</script>
+</body>
+</html>

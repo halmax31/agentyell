@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HP管理 | AGEnt-YeLL</title>
+<style>
+:root{--navy:#1C3B8C;--pink:#E84080;--bg:#f6f7fb;--card:#fff;--line:#e3e5ee;--tx:#1a1a2e;--mut:#5f6368;--ok:#188038;--warn:#b06000;--ng:#c5221f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0;flex:1}
+header a,header button{color:#fff;background:rgba(255,255,255,.15);border:0;border-radius:6px;padding:8px 12px;font-size:13px;text-decoration:none;cursor:pointer}
+header button.pk{background:var(--pink);font-weight:700}
+nav{display:flex;gap:4px;padding:10px 12px 0;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line)}
+nav button{border:0;background:none;padding:10px 14px;font-size:14px;cursor:pointer;border-bottom:3px solid transparent;color:var(--mut);white-space:nowrap}
+nav button.on{color:var(--navy);border-color:var(--pink);font-weight:700}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.num{font-size:26px;font-weight:700;color:var(--navy)}
+.lbl{font-size:12px;color:var(--mut)}
+.row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.tag{display:inline-block;font-size:11px;border-radius:10px;padding:1px 9px;background:#eef;color:var(--navy);margin-right:4px}
+.tag.on{background:#e6f4ea;color:var(--ok)}.tag.off{background:#eceff1;color:var(--mut)}.tag.ng{background:#fce8e6;color:var(--ng)}.tag.wn{background:#fef7e0;color:var(--warn)}
+.miss{font-size:12px;margin-top:4px;color:var(--warn)}.miss.okk{color:var(--ok)}
+button.b{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer}
+button.b.pk{background:var(--pink);border-color:var(--pink);color:#fff}
+button.b.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+button.b.ng{background:#fff;border-color:var(--ng);color:var(--ng)}
+button:disabled{opacity:.5;cursor:default}
+pre{white-space:pre-wrap;font-family:inherit;font-size:13px;background:#f8f9fc;border-radius:6px;padding:8px 10px;margin:8px 0 0;word-break:break-word}
+textarea,input[type=text],select,input:not([type]),input[type=date]{font:inherit}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:8px;display:none;z-index:80;max-width:90%}
+.hint{font-size:12px;color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none;overflow:auto}
+.modal.show{display:block}
+.modal.top{z-index:30}
+.modal.top2{z-index:40}
+.mbox.wide{max-width:900px}
+.kwt{width:100%;border-collapse:collapse;font-size:13px}
+.kwt td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.kwt tr:hover td{background:#f6f8fd}
+.kwt input[type=checkbox]{width:18px;height:18px}
+.docview{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#eef0f6}
+.docview iframe{width:100%;height:72vh;border:0;background:#fff}
+a.b{display:inline-block;text-decoration:none;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:6px 12px;font-size:13px}
+.mbox{background:#fff;max-width:780px;margin:20px auto;border-radius:12px;padding:0 18px 20px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;background:#fff;padding:12px 0 10px;border-bottom:1px solid var(--line);z-index:2}
+.mhead h2{font-size:17px;margin:0}
+details{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:0 12px}
+summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--navy)}
+.fld{margin:0 0 14px}
+.fld label{display:block;font-size:13px;font-weight:700;margin-bottom:2px}
+.fld .req{color:var(--ng);margin-left:3px}
+.fld .hh{font-size:11px;color:var(--mut);margin-top:2px}
+.fld .why{font-size:12px;color:#3c4043;background:#f3f6ff;border-left:3px solid var(--navy);padding:4px 8px;margin-top:4px;border-radius:0 4px 4px 0}
+.fld input,.fld select,.fld textarea,.in{width:100%;border:1px solid var(--line);border-radius:6px;padding:8px;background:#fff}
+.fld input[readonly]{background:#f1f3f4;color:var(--mut)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:8px 0}
+.thumbs .th{border:1px solid var(--line);border-radius:6px;padding:4px;text-align:center;font-size:11px}
+.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block}
+.thumbs .main{border-color:var(--pink);box-shadow:0 0 0 2px rgba(232,64,128,.25)}
+.thumbs input{width:100%;font-size:11px;padding:3px;margin:3px 0;border:1px solid var(--line);border-radius:4px}
+.thumbs .tk{font-weight:700;color:var(--navy)}
+.msg{font-size:13px;padding:8px 10px;border-radius:6px;margin:8px 0;background:#fef7e0;color:var(--warn)}
+.msg.okk{background:#e6f4ea;color:var(--ok)}
+.msg.ng{background:#fce8e6;color:var(--ng)}
+.msg.bl{background:#e8f0fe;color:var(--navy)}
+.stages{display:flex;gap:3px;margin:8px 0;flex-wrap:wrap}
+.stg{font-size:10px;padding:2px 6px;border-radius:4px;background:#eceff1;color:var(--mut)}
+.stg.done{background:#e6f4ea;color:var(--ok)}.stg.now{background:var(--pink);color:#fff;font-weight:700}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:2px 8px;font-size:13px}
+.kv b{color:var(--mut);font-weight:600}
+.box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;background:#fcfcfe}
+.acc{border:1px solid var(--line);border-radius:8px;margin:10px 0;background:#fcfcfe;overflow:hidden}
+.acc-h{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:#f4f6fb;border:0;border-bottom:1px solid var(--line);padding:10px 12px;font-size:15px;font-weight:700;cursor:pointer;color:inherit;font-family:inherit}
+.acc-h .mk{font-size:13px}
+.acc-h .now{margin-left:auto;font-size:12px;color:#c2185b}
+.acc-b{padding:4px 12px 10px}
+.box h4{margin:0 0 6px;font-size:14px;color:var(--navy)}
+.ph{display:flex;gap:8px;flex-wrap:wrap}
+.ph select,.ph input{padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.mail{border:2px solid var(--navy);border-radius:8px;padding:10px 12px;background:#fff}
+.mail .r{display:grid;grid-template-columns:70px 1fr;gap:6px;margin:4px 0;font-size:13px}
+.mail .r b{color:var(--mut)}
+.mail pre{background:#fff;border:1px solid var(--line);max-height:340px;overflow:auto}
+.prev{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.prev iframe{width:100%;height:420px;border:0}
+.gd h3{margin:14px 0 4px;font-size:14px;color:var(--navy)}
+</style>
+</head>
+<body>
+<header>
+  <h1>HP管理 <span style="font-weight:400;font-size:12px">物件・コラム・口コミ・進捗・成約実績</span></h1>
+  <a id="sheetLink" href="#" target="_blank" rel="noopener">スプレッドシートを開く</a>
+  <button class="pk" id="rebuild" onclick="rebuild()">HPに反映する</button>
+</header>
+<nav id="tabs"></nav>
+<main id="main"><div class="card">読み込み中…</div></main>
+<div id="modal" class="modal"><div class="mbox" id="mbox"></div></div>
+<div id="modal2" class="modal top"><div class="mbox" id="mbox2"></div></div>
+<div id="modal3" class="modal top2"><div class="mbox wide" id="mbox3"></div></div>
+<div id="toast"></div>
+<script>
+var PHASE_LIST=['AI査定完了','仮査定','電話済（前向き）','電話済（様子見）','本査定中','媒介契約済','売却活動中','買付申込あり','売買契約済','引き渡し完了'];
+var D=null,TAB='over',SCHEMA=null,FORM=null,TAX=null,PROG=null,ACT=null,RES=null;
+var TABS=[['over','概要'],['prog','進捗'],['res','成約実績'],['prop','物件'],['post','コラム'],['idea','ネタ出し・AI依頼文'],['rev','口コミ'],['cmt','コメント'],['guide','入力ガイド']];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(m,err){var t=$('toast');t.textContent=m;t.style.background=err?'#c5221f':'#333';t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.display='none'},5000)}
+function fail(e){toast('エラー: '+(e&&e.message?e.message:e),1)}
+var TK='<?= TK ?>';
+function run(fn){var a=[TK].concat(Array.prototype.slice.call(arguments,1));return new Promise(function(ok,ng){google.script.run.withSuccessHandler(ok).withFailureHandler(ng)[fn].apply(null,a)})}
+function load(){
+  run('cmsAdminData').then(function(d){D=d;$('sheetLink').href=d.sheetUrl;render()})
+    .catch(function(e){run('cmsTokenDebug').then(function(d){$('main').innerHTML='<div class="card">DEBUG got=['+d.got+'] want=['+d.want+'] eq='+d.eq+'</div>'});});
+}
+function setTab(t){TAB=t;render()}
+function render(){
+  $('tabs').innerHTML=TABS.map(function(t){var n=t[0]==='rev'?D.overview.reviews.pending:(t[0]==='cmt'?(D.comments||[]).filter(function(c){return c.status!=='○'&&c.status!=='非掲載'}).length:0);return'<button class="'+(TAB===t[0]?'on':'')+'" onclick="setTab(\''+t[0]+'\')">'+t[1]+(n?' <span class="tag wn">'+n+'</span>':'')+'</button>'}).join('');
+  var f={over:vOver,prop:vProp,post:vPost,rev:vRev,prog:vProg,res:vRes,idea:vIdea,guide:vGuide,cmt:vCmt}[TAB];
+  var h=f();if(typeof h==='string')$('main').innerHTML=h;
+}
+/* ---------- 概要 ---------- */
+function vOver(){
+  var o=D.overview,h='<div class="grid">'
+   +'<div class="card"><div class="num">'+o.properties.published+'</div><div class="lbl">HP掲載中の物件(成約済 '+o.properties.sold+')</div></div>'
+   +'<div class="card"><div class="num">'+o.posts.published+'</div><div class="lbl">掲載中のコラム(公開日待ち '+o.posts.scheduled+')</div></div>'
+   +'<div class="card"><div class="num">'+o.reviews.approved+'</div><div class="lbl">掲載中の口コミ</div></div>'
+   +'<div class="card"><div class="num" style="color:'+(o.reviews.pending?'var(--warn)':'var(--ok)')+'">'+o.reviews.pending+'</div><div class="lbl">承認待ちの口コミ</div></div></div>';
+  h+='<div class="card row"><div><b>入力する</b><div class="hint">物件・コラムは、ここから入力できます(スプレッドシートに自動で入ります)</div></div><div>'
+   +'<button class="b pk" onclick="openForm(\'物件\',0)">＋ 物件を追加</button> <button class="b pk" onclick="openForm(\'ブログ\',0)">＋ コラムを書く</button></div></div>';
+  var probs=o.properties.problems.concat(o.posts.problems);
+  h+='<div class="card"><b>公開○なのにHPに出ないもの</b>'+(probs.length?'<ul>'+probs.map(function(p){return'<li class="miss">'+esc(p)+'</li>'}).join('')+'</ul>':'<div class="miss okk">ありません ✓</div>')+'</div>';
+  h+='<div class="card"><b>設定</b><div class="hint" style="margin-top:6px">HP更新用URL: '+(D.hookSet?'<span class="tag on">登録済</span>':'<span class="tag ng">未登録</span> スプレッドシートのメニュー「査定AI」から登録')
+   +'<br>Claude APIキー(AIの見直し・仕上げ用): '+(D.keySet?'<span class="tag on">登録済</span>':'<span class="tag ng">未登録</span> 同じメニューから登録(未登録でも、AI依頼文のコピーは使えます)')+'</div></div>';
+  h+='<div class="card hint">入力のあと「HPに反映する」を押すと、数分でHPが最新になります。毎朝6時台にも自動で反映されます。<br>お客様へのメールは、自動では送りません。必ず全文を確認してから、送信します。</div>';
+  return h;
+}
+/* ---------- 物件 ---------- */
+function vProp(){
+  var top='<div class="card row"><b>物件</b><button class="b pk" onclick="openForm(\'物件\',0)">＋ 物件を追加する</button></div>';
+  if(!D.properties.length)return top+'<div class="card">物件はまだありません。「物件を追加する」から入力してください。</div>';
+  return top+D.properties.map(function(p){
+    return'<div class="card"><div class="row"><div><b>'+esc(p.name||'(物件名なし)')+'</b> <span class="hint">'+esc(p.id)+'</span><br>'
+     +'<span class="tag">'+esc(p.status)+'</span>'+(p.price?'<span class="tag">'+esc(p.price)+'万円</span>':'')
+     +(p.shown?'<span class="tag on">HPに出ています</span>':(p.pub?'<span class="tag ng">公開○だが出ません</span>':'<span class="tag off">非公開</span>'))+'</div>'
+     +'<div>'+(p.pub?'<button class="b ng" onclick="setCell(\'物件\','+p.row+',\'公開\',\'×\')">非公開にする</button>':'<button class="b ok" onclick="setCell(\'物件\','+p.row+',\'公開\',\'○\')">公開する</button>')
+     +(p.status!=='成約済'?' <button class="b" onclick="setCell(\'物件\','+p.row+',\'掲載状態\',\'成約済\')">成約済にする</button>':'')
+     +' <button class="b pk" onclick="openForm(\'物件\','+p.row+')">編集</button><button class="b ng" onclick="delRow(\'物件\','+p.row+')">削除</button></div></div>'
+     +'<div class="miss'+(p.missing.indexOf('✓')===0?' okk':'')+'">'+esc(p.missing)+'</div></div>';
+  }).join('');
+}
+/* ---------- コラム ---------- */
+function vPost(){
+  var top='<div class="card row"><b>コラム</b><button class="b pk" onclick="openForm(\'ブログ\',0)">＋ コラムを書く</button></div>';
+  if(!D.posts.length)return top+'<div class="card">コラムはまだありません。「コラムを書く」から入力してください。</div>';
+  return top+D.posts.map(function(p){
+    return'<div class="card"><div class="row"><div><b>'+esc(p.title||'(タイトルなし)')+'</b> <span class="hint">'+esc(p.id)+' / '+esc(p.date)+'</span><br>'
+     +(p.cat?'<span class="tag">'+esc(p.cat)+'</span>':'')+(p.shown?'<span class="tag on">HPに出ています</span>':(p.pub?'<span class="tag wn">公開○(公開日待ち/不足あり)</span>':'<span class="tag off">非公開</span>'))+'</div>'
+     +'<div>'+(p.pub?'<button class="b ng" onclick="setCell(\'ブログ\','+p.row+',\'公開\',\'×\')">非公開にする</button>':'<button class="b ok" onclick="setCell(\'ブログ\','+p.row+',\'公開\',\'○\')">公開する</button>')
+     +' <button class="b" onclick="openForm(\'ブログ\','+p.row+')">編集</button><button class="b ng" onclick="delRow(\'ブログ\','+p.row+')">削除</button>'
+     +' <button class="b pk" id="seo'+p.row+'" onclick="seo('+p.row+')">AI見直し(タグも自動)</button></div></div>'
+     +'<div class="miss'+(p.missing.indexOf('✓')===0?' okk':'')+'">'+esc(p.missing)+'</div>'
+     +(p.seo?'<pre>'+esc(p.seo)+'</pre>':'')+'</div>';
+  }).join('');
+}
+/* ---------- 口コミ ---------- */
+function vRev(){
+  if(!D.reviews.length)return'<div class="card">口コミはまだありません。</div>';
+  return D.reviews.map(function(r){
+    var st=r.status==='○'?'<span class="tag on">掲載中</span>':r.status==='非掲載'?'<span class="tag off">非掲載</span>':'<span class="tag wn">承認待ち</span>';
+    return'<div class="card"><div class="row"><div><b>'+esc(r.label)+'</b> <span class="hint">'+esc(r.date)+' '+esc(r.kind)+' '+(r.rating?'★'+esc(r.rating):'')+'</span><br>'+st+'</div>'
+     +'<div>'+(r.status!=='○'?'<button class="b ok" onclick="setCell(\'口コミ\','+r.row+',\'承認\',\'○\')">承認して掲載</button> ':'')
+     +(r.status!=='非掲載'?'<button class="b ng" onclick="setCell(\'口コミ\','+r.row+',\'承認\',\'非掲載\')">掲載しない</button>':'')+'</div></div>'
+     +'<pre>'+esc(r.text)+'</pre>'
+     +'<textarea class="in" id="rp'+r.row+'" rows="2" placeholder="店舗からの返信(任意)">'+esc(r.reply)+'</textarea>'
+     +'<div style="margin-top:6px"><button class="b" onclick="setCell(\'口コミ\','+r.row+',\'店舗からの返信\',$(\'rp'+r.row+'\').value)">返信を保存</button></div></div>';
+  }).join('');
+}
+function vCmt(){ if(!D.comments||!D.comments.length)return '<div class="card">コメントはまだありません。</div>'; return D.comments.map(function(r){ var st=r.status==='○'?'<span class="tag on">掲載中</span>':r.status==='非掲載'?'<span class="tag off">非掲載</span>':'<span class="tag wn">承認待ち</span>'; return "<div class='card'><div class='row'><div><b>"+esc(r.name||'匿名')+"</b> <span class='hint'>"+esc(r.date)+" / "+esc(r.post)+"</span><br>"+st+"</div>"+"<div>"+(r.status!=='○'?"<button class='b ok' onclick='setCell(&quot;コメント&quot;,"+r.row+", &quot;承認&quot;, &quot;○&quot;)'>承認して掲載</button>":"")+"<button class='b ng' onclick='setCell(&quot;コメント&quot;,"+r.row+", &quot;承認&quot;, &quot;非掲載&quot;)'>非掲載に</button></div></div>"+"<pre>"+esc(r.text)+"</pre>"+"<textarea class='in' id='crp"+r.row+"' rows='2' placeholder='店舗からの返信(任意)'>"+esc(r.reply)+"</textarea>"+"<div style='margin-top:6px'><button class='b' onclick='setCell(&quot;コメント&quot;,"+r.row+", &quot;店舗からの返信&quot;, $(&quot;crp&quot;+r.row).value)'>返信を保存</button></div></div>"; }).join(''); } function setCell(sheet,row,label,val){
+  run('cmsSetCell',sheet,row,label,val).then(function(r){if(r&&r.success){toast('変更しました。HPに出すには「HPに反映する」を押してください');load()}else toast('失敗: '+(r&&r.error),1)}).catch(fail);
+}
+function delRow(sheet,row){
+  if(!confirm('この行を削除しますか?'))return;
+  run('cmsDeleteRow',sheet,row).then(function(r){if(r&&r.success){toast('削除しました');load()}else toast('失敗: '+(r&&r.error),1)}).catch(fail);
+}
+function seo(row){
+  var b=$('seo'+row);b.disabled=true;b.textContent='チェック中…(30秒ほど)';
+  run('seoReviewPost',row).then(function(r){if(r&&r.success){toast('AIが見直しました。タグなどを自動で入れました');load()}else{toast('失敗: '+(r&&r.error),1);b.disabled=false;b.textContent='AI見直し(タグも自動)'}})
+    .catch(function(e){fail(e);b.disabled=false;b.textContent='AI見直し(タグも自動)'});
+}
+function rebuild(){
+  var b=$('rebuild');b.disabled=true;
+  run('rebuildHp').then(function(r){b.disabled=false;toast(r&&r.success?'HPの更新を始めました。2〜3分で反映されます':'失敗: '+(r&&r.error),!(r&&r.success))}).catch(function(e){b.disabled=false;fail(e)});
+}
+
+/* ---------- 入力フォーム(物件・コラム) ---------- */
+function ensureSchema(){return SCHEMA?Promise.resolve():run('cmsSchema').then(function(s){SCHEMA=s})}
+function ensureTax(){return TAX?Promise.resolve():run('cmsTaxonomy').then(function(t){TAX=t})}
+function openForm(sheet,row){
+  $('modal').classList.add('show');$('mbox').innerHTML='<div class="card">読み込み中…</div>';document.body.style.overflow='hidden';
+  Promise.all([ensureSchema(),sheet==='ブログ'?ensureTax():Promise.resolve()]).then(function(){
+    if(!row){FORM={sheet:sheet,row:0,values:{},missing:''};drawForm();return}
+    return run('cmsGetRow',sheet,row).then(function(r){
+      if(!r||!r.success){toast('読み込み失敗: '+(r&&r.error),1);closeForm();return}
+      FORM={sheet:sheet,row:r.row,values:r.values,missing:r.missing};drawForm();
+    });
+  }).catch(function(e){fail(e);closeForm()});
+}
+function closeForm(){KW_CTX=null;if(FORM&&FORM.sheet==='成約実績')RES=null;$('modal').classList.remove('show');document.body.style.overflow='';FORM=null;load()}
+function fidx(l){var f=SCHEMA[FORM.sheet].fields;for(var i=0;i<f.length;i++)if(f[i].l===l)return i;return -1}
+function fel(l){return $('f_'+fidx(l))}
+function optHtml(list,v){return'<option value=""></option>'+list.map(function(o){return'<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')}
+function whyHtml(f){return f.intent?'<div class="why">💡 '+esc(f.intent)+'</div>':''}
+function fieldHtml(f,i,v){
+  var id='f_'+i,h='<div class="fld"><label for="'+id+'">'+esc(f.l)+(f.must?'<span class="req">必須</span>':'')+'</label>';
+  if(f.auto)h+='<input id="'+id+'" value="'+esc(v)+'" readonly>';
+  else if(FORM.sheet==='ブログ'&&f.l==='カテゴリ(大)'&&TAX)h+='<input id="'+id+'" list="dl_catL" onchange="catChange(1)" value="'+esc(v)+'" placeholder="選ぶか、新しい分類をそのまま入力"><datalist id="dl_catL">'+TAX.tree.map(function(b){return'<option value="'+esc(b.name)+'">'}).join('')+'</datalist>';
+  else if(FORM.sheet==='ブログ'&&f.l==='カテゴリ(中)'&&TAX)h+='<input id="'+id+'" list="dl_catM" onchange="catChange(2)" value="'+esc(v)+'" placeholder="選ぶか、新しい分類をそのまま入力"><datalist id="dl_catM">'+midsOf(FORM.values['カテゴリ(大)']).map(function(o){return'<option value="'+esc(o)+'">'}).join('')+'</datalist>';
+  else if(FORM.sheet==='ブログ'&&f.l==='カテゴリ(小)'&&TAX)h+='<input id="'+id+'" list="dl_catS" value="'+esc(v)+'" placeholder="選ぶか、新しい分類をそのまま入力"><datalist id="dl_catS">'+smallsOf(FORM.values['カテゴリ(大)'],FORM.values['カテゴリ(中)']).map(function(o){return'<option value="'+esc(o)+'">'}).join('')+'</datalist>';
+  else if(FORM.sheet==='ブログ'&&f.l==='関連エリア'&&TAX)h+='<input id="'+id+'" list="dl_area" value="'+esc(v)+'" placeholder="例:川西市火打"><datalist id="dl_area">'+TAX.areas.map(function(a){return'<option value="'+esc(a.city+a.district)+'">'}).join('')+'</datalist>';
+  else if(f.list&&f.strict)h+='<select id="'+id+'">'+optHtml(f.list,v)+'</select>';
+  else if(f.list)h+='<input id="'+id+'" list="dl_'+i+'" value="'+esc(v)+'"><datalist id="dl_'+i+'">'+f.list.map(function(o){return'<option value="'+esc(o)+'">'}).join('')+'</datalist>';
+  else if(f.l==='画像リスト')h+='<textarea id="'+id+'" rows="3" onchange="imgFromText()">'+esc(v)+'</textarea>';
+  else if(f.type==='long')h+='<textarea id="'+id+'" rows="'+(f.l==='本文'?16:f.l==='仕上げ本文(HTML)'?8:4)+'">'+esc(v)+'</textarea>';
+  else if(f.type==='date')h+='<input id="'+id+'" type="date" value="'+esc(v)+'">';
+  else if(f.type==='num')h+='<input id="'+id+'" inputmode="decimal" value="'+esc(v)+'">';
+  else h+='<input id="'+id+'" value="'+esc(v)+'">';
+  return h+(f.h?'<div class="hh">'+esc(f.h)+'</div>':'')+whyHtml(f)+'</div>';
+}
+function midsOf(l){var b=TAX.tree.filter(function(x){return x.name===l})[0];return b?b.mids.map(function(m){return m.name}):[]}
+function smallsOf(l,m){var b=TAX.tree.filter(function(x){return x.name===l})[0];if(!b)return[];var md=b.mids.filter(function(x){return x.name===m})[0];return md?md.smalls.map(function(s){return s.name}):[]}
+function catChange(level){
+  var l=fel('カテゴリ(大)').value,mEl=fel('カテゴリ(中)'),m=mEl?mEl.value:'';
+  var dlM=$('dl_catM');if(dlM)dlM.innerHTML=midsOf(l).map(function(o){return'<option value="'+esc(o)+'">'}).join('');
+  var dlS=$('dl_catS');if(dlS)dlS.innerHTML=smallsOf(l,m).map(function(o){return'<option value="'+esc(o)+'">'}).join('');
+  var b=TAX.tree.filter(function(x){return x.name===l})[0];
+  if(level===2&&b){var md=b.mids.filter(function(x){return x.name===m})[0];if(md&&md.smalls.length)toast('小分類の例: '+md.smalls.map(function(s){return s.name}).join('・'))}
+}
+function drawForm(){
+  var sc=SCHEMA[FORM.sheet],isProp=FORM.sheet==='物件',isRes=FORM.sheet==='成約実績';
+  var h='<div class="mhead"><h2>'+(FORM.row?'編集':'新規')+'：'+(isProp?'物件':isRes?'成約実績':'コラム')+'</h2><div>'
+    +'<button class="b pk" id="saveBtn" onclick="saveForm()">保存する</button> <button class="b" onclick="closeForm()">閉じる</button></div></div>';
+  if(isRes&&FORM.row)h+='<div class="msg ng" style="margin-bottom:8px">これは、すでに入っている実績の<b>編集</b>です。保存すると、この実績の内容が書き換わります。新しい実績を入れるときは、いったん閉じて「＋ 実績を入れる」から開いてください。</div>';
+  h+='<div id="fmsg">'+(FORM.missing?'<div class="msg'+(FORM.missing.indexOf('✓')===0?' okk':'')+'">'+esc(FORM.missing)+'</div>':'<div class="msg bl">項目を入力して「保存する」を押してください。保存すると、スプレッドシートに入ります。各項目の「💡」は、なぜその項目が必要かの説明です。</div>')+'</div>';
+  if(!isProp&&!isRes)h+=blogAiBox();
+  if(isRes&&!FORM.row)h+=resCaseBox();
+  sc.groups.forEach(function(g,gi){
+    var fs=sc.fields.map(function(f,i){return{f:f,i:i}}).filter(function(x){return x.f.g===gi});
+    if(!fs.length)return;
+    var open=gi<=2;
+    h+='<details'+(open?' open':'')+'><summary>'+esc(g)+'</summary>'+fs.map(function(x){return fieldHtml(x.f,x.i,FORM.values[x.f.l]||'')}).join('');
+    if(isProp&&g==='掲載内容')h+='<div id="photoBox"></div>';
+    if(!isProp&&!isRes&&g==='本文・画像')h+='<div id="blogTools"></div>';
+    h+='</details>';
+  });
+  $('mbox').innerHTML=h;
+  if(isProp)drawPhotos();else if(!isRes){FORM.images=imgParse(FORM.values['画像リスト']);drawBlogTools()}
+}
+function collect(){var sc=SCHEMA[FORM.sheet],d={};sc.fields.forEach(function(f,i){if(f.auto)return;var e=$('f_'+i);if(e)d[f.l]=e.value});return d}
+function saveForm(){
+  var b=$('saveBtn');b.disabled=true;b.textContent='保存中…';
+  (FORM.sheet==='成約実績'?run('resultSave',FORM.row||'',collect()):run('cmsSaveRow',FORM.sheet,FORM.row||'',collect())).then(function(r){
+    b.disabled=false;b.textContent='保存する';
+    if(!r||!r.success){$('fmsg').innerHTML='<div class="msg ng">'+esc(r&&r.error)+'</div>';toast('保存できませんでした',1);return}
+    var wasNew=!FORM.row;FORM.row=r.row;
+    var msgHtml='<div class="msg'+(r.missing.indexOf('✓')===0?' okk':'')+'">保存しました。'+(r.id?'('+esc(r.id)+') ':'')+esc(r.missing)+'</div>'+(r.warn?'<div class="msg ng">'+esc(r.warn)+'</div>':'')+(r.info?'<div class="msg bl" style="white-space:pre-line">'+esc(r.info)+'</div>':'');
+    if(FORM.sheet==='成約実績')msgHtml+='<div class="ph" style="margin-top:8px"><button class="b pk" onclick="openForm(\'成約実績\',0)">続けて新しい実績を入れる</button><button class="b" onclick="closeForm()">一覧に戻る</button></div><div class="hh" style="margin-top:4px">このまま直して「保存する」を押すと、いまの実績が書き換わります(新しい実績にはなりません)。</div>';
+    $('fmsg').innerHTML=msgHtml;
+    toast(FORM.sheet==='成約実績'?'保存しました':'保存しました。HPに出すには「HPに反映する」を押してください');
+    return run('cmsGetRow',FORM.sheet,r.row).then(function(g){
+      if(g&&g.success){
+        if(wasNew){FORM.values=g.values;FORM.missing=g.missing;drawForm();$('fmsg').innerHTML=msgHtml;if(FORM.sheet==='物件')drawPhotos();}
+        else{FORM.values=g.values;SCHEMA[FORM.sheet].fields.forEach(function(f,i){if(f.auto){var e=$('f_'+i);if(e)e.value=g.values[f.l]||''}})}
+      }
+    });
+  }).catch(function(e){b.disabled=false;b.textContent='保存する';fail(e)});
+}
+
+/* ---------- 成約実績 ---------- */
+function vRes(){
+  if(RES){drawRes();return null}
+  $('main').innerHTML='<div class="card">読み込み中…</div>';
+  run('resultData').then(function(r){RES=r;drawRes()}).catch(fail);
+  return null;
+}
+function pctTxt(n){return(n>0?'+':'')+n+'%'}
+function drawRes(){
+  var s=RES.stats,h='<div class="card hint">実際に売れた価格(成約実績)を入れるページです。入れた実績は、<b>「AI査定がどれだけ当たっていたか」の確認</b>と、今後の査定の精度アップに使います。お客様のお名前は入れません。住所から、位置と最寄り駅までの距離を自動で記録します。</div>';
+  h+='<div class="card row"><b>成約実績 '+RES.items.length+'件</b><button class="b pk" onclick="openForm(&quot;成約実績&quot;,0)">＋ 実績を入れる</button></div>';
+  if(s.n>=5)h+='<div class="card"><b>AI査定との比べ合わせ</b> <span class="hint">(査定に使う実績 '+s.n+'件)</span><div class="grid" style="margin-top:8px">'
+    +'<div><div class="num">±'+s.medAbs+'%</div><div class="lbl">ずれの中央値</div></div>'
+    +'<div><div class="num">'+s.within10+'%</div><div class="lbl">±10%以内に入った割合</div></div>'
+    +'<div><div class="num">'+s.within20+'%</div><div class="lbl">±20%以内に入った割合</div></div>'
+    +'<div><div class="num" style="font-size:20px">'+(Math.abs(s.bias)<3?'偏りなし':pctTxt(s.bias))+'</div><div class="lbl">'+(Math.abs(s.bias)<3?'':(s.bias>0?'AI査定が、実際より高め':'AI査定が、実際より低め'))+'</div></div></div></div>';
+  else h+='<div class="card hint">AI査定と比べられる実績が '+s.n+'件です。<b>5件以上</b>入ると、「AI査定がどれくらいずれているか」を表示します。</div>';
+  if(!RES.items.length)h+='<div class="card">まだ実績がありません。「実績を入れる」から入力してください。</div>';
+  RES.items.forEach(function(x){
+    h+='<div class="card"><div class="row"><div><b>'+esc(x.date||'(日付なし)')+'</b> '+esc(x.addr)+' <span class="hint">'+esc(x.id)+'</span><br>'
+     +'<span class="tag">'+esc(x.kind)+'</span><span class="tag on">成約 '+(x.price?x.price.toLocaleString():'─')+'万円</span>'
+     +(x.ai?'<span class="tag">AI査定 '+x.ai.toLocaleString()+'万円'+(x.diff===null?'':'('+pctTxt(Math.round(x.diff))+')')+'</span>':'<span class="tag off">AI査定は計算できず</span>')
+     +(x.station?'<span class="tag">'+esc(x.station)+'駅 '+x.dist+'m</span>':'')
+     +(x.use?'':'<span class="tag wn">査定には使いません</span>')
+     +(x.missing?'<div class="miss">'+esc(x.missing)+'</div>':'')+(x.note?'<div class="hint">'+esc(x.note)+'</div>':'')+'</div>'
+     +'<div><button class="b" onclick="openForm(&quot;成約実績&quot;,'+x.row+')">編集</button> '
+     +'<button class="b" onclick="resUse('+x.row+','+(x.use?'1':'0')+')">'+(x.use?'査定に使わない':'査定に使う')+'</button></div></div></div>';
+  });
+  $('main').innerHTML=h;
+}
+function resUse(row,nowUsed){run('resultSetUse',row,nowUsed?'×':'○').then(function(r){if(!r||!r.success){toast('失敗: '+(r&&r.error),1);return}RES=null;render()}).catch(fail)}
+function resCaseBox(){
+  var cs=(RES&&RES.cases)||[];
+  if(!cs.length)return'';
+  return'<div class="box"><h4>案件から取り込む</h4><div class="hh">売買契約済・引き渡し完了の案件の内容を、入力欄に入れます(売主様のお名前・連絡先は入りません)。</div>'
+   +'<div class="ph" style="margin-top:6px"><select id="resCase"><option value="">案件を選ぶ</option>'+cs.map(function(c){return'<option value="'+esc(c.id)+'">'+esc(c.label)+'</option>'}).join('')+'</select><button class="b" onclick="resImport()">取り込む</button></div></div>';
+}
+function resImport(){
+  var id=$('resCase').value;if(!id)return;
+  run('resultFromCase',id).then(function(r){
+    if(!r||!r.success){toast('失敗: '+(r&&r.error),1);return}
+    Object.keys(r.values).forEach(function(l){var e=fel(l);if(e&&r.values[l]!=='')e.value=r.values[l]});
+    toast('案件の内容を入れました。足りない項目を入れて、保存してください');
+  }).catch(fail);
+}
+
+/* ---------- 画像(縮小してからアップロード) ---------- */
+function shrink(file,max,cb){
+  var img=new Image(),url=URL.createObjectURL(file);
+  img.onload=function(){
+    var s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    cb(null,c.toDataURL('image/jpeg',0.82).split(',')[1],'image/jpeg');
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);cb(new Error('画像を読み込めません: '+file.name))};
+  img.src=url;
+}
+function pickImages(multi,cb){var i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=!!multi;i.onchange=function(){cb(Array.prototype.slice.call(i.files))};i.click()}
+function drawPhotos(){
+  var box=$('photoBox');if(!box)return;
+  if(!FORM.row){box.innerHTML='<div class="fld"><b>写真</b><div class="hh">先に「保存する」を押すと、写真を追加できます。</div></div>';return}
+  box.innerHTML='<div class="fld"><b>写真</b> <button class="b" onclick="addPhotos()">写真を追加…</button><div class="hh">先頭の1枚がHPのメイン写真です。「先頭へ」で入れ替えできます。</div><div class="why">💡 写真は、見てもらえるかどうかを一番左右します。外観・道路との接し方・室内(庭)など、買う人が知りたい場所を、明るい時間に撮ります。</div><div class="thumbs" id="thumbs">読み込み中…</div></div>';
+  run('cmsListPhotos',FORM.row).then(showPhotos).catch(fail);
+}
+function showPhotos(r){
+  var t=$('thumbs');if(!t)return;
+  if(!r||!r.success){t.innerHTML='<div class="hh">'+esc(r&&r.error)+'</div>';return}
+  FORM.photos=r.photos;
+  t.innerHTML=r.photos.length?r.photos.map(function(p,i){return'<div class="th'+(i===0?' main':'')+'"><img src="'+esc(p.url)+'" alt="">'+(i===0?'<b>メイン</b>':'<button class="b" onclick="photoFirst(\''+p.id+'\')">先頭へ</button>')+' <button class="b ng" onclick="photoDel(\''+p.id+'\')">削除</button></div>'}).join(''):'<div class="hh">まだ写真がありません。</div>';
+}
+function addPhotos(){
+  pickImages(true,function(files){
+    if(!files.length)return;var t=$('thumbs'),n=0;
+    var next=function(){
+      if(n>=files.length){drawPhotos();toast(files.length+'枚アップロードしました');return}
+      t.innerHTML='<div class="hh">アップロード中… ('+(n+1)+'/'+files.length+')</div>';
+      shrink(files[n],1600,function(err,b64,mime){
+        if(err){toast(err.message,1);n++;next();return}
+        run('cmsUploadPhoto',FORM.row,files[n].name,mime,b64).then(function(r){if(!r||!r.success)toast('失敗: '+(r&&r.error),1);n++;next()}).catch(function(e){fail(e);n++;next()});
+      });
+    };next();
+  });
+}
+function photoFirst(id){var ids=[id].concat((FORM.photos||[]).map(function(p){return p.id}).filter(function(x){return x!==id}));run('cmsReorderPhotos',FORM.row,ids).then(function(r){if(r&&r.success)drawPhotos();else toast('失敗: '+(r&&r.error),1)}).catch(fail)}
+function photoDel(id){if(!confirm('この写真を削除しますか?'))return;run('cmsDeletePhoto',FORM.row,id).then(function(r){if(r&&r.success)drawPhotos();else toast('失敗: '+(r&&r.error),1)}).catch(fail)}
+
+/* ---------- コラムの画像トレイ・取り込み・プレビュー・AI ---------- */
+function imgParse(txt){return String(txt||'').split('\n').map(function(l){return l.trim()}).filter(Boolean).map(function(l){var i=l.indexOf('|');return{url:(i>=0?l.slice(0,i):l).trim(),alt:i>=0?l.slice(i+1).trim():''}})}
+function imgThumb(u){var m=String(u).match(/drive\.google\.com\/(?:file\/d\/|thumbnail\?id=)([\w-]+)/);return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w240':u}
+function imgFromText(){FORM.images=imgParse(fel('画像リスト').value);drawTray()}
+function imgToText(){fel('画像リスト').value=FORM.images.map(function(x){return x.url+(x.alt?' | '+x.alt:'')}).join('\n')}
+function drawTray(){
+  var t=$('tray');if(!t)return;
+  t.innerHTML=FORM.images.length?FORM.images.map(function(im,i){
+    return'<div class="th"><img src="'+esc(imgThumb(im.url))+'" alt=""><div class="tk">{{画像'+(i+1)+'}}</div><input value="'+esc(im.alt)+'" placeholder="説明(例:南側から見た外観)" onchange="imgAlt('+i+',this.value)">'
+     +'<button class="b" onclick="imgIns('+i+')">本文に入れる</button> <button class="b" onclick="imgMove('+i+',-1)">←</button><button class="b" onclick="imgMove('+i+',1)">→</button> <button class="b ng" onclick="imgDel('+i+')">削除</button></div>';
+  }).join(''):'<div class="hh">画像はまだありません。</div>';
+}
+function imgAlt(i,v){FORM.images[i].alt=v.replace(/\|/g,'');imgToText()}
+function imgMove(i,d){var j=i+d;if(j<0||j>=FORM.images.length)return;var x=FORM.images[i];FORM.images[i]=FORM.images[j];FORM.images[j]=x;imgToText();drawTray();toast('番号が入れ替わりました。本文の {{画像N}} も確認してください')}
+function imgDel(i){if(!confirm('この画像を一覧から外しますか?(ドライブのファイルは残ります)'))return;FORM.images.splice(i,1);imgToText();drawTray()}
+function imgIns(i){var ta=fel('本文'),p=ta.selectionStart==null?ta.value.length:ta.selectionStart;ta.value=ta.value.slice(0,p)+'\n{{画像'+(i+1)+'}}\n'+ta.value.slice(p);toast('カーソルの位置に {{画像'+(i+1)+'}} を入れました')}
+function drawBlogTools(){
+  var bx=$('blogTools');if(!bx)return;
+  var saved=!!FORM.row;
+  bx.innerHTML='<div class="box"><h4>画像</h4><div class="why">💡 画像は「どこに置くか」で読みやすさが決まります。本文に <b>{{画像1}}</b> と書いた場所に、その画像が入ります。置き場所を書かなかった画像は、見出しの前に自動で並びます。AIの「仕上げ」を使うと、内容に合う場所に置いてくれます。</div>'
+   +'<div class="thumbs" id="tray"></div>'+(saved?'<button class="b" onclick="addBlogImages()">画像を追加…</button>':'<div class="hh">先に「保存する」を押すと、画像を追加できます。</div>')+'</div>'
+   +'<div class="box"><h4>仕上げ・プレビュー</h4><div class="ph">'
+   +'<button class="b" onclick="previewPost()">プレビューを見る</button>'
+   +(saved?'<button class="b pk" id="finBtn" onclick="aiFinish()">AIで見やすく仕上げる</button><button class="b" onclick="docImport()">Googleドキュメントから取り込む</button><button class="b ng" onclick="clearFinished()">仕上げ版を外す</button>':'')
+   +'</div><div class="hh">元の本文は消えません。仕上げ版は「仕上げ本文(HTML)」に入り、プレビューで確認してから公開できます。AIの仕上げにはClaude APIキーが必要です。</div><div id="prevBox"></div></div>';
+  drawTray();
+}
+function addBlogImages(){
+  pickImages(true,function(files){
+    if(!files.length)return;var n=0;
+    var next=function(){
+      if(n>=files.length){imgToText();drawTray();toast(files.length+'枚アップロードしました。「保存する」を押してください');return}
+      toast('アップロード中… ('+(n+1)+'/'+files.length+')');
+      shrink(files[n],1400,function(err,b64,mime){
+        if(err){toast(err.message,1);n++;next();return}
+        run('cmsUploadBlogImage',FORM.row,files[n].name,mime,b64).then(function(r){
+          if(r&&r.success)FORM.images.push({url:r.url,alt:''});else toast('失敗: '+(r&&r.error),1);n++;next();
+        }).catch(function(e){fail(e);n++;next()});
+      });
+    };next();
+  });
+}
+function previewPost(){
+  run('cmsPreviewPost',collect()).then(function(r){
+    var t=collect()['タイトル']||'';
+    var doc='<!doctype html><meta charset=utf-8><link rel=stylesheet href="https://agentyell.jp/assets/cms.css"><style>body{font-family:sans-serif;margin:0;padding:16px;line-height:1.9}.cms-article{padding:0}</style><div class="cms-article"><h1>'+esc(t)+'</h1>'+r.html+'</div>';
+    $('prevBox').innerHTML='<div class="prev"><iframe sandbox srcdoc="'+esc(doc)+'"></iframe></div>';
+  }).catch(fail);
+}
+function aiFinish(){
+  if(!confirm('AIが本文を、見やすいHTMLに仕上げます(元の本文は残ります)。30秒ほどかかります。よろしいですか?'))return;
+  var b=$('finBtn');b.disabled=true;b.textContent='仕上げ中…';
+  run('cmsSaveRow',FORM.sheet,FORM.row,collect()).then(function(){return run('aiFinishPost',FORM.row)}).then(function(r){
+    b.disabled=false;b.textContent='AIで見やすく仕上げる';
+    if(!r||!r.success){toast('失敗: '+(r&&r.error),1);return}
+    return run('cmsGetRow',FORM.sheet,FORM.row).then(function(g){fel('仕上げ本文(HTML)').value=g.values['仕上げ本文(HTML)']||'';toast('仕上げました。プレビューで確認してください');previewPost()});
+  }).catch(function(e){b.disabled=false;b.textContent='AIで見やすく仕上げる';fail(e)});
+}
+function docImport(){
+  run('cmsSaveRow',FORM.sheet,FORM.row,collect()).then(function(){return run('cmsImportFromDoc',FORM.row)}).then(function(r){
+    if(!r||!r.success){toast('失敗: '+(r&&r.error),1);return}
+    return run('cmsGetRow',FORM.sheet,FORM.row).then(function(g){fel('仕上げ本文(HTML)').value=g.values['仕上げ本文(HTML)']||'';if(!fel('本文').value)fel('本文').value=g.values['本文']||'';toast('ドキュメントから取り込みました(画像'+r.images+'枚)。プレビューで確認してください');previewPost()});
+  }).catch(fail);
+}
+function clearFinished(){if(!confirm('仕上げ版を外して、元の本文に戻しますか?'))return;run('cmsClearFinished',FORM.row).then(function(){fel('仕上げ本文(HTML)').value='';toast('元の本文に戻しました')}).catch(fail)}
+
+/* ---------- AIへの依頼文(父が自分のAIを使うとき) ---------- */
+var RULES='【守ること】\n・読者は、売却・相続・空き家で悩む一般の方。専門用語は、かならず一言で説明する。\n・事実・数字・制度名は、確かなものだけを書く。分からないことは書かず、「〜の場合があります」「専門家にご確認ください」とする。\n・「必ず」「絶対」「日本一」「業界最安」などの断定・誇大表現は使わない(宅建業法・景品表示法)。\n・個人が特定される事例は書かない。\n・構成は「結論 → 理由 → 手順 → 注意点 → まとめ」。見出しで区切る。';
+var FORMAT='【出力の形式】次の見出しを、そのまま使って出力してください。\n【タイトル】(40字以内。検索される言葉を前の方に)\n【要約】(80字ほど)\n【検索用の説明文】(80〜120字)\n【カテゴリ】大 / 中 / 小(下のカテゴリ表から選ぶ)\n【関連エリア】(エリア表の名前。なければ空欄)\n【タグ】(5〜8個。カンマ区切り)\n【本文】\n(ここからHTML。下の決まりで書く)\n\n【本文HTMLの決まり】\n・使ってよいタグ: h2, h3, p, ul, ol, li, strong, table, tr, th, td, blockquote, a(https://のみ), div\n・h1は使わない。style属性は使わない。\n・大事な点: <div class="cms-callout point"><p class="cms-callout-title">ポイント</p><p>…</p></div>、注意点は class="cms-callout warn"、まとめは class="cms-callout note"\n・よくある質問: <div class="cms-faq"><p class="q">Q. …</p><p class="a">…</p></div>\n・画像を入れたい場所には、{{画像1}} {{画像2}} のように1行で書く(画像は、あとで私が用意します。入れたい内容も、本文の外に一覧で書いてください)';
+function taxText(){return TAX.tree.map(function(b){return b.mids.map(function(m){return b.name+' / '+m.name+' / '+m.smalls.map(function(s){return s.name}).join('・')}).join('\n')}).join('\n')}
+function areaInfo(a){
+  if(!a)return '(指定なし)';
+  var r=TAX.areas.filter(function(x){return (x.city+x.district)===a||x.city===a||a.indexOf(x.city)===0&&(!x.district||a.indexOf(x.district)>=0)});
+  if(!r.length)return a;
+  return r.map(function(x){return x.city+x.district+(x.station?' / 最寄り: '+x.station:'')+(x.school?' / 学区: '+x.school:'')+(x.note?' / 特徴: '+x.note.replace(/\n/g,'、'):'')+(x.count?' / 国土交通省の取引データ: '+x.count+'件、㎡単価の中央値 約'+Number(x.median||0).toLocaleString()+'円(参考値)':'')}).join('\n');
+}
+function buildPrompt(kind,v){
+  var ctx='あなたは、兵庫県川西市の不動産会社「合同会社エージェントエール」(宅地建物取引業者・代表は宅建士の瀧幸治)のホームページ用コラムを書く編集者です。売却・空き家・相続のご相談が中心です。\n\n';
+  var cat=[v.l,v.m,v.s].filter(Boolean).join(' / ')||'(指定なし)';
+  if(kind==='write')return ctx+'次のテーマで、コラムを書いてください。\n\n【テーマ・伝えたいこと】\n'+(v.theme||(KW_CTX?KW_CTX.main+' について':'(ここに書く)'))+kwWriteBlock()+'\n\n【カテゴリ】'+cat+'\n【エリア情報】(この範囲の情報だけを使う。ないことは作らない)\n'+areaInfo(v.area)+'\n【想定する読者】'+(v.reader||'売却を考え始めた方')+'\n【文字数】'+(v.len||'2000')+'字くらい\n\n'+RULES+'\n\n'+FORMAT+'\n\n【カテゴリ表】\n'+taxText();
+  if(kind==='finish')return ctx+'次の下書きを、読みやすいHTMLに仕上げてください。内容(事実・数字)は変えず、言い回しの整理と構成だけを整えます。\n\n【下書き】\n'+(v.draft||'(ここに下書きを貼る)')+'\n\n'+RULES+'\n\n'+FORMAT+'\n\n【カテゴリ表】\n'+taxText();
+  if(kind==='image')return ctx+'次の本文に、画像を入れる場所を決めてください。\n\n【画像の一覧(番号と内容)】\n'+(v.images||'{{画像1}}: (内容)\n{{画像2}}: (内容)')+'\n\n【本文】\n'+(v.draft||'(本文を貼る)')+'\n\n出力: 本文のうち、画像を入れる場所に {{画像N}} を1行で挿入した全文。内容は変えない。1つの見出しにつき、画像は多くても2枚まで。';
+  if(kind==='ideas')return ctx+'テーマ案を'+(v.count||10)+'個出してください。\nカテゴリ: '+cat+'\nエリア: '+(v.area||'(指定なし)')+'\n【エリア情報】\n'+areaInfo(v.area)+kwBlock(v.keywords)+'\n\n幅広い切り口で(お悩み相談型・手順解説型・地域の事例型・制度解説型・データ分析型・季節/時事型 を混ぜる)。\n各案に「仮タイトル(40字以内)/ 狙う検索キーワード / 切り口 / 向いているカテゴリ(大/中/小)」を付けて、表で出力してください。\n\n【すでにあるコラム(重複させない)】\n'+(D.posts.map(function(p){return p.title}).join('\n')||'(なし)')+'\n\n【カテゴリ表】\n'+taxText();
+  return '';
+}
+function parseAi(text){
+  var keys=['タイトル','要約','検索用の説明文','カテゴリ','関連エリア','タグ','本文'],pos=[];
+  keys.forEach(function(k){var i=text.indexOf('【'+k+'】');if(i>=0)pos.push({k:k,i:i,len:k.length+2})});
+  pos.sort(function(a,b){return a.i-b.i});var out={};
+  pos.forEach(function(p,n){out[p.k]=text.slice(p.i+p.len,n+1<pos.length?pos[n+1].i:text.length).trim()});
+  return out;
+}
+function blogAiBox(){
+  return'<div class="box"><h4>AIに書いてもらう(自分のAIを使う場合)</h4><div class="hh">「依頼文をコピー」→ ChatGPTなどに貼って実行 →「AIの返事」を下に貼って「自動で入力」を押すと、タイトル・要約・タグ・本文などが、下の項目に入ります。</div>'
+   +'<div class="ph" style="margin-top:6px"><button class="b" onclick="copyPrompt(\'write\')">新しく書く依頼文をコピー</button><button class="b" onclick="copyPrompt(\'finish\')">下書きを整える依頼文をコピー</button><button class="b" onclick="copyPrompt(\'image\')">画像の置き場所を決める依頼文をコピー</button></div>'
+   +'<textarea class="in" id="aiPaste" rows="4" placeholder="AIの返事をここに貼る(【タイトル】【要約】…【本文】の形)" style="margin-top:8px"></textarea>'
+   +'<div style="margin-top:6px"><button class="b pk" onclick="fillFromAi()">自動で入力</button></div></div>'
+   +'<div class="box"><h4>AIで事実確認(ウェブ検索・有料)</h4><div class="hh">本文に書いた制度・税金・期限・数字などを、AIがウェブ検索(公的機関を優先)で確認し、出典つきで知らせます。誇大な表現や、宅建業法・景品表示法の点で気になる表現も挙げます。<b>AIの確認は補助です。公開前に、出典を人が確認してください。</b></div>'
+   +'<div class="ph" style="margin-top:6px"><button class="b" id="factGo" onclick="factCheck()">本文の事実を確認する</button></div><div id="factOut"></div></div>';
+}
+function copyPrompt(kind){
+  var v={l:(fel('カテゴリ(大)')||{}).value,m:(fel('カテゴリ(中)')||{}).value,s:(fel('カテゴリ(小)')||{}).value,area:(fel('関連エリア')||{}).value,theme:(fel('タイトル')||{}).value,draft:(fel('本文')||{}).value,
+   images:(FORM.images||[]).map(function(x,i){return'{{画像'+(i+1)+'}}: '+(x.alt||'(説明なし)')}).join('\n')};
+  copyText(buildPrompt(kind,v));
+}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('コピーしました。AIに貼り付けてください')}).catch(function(){fallbackCopy(t)})}else fallbackCopy(t);
+}
+function fallbackCopy(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('コピーしました。AIに貼り付けてください')}catch(e){toast('コピーできませんでした',1)}document.body.removeChild(a)}
+function fillFromAi(){
+  var p=parseAi($('aiPaste').value);if(!Object.keys(p).length){toast('【タイトル】などの見出しが見つかりません',1);return}
+  var set=function(l,v){var e=fel(l);if(e&&v!=null)e.value=v};
+  if(p['タイトル'])set('タイトル',p['タイトル']);if(p['要約'])set('要約',p['要約']);if(p['検索用の説明文'])set('検索用の説明文',p['検索用の説明文']);
+  if(p['タグ'])set('タグ',p['タグ'].replace(/[#＃]/g,''));if(p['関連エリア'])set('関連エリア',p['関連エリア']);
+  if(p['カテゴリ']){var c=p['カテゴリ'].split(/[\/／]/).map(function(x){return x.trim()});
+    if(c[0]){set('カテゴリ(大)',c[0]);catChange(1)}if(c[1]){set('カテゴリ(中)',c[1]);catChange(2)}if(c[2])set('カテゴリ(小)',c[2])}
+  if(p['本文'])set('本文',p['本文']);
+  toast('入力しました。内容を確認して「保存する」を押してください');
+}
+
+/* ---------- ネタ出し ---------- */
+function vIdea(){
+  $('main').innerHTML='<div class="card">読み込み中…</div>';
+  ensureTax().then(function(){
+    var h=kwCard()+kwtCard()+'<div class="card"><b>コラムのネタ出し</b><div class="hint">カテゴリ(大中小)と地域を選ぶと、AIへの依頼文を作ります。上の表でチェックしたキーワードがあれば、それも使います。「まだ書いていないところ」を見ながら、幅広く話題を出せます。</div>'
+     +'<div class="ph" style="margin-top:8px"><input id="iL" list="dl_iL" onchange="ideaCat(1)" placeholder="大分類(自由入力可)"><datalist id="dl_iL">'+TAX.tree.map(function(b){return'<option value="'+esc(b.name)+'">'}).join('')+'</datalist><input id="iM" list="dl_iM" onchange="ideaCat(2)" placeholder="中分類(自由入力可)"><datalist id="dl_iM"></datalist><input id="iS" list="dl_iS" placeholder="小分類(自由入力可)"><datalist id="dl_iS"></datalist>'
+     +'<input id="iA" list="dl_ia" placeholder="エリア(例:川西市火打)"><datalist id="dl_ia">'+TAX.areas.map(function(a){return'<option value="'+esc(a.city+a.district)+'">'}).join('')+'</datalist>'
+     +'<select id="iN"><option>5</option><option selected>10</option><option>15</option></select>個</div>'
+     +'<div class="ph" style="margin-top:8px"><button class="b pk" onclick="ideaCopy()">AIへの依頼文をコピー</button><button class="b" id="ideaAi" onclick="ideaAi()">ここでAIにネタを出してもらう</button></div><div id="ideaOut"></div></div>';
+    h+='<div class="card"><b>まだ書いていないところ</b><div class="hint">数字は公開中の記事の本数です。0のところが、書き漏らしです。</div><div style="margin-top:8px">'+coverage()+'</div></div>';
+    $('main').innerHTML=h;kwDraw();kwResDraw();
+  }).catch(fail);
+  return null;
+}
+function ideaCat(level){
+  var l=$('iL').value;
+  if(level===1)$('dl_iM').innerHTML=midsOf(l).map(function(o){return'<option value="'+esc(o)+'">'}).join('');
+  $('dl_iS').innerHTML=smallsOf(l,$('iM').value).map(function(o){return'<option value="'+esc(o)+'">'}).join('');
+}
+function ideaVals(){return{l:$('iL').value,m:$('iM').value,s:$('iS').value,area:$('iA').value,count:$('iN').value,keywords:kwSelList()}}
+function ideaCopy(){copyText(buildPrompt('ideas',ideaVals()))}
+function ideaAi(){
+  var b=$('ideaAi');b.disabled=true;b.textContent='考え中…';var v=ideaVals();
+  run('aiTopicIdeas',{catL:v.l,catM:v.m,catS:v.s,area:v.area,count:v.count,keywords:v.keywords}).then(function(r){
+    b.disabled=false;b.textContent='ここでAIにネタを出してもらう';
+    if(!r||!r.success){toast('失敗: '+(r&&r.error),1);return}
+    window.IDEAS=r.ideas;
+    $('ideaOut').innerHTML=r.ideas.map(function(x,i){return'<div class="box"><b>'+esc(x.title)+'</b><div class="hint">狙う検索: '+esc(x.keyword)+' / 切り口: '+esc(x.angle)+'<br>'+esc([x.catL,x.catM,x.catS].filter(Boolean).join(' / '))+' '+esc(x.area)+'</div><button class="b pk" onclick="ideaUse('+i+')">この案で書き始める</button></div>'}).join('');
+  }).catch(function(e){b.disabled=false;b.textContent='ここでAIにネタを出してもらう';fail(e)});
+}
+function ideaUse(i){
+  var x=window.IDEAS[i];
+  openForm('ブログ',0);
+  var t=setInterval(function(){if(FORM&&$('f_'+fidx('タイトル'))){clearInterval(t);fel('タイトル').value=x.title;fel('カテゴリ(大)').value=x.catL;catChange(1);fel('カテゴリ(中)').value=x.catM;catChange(2);fel('カテゴリ(小)').value=x.catS;fel('関連エリア').value=x.area;toast('テーマを入れました。続きを書くか、AI依頼文をコピーしてください')}},200);
+}
+function coverage(){
+  var h='<div class="grid">'+TAX.tree.map(function(b){return'<div class="box"><h4>'+esc(b.name)+' <span class="tag '+(b.count?'on':'ng')+'">'+b.count+'本</span></h4>'+b.mids.map(function(m){
+    return'<div style="font-size:12px"><b>'+esc(m.name)+'</b> '+m.count+'本<br>'+m.smalls.map(function(s){return'<span class="tag '+(s.count?'on':'off')+'">'+esc(s.name)+' '+s.count+'</span>'}).join('')+'</div>'}).join('')+'</div>'}).join('')+'</div>';
+  h+='<div class="box"><h4>エリア別</h4>'+TAX.areas.filter(function(a){return !a.district}).map(function(a){return'<span class="tag '+((TAX.byCity[a.city]||0)?'on':'ng')+'">'+esc(a.city)+' '+(TAX.byCity[a.city]||0)+'本</span>'}).join('')+'</div>';
+  return h;
+}
+
+/* ---------- キーワード調べ(無料の検索候補 + ラッコキーワードなどの貼り付け) ---------- */
+var KW=[],KW_CTX=null;
+function kwKey(s){return String(s||'').toLowerCase().replace(/\s+/g,'')}
+function kwMerge(list){
+  var m={};KW.forEach(function(x){m[kwKey(x.keyword)]=x});
+  list.forEach(function(x){var k=kwKey(x.keyword),o=m[k];
+    if(!o){m[k]=x;KW.push(x);return}
+    if(x.volume&&(!o.volume||x.volume>o.volume))o.volume=x.volume;
+    if(o.from.indexOf(x.from)<0)o.from+='・'+x.from;
+    if(x.covered!=null)o.covered=x.covered});
+  KW.sort(function(a,b){return (b.volume||-1)-(a.volume||-1)});
+}
+function kwSelList(){return KW.filter(function(x){return x.sel}).map(function(x){return{keyword:x.keyword,volume:x.volume||0}})}
+function kwBlock(list){
+  if(!list||!list.length)return'';
+  return'\n\n【実際に検索されている言葉(これらを狙ったテーマにする。検索ボリュームは外部ツールの参考値)】\n'+list.map(function(x){return x.keyword+(x.volume?'(検索ボリューム '+x.volume+')':'')}).join('\n');
+}
+function kwWriteBlock(){
+  if(!KW_CTX)return'';
+  var s='\n\n【狙う検索キーワード】\n'+KW_CTX.main+(KW_CTX.related.length?'\n【あわせて、自然に使いたい言葉(無理に詰め込まない)】\n'+KW_CTX.related.join('、'):'');
+  return s+kwResBlock(KW_CTX.research);
+}
+function kwCard(){
+  var seeds=['土地 売却','空き家 相続','実家 売却','相続 不動産'].concat(TAX.areas.filter(function(a){return !a.district}).slice(0,2).map(function(a){return a.city+' 売却'}));
+  return'<div class="card"><b>検索されている言葉を調べる</b><div class="hint"><b>「調べる」は無料</b>です。<b>「AIがウェブで調べる」は有料</b>です(Claude APIの料金。1回で、およそ十数円〜数十円)。<br>調べたい言葉を入れると、いま実際に検索されている言い方(検索候補)を一覧にします。<b>検索ボリューム(月に何回検索されるか)は、この方法では出ません。</b><b>「川西市 土地 売却」のような細かい言葉は、候補があまり出ません。</b>まず「土地 売却」のような広い言葉で調べて、そこから地名を足す使い方がおすすめです。数字も見たいときは、ラッコキーワードで調べた結果を、下の「貼り付け」に入れると、同じ表に並びます。</div>'
+   +'<div class="ph" style="margin-top:8px"><input id="kwSeed" placeholder="例:土地 売却" maxlength="40" onkeydown="kwKeyDown(event)"><button class="b pk" id="kwGo" onclick="kwSearch()">調べる</button><button class="b" id="kwAi" onclick="kwResearch()">この言葉をAIがウェブで調べる(有料)</button></div>'
+   +'<div style="margin-top:6px">'+seeds.map(function(s){return'<button class="b" style="margin:2px 4px 2px 0" data-s="'+esc(s)+'" onclick="kwChip(this)">'+esc(s)+'</button>'}).join('')+'</div>'
+   +'<details style="margin-top:8px"><summary>ラッコキーワードなどの結果を貼り付ける</summary>'
+   +'<div class="hint" style="margin:6px 0">ラッコキーワードの画面でコピーした一覧(言葉と検索ボリューム)、CSV、またはClaudeのコネクタで調べた結果の表を、そのまま貼れます。1行に1つの言葉で、検索ボリュームがあれば同じ行に入れます。取り込んだ内容は、この画面を開いている間だけ使い、保存しません。</div>'
+   +'<textarea class="in" id="kwText" rows="5" placeholder="例:&#10;川西市 土地 売却&#9;1,300&#10;川西市 空き家&#9;480"></textarea>'
+   +'<div class="ph" style="margin-top:6px"><button class="b" onclick="kwImportGo()">取り込む</button><a class="b" href="https://rakkokeyword.com/" target="_blank" rel="noopener">ラッコキーワードを開く</a><button class="b" onclick="kwAskClaude()">Claude(コネクタ)に頼む文をコピー</button></div><div class="hint" style="margin-top:4px">Claudeの会話でラッコキーワードのコネクタが使えるときは、「頼む文」をコピーして貼ると、取り込める形の一覧が返ってきます。</div></details>'
+   +'<div id="kwMsg"></div><div id="kwOut"></div><div id="kwRes"></div></div>';
+}
+function kwAskClaude(){
+  var s=($('kwSeed').value||'').trim()||'川西市 土地 売却';
+  copyText('ラッコキーワードのコネクタを使って、「'+s+'」の関連キーワードを、検索ボリュームが大きい順に、最大50件調べてください。\n\n出力は、説明文を付けず、コードブロックの中に、1行に1件、次の形で書いてください。\nキーワード,検索ボリューム\n(検索ボリュームは、カンマを入れない数字だけ。分からないものは空欄)\n\n(不動産会社が、売却・空き家・相続のコラムのネタを探すために使います)');
+}
+function kwKeyDown(e){if(e.key==='Enter'){e.preventDefault();kwSearch()}}
+function kwChip(el){$('kwSeed').value=el.getAttribute('data-s');kwSearch()}
+function kwSearch(){
+  var s=$('kwSeed').value.trim();if(!s){toast('調べたい言葉を入れてください',1);return}
+  var b=$('kwGo');b.disabled=true;b.textContent='調べています…';
+  run('kwSuggest',s).then(function(r){
+    b.disabled=false;b.textContent='調べる';
+    if(!r||!r.success){$('kwMsg').innerHTML='<div class="msg ng">'+esc(r&&r.error)+'</div>';return}
+    kwMerge(r.items);
+    $('kwMsg').innerHTML='<div class="msg okk">「'+esc(r.seed)+'」の検索候補を'+r.items.length+'件、表に入れました。</div>';
+    kwDraw();
+  }).catch(function(e){b.disabled=false;b.textContent='調べる';fail(e)});
+}
+function kwImportGo(){
+  var t=$('kwText').value;if(!t.trim()){toast('貼り付ける内容がありません',1);return}
+  run('kwImport',t).then(function(r){
+    if(!r||!r.success){$('kwMsg').innerHTML='<div class="msg ng">'+esc(r&&r.error)+'</div>';return}
+    kwMerge(r.items);$('kwText').value='';
+    $('kwMsg').innerHTML='<div class="msg okk">'+r.items.length+'件を取り込みました'+(r.skipped?'(読み取れない行 '+r.skipped+' 行は飛ばしました)':'')+'。</div>';
+    kwDraw();
+  }).catch(fail);
+}
+function kwDraw(){
+  var o=$('kwOut');if(!o)return;
+  if(!KW.length){o.innerHTML='';return}
+  var rows=KW.slice(0,150).map(function(x,i){
+    return'<tr><td style="width:28px"><input type="checkbox" '+(x.sel?'checked ':'')+'onchange="kwTick('+i+',this.checked)"></td><td>'+esc(x.keyword)+'</td><td style="text-align:right;white-space:nowrap">'+(x.volume?Number(x.volume).toLocaleString():'─')+'</td><td style="white-space:nowrap">'+(x.covered?'<span class="tag on">記事あり '+x.covered+'</span>':'<span class="tag off">未着手</span>')+'</td></tr>'}).join('');
+  o.innerHTML='<div class="hint" style="margin-top:8px">'+KW.length+'件'+(KW.length>150?'(上位150件を表示)':'')+'。<b>書きたい言葉にチェック</b>を入れると、下の「ネタ出し」(AIへの依頼文・AIにネタを出してもらう)に使われます。「未着手」は、その言葉を含む記事がまだ無いものです。</div>'
+   +'<div style="max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:6px"><table class="kwt"><tr style="background:#f4f6fb"><td></td><td><b>言葉</b></td><td style="text-align:right"><b>検索ボリューム</b></td><td><b>記事</b></td></tr>'+rows+'</table></div>'
+   +'<div class="ph" style="margin-top:8px;align-items:center"><button class="b pk" onclick="kwWrite()">選んだ言葉で書き始める</button><button class="b" onclick="kwClearSel()">選択を外す</button><button class="b ng" onclick="kwReset()">表を空にする</button><span class="hint" id="kwCnt">選択中: '+KW.filter(function(x){return x.sel}).length+'個</span></div>';
+}
+function kwTick(i,v){KW[i].sel=!!v;var c=$('kwCnt');if(c)c.textContent='選択中: '+KW.filter(function(x){return x.sel}).length+'個'}
+function kwClearSel(){KW.forEach(function(x){x.sel=false});kwDraw()}
+function kwReset(){if(!confirm('表の内容を、すべて消します。よろしいですか?'))return;KW=[];$('kwMsg').innerHTML='';kwDraw()}
+function kwWrite(){
+  var sel=KW.filter(function(x){return x.sel});
+  if(!sel.length){toast('書きたい言葉にチェックを入れてください',1);return}
+  KW_CTX={main:sel[0].keyword,related:sel.slice(1,9).map(function(x){return x.keyword})};
+  openForm('ブログ',0);
+  var tags=[KW_CTX.main].concat(KW_CTX.related).filter(function(t){return t.length<=20}).slice(0,8).join(',');
+  var n=0,t=setInterval(function(){
+    if(++n>50){clearInterval(t);return}
+    if(FORM&&$('f_'+fidx('タグ'))){clearInterval(t);fel('タグ').value=tags;toast('選んだ言葉を「タグ」に入れました。「新しく書く依頼文をコピー」にも反映されます')}
+  },200);
+}
+
+/* ---------- 年1回のキーワード調査(ラッコのCSVを貼る方法) ---------- */
+var KWT_CH=[];
+function kwtCard(){
+  return'<div class="card"><b>年1回のキーワード調査(ラッコのCSVを貼る方法)</b>'
+   +'<div class="hint">AIは使わないので、この画面の操作に費用はかかりません(かかるのは、ラッコのクレジットだけです)。流れは、<b>①候補を作る</b> → ラッコの「検索ボリューム」のページに貼って、CSVを取る → <b>②</b>スプレッドシートの「ラッコ貼り付け」タブに、CSVを貼る(前のデータは消してから) → <b>③取り込む</b>。<br>まず<b>1回目で「検索数だけ」</b>を調べ、<b>検索数が十分な言葉だけ</b>、2回目で「SEO難易度」も取ります(SEO難易度は、検索数よりクレジットが大きくかかるため)。判定の数字は、「調査の指示」タブの黄色いセルで変えられます。</div>'
+   +'<div class="ph" style="margin-top:8px"><button class="b pk" id="kwtC1" onclick="kwtCand(1)">1回目の候補を作る(検索数だけ)</button><button class="b" id="kwtC2" onclick="kwtCand(2)">2回目の候補を作る(SEO難易度)</button></div>'
+   +'<div id="kwtCand"></div>'
+   +'<div class="ph" style="margin-top:10px"><button class="b" id="kwtI1" onclick="kwtImport(true)">取り込みを確認する(まだ書き込まない)</button><button class="b pk" id="kwtI0" onclick="kwtImport(false)">取り込む</button></div>'
+   +'<div id="kwtRes"></div></div>';
+}
+function kwtCand(st){
+  var b=$('kwtC'+st),t0=b.textContent;b.disabled=true;b.textContent='作っています…';
+  run('kwCandidates',{stage:st}).then(function(r){
+    b.disabled=false;b.textContent=t0;
+    if(!r||!r.success){$('kwtCand').innerHTML='<div class="msg ng">'+esc(r&&r.error)+'</div>';return}
+    KWT_CH=r.chunks||[];
+    var h='';
+    if(!r.count){
+      h='<div class="msg">'+(st===2?'SEO難易度を調べる言葉は、ありません。1回目の取り込みが済んでいるか、確認してください(今回の調査で、月間検索数が下限以上で、SEO難易度が空の言葉が対象です)。':'新しく調べる言葉は、ありません(今回の調査で、すでに調べた言葉は除いています)。')+'</div>';
+    }else{
+      h='<div class="msg bl"><b>'+r.count+'語</b>を、'+KWT_CH.length+'回に分けて貼ります。ラッコのクレジットは、およそ <b>'+r.credits+'</b> です('+(st===2?'検索数+SEO難易度':'検索数')+'の1語あたりの数字は、「調査の指示」タブの設定のとおり。1回が最低語数より少ないときは、最低語数分で計算します)。</div>';
+      if(st===2)h+='<div class="hint">ラッコの画面で、SEO難易度を取得する項目を選んでから調べてください。</div>';
+      if(r.already)h+='<div class="hint">今回の調査で、すでに調べた言葉 '+r.already+'語は、除きました。</div>';
+      if(r.truncated)h+='<div class="msg">候補が多いため、'+r.limit+'語までにしました(「調査の指示」タブの「候補の上限数」で変えられます)。</div>';
+      if(!r.suggestOk)h+='<div class="msg">検索候補を、すべては取れませんでした(取得に失敗した、または本日の取得回数の上限に達しました)。エリア×ジャンルの組み合わせが中心の一覧です。しばらくしてからもう一度作ると、増えることがあります。</div>';
+      h+=KWT_CH.map(function(c,i){return'<div class="box"><b>'+(i+1)+'回目に貼る言葉('+c.length+'語)</b> <button class="b" onclick="kwtCopy('+i+')">コピー</button><details style="margin-top:6px"><summary>中身を見る</summary><div class="hint" style="white-space:pre-wrap;margin-top:4px">'+esc(c.join('\n'))+'</div></details></div>'}).join('');
+    }
+    h+='<div class="ph" style="margin-top:6px"><a class="b" href="https://rakkokeyword.com/result/searchVolume" target="_blank" rel="noopener">ラッコの検索ボリュームを開く</a>'+(String(r.pasteUrl||'').indexOf('https://docs.google.com/')===0?'<a class="b" href="'+esc(r.pasteUrl)+'" target="_blank" rel="noopener">「ラッコ貼り付け」タブを開く</a>':'')+'</div>';
+    $('kwtCand').innerHTML=h;
+  }).catch(function(e){b.disabled=false;b.textContent=t0;fail(e)});
+}
+function kwtCopy(i){
+  var t=(KWT_CH[i]||[]).join('\n');if(!t)return;
+  var ok=function(){toast('コピーしました。ラッコに貼り付けてください')};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){kwtFallback(t)})}else kwtFallback(t);
+}
+function kwtFallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('コピーしました。ラッコに貼り付けてください')}catch(e){toast('コピーできませんでした',1)}document.body.removeChild(a)}
+function kwtImport(dry){
+  if(!dry&&!confirm('「ラッコ貼り付け」タブの内容を、「キーワード調査」タブに取り込みます。よろしいですか?\n(すでにある言葉は、人が書いた列には触らず、数字だけ更新します)'))return;
+  var b=$(dry?'kwtI1':'kwtI0'),t0=b.textContent;b.disabled=true;b.textContent='処理しています…';
+  run('kwSheetImport',{dryRun:dry}).then(function(r){
+    b.disabled=false;b.textContent=t0;
+    if(!r||!r.success){$('kwtRes').innerHTML='<div class="msg ng">'+esc(r&&r.error)+'</div>';return}
+    kwtDraw(r);
+  }).catch(function(e){b.disabled=false;b.textContent=t0;fail(e)});
+}
+function kwtDraw(r){
+  var g=r.grades,h='<div class="msg '+(r.dryRun?'bl':'okk')+'">'+(r.dryRun?'確認だけです(まだ書き込んでいません)。内容がよければ、「取り込む」を押してください。':'取り込みました。「キーワード調査」タブを開いて、確認してください。')+'</div>';
+  h+='<div class="box"><div>読み取った言葉: <b>'+r.total+'</b>語 → 新しく追加 <b>'+r.added+'</b> / 更新 <b>'+r.updated+'</b>'+(r.newRound?'(うち、前回の数字へ移したもの '+r.newRound+')':'')+(r.excluded?' / 除外キーワードで外した '+r.excluded:'')+(r.skipped?' / 読み飛ばし '+r.skipped:'')+'</div>'
+   +'<div style="margin-top:6px">狙い目度: <span class="tag on">A '+g.A+'</span><span class="tag wn">B '+g.B+'</span><span class="tag off">C '+g.C+'</span><span class="tag">未判定 '+g.none+'</span></div>'
+   +(r.seo?'<div class="hint" style="margin-top:6px">SEO難易度('+r.seo.n+'語): 最小 '+r.seo.min+' / 中央 '+r.seo.median+' / 最大 '+r.seo.max+'。Aの上限は '+r.aMaxSeo+' です(「調査の指示」タブで変えられます)。</div>':'')
+   +'</div>';
+  if(r.needSeo)h+='<div class="msg">月間検索数が '+r.aMinVol+' 以上で、SEO難易度がまだの言葉が <b>'+r.needSeo+'語</b>あります。上の「2回目の候補を作る」へ進んでください。</div>';
+  if(r.noVolume)h+='<div class="hint">月間検索数が取れなかった言葉が '+r.noVolume+'語あります(未判定のままです)。</div>';
+  if(r.topA&&r.topA.length)h+='<div class="box"><h4>狙い目度A(上位'+r.topA.length+'件)</h4><table class="kwt">'+r.topA.map(function(x){return'<tr><td>'+esc(x.keyword)+'</td><td style="text-align:right;white-space:nowrap">検索数 '+x.vol+'</td><td style="text-align:right;white-space:nowrap">難易度 '+x.seo+'</td></tr>'}).join('')+'</table></div>';
+  $('kwtRes').innerHTML=h;
+}
+
+/* ---------- AIでウェブ調査(ネタ出し)・AIで事実確認(コラム) ---------- */
+var KW_RES=null;
+function kwResBlock(r){
+  if(!r)return'';
+  var L=function(a){return (a||[]).join(' / ')};
+  return'\n\n【調べた内容(AIのウェブ調査。参考にするだけで、文章はまねしない。数字・制度・期限は、出典で必ず確認する)】\n・読者の意図: '+r.intent+'\n・上位ページに共通する論点: '+L(r.headings)+'\n・読者の疑問(「よくある質問」に入れる): '+L(r.questions)+'\n・足りない切り口(ここで差をつける): '+L(r.gaps)+'\n・確認が必要な事実: '+(r.verify||[]).map(function(v){return v.topic+(v.where?'('+v.where+')':'')}).join(' / ');
+}
+function srcLinks(list){
+  var a=(list||[]).filter(function(s){return String(s.url).indexOf('https://')===0});
+  return a.length?a.map(function(s){return'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title||s.url)+'</a>'}).join(' ・ '):'<span class="hint">なし</span>';
+}
+function kwResearch(){
+  var sel=KW.filter(function(x){return x.sel});
+  var kw=sel.length?sel[0].keyword:(($('kwSeed')||{}).value||'').trim();
+  if(!kw){toast('調べたい言葉にチェックを入れるか、入力欄に言葉を入れてください',1);return}
+  if(!confirm('「'+kw+'」を、AIがウェブ検索で調べます。\n(Claude APIの料金がかかります。1回で、およそ十数円〜数十円です。1分ほどかかります)\n調べますか?'))return;
+  var b=$('kwAi');b.disabled=true;b.textContent='調べています(1分ほど)…';
+  run('aiKeywordResearch',{keyword:kw}).then(function(r){
+    b.disabled=false;b.textContent='この言葉をAIがウェブで調べる(有料)';
+    if(!r||!r.success){$('kwMsg').innerHTML='<div class="msg ng">'+esc(r&&r.error)+'</div>';return}
+    $('kwMsg').innerHTML='';KW_RES=r;kwResDraw();
+    var o=$('kwRes');if(o&&o.scrollIntoView)o.scrollIntoView({behavior:'smooth',block:'start'});
+  }).catch(function(e){b.disabled=false;b.textContent='この言葉をAIがウェブで調べる(有料)';fail(e)});
+}
+function kwResDraw(){
+  var o=$('kwRes');if(!o)return;
+  var r=KW_RES;if(!r){o.innerHTML='';return}
+  var list=function(a){return a&&a.length?'<ul style="margin:4px 0 10px 18px;padding:0">'+a.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul>':'<div class="hint" style="margin-bottom:8px">なし</div>'};
+  o.innerHTML='<div class="box"><h4>AIのウェブ調査: 「'+esc(r.keyword)+'」</h4>'
+   +'<div class="msg bl">AIがウェブ検索で調べた結果です。<b>数字・制度・期限は、必ず出典(公的機関)で確認</b>してください。他のページの文章は、写さないでください。</div>'
+   +'<b>読者が知りたいこと</b><div style="margin:4px 0 10px">'+esc(r.intent)+'</div>'
+   +'<b>上位ページに共通する論点</b>'+list(r.headings)
+   +'<b>読者の疑問(「よくある質問」に使えます)</b>'+list(r.questions)
+   +'<b>よく出てくる言葉</b><div style="margin:4px 0 10px">'+(r.words.length?r.words.map(function(w){return'<span class="tag off">'+esc(w)+'</span>'}).join(' '):'<span class="hint">なし</span>')+'</div>'
+   +'<b>上位ページで足りない切り口(差をつけるところ)</b>'+list(r.gaps)
+   +'<b>確認が必要な事実</b>'+list((r.verify||[]).map(function(v){return v.topic+(v.where?'(確認先: '+v.where+')':'')}))
+   +'<b>タイトル案</b>'+list(r.titles)
+   +'<div class="hint">調べたページ('+(r.searches||0)+'回検索): '+srcLinks(r.sources)+'</div>'
+   +'<div class="ph" style="margin-top:8px"><button class="b pk" onclick="kwWriteResearch()">この調査を使って書き始める</button><button class="b" onclick="KW_RES=null;kwResDraw()">閉じる</button></div></div>';
+}
+function kwWriteResearch(){
+  var r=KW_RES;if(!r)return;
+  KW_CTX={main:r.keyword,related:r.words.slice(0,8),research:r};
+  openForm('ブログ',0);
+  var tags=[r.keyword].concat(r.words).filter(function(t){return t.length<=20}).slice(0,8).join(',');
+  var n=0,t=setInterval(function(){
+    if(++n>50){clearInterval(t);return}
+    if(FORM&&$('f_'+fidx('タグ'))){clearInterval(t);fel('タグ').value=tags;if(r.titles&&r.titles[0]&&!fel('タイトル').value)fel('タイトル').value=r.titles[0];toast('調べた言葉を「タグ」に、タイトル案を「タイトル」に入れました。「新しく書く依頼文をコピー」に、調べた内容も入ります')}
+  },200);
+}
+function factCheck(){
+  var t=(fel('本文')||{}).value||'',title=(fel('タイトル')||{}).value||'';
+  if(t.trim().length<30){toast('本文を入れてから、押してください',1);return}
+  if(!confirm('本文の事実を、AIがウェブ検索で確認します。\n(Claude APIの料金がかかります。1回で、およそ数十円です。1〜2分かかります)\n確認しますか?'))return;
+  var b=$('factGo');b.disabled=true;b.textContent='確認しています(1〜2分)…';
+  run('aiFactCheck',{title:title,text:t}).then(function(r){
+    b.disabled=false;b.textContent='本文の事実を確認する';
+    if(!r||!r.success){$('factOut').innerHTML='<div class="msg ng">'+esc(r&&r.error)+'</div>';return}
+    factDraw(r);
+  }).catch(function(e){b.disabled=false;b.textContent='本文の事実を確認する';fail(e)});
+}
+function factDraw(r){
+  var cls={'合っている':'on','古い可能性':'wn','要確認':'wn','誤りの可能性':'ng'};
+  var h='<div class="msg bl" style="margin-top:8px">'+esc(r.summary||'確認が終わりました。')+'</div>';
+  if(r.truncated)h+='<div class="msg">本文が長いため、先頭の8,000字までを確認しました。</div>';
+  h+=r.facts.length?r.facts.map(function(f){
+    return'<div class="box"><span class="tag '+(cls[f.verdict]||'wn')+'">'+esc(f.verdict)+'</span> <b>'+esc(f.claim)+'</b>'
+     +(f.reason?'<div style="margin-top:4px;font-size:13px">'+esc(f.reason)+'</div>':'')
+     +(f.fix?'<div style="margin-top:4px;font-size:13px"><b>直し方:</b> '+esc(f.fix)+'</div>':'')
+     +'<div class="hint" style="margin-top:4px">出典: '+srcLinks(f.sources)+'</div></div>'}).join(''):'<div class="hint">確認する事実の記述は、見つかりませんでした。</div>';
+  if(r.wording&&r.wording.length)h+='<div class="box"><h4>表現で気になるところ</h4>'+r.wording.map(function(w){return'<div style="margin:6px 0;font-size:13px"><b>「'+esc(w.text)+'」</b><br>'+esc(w.issue)+(w.fix?'<br><b>言い換え案:</b> '+esc(w.fix):'')+'</div>'}).join('')+'</div>';
+  h+='<div class="hint">調べたページ('+(r.searches||0)+'回検索): '+srcLinks(r.sources)+'</div><div class="hint" style="margin-top:4px">AIの確認は補助です。法律・税金の判断は、必要に応じて、弁護士・税理士・司法書士などの専門家にご確認ください。公開前に、出典を人が確認してください。</div>';
+  $('factOut').innerHTML=h;
+}
+
+/* ---------- 入力ガイド ---------- */
+function vGuide(){
+  $('main').innerHTML='<div class="card">読み込み中…</div>';
+  ensureSchema().then(function(){
+    var h='<div class="card gd"><b>入力ガイド</b><div class="hint">各項目を「なぜ」入れるのかの説明です。入力フォームの「💡」と同じ内容です。</div></div>';
+    ['物件','ブログ'].forEach(function(n){
+      var sc=SCHEMA[n];h+='<div class="card gd"><h2 style="font-size:16px;margin:0 0 6px">'+(n==='物件'?'物件':'コラム')+'</h2>';
+      sc.groups.forEach(function(g,gi){var fs=sc.fields.filter(function(f){return f.g===gi&&!f.auto&&f.intent});if(!fs.length)return;
+        h+='<h3>'+esc(g)+'</h3>'+fs.map(function(f){return'<div class="fld"><label>'+esc(f.l)+(f.must?'<span class="req">必須</span>':'')+'</label><div class="hh">'+esc(f.h)+'</div><div class="why">💡 '+esc(f.intent)+'</div></div>'}).join('')});
+      h+='</div>';
+    });
+    $('main').innerHTML=h;
+  }).catch(fail);
+  return null;
+}
+
+/* ---------- 進捗(掲載物件・案件の状況と、書類・メール) ---------- */
+function vProg(){
+  $('main').innerHTML='<div class="card">読み込み中…</div>';
+  run('progressData').then(function(p){PROG=p;drawProg()}).catch(fail);
+  return null;
+}
+function stagesHtml(c){
+  return'<div class="stages">'+PROG.phases.map(function(n,i){return'<span class="stg '+(c.phase>i?'done':c.phase===i?'now':'')+'">'+esc(n)+'</span>'}).join('')+(c.status==='失注'?'<span class="stg" style="background:#fce8e6;color:#c5221f">失注</span>':'')+'</div>';
+}
+function money(n){return n?Number(n).toLocaleString()+'円':'─'}
+function caseBox(c,extra){
+  var h='<div class="kv"><b>売主</b><span>'+esc(c.seller)+'</span>'+(c.mediationType?'<b>媒介</b><span>'+esc(c.mediationType)+(c.mediationDate?'('+esc(c.mediationDate)+' 開始)':'')+'</span>':'')
+   +(c.askingPrice?'<b>売出価格</b><span>'+money(c.askingPrice)+'</span>':'')+(c.buyer?'<b>買主</b><span>'+esc(c.buyer)+'</span>':'')
+   +(c.contractDate?'<b>契約日</b><span>'+esc(c.contractDate)+'</span>':'')+(c.settlementDate?'<b>決済予定</b><span>'+esc(c.settlementDate)+'</span>':'')+(c.finalPrice?'<b>成約価格</b><span>'+money(c.finalPrice)+'</span>':'')
+   +(c.nextContact?'<b>次回連絡</b><span>'+esc(c.nextContact)+(c.phoneResult?'('+esc(c.phoneResult)+')':'')+'</span>':'')+'</div>';
+  return stagesHtml(c)+h+(c.hints.length?'<div class="msg bl" style="margin-top:6px">'+c.hints.map(esc).join('<br>')+'</div>':'')
+   +'<div style="margin-top:8px"><button class="b pk" onclick="openActions(\''+esc(c.caseId)+'\')">この案件の書類・メール・状況変更</button></div>';
+}
+function drawProg(){
+  var h='<div class="card hint">掲載中の物件と、売主様の案件(査定〜引き渡し)を、まとめて確認するページです。各案件から、状況に合った「書類」と「お客様へのメール」を作れます。<b>メールは自動では送りません。</b>Gmailの下書きを作り、全文を確認して確定したら、Gmailで開いて送信します。</div>';
+  if(!PROG.items.length)h+='<div class="card">掲載する物件がまだありません。</div>';
+  PROG.items.forEach(function(it){
+    h+='<div class="card"><div class="row"><div><b>'+esc(it.name||'(物件名なし)')+'</b> <span class="hint">'+esc(it.id)+' '+esc(it.address)+'</span><br><span class="tag">'+esc(it.listing)+'</span>'
+     +(it.shown?'<span class="tag on">HPに出ています</span>':(it.pub?'<span class="tag ng">公開○だが出ません</span>':'<span class="tag off">非公開</span>'))+(it.price?'<span class="tag">'+esc(it.price)+'万円</span>':'')+'</div>'
+     +'<div><button class="b" onclick="openForm(\'物件\','+it.propRow+')">物件を編集</button></div></div>'
+     +(it.c?caseBox(it.c):'<div class="hint" style="margin-top:6px">案件とつながっていません(直接登録した物件)。成約したら、物件の「掲載状態」を「成約済」にしてください。</div>')+'</div>';
+  });
+  if(PROG.others.length){h+='<div class="card"><b>物件として掲載していない、進行中の案件</b>';PROG.others.forEach(function(c){h+='<div class="box"><b>案件'+esc(c.caseId)+'</b> '+esc(c.seller)+caseBox(c)+'</div>'});h+='</div>'}
+  $('main').innerHTML=h;
+}
+function openActions(caseId){
+  $('modal').classList.add('show');document.body.style.overflow='hidden';$('mbox').innerHTML='<div class="card">読み込み中…</div>';
+  Promise.all([run('caseActions',caseId),run('caseDocs',caseId),run('cmsKasateiList',caseId)]).then(function(r){
+    ACT=r[0];if(!ACT.success){toast(ACT.error,1);closeModal();return}ACT.caseId=caseId;ACT.docs2=r[1].docs||[];ACT.folderUrl=r[1].folderUrl;ACT.kasatei=(r[2]&&r[2].items)||[];drawActions();
+  }).catch(function(e){fail(e);closeModal()});
+}
+function closeModal(){$('modal').classList.remove('show');document.body.style.overflow='';load();if(TAB==='prog')vProg()}
+/* 案件管理v2(案A): フェーズ別アコーディオン。各パネルに、そのフェーズの書類・メール・項目を置く */
+var CASE_PANELS=[
+ {phase:'AI査定完了',docs:['satei_html'],mails:['assess_result']},
+ {phase:'仮査定',docs:['kasatei_html'],mails:['kasatei_result'],kasatei:true,transit:'「仮査定のご報告」メールをGmailで送信すると、次にこの画面を開いたときに、状況が「AI査定完了」の場合は、自動で「仮査定」に進みます。'},
+ {phase:'電話済（前向き）',mails:['honsatei_guide'],phone:true},
+ {phase:'電話済（様子見）',mails:['followup'],phone:true},
+ {phase:'本査定中',docs:['honsatei_html'],mails:['honsatei_result'],visit:true,survey:true},
+ {phase:'媒介契約済',docs:['baikai_doc','reins_sheet'],mails:['baikai_thanks'],reins:true},
+ {phase:'売却活動中',mails:['activity_report'],counts:true,price:true},
+ {phase:'買付申込あり',docs:['jusetsu_doc'],mails:['offer_notice'],offer:true},
+ {phase:'売買契約済',docs:['keiyaku_doc'],mails:['contract_thanks'],result:true},
+ {phase:'引き渡し完了',mails:['closing_thanks'],settle:true,ledger:true},
+ {phase:'失注',lost:true,note:'失注理由を保存すると、状況が「失注」になります(案件フォルダが「失注」フォルダへ移動し、掲載中の物件は非公開になります)。上の「状況を変更する」から手動で失注にすることもできます。'}
+];
+function accToggle(i){var b=$('accB'+i);if(b)b.style.display=b.style.display==='none'?'block':'none'}
+function drawActions(){
+  var a=ACT,h='<div class="mhead"><h2>案件'+esc(a.caseId)+' の操作</h2><button class="b" onclick="closeModal()">閉じる</button></div>';
+  if(a.nameMissing)h+='<div class="box"><h4>お客様のお名前</h4><div class="msg">お名前が未登録です(査定フォームでは、お名前は任意です)。電話などで確認したら、ここで登録してください。媒介契約書・重要事項説明書・売買契約書・本査定書は、登録しないと作れません。</div><div class="ph"><input id="nmIn" placeholder="例:山田太郎" maxlength="100"><button class="b pk" onclick="setName()">登録する</button></div></div>';
+  h+='<div class="box"><h4>いまの状況: '+esc(a.status)+'</h4><div class="ph"><select id="stSel">'+PHASE_LIST.concat(['失注']).map(function(s){return'<option'+(s===a.status?' selected':'')+'>'+esc(s)+'</option>'}).join('')+'</select><button class="b" onclick="setStatus()">状況を変更する</button></div><div class="hint">変更すると、物件の掲載状態・案件フォルダ・カレンダーも連動して更新されます。メールは自動では送りません。</div>'+(a.folderUrl?'<div class="hint" style="margin-top:6px"><a href="'+esc(a.folderUrl)+'" target="_blank" rel="noopener">案件のGoogleドライブフォルダを開く</a></div>':'')+'<div class="hint" style="margin-top:6px">メールの宛先: '+(a.email?esc(a.email):'<span style="color:#c5221f">メールアドレス未登録</span>')+'</div></div>';
+  var docHtml=function(d){return'<div style="margin:6px 0"><b>'+esc(d.label)+'</b><div class="hint">'+esc(d.desc)+'</div>'+docParams(d.key)+'<button class="b pk" onclick="makeDoc(\''+d.key+'\')">作る</button><div id="docOut_'+d.key+'"></div></div>'};
+  var mailHtml=function(m){var dr=(m.drafts||[]).map(function(x){return'<div class="hint" style="margin:2px 0"><span class="tag">'+(x.state==='下書き作成済'?'下書き作成済み':'下書き(未確定)')+'</span> '+esc(x.at)+' '+esc(x.subject)+' <a href="'+esc(x.gmailUrl)+'" target="_blank" rel="noopener">Gmailで下書きを開く</a>'+(x.state==='下書き作成済'?'（Gmailで送信すると、次にこの画面を開いたときに「送信済」になります）':'')+'</div>'}).join('');return'<div style="margin:6px 0"><b>'+esc(m.label)+'</b> '+(m.sentAt.length?'<span class="tag wn">送信済 '+esc(m.sentAt.join(', '))+'</span>':'')+'<div class="hint">'+esc(m.desc)+'</div>'+dr+'<button class="b pk" onclick="mailOpen(\''+m.key+'\')">'+((m.drafts&&m.drafts.length)?'文面を作り直す':'文面を作る')+'</button></div>'};
+  var docByKey={},mailByKey={};
+  a.docs.forEach(function(d){docByKey[d.key]=d});a.mails.forEach(function(m){mailByKey[m.key]=m});
+  var curIdx=a.status==='失注'?99:PHASE_LIST.indexOf(a.status);
+  h+=CASE_PANELS.map(function(pn,i){
+    var pIdx=pn.phase==='失注'?99:PHASE_LIST.indexOf(pn.phase);
+    var state=a.status===pn.phase?'cur':(pIdx<curIdx?'done':'todo');
+    var inner='';
+    (pn.docs||[]).forEach(function(k){if(docByKey[k])inner+=docHtml(docByKey[k])});
+    (pn.mails||[]).forEach(function(k){if(mailByKey[k])inner+=mailHtml(mailByKey[k])});
+    if(pn.kasatei)inner+='<div style="margin:10px 0"><b>仮査定の根拠(近隣の販売実績)</b><div class="hint">他社も含めた近隣の販売実績を入れてください(10件くらいまで)。仮査定書と「仮査定のご報告」メールに、そのまま根拠として入ります。金額は円、坪単価は円/坪で、数字だけ入れてください。</div><div id="kasaRows"></div><div class="ph" style="margin-top:6px"><button class="b" onclick="kasaAdd()">行を追加</button><button class="b pk" onclick="kasaSave()">販売実績を保存</button></div></div>';
+    if(pn.offer)inner+='<div style="margin:10px 0"><b>買付申込の記録</b><div class="hint">買付申込があったら、ここに記録してください。保存すると状況が「買付申込あり」に進みます。記録した内容は「申込のご連絡」メールに自動で入ります。申込者は「個人/法人」などの区分で入れてください(お名前は入れません)。</div><div class="fld"><label>申込価格(円)</label><input id="ofPrice" inputmode="numeric" value="'+(a.offer&&a.offer.price?a.offer.price:'')+'"></div><div class="fld"><label>申込条件</label><input id="ofTerms" value="'+esc((a.offer&&a.offer.terms)||'')+'" placeholder="例:ローン特約あり、引渡し3月末希望"></div><div class="ph" style="margin:4px 0"><span class="hint">回答期限</span><input id="ofDeadline" type="date" value="'+esc((a.offer&&a.offer.deadline)||'')+'"><input id="ofBuyer" value="'+esc((a.offer&&a.offer.buyer)||'')+'" placeholder="申込者(例:個人、法人)"></div><button class="b pk" onclick="offerSave()">申込を保存する</button></div>';
+    if(pn.phone)inner+='<div style="margin:10px 0"><b>電話の記録</b><div class="hint">電話の結果と、次に連絡する日を記録してください。次回連絡日はカレンダーにも登録され、進捗の一覧にも出ます。</div><div class="ph" style="margin:4px 0"><select id="phResult'+i+'">'+((a.phone&&a.phone.results)||[]).map(function(x){return'<option'+(x===(a.phone&&a.phone.result)?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select><span class="hint">次回連絡日</span><input id="phNext'+i+'" type="date" value="'+esc((a.phone&&a.phone.nextDate)||'')+'"><button class="b pk" onclick="phoneSave('+i+')">電話の記録を保存</button></div></div>';
+    if(pn.counts)inner+='<div style="margin:10px 0"><b>反響・内見の記録</b><div class="hint">問い合わせ(反響)と内見があったら、その場で+1してください。販売活動のご報告メールに、自動で数字が入ります。</div><div class="ph" style="margin-top:6px"><span>反響 <b id="cntInq">'+((a.counts&&a.counts.inquiries)||0)+'</b> 件</span><button class="b" onclick="countAdd(\'inquiry\')">反響+1</button><span>内見 <b id="cntView">'+((a.counts&&a.counts.viewings)||0)+'</b> 件</span><button class="b" onclick="countAdd(\'viewing\')">内見+1</button></div></div>';
+    if(pn.result)inner+='<div style="margin:10px 0"><b>成約実績への登録</b>'+(a.resultId
+      ?'<div class="hint">登録済みです(実績番号 '+esc(a.resultId)+')。HPに出すときは「成約実績」の画面で、その実績の「HP公開」を○にしてください(売主・買主の同意が取れたものだけ)。</div>'
+      :(a.finalPrice
+        ?'<div class="hint">引き渡しまで終わったら、この案件を成約実績に登録します(住所・価格・面積は案件から自動で入ります)。HP公開はされません。</div><div class="ph" style="margin-top:6px"><input id="rrDate" type="date" value="'+esc(a.settlementDate||a.contractDate||'')+'"><select id="rrKind"><option>戸建</option><option>土地</option><option>マンション</option></select><button class="b pk" onclick="registerResult()">成約実績に登録する</button></div>'
+        :'<div class="hint">成約価格が記録されると、ここから成約実績に登録できます。</div>'))+'</div>';
+    if(pn.visit)inner+='<div style="margin:10px 0"><b>本査定の訪問日時</b><div class="hint">訪問の日時を決めたら、ここで保存してください。カレンダーに「本査定訪問」の予定が登録されます。</div>'+(a.visit&&a.visit.at?'<div class="hint" style="margin:4px 0">現在の登録: <b>'+esc(a.visit.at)+'</b></div>':'')+'<div class="ph" style="margin:4px 0"><input id="visitAt" type="datetime-local"><button class="b pk" onclick="visitSave()">訪問日時を保存</button></div></div>';
+    if(pn.survey)inner+=checksHtml('役所調査チェック','役所調査','s');
+    if(pn.reins)inner+='<div style="margin:10px 0"><b>レインズ登録の記録</b><div class="hint">レインズへの登録が終わったら、登録日を記録してください。登録証明書(PDF・画像)があれば、一緒に保存できます(案件フォルダの中だけに保存され、公開はされません)。</div>'+(a.reins&&a.reins.done?'<div class="hint" style="margin:4px 0">登録済み: <b>'+esc(a.reins.date)+'</b>'+(a.reins.certUrl?' / <a href="'+esc(a.reins.certUrl)+'" target="_blank" rel="noopener">証明書を開く</a>':'')+'</div>':'')+'<div class="ph" style="margin:4px 0"><span class="hint">登録日</span><input id="reinsDate" type="date" value="'+esc((a.reins&&a.reins.date)||'')+'"><input id="reinsFile" type="file" accept="application/pdf,image/jpeg,image/png"><button class="b pk" onclick="reinsSave()">レインズ登録を記録</button></div></div>';
+    if(pn.price)inner+='<div style="margin:10px 0"><b>価格改定の記録</b><div class="hint">売出価格を変えたら、ここで保存してください。掲載中の物件の価格も一緒に変わり、履歴が残ります。</div><div class="hint" style="margin:4px 0">現在の売出価格: <b>'+(a.askingPriceNow?Number(a.askingPriceNow).toLocaleString()+'円':'未設定')+'</b></div><div class="ph" style="margin:4px 0"><input id="npPrice" inputmode="numeric" placeholder="新しい売出価格(円)"><button class="b pk" onclick="priceSave()">価格改定を保存</button></div>'+((a.priceHistory&&a.priceHistory.length)?'<div class="hint">'+a.priceHistory.map(function(x){return esc(x.at)+' '+esc(x.text)}).join('<br>')+'</div>':'')+'</div>';
+    if(pn.settle)inner+=checksHtml('決済チェック','決済','t');
+    if(pn.ledger)inner+='<div style="margin:10px 0"><b>取引台帳(宅建業法49条)</b><div class="hint">引き渡しが終わったら、取引台帳を出力してください。「取引台帳」シートに記録され、印刷できる台帳が案件フォルダにも作られます。これは自社の記録用で、お客様に渡す書面(重説・契約書)とは別のものです。</div>'+(a.ledgerDone?'<div class="hint" style="margin:4px 0">出力済みです(もう一度押すと、最新の内容で更新されます)。</div>':'')+'<div class="ph" style="margin:4px 0"><button class="b pk" onclick="ledgerMake()">取引台帳を出力する</button></div><div id="ledgerOut"></div></div>';
+    if(pn.lost)inner+='<div style="margin:10px 0"><b>失注理由の記録</b><div class="hint">失注の理由を選んで保存してください。保存すると、状況が「失注」に進みます。</div>'+(a.lost&&a.lost.reason?'<div class="hint" style="margin:4px 0">現在の記録: <b>'+esc(a.lost.reason)+'</b></div>':'')+'<div class="ph" style="margin:4px 0"><select id="lostReason">'+((a.lost&&a.lost.reasons)||[]).map(function(x){return'<option'+(x===(a.lost&&a.lost.reason)?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select><input id="lostMemo" placeholder="メモ(任意)" style="flex:1;min-width:140px"><button class="b pk" onclick="lostSave()">失注理由を保存</button></div></div>';
+    if(pn.transit)inner+='<div class="hint">'+esc(pn.transit)+'</div>';
+    if(pn.note)inner+='<div class="hint">'+esc(pn.note)+'</div>';
+    var mark=state==='done'?'✓':(state==='cur'?'●':'○');
+    return'<div class="acc"><button type="button" class="acc-h" onclick="accToggle('+i+')"><span class="mk">'+mark+'</span>'+esc(pn.phase)+(state==='cur'?'<span class="now">いまここ</span>':'')+'</button><div class="acc-b" id="accB'+i+'" style="display:'+(state==='cur'?'block':'none')+'">'+(inner||'<div class="hint">このフェーズで使う項目は、まだありません。</div>')+'</div></div>';
+  }).join('');
+  h+='<div class="box"><h4>これまでの記録</h4>'+(a.log.length?a.log.map(function(l){return'<div class="hint">'+esc(l.at)+' '+esc(l.kind)+' '+esc(l.op)+' '+esc(l.target)+' '+esc(l.subject).slice(0,40)+' <b>'+esc(l.state)+'</b></div>'}).join(''):'<div class="hint">まだありません。</div>')+'</div>';
+  $('mbox').innerHTML=h;kasaDraw();
+}
+function setName(){var v=dv('nmIn').trim();if(!v){toast('お名前を入力してください',1);return}if(!confirm('お客様のお名前を「'+v+'」で登録します。よろしいですか?'))return;run('caseNameSet',ACT.caseId,v).then(function(r){if(r&&r.success){toast('登録しました');openActions(ACT.caseId)}else toast('失敗: '+(r&&r.error),1)}).catch(fail)}
+function setStatus(){var s=$('stSel').value;if(!confirm('状況を「'+s+'」に変更します。よろしいですか?'))return;run('cmsSetCaseStatus',ACT.caseId,s).then(function(r){if(r&&r.success){toast('変更しました');openActions(ACT.caseId)}else toast('失敗: '+(r&&r.error),1)}).catch(fail)}
+function docParams(key){
+  var today=new Date().toISOString().slice(0,10);
+  if(key==='baikai_doc')return'<div class="ph" style="margin:4px 0"><select id="dp_種"><option>専任媒介</option><option>専属専任媒介</option><option>一般媒介</option></select><input id="dp_価" inputmode="numeric" placeholder="売出価格(円)"><input id="dp_契" type="date" value="'+today+'"></div>';
+  if(key==='keiyaku_doc')return'<div class="ph" style="margin:4px 0"><input id="dp_買" placeholder="買主名"><input id="dp_代" inputmode="numeric" placeholder="売買代金(円)"><input id="dp_決" type="date"></div>';
+  if(key==='jusetsu_doc')return'<div class="ph" style="margin:4px 0"><input id="dp_買" placeholder="買主名"></div>';
+  if(key==='honsatei_html')return'<div class="ph" style="margin:4px 0"><input id="dp_査" inputmode="numeric" placeholder="本査定額(円)"></div>';
+  if(key==='kasatei_html')return'<div class="ph" style="margin:4px 0"><input id="dp_仮" inputmode="numeric" placeholder="仮査定額(円)"></div>';
+  return'';
+}
+function dv(id){var e=$(id);return e?e.value:''}
+/* 仮査定の根拠(販売実績)の編集 */
+function kasaDraw(){
+  var box=$('kasaRows');if(!box)return;
+  var items=ACT.kasatei||[];
+  box.innerHTML=items.map(function(x,i){
+    return'<div class="ph" style="margin:4px 0;flex-wrap:wrap"><input id="kk_n'+i+'" value="'+esc(x.name||'')+'" placeholder="物件名・所在地" style="flex:2;min-width:140px">'
+     +'<input id="kk_p'+i+'" inputmode="numeric" value="'+(x.price||'')+'" placeholder="販売価格(円)" style="flex:1;min-width:100px">'
+     +'<input id="kk_lp'+i+'" inputmode="numeric" value="'+(x.landPrice||'')+'" placeholder="土地価格(円)" style="flex:1;min-width:100px">'
+     +'<input id="kk_bp'+i+'" inputmode="numeric" value="'+(x.bldgPrice||'')+'" placeholder="建物価格(円)" style="flex:1;min-width:100px">'
+     +'<input id="kk_lt'+i+'" inputmode="numeric" value="'+(x.landTsubo||'')+'" placeholder="土地坪単価" style="flex:1;min-width:90px">'
+     +'<input id="kk_bt'+i+'" inputmode="numeric" value="'+(x.bldgTsubo||'')+'" placeholder="建物坪単価" style="flex:1;min-width:90px">'
+     +'<button class="b ng" onclick="kasaDel('+i+')">削除</button></div>';
+  }).join('')||'<div class="hint">まだ登録がありません。「行を追加」から入れてください。</div>';
+}
+function kasaCollect(){
+  var out=[],i=0;while($('kk_n'+i)){out.push({name:dv('kk_n'+i),price:dv('kk_p'+i),landPrice:dv('kk_lp'+i),bldgPrice:dv('kk_bp'+i),landTsubo:dv('kk_lt'+i),bldgTsubo:dv('kk_bt'+i)});i++}return out;
+}
+function kasaAdd(){ACT.kasatei=kasaCollect();ACT.kasatei.push({name:'',price:'',landPrice:'',bldgPrice:'',landTsubo:'',bldgTsubo:''});kasaDraw()}
+function kasaDel(i){ACT.kasatei=kasaCollect();ACT.kasatei.splice(i,1);kasaDraw()}
+function registerResult(){
+  if(!confirm('この案件を成約実績に登録します。よろしいですか?'))return;
+  run('cmsRegisterResult',ACT.caseId,{date:dv('rrDate'),kind:dv('rrKind')}).then(function(r){
+    if(r&&r.success){toast(r.already?'すでに登録されています':'登録しました('+(r.id||'')+')');openActions(ACT.caseId)}
+    else toast('失敗: '+(r&&r.error),1);
+  }).catch(fail);
+}
+function offerSave(){
+  var price=dv('ofPrice').replace(/[^\d]/g,'');
+  if(!price){toast('申込価格を入力してください',1);return}
+  if(!confirm('買付申込の内容を保存します。状況が「買付申込あり」に進みます。よろしいですか?'))return;
+  run('cmsSaveOffer',ACT.caseId,{offerPrice:price,offerTerms:dv('ofTerms'),offerDeadline:dv('ofDeadline'),offerBuyer:dv('ofBuyer')}).then(function(r){
+    if(r&&r.success){toast('保存しました'+(r.transition?'。ステータスを「買付申込あり」に進めました':''));openActions(ACT.caseId)}
+    else toast('失敗: '+(r&&r.error),1);
+  }).catch(fail);
+}
+function phoneSave(i){
+  run('cmsSavePhone',ACT.caseId,{phoneResult:dv('phResult'+i),nextContactDate:dv('phNext'+i)}).then(function(r){
+    if(r&&r.success){toast('保存しました'+(r.calendar?'。次回連絡日をカレンダーに登録しました':''));openActions(ACT.caseId)}
+    else toast('失敗: '+(r&&r.error),1);
+  }).catch(fail);
+}
+/* 案件管理v2 (5)(6)(7): 訪問日時・チェックリスト・レインズ・価格改定・失注理由・取引台帳 */
+function checksHtml(title,listKey,prefix){
+  var items=(ACT.checks&&ACT.checks[listKey])||[];
+  var h='<div style="margin:10px 0"><b>'+esc(title)+'</b><div class="hint">確認が終わった項目にチェックを入れて保存してください。気づいたことはメモに残せます。</div>';
+  items.forEach(function(x,i){
+    h+='<div class="ph" style="margin:4px 0"><label style="min-width:140px"><input type="checkbox" id="chk_'+prefix+i+'"'+(x.done?' checked':'')+'> '+esc(x.item)+'</label><input id="chkm_'+prefix+i+'" value="'+esc(x.memo||'')+'" placeholder="メモ" style="flex:1;min-width:140px"></div>';
+  });
+  return h+'<button class="b pk" onclick="checksSave(\''+listKey+'\',\''+prefix+'\')">チェックを保存</button></div>';
+}
+function visitSave(){
+  var v=dv('visitAt');if(!v){toast('訪問日時を選んでください',1);return}
+  run('cmsSaveVisit',ACT.caseId,v).then(function(r){
+    if(r&&r.success){toast('保存しました'+(r.calendar?'。カレンダーに登録しました':''));openActions(ACT.caseId)}
+    else toast('失敗: '+(r&&r.error),1);
+  }).catch(fail);
+}
+function checksSave(listKey,prefix){
+  var items=((ACT.checks||{})[listKey]||[]).map(function(x,i){
+    var c=$('chk_'+prefix+i);
+    return {item:x.item,done:!!(c&&c.checked),memo:dv('chkm_'+prefix+i)};
+  });
+  run('cmsSaveChecks',ACT.caseId,listKey,items).then(function(r){
+    if(r&&r.success){ACT.checks=r.checks;toast('保存しました');openActions(ACT.caseId)}
+    else toast('失敗: '+(r&&r.error),1);
+  }).catch(fail);
+}
+function reinsSave(){
+  var date=dv('reinsDate');if(!date){toast('登録日を入力してください',1);return}
+  var fEl=$('reinsFile'),file=fEl&&fEl.files&&fEl.files[0];
+  var send=function(cert){
+    var f={date:date};if(cert){f.certName=cert.name;f.certMime=cert.mime;f.certB64=cert.b64}
+    run('cmsSaveReins',ACT.caseId,f).then(function(r){
+      if(r&&r.success){toast('記録しました');openActions(ACT.caseId)}
+      else toast('失敗: '+(r&&r.error),1);
+    }).catch(fail);
+  };
+  if(!file){send(null);return}
+  var rd=new FileReader();
+  rd.onload=function(){
+    var s=String(rd.result||''),b64=s.indexOf(',')>=0?s.split(',')[1]:s;
+    send({name:file.name,mime:file.type,b64:b64});
+  };
+  rd.onerror=function(){toast('証明書の読み込みに失敗しました',1)};
+  rd.readAsDataURL(file);
+}
+function priceSave(){
+  var v=dv('npPrice').replace(/[^\d]/g,'');
+  if(!v){toast('新しい売出価格を入力してください',1);return}
+  if(!confirm('売出価格を '+Number(v).toLocaleString()+' 円に改定します。よろしいですか?'))return;
+  run('cmsChangePrice',ACT.caseId,v).then(function(r){
+    if(r&&r.success){toast('価格改定を保存しました');openActions(ACT.caseId)}
+    else toast('失敗: '+(r&&r.error),1);
+  }).catch(fail);
+}
+function lostSave(){
+  if(!confirm('失注理由を保存すると、この案件は「失注」になります。よろしいですか?'))return;
+  run('cmsSaveLostReason',ACT.caseId,dv('lostReason'),dv('lostMemo')).then(function(r){
+    if(r&&r.success){toast('保存しました。ステータスを「失注」に進めました');openActions(ACT.caseId)}
+    else toast('失敗: '+(r&&r.error),1);
+  }).catch(fail);
+}
+function ledgerMake(){
+  var outEl=$('ledgerOut');if(outEl)outEl.innerHTML='<div class="msg bl">出力中…</div>';
+  run('cmsMakeLedger',ACT.caseId).then(function(r){
+    if(!outEl)return;
+    if(r&&r.success){
+      outEl.innerHTML='<div class="msg okk">取引台帳を出力しました(「取引台帳」シートに記録済みです)。'+(r.id?' <button class="b pk" onclick="viewDoc(\''+esc(r.id)+'\')">台帳を表示して確認</button>':'')+'</div>';
+      ACT.ledgerDone=true;
+    }else outEl.innerHTML='<div class="msg ng">失敗: '+esc(r&&r.error)+'</div>';
+  }).catch(fail);
+}
+function countAdd(kind){
+  run('cmsCaseCount',ACT.caseId,kind).then(function(r){
+    if(r&&r.success){ACT.counts=r.counts;var a=$('cntInq'),b=$('cntView');if(a)a.textContent=r.counts.inquiries;if(b)b.textContent=r.counts.viewings;toast('記録しました')}
+    else toast('失敗: '+(r&&r.error),1);
+  }).catch(fail);
+}
+function kasaSave(){
+  var items=kasaCollect().filter(function(x){return x.name||x.price});
+  run('cmsKasateiSave',ACT.caseId,items).then(function(r){if(r&&r.success){ACT.kasatei=r.items||[];kasaDraw();toast('保存しました')}else toast('失敗: '+(r&&r.error),1)}).catch(fail);
+}
+function makeDoc(key){
+  var p={};
+  if(key==='baikai_doc'){p['媒介種別']=dv('dp_種');p['売出価格']=dv('dp_価');p['契約日']=dv('dp_契')}
+  if(key==='keiyaku_doc'){p['買主名']=dv('dp_買');p['売買代金']=dv('dp_代');p['決済日']=dv('dp_決')}
+  if(key==='jusetsu_doc'){p['買主名']=dv('dp_買')}
+  if(key==='honsatei_html'){p['査定額']=dv('dp_査')}
+  if(key==='kasatei_html'){p['仮査定額']=dv('dp_仮')}
+  var outEl=$('docOut_'+key);if(outEl)outEl.innerHTML='<div class="msg bl">作成中…</div>';
+  run('docCreate',ACT.caseId,key,p).then(function(r){
+    var open=!r||!r.success?'':(r.kind==='html'&&r.id
+      ?'<button class="b pk" onclick="viewDoc(\''+esc(r.id)+'\')">書類を表示して確認</button> <span class="hint"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">Driveで開く(ソース表示になることがあります)</a></span>'
+      :'<a href="'+esc(r.url)+'" target="_blank" rel="noopener"><b>開いて内容を確認</b></a>してください。');
+    if(outEl)outEl.innerHTML=r&&r.success?'<div class="msg okk">作りました。 '+open+'<br>'+esc(r.note)+'</div>':'<div class="msg ng">失敗: '+esc(r&&r.error)+'</div>';
+    run('caseDocs',ACT.caseId).then(function(d){ACT.docs2=d.docs||[]});
+  }).catch(fail);
+}
+/* HTMLの書類(査定書)を、実際のレイアウトのまま表示する。中のスクリプトは動かさない(sandbox) */
+var VIEW=null;
+function viewDoc(id){
+  run('docViewHtml',ACT.caseId,id).then(function(r){
+    if(!r||!r.success){toast((r&&r.error)||'表示できませんでした',1);return}
+    VIEW=r;drawView();
+  }).catch(fail);
+}
+function drawView(){
+  var r=VIEW,dl='https://drive.google.com/uc?export=download&id='+encodeURIComponent(r.id);
+  $('mbox3').innerHTML='<div class="mhead"><h2>'+esc(r.name)+'</h2><button class="b" onclick="closeView()">閉じる</button></div>'
+   +'<div class="hint" style="margin:8px 0">表示するだけの画面です(書類の中のスクリプトは動きません)。印刷やPDFにするときは、ダウンロードしたファイルをブラウザで開き、印刷(PDFとして保存)します。</div>'
+   +'<div class="docview"><iframe sandbox srcdoc="'+esc(r.html)+'"></iframe></div>'
+   +'<div class="ph" style="margin-top:8px"><a class="b" id="dlHtml" download="'+esc(r.name)+'" href="#">HTMLファイルをダウンロード</a><a class="b" href="'+esc(dl)+'" target="_blank" rel="noopener">Driveからダウンロード</a></div>';
+  try{$('dlHtml').href=URL.createObjectURL(new Blob([r.html],{type:'text/html'}))}catch(e){}
+  $('modal3').classList.add('show');
+}
+function closeView(){$('modal3').classList.remove('show');$('mbox3').innerHTML='';VIEW=null}
+/* メール: 文面 → Gmailの下書き → 全文確認 → 確定(送信はGmailから人が行う) */
+var MAIL=null;
+function mailOpen(key){
+  run('mailPrepare',ACT.caseId,key,{}).then(function(r){
+    if(!r.success){toast(r.error,1);return}
+    var mm=(ACT.mails||[]).filter(function(x){return x.key===key})[0];
+    var pend=mm&&mm.drafts&&mm.drafts.length?mm.drafts[mm.drafts.length-1]:null;
+    MAIL={key:key,r:r,replaceId:pend?pend.draftId:'',replaceAt:pend?pend.at:'',replaceState:pend?pend.state:''};
+    drawMail();
+  }).catch(fail);
+}
+function drawMail(){
+  var r=MAIL.r,h='<div class="mhead"><h2>メールの文面</h2><button class="b" onclick="closeMail()">戻る</button></div>';
+  if(r.noEmail)h+='<div class="msg ng">お客様のメールアドレスが登録されていないため、下書きは作れません。</div>';
+  if(r.sentBefore.length)h+='<div class="msg">同じ種類のメールを、すでに送っています('+esc(r.sentBefore.join(', ')+')。重ねて送る場合は、内容をよく確認してください。')+'</div>';
+  if(MAIL.replaceId)h+='<div class="msg">この種類のメールには、すでにGmailの下書きがあります('+esc(MAIL.replaceAt)+' 作成'+(MAIL.replaceState==='下書き作成済'?'・確定済み':'')+')。<br>ここで新しい下書きを作ると、<b>今の下書きは消えて</b>、作り直しになります。</div>';
+  if(r.params.length)h+='<div class="box"><h4>入れる内容</h4>'+r.params.map(function(p,i){return p.ta?'<div class="fld"><label>'+esc(p.label)+'</label><textarea id="mp_'+i+'" rows="3">'+esc(p.v)+'</textarea></div>':'<div class="fld"><label>'+esc(p.label)+'</label><input id="mp_'+i+'" value="'+esc(p.v)+'"></div>'}).join('')+'<button class="b" onclick="mailRefresh()">この内容で文面を作り直す</button></div>';
+  h+='<div class="fld"><label>宛先</label><input value="'+esc(r.to)+'" readonly></div><div class="fld"><label>件名</label><input id="mSub" value="'+esc(r.subject)+'"></div><div class="fld"><label>本文(自由に直せます)</label><textarea id="mBody" rows="18">'+esc(r.body)+'</textarea></div>';
+  h+='<div class="box"><h4>AIに直してもらう</h4><div class="hint">直してほしいことを書くと、AIが本文の<b>案</b>を作ります。案は、そのままでは使われません。「この案を本文に入れる」を押したときだけ、上の本文が入れ替わります。金額・日付などの事実は、AIは変えません。入れたあとは、必ず自分の目で確認してください。</div>'
+   +'<div class="fld"><label>AIへの指示</label><textarea id="mAiInst" rows="2" placeholder="例:もっと柔らかく。結びに「ご不明な点はお電話ください」を足して"></textarea></div>'
+   +'<button class="b" onclick="mailAiAsk()">AIに案を作ってもらう</button><div id="mAiOut" style="margin-top:8px"></div></div>';
+  var docs=ACT.docs2||[];
+  h+='<div class="box"><h4>添付する書類</h4><div class="hint">Googleドキュメントは<b>PDF</b>、査定書(HTML)は<b>HTMLファイルのまま</b>添付されます。添付する前に、必ず書類を開いて内容を確認してください。選んだ書類だけが添付されます。<br>※HTMLの添付は、スマホやメールソフトによっては開けない、または迷惑メールとして扱われることがあります。お客様に渡す前に、受け取り方をご確認ください。</div>'
+   +(docs.length?docs.map(function(d,i){var html=d.kind==='html';return'<div style="margin:4px 0"><label><input type="checkbox" class="mdoc" value="'+esc(d.id)+'"> '+esc(d.path+d.name)+'</label> <span class="tag">'+(html?'HTML':'PDFにして添付')+'</span> <span class="hint">'+esc(d.updated)+'</span> '+(html?'<button class="b" onclick="viewDoc(\''+esc(d.id)+'\')">表示して確認</button>':'<a href="'+esc(d.url)+'" target="_blank" rel="noopener">開いて確認</a>')+'</div>'}).join(''):'<div class="hint">案件フォルダに、添付できる書類(Googleドキュメント・HTMLの査定書)がありません。</div>')+'</div>';
+  h+='<div class="msg bl">「Gmailの下書きを作る」では、まだ送信されません。下書きの全文を確認する画面が出ます。送信は、最後にGmailから行います。</div><button class="b pk" '+(r.noEmail?'disabled ':'')+'onclick="mailDraft()">'+(MAIL.replaceId?'Gmailの下書きを作り直す(今の下書きは消えます)':'Gmailの下書きを作る(まだ送らない)')+'</button>';
+  $('mbox2').innerHTML=h;$('modal2').classList.add('show');
+}
+function closeMail(){$('modal2').classList.remove('show')}
+function mailRefresh(){
+  var p={};MAIL.r.params.forEach(function(x,i){p[x.k]=dv('mp_'+i)});
+  run('mailPrepare',ACT.caseId,MAIL.key,p).then(function(r){var keep={replaceId:MAIL.replaceId,replaceAt:MAIL.replaceAt,replaceState:MAIL.replaceState};MAIL.r=r;Object.keys(keep).forEach(function(k){MAIL[k]=keep[k]});drawMail()}).catch(fail);
+}
+function mailAiAsk(){
+  var inst=dv('mAiInst').trim();if(!inst){toast('AIへの指示を入力してください',1);return}
+  var out=$('mAiOut');out.innerHTML='<div class="hint">AIが案を作っています…</div>';
+  run('mailAiRevise',ACT.caseId,MAIL.key,dv('mSub'),dv('mBody'),inst).then(function(r){
+    if(!r.success){out.innerHTML='<div class="msg ng">'+esc(r.error)+'</div>';return}
+    MAIL.aiBody=r.body;
+    out.innerHTML='<div class="box"><h4>AIの案(まだ本文には入っていません)</h4><pre>'+esc(r.body)+'</pre><button class="b pk" onclick="mailAiUse()">この案を本文に入れる</button><div class="hint">入れたあとは、本文をよく確認してから、下書きを作ってください。</div></div>';
+  }).catch(function(e){out.innerHTML='';fail(e)});
+}
+function mailAiUse(){if(MAIL&&MAIL.aiBody!=null){$('mBody').value=MAIL.aiBody;toast('AIの案を本文に入れました。内容をよく確認してください')}}
+function mailDraft(){
+  var ids=Array.prototype.slice.call(document.querySelectorAll('.mdoc')).filter(function(c){return c.checked}).map(function(c){return c.value});
+  var done=function(r){if(!r.success){toast(r.error,1);return}MAIL.d=r;MAIL.replaceId='';drawConfirm()};
+  if(MAIL.replaceId){run('mailReplaceDraft',MAIL.replaceId,ACT.caseId,MAIL.key,dv('mSub'),dv('mBody'),ids).then(done).catch(fail)}
+  else{run('mailMakeDraft',ACT.caseId,MAIL.key,dv('mSub'),dv('mBody'),ids).then(done).catch(fail)}
+}
+function drawConfirm(){
+  var d=MAIL.d,fin=d.state==='下書き作成済',h='<div class="mhead"><h2>下書きの最終確認</h2><button class="b" onclick="closeMail()">閉じる</button></div>';
+  h+=fin?'<div class="msg okk">この下書きは<b>確定済み</b>です。あとは、Gmailで開いて送信するだけです。</div>'
+        :'<div class="msg">まだ確定していません。下の内容が、Gmailの下書きに入っている内容です。宛先・件名・本文・添付を、最後まで読んで確認してください。</div>';
+  h+='<div class="mail">'
+   +'<div class="r"><b>宛先</b><span>'+esc(d.to)+'</span></div>'+(d.cc?'<div class="r"><b>CC</b><span>'+esc(d.cc)+'</span></div>':'')+(d.bcc?'<div class="r"><b>BCC</b><span>'+esc(d.bcc)+'</span></div>':'')
+   +'<div class="r"><b>件名</b><span>'+esc(d.subject)+'</span></div>'
+   +'<div class="r"><b>添付</b><span>'+(d.attachments.length?d.attachments.map(function(a){return esc(a.name)+'('+Math.round(a.size/1024)+'KB)'}).join('、'):'なし')+'</span></div>'
+   +'<div class="r"><b>本文</b><span></span></div><pre>'+esc(d.body)+'</pre></div>'
+   +'<div class="box"><h4>送信はGmailから</h4><div class="hint">下書きは、Gmailでも開いて確認・修正できます。本文はGmailで直して、そのまま送って大丈夫です。<br><b>ただし、宛先と件名は変えないでください</b>(送ったかどうかを、この画面で確認するために使います)。<br>送ったあと、次に案件の画面を開いたときに「送信済」として記録されます。</div>'
+   +'<div class="ph" style="margin-top:8px"><a class="b pk" href="'+esc(d.gmailUrl)+'" target="_blank" rel="noopener">Gmailでこの下書きを開く</a><a class="b" href="'+esc(d.gmailFolderUrl||'https://mail.google.com/mail/u/0/#drafts')+'" target="_blank" rel="noopener">下書きフォルダを開く</a></div></div>'
+   +'<div class="ph" style="margin-top:10px"><button class="b" onclick="mailReload()">最新の内容を読み込む</button><button class="b ng" onclick="mailDiscard()">この下書きを破棄する</button></div>';
+  if(!fin){
+    h+='<div class="box"><label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="mOk" onchange="$(\'mFin\').disabled=!this.checked"> <span><b>宛先・件名・本文・添付を、すべて読んで確認しました。</b></span></label>'
+     +'<div style="margin-top:8px"><button class="b pk" id="mFin" disabled onclick="mailFinalize()">この内容で確定する(送信はGmailから)</button></div></div>';
+  }
+  $('mbox2').innerHTML=h;$('modal2').classList.add('show');
+}
+function mailReload(){run('mailReadDraft',MAIL.d.draftId).then(function(r){if(!r.success){toast(r.error,1);return}MAIL.d=r;drawConfirm();toast('最新の内容を読み込みました。もう一度、確認してください')}).catch(fail)}
+function mailDiscard(){if(!confirm('下書きを破棄しますか?'))return;run('mailDiscardDraft',MAIL.d.draftId).then(function(r){if(r.success){toast('破棄しました');closeMail();openActions(ACT.caseId)}else toast(r.error,1)}).catch(fail)}
+function mailFinalize(){
+  var b=$('mFin');b.disabled=true;
+  run('mailFinalizeDraft',MAIL.d.draftId,MAIL.d.hash,$('mOk').checked).then(function(r){
+    if(r.success){MAIL.d.state='下書き作成済';toast('確定しました。Gmailで開いて送信してください');drawConfirm()}else{toast(r.error,1);b.disabled=false}
+  }).catch(function(e){fail(e);b.disabled=false});
+}
+load();
+</script>
+</body>
+</html>
