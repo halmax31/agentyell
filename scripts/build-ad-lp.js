@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // 広告専用LP生成: 1悩み1ページ / メニューなし / 出口はLINE・メールのみ / noindex
-// 型: 野村=2分岐と一覧逃がし、三井=選択肢比較表、夢の空家相談=悩み自己判定、
-//     GEEZ=チェックリスト+比較表+期限表、すまいValue=FV即行動(煽り・反復は借りない)
+// デザイン型 (2026-12-13刷新):
+//   建築家事務所HP = 全面写真・明朝の大見出し(ジャンプ率)・縦書きアクセント・
+//     番号セクション・細い罫・大きな余白・英字スモールキャップス
+//   大手LP(キリン等) = FVで数字を大きく・1画面1メッセージ・スクロールで物語・
+//     高齢層向けに文字とボタンは大きく・動きは控えめなフェードのみ
 // データ: scripts/ad-lp-data.json を編集して node scripts/build-ad-lp.js
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
@@ -10,70 +13,201 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 const LINE = 'https://lin.ee/lTGIkc2', MAIL = 'mailto:hello@agentyell.jp';
 
 function page(d) {
-  const checks = d.checklist.map(c => `<label class="chk"><input type="checkbox"><span>${esc(c)}</span></label>`).join('');
-  const timeline = d.timeline.map(t => `<div class="tl"><b>${esc(t.when)}</b><p>${esc(t.what)}</p></div>`).join('');
-  const compare = d.compare.map(c => `<div class="cmp"><h3>${esc(c.name)}</h3><ul>${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
-  const faq = d.faq.map(f => `<details open><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
+  const checks = d.checklist.map((c, i) =>
+    `<label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">${esc(c)}</span><span class="chk-n">0${i + 1}</span></label>`).join('');
+  const timeline = d.timeline.map((t, i) =>
+    `<div class="tl"><div class="tl-when">${esc(t.when)}</div><div class="tl-body"><span class="tl-step">期限 0${i + 1}</span><p>${esc(t.what)}</p></div></div>`).join('');
+  const compare = d.compare.map((c, i) =>
+    `<div class="cmp cmp-${i}"><span class="cmp-en">${i === 0 ? 'BROKERAGE' : 'DIRECT BUY'}</span><h3>${esc(c.name)}</h3><ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
+  const faq = d.faq.map(f =>
+    `<details open><summary>${esc(f.q)}<span class="plus" aria-hidden="true">+</span></summary><p>${esc(f.a)}</p></details>`).join('');
   const cta = pos => `<div class="cta">
-    <a class="btn line" data-cta="line-${pos}" href="${LINE}">LINEで相談する</a>
-    <a class="btn mail" data-cta="mail-${pos}" href="${MAIL}?subject=${encodeURIComponent(d.mailSubject)}">メールで相談する</a>
+    <a class="btn line" data-cta="line-${pos}" href="${LINE}"><span>LINEで相談する</span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn mail" data-cta="mail-${pos}" href="${MAIL}?subject=${encodeURIComponent(d.mailSubject)}"><span>メールで相談する</span><span class="arr" aria-hidden="true">→</span></a>
     <p class="note">相談だけでもOKです。しつこい営業はしません。</p></div>`;
+  const sec = (num, en, title, body) => `<section class="sec reveal">
+    <div class="sec-head"><span class="sec-num">${num}</span><div><span class="eyebrow">${en}</span><h2>${title}</h2></div></div>${body}</section>`;
   return `<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>${esc(d.title)}｜合同会社エージェントエール</title>
 <link rel="icon" href="/favicon.ico?v=20261212">
+<link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
 <script>try{var q=new URLSearchParams(location.search);if(q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(localStorage.getItem('ae_internal')==='1')window['ga-disable-G-1JHXRYR3V4']=true;}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1JHXRYR3V4');
 (function(){var q=new URLSearchParams(location.search);gtag('event','lp_variant',{lp_slug:'${d.slug}',creative:q.get('creative')||'',utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||''});})();</script>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1350679777120300');fbq('track','PageView');</script>
 <style>
-:root{--navy:#1C3B8C;--pink:#E84080;--cream:#FFFBF5;--pinkbg:#FFF1F6}
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Noto Sans JP',sans-serif;background:var(--cream);color:#1a1a2e;line-height:1.7;font-size:17px}
-.wrap{max-width:640px;margin:0 auto;padding:0 20px 110px}
-.hero{background:linear-gradient(160deg,#FFF6E8,#FFE3EE);padding:36px 20px 28px;text-align:center}
-.hero img{width:110px}.hero h1{font-size:30px;line-height:1.4;color:var(--navy);margin:12px 0}
-.hero .sub{font-size:18px}.badge{display:inline-block;background:var(--pink);color:#fff;font-weight:bold;padding:4px 14px;border-radius:999px}
-section{margin:36px 0}h2{font-size:23px;color:var(--navy);border-left:6px solid var(--pink);padding-left:10px;margin-bottom:16px}
-.chk{display:flex;gap:10px;background:#fff;border:2px solid #F3D9E4;border-radius:14px;padding:14px;margin:10px 0;font-size:18px;cursor:pointer}
-.chk input{width:24px;height:24px;accent-color:var(--pink)}
-.tl{background:#fff;border-radius:14px;padding:16px;margin:10px 0;border-top:6px solid var(--navy)}.tl b{font-size:22px;color:var(--pink)}
-.cmp{background:#fff;border-radius:14px;padding:18px;margin:12px 0}.cmp h3{color:var(--navy)}.cmp li{margin-left:20px}
-.trust{display:flex;gap:16px;background:var(--pinkbg);border-radius:16px;padding:18px;align-items:center}
-.trust img{width:92px;height:92px;object-fit:cover;border-radius:50%}
-details{background:#fff;border-radius:12px;padding:14px 16px;margin:10px 0}summary{font-weight:bold;cursor:pointer}
-.cta{text-align:center;margin:28px 0}.btn{display:block;max-width:420px;margin:12px auto;padding:18px;border-radius:999px;font-size:20px;font-weight:bold;text-decoration:none;color:#fff}
-.btn.line{background:#06C755}.btn.mail{background:var(--navy)}.note{font-size:14px;color:#5a5a6a}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
-.bar a{flex:1;text-align:center;padding:14px;border-radius:999px;color:#fff;font-weight:bold;text-decoration:none;font-size:17px}
-.bar .l{background:#06C755}.bar .m{background:var(--navy)}
-footer{font-size:13px;color:#5a5a6a;text-align:center;padding:20px}
-@media(max-width:430px){.hero h1{font-size:26px}body{font-size:16px}}
+:root{--ink:#14204a;--navy:#1C3B8C;--pink:#E84080;--paper:#FBF7F0;--line:#E4DCCB;--mut:#5c5a52}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:#1b1b22;line-height:1.85;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.serif{font-family:'Noto Serif JP',serif}
+.eyebrow{display:block;font-size:11px;letter-spacing:.42em;font-weight:700;color:var(--pink);text-transform:uppercase}
+/* ---------- hero : 全面写真 + 明朝大見出し + 縦書き ---------- */
+.hero{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:#0d1531}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:saturate(.92)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,44,.42) 0%,rgba(10,16,44,.06) 34%,rgba(10,16,44,.38) 62%,rgba(10,16,44,.94) 100%)}
+.hero-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:20px 22px 0}
+.brand{font-family:'DM Serif Display','Noto Serif JP',serif;font-size:19px;letter-spacing:.14em}
+.brand small{display:block;font-family:'Noto Sans JP',sans-serif;font-size:10px;letter-spacing:.34em;opacity:.85;margin-top:2px}
+.hero-badge{font-size:12px;font-weight:700;letter-spacing:.18em;border:1px solid rgba(255,255,255,.75);padding:7px 12px;border-radius:999px;background:rgba(10,16,44,.28);backdrop-filter:blur(4px);white-space:nowrap}
+.hero-v{position:absolute;z-index:2;right:16px;top:108px;writing-mode:vertical-rl;font-family:'Noto Serif JP',serif;font-size:14px;letter-spacing:.5em;color:rgba(255,255,255,.92)}
+.hero-v::after{content:"";display:block;width:1px;height:64px;background:linear-gradient(rgba(255,255,255,.9),transparent);margin:14px auto 0}
+.hero-in{position:relative;z-index:2;padding:0 24px 34px;max-width:760px}
+.hero .eyebrow{color:#FFB9D2;margin-bottom:14px}
+.hero h1{font-family:'Noto Serif JP',serif;font-weight:700;font-size:clamp(34px,9.2vw,58px);line-height:1.42;letter-spacing:.02em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero .sub{margin-top:18px;font-size:17px;line-height:1.9;max-width:30em}
+.hero-rule{width:56px;height:3px;background:var(--pink);margin:26px 0 0}
+/* ---------- 数字ストリップ (大手LP型) ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-bottom:1px solid var(--line)}
+.stat{padding:22px 8px 18px;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-family:'Noto Serif JP',serif;font-size:clamp(26px,7vw,38px);line-height:1.1;color:var(--ink)}
+.stat b i{font-style:normal;font-size:.52em;color:var(--pink);margin-left:2px}
+.stat span{display:block;margin-top:6px;font-size:12px;letter-spacing:.14em;color:var(--mut);font-weight:700}
+/* ---------- layout / sections ---------- */
+.wrap{max-width:720px;margin:0 auto;padding:8px 22px 130px}
+.sec{margin:76px 0 0}
+.sec-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:30px}
+.sec-num{font-family:'DM Serif Display','Noto Serif JP',serif;font-size:44px;line-height:1;color:transparent;-webkit-text-stroke:1.4px var(--pink)}
+.sec-head h2{font-family:'Noto Serif JP',serif;font-size:clamp(25px,6.4vw,34px);line-height:1.45;color:var(--ink);margin-top:6px}
+.sec-head{border-bottom:1px solid var(--line);padding-bottom:20px}
+/* ---------- checklist : 編集型リスト ---------- */
+.chk{display:flex;align-items:center;gap:16px;padding:20px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:18px;font-weight:500}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk .box{flex:0 0 30px;width:30px;height:30px;border:2px solid var(--ink);border-radius:3px;display:grid;place-items:center;transition:background .18s,border-color .18s}
+.chk .box::after{content:"";width:15px;height:9px;border-left:3.5px solid #fff;border-bottom:3.5px solid #fff;transform:rotate(-48deg) translate(1px,-1px);opacity:0;transition:opacity .15s}
+.chk input:checked~.box{background:var(--pink);border-color:var(--pink)}
+.chk input:checked~.box::after{opacity:1}
+.chk input:focus-visible~.box{outline:3px solid rgba(232,64,128,.45);outline-offset:2px}
+.chk-t{flex:1}
+.chk-n{font-family:'DM Serif Display',serif;font-size:15px;color:#B9AF97;letter-spacing:.1em}
+.hintbox{margin-top:26px;background:var(--ink);color:#fff;padding:24px 22px;display:flex;gap:18px;align-items:center}
+.hint-num{font-family:'DM Serif Display','Noto Serif JP',serif;font-size:52px;line-height:1;color:#FFB9D2;min-width:56px;text-align:center}
+.hintbox p{font-size:16px;line-height:1.8}
+/* ---------- timeline ---------- */
+.tl{display:grid;grid-template-columns:118px 1fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
+.tl-when{font-family:'Noto Serif JP',serif;font-weight:700;font-size:clamp(30px,8vw,42px);line-height:1.15;color:var(--pink)}
+.tl-step{font-size:11px;font-weight:700;letter-spacing:.34em;color:var(--mut)}
+.tl-body p{margin-top:8px}
+/* ---------- compare ---------- */
+.cmp{padding:32px 26px;margin:18px 0}
+.cmp-0{background:var(--ink);color:#fff}
+.cmp-1{background:#FBEAF1;color:#2a1220;border:1px solid #F3CFDE}
+.cmp-en{font-size:11px;letter-spacing:.42em;font-weight:700;opacity:.75}
+.cmp h3{font-family:'Noto Serif JP',serif;font-size:27px;margin:10px 0 16px}
+.cmp ul{list-style:none}
+.cmp li{padding:11px 0 11px 30px;position:relative;border-top:1px solid rgba(127,127,150,.28)}
+.cmp li::before{content:"";position:absolute;left:2px;top:21px;width:13px;height:7px;border-left:3px solid var(--pink);border-bottom:3px solid var(--pink);transform:rotate(-48deg)}
+/* ---------- trust ---------- */
+.trust{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:stretch}
+.trust-ph{position:relative;min-height:230px}
+.trust-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.trust-ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(20,32,74,.12)}
+.trust blockquote{font-family:'Noto Serif JP',serif;font-size:clamp(20px,5.4vw,26px);line-height:1.75;color:var(--ink)}
+.trust .who{margin-top:16px;font-size:14px;color:var(--mut);line-height:1.8}
+.trust .who b{color:#1b1b22;font-size:16px}
+/* ---------- faq ---------- */
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 2px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+.plus{font-family:'DM Serif Display',serif;font-size:26px;color:var(--pink);transition:transform .25s}
+details[open ] .plus{transform:rotate(45deg)}
+details p{padding:0 2px 24px;color:#33323a}
+/* ---------- cta ---------- */
+.cta{margin:34px 0 0}
+.btn{display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:14px auto 0;padding:20px 26px;font-size:19px;font-weight:700;text-decoration:none;color:#fff;border-radius:4px;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(1px)}
+.btn .arr{font-family:'DM Serif Display',serif;font-size:22px}
+.btn.line{background:#06C755;box-shadow:0 12px 26px rgba(6,199,85,.28)}
+.btn.mail{background:var(--ink);box-shadow:0 12px 26px rgba(20,32,74,.25)}
+.note{text-align:center;font-size:14px;color:var(--mut);margin-top:16px}
+/* ---------- final ---------- */
+.final{position:relative;margin-top:92px;background:var(--ink);color:#fff;padding:74px 24px 64px;text-align:center;overflow:hidden}
+.final .eyebrow{color:#FFB9D2}
+.final h2{font-family:'Noto Serif JP',serif;font-size:clamp(27px,7vw,40px);line-height:1.6;margin:16px auto 8px;max-width:16em}
+.final p{opacity:.88;max-width:30em;margin:0 auto}
+.final .eeru{width:104px;margin:30px auto 4px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
+.final .btn.mail{background:#fff;color:var(--ink);box-shadow:none}
+.final .note{color:rgba(255,255,255,.75)}
+footer{font-size:13px;color:var(--mut);text-align:center;padding:30px 20px 118px;line-height:2}
+footer .brand{color:var(--ink);font-size:17px}
+/* ---------- sticky bar ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(251,247,240,.88);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bar a{flex:1;text-align:center;padding:16px 6px;border-radius:4px;color:#fff;font-weight:700;text-decoration:none;font-size:17px}
+.bar .l{background:#06C755}.bar .m{background:var(--ink)}
+/* ---------- motion ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:430px){
+  body{font-size:16px}
+  .hero{min-height:88svh}.hero-in{padding:0 20px 30px}.hero-v{top:96px;right:12px;font-size:12px}
+  .wrap{padding:4px 20px 120px}.sec{margin-top:64px}
+  .tl{grid-template-columns:96px 1fr;gap:14px}
+  .trust{grid-template-columns:118px 1fr;gap:18px}.trust-ph{min-height:200px}
+  .chk{font-size:17px;padding:18px 2px}
+  .hero-badge{font-size:11px;padding:6px 9px;letter-spacing:.08em}
+  .brand{font-size:16px}
+}
 </style></head><body>
-<header class="hero"><span class="badge">${esc(d.badge)}</span><br>
-<img src="/assets/img/ailekun.webp" alt="エールくん">
-<h1>${esc(d.headline)}</h1><p class="sub">${esc(d.sub)}</p></header>
+<header class="hero">
+  <img class="hero-bg" src="/assets/img/akiya-old-wooden-house-1080.webp" alt="" fetchpriority="high">
+  <div class="hero-top">
+    <div class="brand">AGEnt-YeLL<small>AGENT YELL LLC</small></div>
+    <span class="hero-badge">${esc(d.badge)}</span>
+  </div>
+  <p class="hero-v" aria-hidden="true">売る前に、まず整理を。</p>
+  <div class="hero-in">
+    <span class="eyebrow">Inherited House</span>
+    <h1>${esc(d.headline)}</h1>
+    <p class="sub">${esc(d.sub)}</p>
+    <div class="hero-rule" aria-hidden="true"></div>
+  </div>
+</header>
+<div class="stats" aria-label="実績">
+  <div class="stat"><b>17<i>件</i></b><span>成約実績</span></div>
+  <div class="stat"><b>1<i>人</i></b><span>代表が一貫担当</span></div>
+  <div class="stat"><b>0<i>円</i></b><span>相談・査定</span></div>
+</div>
 <div class="wrap">
 ${cta('fv')}
-<section><h2>当てはまりますか？</h2>${checks}<p class="note" id="hint">1つでも当てはまれば、相談する価値があります。</p></section>
-<section><h2>${esc(d.timelineTitle)}</h2>${timeline}</section>
-<section><h2>売り方を比べると</h2>${compare}</section>
-<section><div class="trust"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治">
-<div><b>代表の瀧幸治が一貫担当</b><p>兵庫県知事免許（1）第300618号／成約実績17件。知識はAI、成約数は大手、経験は老舗に敵いません。分からないことは、一緒に考えます。</p></div></div></section>
-<section><h2>よくある質問</h2>${faq}</section>
-${cta('end')}
+${sec('01', 'Check', '当てはまりますか？', `${checks}
+  <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。</p></div>`)}
+${sec('02', 'Deadline', esc(d.timelineTitle), timeline)}
+${sec('03', 'Two Ways', '売り方を比べると', compare)}
+${sec('04', 'About Us', '相談相手について', `<div class="trust">
+  <div class="trust-ph"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" loading="lazy"></div>
+  <div><blockquote>「分からないことは、<br>一緒に考えていきましょう」</blockquote>
+  <p class="who"><b>代表　瀧幸治</b>（宅地建物取引士）<br>兵庫県知事免許（1）第300618号<br>知識はAI、成約数は大手、経験は老舗に敵いません。だからこそ、1件ずつ丁寧に向き合います。</p></div></div>`)}
+${sec('05', 'Questions', 'よくある質問', faq)}
 </div>
-<footer>合同会社エージェントエール｜兵庫県川西市火打1-20-10-1105｜月〜土 10:00–19:00</footer>
+<section class="final reveal">
+  <span class="eyebrow">Contact</span>
+  <h2>売る・売らないは、<br>話を聞いてからでいい。</h2>
+  <p>まずは期限と選択肢の整理から。相談だけでも歓迎です。</p>
+  <img class="eeru" src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
+  ${cta('end')}
+</section>
+<footer><span class="brand">AGEnt-YeLL</span><br>合同会社エージェントエール｜兵庫県川西市火打1-20-10-1105<br>営業時間 月〜土 10:00–19:00（日曜・祝日休み）</footer>
 <nav class="bar"><a class="l" data-cta="line-bar" href="${LINE}">LINEで相談</a><a class="m" data-cta="mail-bar" href="${MAIL}?subject=${encodeURIComponent(d.mailSubject)}">メールで相談</a></nav>
 <script>
 document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){
   gtag('event','cta_click',{lp_slug:'${d.slug}',cta:a.dataset.cta});
   if(window.fbq)fbq('track','Contact',{lp_slug:'${d.slug}',cta:a.dataset.cta});});});
-var boxes=document.querySelectorAll('.chk input'),hint=document.getElementById('hint');
+var boxes=document.querySelectorAll('.chk input'),hint=document.getElementById('hint'),hnum=document.getElementById('hint-num');
 boxes.forEach(function(b){b.addEventListener('change',function(){var n=[].filter.call(boxes,function(x){return x.checked}).length;
-  hint.textContent=n? n+'つ当てはまりました。LINEで「${esc(d.keyword)}」と送ると、チェックリストが届きます。':'1つでも当てはまれば、相談する価値があります。';
+  hnum.textContent=n;
+  hint.textContent=n? n+'つ当てはまりました。LINEで「${esc(d.keyword)}」と送ると、チェックリストが届きます。':'1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。';
   gtag('event','lp_check',{lp_slug:'${d.slug}',count:n});});});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});}
 </script></body></html>`;
 }
 for (const d of data) {
