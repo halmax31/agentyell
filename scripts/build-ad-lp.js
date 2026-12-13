@@ -22,11 +22,7 @@ function page(d) {
     `<div class="cmp cmp-${i}"><span class="cmp-en">${esc(c.en||(i===0?'BROKERAGE':'DIRECT BUY'))}</span><h3>${esc(c.name)}</h3><ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
   const faq = d.faq.map(f =>
     `<details open><summary>${esc(f.q)}<span class="plus" aria-hidden="true">+</span></summary><p>${esc(f.a)}</p></details>`).join('');
-  const cta = pos => `<div class="cta">
-    <a class="btn line" data-cta="line-${pos}" href="${LINE}"><span>LINEで相談する</span><span class="arr" aria-hidden="true">→</span></a>
-    <a class="btn mail" data-cta="mail-${pos}" href="${MAIL}?subject=${encodeURIComponent(d.mailSubject)}"><span>メールで相談する</span><span class="arr" aria-hidden="true">→</span></a>
-    <p class="note">相談だけでもOKです。しつこい営業はしません。</p></div>`;
-  const sec = (num, en, title, body) => `<section class="sec reveal">
+  const sec = (num, en, title, body) => `<section class="sec reveal" ${num==='01'?'id="check"':''}>
     <div class="sec-head"><span class="sec-num">${num}</span><div><span class="eyebrow">${en}</span><h2>${title}</h2></div></div>${body}</section>`;
   return `<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -71,7 +67,7 @@ img{max-width:100%;display:block}
 .stat b i{font-style:normal;font-size:.52em;color:var(--pink);margin-left:2px}
 .stat span{display:block;margin-top:6px;font-size:12px;letter-spacing:.14em;color:var(--mut);font-weight:700}
 /* ---------- layout / sections ---------- */
-.wrap{max-width:720px;margin:0 auto;padding:8px 22px 130px}
+.wrap{max-width:720px;margin:0 auto;padding:8px 22px 20px}
 .sec{margin:76px 0 0}
 .sec-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:30px}
 .sec-num{font-family:'DM Serif Display','Noto Serif JP',serif;font-size:44px;line-height:1;color:transparent;-webkit-text-stroke:1.4px var(--pink)}
@@ -126,6 +122,7 @@ img{max-width:100%;display:block}
 .trust blockquote{font-family:'Noto Serif JP',serif;font-size:clamp(20px,5.4vw,26px);line-height:1.75;color:var(--ink)}
 .trust .who{margin-top:16px;font-size:14px;color:var(--mut);line-height:1.8}
 .trust .who b{color:#1b1b22;font-size:16px}
+.reassure video{width:100%;aspect-ratio:16/9;background:#14204a}.reassure-points{display:grid;gap:12px;margin-top:18px}.reassure-points p{background:#fff;border:1px solid var(--line);padding:18px}.reassure-points b,.reassure-points span{display:block}.reassure-points span{color:var(--mut);font-size:15px}
 /* ---------- faq ---------- */
 details{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;padding:22px 2px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px;align-items:center}
@@ -149,7 +146,7 @@ details p{padding:0 2px 24px;color:#33323a}
 .final .eeru{width:104px;margin:30px auto 4px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
 .final .btn.mail{background:#fff;color:var(--ink);box-shadow:none}
 .final .note{color:rgba(255,255,255,.75)}
-footer{font-size:13px;color:var(--mut);text-align:center;padding:30px 20px 118px;line-height:2}
+footer{font-size:13px;color:var(--mut);text-align:center;padding:30px 20px 48px;line-height:2}
 footer .brand{color:var(--ink);font-size:17px}
 /* ---------- sticky bar ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(251,247,240,.88);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
@@ -162,7 +159,7 @@ footer .brand{color:var(--ink);font-size:17px}
 @media(max-width:430px){
   body{font-size:16px}
   .hero{min-height:88svh}.hero-in{padding:0 20px 30px}.hero-v{top:96px;right:12px;font-size:12px}
-  .wrap{padding:4px 20px 120px}.sec{margin-top:64px}
+  .wrap{padding:4px 20px 10px}.sec{margin-top:64px}
   .tl{grid-template-columns:96px 1fr;gap:14px}
   .trust{grid-template-columns:118px 1fr;gap:18px}.trust-ph{min-height:200px}
   .chk{font-size:17px;padding:18px 2px}
@@ -190,14 +187,13 @@ footer .brand{color:var(--ink);font-size:17px}
   <div class="stat"><b>0<i>円</i></b><span>相談・査定</span></div>
 </div>
 <div class="wrap">
-${cta('fv')}
 ${sec('01', 'Check', '当てはまりますか？', `${checks}
   <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。</p></div>
   <div class="exitbox" id="exitbox" aria-live="polite">
     <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
     <p class="exit-bubble" id="exitmsg">当てはまったね。チェックリストはLINEがおすすめだよ。</p></div>
 ${d.taxDate?`<div class="taxdate"><p>税金の期限や、取得した時期が分かれば教えてね（任意）<small>分かれば期限に合わせて案内するよ。分からなければ空欄のままでOK。</small></p><div class="row"><select id="taxkind" aria-label="日付の種類"><option value="deadline">いつまで（期限）</option><option value="acquired">いつ取ったか（取得時期）</option></select><input type="date" id="taxdate" aria-label="税金の期限または取得時期"></div></div>`:''}
-        <a class="btn line" data-cta="line-check" href="${LINE}"><span>LINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn line" data-cta="line-check" href="${LINE}"><span>確認してLINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
     <p class="exit-or">LINEが開けない人はメールでどうぞ</p>
     <form id="mailform">
       <input type="email" id="mailaddr" required placeholder="メールアドレス（you@example.jp）" aria-label="メールアドレス">
@@ -209,21 +205,21 @@ ${d.taxDate?`<div class="taxdate"><p>税金の期限や、取得した時期が�
   </div>`)}
 ${sec('02', 'Deadline', esc(d.timelineTitle), timeline)}
 ${sec('03', 'Two Ways', '売り方を比べると', compare)}
-${sec('04', 'About Us', '相談相手について', `<div class="trust">
+${sec('04', 'Reassurance', 'まだ迷っていても大丈夫です', `<div class="reassure"><video controls preload="none" poster="/assets/video/about-top60-poster.jpg" playsinline src="/assets/video/about-top60.mp4" aria-label="代表紹介動画（約60秒）"></video><div class="reassure-points"><p><b>売る・売らないは後でいい</b><span>まずは期限と選択肢を整理します。</span></p><p><b>相談だけでも歓迎</b><span>話を聞いてから決めてください。</span></p><p><b>しつこい営業はしません</b><span>代表が1件ずつ向き合います。</span></p></div></div>`)}
+${sec('05', 'About Us', '相談相手について', `<div class="trust">
   <div class="trust-ph"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" loading="lazy"></div>
   <div><blockquote>「分からないことは、<br>一緒に考えていきましょう」</blockquote>
   <p class="who"><b>代表　瀧幸治</b>（宅地建物取引士）<br>兵庫県知事免許（1）第300618号<br>知識はAI、成約数は大手、経験は老舗に敵いません。だからこそ、1件ずつ丁寧に向き合います。</p></div></div>`)}
-${sec('05', 'Questions', 'よくある質問', faq)}
+${sec('06', 'Questions', 'よくある質問', faq)}
 </div>
 <section class="final reveal">
   <span class="eyebrow">Contact</span>
-  <h2>売る・売らないは、<br>話を聞いてからでいい。</h2>
-  <p>まずは期限と選択肢の整理から。相談だけでも歓迎です。</p>
+  <h2>少し安心できましたか？</h2>
+  <p>よければ、相談だけでもどうぞ。売る・売らないは、話を聞いてからで大丈夫です。</p>
   <img class="eeru" src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
-  ${cta('end')}
+  <a class="btn line" href="#check">当てはまるものを確認する<span class="arr">→</span></a>
 </section>
 <footer><span class="brand">AGEnt-YeLL</span><br>合同会社エージェントエール｜兵庫県川西市火打1-20-10-1105<br>営業時間 月〜土 10:00–19:00（日曜・祝日休み）</footer>
-<nav class="bar"><a class="l" data-cta="line-bar" href="${LINE}">LINEで相談</a><a class="m" data-cta="mail-bar" href="${MAIL}?subject=${encodeURIComponent(d.mailSubject)}">メールで相談</a></nav>
 <script>
 document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){
   gtag('event','cta_click',{lp_slug:'${d.slug}',cta:a.dataset.cta});

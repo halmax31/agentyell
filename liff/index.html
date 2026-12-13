@@ -37,7 +37,7 @@ var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/m
       }).catch(function () { goProgress(token); });
     }
     if (!liff.isLoggedIn()) { liff.login(); return null; }
-    return liff.getProfile();
+    return liff.getFriendship().then(function(f){ if(!f.friendFlag){ showBlocked(); return null; } return liff.getProfile(); }).catch(function(){ return liff.getProfile(); });
   }).then(function (profile) {
     if (!profile) return;
     var q = params();
@@ -48,6 +48,8 @@ var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/m
         tax_kind: q.get('tax_kind') || '', tax_date: q.get('tax_date') || '' }) });
   }).then(function (r) { return r && r.json(); }).then(function (j) {
     if (j && j.ok) { msg.textContent = '送ったよ！LINEのトークを見てね'; }
+    else if (j && j.error==='rate') { msg.textContent='さっき送ったばかりだよ。5分ほど待って、もう一度開いてね。'; }
+    else if (j && (j.error==='not_friend_or_blocked' || j.status===400 || j.status===403)) { showBlocked(); }
     else { showMail(); }
   }).catch(function () {
     var st = params().get('liff.state') || '';
@@ -55,6 +57,10 @@ var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/m
     if (m) { goProgress(decodeURIComponent(m[1])); return; }
     showMail();
   });
+  function showBlocked() {
+    msg.textContent = '公式LINEが未追加か、ブロック中のため送れなかったよ。LINEでブロックを解除して友だち追加してから、もう一度開いてね。メールでも受け取れるよ。';
+    document.getElementById('mailbox').hidden = false;
+  }
   function showMail() {
     msg.textContent = 'LINEで送れなかったよ。メールで受け取ってね。';
     document.getElementById('mailbox').hidden = false;
