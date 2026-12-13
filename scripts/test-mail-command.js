@@ -297,7 +297,7 @@ const tStall=ctx.mailCmdIssue_('stall@example.jp','sozoku-jikka',1,['実家が�
 const stallRow=sheets['メールコマンド'].rows.find(r=>r[0]===tStall);
 stallRow[17]=new Date(Date.now()-15*86400000); stallRow[6]='資料送信済'; stallRow[11]='';
 ctx.mailCmdRefreshList_();
-assert.ok(sheets['進捗止まり一覧'].rows.some(r=>r[0]===tStall&&r[17]==='停滞14日以上'),'進捗止まり一覧');
+assert.ok(sheets['進捗止まり一覧'].rows.some(r=>r[0]===tStall&&r[17]==='停滞7日以上'),'進捗止まり一覧');
 assert.ok(sheets['顧客管理一覧'].rows[0].includes('停滞判定')&&sheets['顧客管理一覧'].rows[0].includes('査定結果'),'一覧に停滞・実験列');
 assert.ok(sheets['顧客管理一覧'].rows.some(r=>r[0]===tExp&&/1,200万円/.test(String(r[20]))),'スプシに査定進捗');
 
@@ -307,4 +307,67 @@ const main = sheets['メールコマンド'].rows;
 assert.strictEqual(main[1][6], '案内停止'); assert.strictEqual(main[1][9], '042');
 assert.ok(sheets['メールコマンドログ'].rows.length >= 7);
 assert.ok(sent.some(m => m.to === 'hello@agentyell.jp' && /LPメール相談/.test(m.s)));
+
+// --- LP3増産・税金期限2パターン・ビーコン・案件別止まり（2026-12-13）---
+for (const slug of ['akiya-hochi','urenai-ie','zeikin-fuan']) {
+  assert.ok(ctx.LP_CHECKLISTS_[slug], slug+' checklist');
+  const items = Object.keys(ctx.LP_CHECKLISTS_[slug].itemAdvice);
+  assert.strictEqual(items.length, 5, slug+' 5項目');
+  const m = ctx.lpBuildMail_(slug, 2, items.slice(0,2), null, 'AYTEST000001');
+  assert.ok(m.html.includes('action=mail_open') && m.html.includes('&b='), slug+' beacon id');
+  assert.ok(m.html.includes('width="1" height="1"'), slug+' beacon 1x1');
+  assert.ok((m.html.match(/href=/g)||[]).length <= 8, slug+' リンク過剰なし');
+}
+// 税金: 期限あり / 取得時期あり / 未入力
+const taxItems=['いつまでに売るか期限が気になる'];
+const mTaxD=ctx.lpBuildMail_('zeikin-fuan',1,taxItems,null,'AYTEST000002',null,{kind:'deadline',date:'2027-03-15'});
+assert.ok(mTaxD.text.includes('期限は 2027-03-15') && mTaxD.html.includes('2027-03-15'),'税金期限あり');
+const mTaxA=ctx.lpBuildMail_('zeikin-fuan',1,taxItems,null,'AYTEST000003',null,{kind:'acquired',date:'2020-04-01'});
+assert.ok(mTaxA.text.includes('取得した時期は 2020-04-01'),'税金取得時期あり');
+const mTaxN=ctx.lpBuildMail_('zeikin-fuan',1,taxItems,null,'AYTEST000004');
+assert.ok(mTaxN.text.includes('分からなくても大丈夫'),'税金未入力');
+assert.strictEqual(ctx.lpTaxInfo_({tax_kind:'deadline',tax_date:'bad'}),null,'税金日付検証');
+// 案件別止まり基準
+assert.strictEqual(ctx.mailCmdStallThreshold_('sozoku-jikka',[]),7);
+assert.strictEqual(ctx.mailCmdStallThreshold_('akiya-hochi',[]),14);
+assert.strictEqual(ctx.mailCmdStallThreshold_('urenai-ie',[]),10);
+assert.strictEqual(ctx.mailCmdStallThreshold_('zeikin-fuan',[]),14,'税金未入力14日');
+const soon=new Date(Date.now()+5*86400000).toISOString().slice(0,10);
+assert.strictEqual(ctx.mailCmdStallThreshold_('zeikin-fuan',{29:'deadline',30:soon}),3,'税金期限近い3日');
+// 税金トークン発行で期限保存＋次回追いかけが短くなる
+const tTax=ctx.mailCmdIssue_('tax@example.jp','zeikin-fuan',1,taxItems,'',{kind:'deadline',date:soon});
+const taxRow=sheets['メールコマンド'].rows.find(r=>r[0]===tTax);
+assert.strictEqual(taxRow[29],'deadline'); assert.strictEqual(taxRow[30],soon);
+assert.ok(new Date(taxRow[18]).getTime()-Date.now() < 4*86400000,'税金期限で追いかけ前倒し');
+const pgTax=ctx.mailCmdProgressGet_({token:tTax});
+assert.strictEqual(pgTax.slug,'zeikin-fuan'); assert.strictEqual(pgTax.taxDate,soon);
+// 進捗ページから後から期限入力
+const tTax2=ctx.mailCmdIssue_('tax2@example.jp','zeikin-fuan',1,taxItems);
+ctx.mailCmdProgressUpdate_({token:tTax2,done:[],tax_kind:'acquired',tax_date:'2019-05-01'});
+const tax2Row=sheets['メールコマンド'].rows.find(r=>r[0]===tTax2);
+assert.strictEqual(tax2Row[29],'acquired'); assert.strictEqual(tax2Row[30],'2019-05-01');
+// 再開封は無限に記録（24h超ごとに増え続ける）＋同一ビーコン短時間は二重カウントしない
+const tRe=ctx.mailCmdIssue_('reopen@example.jp','akiya-hochi',1,['空き家のまま誰も住んでいない']);
+ctx.mailCmdOpen_(tRe,'beacon1'); ctx.mailCmdOpen_(tRe,'beacon1');
+const reRow=sheets['メールコマンド'].rows.find(r=>r[0]===tRe);
+assert.strictEqual(reRow[14],1,'同一ビーコン短時間は1回');
+for(let i=0;i<5;i++){ reRow[15]=new Date(Date.now()-25*3600000); ctx.mailCmdOpen_(tRe,'beacon'+(i+2)); }
+assert.strictEqual(reRow[14],6,'開封は上限なし'); assert.strictEqual(reRow[16],5,'再開封は上限なし');
+assert.ok(sent.filter(m=>/\[再開封\]/.test(m.s)).length>=5,'再開封通知も上限なし');
+// 進捗止まりhello通知（案件別・同じ活動では再通知しない）
+const tStallN=ctx.mailCmdIssue_('stalln@example.jp','akiya-hochi',1,['空き家のまま誰も住んでいない']);
+const snRow=sheets['メールコマンド'].rows.find(r=>r[0]===tStallN);
+snRow[17]=new Date(Date.now()-15*86400000); snRow[18]=new Date(Date.now()+86400000);
+const beforeStall=sent.filter(m=>/進捗止まり/.test(m.s)&&m.s.includes('stalln@example.jp')).length;
+ctx.mailCmdFollowDaily(); ctx.mailCmdFollowDaily();
+assert.strictEqual(sent.filter(m=>/進捗止まり/.test(m.s)&&m.s.includes('stalln@example.jp')).length,beforeStall+1,'止まり通知は1回だけ');
+// LP生成物
+for (const slug of ['akiya-hochi','urenai-ie','zeikin-fuan']) {
+  const html=fs.readFileSync(__dirname+'/../lp-ad/'+slug+'/index.html','utf8');
+  assert.ok(html.includes('noindex') && html.includes('LINEで受け取る'),slug+' LP生成');
+}
+const zeikinHtml=fs.readFileSync(__dirname+'/../lp-ad/zeikin-fuan/index.html','utf8');
+assert.ok(zeikinHtml.includes('id="taxdate"') && zeikinHtml.includes('任意'),'税金LP任意入力');
+assert.ok(!fs.readFileSync(__dirname+'/../lp-ad/akiya-hochi/index.html','utf8').includes('id="taxdate"'),'税金以外に日付欄なし');
+
 console.log('test-mail-command: ALL PASS (' + sent.length + ' mails, log ' + sheets['メールコマンドログ'].rows.length + ' rows)');

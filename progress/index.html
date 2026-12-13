@@ -25,6 +25,10 @@ h2{font-size:17px;color:#1C3B8C;border-left:5px solid #E84080;padding-left:12px;
 <p class="lead">やる順に並んでいるよ。できてる項目にチェックを入れて、まとめて送ってね。チェックしただけではまだ送られないよ。すでにできた項目はグレーで斜線が入っているよ。</p>
 <div class="bar"><i id="fill"></i></div><p class="small" id="count"></p>
 <div class="card" id="list"><p>読み込んでいるよ…</p></div>
+<div id="taxbox" hidden><label style="border:none;padding-bottom:0">税金の期限・取得した時期（任意）</label>
+<p class="small">分かれば期限に合わせて案内するよ。分からなければ空欄でOK。</p>
+<select class="mail" id="taxkind"><option value="deadline">いつまで（期限）</option><option value="acquired">いつ取ったか（取得時期）</option></select>
+<input class="mail" id="taxdate" type="date"></div>
 <div id="mailbox" hidden><label style="border:none;padding-bottom:0">進捗メールを受け取るアドレス（任意）</label>
 <input class="mail" id="email" type="email" placeholder="example@mail.jp"></div>
 <button id="send" disabled>チェックして進捗をまとめて送る</button>
@@ -50,7 +54,7 @@ fresh=list.querySelectorAll('input:checked:not(:disabled)');
 document.getElementById('fill').style.width=(all.length?checked.length/all.length*100:0)+'%';
 document.getElementById('count').textContent='進み具合 '+checked.length+' / '+all.length+' つ'
 +(fresh.length?'（新しくチェック '+fresh.length+' つ）':'');
-send.disabled=!fresh.length;
+var taxEl=document.getElementById('taxdate');send.disabled=!fresh.length&&!(taxEl&&taxEl.value);
 var lb=document.getElementById('linebtn');
 lb.disabled=!fresh.length;lb.classList.toggle('on',!!fresh.length);
 lb.textContent=fresh.length?'LINEで進捗を送る（新しく'+fresh.length+'つ・おすすめ）':'チェックするとLINEで送れるよ';
@@ -85,13 +89,16 @@ return '<label class="'+(done?'done':'')+'"><input type="checkbox" value="'+(i+1
 +(dsc?'<small>'+esc(dsc)+'</small>':'')+'</span>'
 +(done?'<span class="badge">できたね</span>':'')+'</label>';}).join('');
 if(!j.hasEmail)document.getElementById('mailbox').hidden=false;
-list.addEventListener('change',refresh);refresh();consultBtns();
+if(j.slug==='zeikin-fuan'){document.getElementById('taxbox').hidden=false;
+if(j.taxKind)document.getElementById('taxkind').value=j.taxKind;
+if(j.taxDate)document.getElementById('taxdate').value=j.taxDate;}
+list.addEventListener('change',refresh);document.getElementById('taxdate').addEventListener('change',refresh);refresh();consultBtns();
 }).catch(function(){list.innerHTML='<p>読み込めなかったよ。少し待って開き直してね。</p>';});
 function submit(viaLine){
 var lb=document.getElementById('linebtn');
 send.disabled=true;lb.disabled=true;msg.textContent='送っているよ…';
 var done=[].map.call(list.querySelectorAll('input:checked'),function(b){return parseInt(b.value,10);});
-post({type:'progress_update',token:token,done:done,email:document.getElementById('email').value})
+post({type:'progress_update',token:token,done:done,email:document.getElementById('email').value,tax_kind:(document.getElementById('taxkind')||{}).value||'',tax_date:(document.getElementById('taxdate')||{}).value||''})
 .then(function(j){
 if(j&&j.ok){
 [].forEach.call(list.querySelectorAll('input:checked:not(:disabled)'),function(b){

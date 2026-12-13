@@ -71,6 +71,7 @@ img{max-width:100%;display:block}
 .exit-or{display:flex;align-items:center;gap:14px;margin:20px 0 4px;color:var(--mut);font-size:14px;font-weight:700}
 .exit-or::before,.exit-or::after{content:"";flex:1;border-top:1px solid var(--line)}
 #mailform input[type=email]{width:100%;padding:16px;font-size:17px;border:1px solid var(--line);border-radius:4px;font-family:inherit}
+.taxdate{margin:18px 0 4px;background:#FBF7F0;border:1px solid var(--line);padding:16px}.taxdate p{font-size:15px;font-weight:700;line-height:1.7}.taxdate small{display:block;color:var(--mut);font-weight:400;margin-top:4px}.taxdate .row{display:flex;gap:10px;margin-top:12px}.taxdate select,.taxdate input[type=date]{flex:1;min-width:0;padding:13px;font-size:16px;border:1px solid var(--line);border-radius:4px;font-family:inherit;background:#fff}
 #mailmsg{margin-top:10px;font-size:15px}
 @media(max-width:430px){.exitbox{padding:20px 16px}.exit-head img{width:58px;flex-basis:58px}.exit-bubble{font-size:16px;padding:12px 14px}}
 /* ---------- timeline ---------- */
@@ -169,7 +170,8 @@ footer .brand{color:var(--ink);font-size:17px}
   <div class="exitbox" id="exitbox" aria-live="polite">
     <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
     <p class="exit-bubble" id="exitmsg">当てはまったね。チェックリストはLINEがおすすめだよ。</p></div>
-    <a class="btn line" data-cta="line-check" href="https://lin.ee/lTGIkc2"><span>LINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
+
+        <a class="btn line" data-cta="line-check" href="https://lin.ee/lTGIkc2"><span>LINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
     <p class="exit-or">LINEが開けない人はメールでどうぞ</p>
     <form id="mailform">
       <input type="email" id="mailaddr" required placeholder="メールアドレス（you@example.jp）" aria-label="メールアドレス">
@@ -216,14 +218,17 @@ boxes.forEach(function(b){b.addEventListener('change',function(){var n=[].filter
   gtag('event','lp_check',{lp_slug:'sozoku-jikka',count:n});});});
 var LIFF_ID='2013154328-0TpJdzv3',GAS_EP='https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
 function checkedItems(){return [].filter.call(boxes,function(x){return x.checked}).map(function(x){return x.closest('.chk').querySelector('.chk-t').textContent});}
+function taxParams(){var k=document.getElementById('taxkind'),dt=document.getElementById('taxdate');
+  return (k&&dt&&dt.value)?'&tax_kind='+encodeURIComponent(k.value)+'&tax_date='+encodeURIComponent(dt.value):'';}
 function refreshHandover(){var items=checkedItems(),n=items.length;
   if(LIFF_ID){document.querySelectorAll('a[data-cta^="line-"]').forEach(function(a){
-    a.href='https://liff.line.me/'+LIFF_ID+'/?lp=sozoku-jikka&n='+n+'&items='+encodeURIComponent(items.join('|'));});}}
+    a.href='https://liff.line.me/'+LIFF_ID+'/?lp=sozoku-jikka&n='+n+'&items='+encodeURIComponent(items.join('|'))+taxParams();});}}
 boxes.forEach(function(b){b.addEventListener('change',refreshHandover);});
+['taxkind','taxdate'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',refreshHandover);});
 refreshHandover();
 if(GAS_EP){var mf=document.getElementById('mailform');
   mf.addEventListener('submit',function(ev){ev.preventDefault();
-    fetch(GAS_EP,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'lp_mail',email:document.getElementById('mailaddr').value,hp:document.getElementById('mailhp').value,lp_slug:'sozoku-jikka',count:checkedItems().length,items:checkedItems()})})
+    fetch(GAS_EP,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'lp_mail',email:document.getElementById('mailaddr').value,hp:document.getElementById('mailhp').value,lp_slug:'sozoku-jikka',count:checkedItems().length,items:checkedItems(),tax_kind:(document.getElementById('taxkind')||{}).value||'',tax_date:(document.getElementById('taxdate')||{}).value||''})})
     .then(function(r){return r.json()}).then(function(j){document.getElementById('mailmsg').textContent=j.ok?'送ったよ！メールを見てね🦉':'送れなかった…アドレスを確認してね。';})
     .catch(function(){document.getElementById('mailmsg').textContent='送れなかった…LINEでも相談できるよ。';});
     gtag('event','lp_mail_submit',{lp_slug:'sozoku-jikka'});});}

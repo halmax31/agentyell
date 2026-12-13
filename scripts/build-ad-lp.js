@@ -17,9 +17,9 @@ function page(d) {
   const checks = d.checklist.map((c, i) =>
     `<label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">${esc(c)}</span><span class="chk-n">0${i + 1}</span></label>`).join('');
   const timeline = d.timeline.map((t, i) =>
-    `<div class="tl"><div class="tl-when">${esc(t.when)}</div><div class="tl-body"><span class="tl-step">期限 0${i + 1}</span><p>${esc(t.what)}</p></div></div>`).join('');
+    `<div class="tl"><div class="tl-when">${esc(t.when)}</div><div class="tl-body"><span class="tl-step">${esc(d.timelineLabel||'期限')} 0${i + 1}</span><p>${esc(t.what)}</p></div></div>`).join('');
   const compare = d.compare.map((c, i) =>
-    `<div class="cmp cmp-${i}"><span class="cmp-en">${i === 0 ? 'BROKERAGE' : 'DIRECT BUY'}</span><h3>${esc(c.name)}</h3><ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
+    `<div class="cmp cmp-${i}"><span class="cmp-en">${esc(c.en||(i===0?'BROKERAGE':'DIRECT BUY'))}</span><h3>${esc(c.name)}</h3><ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
   const faq = d.faq.map(f =>
     `<details open><summary>${esc(f.q)}<span class="plus" aria-hidden="true">+</span></summary><p>${esc(f.a)}</p></details>`).join('');
   const cta = pos => `<div class="cta">
@@ -101,6 +101,7 @@ img{max-width:100%;display:block}
 .exit-or{display:flex;align-items:center;gap:14px;margin:20px 0 4px;color:var(--mut);font-size:14px;font-weight:700}
 .exit-or::before,.exit-or::after{content:"";flex:1;border-top:1px solid var(--line)}
 #mailform input[type=email]{width:100%;padding:16px;font-size:17px;border:1px solid var(--line);border-radius:4px;font-family:inherit}
+.taxdate{margin:18px 0 4px;background:#FBF7F0;border:1px solid var(--line);padding:16px}.taxdate p{font-size:15px;font-weight:700;line-height:1.7}.taxdate small{display:block;color:var(--mut);font-weight:400;margin-top:4px}.taxdate .row{display:flex;gap:10px;margin-top:12px}.taxdate select,.taxdate input[type=date]{flex:1;min-width:0;padding:13px;font-size:16px;border:1px solid var(--line);border-radius:4px;font-family:inherit;background:#fff}
 #mailmsg{margin-top:10px;font-size:15px}
 @media(max-width:430px){.exitbox{padding:20px 16px}.exit-head img{width:58px;flex-basis:58px}.exit-bubble{font-size:16px;padding:12px 14px}}
 /* ---------- timeline ---------- */
@@ -177,7 +178,7 @@ footer .brand{color:var(--ink);font-size:17px}
   </div>
   <p class="hero-v" aria-hidden="true">売る前に、まず整理を。</p>
   <div class="hero-in">
-    <span class="eyebrow">Inherited House</span>
+    <span class="eyebrow">${esc(d.eyebrow||'Inherited House')}</span>
     <h1>${esc(d.headline)}</h1>
     <p class="sub">${esc(d.sub)}</p>
     <div class="hero-rule" aria-hidden="true"></div>
@@ -195,7 +196,8 @@ ${sec('01', 'Check', '当てはまりますか？', `${checks}
   <div class="exitbox" id="exitbox" aria-live="polite">
     <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
     <p class="exit-bubble" id="exitmsg">当てはまったね。チェックリストはLINEがおすすめだよ。</p></div>
-    <a class="btn line" data-cta="line-check" href="${LINE}"><span>LINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
+${d.taxDate?`<div class="taxdate"><p>税金の期限や、取得した時期が分かれば教えてね（任意）<small>分かれば期限に合わせて案内するよ。分からなければ空欄のままでOK。</small></p><div class="row"><select id="taxkind" aria-label="日付の種類"><option value="deadline">いつまで（期限）</option><option value="acquired">いつ取ったか（取得時期）</option></select><input type="date" id="taxdate" aria-label="税金の期限または取得時期"></div></div>`:''}
+        <a class="btn line" data-cta="line-check" href="${LINE}"><span>LINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
     <p class="exit-or">LINEが開けない人はメールでどうぞ</p>
     <form id="mailform">
       <input type="email" id="mailaddr" required placeholder="メールアドレス（you@example.jp）" aria-label="メールアドレス">
@@ -235,14 +237,17 @@ boxes.forEach(function(b){b.addEventListener('change',function(){var n=[].filter
   gtag('event','lp_check',{lp_slug:'${d.slug}',count:n});});});
 var LIFF_ID='${HANDOVER.liffId}',GAS_EP='${HANDOVER.gasEndpoint}';
 function checkedItems(){return [].filter.call(boxes,function(x){return x.checked}).map(function(x){return x.closest('.chk').querySelector('.chk-t').textContent});}
+function taxParams(){var k=document.getElementById('taxkind'),dt=document.getElementById('taxdate');
+  return (k&&dt&&dt.value)?'&tax_kind='+encodeURIComponent(k.value)+'&tax_date='+encodeURIComponent(dt.value):'';}
 function refreshHandover(){var items=checkedItems(),n=items.length;
   if(LIFF_ID){document.querySelectorAll('a[data-cta^="line-"]').forEach(function(a){
-    a.href='https://liff.line.me/'+LIFF_ID+'/?lp=${d.slug}&n='+n+'&items='+encodeURIComponent(items.join('|'));});}}
+    a.href='https://liff.line.me/'+LIFF_ID+'/?lp=${d.slug}&n='+n+'&items='+encodeURIComponent(items.join('|'))+taxParams();});}}
 boxes.forEach(function(b){b.addEventListener('change',refreshHandover);});
+['taxkind','taxdate'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',refreshHandover);});
 refreshHandover();
 if(GAS_EP){var mf=document.getElementById('mailform');
   mf.addEventListener('submit',function(ev){ev.preventDefault();
-    fetch(GAS_EP,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'lp_mail',email:document.getElementById('mailaddr').value,hp:document.getElementById('mailhp').value,lp_slug:'${d.slug}',count:checkedItems().length,items:checkedItems()})})
+    fetch(GAS_EP,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'lp_mail',email:document.getElementById('mailaddr').value,hp:document.getElementById('mailhp').value,lp_slug:'${d.slug}',count:checkedItems().length,items:checkedItems(),tax_kind:(document.getElementById('taxkind')||{}).value||'',tax_date:(document.getElementById('taxdate')||{}).value||''})})
     .then(function(r){return r.json()}).then(function(j){document.getElementById('mailmsg').textContent=j.ok?'送ったよ！メールを見てね🦉':'送れなかった…アドレスを確認してね。';})
     .catch(function(){document.getElementById('mailmsg').textContent='送れなかった…LINEでも相談できるよ。';});
     gtag('event','lp_mail_submit',{lp_slug:'${d.slug}'});});}
