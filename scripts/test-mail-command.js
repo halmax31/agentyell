@@ -73,7 +73,7 @@ assert.ok(!prog.includes('と返信する') && prog.includes('案内が不要な
 assert.ok(prog.includes('max-width:680px') && prog.includes('font-size:25px'), '進捗ページ拡大');
 assert.ok(prog.includes('qrbox') && prog.includes('M_181zlaqz'), 'PC QR表示');
 const lpHtml = fs.readFileSync(__dirname + '/../lp-ad/sozoku-jikka/index.html', 'utf8');
-assert.ok(!lpHtml.includes('当てはまるものを確認する') && lpHtml.includes('id="final-line"'), '最終ボタンはLINEへ');
+assert.ok(lpHtml.includes('当てはまるものを確認する') && lpHtml.includes('id="final-line"') && lpHtml.includes('href="#check"'), '最後はチェックへジャンプとLINE両方');
 assert.ok(lpHtml.includes('qrbox') && lpHtml.includes('メールで受け取る'), 'PCはQR+メール+LINE全部');
 assert.ok(prog.includes("AY-CMD '+token+'"), 'progress consult cmd');
 const liff = fs.readFileSync(__dirname + '/../liff/index.html', 'utf8');
@@ -95,6 +95,7 @@ assert.ok(!ctx.mailCmdProgressLink_({token: 'AY0000000000', userId: 'U'+'b'.repe
 assert.ok(liff.includes('lp_mail') && liff.includes('メールで受け取る'), 'LINEエラー時はメールへ');
 assert.ok(!/>1\.</.test(mail.html), '番号列挙なし');
 const lineText = ctx.lpChecklistText_('sozoku-jikka', 1, ['実家が空き家のままになっている']);
+assert.ok(lineText.includes('流入元LP: 相続した実家の整理チェックリスト（sozoku-jikka）'), 'LINEに流入元LP表示');
 assert.ok(lineText.includes('やることは1つ') && lineText.includes('空き家の管理を決める ―'), 'LINEは当てはまった分だけ・タイトル+説明');
 // 当てはまった数で項目数が増える＋やる順
 const todos3 = ctx.lpTodosFor_(ctx.LP_CHECKLISTS_['sozoku-jikka'],
