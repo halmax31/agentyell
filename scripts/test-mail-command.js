@@ -14,13 +14,19 @@ setBackground() { return this;}, setFontColor() { return this;}, setFontWeight()
 appendRow(row) { this.rows.push(row.slice());}, setFrozenRows() {}};
 }
 const sent = [], cases = [], linePushes = [];
+let pollThreads = []; const pollLabel = { name: 'AY-CMD処理済' };
 const ctx = {
 console, Logger: { log() {}}, SS_ID: 'test', MAIL_FROM: 'hello@agentyell.jp',
 Utilities: { getUuid: (() => { let n=0; return () => 'abcdef01'+String(++n).padStart(2,'0')+'-4567-89ab-cdef-0123456789ab'; })()},
 LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {}})},
 SpreadsheetApp: { openById: () => ({ getSheetByName: n => sheets[n] || null,
 insertSheet: n => (sheets[n] = mkSheet(n))})},
-GmailApp: { sendEmail: (to, s, t, o) => sent.push({ to, s, t, html: o && o.htmlBody})},
+GmailApp: { sendEmail: (to, s, t, o) => sent.push({ to, s, t, html: o && o.htmlBody}),
+getUserLabelByName: () => pollLabel, createLabel: () => pollLabel,
+search: () => pollThreads},
+Session: { getEffectiveUser: () => ({ getEmail: () => 'hello@agentyell.jp'})},
+CacheService: { getScriptCache: () => { const m = ctx._cache || (ctx._cache = {});
+return { get: k => m[k] || null, put: (k, v) => { m[k] = v; } }; }},
 MailApp: { sendEmail: o => sent.push({ to: o.to, s: o.subject, t: o.body})},
 cell_: v => v, mailFooter_: () => 'FOOTER', mailShell_: h => '<html>' + h + '</html>',
 saveQuickAssessCase_: (...a) => { cases.push(a); return '042';},
@@ -60,6 +66,7 @@ const prog = fs.readFileSync(__dirname + '/../progress/index.html', 'utf8');
 assert.ok(prog.includes('checked disabled') && prog.includes('line-through'), '進捗ページ完了表示');
 assert.ok(prog.includes('進捗をまとめて送る') && prog.includes('progress_token'), '進捗ページ一括+LINE');
 assert.ok(prog.indexOf('id="send"') < prog.indexOf('返信はこのまま送信ください'), '進捗ページ順序');
+assert.ok(prog.includes("AY-CMD '+token+'"), 'progress consult cmd');
 const liff = fs.readFileSync(__dirname + '/../liff/index.html', 'utf8');
 assert.ok(liff.includes('progress_token') && liff.includes('/progress/?t='), 'LIFF進捗遷移');
 assert.ok(liff.indexOf('liff.init') < liff.indexOf("q.get('progress_token')"), 'progress_tokenはliff.init後に読む');
@@ -174,6 +181,90 @@ assert.strictEqual(puLine.linePushed,true,'連携後の更新でもLINEへ成功
 assert.strictEqual(linePushes.length,pushesBefore+2);
 assert.strictEqual(ctx.mailCmdFire_({token:lineToken,verb:'TODO3'},'linepush@example.jp','',''),'todo_done');
 assert.strictEqual(linePushes.length,pushesBefore+3,'メール返信の進捗でもLINEへ成功通知');
+
+
+// --- 発火チェック追加（2026-12-13）---
+// 引用されたコマンド一覧だけでは発火しない／単独コマンド行は発火対象
+assert.strictEqual(ctx.mailCmdParse_(ctx.mailCmdBlock_('件名', token).text), null, '引用一覧は発火しない');
+assert.deepStrictEqual(JSON.parse(JSON.stringify(
+ctx.mailCmdParse_(ctx.mailCmdBlock_('件名', token).text + '\n' + ctx.mailCmdLine_(token, 'DENWA')))),
+{ token, verb: 'DENWA' });
+// 4種すべて＋重複ガード
+const t4 = ctx.mailCmdIssue_('four@example.jp', 'sozoku-jikka', 1, ['実家が空き家のままになっている']);
+assert.strictEqual(ctx.mailCmdFire_({token:t4,verb:'SHIRYO'},'four@example.jp','',''),'doc_sent');
+assert.strictEqual(ctx.mailCmdFire_({token:t4,verb:'SOUDAN'},'four@example.jp','お名前：四\n電話番号：090',''),'accepted');
+const sentAfterSoudan = sent.length;
+assert.strictEqual(ctx.mailCmdFire_({token:t4,verb:'SOUDAN'},'four@example.jp','お名前：四',''),'accepted');
+assert.strictEqual(sent.length, sentAfterSoudan, '相談重複は再送しない');
+assert.strictEqual(ctx.mailCmdFire_({token:t4,verb:'DENWA'},'four@example.jp','お名前：四\n電話番号：090',''),'accepted');
+assert.strictEqual(ctx.mailCmdFire_({token:t4,verb:'STOP'},'four@example.jp','',''),'stopped');
+const sentAfterStop = sent.length;
+assert.strictEqual(ctx.mailCmdFire_({token:t4,verb:'STOP'},'four@example.jp','',''),'stopped_skip');
+assert.strictEqual(sent.length, sentAfterStop, '停止重複は再送しない');
+assert.strictEqual(ctx.mailCmdProgressGet_({token:t4}).error, 'stopped');
+// 停止後の明示再請求で再開＋期限延長
+const t4row = sheets['メールコマンド'].rows.find(r=>r[0]===t4);
+t4row[10] = new Date(Date.now()-86400000);
+assert.strictEqual(ctx.mailCmdIssue_('four@example.jp','sozoku-jikka',1,['実家が空き家のままになっている']), t4);
+assert.strictEqual(t4row[6], '資料送信済'); assert.ok(new Date(t4row[10]).getTime() > Date.now(), '期限延長');
+// 同一LINEでも別LPは別行／同一LPは項目union＋進捗remap
+const ltA = ctx.mailCmdIssue_('','sozoku-jikka',1,['税金がいくらか分からない'],'U'+'e'.repeat(32));
+ctx.mailCmdProgressUpdate_({token:ltA,done:[1]});
+const ltB = ctx.mailCmdIssue_('','other-lp',1,[],'U'+'e'.repeat(32));
+assert.notStrictEqual(ltA, ltB, '別LPは別顧客行');
+assert.strictEqual(ctx.mailCmdIssue_('','sozoku-jikka',2,
+['兄弟姉妹と話がまとまっていない','税金がいくらか分からない'],'U'+'e'.repeat(32)), ltA);
+const ltArow = sheets['メールコマンド'].rows.find(r=>r[0]===ltA);
+assert.strictEqual(ltArow[11], '2', '項目追加で進捗をタイトル基準remap');
+// 進捗一括: 変化なし再送なし／後退しない
+const sentBeforeUnchanged = sent.length;
+const puSame = ctx.mailCmdProgressUpdate_({token:ltA,done:[2]});
+assert.strictEqual(puSame.unchanged, true); assert.strictEqual(sent.length, sentBeforeUnchanged, '変化なしはメール再送なし');
+const puBack = ctx.mailCmdProgressUpdate_({token:ltA,done:[1]});
+assert.deepStrictEqual(JSON.parse(JSON.stringify(puBack.done)), [1,2], '進捗は後退しない');
+// 期限切れは進捗APIも止まる
+ltArow[10] = new Date(Date.now()-86400000);
+assert.strictEqual(ctx.mailCmdProgressGet_({token:ltA}).error, 'expired');
+assert.strictEqual(ctx.mailCmdProgressUpdate_({token:ltA,done:[1]}).error, 'expired');
+ltArow[10] = new Date(Date.now()+86400000);
+// 開封・再開封（24h超で再開封＋通知、直後は増えない）
+const tOpen = ctx.mailCmdIssue_('open@example.jp','sozoku-jikka',1,['実家が空き家のままになっている']);
+ctx.mailCmdOpen_(tOpen);
+const orow = sheets['メールコマンド'].rows.find(r=>r[0]===tOpen);
+assert.strictEqual(orow[14], 1); assert.strictEqual(orow[16], 0);
+orow[15] = new Date(Date.now()-25*3600000);
+ctx.mailCmdOpen_(tOpen);
+assert.strictEqual(orow[14], 2); assert.strictEqual(orow[16], 1, '再開封カウント');
+assert.ok(sent.some(m=>/\[再開封\]/.test(m.s)), '再開封通知');
+ctx.mailCmdOpen_(tOpen);
+assert.strictEqual(orow[16], 1, '直後の再開封は増えない');
+// 追いかけ: 相談受付・期限切れは送らない
+const tFollowSkip = ctx.mailCmdIssue_('fskip@example.jp','sozoku-jikka',1,['実家が空き家のままになっている']);
+const fsrow = sheets['メールコマンド'].rows.find(r=>r[0]===tFollowSkip);
+fsrow[6]='相談受付'; fsrow[18]=new Date(Date.now()-86400000); fsrow[19]=0;
+assert.strictEqual(ctx.mailCmdFollowDaily(), 0, '相談受付後は追いかけない');
+// ポーリング: 同一スレッドの2通目も発火し、処理済みは二重発火しない
+const tPoll = ctx.mailCmdIssue_('poll@example.jp','sozoku-jikka',1,['実家が空き家のままになっている']);
+const mkMsg = (id, verb) => ({ getId: () => id, getFrom: () => 'Poll <poll@example.jp>',
+getPlainBody: () => ctx.mailCmdLine_(tPoll, verb) + '\nお名前：ポール\n電話番号：090',
+getSubject: () => 'Re: チェックリスト' });
+const pollMsgs = [mkMsg('msg1','SHIRYO')];
+pollThreads = [{ getMessages: () => pollMsgs, addLabel() {} }];
+ctx.mailCmdPoll();
+assert.ok(sent.some(m=>m.to==='poll@example.jp'&&/次の資料/.test(m.s)), 'poll 1通目発火');
+const sentAfterPoll1 = sent.length;
+ctx.mailCmdPoll();
+assert.strictEqual(sent.length, sentAfterPoll1, 'poll二重発火なし');
+pollMsgs.push(mkMsg('msg2','SOUDAN'));
+ctx.mailCmdPoll();
+assert.ok(sent.some(m=>m.to==='poll@example.jp'&&/相談を受け付けました/.test(m.s)), '同一スレッド2通目も発火');
+const sentAfterPoll2 = sent.length;
+ctx.mailCmdPoll();
+assert.strictEqual(sent.length, sentAfterPoll2, 'poll再実行で重複なし');
+assert.ok(sheets['メールコマンドログ'].rows.some(r=>r[5]==='msg2'), 'メッセージID記録');
+// 顧客一覧に期限・追いかけ回数
+assert.ok(sheets['顧客管理一覧'].rows[0].includes('有効期限'));
+assert.ok(sheets['顧客管理一覧'].rows[0].includes('追いかけ回数'));
 
 // シート状態・ログ
 sheets['メールコマンド'].rows[1][6]='案内停止';
