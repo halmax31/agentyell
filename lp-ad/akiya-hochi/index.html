@@ -73,6 +73,8 @@ img{max-width:100%;display:block}
 #mailform input[type=email]{width:100%;padding:16px;font-size:17px;border:1px solid var(--line);border-radius:4px;font-family:inherit}
 .taxdate{margin:18px 0 4px;background:#FBF7F0;border:1px solid var(--line);padding:16px}.taxdate p{font-size:15px;font-weight:700;line-height:1.7}.taxdate small{display:block;color:var(--mut);font-weight:400;margin-top:4px}.taxdate .row{display:flex;gap:10px;margin-top:12px}.taxdate select,.taxdate input[type=date]{flex:1;min-width:0;padding:13px;font-size:16px;border:1px solid var(--line);border-radius:4px;font-family:inherit;background:#fff}
 #mailmsg{margin-top:10px;font-size:15px}
+.qrbox{display:none;text-align:center;background:#FBF7F0;border:1px solid var(--line);padding:22px;margin-top:18px}.qrbox img{margin:0 auto 12px}.qrbox p{font-size:15px;line-height:1.8;color:var(--mut)}
+@media(min-width:900px){.qrbox{display:block}}
 @media(max-width:430px){.exitbox{padding:20px 16px}.exit-head img{width:58px;flex-basis:58px}.exit-bubble{font-size:16px;padding:12px 14px}}
 /* ---------- timeline ---------- */
 .tl{display:grid;grid-template-columns:118px 1fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
@@ -169,6 +171,7 @@ footer .brand{color:var(--ink);font-size:17px}
     <p class="exit-bubble" id="exitmsg">当てはまったね。チェックリストはLINEがおすすめだよ。</p></div>
 
         <a class="btn line" data-cta="line-check" href="https://lin.ee/lTGIkc2"><span>確認してLINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
+    <div class="qrbox"><img src="https://qr-official.line.me/gs/M_181zlaqz_GW.png?oat_content=qr" alt="公式LINE QRコード" width="180" height="180" loading="lazy"><p>パソコンの方は、スマホで読み取るとLINEで友だち追加できます。<br>チェック結果は上のLINEボタンか、下のメールで受け取ってください。</p></div>
     <p class="exit-or">LINEが開けない人はメールでどうぞ</p>
     <form id="mailform">
       <input type="email" id="mailaddr" required placeholder="メールアドレス（you@example.jp）" aria-label="メールアドレス">
@@ -197,7 +200,7 @@ footer .brand{color:var(--ink);font-size:17px}
   <h2>少し安心できましたか？</h2>
   <p>よければ、相談だけでもどうぞ。売る・売らないは、話を聞いてからで大丈夫です。</p>
   <img class="eeru" src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
-  <a class="btn line" href="#check">当てはまるものを確認する<span class="arr">→</span></a>
+  <a class="btn line" id="final-line" data-cta="line-final" href="https://lin.ee/lTGIkc2"><span>LINEで相談する</span><span class="arr" aria-hidden="true">→</span></a>
 </section>
 <footer><span class="brand">AGEnt-YeLL</span><br>合同会社エージェントエール｜兵庫県川西市火打1-20-10-1105<br>営業時間 月〜土 10:00–19:00（日曜・祝日休み）</footer>
 <script>
@@ -217,7 +220,7 @@ function taxParams(){var k=document.getElementById('taxkind'),dt=document.getEle
   return (k&&dt&&dt.value)?'&tax_kind='+encodeURIComponent(k.value)+'&tax_date='+encodeURIComponent(dt.value):'';}
 function refreshHandover(){var items=checkedItems(),n=items.length;
   if(LIFF_ID){document.querySelectorAll('a[data-cta^="line-"]').forEach(function(a){
-    a.href='https://liff.line.me/'+LIFF_ID+'/?lp=akiya-hochi&n='+n+'&items='+encodeURIComponent(items.join('|'))+taxParams();});}}
+    a.href=(a.id==='final-line'&&!n)?'https://lin.ee/lTGIkc2':'https://liff.line.me/'+LIFF_ID+'/?lp=akiya-hochi&n='+n+'&items='+encodeURIComponent(items.join('|'))+taxParams();});}}
 boxes.forEach(function(b){b.addEventListener('change',refreshHandover);});
 ['taxkind','taxdate'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',refreshHandover);});
 refreshHandover();

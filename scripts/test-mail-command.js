@@ -68,7 +68,13 @@ assert.ok(mailDone.html.includes('line-through') && mailDone.html.includes('で�
 const prog = fs.readFileSync(__dirname + '/../progress/index.html', 'utf8');
 assert.ok(prog.includes('checked disabled') && prog.includes('line-through'), '進捗ページ完了表示');
 assert.ok(prog.includes('進捗をまとめて送る') && prog.includes('progress_token'), '進捗ページ一括+LINE');
-assert.ok(prog.indexOf('id="send"') < prog.indexOf('返信はこのまま送信ください'), '進捗ページ順序');
+assert.ok(prog.indexOf('id="send"') < prog.indexOf('相談したいときは'), '進捗ページ順序');
+assert.ok(!prog.includes('と返信する') && prog.includes('案内が不要な方はこちら'), '送信ボタン重なり整理・停止は小リンク');
+assert.ok(prog.includes('max-width:680px') && prog.includes('font-size:25px'), '進捗ページ拡大');
+assert.ok(prog.includes('qrbox') && prog.includes('M_181zlaqz'), 'PC QR表示');
+const lpHtml = fs.readFileSync(__dirname + '/../lp-ad/sozoku-jikka/index.html', 'utf8');
+assert.ok(!lpHtml.includes('当てはまるものを確認する') && lpHtml.includes('id="final-line"'), '最終ボタンはLINEへ');
+assert.ok(lpHtml.includes('qrbox') && lpHtml.includes('メールで受け取る'), 'PCはQR+メール+LINE全部');
 assert.ok(prog.includes("AY-CMD '+token+'"), 'progress consult cmd');
 const liff = fs.readFileSync(__dirname + '/../liff/index.html', 'utf8');
 assert.ok(liff.includes('progress_token') && liff.includes('/progress/?t='), 'LIFF進捗遷移');
@@ -129,6 +135,7 @@ assert.strictEqual(cases.length, 1); assert.strictEqual(cases[0][9], '山田'); 
 assert.strictEqual(ctx.mailCmdFire_({ token, verb: 'DENWA'}, 'user@example.jp', body, ''), 'accepted');
 assert.strictEqual(cases.length, 1, '案件は重複登録しない');
 assert.strictEqual(ctx.mailCmdFire_({ token, verb: 'STOP'}, 'user@example.jp', '', ''), 'stopped');
+assert.ok(sent.some(m => /ご案内を停止しました/.test(m.s) && /この確認メールが最後/.test(m.t || '')), '案内不要時の確認メール');
 assert.strictEqual(ctx.mailCmdFire_({ token, verb: 'SOUDAN'}, 'user@example.jp', body, ''), 'stopped_skip');
 assert.strictEqual(ctx.mailCmdFire_({ token: 'AY0000000000', verb: 'SOUDAN'}, 'user@example.jp', '', ''), 'unknown');
 
