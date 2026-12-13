@@ -152,7 +152,14 @@ footer .brand{color:var(--ink);font-size:17px}
     <p class="note">相談だけでもOKです。しつこい営業はしません。</p></div>
 <section class="sec reveal">
     <div class="sec-head"><span class="sec-num">01</span><div><span class="eyebrow">Check</span><h2>当てはまりますか？</h2></div></div><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">実家が空き家のままになっている</span><span class="chk-n">01</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">相続登記がまだ終わっていない</span><span class="chk-n">02</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">兄弟姉妹と話がまとまっていない</span><span class="chk-n">03</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">遠方で管理に行けない</span><span class="chk-n">04</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">税金がいくらか分からない</span><span class="chk-n">05</span></label>
-  <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。</p></div></section>
+  <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。</p></div>
+  <form id="mailform" style="display:none;margin-top:18px">
+    <p style="font-size:16px;margin-bottom:10px">🦉 メールでも送れるよ。アドレスを教えてね。</p>
+    <input type="email" id="mailaddr" required placeholder="you@example.jp" style="width:100%;max-width:520px;padding:16px;font-size:17px;border:1px solid var(--line);border-radius:4px">
+    <input type="text" id="mailhp" tabindex="-1" autocomplete="off" style="display:none">
+    <button type="submit" class="btn mail" style="border:0;cursor:pointer;width:100%"><span>チェックリストをメールで受け取る</span><span class="arr" aria-hidden="true">→</span></button>
+    <p id="mailmsg" style="margin-top:10px;font-size:15px"></p>
+  </form></section>
 <section class="sec reveal">
     <div class="sec-head"><span class="sec-num">02</span><div><span class="eyebrow">Deadline</span><h2>相続の期限は3つ</h2></div></div><div class="tl"><div class="tl-when">3か月</div><div class="tl-body"><span class="tl-step">期限 01</span><p>相続放棄を考えるなら、知った日から3か月以内が目安です。</p></div></div><div class="tl"><div class="tl-when">10か月</div><div class="tl-body"><span class="tl-step">期限 02</span><p>相続税の申告期限。対象かどうかは税理士が判断します。</p></div></div><div class="tl"><div class="tl-when">3年</div><div class="tl-body"><span class="tl-step">期限 03</span><p>相続した空き家を売る場合の税の特例には期限があります（2027年12月31日まで）。使えるかの判断は税理士が行います。</p></div></div></section>
 <section class="sec reveal">
@@ -186,6 +193,18 @@ boxes.forEach(function(b){b.addEventListener('change',function(){var n=[].filter
   hnum.textContent=n;
   hint.textContent=n? n+'つ当てはまりました。LINEで「相続」と送ると、チェックリストが届きます。':'1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。';
   gtag('event','lp_check',{lp_slug:'sozoku-jikka',count:n});});});
+var LIFF_ID='',GAS_EP='';
+function checkedItems(){return [].filter.call(boxes,function(x){return x.checked}).map(function(x){return x.closest('.chk').querySelector('.chk-t').textContent});}
+function refreshHandover(){var items=checkedItems(),n=items.length;
+  if(LIFF_ID){document.querySelectorAll('a[data-cta^="line-"]').forEach(function(a){
+    a.href='https://liff.line.me/'+LIFF_ID+'?lp=sozoku-jikka&n='+n+'&items='+encodeURIComponent(items.join('|'));});}}
+boxes.forEach(function(b){b.addEventListener('change',refreshHandover);});
+if(GAS_EP){var mf=document.getElementById('mailform');mf.style.display='block';
+  mf.addEventListener('submit',function(ev){ev.preventDefault();
+    fetch(GAS_EP,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'lp_mail',email:document.getElementById('mailaddr').value,hp:document.getElementById('mailhp').value,lp_slug:'sozoku-jikka',count:checkedItems().length,items:checkedItems()})})
+    .then(function(r){return r.json()}).then(function(j){document.getElementById('mailmsg').textContent=j.ok?'送ったよ！メールを見てね🦉':'送れなかった…アドレスを確認してね。';})
+    .catch(function(){document.getElementById('mailmsg').textContent='送れなかった…LINEでも相談できるよ。';});
+    gtag('event','lp_mail_submit',{lp_slug:'sozoku-jikka'});});}
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});

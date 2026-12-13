@@ -11,6 +11,7 @@ const root = path.join(__dirname, '..');
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'ad-lp-data.json'), 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LINE = 'https://lin.ee/lTGIkc2', MAIL = 'mailto:hello@agentyell.jp';
+const HANDOVER = JSON.parse(fs.readFileSync(path.join(__dirname, 'lp-handover-config.json'), 'utf8'));
 
 function page(d) {
   const checks = d.checklist.map((c, i) =>
@@ -177,7 +178,14 @@ footer .brand{color:var(--ink);font-size:17px}
 <div class="wrap">
 ${cta('fv')}
 ${sec('01', 'Check', '当てはまりますか？', `${checks}
-  <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。</p></div>`)}
+  <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。</p></div>
+  <form id="mailform" style="display:none;margin-top:18px">
+    <p style="font-size:16px;margin-bottom:10px">🦉 メールでも送れるよ。アドレスを教えてね。</p>
+    <input type="email" id="mailaddr" required placeholder="you@example.jp" style="width:100%;max-width:520px;padding:16px;font-size:17px;border:1px solid var(--line);border-radius:4px">
+    <input type="text" id="mailhp" tabindex="-1" autocomplete="off" style="display:none">
+    <button type="submit" class="btn mail" style="border:0;cursor:pointer;width:100%"><span>チェックリストをメールで受け取る</span><span class="arr" aria-hidden="true">→</span></button>
+    <p id="mailmsg" style="margin-top:10px;font-size:15px"></p>
+  </form>`)}
 ${sec('02', 'Deadline', esc(d.timelineTitle), timeline)}
 ${sec('03', 'Two Ways', '売り方を比べると', compare)}
 ${sec('04', 'About Us', '相談相手について', `<div class="trust">
@@ -204,6 +212,18 @@ boxes.forEach(function(b){b.addEventListener('change',function(){var n=[].filter
   hnum.textContent=n;
   hint.textContent=n? n+'つ当てはまりました。LINEで「${esc(d.keyword)}」と送ると、チェックリストが届きます。':'1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。';
   gtag('event','lp_check',{lp_slug:'${d.slug}',count:n});});});
+var LIFF_ID='${HANDOVER.liffId}',GAS_EP='${HANDOVER.gasEndpoint}';
+function checkedItems(){return [].filter.call(boxes,function(x){return x.checked}).map(function(x){return x.closest('.chk').querySelector('.chk-t').textContent});}
+function refreshHandover(){var items=checkedItems(),n=items.length;
+  if(LIFF_ID){document.querySelectorAll('a[data-cta^="line-"]').forEach(function(a){
+    a.href='https://liff.line.me/'+LIFF_ID+'?lp=${d.slug}&n='+n+'&items='+encodeURIComponent(items.join('|'));});}}
+boxes.forEach(function(b){b.addEventListener('change',refreshHandover);});
+if(GAS_EP){var mf=document.getElementById('mailform');mf.style.display='block';
+  mf.addEventListener('submit',function(ev){ev.preventDefault();
+    fetch(GAS_EP,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'lp_mail',email:document.getElementById('mailaddr').value,hp:document.getElementById('mailhp').value,lp_slug:'${d.slug}',count:checkedItems().length,items:checkedItems()})})
+    .then(function(r){return r.json()}).then(function(j){document.getElementById('mailmsg').textContent=j.ok?'送ったよ！メールを見てね🦉':'送れなかった…アドレスを確認してね。';})
+    .catch(function(){document.getElementById('mailmsg').textContent='送れなかった…LINEでも相談できるよ。';});
+    gtag('event','lp_mail_submit',{lp_slug:'${d.slug}'});});}
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});

@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>チェックリスト送信｜エージェントエール</title>
+<style>body{font-family:sans-serif;background:#FBF7F0;color:#14204a;text-align:center;padding:48px 20px}img{width:96px}p{font-size:17px;line-height:1.8}</style>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script></head>
+<body><img src="/assets/img/ailekun.webp" alt="エールくん">
+<p id="msg">チェックリストを送っているよ…</p>
+<script>
+// LIFF_ID と GAS_ENDPOINT は scripts/lp-handover-config.json から生成時に差し込む想定。
+// 手動設定時は下の2つを書き換える。未設定なら何も送信しない。
+var LIFF_ID = '__LIFF_ID__', GAS_ENDPOINT = '__GAS_ENDPOINT__';
+(function () {
+  var msg = document.getElementById('msg');
+  var q = new URLSearchParams(location.search);
+  if (!LIFF_ID || LIFF_ID.indexOf('__') === 0) { msg.textContent = '準備中だよ。LINEで「相続」と送ってね。'; return; }
+  liff.init({ liffId: LIFF_ID }).then(function () {
+    if (!liff.isLoggedIn()) { liff.login(); return; }
+    return liff.getProfile();
+  }).then(function (profile) {
+    if (!profile) return;
+    var items = (q.get('items') || '').split('|').filter(Boolean).slice(0, 10);
+    return fetch(GAS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ type: 'liff_check', userId: profile.userId,
+        lp_slug: q.get('lp') || '', count: parseInt(q.get('n'), 10) || 0, items: items }) });
+  }).then(function (r) { return r && r.json(); }).then(function (j) {
+    msg.textContent = (j && j.ok) ? '送ったよ！LINEのトークを見てね🦉' : '送れなかった…LINEで「相続」と送ってね。';
+  }).catch(function () { msg.textContent = '送れなかった…LINEで「相続」と送ってね。'; });
+})();
+</script></body></html>
