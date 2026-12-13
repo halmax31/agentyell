@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>進捗管理｜エージェントエール</title>
+<style>
+body{font-family:-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;background:#FFFBF5;color:#222;margin:0;padding:20px 16px 48px}
+.wrap{max-width:560px;margin:0 auto}h1{font-size:21px;color:#1C3B8C;line-height:1.5}
+.lead{font-size:15px;line-height:1.8}.card{background:#fff;border:1px solid #E3DCCB;border-radius:14px;padding:8px 16px;margin:16px 0}
+label{display:flex;gap:12px;align-items:center;padding:14px 2px;border-bottom:1px solid #EFE9DC;font-size:16px;line-height:1.6;cursor:pointer}
+label:last-child{border-bottom:none}input[type=checkbox]{width:26px;height:26px;accent-color:#E84080;flex:none}
+.bar{height:12px;background:#E9E2D2;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#E84080;width:0;transition:width .3s}
+button{width:100%;padding:16px;font-size:17px;font-weight:800;color:#fff;background:#E84080;border:none;border-radius:12px;cursor:pointer}
+button:disabled{background:#C9C9D2}.mail{width:100%;box-sizing:border-box;padding:13px;font-size:16px;border:1px solid #E3DCCB;border-radius:10px;margin:6px 0 14px}
+#msg{font-size:16px;line-height:1.8;text-align:center}.small{color:#5A5A6A;font-size:13px;line-height:1.7}
+</style></head><body><div class="wrap">
+<h1>エールくんの進捗管理</h1>
+<p class="lead">できてる項目にチェックして、まとめて送ってね。相談が必要なら、いつでも<a href="https://lin.ee/lTGIkc2">LINE</a>か電話 072-702-8043 へ。</p>
+<div class="bar"><i id="fill"></i></div><p class="small" id="count"></p>
+<div class="card" id="list"><p>読み込んでいるよ…</p></div>
+<div id="mailbox" hidden><label style="border:none;padding-bottom:0">進捗メールを受け取るアドレス（任意）</label>
+<input class="mail" id="email" type="email" placeholder="example@mail.jp"></div>
+<button id="send" disabled>できてる項目をまとめて送る</button>
+<p id="msg"></p>
+</div><script>
+var GAS='https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
+var token=new URLSearchParams(location.search).get('t')||'';
+var list=document.getElementById('list'),send=document.getElementById('send'),msg=document.getElementById('msg');
+function post(body){return fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(function(r){return r.json();});}
+function refresh(){var boxes=list.querySelectorAll('input:checked'),all=list.querySelectorAll('input');
+document.getElementById('fill').style.width=(all.length?boxes.length/all.length*100:0)+'%';
+document.getElementById('count').textContent='進み具合 '+boxes.length+' / '+all.length+' つ';}
+post({type:'progress_get',token:token}).then(function(j){
+if(!j||!j.ok){list.innerHTML='<p>リンクが見つからなかったよ。メールやLINEのリンクから開いてね。</p>';return;}
+document.querySelector('h1').textContent=j.title;
+list.innerHTML=j.lines.map(function(s,i){
+return '<label><input type="checkbox" value="'+(i+1)+'"'+(j.done.indexOf(i+1)>=0?' checked':'')+'>'+s.replace(/</g,'&lt;')+'</label>';}).join('');
+if(!j.hasEmail)document.getElementById('mailbox').hidden=false;
+list.addEventListener('change',refresh);refresh();send.disabled=false;
+}).catch(function(){list.innerHTML='<p>読み込めなかったよ。少し待って開き直してね。</p>';});
+send.onclick=function(){send.disabled=true;msg.textContent='送っているよ…';
+var done=[].map.call(list.querySelectorAll('input:checked'),function(b){return parseInt(b.value,10);});
+post({type:'progress_update',token:token,done:done,email:document.getElementById('email').value})
+.then(function(j){msg.textContent=(j&&j.ok)?'記録したよ。進捗メールも送ったよ。相談だけでもOKだよ。':'送れなかったよ。もう一度押してね。';send.disabled=false;})
+.catch(function(){msg.textContent='送れなかったよ。もう一度押してね。';send.disabled=false;});};
+</script></body></html>
