@@ -23,13 +23,12 @@ var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/m
   // 直接開かれた場合はそのまま進捗へ。LIFF経由では追加パラメータは
   // liff.state に入っており、liff.init() 完了後にURLへ復元される（LINE公式仕様）。
   // 初期化前に読むと progress_token が null になりエラーになるため、必ず init 後に読む。
-  if (params().get('progress_token')) { goProgress(params().get('progress_token')); return; }
   if (!LIFF_ID || LIFF_ID.indexOf('__') === 0) { msg.textContent = '準備中だよ。LINEで「相続」と送ってね。'; return; }
   liff.init({ liffId: LIFF_ID }).then(function () {
     var q = params();
     if (q.get('progress_token')) {
       var token = q.get('progress_token');
-      if (!liff.isLoggedIn()) { goProgress(token); return null; }
+      if (!liff.isLoggedIn()) { liff.login({ redirectUri: 'https://agentyell.jp/liff/?progress_token=' + encodeURIComponent(token) }); return null; }
       return liff.getProfile().then(function (profile) {
         // LINEと顧客行をひも付けてから進捗ページへ（失敗しても遷移は止めない）
         return fetch(GAS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' },

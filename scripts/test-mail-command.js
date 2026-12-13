@@ -31,6 +31,9 @@ MailApp: { sendEmail: o => sent.push({ to: o.to, s: o.subject, t: o.body})},
 cell_: v => v, mailFooter_: () => 'FOOTER', mailShell_: h => '<html>' + h + '</html>',
 saveQuickAssessCase_: (...a) => { cases.push(a); return '042';},
 PropertiesService: { getScriptProperties: () => ({ getProperty: k => k === 'LINE_ACCESS_TOKEN' ? 'test-token' : null })},
+quickAssessFromStats: (city,district,land) => district.includes('データなし') ? null :
+({amount: land?12000000:0, lower:10000000, upper:14000000, unitPrice:200000, samples:20, level:district?'district':'city'}),
+assessLimits_: () => ({minUnit:5000,maxUnit:1500000,minSamples:5,minCitySamples:30}),
 UrlFetchApp: { fetch: (url, o) => { linePushes.push({ url, body: JSON.parse(o.payload)}); return { getResponseCode: () => 200 };}},
 };
 vm.createContext(ctx);
@@ -52,13 +55,13 @@ assert.ok(!mail.html.includes('\uD83E\uDD89') && !mail.text.includes('\uD83E\uDD
 assert.ok(mail.html.includes('ailekun-mail.png'), 'エールくん画像');
 assert.ok(!mail.html.includes('できたら押す'), 'メール内チェックは即送信しない');
 assert.ok(![...mail.html.matchAll(/href="(mailto:[^"]+)"/g)].some(m => decodeURIComponent(m[1]).includes('TODO')), 'TODO mailtoなし');
-assert.ok(mail.html.includes('LINEで進捗を送る'), 'LINE主ボタン');
-assert.ok(mail.html.includes('LINEが開けない人はメールで進捗を送る'), 'メール副ボタン');
-assert.ok(mail.html.indexOf('LINEで進捗を送る') < mail.html.indexOf('LINEが開けない人はメールで'), 'LINEが先');
-assert.ok(mail.html.includes('liff.line.me/2013154328-0TpJdzv3/?progress_token=' + token), 'LINEで進捗');
-assert.ok(mail.html.indexOf('やることリスト') < mail.html.indexOf('LINEで進捗を送る')
-  && mail.html.indexOf('LINEで進捗を送る') < mail.html.indexOf('返信はこのまま送信ください'),
-  '順序: リスト→進捗送信→相談返信');
+assert.ok(mail.html.includes('押して進捗へ'), 'チェック行タップ案内');
+assert.ok(mail.html.includes('href="https://agentyell.jp/progress/?t=' + token + '"'), 'チェック行→進捗ページ');
+assert.ok(mail.html.includes('LINE友だち追加してね') && mail.html.includes('https://liff.line.me/2013154328-0TpJdzv3/?progress_token=' + token), 'LINE追加は顧客番号付きLIFF');
+assert.ok(!mail.html.includes('mailto:') && !mail.text.includes('AY-CMD'), '相談等のメール送信HTMLなし');
+assert.ok(!mail.html.includes('返信はこのまま送信ください') && !mail.html.includes('期限の目安')
+  && !mail.html.includes('次の一手') && !mail.html.includes('tel:'), '簡素化: 期限/次の一手/電話なし');
+assert.ok(mail.html.indexOf('やることリスト') < mail.html.indexOf('LINE友だち追加してね'), '順序: リスト→LINE追加');
 const mailDone = ctx.lpBuildMail_('sozoku-jikka', 2, ['実家が空き家のままになっている','税金がいくらか分からない'], block, token, [0]);
 assert.ok(mailDone.html.includes('line-through') && mailDone.html.includes('できたね'), '完了はグレー斜線');
 // 進捗ページ: チェックで即送信せず、完了済みdisabled+斜線、一括送信、LINE、相談ボタン
@@ -79,7 +82,8 @@ assert.ok(prog.includes('LINEにも成功を伝えたよ'), '成功をLINEでも
 // progress_link: LINEひも付け
 const linkToken = ctx.mailCmdIssue_('link@example.jp', 'sozoku-jikka', 1, ['実家が空き家のままになっている']);
 const linkRes = ctx.mailCmdProgressLink_({token: linkToken, userId: 'U'+'c'.repeat(32)});
-assert.ok(linkRes.ok && linkRes.linked, 'progress_link ok');
+assert.ok(linkRes.ok && linkRes.linked && linkRes.linePushed, 'progress_linkで現在ステータス送信');
+assert.ok(linePushes[linePushes.length-1].body.messages[0].text.includes('顧客番号: ' + linkToken), 'LINEへ顧客番号');
 assert.ok(!ctx.mailCmdProgressLink_({token: linkToken, userId: 'bad'}).ok, 'progress_link bad_user');
 assert.ok(!ctx.mailCmdProgressLink_({token: 'AY0000000000', userId: 'U'+'b'.repeat(32)}).ok, 'progress_link bad_token');
 assert.ok(liff.includes('lp_mail') && liff.includes('メールで受け取る'), 'LINEエラー時はメールへ');
@@ -97,8 +101,8 @@ const mail3 = ctx.lpBuildMail_('sozoku-jikka', 3,
 assert.ok(mail3.html.indexOf('相続人を整理する') < mail3.html.indexOf('税金の期限を確認する')
   && mail3.html.indexOf('税金の期限を確認する') < mail3.html.indexOf('遠方の段取りを決める'), 'メールもやる順');
 assert.ok(!mail3.html.includes('まず手をつけるなら') && !mail3.html.includes('当てはまったものと、一言'), '重複セクションなし');
-assert.ok(mail.text.includes('AY-CMD') && mail.html.includes('返信はこのまま送信ください'));
-assert.ok(mail.html.indexOf('返信はこのまま') < mail.html.indexOf('LINEで相談する'));
+assert.ok(!mail.text.includes('AY-CMD') && mail.text.includes('チェックボックスを押すと進捗ページ'));
+assert.ok(mail.text.includes('progress_token=' + token), 'テキストも顧客番号付きLINE追加');
 
 // パース
 assert.deepStrictEqual(JSON.parse(JSON.stringify(ctx.mailCmdParse_('x' + ctx.mailCmdLine_(token, 'SHIRYO') + 'y'))),
@@ -157,7 +161,7 @@ assert.ok(sheets['顧客管理一覧'].rows[0].includes('進捗バー'));
 const mail2 = ctx.lpBuildMail_('sozoku-jikka',1,[],ctx.mailCmdBlock_('件名',token2),token2);
 assert.ok(mail2.html.includes('agentyell.jp/progress/?t='+token2),'一括ボタン');
 assert.ok(mail2.html.includes('action=mail_open'),'開封ピクセル');
-assert.ok(mail2.text.includes('進捗管理に使ってね'));
+assert.ok(mail2.text.includes('チェックボックスを押すと進捗ページ'));
 // 追いかけ: 次回日を過去にすると送信され回数+1
 const frow = sheets['メールコマンド'].rows.find(r=>r[0]===token);
 frow[6]='資料送信済'; frow[18]=new Date(Date.now()-86400000); frow[19]=0; frow[11]='';
@@ -265,6 +269,37 @@ assert.ok(sheets['メールコマンドログ'].rows.some(r=>r[5]==='msg2'), '�
 // 顧客一覧に期限・追いかけ回数
 assert.ok(sheets['顧客管理一覧'].rows[0].includes('有効期限'));
 assert.ok(sheets['顧客管理一覧'].rows[0].includes('追いかけ回数'));
+
+
+// --- 実験機能（2026-12-13）: 相場段階/査定/予約/成約後/停滞一覧/スプシ進捗 ---
+const tExp = ctx.mailCmdIssue_('exp@example.jp','sozoku-jikka',1,['実家が空き家のままになっている']);
+assert.deepStrictEqual(JSON.parse(JSON.stringify(ctx.mailCmdParse_(ctx.mailCmdLine_(tExp,'MARKET')))),{token:tExp,verb:'MARKET'});
+assert.strictEqual(ctx.mailCmdFire_({token:tExp,verb:'MARKET'},'exp@example.jp','地区：',''),'market_ask');
+assert.strictEqual(ctx.mailCmdFire_({token:tExp,verb:'MARKET'},'exp@example.jp','地区：川西市南花屋敷',''),'market_sent');
+assert.ok(sent.some(m=>m.to==='exp@example.jp'&&/坪単価の目安は約66\.1万円/.test(m.t)&&/保証するものではありません/.test(m.t)),'相場目安+注記');
+assert.strictEqual(ctx.mailCmdFire_({token:tExp,verb:'SATEI'},'exp@example.jp','所在地：川西市南花屋敷\n土地面積（㎡）：100\n建物面積（㎡）：80\n築年数：40',''),'satei_sent');
+assert.ok(sent.some(m=>m.to==='exp@example.jp'&&/1,200万円/.test(m.t)&&/正式な査定は現地/.test(m.t)),'査定目安+根拠注記');
+assert.strictEqual(ctx.mailCmdFire_({token:tExp,verb:'YOYAKU3'},'exp@example.jp','お名前：実験\n電話番号：090\n希望日（あれば）：12/20',''),'yoyaku_done');
+assert.ok(sent.some(m=>m.to==='exp@example.jp'&&/まだ予約確定ではない/.test(m.t)),'予約は希望受付のみ');
+const sentYoyaku=sent.length;
+assert.strictEqual(ctx.mailCmdFire_({token:tExp,verb:'YOYAKU3'},'exp@example.jp','希望日（あれば）：12/20',''),'yoyaku_done');
+assert.strictEqual(sent.length,sentYoyaku,'予約希望重複は再送なし');
+assert.strictEqual(ctx.mailCmdSendPostDeal_(tExp),'sent');
+assert.strictEqual(ctx.mailCmdSendPostDeal_(tExp),'already_sent','成約後依頼は二重送信なし');
+assert.ok(sent.some(m=>m.to==='exp@example.jp'&&/特典もありません/.test(m.t)&&/紹介料/.test(m.t)),'口コミ特典なし・紹介料なし');
+assert.strictEqual(ctx.mailCmdFire_({token:tExp,verb:'REVIEW'},'exp@example.jp','お名前：実験',''),'review_done');
+assert.strictEqual(ctx.mailCmdFire_({token:tExp,verb:'REFERRAL'},'exp@example.jp','紹介先のお名前：誰か',''),'referral_ask');
+assert.strictEqual(ctx.mailCmdFire_({token:tExp,verb:'REFERRAL'},'exp@example.jp','紹介する方の同意：得ています\n紹介先のお名前：誰か',''),'referral_done');
+const expRow=sheets['メールコマンド'].rows.find(r=>r[0]===tExp);
+assert.strictEqual(expRow[22],'相場送信済'); assert.ok(/1,200万円/.test(expRow[23])); assert.strictEqual(expRow[25],'土曜（12/20）');
+// 停滞一覧＋顧客一覧の実験列
+const tStall=ctx.mailCmdIssue_('stall@example.jp','sozoku-jikka',1,['実家が空き家のままになっている']);
+const stallRow=sheets['メールコマンド'].rows.find(r=>r[0]===tStall);
+stallRow[17]=new Date(Date.now()-15*86400000); stallRow[6]='資料送信済'; stallRow[11]='';
+ctx.mailCmdRefreshList_();
+assert.ok(sheets['進捗止まり一覧'].rows.some(r=>r[0]===tStall&&r[17]==='停滞14日以上'),'進捗止まり一覧');
+assert.ok(sheets['顧客管理一覧'].rows[0].includes('停滞判定')&&sheets['顧客管理一覧'].rows[0].includes('査定結果'),'一覧に停滞・実験列');
+assert.ok(sheets['顧客管理一覧'].rows.some(r=>r[0]===tExp&&/1,200万円/.test(String(r[20]))),'スプシに査定進捗');
 
 // シート状態・ログ
 sheets['メールコマンド'].rows[1][6]='案内停止';
