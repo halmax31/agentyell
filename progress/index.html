@@ -50,7 +50,11 @@ h2{font-size:19px;color:#1C3B8C;border-left:5px solid #E84080;padding-left:12px;
 var GAS='https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
 var token=new URLSearchParams(location.search).get('t')||'';
 var list=document.getElementById('list'),send=document.getElementById('send'),msg=document.getElementById('msg');
-function post(body){return fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)}).then(function(r){return r.json();});}
+function post(body,retry){var c=('AbortController' in window)?new AbortController():null;
+var timer=c?setTimeout(function(){c.abort();},12000):null;
+return fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body),signal:c?c.signal:undefined})
+.then(function(r){if(timer)clearTimeout(timer);return r.json();})
+.catch(function(e){if(timer)clearTimeout(timer);if(!retry)return post(body,true);throw e;});}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function refresh(){
 var all=list.querySelectorAll('input'),checked=list.querySelectorAll('input:checked'),
@@ -99,7 +103,7 @@ if(j.slug==='zeikin-fuan'){document.getElementById('taxbox').hidden=false;
 if(j.taxKind)document.getElementById('taxkind').value=j.taxKind;
 if(j.taxDate)document.getElementById('taxdate').value=j.taxDate;}
 list.addEventListener('change',refresh);document.getElementById('taxdate').addEventListener('change',refresh);refresh();consultBtns();
-}).catch(function(){list.innerHTML='<p>読み込めなかったよ。少し待って開き直してね。</p>';});
+}).catch(function(){list.innerHTML='<p>読み込みに時間がかかっているよ。</p><button type="button" onclick="location.reload()">もう一度読み込む</button>';});
 function submit(viaLine){
 var lb=document.getElementById('linebtn');
 send.disabled=true;lb.disabled=true;msg.textContent='送っているよ…';

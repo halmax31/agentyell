@@ -91,6 +91,9 @@ const linkRes = ctx.mailCmdProgressLink_({token: linkToken, userId: 'U'+'c'.repe
 assert.ok(linkRes.ok && linkRes.linked && linkRes.linePushed, 'progress_linkで現在ステータス送信');
 assert.ok(linePushes[linePushes.length-1].body.messages[0].text.includes('顧客番号: ' + linkToken), 'LINEへ顧客番号');
 assert.ok(!ctx.mailCmdProgressLink_({token: linkToken, userId: 'bad'}).ok, 'progress_link bad_user');
+const conflictRes = ctx.mailCmdProgressLink_({token: linkToken, userId: 'U'+'e'.repeat(32)});
+assert.ok(conflictRes.conflict && !conflictRes.linePushed, '別LINE競合時は進捗を送らない');
+assert.ok(prog.includes('AbortController') && prog.includes('もう一度読み込む'), '進捗ページ読み込みタイムアウト+再試行');
 assert.ok(!ctx.mailCmdProgressLink_({token: 'AY0000000000', userId: 'U'+'b'.repeat(32)}).ok, 'progress_link bad_token');
 assert.ok(liff.includes('lp_mail') && liff.includes('メールで受け取る'), 'LINEエラー時はメールへ');
 assert.ok(!/>1\.</.test(mail.html), '番号列挙なし');
