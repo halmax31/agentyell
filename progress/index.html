@@ -97,9 +97,9 @@ if(j&&j.ok){
 [].forEach.call(list.querySelectorAll('input:checked:not(:disabled)'),function(b){
 b.disabled=true;var l=b.closest('label');l.classList.remove('picked');l.classList.add('done');
 l.insertAdjacentHTML('beforeend','<span class="badge">できたね</span>');});
-if(viaLine&&!inLine){msg.textContent='記録したよ。LINEを開くね…';location.href=LIFF_PROGRESS;return;}
-msg.textContent=viaLine?'記録したよ。LINEにも進捗を送ったよ。相談だけでもOKだよ。'
-:'記録したよ。進捗メールも送ったよ。相談だけでもOKだよ。';
+if(viaLine&&!j.linePushed){msg.textContent='記録したよ。LINEを開いて成功を伝えるね…';location.href=LIFF_PROGRESS;return;}
+msg.textContent=j.linePushed?'送信、成功したよ。LINEにも成功を伝えたよ。相談だけでもOKだよ。'
+:(j.hasEmail?'記録したよ。進捗メールも送ったよ。相談だけでもOKだよ。':'記録したよ。相談だけでもOKだよ。');
 }else msg.textContent='送れなかったよ。もう一度押してね。';
 refresh();})
 .catch(function(){msg.textContent='送れなかったよ。もう一度押してね。';refresh();});

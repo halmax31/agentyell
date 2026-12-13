@@ -13,7 +13,7 @@ setValue(v) { self.rows[r - 1] = self.rows[r - 1] || []; self.rows[r - 1][c - 1]
 setBackground() { return this;}, setFontColor() { return this;}, setFontWeight() { return this;}};},
 appendRow(row) { this.rows.push(row.slice());}, setFrozenRows() {}};
 }
-const sent = [], cases = [];
+const sent = [], cases = [], linePushes = [];
 const ctx = {
 console, Logger: { log() {}}, SS_ID: 'test', MAIL_FROM: 'hello@agentyell.jp',
 Utilities: { getUuid: (() => { let n=0; return () => 'abcdef01'+String(++n).padStart(2,'0')+'-4567-89ab-cdef-0123456789ab'; })()},
@@ -24,6 +24,8 @@ GmailApp: { sendEmail: (to, s, t, o) => sent.push({ to, s, t, html: o && o.htmlB
 MailApp: { sendEmail: o => sent.push({ to: o.to, s: o.subject, t: o.body})},
 cell_: v => v, mailFooter_: () => 'FOOTER', mailShell_: h => '<html>' + h + '</html>',
 saveQuickAssessCase_: (...a) => { cases.push(a); return '042';},
+PropertiesService: { getScriptProperties: () => ({ getProperty: k => k === 'LINE_ACCESS_TOKEN' ? 'test-token' : null })},
+UrlFetchApp: { fetch: (url, o) => { linePushes.push({ url, body: JSON.parse(o.payload)}); return { getResponseCode: () => 200 };}},
 };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(__dirname + '/../gas-copy/LiffLp.js', 'utf8'), ctx);
@@ -65,7 +67,8 @@ assert.ok(liff.includes('progress_link') && liff.includes('liff.state'), 'LINE�
 assert.ok(prog.includes('0TpJdzv3/?progress_token='), '進捗ページLIFF URLはスラッシュ形式');
 assert.ok(prog.includes('id="linebtn" disabled') && prog.includes('チェックするとLINEで送れるよ'), 'LINEボタンはチェック前グレー無効');
 assert.ok(prog.includes("lb.classList.toggle('on',!!fresh.length)"), '新規チェックでLINE緑有効');
-assert.ok(prog.includes('viaLine&&!inLine') && prog.includes('submit(true)'), 'LINE内では遷移せず送信のみ（チェック消失ループ防止）');
+assert.ok(prog.includes('viaLine&&!j.linePushed') && prog.includes('submit(true)'), 'LINE未通知時のみLIFFへ（成功通知の着地）');
+assert.ok(prog.includes('LINEにも成功を伝えたよ'), '成功をLINEでも伝えた表示');
 // progress_link: LINEひも付け
 const linkToken = ctx.mailCmdIssue_('link@example.jp', 'sozoku-jikka', 1, ['実家が空き家のままになっている']);
 const linkRes = ctx.mailCmdProgressLink_({token: linkToken, userId: 'U'+'c'.repeat(32)});
@@ -153,6 +156,24 @@ const frow = sheets['メールコマンド'].rows.find(r=>r[0]===token);
 frow[6]='資料送信済'; frow[18]=new Date(Date.now()-86400000); frow[19]=0; frow[11]='';
 assert.strictEqual(ctx.mailCmdFollowDaily(),1);
 assert.strictEqual(frow[19],1);
+
+
+// 進捗送信成功→LINEでも成功を伝える（未連携→ひも付け時／連携後は更新時／二重防止／メール返信経由）
+const lineToken = ctx.mailCmdIssue_('linepush@example.jp','sozoku-jikka',1,[]);
+const puNoLine = ctx.mailCmdProgressUpdate_({token:lineToken,done:[1]});
+assert.strictEqual(puNoLine.linePushed,false,'未連携ではLINE通知なし');
+const pushesBefore = linePushes.length;
+const linkPush = ctx.mailCmdProgressLink_({token:lineToken,userId:'U'+'d'.repeat(32)});
+assert.strictEqual(linkPush.linePushed,true,'ひも付け時に成功をLINEへ');
+assert.strictEqual(linePushes.length,pushesBefore+1);
+assert.ok(linePushes[linePushes.length-1].body.messages[0].text.includes('進捗の送信、成功したよ'),'成功文面');
+ctx.mailCmdProgressLink_({token:lineToken,userId:'U'+'d'.repeat(32)});
+assert.strictEqual(linePushes.length,pushesBefore+1,'同じ進捗は二重送信しない');
+const puLine = ctx.mailCmdProgressUpdate_({token:lineToken,done:[1,2]});
+assert.strictEqual(puLine.linePushed,true,'連携後の更新でもLINEへ成功通知');
+assert.strictEqual(linePushes.length,pushesBefore+2);
+assert.strictEqual(ctx.mailCmdFire_({token:lineToken,verb:'TODO3'},'linepush@example.jp','',''),'todo_done');
+assert.strictEqual(linePushes.length,pushesBefore+3,'メール返信の進捗でもLINEへ成功通知');
 
 // シート状態・ログ
 sheets['メールコマンド'].rows[1][6]='案内停止';
