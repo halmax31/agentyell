@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-13: 実装2+3 診断型入口＋空き家前実家相談（BERGER）。HP案内図/空き家ページ・悩みLP4本（生成元build-ad-lp/ad-lp-data）・LINE（LiffLp/LineTalk）に「煽りなし・次にやること1つ」「まだ住んでいる実家相談OK・残置物は分ける段取りから」を最小反映。sozoku/akiya LPに空き家前チェック項目追加しGAS itemAdviceとキー一致接続。テスト（verify-site 236/236・LINE単体651件・gas-copy隔離push確認）→本番GAS@201（両デプロイメント）→サイトde66211 push・本番表示確認済み。法務：処分代行と読める表現は回避（段取り相談まで）、保証・煽り表現なし。
+
 - 2026-12-13: 案内図カード/LP CTA計測の点検＋不足補完（BERGER）。トップ案内図6枚は既に data-track=guide-sozoku/akiya/urenai/area/fee/about 付きで本番配信済み・track.js委譲で cta_click(track=guide-*)＋Clarity送信をスタブDOMテストで実証（カード別クリック率は cta_click×track÷トップ表示で算出可。GA4管理画面で見るにはカスタムディメンション track 登録が引き続き必要＝research/ga4-custom-dimensions-register.py、ハルマ作業）。LP CTAは data-lp-cta→lp_cta(lp/position/kind) が全11LPに有ったが、スマホ固定バー（電話/LINE/案内図）が lp_cta から漏れていたため日本語LP8本＋生成元 build-lp.js の MCTA_HTML に data-lp-cta=bar/data-kind=phone|line|guide を追加（data-track=bar-* は系列維持のため併存）。urenai末尾「無料AI査定」リンクの未計測も data-lp-cta=links/kind=assess で補完。属性追加のみ・見た目変更なし。テスト空間スタブDOM 5/5→verify-site 236/236。
 
 - 2026-12-12: 投稿別漏斗計測を実装（BERGER）。プロフィール遷移→リンククリック→LINE追加→査定開始を投稿別に集計する形に。穴4件を修正：①LINE follow（友だち追加）がwebhookで捨てられ未記録→「LINE漏斗ログ」シートに line_follow/unfollow/line_assess_start/complete を記録（IDはハッシュのみ）②utm_content（投稿ID）が無く投稿別に割れない→track.jsが流入UTMをfirst-touch保持し cta/links/line_tap等に attr_* 付与＋投稿別着地 funnel_landing ③/links/内部リンクの固定utm_source=instagram上書き→流入UTM引き継ぎ ④LINE査定開始が未記録→開始ログ追加。計測シートに「投稿別漏斗日次」「投稿インサイト入力」タブ追加（日次ループ相乗り、IGプロフィール遷移は入力タブ転記方式）。scripts/utm-link.js（投稿別リンク生成）・scripts/test-funnel.js（23件）新設。テスト空間→gas-copy push→本番GAS@158/@159、verify-site 236/236。限界：プロフィールリンク経由とLINE追加は投稿別に割れない（全体実測＋line_tapで読む）。残：GA4カスタムディメンション attr_* 登録（ハルマ作業、register.py追加済み）、投稿別リンクの実運用、日次ループへのIG転記追加。詳細 research/funnel-measurement-2026-12-12.md。
