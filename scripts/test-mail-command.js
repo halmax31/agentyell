@@ -1,0 +1,160 @@
+// MailCommand.js ローカル検証（GASスタブ）: node scripts/test-mail-command.js
+const fs = require('fs'), vm = require('vm'), assert = require('assert');
+const sheets = {};
+function mkSheet(name) {
+return { name, rows: [],
+getLastRow() { return this.rows.length;},
+getRange(r, c, nr, nc) { const self = this; return {
+setValues(v) { v.forEach((row, i) => { self.rows[r - 1 + i] = self.rows[r - 1 + i] || [];
+row.forEach((x, j) => self.rows[r - 1 + i][c - 1 + j] = x);});},
+getValues() { const out = []; for (let i = 0; i < (nr || 1); i++) { const row = [];
+for (let j = 0; j < (nc || 1); j++) row.push((self.rows[r - 1 + i] || [])[c - 1 + j]?? ''); out.push(row);} return out;},
+setValue(v) { self.rows[r - 1] = self.rows[r - 1] || []; self.rows[r - 1][c - 1] = v;}, clearContent() { for(let i=0;i<(nr||1);i++) for(let j=0;j<(nc||1);j++){ if(self.rows[r-1+i]) self.rows[r-1+i][c-1+j]=''; } },
+setBackground() { return this;}, setFontColor() { return this;}, setFontWeight() { return this;}};},
+appendRow(row) { this.rows.push(row.slice());}, setFrozenRows() {}};
+}
+const sent = [], cases = [];
+const ctx = {
+console, Logger: { log() {}}, SS_ID: 'test', MAIL_FROM: 'hello@agentyell.jp',
+Utilities: { getUuid: (() => { let n=0; return () => 'abcdef01'+String(++n).padStart(2,'0')+'-4567-89ab-cdef-0123456789ab'; })()},
+LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {}})},
+SpreadsheetApp: { openById: () => ({ getSheetByName: n => sheets[n] || null,
+insertSheet: n => (sheets[n] = mkSheet(n))})},
+GmailApp: { sendEmail: (to, s, t, o) => sent.push({ to, s, t, html: o && o.htmlBody})},
+MailApp: { sendEmail: o => sent.push({ to: o.to, s: o.subject, t: o.body})},
+cell_: v => v, mailFooter_: () => 'FOOTER', mailShell_: h => '<html>' + h + '</html>',
+saveQuickAssessCase_: (...a) => { cases.push(a); return '042';},
+};
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(__dirname + '/../gas-copy/LiffLp.js', 'utf8'), ctx);
+vm.runInContext(fs.readFileSync(__dirname + '/../gas-copy/MailCommand.js', 'utf8'), ctx);
+
+// 発行→ブロック
+const token = ctx.mailCmdIssue_('User@Example.jp', 'sozoku-jikka', 2, ['実家が空き家のままになっている']);
+assert.match(token, /^AY[0-9A-Z]{10}$/);
+const block = ctx.mailCmdBlock_('件名', token);
+assert.ok(block.text.includes('このまま送信ください') && block.text.includes('AY-CMD ' + token + ' SOUDAN'));
+assert.ok(block.html.includes('mailto:hello@agentyell.jp') && block.html.includes(encodeURIComponent('')));
+assert.ok([...block.html.matchAll(/href="(mailto:[^"]+)"/g)].some(m => decodeURIComponent(m[1]).includes('お名前：')));
+
+// HTMLメールへ埋め込み
+block.token = token;
+const mail = ctx.lpBuildMail_('sozoku-jikka', 2, ['実家が空き家のままになっている'], block, token);
+assert.ok(!mail.html.includes('\uD83E\uDD89') && !mail.text.includes('\uD83E\uDD89'), 'メールに絵文字なし（文字化け防止）');
+assert.ok(mail.html.includes('ailekun-mail.png'), 'エールくん画像');
+assert.ok(!mail.html.includes('できたら押す'), 'メール内チェックは即送信しない');
+assert.ok(![...mail.html.matchAll(/href="(mailto:[^"]+)"/g)].some(m => decodeURIComponent(m[1]).includes('TODO')), 'TODO mailtoなし');
+assert.ok(mail.html.includes('LINEで進捗を送る'), 'LINE主ボタン');
+assert.ok(mail.html.includes('LINEが開けない人はメールで進捗を送る'), 'メール副ボタン');
+assert.ok(mail.html.indexOf('LINEで進捗を送る') < mail.html.indexOf('LINEが開けない人はメールで'), 'LINEが先');
+assert.ok(mail.html.includes('liff.line.me/2013154328-0TpJdzv3/?progress_token=' + token), 'LINEで進捗');
+assert.ok(mail.html.indexOf('やることリスト') < mail.html.indexOf('LINEで進捗を送る')
+  && mail.html.indexOf('LINEで進捗を送る') < mail.html.indexOf('返信はこのまま送信ください'),
+  '順序: リスト→進捗送信→相談返信');
+const mailDone = ctx.lpBuildMail_('sozoku-jikka', 2, ['実家が空き家のままになっている','税金がいくらか分からない'], block, token, [0]);
+assert.ok(mailDone.html.includes('line-through') && mailDone.html.includes('できたね'), '完了はグレー斜線');
+// 進捗ページ: チェックで即送信せず、完了済みdisabled+斜線、一括送信、LINE、相談ボタン
+const prog = fs.readFileSync(__dirname + '/../progress/index.html', 'utf8');
+assert.ok(prog.includes('checked disabled') && prog.includes('line-through'), '進捗ページ完了表示');
+assert.ok(prog.includes('進捗をまとめて送る') && prog.includes('progress_token'), '進捗ページ一括+LINE');
+assert.ok(prog.indexOf('id="send"') < prog.indexOf('返信はこのまま送信ください'), '進捗ページ順序');
+const liff = fs.readFileSync(__dirname + '/../liff/index.html', 'utf8');
+assert.ok(liff.includes('progress_token') && liff.includes('/progress/?t='), 'LIFF進捗遷移');
+assert.ok(liff.indexOf('liff.init') < liff.indexOf("q.get('progress_token')"), 'progress_tokenはliff.init後に読む');
+assert.ok(liff.includes('progress_link') && liff.includes('liff.state'), 'LINEひも付け+stateフォールバック');
+assert.ok(prog.includes('0TpJdzv3/?progress_token='), '進捗ページLIFF URLはスラッシュ形式');
+// progress_link: LINEひも付け
+const linkToken = ctx.mailCmdIssue_('link@example.jp', 'sozoku-jikka', 1, ['実家が空き家のままになっている']);
+const linkRes = ctx.mailCmdProgressLink_({token: linkToken, userId: 'U'+'c'.repeat(32)});
+assert.ok(linkRes.ok && linkRes.linked, 'progress_link ok');
+assert.ok(!ctx.mailCmdProgressLink_({token: linkToken, userId: 'bad'}).ok, 'progress_link bad_user');
+assert.ok(!ctx.mailCmdProgressLink_({token: 'AY0000000000', userId: 'U'+'b'.repeat(32)}).ok, 'progress_link bad_token');
+assert.ok(liff.includes('lp_mail') && liff.includes('メールで受け取る'), 'LINEエラー時はメールへ');
+assert.ok(!/>1\.</.test(mail.html), '番号列挙なし');
+const lineText = ctx.lpChecklistText_('sozoku-jikka', 1, ['実家が空き家のままになっている']);
+assert.ok(lineText.includes('やることは1つ') && lineText.includes('空き家の管理を決める ―'), 'LINEは当てはまった分だけ・タイトル+説明');
+// 当てはまった数で項目数が増える＋やる順
+const todos3 = ctx.lpTodosFor_(ctx.LP_CHECKLISTS_['sozoku-jikka'],
+['遠方で管理に行けない','税金がいくらか分からない','兄弟姉妹と話がまとまっていない']);
+assert.strictEqual(todos3.length, 3, '当てはまった数だけ増える');
+assert.deepStrictEqual(JSON.parse(JSON.stringify(todos3.map(t=>t.title))), ['相続人を整理する','税金の期限を確認する','遠方の段取りを決める'], 'やる順');
+assert.ok(todos3.every(t=>t.title && t.desc), 'タイトル+説明');
+const mail3 = ctx.lpBuildMail_('sozoku-jikka', 3,
+['遠方で管理に行けない','税金がいくらか分からない','兄弟姉妹と話がまとまっていない'], block, token);
+assert.ok(mail3.html.indexOf('相続人を整理する') < mail3.html.indexOf('税金の期限を確認する')
+  && mail3.html.indexOf('税金の期限を確認する') < mail3.html.indexOf('遠方の段取りを決める'), 'メールもやる順');
+assert.ok(!mail3.html.includes('まず手をつけるなら') && !mail3.html.includes('当てはまったものと、一言'), '重複セクションなし');
+assert.ok(mail.text.includes('AY-CMD') && mail.html.includes('返信はこのまま送信ください'));
+assert.ok(mail.html.indexOf('返信はこのまま') < mail.html.indexOf('LINEで相談する'));
+
+// パース
+assert.deepStrictEqual(JSON.parse(JSON.stringify(ctx.mailCmdParse_('x' + ctx.mailCmdLine_(token, 'SHIRYO') + 'y'))),
+{ token, verb: 'SHIRYO'});
+assert.strictEqual(ctx.mailCmdParse_('AY-CMD ' + token + ' HACK'), null);
+
+// 送信者不一致は発火しない
+assert.strictEqual(ctx.mailCmdFire_({ token, verb: 'SOUDAN'}, 'evil@example.jp', '', ''), 'mismatch');
+assert.strictEqual(cases.length, 0);
+
+// TODO進捗（押せるチェック→記録→確認メール＋hello通知）
+assert.deepStrictEqual(JSON.parse(JSON.stringify(ctx.mailCmdParse_(ctx.mailCmdLine_(token, 'TODO1')))), { token, verb: 'TODO1'});
+assert.strictEqual(ctx.mailCmdFire_({ token, verb: 'TODO1'}, 'user@example.jp', '', ''), 'todo_done');
+assert.strictEqual(ctx.mailCmdFire_({ token, verb: 'TODO1'}, 'user@example.jp', '', ''), 'todo_done');
+assert.strictEqual(sheets['メールコマンド'].rows[1][11], '1', '進捗は重複なし');
+assert.ok(sent.some(m => m.to === 'hello@agentyell.jp' && /\[進捗\]/.test(m.s)), '父へ進捗通知');
+assert.ok(sent.some(m => m.to === 'user@example.jp' && /できたね：進捗 1\/1/.test(m.s)), '本人へ進捗確認（当てはまった1つ分）');
+
+// 資料→相談（案件登録1回）→再相談（重複登録なし）→停止→停止後無効
+assert.strictEqual(ctx.mailCmdFire_({ token, verb: 'SHIRYO'}, 'user@example.jp', '', ''), 'doc_sent');
+const body = '\nお名前：山田\n電話番号：090-0000-0000';
+assert.strictEqual(ctx.mailCmdFire_({ token, verb: 'SOUDAN'}, 'user@example.jp', body, ''), 'accepted');
+assert.strictEqual(cases.length, 1); assert.strictEqual(cases[0][9], '山田'); assert.strictEqual(cases[0][16], 'LPメール相談');
+assert.strictEqual(ctx.mailCmdFire_({ token, verb: 'DENWA'}, 'user@example.jp', body, ''), 'accepted');
+assert.strictEqual(cases.length, 1, '案件は重複登録しない');
+assert.strictEqual(ctx.mailCmdFire_({ token, verb: 'STOP'}, 'user@example.jp', '', ''), 'stopped');
+assert.strictEqual(ctx.mailCmdFire_({ token, verb: 'SOUDAN'}, 'user@example.jp', body, ''), 'stopped_skip');
+assert.strictEqual(ctx.mailCmdFire_({ token: 'AY0000000000', verb: 'SOUDAN'}, 'user@example.jp', '', ''), 'unknown');
+
+
+// --- 進捗管理再設計 ---
+// 一括TODOS
+const token2 = ctx.mailCmdIssue_('bulk@example.jp','sozoku-jikka',1,[]);
+assert.strictEqual(ctx.mailCmdFire_({token:token2,verb:'TODOS'},'bulk@example.jp','できてる番号：1,3,5',''),'todo_done');
+assert.strictEqual(sheets['メールコマンド'].rows.find(r=>r[0]===token2)[11],'1,3,5');
+// LINE一致: 同じLINEユーザーで再発行しても同じ受付ID、メール追加で同一行
+const lt1 = ctx.mailCmdIssue_('','sozoku-jikka',2,[],'U'+'a'.repeat(32));
+const lt2 = ctx.mailCmdIssue_('line@example.jp','sozoku-jikka',2,[],'U'+'a'.repeat(32));
+assert.strictEqual(lt1,lt2);
+const lrow = sheets['メールコマンド'].rows.find(r=>r[0]===lt1);
+assert.strictEqual(lrow[2],'line@example.jp'); assert.strictEqual(lrow[13],'LINE+メール');
+// 進捗ページAPI 一括更新＋再送信
+const pg = ctx.mailCmdProgressGet_({token:token2});
+assert.strictEqual(pg.ok,true); assert.deepStrictEqual(JSON.parse(JSON.stringify(pg.done)),[1,3,5]);
+const pu = ctx.mailCmdProgressUpdate_({token:token2,done:[1,2,3,4,5]});
+assert.strictEqual(pu.ok,true); assert.strictEqual(pu.done.length,5); assert.strictEqual(pu.total,5);
+assert.ok(sent.some(m=>m.to==='bulk@example.jp'&&/進捗 5\/5/.test(m.s)),'完了で進捗再送信');
+// 開封・再開封
+ctx.mailCmdOpen_(token2); ctx.mailCmdOpen_(token2);
+const brow = sheets['メールコマンド'].rows.find(r=>r[0]===token2);
+assert.strictEqual(brow[14],2,'開封回数');
+// 顧客管理一覧
+assert.ok(sheets['顧客管理一覧'] && sheets['顧客管理一覧'].rows.length>=3,'顧客一覧');
+assert.ok(sheets['顧客管理一覧'].rows[0].includes('進捗バー'));
+// メールに進捗ページ＋開封ピクセル＋進捗管理文
+const mail2 = ctx.lpBuildMail_('sozoku-jikka',1,[],ctx.mailCmdBlock_('件名',token2),token2);
+assert.ok(mail2.html.includes('agentyell.jp/progress/?t='+token2),'一括ボタン');
+assert.ok(mail2.html.includes('action=mail_open'),'開封ピクセル');
+assert.ok(mail2.text.includes('進捗管理に使ってね'));
+// 追いかけ: 次回日を過去にすると送信され回数+1
+const frow = sheets['メールコマンド'].rows.find(r=>r[0]===token);
+frow[6]='資料送信済'; frow[18]=new Date(Date.now()-86400000); frow[19]=0; frow[11]='';
+assert.strictEqual(ctx.mailCmdFollowDaily(),1);
+assert.strictEqual(frow[19],1);
+
+// シート状態・ログ
+sheets['メールコマンド'].rows[1][6]='案内停止';
+const main = sheets['メールコマンド'].rows;
+assert.strictEqual(main[1][6], '案内停止'); assert.strictEqual(main[1][9], '042');
+assert.ok(sheets['メールコマンドログ'].rows.length >= 7);
+assert.ok(sent.some(m => m.to === 'hello@agentyell.jp' && /LPメール相談/.test(m.s)));
+console.log('test-mail-command: ALL PASS (' + sent.length + ' mails, log ' + sheets['メールコマンドログ'].rows.length + ' rows)');

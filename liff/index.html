@@ -17,15 +17,31 @@
 var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
 (function () {
   var msg = document.getElementById('msg');
-  var q = new URLSearchParams(location.search);
-  if (q.get('progress_token')) { location.href = 'https://agentyell.jp/progress/?t='
-    + encodeURIComponent(q.get('progress_token')) + '&via=line'; return; }
+  function params() { return new URLSearchParams(location.search); }
+  function goProgress(token) { location.href = 'https://agentyell.jp/progress/?t='
+    + encodeURIComponent(token) + '&via=line'; }
+  // 直接開かれた場合はそのまま進捗へ。LIFF経由では追加パラメータは
+  // liff.state に入っており、liff.init() 完了後にURLへ復元される（LINE公式仕様）。
+  // 初期化前に読むと progress_token が null になりエラーになるため、必ず init 後に読む。
+  if (params().get('progress_token')) { goProgress(params().get('progress_token')); return; }
   if (!LIFF_ID || LIFF_ID.indexOf('__') === 0) { msg.textContent = '準備中だよ。LINEで「相続」と送ってね。'; return; }
   liff.init({ liffId: LIFF_ID }).then(function () {
-    if (!liff.isLoggedIn()) { liff.login(); return; }
+    var q = params();
+    if (q.get('progress_token')) {
+      var token = q.get('progress_token');
+      if (!liff.isLoggedIn()) { goProgress(token); return null; }
+      return liff.getProfile().then(function (profile) {
+        // LINEと顧客行をひも付けてから進捗ページへ（失敗しても遷移は止めない）
+        return fetch(GAS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({ type: 'progress_link', token: token, userId: profile.userId }) })
+          .catch(function () {}).then(function () { goProgress(token); });
+      }).catch(function () { goProgress(token); });
+    }
+    if (!liff.isLoggedIn()) { liff.login(); return null; }
     return liff.getProfile();
   }).then(function (profile) {
     if (!profile) return;
+    var q = params();
     var items = (q.get('items') || '').split('|').filter(Boolean).slice(0, 10);
     return fetch(GAS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify({ type: 'liff_check', userId: profile.userId,
@@ -33,13 +49,19 @@ var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/m
   }).then(function (r) { return r && r.json(); }).then(function (j) {
     if (j && j.ok) { msg.textContent = '送ったよ！LINEのトークを見てね'; }
     else { showMail(); }
-  }).catch(function () { showMail(); });
+  }).catch(function () {
+    var st = params().get('liff.state') || '';
+    var m = st.match(/[?&]progress_token=([^&#]+)/);
+    if (m) { goProgress(decodeURIComponent(m[1])); return; }
+    showMail();
+  });
   function showMail() {
     msg.textContent = 'LINEで送れなかったよ。メールで受け取ってね。';
     document.getElementById('mailbox').hidden = false;
   }
   document.getElementById('mailbtn').onclick = function () {
     var email = document.getElementById('mailaddr').value;
+    var q = params();
     var items = (q.get('items') || '').split('|').filter(Boolean).slice(0, 10);
     fetch(GAS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify({ type: 'lp_mail', email: email, lp_slug: q.get('lp') || '',

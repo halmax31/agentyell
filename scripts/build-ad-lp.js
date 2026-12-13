@@ -237,7 +237,7 @@ var LIFF_ID='${HANDOVER.liffId}',GAS_EP='${HANDOVER.gasEndpoint}';
 function checkedItems(){return [].filter.call(boxes,function(x){return x.checked}).map(function(x){return x.closest('.chk').querySelector('.chk-t').textContent});}
 function refreshHandover(){var items=checkedItems(),n=items.length;
   if(LIFF_ID){document.querySelectorAll('a[data-cta^="line-"]').forEach(function(a){
-    a.href='https://liff.line.me/'+LIFF_ID+'?lp=${d.slug}&n='+n+'&items='+encodeURIComponent(items.join('|'));});}}
+    a.href='https://liff.line.me/'+LIFF_ID+'/?lp=${d.slug}&n='+n+'&items='+encodeURIComponent(items.join('|'));});}}
 boxes.forEach(function(b){b.addEventListener('change',refreshHandover);});
 refreshHandover();
 if(GAS_EP){var mf=document.getElementById('mailform');

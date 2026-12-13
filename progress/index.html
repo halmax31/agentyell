@@ -70,7 +70,7 @@ return '<a class="btn'+(v[3]?' gray':'')+'" href="mailto:hello@agentyell.jp?subj
 document.getElementById('consult').hidden=false;
 }
 if(token)document.getElementById('linebtn').href=
-'https://liff.line.me/2013154328-0TpJdzv3?progress_token='+encodeURIComponent(token);
+'https://liff.line.me/2013154328-0TpJdzv3/?progress_token='+encodeURIComponent(token);
 post({type:'progress_get',token:token}).then(function(j){
 if(!j||!j.ok){list.innerHTML='<p>リンクが見つからなかったよ。メールやLINEのリンクから開いてね。</p>';return;}
 document.querySelector('h1').textContent=j.title;
