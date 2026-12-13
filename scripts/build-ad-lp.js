@@ -90,6 +90,19 @@ img{max-width:100%;display:block}
 .hintbox{margin-top:26px;background:var(--ink);color:#fff;padding:24px 22px;display:flex;gap:18px;align-items:center}
 .hint-num{font-family:'DM Serif Display','Noto Serif JP',serif;font-size:52px;line-height:1;color:#FFB9D2;min-width:56px;text-align:center}
 .hintbox p{font-size:16px;line-height:1.8}
+/* ---------- checklist exit : エールくん誘導でLINE/メール両出口 ---------- */
+.exitbox{display:none;margin-top:18px;background:#fff;border:2px solid var(--pink);padding:24px 22px}
+.exitbox.show{display:block}
+.exit-head{display:flex;gap:16px;align-items:center}
+.exit-head img{width:72px;flex:0 0 72px}
+.exit-bubble{position:relative;background:#FBEAF1;border-radius:14px;padding:14px 18px;font-size:17px;font-weight:700;line-height:1.7;color:var(--ink)}
+.exit-bubble::before{content:"";position:absolute;left:-9px;top:50%;width:16px;height:16px;background:#FBEAF1;transform:translateY(-50%) rotate(45deg)}
+.exitbox .btn{max-width:none}
+.exit-or{display:flex;align-items:center;gap:14px;margin:20px 0 4px;color:var(--mut);font-size:14px;font-weight:700}
+.exit-or::before,.exit-or::after{content:"";flex:1;border-top:1px solid var(--line)}
+#mailform input[type=email]{width:100%;padding:16px;font-size:17px;border:1px solid var(--line);border-radius:4px;font-family:inherit}
+#mailmsg{margin-top:10px;font-size:15px}
+@media(max-width:430px){.exitbox{padding:20px 16px}.exit-head img{width:58px;flex-basis:58px}.exit-bubble{font-size:16px;padding:12px 14px}}
 /* ---------- timeline ---------- */
 .tl{display:grid;grid-template-columns:118px 1fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
 .tl-when{font-family:'Noto Serif JP',serif;font-weight:700;font-size:clamp(30px,8vw,42px);line-height:1.15;color:var(--pink)}
@@ -179,13 +192,19 @@ footer .brand{color:var(--ink);font-size:17px}
 ${cta('fv')}
 ${sec('01', 'Check', '当てはまりますか？', `${checks}
   <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。</p></div>
-  <form id="mailform" style="display:none;margin-top:18px">
-    <p style="font-size:16px;margin-bottom:10px">🦉 メールでも送れるよ。アドレスを教えてね。</p>
-    <input type="email" id="mailaddr" required placeholder="you@example.jp" style="width:100%;max-width:520px;padding:16px;font-size:17px;border:1px solid var(--line);border-radius:4px">
-    <input type="text" id="mailhp" tabindex="-1" autocomplete="off" style="display:none">
-    <button type="submit" class="btn mail" style="border:0;cursor:pointer;width:100%"><span>チェックリストをメールで受け取る</span><span class="arr" aria-hidden="true">→</span></button>
-    <p id="mailmsg" style="margin-top:10px;font-size:15px"></p>
-  </form>`)}
+  <div class="exitbox" id="exitbox" aria-live="polite">
+    <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
+    <p class="exit-bubble" id="exitmsg">当てはまったね。チェックリスト、どっちで受け取る？</p></div>
+    <a class="btn line" data-cta="line-check" href="${LINE}"><span>LINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
+    <p class="exit-or">または</p>
+    <form id="mailform">
+      <input type="email" id="mailaddr" required placeholder="メールアドレス（you@example.jp）" aria-label="メールアドレス">
+      <input type="text" id="mailhp" tabindex="-1" autocomplete="off" style="display:none">
+      <button type="submit" class="btn mail" style="border:0;cursor:pointer;width:100%"><span>メールで受け取る</span><span class="arr" aria-hidden="true">→</span></button>
+      <p id="mailmsg"></p>
+    </form>
+    <p class="note">相談だけでもOKです。しつこい営業はしません。</p>
+  </div>`)}
 ${sec('02', 'Deadline', esc(d.timelineTitle), timeline)}
 ${sec('03', 'Two Ways', '売り方を比べると', compare)}
 ${sec('04', 'About Us', '相談相手について', `<div class="trust">
@@ -210,7 +229,9 @@ document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('
 var boxes=document.querySelectorAll('.chk input'),hint=document.getElementById('hint'),hnum=document.getElementById('hint-num');
 boxes.forEach(function(b){b.addEventListener('change',function(){var n=[].filter.call(boxes,function(x){return x.checked}).length;
   hnum.textContent=n;
-  hint.textContent=n? n+'つ当てはまりました。LINEで「${esc(d.keyword)}」と送ると、チェックリストが届きます。':'1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。';
+  hint.textContent=n? n+'つ当てはまりました。下のエールくんから、LINEかメールでチェックリストを受け取れます。':'1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。';
+  var eb=document.getElementById('exitbox');eb.classList.toggle('show',n>0);
+  if(n)document.getElementById('exitmsg').textContent=n+'つ当てはまったね。チェックリスト、どっちで受け取る？';
   gtag('event','lp_check',{lp_slug:'${d.slug}',count:n});});});
 var LIFF_ID='${HANDOVER.liffId}',GAS_EP='${HANDOVER.gasEndpoint}';
 function checkedItems(){return [].filter.call(boxes,function(x){return x.checked}).map(function(x){return x.closest('.chk').querySelector('.chk-t').textContent});}
@@ -219,7 +240,7 @@ function refreshHandover(){var items=checkedItems(),n=items.length;
     a.href='https://liff.line.me/'+LIFF_ID+'?lp=${d.slug}&n='+n+'&items='+encodeURIComponent(items.join('|'));});}}
 boxes.forEach(function(b){b.addEventListener('change',refreshHandover);});
 refreshHandover();
-if(GAS_EP){var mf=document.getElementById('mailform');mf.style.display='block';
+if(GAS_EP){var mf=document.getElementById('mailform');
   mf.addEventListener('submit',function(ev){ev.preventDefault();
     fetch(GAS_EP,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'lp_mail',email:document.getElementById('mailaddr').value,hp:document.getElementById('mailhp').value,lp_slug:'${d.slug}',count:checkedItems().length,items:checkedItems()})})
     .then(function(r){return r.json()}).then(function(j){document.getElementById('mailmsg').textContent=j.ok?'送ったよ！メールを見てね🦉':'送れなかった…アドレスを確認してね。';})
