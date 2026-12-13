@@ -241,7 +241,7 @@ ${sec('06', 'Questions', 'よくある質問', faq)}
 <footer><span class="brand">AGEnt-YeLL</span><br><span class="nb">合同会社エージェントエール</span>｜<span class="nb">兵庫県川西市火打1-20-10-1105</span><br><span class="nb">営業時間 月〜土 10:00–19:00</span>（日曜・祝日休み）${front?'<br>電話 <a class="nb" href="tel:0727028043">072-702-8043</a>':''}</footer>
 <script>
 document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){
-  gtag('event','cta_click',{lp_slug:'${measureSlug}',cta:a.dataset.cta});
+  gtag('event','cta_click',{lp_slug:'${measureSlug}',cta:a.dataset.cta,track:'adlp-${measureSlug}-'+a.dataset.cta});
   if(window.fbq)fbq('track','Contact',{lp_slug:'${measureSlug}',cta:a.dataset.cta});});});
 var boxes=document.querySelectorAll('.chk input'),hint=document.getElementById('hint'),hnum=document.getElementById('hint-num');
 boxes.forEach(function(b){b.addEventListener('change',function(){var n=[].filter.call(boxes,function(x){return x.checked}).length;
