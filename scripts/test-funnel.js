@@ -202,5 +202,28 @@ eq('週次 2週目 コホート0で変換率空欄', [wRows[1][11], wRows[1][13]
 ok('週次 直近週に未成熟メモ', /未成熟/.test(wRows[1][14]));
 eq('週次 空入力', aSandbox.buildLineWeeklyRows_([]), []);
 
+
+// ---------- Analytics.js buildWorryVerdictRows_（勝ち悩み判定） ----------
+{
+  const rows = aSandbox.buildWorryVerdictRows_({
+    'sozoku-jikka': {arrivals:200,checks:40,ctas:20,handovers:10,line:8,consults:3,progress:4,spend:7000,adClicks:100},
+    'akiya-hochi': {arrivals:160,checks:10,ctas:0,handovers:0},
+    'urenai-ie': {arrivals:12,checks:3,ctas:1,handovers:1,consults:1},
+    'zeikin-fuan': {arrivals:80,checks:2,ctas:0,handovers:0},
+    'akiya-kaitori': {arrivals:60,checks:30,ctas:3,handovers:1},
+    'nimotsu-sonomama': {arrivals:40,checks:10,ctas:5,handovers:3,consults:0}
+  });
+  const bySlug = {}; rows.forEach(r=>bySlug[r[2]]=r);
+  eq('勝ち悩み 6件', rows.length, 6);
+  eq('勝ち悩み 1位は相続', rows[0][2], 'sozoku-jikka');
+  eq('勝ち悩み 勝ち候補', bySlug['sozoku-jikka'][3], '勝ち候補');
+  eq('勝ち悩み CPC/着地単価', [bySlug['sozoku-jikka'][19],bySlug['sozoku-jikka'][20]], [70,700]);
+  eq('勝ち悩み 150到達ゼロ着地は要改善', bySlug['akiya-hochi'][3], '要改善');
+  eq('勝ち悩み n=1は候補・要追跡', bySlug['urenai-ie'][3], '候補・要追跡');
+  eq('勝ち悩み チェック率低はFV改善', bySlug['zeikin-fuan'][21], 'FV・悩み表現');
+  eq('勝ち悩み 出口詰まり', bySlug['akiya-kaitori'][21], '出口');
+  eq('勝ち悩み 空入力でも6件データ不足', aSandbox.buildWorryVerdictRows_({}).every(r=>r[3]==='データ不足'), true);
+}
+
 console.log(`\n${pass} pass / ${fail} fail`);
 process.exit(fail ? 1 : 0);
