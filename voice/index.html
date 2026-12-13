@@ -328,12 +328,12 @@ footer a{color:rgba(255,255,255,.5)}
       <div class="form-title">声を投稿する</div>
       <div class="form-sub">
         当社で売却・購入された方、相談だけされた方のご感想を募集しています。<br>
-        良かった点も、気になった点も、そのまま自由にお書きください。星の数や内容の指定はありません。投稿への特典・謝礼もありません。
+        必須はご感想だけです。一言でも大丈夫です。他の項目はすべて任意です。<br>良かった点も、気になった点も、そのまま自由にお書きください。星の数や内容の指定はありません。投稿への特典・謝礼もありません。
       </div>
       <form id="review-form-el" novalidate>
         <div class="field">
-          <label>あなたはどちらですか？ <span style="color:var(--pink)">*</span></label>
-          <select name="type" id="r-type" required>
+          <label>あなたはどちらですか？ <span style="color:var(--muted);font-size:12px">（任意）</span></label>
+          <select name="type" id="r-type">
             <option value="">選択してください</option>
             <option value="売却(成約)">売却で成約した</option>
             <option value="購入(成約)">購入で成約した</option>
@@ -343,12 +343,12 @@ footer a{color:rgba(255,255,255,.5)}
         </div>
         <div class="field-row">
           <div class="field">
-            <label for="r-area">お住まいの地域 <span style="color:var(--pink)">*</span></label>
-            <input type="text" name="area" id="r-area" maxlength="30" placeholder="例：川西市" required>
+            <label for="r-area">お住まいの地域 <span style="color:var(--muted);font-size:12px">（任意）</span></label>
+            <input type="text" name="area" id="r-area" maxlength="30" placeholder="例：川西市">
           </div>
           <div class="field">
-            <label for="r-age">年代 <span style="color:var(--pink)">*</span></label>
-            <select name="age" id="r-age" required>
+            <label for="r-age">年代 <span style="color:var(--muted);font-size:12px">（任意）</span></label>
+            <select name="age" id="r-age">
               <option value="">選択してください</option>
               <option>10代</option><option>20代</option><option>30代</option><option>40代</option>
               <option>50代</option><option>60代</option><option>70代</option><option>80代以上</option>
@@ -356,9 +356,9 @@ footer a{color:rgba(255,255,255,.5)}
           </div>
         </div>
         <div class="field">
-          <label for="r-name">お名前（ニックネーム可・空欄でもOK）</label>
+          <label for="r-name">お名前 <span style="color:var(--muted);font-size:12px">（任意・ニックネーム可）</span></label>
           <input type="text" name="name" id="r-name" maxlength="20" placeholder="例：田中" autocomplete="off">
-          <p class="form-note" style="text-align:left;margin-top:6px">お名前を入れた場合も、地域・年代とあわせて「田中さん（川西市・50代）」のように掲載します。</p>
+          <p class="form-note" style="text-align:left;margin-top:6px">入れた項目だけ掲載します。例：「田中さん（川西市・50代）」。すべて空欄の場合は「ご利用者様」と掲載します。</p>
         </div>
         <div style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true">
           <label>この欄は空のままにしてください<input type="text" name="website" id="r-website" tabindex="-1" autocomplete="off"></label>
@@ -375,7 +375,7 @@ footer a{color:rgba(255,255,255,.5)}
         </div>
         <div class="field">
           <label>ご感想・コメント <span style="color:var(--pink)">*</span></label>
-          <textarea name="comment" id="r-comment" placeholder="良かった点も、気になった点も、自由にお書きください。（10文字以上）" minlength="10" maxlength="1000" required></textarea>
+          <textarea name="comment" id="r-comment" placeholder="一言でも大丈夫です。良かった点も、気になった点も、自由にお書きください。" maxlength="1000" required></textarea>
         </div>
         <div class="submit-area">
           <button type="submit" class="btn-submit" data-track="voice-submit">
@@ -452,12 +452,7 @@ document.getElementById('review-form-el').addEventListener('submit',async(e)=>{
   const f=e.target,btn=f.querySelector('.btn-submit');
   const v=(id)=>(document.getElementById(id).value||'').trim();
   const stars=(f.querySelector('input[name=stars]:checked')||{}).value||'';
-  const miss=[];
-  if(!v('r-type'))miss.push('あなたはどちらですか');
-  if(!v('r-area'))miss.push('お住まいの地域');
-  if(!v('r-age'))miss.push('年代');
-  if(v('r-comment').length<10)miss.push('ご感想（10文字以上）');
-  if(miss.length){alert('次の項目を入力してください：\n・'+miss.join('\n・'));return;}
+  if(!v('r-comment')){alert('ご感想を入力してください。一言でも大丈夫です。');document.getElementById('r-comment').focus();return;}
   btn.disabled=true;btn.innerHTML='送信中...';
   try{
     await fetch(REVIEW_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
