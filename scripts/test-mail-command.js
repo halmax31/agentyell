@@ -66,6 +66,7 @@ const mailDone = ctx.lpBuildMail_('sozoku-jikka', 2, ['実家が空き家のま�
 assert.ok(mailDone.html.includes('line-through') && mailDone.html.includes('できたね'), '完了はグレー斜線');
 // 進捗ページ: チェックで即送信せず、完了済みdisabled+斜線、一括送信、LINE、相談ボタン
 const prog = fs.readFileSync(__dirname + '/../progress/index.html', 'utf8');
+new Function(prog.match(/<script>([\s\S]*)<\/script>/)[1]); // 構文エラーで読み込み固まり再発防止
 assert.ok(prog.includes('checked disabled') && prog.includes('line-through'), '進捗ページ完了表示');
 assert.ok(prog.includes('進捗をまとめて送る') && prog.includes('progress_token'), '進捗ページ一括+LINE');
 assert.ok(prog.indexOf('id="send"') < prog.indexOf('相談したいときは'), '進捗ページ順序');
@@ -89,7 +90,10 @@ assert.ok(prog.includes('LINEにも成功を伝えたよ'), '成功をLINEでも
 const linkToken = ctx.mailCmdIssue_('link@example.jp', 'sozoku-jikka', 1, ['実家が空き家のままになっている']);
 const linkRes = ctx.mailCmdProgressLink_({token: linkToken, userId: 'U'+'c'.repeat(32)});
 assert.ok(linkRes.ok && linkRes.linked && linkRes.linePushed, 'progress_linkで現在ステータス送信');
-assert.ok(linePushes[linePushes.length-1].body.messages[0].text.includes('顧客番号: ' + linkToken), 'LINEへ顧客番号');
+assert.ok(JSON.stringify(linePushes[linePushes.length-1].body.messages[0]).includes('顧客番号: ' + linkToken), 'LINEへ顧客番号');
+assert.strictEqual(linePushes[linePushes.length-1].body.messages[0].type,'flex','LINEは画像付きFlexカード');
+assert.ok(JSON.stringify(linePushes[linePushes.length-1].body.messages[0]).includes('progress-card.png'),'管理画面画像');
+assert.ok(JSON.stringify(linePushes[linePushes.length-1].body.messages[0]).includes('管理画面で進捗を送る'),'ボタンタップで次へ');
 assert.ok(!ctx.mailCmdProgressLink_({token: linkToken, userId: 'bad'}).ok, 'progress_link bad_user');
 const conflictRes = ctx.mailCmdProgressLink_({token: linkToken, userId: 'U'+'e'.repeat(32)});
 assert.ok(conflictRes.conflict && !conflictRes.linePushed, '別LINE競合時は進捗を送らない');
@@ -99,7 +103,8 @@ assert.ok(liff.includes('lp_mail') && liff.includes('メールで受け取る'),
 assert.ok(!/>1\.</.test(mail.html), '番号列挙なし');
 const lineText = ctx.lpChecklistText_('sozoku-jikka', 1, ['実家が空き家のままになっている']);
 assert.ok(lineText.includes('流入元LP: 相続した実家の整理チェックリスト（sozoku-jikka）'), 'LINEに流入元LP表示');
-assert.ok(lineText.includes('やることは1つ') && lineText.includes('空き家の管理を決める ―'), 'LINEは当てはまった分だけ・タイトル+説明');
+assert.ok(lineText.includes('やることは1つ') && lineText.includes('まずは「空き家の管理を決める」'), 'LINE短文・次の一手のみ');
+assert.ok(lineText.length<160 && !lineText.includes('□'), 'LINE文短縮・リスト列挙なし');
 // 当てはまった数で項目数が増える＋やる順
 const todos3 = ctx.lpTodosFor_(ctx.LP_CHECKLISTS_['sozoku-jikka'],
 ['遠方で管理に行けない','税金がいくらか分からない','兄弟姉妹と話がまとまっていない']);
@@ -188,7 +193,7 @@ const pushesBefore = linePushes.length;
 const linkPush = ctx.mailCmdProgressLink_({token:lineToken,userId:'U'+'d'.repeat(32)});
 assert.strictEqual(linkPush.linePushed,true,'ひも付け時に成功をLINEへ');
 assert.strictEqual(linePushes.length,pushesBefore+1);
-assert.ok(linePushes[linePushes.length-1].body.messages[0].text.includes('進捗の送信、成功したよ'),'成功文面');
+assert.ok(JSON.stringify(linePushes[linePushes.length-1].body.messages[0]).includes('進捗の送信、成功したよ'),'成功文面');
 ctx.mailCmdProgressLink_({token:lineToken,userId:'U'+'d'.repeat(32)});
 assert.strictEqual(linePushes.length,pushesBefore+1,'同じ進捗は二重送信しない');
 const puLine = ctx.mailCmdProgressUpdate_({token:lineToken,done:[1,2]});

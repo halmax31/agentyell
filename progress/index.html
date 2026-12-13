@@ -72,8 +72,7 @@ send.textContent=fresh.length?'進捗をまとめて送る（新しく'+fresh.le
 function consultBtns(){
 var verbs=[['SOUDAN','相談したい','このまま送信するだけで、担当から返信します',false],
 ['SHIRYO','次の資料がほしい','手順と期限をまとめたメールが自動で届きます',false],
-['DENWA','電話で相談したい','電話番号を書いて送信してください',false],
-]];
+['DENWA','電話で相談したい','電話番号を書いて送信してください',false]];
 document.getElementById('consultbtns').innerHTML=verbs.map(function(v){
 var body='【AY-CMD '+token+' '+v[0]+'】\n※このまま送信ください（上の行は消さないでください）\n\n'
 +(v[0]==='SOUDAN'?'相談したいです。\n\nお名前：\n今の状況（一言でOK）：'
