@@ -14,6 +14,8 @@ const LINE = 'https://lin.ee/lTGIkc2', MAIL = 'mailto:hello@agentyell.jp';
 const HANDOVER = JSON.parse(fs.readFileSync(path.join(__dirname, 'lp-handover-config.json'), 'utf8'));
 
 function page(d) {
+  const front = !!d.trustFront; // いいとこ取り: B信頼・許可前倒しを本編に統合
+  const measureSlug = d.slug;
   const checks = d.checklist.map((c, i) =>
     `<label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">${esc(c)}</span><span class="chk-n">0${i + 1}</span></label>`).join('');
   const timeline = d.timeline.map((t, i) =>
@@ -34,7 +36,7 @@ function page(d) {
 <script>try{var q=new URLSearchParams(location.search);if(q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(localStorage.getItem('ae_internal')==='1')window['ga-disable-G-1JHXRYR3V4']=true;}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1JHXRYR3V4');
-(function(){var q=new URLSearchParams(location.search);gtag('event','lp_variant',{lp_slug:'${d.slug}',creative:q.get('creative')||'',utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||''});})();</script>
+(function(){var q=new URLSearchParams(location.search);gtag('event','lp_variant',{lp_slug:'${measureSlug}',creative:q.get('creative')||'',utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||''});})();</script>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1350679777120300');fbq('track','PageView');</script>
 <style>
 :root{--ink:#14204a;--navy:#1C3B8C;--pink:#E84080;--paper:#FBF7F0;--line:#E4DCCB;--mut:#5c5a52}
@@ -167,7 +169,7 @@ footer .brand{color:var(--ink);font-size:17px}
   .chk{font-size:17px;padding:18px 2px}
   .hero-badge{font-size:11px;padding:6px 9px;letter-spacing:.08em}
   .brand{font-size:16px}
-}
+}${front?`/* trust-front (integrated) */.fronttrust{background:#fff;border-bottom:1px solid var(--line)}.fronttrust-in{max-width:720px;margin:0 auto;padding:26px 22px;display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}.fronttrust img{width:84px;height:84px;object-fit:cover;object-position:center 18%;border-radius:50%}.fronttrust .who2{font-size:14px;color:var(--mut);line-height:1.7}.fronttrust .who2 b{color:var(--ink);font-size:17px}.fronttrust .perm{font-family:'Noto Serif JP',serif;font-size:clamp(19px,5vw,23px);line-height:1.65;color:var(--ink);margin-top:4px}.front-perms{max-width:720px;margin:0 auto;padding:0 22px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.front-perms p{background:#FBEAF1;padding:14px 12px;font-size:14px;font-weight:700;line-height:1.65;text-align:center;color:var(--ink)}.sendex{background:#FBF7F0;border:1px solid var(--line);padding:16px 18px;margin-top:18px;font-size:15px;line-height:1.8}.sendex b{display:block;color:var(--ink)}.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.flow3 p{border-top:3px solid var(--pink);padding-top:10px;font-size:14px;line-height:1.65}.flow3 b{display:block;color:var(--ink)}@media(max-width:430px){.fronttrust-in{grid-template-columns:68px 1fr;padding:22px 20px;gap:14px}.fronttrust img{width:68px;height:68px}.front-perms{grid-template-columns:1fr;padding:0 20px 20px}.front-perms p{text-align:left}.flow3{grid-template-columns:1fr}}`:''}
 </style></head><body>
 <header class="hero">
   <img class="hero-bg" src="/assets/img/akiya-old-wooden-house-1080.webp" alt="" fetchpriority="high">
@@ -188,13 +190,13 @@ footer .brand{color:var(--ink);font-size:17px}
   <div class="stat"><b>1<i>人</i></b><span>代表が一貫担当</span></div>
   <div class="stat"><b>0<i>円</i></b><span>相談・査定</span></div>
 </div>
-<div class="wrap">
+${front?`<section class="fronttrust" aria-label="相談相手と安心材料"><div class="fronttrust-in"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治"><div><p class="who2"><b>代表　瀧幸治</b>（宅地建物取引士）<br>川西拠点・相談から成約まで一貫担当｜兵庫県知事免許（1）第300618号</p><p class="perm">${esc(d.trustFront.permission)}</p></div></div><div class="front-perms"><p>売らなくてもいい</p><p>電話は希望したときだけ</p><p>${esc(d.trustFront.unfinished)}</p></div></section>`:''}<div class="wrap">
 ${sec('01', 'Check', '当てはまりますか？', `${checks}
   <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">当てはまるものに印を付けてね。次にやること1つだけ整理するよ。相談の義務はないよ。</p></div>
   <div class="exitbox" id="exitbox" aria-live="polite">
     <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
     <p class="exit-bubble" id="exitmsg">当てはまったね。次にやること1つから始めよう。チェックリストはLINEがおすすめだよ。</p></div>
-${d.taxDate?`<div class="taxdate"><p>税金の期限や、取得した時期が分かれば教えてね（任意）<small>分かれば期限に合わせて案内するよ。分からなければ空欄のままでOK。</small></p><div class="row"><select id="taxkind" aria-label="日付の種類"><option value="deadline">いつまで（期限）</option><option value="acquired">いつ取ったか（取得時期）</option></select><input type="date" id="taxdate" aria-label="税金の期限または取得時期"></div></div>`:''}
+${front?`<div class="sendex"><b>LINEで送るのは、これだけで大丈夫です</b>${esc(d.trustFront.sendExample)}<div class="flow3"><p><b>1. LINEで送る</b>市区町村と希望だけ</p><p><b>2. 順番を返す</b>次にやること1つを整理</p><p><b>3. 家族で判断</b>売る・売らないは後で</p></div></div>`:''}${d.taxDate?`<div class="taxdate"><p>税金の期限や、取得した時期が分かれば教えてね（任意）<small>分かれば期限に合わせて案内するよ。分からなければ空欄のままでOK。</small></p><div class="row"><select id="taxkind" aria-label="日付の種類"><option value="deadline">いつまで（期限）</option><option value="acquired">いつ取ったか（取得時期）</option></select><input type="date" id="taxdate" aria-label="税金の期限または取得時期"></div></div>`:''}
         <a class="btn line" data-cta="line-check" href="${LINE}"><span>確認してLINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
     <div class="qrbox"><img src="https://qr-official.line.me/gs/M_181zlaqz_GW.png?oat_content=qr" alt="公式LINE QRコード" width="180" height="180" loading="lazy"><p>パソコンの方は、スマホで読み取るとLINEで友だち追加できます。<br>チェック結果は上のLINEボタンか、下のメールで受け取ってください。</p></div>
     <p class="exit-or">LINEが開けない人はメールでどうぞ</p>
@@ -223,18 +225,18 @@ ${sec('06', 'Questions', 'よくある質問', faq)}
   <a class="btn line" id="final-line" data-cta="line-final" href="${LINE}"><span>LINEで相談する</span><span class="arr" aria-hidden="true">→</span></a>
   <a class="btn mail" href="#check"><span>当てはまるものを確認する</span><span class="arr" aria-hidden="true">↑</span></a>
 </section>
-<footer><span class="brand">AGEnt-YeLL</span><br>合同会社エージェントエール｜兵庫県川西市火打1-20-10-1105<br>営業時間 月〜土 10:00–19:00（日曜・祝日休み）</footer>
+<footer><span class="brand">AGEnt-YeLL</span><br>合同会社エージェントエール｜兵庫県川西市火打1-20-10-1105<br>営業時間 月〜土 10:00–19:00（日曜・祝日休み）${front?'<br>電話 <a href="tel:0727028043">072-702-8043</a>':''}</footer>
 <script>
 document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){
-  gtag('event','cta_click',{lp_slug:'${d.slug}',cta:a.dataset.cta});
-  if(window.fbq)fbq('track','Contact',{lp_slug:'${d.slug}',cta:a.dataset.cta});});});
+  gtag('event','cta_click',{lp_slug:'${measureSlug}',cta:a.dataset.cta});
+  if(window.fbq)fbq('track','Contact',{lp_slug:'${measureSlug}',cta:a.dataset.cta});});});
 var boxes=document.querySelectorAll('.chk input'),hint=document.getElementById('hint'),hnum=document.getElementById('hint-num');
 boxes.forEach(function(b){b.addEventListener('change',function(){var n=[].filter.call(boxes,function(x){return x.checked}).length;
   hnum.textContent=n;
   hint.textContent=n? n+'つ当てはまりました。全部やらなくて大丈夫。次にやること1つだけ、チェックリストで渡すね。':'当てはまるものに印を付けてね。次にやること1つだけ整理するよ。相談の義務はないよ。';
   var eb=document.getElementById('exitbox');eb.classList.toggle('show',n>0);
   if(n)document.getElementById('exitmsg').textContent=n+'つ当てはまったね。次にやること1つから始めよう。チェックリストはLINEがおすすめだよ。';
-  gtag('event','lp_check',{lp_slug:'${d.slug}',count:n});});});
+  gtag('event','lp_check',{lp_slug:'${measureSlug}',count:n});});});
 var LIFF_ID='${HANDOVER.liffId}',GAS_EP='${HANDOVER.gasEndpoint}';
 function checkedItems(){return [].filter.call(boxes,function(x){return x.checked}).map(function(x){return x.closest('.chk').querySelector('.chk-t').textContent});}
 function taxParams(){var k=document.getElementById('taxkind'),dt=document.getElementById('taxdate');
@@ -250,7 +252,7 @@ if(GAS_EP){var mf=document.getElementById('mailform');
     fetch(GAS_EP,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'lp_mail',email:document.getElementById('mailaddr').value,hp:document.getElementById('mailhp').value,lp_slug:'${d.slug}',count:checkedItems().length,items:checkedItems(),tax_kind:(document.getElementById('taxkind')||{}).value||'',tax_date:(document.getElementById('taxdate')||{}).value||''})})
     .then(function(r){return r.json()}).then(function(j){document.getElementById('mailmsg').textContent=j.ok?'送ったよ！メールを見てね🦉':'送れなかった…アドレスを確認してね。';})
     .catch(function(){document.getElementById('mailmsg').textContent='送れなかった…LINEでも相談できるよ。';});
-    gtag('event','lp_mail_submit',{lp_slug:'${d.slug}'});});}
+    gtag('event','lp_mail_submit',{lp_slug:'${measureSlug}'});});}
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
