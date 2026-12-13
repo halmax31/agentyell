@@ -9,7 +9,7 @@ body{font-family:-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;background
 label{display:flex;gap:12px;align-items:center;padding:14px 2px;border-bottom:1px solid #EFE9DC;font-size:16px;line-height:1.6;cursor:pointer}
 label:last-child{border-bottom:none}input[type=checkbox]{width:26px;height:26px;accent-color:#E84080;flex:none}
 label.done{color:#9A9AA6;cursor:default}
-label.done.txt{text-decoration:line-through}
+label.done .txt{text-decoration:line-through}.txt b{display:block;font-size:16px;color:#1C3B8C}.txt small{display:block;font-size:13px;color:#5A5A6A;line-height:1.6}label.done .txt b,label.done .txt small{color:#9A9AA6}
 label.done input{accent-color:#B9B9C2}
 label.picked{background:#FFF4F8}
 .badge{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:#9A9AA6}
@@ -22,13 +22,14 @@ button:disabled{background:#C9C9D2}.btn.line{background:#06C755}.btn.gray{backgr
 h2{font-size:17px;color:#1C3B8C;border-left:5px solid #E84080;padding-left:12px;margin:28px 0 12px}
 </style></head><body><div class="wrap">
 <h1>エールくんの進捗管理</h1>
-<p class="lead">できてる項目にチェックを入れて、まとめて送ってね。チェックしただけではまだ送られないよ。すでにできた項目はグレーで斜線が入っているよ。</p>
+<p class="lead">やる順に並んでいるよ。できてる項目にチェックを入れて、まとめて送ってね。チェックしただけではまだ送られないよ。すでにできた項目はグレーで斜線が入っているよ。</p>
 <div class="bar"><i id="fill"></i></div><p class="small" id="count"></p>
 <div class="card" id="list"><p>読み込んでいるよ…</p></div>
 <div id="mailbox" hidden><label style="border:none;padding-bottom:0">進捗メールを受け取るアドレス（任意）</label>
 <input class="mail" id="email" type="email" placeholder="example@mail.jp"></div>
 <button id="send" disabled>チェックして進捗をまとめて送る</button>
-<a class="btn line" id="linebtn" href="https://lin.ee/lTGIkc2">LINEで進捗を送る</a>
+<a class="btn line" id="linebtn" href="https://lin.ee/lTGIkc2">LINEで進捗を送る（おすすめ）</a>
+<p class="small">LINEが開けない・エラーになる人は、この画面でチェックして上のボタンで送ってね。メールでも進捗が届くよ。</p>
 <p id="msg"></p>
 <div id="consult" hidden>
 <h2>返信はこのまま送信ください</h2>
@@ -75,8 +76,10 @@ if(!j||!j.ok){list.innerHTML='<p>リンクが見つからなかったよ。メ�
 document.querySelector('h1').textContent=j.title;
 list.innerHTML=j.lines.map(function(s,i){
 var done=j.done.indexOf(i+1)>=0;
+var ttl=(s&&s.title)?s.title:s, dsc=(s&&s.desc)?s.desc:'';
 return '<label class="'+(done?'done':'')+'"><input type="checkbox" value="'+(i+1)+'"'
-+(done?' checked disabled':'')+'><span class="txt">'+esc(s)+'</span>'
++(done?' checked disabled':'')+'><span class="txt"><b>'+esc(ttl)+'</b>'
++(dsc?'<small>'+esc(dsc)+'</small>':'')+'</span>'
 +(done?'<span class="badge">できたね</span>':'')+'</label>';}).join('');
 if(!j.hasEmail)document.getElementById('mailbox').hidden=false;
 list.addEventListener('change',refresh);refresh();consultBtns();

@@ -6,6 +6,11 @@
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script></head>
 <body><img src="/assets/img/ailekun.webp" alt="エールくん">
 <p id="msg">チェックリストを送っているよ…</p>
+<div id="mailbox" hidden style="max-width:420px;margin:24px auto;text-align:left">
+<p>LINEで送れなかったみたい。メールで受け取ってね。</p>
+<input id="mailaddr" type="email" placeholder="メールアドレス" style="width:100%;box-sizing:border-box;padding:14px;font-size:16px;border:1px solid #E3DCCB;border-radius:10px">
+<button id="mailbtn" style="width:100%;padding:15px;margin-top:10px;font-size:16px;font-weight:800;color:#fff;background:#E84080;border:none;border-radius:12px">メールで受け取る</button>
+<p id="mailmsg"></p></div>
 <script>
 // LIFF_ID と GAS_ENDPOINT は scripts/lp-handover-config.json から生成時に差し込む想定。
 // 手動設定時は下の2つを書き換える。未設定なら何も送信しない。
@@ -26,7 +31,25 @@ var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/m
       body: JSON.stringify({ type: 'liff_check', userId: profile.userId,
         lp_slug: q.get('lp') || '', count: parseInt(q.get('n'), 10) || 0, items: items }) });
   }).then(function (r) { return r && r.json(); }).then(function (j) {
-    msg.textContent = (j && j.ok) ? '送ったよ！LINEのトークを見てね🦉' : '送れなかった…LINEで「相続」と送ってね。';
-  }).catch(function () { msg.textContent = '送れなかった…LINEで「相続」と送ってね。'; });
+    if (j && j.ok) { msg.textContent = '送ったよ！LINEのトークを見てね'; }
+    else { showMail(); }
+  }).catch(function () { showMail(); });
+  function showMail() {
+    msg.textContent = 'LINEで送れなかったよ。メールで受け取ってね。';
+    document.getElementById('mailbox').hidden = false;
+  }
+  document.getElementById('mailbtn').onclick = function () {
+    var email = document.getElementById('mailaddr').value;
+    var items = (q.get('items') || '').split('|').filter(Boolean).slice(0, 10);
+    fetch(GAS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ type: 'lp_mail', email: email, lp_slug: q.get('lp') || '',
+        count: parseInt(q.get('n'), 10) || items.length, items: items }) })
+    .then(function (r) { return r.json(); }).then(function (j) {
+      document.getElementById('mailmsg').textContent = (j && j.ok)
+        ? '送ったよ！メールを見てね。' : '送れなかった…アドレスを確認してね。';
+    }).catch(function () {
+      document.getElementById('mailmsg').textContent = '送れなかった…アドレスを確認してね。';
+    });
+  };
 })();
 </script></body></html>

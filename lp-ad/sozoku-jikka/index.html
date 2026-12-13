@@ -168,9 +168,9 @@ footer .brand{color:var(--ink);font-size:17px}
   <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。</p></div>
   <div class="exitbox" id="exitbox" aria-live="polite">
     <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
-    <p class="exit-bubble" id="exitmsg">当てはまったね。チェックリスト、どっちで受け取る？</p></div>
+    <p class="exit-bubble" id="exitmsg">当てはまったね。チェックリストはLINEがおすすめだよ。</p></div>
     <a class="btn line" data-cta="line-check" href="https://lin.ee/lTGIkc2"><span>LINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
-    <p class="exit-or">または</p>
+    <p class="exit-or">LINEが開けない人はメールでどうぞ</p>
     <form id="mailform">
       <input type="email" id="mailaddr" required placeholder="メールアドレス（you@example.jp）" aria-label="メールアドレス">
       <input type="text" id="mailhp" tabindex="-1" autocomplete="off" style="display:none">
@@ -210,9 +210,9 @@ document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('
 var boxes=document.querySelectorAll('.chk input'),hint=document.getElementById('hint'),hnum=document.getElementById('hint-num');
 boxes.forEach(function(b){b.addEventListener('change',function(){var n=[].filter.call(boxes,function(x){return x.checked}).length;
   hnum.textContent=n;
-  hint.textContent=n? n+'つ当てはまりました。下のエールくんから、LINEかメールでチェックリストを受け取れます。':'1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。';
+  hint.textContent=n? n+'つ当てはまりました。やることリストも'+n+'つになります。LINEがおすすめ、開けない人はメールでどうぞ。':'1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。';
   var eb=document.getElementById('exitbox');eb.classList.toggle('show',n>0);
-  if(n)document.getElementById('exitmsg').textContent=n+'つ当てはまったね。チェックリスト、どっちで受け取る？';
+  if(n)document.getElementById('exitmsg').textContent=n+'つ当てはまったね。チェックリストはLINEがおすすめだよ。';
   gtag('event','lp_check',{lp_slug:'sozoku-jikka',count:n});});});
 var LIFF_ID='2013154328-0TpJdzv3',GAS_EP='https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
 function checkedItems(){return [].filter.call(boxes,function(x){return x.checked}).map(function(x){return x.closest('.chk').querySelector('.chk-t').textContent});}
