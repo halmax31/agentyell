@@ -15,7 +15,7 @@ label.picked{background:#FFF4F8}
 .badge{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:#9A9AA6}
 .bar{height:12px;background:#E9E2D2;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#E84080;width:0;transition:width.3s}
 button,.btn{display:block;width:100%;box-sizing:border-box;padding:16px;font-size:17px;font-weight:800;color:#fff;background:#E84080;border:none;border-radius:12px;cursor:pointer;text-align:center;text-decoration:none;margin:0 0 10px}
-button:disabled{background:#C9C9D2}.btn.line{background:#06C755}.btn.gray{background:#8A8A96}
+button:disabled{background:#C9C9D2}.btn.line{background:#06C755}button.line{background:#C9C9D2}button.line.on{background:#06C755}.btn.gray{background:#8A8A96}
 .btn small{display:block;font-size:12px;font-weight:400;margin-top:4px}
 .mail{width:100%;box-sizing:border-box;padding:13px;font-size:16px;border:1px solid #E3DCCB;border-radius:10px;margin:6px 0 14px}
 #msg{font-size:16px;line-height:1.8;text-align:center}.small{color:#5A5A6A;font-size:13px;line-height:1.7}
@@ -28,7 +28,7 @@ h2{font-size:17px;color:#1C3B8C;border-left:5px solid #E84080;padding-left:12px;
 <div id="mailbox" hidden><label style="border:none;padding-bottom:0">進捗メールを受け取るアドレス（任意）</label>
 <input class="mail" id="email" type="email" placeholder="example@mail.jp"></div>
 <button id="send" disabled>チェックして進捗をまとめて送る</button>
-<a class="btn line" id="linebtn" href="https://lin.ee/lTGIkc2">LINEで進捗を送る（おすすめ）</a>
+<button class="line" id="linebtn" disabled>チェックするとLINEで送れるよ</button>
 <p class="small">LINEが開けない・エラーになる人は、この画面でチェックして上のボタンで送ってね。メールでも進捗が届くよ。</p>
 <p id="msg"></p>
 <div id="consult" hidden>
@@ -51,6 +51,9 @@ document.getElementById('fill').style.width=(all.length?checked.length/all.lengt
 document.getElementById('count').textContent='進み具合 '+checked.length+' / '+all.length+' つ'
 +(fresh.length?'（新しくチェック '+fresh.length+' つ）':'');
 send.disabled=!fresh.length;
+var lb=document.getElementById('linebtn');
+lb.disabled=!fresh.length;lb.classList.toggle('on',!!fresh.length);
+lb.textContent=fresh.length?'LINEで進捗を送る（新しく'+fresh.length+'つ・おすすめ）':'チェックするとLINEで送れるよ';
 send.textContent=fresh.length?'進捗をまとめて送る（新しく'+fresh.length+'つ）':'チェックして進捗をまとめて送る';
 [].forEach.call(all,function(b){b.closest('label').classList.toggle('picked',b.checked&&!b.disabled);});
 }
@@ -69,8 +72,8 @@ return '<a class="btn'+(v[3]?' gray':'')+'" href="mailto:hello@agentyell.jp?subj
 +v[1]+'」と返信する<small>'+v[2]+'</small></a>';}).join('');
 document.getElementById('consult').hidden=false;
 }
-if(token)document.getElementById('linebtn').href=
-'https://liff.line.me/2013154328-0TpJdzv3/?progress_token='+encodeURIComponent(token);
+var LIFF_PROGRESS='https://liff.line.me/2013154328-0TpJdzv3/?progress_token='+encodeURIComponent(token);
+var inLine=/Line\//.test(navigator.userAgent)||new URLSearchParams(location.search).get('via')==='line';
 post({type:'progress_get',token:token}).then(function(j){
 if(!j||!j.ok){list.innerHTML='<p>リンクが見つからなかったよ。メールやLINEのリンクから開いてね。</p>';return;}
 document.querySelector('h1').textContent=j.title;
@@ -84,16 +87,23 @@ return '<label class="'+(done?'done':'')+'"><input type="checkbox" value="'+(i+1
 if(!j.hasEmail)document.getElementById('mailbox').hidden=false;
 list.addEventListener('change',refresh);refresh();consultBtns();
 }).catch(function(){list.innerHTML='<p>読み込めなかったよ。少し待って開き直してね。</p>';});
-send.onclick=function(){send.disabled=true;msg.textContent='送っているよ…';
+function submit(viaLine){
+var lb=document.getElementById('linebtn');
+send.disabled=true;lb.disabled=true;msg.textContent='送っているよ…';
 var done=[].map.call(list.querySelectorAll('input:checked'),function(b){return parseInt(b.value,10);});
 post({type:'progress_update',token:token,done:done,email:document.getElementById('email').value})
 .then(function(j){
 if(j&&j.ok){
 [].forEach.call(list.querySelectorAll('input:checked:not(:disabled)'),function(b){
-b.disabled=true;var lb=b.closest('label');lb.classList.remove('picked');lb.classList.add('done');
-lb.insertAdjacentHTML('beforeend','<span class="badge">できたね</span>');});
-msg.textContent='記録したよ。進捗メールも送ったよ。相談だけでもOKだよ。';
+b.disabled=true;var l=b.closest('label');l.classList.remove('picked');l.classList.add('done');
+l.insertAdjacentHTML('beforeend','<span class="badge">できたね</span>');});
+if(viaLine&&!inLine){msg.textContent='記録したよ。LINEを開くね…';location.href=LIFF_PROGRESS;return;}
+msg.textContent=viaLine?'記録したよ。LINEにも進捗を送ったよ。相談だけでもOKだよ。'
+:'記録したよ。進捗メールも送ったよ。相談だけでもOKだよ。';
 }else msg.textContent='送れなかったよ。もう一度押してね。';
 refresh();})
-.catch(function(){msg.textContent='送れなかったよ。もう一度押してね。';refresh();});};
+.catch(function(){msg.textContent='送れなかったよ。もう一度押してね。';refresh();});
+}
+send.onclick=function(){submit(false);};
+document.getElementById('linebtn').onclick=function(){submit(true);};
 </script></body></html>

@@ -63,6 +63,9 @@ assert.ok(liff.includes('progress_token') && liff.includes('/progress/?t='), 'LI
 assert.ok(liff.indexOf('liff.init') < liff.indexOf("q.get('progress_token')"), 'progress_tokenはliff.init後に読む');
 assert.ok(liff.includes('progress_link') && liff.includes('liff.state'), 'LINEひも付け+stateフォールバック');
 assert.ok(prog.includes('0TpJdzv3/?progress_token='), '進捗ページLIFF URLはスラッシュ形式');
+assert.ok(prog.includes('id="linebtn" disabled') && prog.includes('チェックするとLINEで送れるよ'), 'LINEボタンはチェック前グレー無効');
+assert.ok(prog.includes("lb.classList.toggle('on',!!fresh.length)"), '新規チェックでLINE緑有効');
+assert.ok(prog.includes('viaLine&&!inLine') && prog.includes('submit(true)'), 'LINE内では遷移せず送信のみ（チェック消失ループ防止）');
 // progress_link: LINEひも付け
 const linkToken = ctx.mailCmdIssue_('link@example.jp', 'sozoku-jikka', 1, ['実家が空き家のままになっている']);
 const linkRes = ctx.mailCmdProgressLink_({token: linkToken, userId: 'U'+'c'.repeat(32)});
