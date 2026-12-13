@@ -193,12 +193,13 @@ boxes.forEach(function(b){b.addEventListener('change',function(){var n=[].filter
   hnum.textContent=n;
   hint.textContent=n? n+'つ当てはまりました。LINEで「相続」と送ると、チェックリストが届きます。':'1つでも当てはまれば、相談する価値があります。気になるものに印を付けてみてください。';
   gtag('event','lp_check',{lp_slug:'sozoku-jikka',count:n});});});
-var LIFF_ID='',GAS_EP='';
+var LIFF_ID='2013154328-0TpJdzv3',GAS_EP='https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
 function checkedItems(){return [].filter.call(boxes,function(x){return x.checked}).map(function(x){return x.closest('.chk').querySelector('.chk-t').textContent});}
 function refreshHandover(){var items=checkedItems(),n=items.length;
   if(LIFF_ID){document.querySelectorAll('a[data-cta^="line-"]').forEach(function(a){
     a.href='https://liff.line.me/'+LIFF_ID+'?lp=sozoku-jikka&n='+n+'&items='+encodeURIComponent(items.join('|'));});}}
 boxes.forEach(function(b){b.addEventListener('change',refreshHandover);});
+refreshHandover();
 if(GAS_EP){var mf=document.getElementById('mailform');mf.style.display='block';
   mf.addEventListener('submit',function(ev){ev.preventDefault();
     fetch(GAS_EP,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'lp_mail',email:document.getElementById('mailaddr').value,hp:document.getElementById('mailhp').value,lp_slug:'sozoku-jikka',count:checkedItems().length,items:checkedItems()})})
