@@ -652,6 +652,7 @@ function postAreaNavHtml(p, areas) {
   const chips = picks.map((a) => `<a class="cms-chip" href="/area/${esc(a.slug)}/" data-track="post-to-area">${esc(a.city)}の不動産売却・空き家査定と相場</a>`).join('')
     + (fs.existsSync(path.join(ROOT, 'data', primary.slug, 'index.html'))
       ? `<a class="cms-chip" href="/data/${esc(primary.slug)}/" data-track="post-to-area-data">${esc(primary.city)}の地区別 坪単価・相場データ</a>` : '')
+    + (primary.count > 0 ? `<a class="cms-chip" href="/blog/area/${esc(primary.slug)}/" data-track="post-to-area-blog">${esc(primary.city)}の空き家・相続コラム一覧</a>` : '')
     + '<a class="cms-chip" href="/area/" data-track="post-to-area-index">対応エリアの一覧</a>';
   return `<nav aria-label="エリア別の相場・売却情報">
   <h2 class="cms-h2">お住まいのエリアの相場・売却情報</h2>
@@ -1171,8 +1172,9 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
   <div class="cms-chips">${worryLinks.map((r) => `<a class="cms-chip" href="${r[1]}" data-track="blog-area-worry-${r[2]}">${esc(r[0])}</a>`).join('')}</div>
   <p style="font-size:13.5px;line-height:1.8;color:#555;margin:6px 0 0">売るかどうか決めていなくても大丈夫です。まずは状況に合うページで、進め方だけ確認してください。</p>
 </section>` : '';
+      const isKawanishi = a.slug === 'kawanishi';
       wr(`blog/area/${a.slug}/index.html`, blogListPage({
-        title: `${a.city}の不動産コラム`, h1: `${a.city}の不動産コラム`, lead: `${a.city}の不動産（売却・購入・空き家・相続・暮らし）に関するコラムの一覧です。${a.city}の相談窓口や補助制度、地域の相場感など、地元で空き家や実家の処分・売却を考えるときに役立つ情報を、川西市火打に拠点を置く合同会社エージェントエールがまとめています。`, path: `/blog/area/${a.slug}/`,
+        title: isKawanishi ? '川西市の空き家売却・相続コラム｜相談窓口・相場・売り方' : `${a.city}の不動産コラム`, h1: isKawanishi ? '川西市の空き家売却・相続コラム' : `${a.city}の不動産コラム`, lead: isKawanishi ? '川西市で空き家・相続した実家を売る前に。相談窓口と補助制度、地区の相場、仲介・買取・解体の売り方の選び方を、川西市火打の宅地建物取引士がまとめています。売るかどうか決めていなくても相談できます。' : `${a.city}の不動産（売却・購入・空き家・相続・暮らし）に関するコラムの一覧です。${a.city}の相談窓口や補助制度、地域の相場感など、地元で空き家や実家の処分・売却を考えるときに役立つ情報を、川西市火打に拠点を置く合同会社エージェントエールがまとめています。`, path: `/blog/area/${a.slug}/`,
         posts: posts.filter((p) => p.areaCity === a.city), cats, areas, current: 'a:' + a.slug, crumb: `<a href="/blog/">コラム</a> ＞ ${esc(a.city)}`, intro }));
     });
     const commentsByPost = {};

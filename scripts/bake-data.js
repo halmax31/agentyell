@@ -69,13 +69,13 @@ const DISTRICT_PAGES = [
   // --- 成約実績がある地区(最優先) ---
   { city: 'kawanishi', d: 'nishitada', name: '西多田', townBase: '西多田', reason: '成約実績1件(2026-09・土地1,900万円)' },
   { city: 'kawanishi', d: 'minami-hanayashiki', name: '南花屋敷', townBase: '南花屋敷', reason: '成約実績2件(2026-01・2024-04)' },
-  { city: 'kawanishi', d: 'seiwadai-nishi', name: '清和台西', townBase: '清和台西', reason: '成約実績1件(2024-09・マンション)。n=8だが実績優先で選定' },
+  { city: 'kawanishi', d: 'seiwadai-nishi', name: '清和台西', townBase: '清和台西', pair: '清和台東', compare: ['清和台西','清和台東','西多田','東多田','多田院'], title: '清和台の坪単価｜清和台西・清和台東の土地相場比較｜川西市の地区別データ｜' + ORG, h1: '川西市 清和台（清和台西・清和台東）の坪単価・土地相場', reason: '成約実績1件(2024-09・マンション)。n=8だが実績優先で選定' },
   { city: 'kawanishi', d: 'tadain', name: '多田院', townBase: '多田院', extraTowns: ['多田院西'], reason: '成約実績1件(2024-02・戸建)。n=6だが実績優先で選定' },
   { city: 'osaka', d: 'ikuno-tsuruhashi', name: '生野区 鶴橋', townBase: '鶴橋', apiCities: ['大阪市生野区'], reason: '成約実績1件(2024-03・戸建890万円)' },
   { city: 'amagasaki', d: 'osho-nishimachi', name: '大庄西町', townBase: '大庄西町', reason: '成約実績1件(2023-08・戸建280万円)。n=21' },
   { city: 'kyoto', d: 'higashiyama-fukuine-kakinomotocho', name: '東山区 福稲柿本町', townBase: '福稲柿本町', apiCities: ['京都市東山区'], reason: '成約実績1件(2023-09・戸建1,025万円)。n=3(参考値)だが実績優先で選定' },
   // --- 川西市の主要地区(データ件数・需要) ---
-  { city: 'kawanishi', d: 'seiwadai-higashi', name: '清和台東', townBase: '清和台東', reason: 'n=18。「清和台 坪単価」で競合ページがAI回答に引用された地区' },
+  { city: 'kawanishi', d: 'seiwadai-higashi', name: '清和台東', townBase: '清和台東', pair: '清和台西', compare: ['清和台西','清和台東','西多田','東多田','多田院'], reason: 'n=18。「清和台 坪単価」で競合ページがAI回答に引用された地区' },
   { city: 'kawanishi', d: 'kamo', name: '加茂', townBase: '加茂', reason: 'n=16' },
   { city: 'kawanishi', d: 'higashi-tada', name: '東多田', townBase: '東多田', reason: 'n=15。多田エリアの中心(統計に「多田」単独の地区は無い)' },
   { city: 'kawanishi', d: 'kushiro', name: '久代', townBase: '久代', reason: 'n=15' },
@@ -349,6 +349,37 @@ function buildPage(root, data, results) {
   return { page: frame(tpl, { title, desc, url, ld, main }), totalDistricts, totalN, cityCount };
 }
 
+
+// 清和台西/東など pair 指定地区のみ: 近隣比較表とFAQ(本文のみ。FAQPage構造化データは
+// build-cms.js の方針=Googleリッチリザルト廃止のため付けない)。数値はJSONから引く。
+function districtByName(data, def, name) {
+  const c = (data.cities || {})[def.city];
+  return c ? (c.districts || []).find((x) => x.name === name) : null;
+}
+function compareTableHtml(data, def) {
+  if (!def.compare) return '';
+  const rows = def.compare.map((name) => {
+    const d = districtByName(data, def, name); if (!d) return '';
+    const page = DISTRICT_PAGES.find((x) => x.city === def.city && x.name === name);
+    const label = page ? '<a href="/data/' + page.city + '/' + page.d + '/">' + esc(name) + '</a>' : esc(name);
+    const strong = name === def.name ? ' style="font-weight:700"' : '';
+    return '<tr' + strong + '><td>' + label + (name === def.name ? '（このページ）' : '') + '</td><td class="num">' + fmt(d.tsubo) + '</td><td class="num">' + fmt(d.median) + '</td><td class="num">' + fmt(d.q25) + '〜' + fmt(d.q75) + '</td><td class="num">' + d.n + '</td></tr>';
+  }).join('');
+  return '<h2 class="cms-h2">近隣地区との坪単価比較</h2><div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(def.name) + 'と近隣地区の相場比較（中央値）</caption><thead><tr><th>地区名</th><th class="num">坪単価（円/坪）</th><th class="num">㎡単価（円/㎡）</th><th class="num">価格レンジ（円/㎡）</th><th class="num">取引件数</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="data-note">価格レンジは第1四分位〜第3四分位です。地区ごとに取引件数が違うため、中央値だけで優劣を断定せず、レンジと件数もあわせてご覧ください。</p>';
+}
+function districtFaqHtml(data, def, d, cityName, updatedJ) {
+  if (!def.pair) return '';
+  const pair = districtByName(data, def, def.pair);
+  const pairPage = DISTRICT_PAGES.find((x) => x.city === def.city && x.name === def.pair);
+  const pairLink = pairPage ? '<a href="/data/' + pairPage.city + '/' + pairPage.d + '/">' + esc(def.pair) + 'のページ</a>' : esc(def.pair);
+  const qa = [
+    [esc(def.name) + 'の坪単価はいくらですか？', esc(cityName) + esc(def.name) + 'の坪単価（取引中央値）は' + fmt(d.tsubo) + '円/坪、㎡単価の中央値は' + fmt(d.median) + '円/㎡です。価格レンジは' + fmt(d.q25) + '〜' + fmt(d.q75) + '円/㎡（真ん中50%）で、国土交通省「不動産情報ライブラリ」の取引事例' + d.n + '件をもとにした集計です（' + esc(updatedJ) + '時点）。'],
+  ];
+  if (pair) qa.push([esc(def.pair) + 'とどちらが高いですか？', '中央値では' + esc(def.name) + 'が' + fmt(d.tsubo) + '円/坪（取引' + d.n + '件）、' + esc(def.pair) + 'が' + fmt(pair.tsubo) + '円/坪（取引' + pair.n + '件）です。ただし価格レンジが重なっており件数も限られるため、一概にどちらが高いとは言えません。詳しくは' + pairLink + 'をご覧ください。']);
+  qa.push(['売るときの注意点はありますか？', '同じ地区でも、駅からの距離・接道・土地の形・建物の状態で実際の価格は変わります。地区の相場は目安として、個別の価格は<a href="/form/">無料AI査定</a>や<a href="/area/' + def.city + '/">' + esc(cityName) + 'のエリアページ</a>でご確認ください。']);
+  return '<h2 class="cms-h2">よくある質問</h2><div class="cms-faq">' + qa.map((r) => '<details><summary>' + r[0] + '</summary><p>' + r[1] + '</p></details>').join('') + '</div>';
+}
+
 /* ---------- 地区個別ページ ---------- */
 function buildDistrictMain(data, def, results, reviewsByCase) {
   const cityObj = (data.cities || {})[def.city];
@@ -363,7 +394,7 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
   const out = [];
   out.push('<div class="cms-wrap">');
   out.push('<p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ <a href="/data/' + def.city + '/">' + esc(cityName) + '</a> ＞ ' + esc(def.name) + '</p>');
-  out.push('<h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">' + esc(cityName) + ' ' + esc(def.name) + 'の坪単価・土地相場</h1>');
+  out.push('<h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">' + esc(def.h1 || (cityName + ' ' + def.name + 'の坪単価・土地相場')) + '</h1>');
   // AI引用用サマリ: 地区名・坪単価・根拠・件数・時点(と実績件数)を1〜2文で完結させ、
   // AI検索・AI回答がそのまま引用できる自己完結した段落にする。無い項目は書かない。
   const manTsubo = (Math.round(d.tsubo / 1000) / 10).toLocaleString('ja-JP', { maximumFractionDigits: 1 });
@@ -371,6 +402,7 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
     '国土交通省「不動産情報ライブラリ」の取引事例 ' + d.n + '件をもとにした集計です（' + esc(updatedJ) + '時点）。';
   if (d.n < 5) summary += '取引件数が少ないため、参考値としてご覧ください。';
   if (mine.length) summary += 'AGEnt-YeLLの成約実績は' + mine.length + '件あります。';
+  if (def.pair) { const pair = districtByName(data, def, def.pair); summary += '価格レンジは' + fmt(d.q25) + '〜' + fmt(d.q75) + '円/㎡（真ん中50%）です。'; if (pair) summary += esc(def.pair) + 'は中央値' + fmt(pair.tsubo) + '円/坪（取引' + pair.n + '件）です。'; }
   out.push('<p class="data-summary">' + summary + '</p>');
   out.push('<p style="font-size:15.5px;line-height:1.95;max-width:760px">' +
     esc(cityName) + esc(def.name) + 'の土地相場は、坪単価の中央値で<strong>' + fmt(d.tsubo) + '円/坪</strong>' + refBadge + '（㎡単価の中央値 ' + fmt(d.median) + '円/㎡）です。' +
@@ -395,7 +427,8 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
   }
 
   // 近隣地区・関連ページ
-  const sameCity = DISTRICT_PAGES.filter((p) => !(p.city === def.city && p.d === def.d));
+  out.push(compareTableHtml(data, def));
+  const sameCity = DISTRICT_PAGES.filter((p) => !(p.city === def.city && p.d === def.d)).sort((a,b)=>((b.name===def.pair)-(a.name===def.pair)));
   out.push('<h2 class="cms-h2">近隣地区と関連ページ</h2>');
   out.push('<div class="cms-chips">' +
     sameCity.map((p) => '<a class="cms-chip" href="/data/' + p.city + '/' + p.d + '/">' + esc(p.name) + 'の坪単価</a>').join('') +
@@ -406,6 +439,7 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
     '</div>');
 
   out.push(methodHtml(data, updatedJ));
+  out.push(districtFaqHtml(data, def, d, cityName, updatedJ));
   out.push('<p style="font-size:15px;line-height:1.95;max-width:760px">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="/form/">無料AI査定</a>や現地確認のうえでご案内しています。</p>');
 
   // CTA
@@ -425,7 +459,7 @@ function buildDistrictPage(root, data, def, results, reviewsByCase) {
   const { district: d, cityName } = built;
   const updatedJ = ymdJ(data.updated);
   const url = SITE + '/data/' + def.city + '/' + def.d + '/';
-  const title = def.name + 'の坪単価・土地相場｜' + cityName + 'の地区別データ｜' + ORG;
+  const title = def.title || (def.name + 'の坪単価・土地相場｜' + cityName + 'の地区別データ｜' + ORG);
   const desc = cityName + def.name + 'の坪単価は中央値 ' + fmt(d.tsubo) + '円/坪（㎡単価 ' + fmt(d.median) + '円/㎡、取引 ' + d.n + '件）。価格レンジ（' + fmt(d.q25) + '〜' + fmt(d.q75) + '円/㎡）' +
     (built.results.length ? 'と、AGEnt-YeLLの成約実績 ' + built.results.length + '件' : '') + 'を掲載。' +
     (data.source || '') + 'をもとに集計（' + updatedJ + '時点）。';
