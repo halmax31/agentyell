@@ -183,6 +183,11 @@ const PAGE_CSS = `<style>
 .data-note{font-size:13.5px;color:#5a5a6a;line-height:1.8;margin:8px 0 24px}
 .data-sec{margin:0 0 8px}
 .data-sold{display:inline-block;margin-left:6px;padding:1px 7px;background:#1C3B8C;color:#fff;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.cms-faq details+details{border-top:1px solid #E0DDD5}
+.cms-faq summary{padding:12px 16px;background:#F8F5F0;font-weight:700;font-size:15px;cursor:pointer}
+.cms-faq details p{margin:0;padding:12px 16px;font-size:15px;line-height:1.85}
+.data-compare th:first-child,.data-compare td:first-child{position:sticky;left:0;background:#fff}
+.data-compare th:first-child{background:#F8F5F0}
 .data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
 </style>`;
 
@@ -365,7 +370,7 @@ function compareTableHtml(data, def) {
     const strong = name === def.name ? ' style="font-weight:700"' : '';
     return '<tr' + strong + '><td>' + label + (name === def.name ? '（このページ）' : '') + '</td><td class="num">' + fmt(d.tsubo) + '</td><td class="num">' + fmt(d.median) + '</td><td class="num">' + fmt(d.q25) + '〜' + fmt(d.q75) + '</td><td class="num">' + d.n + '</td></tr>';
   }).join('');
-  return '<h2 class="cms-h2">近隣地区との坪単価比較</h2><div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(def.name) + 'と近隣地区の相場比較（中央値）</caption><thead><tr><th>地区名</th><th class="num">坪単価（円/坪）</th><th class="num">㎡単価（円/㎡）</th><th class="num">価格レンジ（円/㎡）</th><th class="num">取引件数</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="data-note">価格レンジは第1四分位〜第3四分位です。地区ごとに取引件数が違うため、中央値だけで優劣を断定せず、レンジと件数もあわせてご覧ください。</p>';
+  return '<h2 class="cms-h2">近隣地区との坪単価比較</h2><div class="data-table-wrap"><table class="data-table data-compare"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(def.name) + 'と近隣地区の相場比較（中央値・表は横にスクロールできます）</caption><thead><tr><th>地区名</th><th class="num">坪単価（円/坪）</th><th class="num">㎡単価（円/㎡）</th><th class="num">価格レンジ（円/㎡）</th><th class="num">取引件数</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="data-note">価格レンジは第1四分位〜第3四分位です。地区ごとに取引件数が違うため、中央値だけで優劣を断定せず、レンジと件数もあわせてご覧ください。</p>';
 }
 function districtFaqHtml(data, def, d, cityName, updatedJ) {
   if (!def.pair) return '';
