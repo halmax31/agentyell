@@ -376,7 +376,7 @@ function districtFaqHtml(data, def, d, cityName, updatedJ) {
     [esc(def.name) + 'の坪単価はいくらですか？', esc(cityName) + esc(def.name) + 'の坪単価（取引中央値）は' + fmt(d.tsubo) + '円/坪、㎡単価の中央値は' + fmt(d.median) + '円/㎡です。価格レンジは' + fmt(d.q25) + '〜' + fmt(d.q75) + '円/㎡（真ん中50%）で、国土交通省「不動産情報ライブラリ」の取引事例' + d.n + '件をもとにした集計です（' + esc(updatedJ) + '時点）。'],
   ];
   if (pair) qa.push([esc(def.pair) + 'とどちらが高いですか？', '中央値では' + esc(def.name) + 'が' + fmt(d.tsubo) + '円/坪（取引' + d.n + '件）、' + esc(def.pair) + 'が' + fmt(pair.tsubo) + '円/坪（取引' + pair.n + '件）です。ただし価格レンジが重なっており件数も限られるため、一概にどちらが高いとは言えません。詳しくは' + pairLink + 'をご覧ください。']);
-  qa.push(['売るときの注意点はありますか？', '同じ地区でも、駅からの距離・接道・土地の形・建物の状態で実際の価格は変わります。地区の相場は目安として、個別の価格は<a href="/form/">無料AI査定</a>や<a href="/area/' + def.city + '/">' + esc(cityName) + 'のエリアページ</a>でご確認ください。']);
+  qa.push(['売るときの注意点はありますか？', '同じ地区でも、駅からの距離・接道・土地の形・建物の状態で実際の価格は変わります。地区の相場は目安として、個別の価格は<a href="/area/' + def.city + '/">' + esc(cityName) + 'のエリアページ</a>で地区相場の見方をご確認ください。']);
   return '<h2 class="cms-h2">よくある質問</h2><div class="cms-faq">' + qa.map((r) => '<details><summary>' + r[0] + '</summary><p>' + r[1] + '</p></details>').join('') + '</div>';
 }
 

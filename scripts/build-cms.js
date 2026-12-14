@@ -695,6 +695,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   ${bodyDeduped}
   ${(p.tags || []).length ? `<div class="cms-tags">${p.tags.map((t) => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
   ${postLpLink(p)}
+  ${postTaxLink(p)}
   <div class="cms-cta">
     <p style="margin-bottom:8px;font-weight:700">不動産のご相談は、お気軽に</p>
     <a href="/form/">無料でAI査定</a>
@@ -790,6 +791,18 @@ function postLpLink(p) {
   if (!x) return '';
   return `<a class="cms-lp-link" href="${x[0]}" data-track="post-to-lp"><span>この記事を読んだ方へ</span><b>${esc(x[1])} →</b><small>${esc(x[2])}</small></a>`;
 }
+// 税金・制度カテゴリ(/blog/c/tax/)は被リンク最少のため、税に触れる記事から文脈リンクを張る
+// (agentyell-seo-rank スキル: 被リンク最少ページへ文脈リンク。機械的な一括挿入はしない)
+const POST_TAX_LINK = {
+  'akiya-koteishisanzei-6bai': '固定資産税の特例が外れる条件とあわせて、売却時の税金・制度も確認しておくと判断がぶれません。',
+  'sozoku-akiya-tokurei': '3,000万円特例以外の税金・制度（固定資産税・相続登記など）も、売る前にまとめて確認できます。',
+  'akiya-kanri-kanrifuzen-02': '管理不全空家と固定資産税の関係に加え、売却時の税金・制度もあわせて確認できます。',
+};
+function postTaxLink(p) {
+  const x = POST_TAX_LINK[p.id];
+  if (!x) return '';
+  return `<p style="font-size:15px;line-height:1.95">${esc(x)}<a href="/blog/c/tax/" data-track="post-to-tax-cat">税金・制度のコラム一覧</a>をご覧ください。税金の判断は税理士・税務署へご相談ください。</p>`;
+}
 
 // ---------- 成約実績一覧 ----------
 // タグチップ・訳あり集計は scripts/result-tags.js に集約（/results/・トップ・LP で同じ判定を使い、件数をずらさない）
@@ -797,6 +810,19 @@ function postLpLink(p) {
 const { tagLabels, isWakeari } = require('./result-tags');
 const RESULT_CHIPS = ['再建築不可', '相続', '空き家', 'リフォームあり', '私道負担', '狭小地', '借地', '事故物件', '遠方在住'];
 const resultTags = (r) => { const ls = tagLabels(r); return RESULT_CHIPS.filter((k) => ls.includes(k)); };
+// 成約地区の地区別データページへの文脈リンク(agentyell-seo-rank: 実績ページから地区データへ)。
+// 地区ページが実在する町名だけ。町名の前方一致で判定し、無ければ出さない。
+const RESULT_DISTRICT = [
+  ['清和台西', '/data/kawanishi/seiwadai-nishi/', '清和台（清和台西・清和台東）の坪単価・土地相場'],
+  ['清和台東', '/data/kawanishi/seiwadai-higashi/', '清和台東の坪単価・土地相場'],
+  ['西多田', '/data/kawanishi/nishitada/', '西多田の坪単価・土地相場'],
+  ['南花屋敷', '/data/kawanishi/minami-hanayashiki/', '南花屋敷の坪単価・土地相場'],
+  ['多田院', '/data/kawanishi/tadain/', '多田院の坪単価・土地相場'],
+];
+const resultDistrictHtml = (r) => {
+  const hit = RESULT_DISTRICT.find((x) => String(r.town || '').startsWith(x[0]));
+  return hit ? `<p style="font-size:14px;line-height:1.8;margin:10px 0 0">この地区の相場は、<a href="${hit[1]}" data-track="results-to-district">${esc(hit[2])}</a>で国土交通省の実取引データから確認できます。</p>` : '';
+};
 
 function resultCard(r, reviewsByCase, h) {
   const H = h || 'h3';
@@ -851,6 +877,7 @@ function resultCard(r, reviewsByCase, h) {
     <div class="rs-price"><span class="rs-price-label">成約価格</span>${priceHtml}</div>
     <ul class="cms-specs">${specs}</ul>
     ${r.note ? `<div class="rs-point"><b>ポイント</b>${esc(r.note)}</div>` : ''}
+    ${resultDistrictHtml(r)}
     ${voice}
   </div>
 </article>`;
@@ -1166,7 +1193,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
       const worryLinks = [['相続した実家をどうするか迷っている', '/lp/sozoku/', 'sozoku'], ['空き家を置いたままになっている', '/akiya/', 'akiya'], ['売れない・他社で断られた家がある', '/lp/urenai/', 'urenai']];
       const intro = areaLinks.length ? `<section>
   <h2 class="cms-h2">${esc(a.city)}で売却を考えている方へ</h2>
-  <p style="font-size:15px;line-height:1.95">${esc(a.city)}の相場の目安や売却の進め方は、エリアページにまとめています。コラムとあわせてご覧ください。</p>
+  <p style="font-size:15px;line-height:1.95">${esc(a.city)}の相場の目安や売却の進め方は、エリアページにまとめています。コラムとあわせてご覧ください。${a.slug === 'kawanishi' ? '清和台（清和台西・清和台東）の坪単価と近隣地区との比較は、<a href="/data/kawanishi/seiwadai-nishi/" data-track="blog-area-to-seiwadai">清和台の坪単価・土地相場</a>で国土交通省の実取引データから確認できます。' : ''}</p>
   <div class="cms-chips">${areaLinks.map((r) => `<a class="cms-chip" href="${r[1]}" data-track="blog-area-to-area">${esc(r[0])}</a>`).join('')}</div>
   <p style="font-weight:700;font-size:16px;margin:18px 0 8px">次に気になることは？</p>
   <div class="cms-chips">${worryLinks.map((r) => `<a class="cms-chip" href="${r[1]}" data-track="blog-area-worry-${r[2]}">${esc(r[0])}</a>`).join('')}</div>
