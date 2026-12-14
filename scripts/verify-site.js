@@ -228,14 +228,14 @@ section('9. 内部リンク全数チェック(存在しないページへのリ�
   // 生成ページ(コラム記事・カテゴリ・エリア・実績・物件・地区索引等)は実ファイルで存在確認する
   // (PAGES固定リストだけだと実在する生成ページへのリンクまで「存在しない」と誤判定していた)
   const scanDirs = ['blog', 'blog/c', 'blog/area', 'data', 'sell', 'area', 'lp', 'tools'];
-  for (const d of scanDirs) {
-    const abs = path.join(ROOT, d);
-    if (!fs.existsSync(abs)) continue;
+  const scanRecursive = (abs, urlPrefix) => {
+    if (!fs.existsSync(abs)) return;
+    if (fs.existsSync(path.join(abs, 'index.html'))) existing.add(urlPrefix);
     for (const e of fs.readdirSync(abs, { withFileTypes: true })) {
-      if (e.isDirectory() && fs.existsSync(path.join(abs, e.name, 'index.html'))) existing.add(`/${d}/${e.name}/`);
+      if (e.isDirectory()) scanRecursive(path.join(abs, e.name), urlPrefix + e.name + '/');
     }
-    if (fs.existsSync(path.join(abs, 'index.html'))) existing.add(`/${d}/`);
-  }
+  };
+  for (const d of scanDirs) scanRecursive(path.join(ROOT, d), `/${d}/`);
   for (const d of ['results', 'sitemap', 'voice', 'akiya', 'buyer', 'form', 'privacy', 'about']) {
     if (fs.existsSync(path.join(ROOT, d, 'index.html'))) existing.add(`/${d}/`);
   }
@@ -257,6 +257,53 @@ section('9. 内部リンク全数チェック(存在しないページへのリ�
     fail(`存在しないページへのリンク: ${deadLinks.join(', ')}`);
   }
 }
+
+// ---------- 10. 関西全域 地区別相場データ(/data/) ----------
+section('10. 関西全域 地区別相場データ（183市区町村・府県ページ・sitemap）');
+{
+  const kansaiPath = path.join(ROOT, 'assets/data/kansai-district-stats.json');
+  if (!fs.existsSync(kansaiPath)) {
+    fail('assets/data/kansai-district-stats.json が無い');
+  } else {
+    const kansai = JSON.parse(fs.readFileSync(kansaiPath, 'utf8'));
+    const { PREF_ORDER, PREF_SLUGS, MAIN_SLUGS } = require('./kansai-municipalities');
+    const { isIndexableCity } = require('./bake-data');
+    const slugs = Object.keys(kansai.cities || {});
+    const totalDistricts = slugs.reduce((a, s) => a + kansai.cities[s].districts.length, 0);
+    let missing = [], noindexWrong = [], areaBad = [];
+    for (const slug of slugs) {
+      const f = path.join(ROOT, 'data', slug, 'index.html');
+      if (!fs.existsSync(f)) { missing.push(slug); continue; }
+      const html = fs.readFileSync(f, 'utf8');
+      const hasNoindex = html.includes('name="robots" content="noindex,follow"');
+      if (hasNoindex === isIndexableCity(kansai.cities[slug])) noindexWrong.push(slug);
+      // /area/<slug>/ リンクはメイン11市町のみ（存在しないエリアページへのリンク防止）
+      for (const m of html.matchAll(/href="\/area\/([a-z0-9-]+)\/"/g)) {
+        if (!MAIN_SLUGS.includes(m[1])) areaBad.push(slug + '->' + m[1]);
+      }
+    }
+    if (!missing.length) pass(`市区町村ページ全${slugs.length}件が存在（全${totalDistricts}地区）`);
+    else fail(`市区町村ページ欠落: ${missing.join(', ')}`);
+    if (!noindexWrong.length) pass('noindex判定（地区5未満かつ取引30件未満）が全ページで一致');
+    else fail(`noindex判定不一致: ${noindexWrong.join(', ')}`);
+    if (!areaBad.length) pass('/area/ リンクはメイン11市町のみ');
+    else fail(`存在しないエリアページへのリンク: ${areaBad.join(', ')}`);
+    const prefMissing = PREF_ORDER.filter((pr) =>
+      !fs.existsSync(path.join(ROOT, 'data', 'pref', PREF_SLUGS[pr], 'index.html')));
+    if (!prefMissing.length) pass('府県ページ6件が存在');
+    else fail(`府県ページ欠落: ${prefMissing.join(', ')}`);
+    const sm = fs.readFileSync(path.join(ROOT, 'sitemap-districts.xml'), 'utf8');
+    const smUrls = [...sm.matchAll(/<loc>https:\/\/agentyell\.jp(\/data\/[^<]+)<\/loc>/g)].map((m) => m[1]);
+    const expected = PREF_ORDER.length +
+      slugs.filter((s) => isIndexableCity(kansai.cities[s])).length + 12; // 地区個別ページ12
+    if (smUrls.length === expected) pass(`sitemap-districts.xml ${smUrls.length}件（府県6＋index対象市区町村＋地区12）`);
+    else fail(`sitemap-districts.xml 件数不一致: ${smUrls.length} != ${expected}`);
+    const smDead = smUrls.filter((u) => !fs.existsSync(path.join(ROOT, u, 'index.html')));
+    if (!smDead.length) pass('sitemapの全URLに実ファイルがある');
+    else fail(`sitemapに実ファイルの無いURL: ${smDead.join(', ')}`);
+  }
+}
+
 
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
