@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-15: 他社事例第3回採用4件実装（BERGER）。#28紹介元ページ/partners/公開、#26ケアマネ向けA4資料、#29 AI検索/MEOチェックリスト、#30年2回便りキット作成。verify-site 246/246。残: Claude法務チェック（research/case-round3-legal-pack-2026-12-15.md）、GBP操作・口コミリンク照合（Taki/父）、1枚資料の配布許可確認、便り初回選定。
+
 - 2026-12-13: 実装2+3 診断型入口＋空き家前実家相談（BERGER）。HP案内図/空き家ページ・悩みLP4本（生成元build-ad-lp/ad-lp-data）・LINE（LiffLp/LineTalk）に「煽りなし・次にやること1つ」「まだ住んでいる実家相談OK・残置物は分ける段取りから」を最小反映。sozoku/akiya LPに空き家前チェック項目追加しGAS itemAdviceとキー一致接続。テスト（verify-site 236/236・LINE単体651件・gas-copy隔離push確認）→本番GAS@201（両デプロイメント）→サイトde66211 push・本番表示確認済み。法務：処分代行と読める表現は回避（段取り相談まで）、保証・煽り表現なし。
 
 - 2026-12-13: 案内図カード/LP CTA計測の点検＋不足補完（BERGER）。トップ案内図6枚は既に data-track=guide-sozoku/akiya/urenai/area/fee/about 付きで本番配信済み・track.js委譲で cta_click(track=guide-*)＋Clarity送信をスタブDOMテストで実証（カード別クリック率は cta_click×track÷トップ表示で算出可。GA4管理画面で見るにはカスタムディメンション track 登録が引き続き必要＝research/ga4-custom-dimensions-register.py、ハルマ作業）。LP CTAは data-lp-cta→lp_cta(lp/position/kind) が全11LPに有ったが、スマホ固定バー（電話/LINE/案内図）が lp_cta から漏れていたため日本語LP8本＋生成元 build-lp.js の MCTA_HTML に data-lp-cta=bar/data-kind=phone|line|guide を追加（data-track=bar-* は系列維持のため併存）。urenai末尾「無料AI査定」リンクの未計測も data-lp-cta=links/kind=assess で補完。属性追加のみ・見た目変更なし。テスト空間スタブDOM 5/5→verify-site 236/236。

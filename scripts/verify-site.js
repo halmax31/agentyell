@@ -25,7 +25,7 @@ const PAGES = [
   'area/kawanishi/index.html', 'area/amagasaki/index.html', 'area/inagawa/index.html',
   'area/itami/index.html', 'area/kobe/index.html', 'area/kyoto/index.html',
   'area/neyagawa/index.html', 'area/nishinomiya/index.html', 'area/osaka/index.html', 'area/ikeda/index.html',
-  'area/takarazuka/index.html', 'buyer/index.html', 'for-agent/index.html',
+  'area/takarazuka/index.html', 'buyer/index.html', 'for-agent/index.html', 'partners/index.html',
   'form/index.html', 'privacy/index.html', 'sell/index.html', 'staff/koji/index.html',
   'voice/index.html', 'terms/index.html', 'blog/index.html',
   // IGプロフィール用リンク集（noindex。2026-12-11 追加）
