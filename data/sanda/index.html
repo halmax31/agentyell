@@ -514,9 +514,9 @@
   }
 </script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
-<link rel="stylesheet" href="/assets/impact.css?v=20261212e">
-<link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
-<script src="/assets/megamenu.js?v=20261211b" defer></script>
+<link rel="stylesheet" href="/assets/impact.css?v=20261215b">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
+<script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261214a" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261213a">
 <script src="/assets/diag.js?v=20261213a" defer></script>
@@ -564,6 +564,12 @@
 .data-mini-next{margin:12px 0 0}
 .data-mini-next a{display:inline-block;padding:11px 18px;border:2px solid #1C3B8C;border-radius:99px;color:#1C3B8C;font-weight:700;text-decoration:none}
 .data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+.data-search{max-width:760px;margin:16px 0 4px}
+.data-search label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.data-search input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #999;border-radius:8px;min-height:44px}
+.data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
+.data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
+.data-district-wrap thead th{position:sticky;top:0;z-index:2}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"兵庫県","item":"https://agentyell.jp/data/pref/hyogo/"},{"@type":"ListItem","position":4,"name":"三田市","item":"https://agentyell.jp/data/sanda/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"兵庫県三田市の地区別 坪単価・相場データ（全25地区）","description":"兵庫県三田市の全25地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引224件をまとめました（2026年12月14日時点）。三田市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/sanda/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -622,7 +628,7 @@
 <div class="cms-wrap">
 <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ <a href="/data/pref/hyogo/">兵庫県</a> ＞ 三田市</p>
 <h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">兵庫県三田市の地区別 坪単価・相場データ（全25地区）</h1>
-<p class="data-summary">兵庫県三田市の地区別相場データです。全25地区・取引224件を集計しました（2026年12月14日時点）。中央値が最も高いのは屋敷町（坪単価 55.5万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
+<p class="data-summary">兵庫県三田市の地区別相場データです。全25地区・取引224件を集計しました（2026年12月14日時点）。中央値が最も高いのは屋敷町（坪単価 約55.5万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
 <p style="font-size:15.5px;line-height:1.95;max-width:760px">兵庫県三田市の全25地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。ご自宅の個別の価格の目安は無料AI査定でご確認いただけます。</p>
 <div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
 <div class="rs-stat"><div class="rs-stat-num">25<small>地区</small></div><div class="rs-stat-label">対象地区数</div></div>
@@ -630,33 +636,35 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2,727〜167,742</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">兵庫県三田市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
-<tr><td>屋敷町</td><td class="num">167,742</td><td class="num">554,519</td><td class="num">8件</td><td class="num">100,000〜187,500</td></tr>
-<tr><td>相生町</td><td class="num">166,667</td><td class="num">550,965</td><td class="num">10件</td><td class="num">148,387〜191,967</td></tr>
-<tr><td>けやき台</td><td class="num">143,478</td><td class="num">474,307</td><td class="num">12件</td><td class="num">130,400〜148,291</td></tr>
-<tr><td>ゆりのき台</td><td class="num">140,093</td><td class="num">463,117</td><td class="num">17件</td><td class="num">125,611〜164,393</td></tr>
-<tr><td>三田町</td><td class="num">139,130</td><td class="num">459,934</td><td class="num">10件</td><td class="num">93,333〜185,185</td></tr>
-<tr><td>あかしあ台</td><td class="num">125,085</td><td class="num">413,504</td><td class="num">22件</td><td class="num">109,524〜253,387</td></tr>
-<tr><td>南が丘</td><td class="num">121,739</td><td class="num">402,443</td><td class="num">7件</td><td class="num">64,039〜151,429</td></tr>
-<tr><td>すずかけ台</td><td class="num">120,833</td><td class="num">399,448</td><td class="num">5件</td><td class="num">118,182〜141,176</td></tr>
-<tr><td>天神</td><td class="num">115,152</td><td class="num">380,668</td><td class="num">14件</td><td class="num">90,909〜185,923</td></tr>
-<tr><td>狭間が丘</td><td class="num">113,359</td><td class="num">374,740</td><td class="num">5件</td><td class="num">77,273〜127,419</td></tr>
-<tr><td>横山町<span class="data-ref">参考値</span></td><td class="num">108,000</td><td class="num">357,025</td><td class="num">4件</td><td class="num">84,762〜151,515</td></tr>
-<tr><td>弥生が丘</td><td class="num">102,703</td><td class="num">339,514</td><td class="num">8件</td><td class="num">85,133〜105,000</td></tr>
-<tr><td>富士が丘</td><td class="num">96,296</td><td class="num">318,334</td><td class="num">13件</td><td class="num">84,000〜114,286</td></tr>
-<tr><td>学園</td><td class="num">80,891</td><td class="num">267,408</td><td class="num">15件</td><td class="num">69,565〜89,153</td></tr>
-<tr><td>武庫が丘</td><td class="num">73,529</td><td class="num">243,071</td><td class="num">8件</td><td class="num">56,000〜113,636</td></tr>
-<tr><td>友が丘</td><td class="num">61,905</td><td class="num">204,645</td><td class="num">18件</td><td class="num">38,462〜70,000</td></tr>
-<tr><td>宮脇<span class="data-ref">参考値</span></td><td class="num">51,667</td><td class="num">170,800</td><td class="num">3件</td><td class="num">36,000〜100,000</td></tr>
-<tr><td>つつじが丘北</td><td class="num">45,238</td><td class="num">149,547</td><td class="num">11件</td><td class="num">32,500〜68,421</td></tr>
-<tr><td>大原<span class="data-ref">参考値</span></td><td class="num">41,176</td><td class="num">136,119</td><td class="num">3件</td><td class="num">15,000〜45,833</td></tr>
-<tr><td>つつじが丘南</td><td class="num">40,000</td><td class="num">132,231</td><td class="num">10件</td><td class="num">33,333〜45,000</td></tr>
-<tr><td>三輪<span class="data-ref">参考値</span></td><td class="num">31,429</td><td class="num">103,898</td><td class="num">3件</td><td class="num">10,435〜38,125</td></tr>
-<tr><td>小野<span class="data-ref">参考値</span></td><td class="num">23,378</td><td class="num">77,283</td><td class="num">4件</td><td class="num">870〜33,333</td></tr>
-<tr><td>乙原<span class="data-ref">参考値</span></td><td class="num">15,152</td><td class="num">50,089</td><td class="num">3件</td><td class="num">5,205〜33,000</td></tr>
-<tr><td>尼寺<span class="data-ref">参考値</span></td><td class="num">15,000</td><td class="num">49,587</td><td class="num">4件</td><td class="num">11,200〜47,619</td></tr>
-<tr><td>藍本</td><td class="num">2,727</td><td class="num">9,015</td><td class="num">7件</td><td class="num">1,176〜14,000</td></tr>
+<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：屋敷町）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全25地区</p></div>
+<div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">兵庫県三田市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
+<tr data-name="屋敷町"><td>屋敷町</td><td class="num">167,742</td><td class="num">554,519</td><td class="num">8件</td><td class="num">100,000〜187,500</td></tr>
+<tr data-name="相生町"><td>相生町</td><td class="num">166,667</td><td class="num">550,965</td><td class="num">10件</td><td class="num">148,387〜191,967</td></tr>
+<tr data-name="けやき台"><td>けやき台</td><td class="num">143,478</td><td class="num">474,307</td><td class="num">12件</td><td class="num">130,400〜148,291</td></tr>
+<tr data-name="ゆりのき台"><td>ゆりのき台</td><td class="num">140,093</td><td class="num">463,117</td><td class="num">17件</td><td class="num">125,611〜164,393</td></tr>
+<tr data-name="三田町"><td>三田町</td><td class="num">139,130</td><td class="num">459,934</td><td class="num">10件</td><td class="num">93,333〜185,185</td></tr>
+<tr data-name="あかしあ台"><td>あかしあ台</td><td class="num">125,085</td><td class="num">413,504</td><td class="num">22件</td><td class="num">109,524〜253,387</td></tr>
+<tr data-name="南が丘"><td>南が丘</td><td class="num">121,739</td><td class="num">402,443</td><td class="num">7件</td><td class="num">64,039〜151,429</td></tr>
+<tr data-name="すずかけ台"><td>すずかけ台</td><td class="num">120,833</td><td class="num">399,448</td><td class="num">5件</td><td class="num">118,182〜141,176</td></tr>
+<tr data-name="天神"><td>天神</td><td class="num">115,152</td><td class="num">380,668</td><td class="num">14件</td><td class="num">90,909〜185,923</td></tr>
+<tr data-name="狭間が丘"><td>狭間が丘</td><td class="num">113,359</td><td class="num">374,740</td><td class="num">5件</td><td class="num">77,273〜127,419</td></tr>
+<tr data-name="横山町"><td>横山町<span class="data-ref">参考値</span></td><td class="num">108,000</td><td class="num">357,025</td><td class="num">4件</td><td class="num">84,762〜151,515</td></tr>
+<tr data-name="弥生が丘"><td>弥生が丘</td><td class="num">102,703</td><td class="num">339,514</td><td class="num">8件</td><td class="num">85,133〜105,000</td></tr>
+<tr data-name="富士が丘"><td>富士が丘</td><td class="num">96,296</td><td class="num">318,334</td><td class="num">13件</td><td class="num">84,000〜114,286</td></tr>
+<tr data-name="学園"><td>学園</td><td class="num">80,891</td><td class="num">267,408</td><td class="num">15件</td><td class="num">69,565〜89,153</td></tr>
+<tr data-name="武庫が丘"><td>武庫が丘</td><td class="num">73,529</td><td class="num">243,071</td><td class="num">8件</td><td class="num">56,000〜113,636</td></tr>
+<tr data-name="友が丘"><td>友が丘</td><td class="num">61,905</td><td class="num">204,645</td><td class="num">18件</td><td class="num">38,462〜70,000</td></tr>
+<tr data-name="宮脇"><td>宮脇<span class="data-ref">参考値</span></td><td class="num">51,667</td><td class="num">170,800</td><td class="num">3件</td><td class="num">36,000〜100,000</td></tr>
+<tr data-name="つつじが丘北"><td>つつじが丘北</td><td class="num">45,238</td><td class="num">149,547</td><td class="num">11件</td><td class="num">32,500〜68,421</td></tr>
+<tr data-name="大原"><td>大原<span class="data-ref">参考値</span></td><td class="num">41,176</td><td class="num">136,119</td><td class="num">3件</td><td class="num">15,000〜45,833</td></tr>
+<tr data-name="つつじが丘南"><td>つつじが丘南</td><td class="num">40,000</td><td class="num">132,231</td><td class="num">10件</td><td class="num">33,333〜45,000</td></tr>
+<tr data-name="三輪"><td>三輪<span class="data-ref">参考値</span></td><td class="num">31,429</td><td class="num">103,898</td><td class="num">3件</td><td class="num">10,435〜38,125</td></tr>
+<tr data-name="小野"><td>小野<span class="data-ref">参考値</span></td><td class="num">23,378</td><td class="num">77,283</td><td class="num">4件</td><td class="num">870〜33,333</td></tr>
+<tr data-name="乙原"><td>乙原<span class="data-ref">参考値</span></td><td class="num">15,152</td><td class="num">50,089</td><td class="num">3件</td><td class="num">5,205〜33,000</td></tr>
+<tr data-name="尼寺"><td>尼寺<span class="data-ref">参考値</span></td><td class="num">15,000</td><td class="num">49,587</td><td class="num">4件</td><td class="num">11,200〜47,619</td></tr>
+<tr data-name="藍本"><td>藍本</td><td class="num">2,727</td><td class="num">9,015</td><td class="num">7件</td><td class="num">1,176〜14,000</td></tr>
 </tbody></table></div>
+<script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/miki/">三木市<small>27地区</small></a><a class="cms-chip" href="/data/takasago/">高砂市<small>27地区</small></a><a class="cms-chip" href="/data/kawanishi/">川西市<small>52地区</small></a><a class="cms-chip" href="/data/ono/">小野市<small>18地区</small></a><a class="cms-chip" href="/data/kasai/">加西市<small>10地区</small></a><a class="cms-chip" href="/data/tambasasayama/">丹波篠山市<small>19地区</small></a><a class="cms-chip" href="/data/yabu/">養父市<small>5地区</small></a><a class="cms-chip" href="/data/tamba/">丹波市<small>21地区</small></a><a class="cms-chip" href="/data/pref/hyogo/">兵庫県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>

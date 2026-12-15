@@ -514,9 +514,9 @@
   }
 </script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
-<link rel="stylesheet" href="/assets/impact.css?v=20261212e">
-<link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
-<script src="/assets/megamenu.js?v=20261211b" defer></script>
+<link rel="stylesheet" href="/assets/impact.css?v=20261215b">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
+<script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261214a" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261213a">
 <script src="/assets/diag.js?v=20261213a" defer></script>
@@ -564,6 +564,12 @@
 .data-mini-next{margin:12px 0 0}
 .data-mini-next a{display:inline-block;padding:11px 18px;border:2px solid #1C3B8C;border-radius:99px;color:#1C3B8C;font-weight:700;text-decoration:none}
 .data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+.data-search{max-width:760px;margin:16px 0 4px}
+.data-search label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.data-search input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #999;border-radius:8px;min-height:44px}
+.data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
+.data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
+.data-district-wrap thead th{position:sticky;top:0;z-index:2}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"兵庫県","item":"https://agentyell.jp/data/pref/hyogo/"},{"@type":"ListItem","position":4,"name":"明石市","item":"https://agentyell.jp/data/akashi/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"兵庫県明石市の地区別 坪単価・相場データ（全67地区）","description":"兵庫県明石市の全67地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引830件をまとめました（2026年12月14日時点）。明石市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/akashi/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -622,7 +628,7 @@
 <div class="cms-wrap">
 <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ <a href="/data/pref/hyogo/">兵庫県</a> ＞ 明石市</p>
 <h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">兵庫県明石市の地区別 坪単価・相場データ（全67地区）</h1>
-<p class="data-summary">兵庫県明石市の地区別相場データです。全67地区・取引830件を集計しました（2026年12月14日時点）。中央値が最も高いのは荷山町（坪単価 137.3万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
+<p class="data-summary">兵庫県明石市の地区別相場データです。全67地区・取引830件を集計しました（2026年12月14日時点）。中央値が最も高いのは荷山町（坪単価 約137.3万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
 <p style="font-size:15.5px;line-height:1.95;max-width:760px">兵庫県明石市の全67地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。ご自宅の個別の価格の目安は無料AI査定でご確認いただけます。</p>
 <div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
 <div class="rs-stat"><div class="rs-stat-num">67<small>地区</small></div><div class="rs-stat-label">対象地区数</div></div>
@@ -630,75 +636,77 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">59,091〜415,371</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">兵庫県明石市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
-<tr><td>荷山町<span class="data-ref">参考値</span></td><td class="num">415,371</td><td class="num">1,373,127</td><td class="num">4件</td><td class="num">194,444〜459,457</td></tr>
-<tr><td>桜町<span class="data-ref">参考値</span></td><td class="num">400,000</td><td class="num">1,322,314</td><td class="num">3件</td><td class="num">246,154〜400,000</td></tr>
-<tr><td>沢野南町<span class="data-ref">参考値</span></td><td class="num">389,826</td><td class="num">1,288,681</td><td class="num">4件</td><td class="num">235,483〜399,272</td></tr>
-<tr><td>山下町</td><td class="num">384,615</td><td class="num">1,271,455</td><td class="num">7件</td><td class="num">285,664〜430,000</td></tr>
-<tr><td>相生町<span class="data-ref">参考値</span></td><td class="num">375,000</td><td class="num">1,239,669</td><td class="num">3件</td><td class="num">323,810〜666,667</td></tr>
-<tr><td>本町</td><td class="num">350,000</td><td class="num">1,157,025</td><td class="num">8件</td><td class="num">250,000〜370,370</td></tr>
-<tr><td>樽屋町</td><td class="num">316,667</td><td class="num">1,046,833</td><td class="num">6件</td><td class="num">142,857〜424,686</td></tr>
-<tr><td>西明石南町</td><td class="num">314,034</td><td class="num">1,038,129</td><td class="num">12件</td><td class="num">109,091〜590,292</td></tr>
-<tr><td>小久保</td><td class="num">311,111</td><td class="num">1,028,466</td><td class="num">8件</td><td class="num">242,857〜316,667</td></tr>
-<tr><td>西明石北町</td><td class="num">290,909</td><td class="num">961,683</td><td class="num">12件</td><td class="num">242,105〜320,000</td></tr>
-<tr><td>大観町<span class="data-ref">参考値</span></td><td class="num">271,684</td><td class="num">898,129</td><td class="num">4件</td><td class="num">128,000〜663,387</td></tr>
-<tr><td>鷹匠町</td><td class="num">255,556</td><td class="num">844,813</td><td class="num">9件</td><td class="num">200,000〜346,328</td></tr>
-<tr><td>上ノ丸</td><td class="num">252,174</td><td class="num">833,633</td><td class="num">13件</td><td class="num">212,500〜297,695</td></tr>
-<tr><td>西明石東町<span class="data-ref">参考値</span></td><td class="num">243,237</td><td class="num">804,089</td><td class="num">4件</td><td class="num">183,333〜243,237</td></tr>
-<tr><td>大道町</td><td class="num">227,273</td><td class="num">751,316</td><td class="num">9件</td><td class="num">220,221〜238,095</td></tr>
-<tr><td>西明石町</td><td class="num">216,667</td><td class="num">716,255</td><td class="num">17件</td><td class="num">190,476〜250,000</td></tr>
-<tr><td>野々上</td><td class="num">208,333</td><td class="num">688,704</td><td class="num">11件</td><td class="num">175,000〜235,332</td></tr>
-<tr><td>大久保町わかば</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">5件</td><td class="num">118,182〜242,857</td></tr>
-<tr><td>旭が丘</td><td class="num">195,455</td><td class="num">646,132</td><td class="num">7件</td><td class="num">145,455〜299,531</td></tr>
-<tr><td>大蔵町</td><td class="num">195,320</td><td class="num">645,686</td><td class="num">5件</td><td class="num">185,714〜196,093</td></tr>
-<tr><td>太寺</td><td class="num">194,118</td><td class="num">641,712</td><td class="num">10件</td><td class="num">84,375〜221,429</td></tr>
-<tr><td>松が丘</td><td class="num">193,939</td><td class="num">641,121</td><td class="num">15件</td><td class="num">136,364〜226,087</td></tr>
-<tr><td>朝霧南町</td><td class="num">193,750</td><td class="num">640,496</td><td class="num">10件</td><td class="num">73,750〜235,294</td></tr>
-<tr><td>朝霧東町</td><td class="num">191,984</td><td class="num">634,658</td><td class="num">9件</td><td class="num">108,108〜233,410</td></tr>
-<tr><td>北王子町</td><td class="num">190,476</td><td class="num">629,673</td><td class="num">5件</td><td class="num">158,333〜232,000</td></tr>
-<tr><td>鳥羽</td><td class="num">184,615</td><td class="num">610,298</td><td class="num">9件</td><td class="num">121,429〜191,304</td></tr>
-<tr><td>王子</td><td class="num">178,571</td><td class="num">590,317</td><td class="num">10件</td><td class="num">146,667〜217,391</td></tr>
-<tr><td>太寺大野町</td><td class="num">176,197</td><td class="num">582,469</td><td class="num">5件</td><td class="num">168,293〜218,197</td></tr>
-<tr><td>朝霧町</td><td class="num">175,439</td><td class="num">579,964</td><td class="num">18件</td><td class="num">161,885〜208,696</td></tr>
-<tr><td>藤が丘</td><td class="num">175,000</td><td class="num">578,512</td><td class="num">16件</td><td class="num">152,381〜218,578</td></tr>
-<tr><td>大久保町茜</td><td class="num">172,207</td><td class="num">569,279</td><td class="num">5件</td><td class="num">144,444〜177,778</td></tr>
-<tr><td>明南町</td><td class="num">171,429</td><td class="num">566,707</td><td class="num">15件</td><td class="num">131,767〜200,395</td></tr>
-<tr><td>材木町</td><td class="num">171,429</td><td class="num">566,707</td><td class="num">6件</td><td class="num">171,429〜230,000</td></tr>
-<tr><td>西新町</td><td class="num">171,429</td><td class="num">566,707</td><td class="num">16件</td><td class="num">115,385〜293,048</td></tr>
-<tr><td>大蔵谷奥</td><td class="num">170,000</td><td class="num">561,983</td><td class="num">6件</td><td class="num">143,237〜272,432</td></tr>
-<tr><td>松江</td><td class="num">166,667</td><td class="num">550,965</td><td class="num">10件</td><td class="num">89,583〜177,778</td></tr>
-<tr><td>東野町</td><td class="num">160,000</td><td class="num">528,926</td><td class="num">10件</td><td class="num">111,111〜194,286</td></tr>
-<tr><td>藤江</td><td class="num">160,000</td><td class="num">528,926</td><td class="num">19件</td><td class="num">71,250〜188,679</td></tr>
-<tr><td>朝霧台</td><td class="num">155,556</td><td class="num">514,235</td><td class="num">10件</td><td class="num">130,057〜175,164</td></tr>
-<tr><td>沢野</td><td class="num">155,556</td><td class="num">514,235</td><td class="num">10件</td><td class="num">138,889〜192,593</td></tr>
-<tr><td>大久保町緑が丘<span class="data-ref">参考値</span></td><td class="num">154,286</td><td class="num">510,036</td><td class="num">4件</td><td class="num">135,135〜189,189</td></tr>
-<tr><td>和坂（わさか）</td><td class="num">152,941</td><td class="num">505,590</td><td class="num">13件</td><td class="num">96,970〜211,765</td></tr>
-<tr><td>硯町</td><td class="num">150,875</td><td class="num">498,760</td><td class="num">7件</td><td class="num">137,931〜244,444</td></tr>
-<tr><td>大久保町福田</td><td class="num">142,410</td><td class="num">470,777</td><td class="num">5件</td><td class="num">117,647〜222,519</td></tr>
-<tr><td>港町</td><td class="num">140,000</td><td class="num">462,810</td><td class="num">6件</td><td class="num">92,308〜157,143</td></tr>
-<tr><td>東朝霧丘</td><td class="num">138,462</td><td class="num">457,726</td><td class="num">13件</td><td class="num">94,976〜190,976</td></tr>
-<tr><td>船上町<span class="data-ref">参考値</span></td><td class="num">133,929</td><td class="num">442,740</td><td class="num">4件</td><td class="num">133,333〜226,532</td></tr>
-<tr><td>林崎町</td><td class="num">133,333</td><td class="num">440,770</td><td class="num">6件</td><td class="num">106,667〜137,097</td></tr>
-<tr><td>太寺天王町</td><td class="num">130,986</td><td class="num">433,012</td><td class="num">7件</td><td class="num">108,434〜213,043</td></tr>
-<tr><td>二見町西二見駅前</td><td class="num">129,956</td><td class="num">429,607</td><td class="num">6件</td><td class="num">115,152〜143,750</td></tr>
-<tr><td>西明石西町</td><td class="num">127,273</td><td class="num">420,737</td><td class="num">7件</td><td class="num">65,714〜235,979</td></tr>
-<tr><td>魚住町錦が丘</td><td class="num">125,000</td><td class="num">413,223</td><td class="num">13件</td><td class="num">120,000〜175,000</td></tr>
-<tr><td>大蔵天神町<span class="data-ref">参考値</span></td><td class="num">123,077</td><td class="num">406,866</td><td class="num">3件</td><td class="num">92,308〜424,869</td></tr>
-<tr><td>貴崎</td><td class="num">120,000</td><td class="num">396,694</td><td class="num">22件</td><td class="num">84,375〜228,102</td></tr>
-<tr><td>大久保町</td><td class="num">115,152</td><td class="num">380,668</td><td class="num">122件</td><td class="num">81,250〜166,667</td></tr>
-<tr><td>別所町</td><td class="num">111,111</td><td class="num">367,309</td><td class="num">7件</td><td class="num">80,000〜113,333</td></tr>
-<tr><td>大久保町高丘</td><td class="num">104,167</td><td class="num">344,354</td><td class="num">12件</td><td class="num">84,000〜117,391</td></tr>
-<tr><td>中朝霧丘</td><td class="num">103,529</td><td class="num">342,245</td><td class="num">6件</td><td class="num">58,824〜165,217</td></tr>
-<tr><td>魚住町住吉</td><td class="num">102,869</td><td class="num">340,063</td><td class="num">16件</td><td class="num">94,444〜223,881</td></tr>
-<tr><td>二見町</td><td class="num">95,652</td><td class="num">316,205</td><td class="num">58件</td><td class="num">56,250〜133,333</td></tr>
-<tr><td>大久保町山手台</td><td class="num">95,652</td><td class="num">316,205</td><td class="num">9件</td><td class="num">93,333〜121,913</td></tr>
-<tr><td>新明町<span class="data-ref">参考値</span></td><td class="num">87,100</td><td class="num">287,934</td><td class="num">4件</td><td class="num">40,000〜210,526</td></tr>
-<tr><td>東人丸町</td><td class="num">84,615</td><td class="num">279,719</td><td class="num">9件</td><td class="num">46,154〜216,129</td></tr>
-<tr><td>東藤江</td><td class="num">81,538</td><td class="num">269,547</td><td class="num">19件</td><td class="num">70,000〜135,714</td></tr>
-<tr><td>魚住町</td><td class="num">80,488</td><td class="num">266,076</td><td class="num">72件</td><td class="num">43,750〜122,581</td></tr>
-<tr><td>林</td><td class="num">76,190</td><td class="num">251,868</td><td class="num">11件</td><td class="num">62,500〜130,435</td></tr>
-<tr><td>朝霧山手町<span class="data-ref">参考値</span></td><td class="num">59,091</td><td class="num">195,342</td><td class="num">4件</td><td class="num">44,828〜90,067</td></tr>
+<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：荷山町）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全67地区</p></div>
+<div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">兵庫県明石市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
+<tr data-name="荷山町"><td>荷山町<span class="data-ref">参考値</span></td><td class="num">415,371</td><td class="num">1,373,127</td><td class="num">4件</td><td class="num">194,444〜459,457</td></tr>
+<tr data-name="桜町"><td>桜町<span class="data-ref">参考値</span></td><td class="num">400,000</td><td class="num">1,322,314</td><td class="num">3件</td><td class="num">246,154〜400,000</td></tr>
+<tr data-name="沢野南町"><td>沢野南町<span class="data-ref">参考値</span></td><td class="num">389,826</td><td class="num">1,288,681</td><td class="num">4件</td><td class="num">235,483〜399,272</td></tr>
+<tr data-name="山下町"><td>山下町</td><td class="num">384,615</td><td class="num">1,271,455</td><td class="num">7件</td><td class="num">285,664〜430,000</td></tr>
+<tr data-name="相生町"><td>相生町<span class="data-ref">参考値</span></td><td class="num">375,000</td><td class="num">1,239,669</td><td class="num">3件</td><td class="num">323,810〜666,667</td></tr>
+<tr data-name="本町"><td>本町</td><td class="num">350,000</td><td class="num">1,157,025</td><td class="num">8件</td><td class="num">250,000〜370,370</td></tr>
+<tr data-name="樽屋町"><td>樽屋町</td><td class="num">316,667</td><td class="num">1,046,833</td><td class="num">6件</td><td class="num">142,857〜424,686</td></tr>
+<tr data-name="西明石南町"><td>西明石南町</td><td class="num">314,034</td><td class="num">1,038,129</td><td class="num">12件</td><td class="num">109,091〜590,292</td></tr>
+<tr data-name="小久保"><td>小久保</td><td class="num">311,111</td><td class="num">1,028,466</td><td class="num">8件</td><td class="num">242,857〜316,667</td></tr>
+<tr data-name="西明石北町"><td>西明石北町</td><td class="num">290,909</td><td class="num">961,683</td><td class="num">12件</td><td class="num">242,105〜320,000</td></tr>
+<tr data-name="大観町"><td>大観町<span class="data-ref">参考値</span></td><td class="num">271,684</td><td class="num">898,129</td><td class="num">4件</td><td class="num">128,000〜663,387</td></tr>
+<tr data-name="鷹匠町"><td>鷹匠町</td><td class="num">255,556</td><td class="num">844,813</td><td class="num">9件</td><td class="num">200,000〜346,328</td></tr>
+<tr data-name="上ノ丸"><td>上ノ丸</td><td class="num">252,174</td><td class="num">833,633</td><td class="num">13件</td><td class="num">212,500〜297,695</td></tr>
+<tr data-name="西明石東町"><td>西明石東町<span class="data-ref">参考値</span></td><td class="num">243,237</td><td class="num">804,089</td><td class="num">4件</td><td class="num">183,333〜243,237</td></tr>
+<tr data-name="大道町"><td>大道町</td><td class="num">227,273</td><td class="num">751,316</td><td class="num">9件</td><td class="num">220,221〜238,095</td></tr>
+<tr data-name="西明石町"><td>西明石町</td><td class="num">216,667</td><td class="num">716,255</td><td class="num">17件</td><td class="num">190,476〜250,000</td></tr>
+<tr data-name="野々上"><td>野々上</td><td class="num">208,333</td><td class="num">688,704</td><td class="num">11件</td><td class="num">175,000〜235,332</td></tr>
+<tr data-name="大久保町わかば"><td>大久保町わかば</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">5件</td><td class="num">118,182〜242,857</td></tr>
+<tr data-name="旭が丘"><td>旭が丘</td><td class="num">195,455</td><td class="num">646,132</td><td class="num">7件</td><td class="num">145,455〜299,531</td></tr>
+<tr data-name="大蔵町"><td>大蔵町</td><td class="num">195,320</td><td class="num">645,686</td><td class="num">5件</td><td class="num">185,714〜196,093</td></tr>
+<tr data-name="太寺"><td>太寺</td><td class="num">194,118</td><td class="num">641,712</td><td class="num">10件</td><td class="num">84,375〜221,429</td></tr>
+<tr data-name="松が丘"><td>松が丘</td><td class="num">193,939</td><td class="num">641,121</td><td class="num">15件</td><td class="num">136,364〜226,087</td></tr>
+<tr data-name="朝霧南町"><td>朝霧南町</td><td class="num">193,750</td><td class="num">640,496</td><td class="num">10件</td><td class="num">73,750〜235,294</td></tr>
+<tr data-name="朝霧東町"><td>朝霧東町</td><td class="num">191,984</td><td class="num">634,658</td><td class="num">9件</td><td class="num">108,108〜233,410</td></tr>
+<tr data-name="北王子町"><td>北王子町</td><td class="num">190,476</td><td class="num">629,673</td><td class="num">5件</td><td class="num">158,333〜232,000</td></tr>
+<tr data-name="鳥羽"><td>鳥羽</td><td class="num">184,615</td><td class="num">610,298</td><td class="num">9件</td><td class="num">121,429〜191,304</td></tr>
+<tr data-name="王子"><td>王子</td><td class="num">178,571</td><td class="num">590,317</td><td class="num">10件</td><td class="num">146,667〜217,391</td></tr>
+<tr data-name="太寺大野町"><td>太寺大野町</td><td class="num">176,197</td><td class="num">582,469</td><td class="num">5件</td><td class="num">168,293〜218,197</td></tr>
+<tr data-name="朝霧町"><td>朝霧町</td><td class="num">175,439</td><td class="num">579,964</td><td class="num">18件</td><td class="num">161,885〜208,696</td></tr>
+<tr data-name="藤が丘"><td>藤が丘</td><td class="num">175,000</td><td class="num">578,512</td><td class="num">16件</td><td class="num">152,381〜218,578</td></tr>
+<tr data-name="大久保町茜"><td>大久保町茜</td><td class="num">172,207</td><td class="num">569,279</td><td class="num">5件</td><td class="num">144,444〜177,778</td></tr>
+<tr data-name="明南町"><td>明南町</td><td class="num">171,429</td><td class="num">566,707</td><td class="num">15件</td><td class="num">131,767〜200,395</td></tr>
+<tr data-name="材木町"><td>材木町</td><td class="num">171,429</td><td class="num">566,707</td><td class="num">6件</td><td class="num">171,429〜230,000</td></tr>
+<tr data-name="西新町"><td>西新町</td><td class="num">171,429</td><td class="num">566,707</td><td class="num">16件</td><td class="num">115,385〜293,048</td></tr>
+<tr data-name="大蔵谷奥"><td>大蔵谷奥</td><td class="num">170,000</td><td class="num">561,983</td><td class="num">6件</td><td class="num">143,237〜272,432</td></tr>
+<tr data-name="松江"><td>松江</td><td class="num">166,667</td><td class="num">550,965</td><td class="num">10件</td><td class="num">89,583〜177,778</td></tr>
+<tr data-name="東野町"><td>東野町</td><td class="num">160,000</td><td class="num">528,926</td><td class="num">10件</td><td class="num">111,111〜194,286</td></tr>
+<tr data-name="藤江"><td>藤江</td><td class="num">160,000</td><td class="num">528,926</td><td class="num">19件</td><td class="num">71,250〜188,679</td></tr>
+<tr data-name="朝霧台"><td>朝霧台</td><td class="num">155,556</td><td class="num">514,235</td><td class="num">10件</td><td class="num">130,057〜175,164</td></tr>
+<tr data-name="沢野"><td>沢野</td><td class="num">155,556</td><td class="num">514,235</td><td class="num">10件</td><td class="num">138,889〜192,593</td></tr>
+<tr data-name="大久保町緑が丘"><td>大久保町緑が丘<span class="data-ref">参考値</span></td><td class="num">154,286</td><td class="num">510,036</td><td class="num">4件</td><td class="num">135,135〜189,189</td></tr>
+<tr data-name="和坂（わさか）"><td>和坂（わさか）</td><td class="num">152,941</td><td class="num">505,590</td><td class="num">13件</td><td class="num">96,970〜211,765</td></tr>
+<tr data-name="硯町"><td>硯町</td><td class="num">150,875</td><td class="num">498,760</td><td class="num">7件</td><td class="num">137,931〜244,444</td></tr>
+<tr data-name="大久保町福田"><td>大久保町福田</td><td class="num">142,410</td><td class="num">470,777</td><td class="num">5件</td><td class="num">117,647〜222,519</td></tr>
+<tr data-name="港町"><td>港町</td><td class="num">140,000</td><td class="num">462,810</td><td class="num">6件</td><td class="num">92,308〜157,143</td></tr>
+<tr data-name="東朝霧丘"><td>東朝霧丘</td><td class="num">138,462</td><td class="num">457,726</td><td class="num">13件</td><td class="num">94,976〜190,976</td></tr>
+<tr data-name="船上町"><td>船上町<span class="data-ref">参考値</span></td><td class="num">133,929</td><td class="num">442,740</td><td class="num">4件</td><td class="num">133,333〜226,532</td></tr>
+<tr data-name="林崎町"><td>林崎町</td><td class="num">133,333</td><td class="num">440,770</td><td class="num">6件</td><td class="num">106,667〜137,097</td></tr>
+<tr data-name="太寺天王町"><td>太寺天王町</td><td class="num">130,986</td><td class="num">433,012</td><td class="num">7件</td><td class="num">108,434〜213,043</td></tr>
+<tr data-name="二見町西二見駅前"><td>二見町西二見駅前</td><td class="num">129,956</td><td class="num">429,607</td><td class="num">6件</td><td class="num">115,152〜143,750</td></tr>
+<tr data-name="西明石西町"><td>西明石西町</td><td class="num">127,273</td><td class="num">420,737</td><td class="num">7件</td><td class="num">65,714〜235,979</td></tr>
+<tr data-name="魚住町錦が丘"><td>魚住町錦が丘</td><td class="num">125,000</td><td class="num">413,223</td><td class="num">13件</td><td class="num">120,000〜175,000</td></tr>
+<tr data-name="大蔵天神町"><td>大蔵天神町<span class="data-ref">参考値</span></td><td class="num">123,077</td><td class="num">406,866</td><td class="num">3件</td><td class="num">92,308〜424,869</td></tr>
+<tr data-name="貴崎"><td>貴崎</td><td class="num">120,000</td><td class="num">396,694</td><td class="num">22件</td><td class="num">84,375〜228,102</td></tr>
+<tr data-name="大久保町"><td>大久保町</td><td class="num">115,152</td><td class="num">380,668</td><td class="num">122件</td><td class="num">81,250〜166,667</td></tr>
+<tr data-name="別所町"><td>別所町</td><td class="num">111,111</td><td class="num">367,309</td><td class="num">7件</td><td class="num">80,000〜113,333</td></tr>
+<tr data-name="大久保町高丘"><td>大久保町高丘</td><td class="num">104,167</td><td class="num">344,354</td><td class="num">12件</td><td class="num">84,000〜117,391</td></tr>
+<tr data-name="中朝霧丘"><td>中朝霧丘</td><td class="num">103,529</td><td class="num">342,245</td><td class="num">6件</td><td class="num">58,824〜165,217</td></tr>
+<tr data-name="魚住町住吉"><td>魚住町住吉</td><td class="num">102,869</td><td class="num">340,063</td><td class="num">16件</td><td class="num">94,444〜223,881</td></tr>
+<tr data-name="二見町"><td>二見町</td><td class="num">95,652</td><td class="num">316,205</td><td class="num">58件</td><td class="num">56,250〜133,333</td></tr>
+<tr data-name="大久保町山手台"><td>大久保町山手台</td><td class="num">95,652</td><td class="num">316,205</td><td class="num">9件</td><td class="num">93,333〜121,913</td></tr>
+<tr data-name="新明町"><td>新明町<span class="data-ref">参考値</span></td><td class="num">87,100</td><td class="num">287,934</td><td class="num">4件</td><td class="num">40,000〜210,526</td></tr>
+<tr data-name="東人丸町"><td>東人丸町</td><td class="num">84,615</td><td class="num">279,719</td><td class="num">9件</td><td class="num">46,154〜216,129</td></tr>
+<tr data-name="東藤江"><td>東藤江</td><td class="num">81,538</td><td class="num">269,547</td><td class="num">19件</td><td class="num">70,000〜135,714</td></tr>
+<tr data-name="魚住町"><td>魚住町</td><td class="num">80,488</td><td class="num">266,076</td><td class="num">72件</td><td class="num">43,750〜122,581</td></tr>
+<tr data-name="林"><td>林</td><td class="num">76,190</td><td class="num">251,868</td><td class="num">11件</td><td class="num">62,500〜130,435</td></tr>
+<tr data-name="朝霧山手町"><td>朝霧山手町<span class="data-ref">参考値</span></td><td class="num">59,091</td><td class="num">195,342</td><td class="num">4件</td><td class="num">44,828〜90,067</td></tr>
 </tbody></table></div>
+<script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/kobe/">神戸市<small>420地区</small></a><a class="cms-chip" href="/data/himeji/">姫路市<small>172地区</small></a><a class="cms-chip" href="/data/amagasaki/">尼崎市<small>93地区</small></a><a class="cms-chip" href="/data/nishinomiya/">西宮市<small>167地区</small></a><a class="cms-chip" href="/data/sumoto/">洲本市<small>21地区</small></a><a class="cms-chip" href="/data/ashiya/">芦屋市<small>28地区</small></a><a class="cms-chip" href="/data/itami/">伊丹市<small>60地区</small></a><a class="cms-chip" href="/data/pref/hyogo/">兵庫県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>

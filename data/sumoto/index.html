@@ -514,9 +514,9 @@
   }
 </script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
-<link rel="stylesheet" href="/assets/impact.css?v=20261212e">
-<link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
-<script src="/assets/megamenu.js?v=20261211b" defer></script>
+<link rel="stylesheet" href="/assets/impact.css?v=20261215b">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
+<script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261214a" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261213a">
 <script src="/assets/diag.js?v=20261213a" defer></script>
@@ -564,6 +564,12 @@
 .data-mini-next{margin:12px 0 0}
 .data-mini-next a{display:inline-block;padding:11px 18px;border:2px solid #1C3B8C;border-radius:99px;color:#1C3B8C;font-weight:700;text-decoration:none}
 .data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+.data-search{max-width:760px;margin:16px 0 4px}
+.data-search label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.data-search input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #999;border-radius:8px;min-height:44px}
+.data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
+.data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
+.data-district-wrap thead th{position:sticky;top:0;z-index:2}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"兵庫県","item":"https://agentyell.jp/data/pref/hyogo/"},{"@type":"ListItem","position":4,"name":"洲本市","item":"https://agentyell.jp/data/sumoto/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"兵庫県洲本市の地区別 坪単価・相場データ（全21地区）","description":"兵庫県洲本市の全21地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引151件をまとめました（2026年12月14日時点）。洲本市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/sumoto/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -622,7 +628,7 @@
 <div class="cms-wrap">
 <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ <a href="/data/pref/hyogo/">兵庫県</a> ＞ 洲本市</p>
 <h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">兵庫県洲本市の地区別 坪単価・相場データ（全21地区）</h1>
-<p class="data-summary">兵庫県洲本市の地区別相場データです。全21地区・取引151件を集計しました（2026年12月14日時点）。中央値が最も高いのは塩屋（坪単価 20.3万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
+<p class="data-summary">兵庫県洲本市の地区別相場データです。全21地区・取引151件を集計しました（2026年12月14日時点）。中央値が最も高いのは塩屋（坪単価 約20.3万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
 <p style="font-size:15.5px;line-height:1.95;max-width:760px">兵庫県洲本市の全21地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。ご自宅の個別の価格の目安は無料AI査定でご確認いただけます。</p>
 <div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
 <div class="rs-stat"><div class="rs-stat-num">21<small>地区</small></div><div class="rs-stat-label">対象地区数</div></div>
@@ -630,29 +636,31 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">3,562〜61,379</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">兵庫県洲本市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
-<tr><td>塩屋</td><td class="num">61,379</td><td class="num">202,906</td><td class="num">5件</td><td class="num">60,000〜61,905</td></tr>
-<tr><td>新村<span class="data-ref">参考値</span></td><td class="num">60,584</td><td class="num">200,278</td><td class="num">3件</td><td class="num">9,231〜74,908</td></tr>
-<tr><td>本町</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">10件</td><td class="num">38,462〜66,667</td></tr>
-<tr><td>上物部</td><td class="num">45,714</td><td class="num">151,121</td><td class="num">10件</td><td class="num">30,345〜63,158</td></tr>
-<tr><td>小路谷<span class="data-ref">参考値</span></td><td class="num">43,137</td><td class="num">142,602</td><td class="num">3件</td><td class="num">650〜75,385</td></tr>
-<tr><td>宇山</td><td class="num">39,408</td><td class="num">130,274</td><td class="num">5件</td><td class="num">30,000〜75,000</td></tr>
-<tr><td>下加茂</td><td class="num">35,882</td><td class="num">118,618</td><td class="num">6件</td><td class="num">15,152〜133,333</td></tr>
-<tr><td>大野</td><td class="num">33,333</td><td class="num">110,192</td><td class="num">8件</td><td class="num">17,568〜103,226</td></tr>
-<tr><td>下内膳</td><td class="num">31,537</td><td class="num">104,255</td><td class="num">5件</td><td class="num">15,000〜51,765</td></tr>
-<tr><td>上加茂</td><td class="num">27,368</td><td class="num">90,473</td><td class="num">9件</td><td class="num">5,921〜62,857</td></tr>
-<tr><td>物部</td><td class="num">26,923</td><td class="num">89,002</td><td class="num">14件</td><td class="num">7,692〜44,000</td></tr>
-<tr><td>宇原</td><td class="num">24,242</td><td class="num">80,139</td><td class="num">13件</td><td class="num">11,364〜50,000</td></tr>
-<tr><td>由良町</td><td class="num">24,118</td><td class="num">79,729</td><td class="num">9件</td><td class="num">8,333〜27,586</td></tr>
-<tr><td>金屋<span class="data-ref">参考値</span></td><td class="num">20,500</td><td class="num">67,769</td><td class="num">3件</td><td class="num">3,793〜43,175</td></tr>
-<tr><td>千草<span class="data-ref">参考値</span></td><td class="num">19,200</td><td class="num">63,471</td><td class="num">3件</td><td class="num">4,000〜65,369</td></tr>
-<tr><td>五色町都志万歳</td><td class="num">13,396</td><td class="num">44,284</td><td class="num">10件</td><td class="num">8,889〜15,294</td></tr>
-<tr><td>鮎屋</td><td class="num">12,143</td><td class="num">40,142</td><td class="num">5件</td><td class="num">11,940〜12,903</td></tr>
-<tr><td>桑間</td><td class="num">10,989</td><td class="num">36,327</td><td class="num">6件</td><td class="num">9,167〜21,212</td></tr>
-<tr><td>納</td><td class="num">9,494</td><td class="num">31,385</td><td class="num">10件</td><td class="num">8,481〜16,667</td></tr>
-<tr><td>五色町鳥飼浦</td><td class="num">7,407</td><td class="num">24,486</td><td class="num">10件</td><td class="num">3,212〜8,889</td></tr>
-<tr><td>由良<span class="data-ref">参考値</span></td><td class="num">3,562</td><td class="num">11,775</td><td class="num">4件</td><td class="num">2,222〜7,222</td></tr>
+<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：塩屋）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全21地区</p></div>
+<div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">兵庫県洲本市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
+<tr data-name="塩屋"><td>塩屋</td><td class="num">61,379</td><td class="num">202,906</td><td class="num">5件</td><td class="num">60,000〜61,905</td></tr>
+<tr data-name="新村"><td>新村<span class="data-ref">参考値</span></td><td class="num">60,584</td><td class="num">200,278</td><td class="num">3件</td><td class="num">9,231〜74,908</td></tr>
+<tr data-name="本町"><td>本町</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">10件</td><td class="num">38,462〜66,667</td></tr>
+<tr data-name="上物部"><td>上物部</td><td class="num">45,714</td><td class="num">151,121</td><td class="num">10件</td><td class="num">30,345〜63,158</td></tr>
+<tr data-name="小路谷"><td>小路谷<span class="data-ref">参考値</span></td><td class="num">43,137</td><td class="num">142,602</td><td class="num">3件</td><td class="num">650〜75,385</td></tr>
+<tr data-name="宇山"><td>宇山</td><td class="num">39,408</td><td class="num">130,274</td><td class="num">5件</td><td class="num">30,000〜75,000</td></tr>
+<tr data-name="下加茂"><td>下加茂</td><td class="num">35,882</td><td class="num">118,618</td><td class="num">6件</td><td class="num">15,152〜133,333</td></tr>
+<tr data-name="大野"><td>大野</td><td class="num">33,333</td><td class="num">110,192</td><td class="num">8件</td><td class="num">17,568〜103,226</td></tr>
+<tr data-name="下内膳"><td>下内膳</td><td class="num">31,537</td><td class="num">104,255</td><td class="num">5件</td><td class="num">15,000〜51,765</td></tr>
+<tr data-name="上加茂"><td>上加茂</td><td class="num">27,368</td><td class="num">90,473</td><td class="num">9件</td><td class="num">5,921〜62,857</td></tr>
+<tr data-name="物部"><td>物部</td><td class="num">26,923</td><td class="num">89,002</td><td class="num">14件</td><td class="num">7,692〜44,000</td></tr>
+<tr data-name="宇原"><td>宇原</td><td class="num">24,242</td><td class="num">80,139</td><td class="num">13件</td><td class="num">11,364〜50,000</td></tr>
+<tr data-name="由良町"><td>由良町</td><td class="num">24,118</td><td class="num">79,729</td><td class="num">9件</td><td class="num">8,333〜27,586</td></tr>
+<tr data-name="金屋"><td>金屋<span class="data-ref">参考値</span></td><td class="num">20,500</td><td class="num">67,769</td><td class="num">3件</td><td class="num">3,793〜43,175</td></tr>
+<tr data-name="千草"><td>千草<span class="data-ref">参考値</span></td><td class="num">19,200</td><td class="num">63,471</td><td class="num">3件</td><td class="num">4,000〜65,369</td></tr>
+<tr data-name="五色町都志万歳"><td>五色町都志万歳</td><td class="num">13,396</td><td class="num">44,284</td><td class="num">10件</td><td class="num">8,889〜15,294</td></tr>
+<tr data-name="鮎屋"><td>鮎屋</td><td class="num">12,143</td><td class="num">40,142</td><td class="num">5件</td><td class="num">11,940〜12,903</td></tr>
+<tr data-name="桑間"><td>桑間</td><td class="num">10,989</td><td class="num">36,327</td><td class="num">6件</td><td class="num">9,167〜21,212</td></tr>
+<tr data-name="納"><td>納</td><td class="num">9,494</td><td class="num">31,385</td><td class="num">10件</td><td class="num">8,481〜16,667</td></tr>
+<tr data-name="五色町鳥飼浦"><td>五色町鳥飼浦</td><td class="num">7,407</td><td class="num">24,486</td><td class="num">10件</td><td class="num">3,212〜8,889</td></tr>
+<tr data-name="由良"><td>由良<span class="data-ref">参考値</span></td><td class="num">3,562</td><td class="num">11,775</td><td class="num">4件</td><td class="num">2,222〜7,222</td></tr>
 </tbody></table></div>
+<script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/himeji/">姫路市<small>172地区</small></a><a class="cms-chip" href="/data/amagasaki/">尼崎市<small>93地区</small></a><a class="cms-chip" href="/data/akashi/">明石市<small>67地区</small></a><a class="cms-chip" href="/data/nishinomiya/">西宮市<small>167地区</small></a><a class="cms-chip" href="/data/ashiya/">芦屋市<small>28地区</small></a><a class="cms-chip" href="/data/itami/">伊丹市<small>60地区</small></a><a class="cms-chip" href="/data/aioi/">相生市<small>11地区</small></a><a class="cms-chip" href="/data/toyooka/">豊岡市<small>37地区</small></a><a class="cms-chip" href="/data/pref/hyogo/">兵庫県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>

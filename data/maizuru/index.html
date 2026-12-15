@@ -514,9 +514,9 @@
   }
 </script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
-<link rel="stylesheet" href="/assets/impact.css?v=20261212e">
-<link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
-<script src="/assets/megamenu.js?v=20261211b" defer></script>
+<link rel="stylesheet" href="/assets/impact.css?v=20261215b">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
+<script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261214a" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261213a">
 <script src="/assets/diag.js?v=20261213a" defer></script>
@@ -564,6 +564,12 @@
 .data-mini-next{margin:12px 0 0}
 .data-mini-next a{display:inline-block;padding:11px 18px;border:2px solid #1C3B8C;border-radius:99px;color:#1C3B8C;font-weight:700;text-decoration:none}
 .data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+.data-search{max-width:760px;margin:16px 0 4px}
+.data-search label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.data-search input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #999;border-radius:8px;min-height:44px}
+.data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
+.data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
+.data-district-wrap thead th{position:sticky;top:0;z-index:2}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"京都府","item":"https://agentyell.jp/data/pref/kyoto/"},{"@type":"ListItem","position":4,"name":"舞鶴市","item":"https://agentyell.jp/data/maizuru/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"京都府舞鶴市の地区別 坪単価・相場データ（全35地区）","description":"京都府舞鶴市の全35地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引195件をまとめました（2026年12月14日時点）。舞鶴市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/maizuru/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -622,7 +628,7 @@
 <div class="cms-wrap">
 <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ <a href="/data/pref/kyoto/">京都府</a> ＞ 舞鶴市</p>
 <h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">京都府舞鶴市の地区別 坪単価・相場データ（全35地区）</h1>
-<p class="data-summary">京都府舞鶴市の地区別相場データです。全35地区・取引195件を集計しました（2026年12月14日時点）。中央値が最も高いのは矢之助町（坪単価 38.2万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
+<p class="data-summary">京都府舞鶴市の地区別相場データです。全35地区・取引195件を集計しました（2026年12月14日時点）。中央値が最も高いのは矢之助町（坪単価 約38.2万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
 <p style="font-size:15.5px;line-height:1.95;max-width:760px">京都府舞鶴市の全35地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。ご自宅の個別の価格の目安は無料AI査定でご確認いただけます。</p>
 <div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
 <div class="rs-stat"><div class="rs-stat-num">35<small>地区</small></div><div class="rs-stat-label">対象地区数</div></div>
@@ -630,43 +636,45 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">5,128〜115,635</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">京都府舞鶴市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
-<tr><td>矢之助町</td><td class="num">115,635</td><td class="num">382,264</td><td class="num">5件</td><td class="num">86,207〜125,369</td></tr>
-<tr><td>字溝尻<span class="data-ref">参考値</span></td><td class="num">108,850</td><td class="num">359,835</td><td class="num">3件</td><td class="num">35,000〜158,320</td></tr>
-<tr><td>森本町</td><td class="num">73,748</td><td class="num">243,795</td><td class="num">6件</td><td class="num">54,839〜74,615</td></tr>
-<tr><td>字浜</td><td class="num">65,625</td><td class="num">216,942</td><td class="num">10件</td><td class="num">54,545〜68,750</td></tr>
-<tr><td>八反田北町<span class="data-ref">参考値</span></td><td class="num">65,333</td><td class="num">215,977</td><td class="num">4件</td><td class="num">49,438〜71,916</td></tr>
-<tr><td>字公文名</td><td class="num">64,604</td><td class="num">213,567</td><td class="num">10件</td><td class="num">50,370〜68,889</td></tr>
-<tr><td>八反田南町</td><td class="num">58,221</td><td class="num">192,466</td><td class="num">9件</td><td class="num">45,570〜70,140</td></tr>
-<tr><td>字七日市</td><td class="num">57,895</td><td class="num">191,388</td><td class="num">10件</td><td class="num">39,217〜65,517</td></tr>
-<tr><td>字倉谷</td><td class="num">56,667</td><td class="num">187,329</td><td class="num">11件</td><td class="num">12,105〜63,000</td></tr>
-<tr><td>行永東町</td><td class="num">52,174</td><td class="num">172,476</td><td class="num">7件</td><td class="num">29,787〜75,862</td></tr>
-<tr><td>北浜町<span class="data-ref">参考値</span></td><td class="num">51,464</td><td class="num">170,129</td><td class="num">3件</td><td class="num">10,417〜59,459</td></tr>
-<tr><td>溝尻町</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">8件</td><td class="num">25,600〜54,286</td></tr>
-<tr><td>字南田辺<span class="data-ref">参考値</span></td><td class="num">49,000</td><td class="num">161,983</td><td class="num">4件</td><td class="num">47,914〜94,221</td></tr>
-<tr><td>字行永</td><td class="num">48,463</td><td class="num">160,208</td><td class="num">12件</td><td class="num">35,070〜115,017</td></tr>
-<tr><td>田中町</td><td class="num">46,154</td><td class="num">152,575</td><td class="num">5件</td><td class="num">42,222〜62,500</td></tr>
-<tr><td>倉梯町</td><td class="num">46,053</td><td class="num">152,241</td><td class="num">6件</td><td class="num">42,500〜99,883</td></tr>
-<tr><td>溝尻中町</td><td class="num">46,019</td><td class="num">152,129</td><td class="num">5件</td><td class="num">8,929〜50,000</td></tr>
-<tr><td>字京田</td><td class="num">45,946</td><td class="num">151,888</td><td class="num">9件</td><td class="num">5,714〜53,571</td></tr>
-<tr><td>字北吸<span class="data-ref">参考値</span></td><td class="num">45,333</td><td class="num">149,861</td><td class="num">4件</td><td class="num">45,161〜45,679</td></tr>
-<tr><td>字引土</td><td class="num">40,351</td><td class="num">133,392</td><td class="num">6件</td><td class="num">35,714〜46,549</td></tr>
-<tr><td>字伊佐津</td><td class="num">35,714</td><td class="num">118,063</td><td class="num">7件</td><td class="num">21,875〜69,892</td></tr>
-<tr><td>字福来</td><td class="num">33,422</td><td class="num">110,486</td><td class="num">6件</td><td class="num">32,820〜39,394</td></tr>
-<tr><td>朝来西町<span class="data-ref">参考値</span></td><td class="num">31,200</td><td class="num">103,140</td><td class="num">3件</td><td class="num">3,704〜66,667</td></tr>
-<tr><td>字下福井<span class="data-ref">参考値</span></td><td class="num">30,303</td><td class="num">100,175</td><td class="num">4件</td><td class="num">1,875〜50,200</td></tr>
-<tr><td>字高野由里<span class="data-ref">参考値</span></td><td class="num">27,500</td><td class="num">90,909</td><td class="num">3件</td><td class="num">17,222〜30,270</td></tr>
-<tr><td>字余部上</td><td class="num">23,763</td><td class="num">78,555</td><td class="num">7件</td><td class="num">21,250〜32,353</td></tr>
-<tr><td>字境谷<span class="data-ref">参考値</span></td><td class="num">23,333</td><td class="num">77,134</td><td class="num">3件</td><td class="num">2,381〜56,000</td></tr>
-<tr><td>字東吉原<span class="data-ref">参考値</span></td><td class="num">23,333</td><td class="num">77,134</td><td class="num">3件</td><td class="num">5,895〜29,412</td></tr>
-<tr><td>字女布<span class="data-ref">参考値</span></td><td class="num">22,581</td><td class="num">74,648</td><td class="num">4件</td><td class="num">8,095〜22,581</td></tr>
-<tr><td>字小倉<span class="data-ref">参考値</span></td><td class="num">22,222</td><td class="num">73,461</td><td class="num">3件</td><td class="num">3,871〜62,271</td></tr>
-<tr><td>字長浜<span class="data-ref">参考値</span></td><td class="num">21,316</td><td class="num">70,466</td><td class="num">3件</td><td class="num">16,000〜31,250</td></tr>
-<tr><td>字万願寺<span class="data-ref">参考値</span></td><td class="num">13,043</td><td class="num">43,117</td><td class="num">3件</td><td class="num">11,765〜16,216</td></tr>
-<tr><td>字真倉<span class="data-ref">参考値</span></td><td class="num">9,697</td><td class="num">32,056</td><td class="num">3件</td><td class="num">1,569〜10,690</td></tr>
-<tr><td>字上安<span class="data-ref">参考値</span></td><td class="num">8,333</td><td class="num">27,547</td><td class="num">3件</td><td class="num">604〜31,319</td></tr>
-<tr><td>字上福井<span class="data-ref">参考値</span></td><td class="num">5,128</td><td class="num">16,952</td><td class="num">3件</td><td class="num">3,232〜20,290</td></tr>
+<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：矢之助町）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全35地区</p></div>
+<div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">京都府舞鶴市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
+<tr data-name="矢之助町"><td>矢之助町</td><td class="num">115,635</td><td class="num">382,264</td><td class="num">5件</td><td class="num">86,207〜125,369</td></tr>
+<tr data-name="字溝尻"><td>字溝尻<span class="data-ref">参考値</span></td><td class="num">108,850</td><td class="num">359,835</td><td class="num">3件</td><td class="num">35,000〜158,320</td></tr>
+<tr data-name="森本町"><td>森本町</td><td class="num">73,748</td><td class="num">243,795</td><td class="num">6件</td><td class="num">54,839〜74,615</td></tr>
+<tr data-name="字浜"><td>字浜</td><td class="num">65,625</td><td class="num">216,942</td><td class="num">10件</td><td class="num">54,545〜68,750</td></tr>
+<tr data-name="八反田北町"><td>八反田北町<span class="data-ref">参考値</span></td><td class="num">65,333</td><td class="num">215,977</td><td class="num">4件</td><td class="num">49,438〜71,916</td></tr>
+<tr data-name="字公文名"><td>字公文名</td><td class="num">64,604</td><td class="num">213,567</td><td class="num">10件</td><td class="num">50,370〜68,889</td></tr>
+<tr data-name="八反田南町"><td>八反田南町</td><td class="num">58,221</td><td class="num">192,466</td><td class="num">9件</td><td class="num">45,570〜70,140</td></tr>
+<tr data-name="字七日市"><td>字七日市</td><td class="num">57,895</td><td class="num">191,388</td><td class="num">10件</td><td class="num">39,217〜65,517</td></tr>
+<tr data-name="字倉谷"><td>字倉谷</td><td class="num">56,667</td><td class="num">187,329</td><td class="num">11件</td><td class="num">12,105〜63,000</td></tr>
+<tr data-name="行永東町"><td>行永東町</td><td class="num">52,174</td><td class="num">172,476</td><td class="num">7件</td><td class="num">29,787〜75,862</td></tr>
+<tr data-name="北浜町"><td>北浜町<span class="data-ref">参考値</span></td><td class="num">51,464</td><td class="num">170,129</td><td class="num">3件</td><td class="num">10,417〜59,459</td></tr>
+<tr data-name="溝尻町"><td>溝尻町</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">8件</td><td class="num">25,600〜54,286</td></tr>
+<tr data-name="字南田辺"><td>字南田辺<span class="data-ref">参考値</span></td><td class="num">49,000</td><td class="num">161,983</td><td class="num">4件</td><td class="num">47,914〜94,221</td></tr>
+<tr data-name="字行永"><td>字行永</td><td class="num">48,463</td><td class="num">160,208</td><td class="num">12件</td><td class="num">35,070〜115,017</td></tr>
+<tr data-name="田中町"><td>田中町</td><td class="num">46,154</td><td class="num">152,575</td><td class="num">5件</td><td class="num">42,222〜62,500</td></tr>
+<tr data-name="倉梯町"><td>倉梯町</td><td class="num">46,053</td><td class="num">152,241</td><td class="num">6件</td><td class="num">42,500〜99,883</td></tr>
+<tr data-name="溝尻中町"><td>溝尻中町</td><td class="num">46,019</td><td class="num">152,129</td><td class="num">5件</td><td class="num">8,929〜50,000</td></tr>
+<tr data-name="字京田"><td>字京田</td><td class="num">45,946</td><td class="num">151,888</td><td class="num">9件</td><td class="num">5,714〜53,571</td></tr>
+<tr data-name="字北吸"><td>字北吸<span class="data-ref">参考値</span></td><td class="num">45,333</td><td class="num">149,861</td><td class="num">4件</td><td class="num">45,161〜45,679</td></tr>
+<tr data-name="字引土"><td>字引土</td><td class="num">40,351</td><td class="num">133,392</td><td class="num">6件</td><td class="num">35,714〜46,549</td></tr>
+<tr data-name="字伊佐津"><td>字伊佐津</td><td class="num">35,714</td><td class="num">118,063</td><td class="num">7件</td><td class="num">21,875〜69,892</td></tr>
+<tr data-name="字福来"><td>字福来</td><td class="num">33,422</td><td class="num">110,486</td><td class="num">6件</td><td class="num">32,820〜39,394</td></tr>
+<tr data-name="朝来西町"><td>朝来西町<span class="data-ref">参考値</span></td><td class="num">31,200</td><td class="num">103,140</td><td class="num">3件</td><td class="num">3,704〜66,667</td></tr>
+<tr data-name="字下福井"><td>字下福井<span class="data-ref">参考値</span></td><td class="num">30,303</td><td class="num">100,175</td><td class="num">4件</td><td class="num">1,875〜50,200</td></tr>
+<tr data-name="字高野由里"><td>字高野由里<span class="data-ref">参考値</span></td><td class="num">27,500</td><td class="num">90,909</td><td class="num">3件</td><td class="num">17,222〜30,270</td></tr>
+<tr data-name="字余部上"><td>字余部上</td><td class="num">23,763</td><td class="num">78,555</td><td class="num">7件</td><td class="num">21,250〜32,353</td></tr>
+<tr data-name="字境谷"><td>字境谷<span class="data-ref">参考値</span></td><td class="num">23,333</td><td class="num">77,134</td><td class="num">3件</td><td class="num">2,381〜56,000</td></tr>
+<tr data-name="字東吉原"><td>字東吉原<span class="data-ref">参考値</span></td><td class="num">23,333</td><td class="num">77,134</td><td class="num">3件</td><td class="num">5,895〜29,412</td></tr>
+<tr data-name="字女布"><td>字女布<span class="data-ref">参考値</span></td><td class="num">22,581</td><td class="num">74,648</td><td class="num">4件</td><td class="num">8,095〜22,581</td></tr>
+<tr data-name="字小倉"><td>字小倉<span class="data-ref">参考値</span></td><td class="num">22,222</td><td class="num">73,461</td><td class="num">3件</td><td class="num">3,871〜62,271</td></tr>
+<tr data-name="字長浜"><td>字長浜<span class="data-ref">参考値</span></td><td class="num">21,316</td><td class="num">70,466</td><td class="num">3件</td><td class="num">16,000〜31,250</td></tr>
+<tr data-name="字万願寺"><td>字万願寺<span class="data-ref">参考値</span></td><td class="num">13,043</td><td class="num">43,117</td><td class="num">3件</td><td class="num">11,765〜16,216</td></tr>
+<tr data-name="字真倉"><td>字真倉<span class="data-ref">参考値</span></td><td class="num">9,697</td><td class="num">32,056</td><td class="num">3件</td><td class="num">1,569〜10,690</td></tr>
+<tr data-name="字上安"><td>字上安<span class="data-ref">参考値</span></td><td class="num">8,333</td><td class="num">27,547</td><td class="num">3件</td><td class="num">604〜31,319</td></tr>
+<tr data-name="字上福井"><td>字上福井<span class="data-ref">参考値</span></td><td class="num">5,128</td><td class="num">16,952</td><td class="num">3件</td><td class="num">3,232〜20,290</td></tr>
 </tbody></table></div>
+<script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/kyoto/">京都市<small>689地区</small></a><a class="cms-chip" href="/data/fukuchiyama/">福知山市<small>27地区</small></a><a class="cms-chip" href="/data/ayabe/">綾部市<small>18地区</small></a><a class="cms-chip" href="/data/uji/">宇治市<small>20地区</small></a><a class="cms-chip" href="/data/miyazu/">宮津市<small>17地区</small></a><a class="cms-chip" href="/data/kameoka/">亀岡市<small>37地区</small></a><a class="cms-chip" href="/data/pref/kyoto/">京都府の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>

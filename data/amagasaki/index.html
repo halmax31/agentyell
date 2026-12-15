@@ -514,9 +514,9 @@
   }
 </script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
-<link rel="stylesheet" href="/assets/impact.css?v=20261212e">
-<link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
-<script src="/assets/megamenu.js?v=20261211b" defer></script>
+<link rel="stylesheet" href="/assets/impact.css?v=20261215b">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
+<script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261214a" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261213a">
 <script src="/assets/diag.js?v=20261213a" defer></script>
@@ -564,6 +564,12 @@
 .data-mini-next{margin:12px 0 0}
 .data-mini-next a{display:inline-block;padding:11px 18px;border:2px solid #1C3B8C;border-radius:99px;color:#1C3B8C;font-weight:700;text-decoration:none}
 .data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+.data-search{max-width:760px;margin:16px 0 4px}
+.data-search label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.data-search input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #999;border-radius:8px;min-height:44px}
+.data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
+.data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
+.data-district-wrap thead th{position:sticky;top:0;z-index:2}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"兵庫県","item":"https://agentyell.jp/data/pref/hyogo/"},{"@type":"ListItem","position":4,"name":"尼崎市","item":"https://agentyell.jp/data/amagasaki/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"兵庫県尼崎市の地区別 坪単価・相場データ（全93地区）","description":"兵庫県尼崎市の全93地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引1,065件をまとめました（2026年12月14日時点）。尼崎市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/amagasaki/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -622,7 +628,7 @@
 <div class="cms-wrap">
 <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ <a href="/data/pref/hyogo/">兵庫県</a> ＞ 尼崎市</p>
 <h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">兵庫県尼崎市の地区別 坪単価・相場データ（全93地区）</h1>
-<p class="data-summary">兵庫県尼崎市の地区別相場データです。全93地区・取引1,065件を集計しました（2026年12月14日時点）。中央値が最も高いのは猪名寺（坪単価 128.2万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
+<p class="data-summary">兵庫県尼崎市の地区別相場データです。全93地区・取引1,065件を集計しました（2026年12月14日時点）。中央値が最も高いのは猪名寺（坪単価 約128.2万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
 <p style="font-size:15.5px;line-height:1.95;max-width:760px">兵庫県尼崎市の全93地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。尼崎市での売却の進め方は<a href="/area/amagasaki/">尼崎市のエリアページ</a>、ご自宅の個別の価格は無料AI査定でご確認いただけます。</p>
 <div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
 <div class="rs-stat"><div class="rs-stat-num">93<small>地区</small></div><div class="rs-stat-label">対象地区数</div></div>
@@ -630,101 +636,103 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">40,213〜387,734</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">兵庫県尼崎市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
-<tr><td>猪名寺</td><td class="num">387,734</td><td class="num">1,281,765</td><td class="num">16件</td><td class="num">169,778〜516,974</td></tr>
-<tr><td>武庫之荘本町</td><td class="num">362,500</td><td class="num">1,198,347</td><td class="num">18件</td><td class="num">250,167〜392,513</td></tr>
-<tr><td>武庫町</td><td class="num">361,419</td><td class="num">1,194,774</td><td class="num">24件</td><td class="num">223,404〜442,213</td></tr>
-<tr><td>次屋</td><td class="num">348,550</td><td class="num">1,152,231</td><td class="num">13件</td><td class="num">161,818〜473,776</td></tr>
-<tr><td>長洲東通<span class="data-ref">参考値</span></td><td class="num">336,771</td><td class="num">1,113,293</td><td class="num">4件</td><td class="num">200,000〜442,888</td></tr>
-<tr><td>南武庫之荘</td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">20件</td><td class="num">211,765〜400,000</td></tr>
-<tr><td>元浜町</td><td class="num">332,864</td><td class="num">1,100,377</td><td class="num">18件</td><td class="num">177,778〜445,547</td></tr>
-<tr><td>菜切山町</td><td class="num">332,864</td><td class="num">1,100,377</td><td class="num">6件</td><td class="num">250,000〜372,530</td></tr>
-<tr><td>水堂町</td><td class="num">331,265</td><td class="num">1,095,091</td><td class="num">24件</td><td class="num">200,000〜390,833</td></tr>
-<tr><td>大物町</td><td class="num">323,810</td><td class="num">1,070,446</td><td class="num">8件</td><td class="num">246,328〜428,681</td></tr>
-<tr><td>東本町</td><td class="num">319,355</td><td class="num">1,055,719</td><td class="num">6件</td><td class="num">196,970〜380,962</td></tr>
-<tr><td>立花町</td><td class="num">311,765</td><td class="num">1,030,628</td><td class="num">10件</td><td class="num">235,294〜350,000</td></tr>
-<tr><td>七松町</td><td class="num">311,111</td><td class="num">1,028,466</td><td class="num">10件</td><td class="num">72,727〜375,000</td></tr>
-<tr><td>塚口町</td><td class="num">311,111</td><td class="num">1,028,466</td><td class="num">29件</td><td class="num">246,667〜390,000</td></tr>
-<tr><td>神田中通</td><td class="num">307,573</td><td class="num">1,016,770</td><td class="num">5件</td><td class="num">250,000〜361,419</td></tr>
-<tr><td>食満</td><td class="num">301,436</td><td class="num">996,483</td><td class="num">26件</td><td class="num">223,960〜383,641</td></tr>
-<tr><td>崇徳院</td><td class="num">297,885</td><td class="num">984,744</td><td class="num">6件</td><td class="num">161,765〜300,000</td></tr>
-<tr><td>武庫元町</td><td class="num">296,552</td><td class="num">980,337</td><td class="num">21件</td><td class="num">214,286〜327,273</td></tr>
-<tr><td>南塚口町</td><td class="num">290,000</td><td class="num">958,678</td><td class="num">17件</td><td class="num">262,500〜382,609</td></tr>
-<tr><td>栗山町</td><td class="num">289,976</td><td class="num">958,598</td><td class="num">11件</td><td class="num">154,545〜405,863</td></tr>
-<tr><td>西長洲町</td><td class="num">288,763</td><td class="num">954,588</td><td class="num">9件</td><td class="num">280,000〜631,797</td></tr>
-<tr><td>若王寺</td><td class="num">288,691</td><td class="num">954,350</td><td class="num">20件</td><td class="num">162,500〜413,566</td></tr>
-<tr><td>塚口本町</td><td class="num">285,714</td><td class="num">944,509</td><td class="num">11件</td><td class="num">225,000〜335,714</td></tr>
-<tr><td>常光寺</td><td class="num">280,936</td><td class="num">928,714</td><td class="num">8件</td><td class="num">239,313〜355,556</td></tr>
-<tr><td>三反田町</td><td class="num">278,947</td><td class="num">922,139</td><td class="num">21件</td><td class="num">125,000〜430,649</td></tr>
-<tr><td>武庫之荘</td><td class="num">276,000</td><td class="num">912,397</td><td class="num">22件</td><td class="num">193,548〜313,636</td></tr>
-<tr><td>宮内町</td><td class="num">272,727</td><td class="num">901,577</td><td class="num">5件</td><td class="num">178,182〜360,000</td></tr>
-<tr><td>武庫之荘東</td><td class="num">272,727</td><td class="num">901,577</td><td class="num">15件</td><td class="num">243,108〜546,197</td></tr>
-<tr><td>東園田町</td><td class="num">272,414</td><td class="num">900,542</td><td class="num">28件</td><td class="num">247,826〜340,000</td></tr>
-<tr><td>常吉<span class="data-ref">参考値</span></td><td class="num">269,231</td><td class="num">890,020</td><td class="num">4件</td><td class="num">263,158〜272,530</td></tr>
-<tr><td>南七松町</td><td class="num">266,667</td><td class="num">881,544</td><td class="num">14件</td><td class="num">220,000〜330,000</td></tr>
-<tr><td>長洲本通</td><td class="num">266,667</td><td class="num">881,544</td><td class="num">5件</td><td class="num">171,294〜266,667</td></tr>
-<tr><td>善法寺町</td><td class="num">260,000</td><td class="num">859,504</td><td class="num">5件</td><td class="num">88,889〜308,303</td></tr>
-<tr><td>西立花町</td><td class="num">260,000</td><td class="num">859,504</td><td class="num">12件</td><td class="num">166,667〜290,000</td></tr>
-<tr><td>長洲中通</td><td class="num">260,000</td><td class="num">859,504</td><td class="num">10件</td><td class="num">200,000〜309,091</td></tr>
-<tr><td>名神町</td><td class="num">259,459</td><td class="num">857,716</td><td class="num">15件</td><td class="num">114,286〜406,061</td></tr>
-<tr><td>金楽寺町</td><td class="num">259,459</td><td class="num">857,716</td><td class="num">8件</td><td class="num">251,300〜342,857</td></tr>
-<tr><td>東七松町</td><td class="num">256,667</td><td class="num">848,486</td><td class="num">5件</td><td class="num">81,818〜395,609</td></tr>
-<tr><td>杭瀬北新町</td><td class="num">254,286</td><td class="num">840,615</td><td class="num">16件</td><td class="num">166,667〜350,976</td></tr>
-<tr><td>昭和通</td><td class="num">253,333</td><td class="num">837,464</td><td class="num">12件</td><td class="num">208,000〜414,286</td></tr>
-<tr><td>梶ケ島<span class="data-ref">参考値</span></td><td class="num">252,381</td><td class="num">834,317</td><td class="num">4件</td><td class="num">200,000〜666,464</td></tr>
-<tr><td>上ノ島町</td><td class="num">250,000</td><td class="num">826,446</td><td class="num">9件</td><td class="num">237,500〜275,000</td></tr>
-<tr><td>西桜木町<span class="data-ref">参考値</span></td><td class="num">250,000</td><td class="num">826,446</td><td class="num">3件</td><td class="num">209,524〜287,250</td></tr>
-<tr><td>西難波町</td><td class="num">250,000</td><td class="num">826,446</td><td class="num">11件</td><td class="num">227,273〜263,158</td></tr>
-<tr><td>大西町</td><td class="num">247,059</td><td class="num">816,724</td><td class="num">9件</td><td class="num">208,333〜260,000</td></tr>
-<tr><td>西川</td><td class="num">247,059</td><td class="num">816,724</td><td class="num">7件</td><td class="num">80,000〜384,615</td></tr>
-<tr><td>御園</td><td class="num">242,105</td><td class="num">800,347</td><td class="num">19件</td><td class="num">200,000〜366,197</td></tr>
-<tr><td>琴浦町<span class="data-ref">参考値</span></td><td class="num">240,964</td><td class="num">796,575</td><td class="num">3件</td><td class="num">139,130〜261,553</td></tr>
-<tr><td>久々知西町</td><td class="num">240,000</td><td class="num">793,388</td><td class="num">12件</td><td class="num">161,702〜399,899</td></tr>
-<tr><td>長洲西通<span class="data-ref">参考値</span></td><td class="num">240,000</td><td class="num">793,388</td><td class="num">4件</td><td class="num">172,567〜514,713</td></tr>
-<tr><td>浜田町</td><td class="num">238,889</td><td class="num">789,716</td><td class="num">14件</td><td class="num">147,368〜328,085</td></tr>
-<tr><td>尾浜町</td><td class="num">237,500</td><td class="num">785,124</td><td class="num">9件</td><td class="num">198,000〜250,000</td></tr>
-<tr><td>久々知</td><td class="num">234,783</td><td class="num">776,142</td><td class="num">25件</td><td class="num">202,684〜377,308</td></tr>
-<tr><td>神崎町</td><td class="num">234,647</td><td class="num">775,693</td><td class="num">6件</td><td class="num">206,897〜312,500</td></tr>
-<tr><td>大庄中通</td><td class="num">232,143</td><td class="num">767,415</td><td class="num">11件</td><td class="num">184,615〜251,928</td></tr>
-<tr><td>北大物町</td><td class="num">230,769</td><td class="num">762,873</td><td class="num">11件</td><td class="num">170,000〜353,333</td></tr>
-<tr><td>上坂部</td><td class="num">230,000</td><td class="num">760,331</td><td class="num">11件</td><td class="num">152,000〜320,833</td></tr>
-<tr><td>杭瀬本町</td><td class="num">228,571</td><td class="num">755,607</td><td class="num">9件</td><td class="num">94,737〜240,000</td></tr>
-<tr><td>武庫の里</td><td class="num">228,571</td><td class="num">755,607</td><td class="num">14件</td><td class="num">176,923〜320,000</td></tr>
-<tr><td>富松町</td><td class="num">225,000</td><td class="num">743,802</td><td class="num">11件</td><td class="num">211,765〜253,333</td></tr>
-<tr><td>下坂部</td><td class="num">222,222</td><td class="num">734,618</td><td class="num">17件</td><td class="num">64,286〜299,514</td></tr>
-<tr><td>大庄川田町<span class="data-ref">参考値</span></td><td class="num">221,053</td><td class="num">730,754</td><td class="num">4件</td><td class="num">109,333〜221,875</td></tr>
-<tr><td>浜</td><td class="num">220,833</td><td class="num">730,026</td><td class="num">9件</td><td class="num">176,923〜262,500</td></tr>
-<tr><td>南城内</td><td class="num">215,385</td><td class="num">712,017</td><td class="num">5件</td><td class="num">175,000〜259,091</td></tr>
-<tr><td>瓦宮</td><td class="num">211,765</td><td class="num">700,050</td><td class="num">9件</td><td class="num">168,000〜276,538</td></tr>
-<tr><td>常松</td><td class="num">207,981</td><td class="num">687,540</td><td class="num">10件</td><td class="num">181,818〜229,630</td></tr>
-<tr><td>西本町</td><td class="num">202,181</td><td class="num">668,367</td><td class="num">14件</td><td class="num">136,364〜360,067</td></tr>
-<tr><td>南竹谷町<span class="data-ref">参考値</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">4件</td><td class="num">134,440〜233,333</td></tr>
-<tr><td>小中島</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">9件</td><td class="num">140,000〜275,862</td></tr>
-<tr><td>東難波町</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">13件</td><td class="num">108,333〜240,000</td></tr>
-<tr><td>武庫川町</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">14件</td><td class="num">128,571〜255,556</td></tr>
-<tr><td>潮江</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">15件</td><td class="num">90,000〜363,636</td></tr>
-<tr><td>田能</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">21件</td><td class="num">130,885〜250,308</td></tr>
-<tr><td>開明町</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">5件</td><td class="num">129,991〜272,727</td></tr>
-<tr><td>昭和南通</td><td class="num">187,500</td><td class="num">619,835</td><td class="num">6件</td><td class="num">102,564〜193,936</td></tr>
-<tr><td>杭瀬南新町</td><td class="num">184,615</td><td class="num">610,298</td><td class="num">9件</td><td class="num">75,000〜420,162</td></tr>
-<tr><td>大島</td><td class="num">181,818</td><td class="num">601,051</td><td class="num">14件</td><td class="num">88,235〜214,286</td></tr>
-<tr><td>西昆陽</td><td class="num">180,964</td><td class="num">598,228</td><td class="num">21件</td><td class="num">133,333〜233,333</td></tr>
-<tr><td>稲葉荘</td><td class="num">180,000</td><td class="num">595,041</td><td class="num">12件</td><td class="num">154,348〜228,571</td></tr>
-<tr id="d-osho-nishimachi"><td><a href="/data/amagasaki/osho-nishimachi/">大庄西町</a><span class="data-sold">成約実績あり</span></td><td class="num">171,429</td><td class="num">566,707</td><td class="num">21件</td><td class="num">148,387〜223,810</td></tr>
-<tr><td>高田町<span class="data-ref">参考値</span></td><td class="num">167,273</td><td class="num">552,969</td><td class="num">3件</td><td class="num">107,692〜295,070</td></tr>
-<tr><td>神田南通<span class="data-ref">参考値</span></td><td class="num">160,000</td><td class="num">528,926</td><td class="num">4件</td><td class="num">144,444〜548,231</td></tr>
-<tr><td>道意町</td><td class="num">157,895</td><td class="num">521,967</td><td class="num">10件</td><td class="num">118,880〜228,404</td></tr>
-<tr><td>稲葉元町</td><td class="num">154,545</td><td class="num">510,893</td><td class="num">10件</td><td class="num">72,917〜387,507</td></tr>
-<tr><td>南清水</td><td class="num">152,213</td><td class="num">503,183</td><td class="num">7件</td><td class="num">85,714〜271,419</td></tr>
-<tr><td>南初島町</td><td class="num">152,000</td><td class="num">502,479</td><td class="num">10件</td><td class="num">100,000〜162,857</td></tr>
-<tr><td>戸ノ内町</td><td class="num">150,000</td><td class="num">495,868</td><td class="num">12件</td><td class="num">135,714〜180,684</td></tr>
-<tr><td>今福<span class="data-ref">参考値</span></td><td class="num">128,000</td><td class="num">423,140</td><td class="num">3件</td><td class="num">25,000〜373,266</td></tr>
-<tr><td>口田中</td><td class="num">121,154</td><td class="num">400,509</td><td class="num">7件</td><td class="num">75,000〜226,107</td></tr>
-<tr><td>大庄北</td><td class="num">109,091</td><td class="num">360,631</td><td class="num">14件</td><td class="num">106,000〜182,609</td></tr>
-<tr><td>東大物町</td><td class="num">102,857</td><td class="num">340,023</td><td class="num">5件</td><td class="num">77,213〜177,143</td></tr>
-<tr><td>杭瀬寺島</td><td class="num">95,000</td><td class="num">314,050</td><td class="num">6件</td><td class="num">62,500〜250,000</td></tr>
-<tr><td>西大物町<span class="data-ref">参考値</span></td><td class="num">40,213</td><td class="num">132,936</td><td class="num">3件</td><td class="num">10,000〜55,000</td></tr>
+<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：猪名寺）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全93地区</p></div>
+<div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">兵庫県尼崎市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
+<tr data-name="猪名寺"><td>猪名寺</td><td class="num">387,734</td><td class="num">1,281,765</td><td class="num">16件</td><td class="num">169,778〜516,974</td></tr>
+<tr data-name="武庫之荘本町"><td>武庫之荘本町</td><td class="num">362,500</td><td class="num">1,198,347</td><td class="num">18件</td><td class="num">250,167〜392,513</td></tr>
+<tr data-name="武庫町"><td>武庫町</td><td class="num">361,419</td><td class="num">1,194,774</td><td class="num">24件</td><td class="num">223,404〜442,213</td></tr>
+<tr data-name="次屋"><td>次屋</td><td class="num">348,550</td><td class="num">1,152,231</td><td class="num">13件</td><td class="num">161,818〜473,776</td></tr>
+<tr data-name="長洲東通"><td>長洲東通<span class="data-ref">参考値</span></td><td class="num">336,771</td><td class="num">1,113,293</td><td class="num">4件</td><td class="num">200,000〜442,888</td></tr>
+<tr data-name="南武庫之荘"><td>南武庫之荘</td><td class="num">333,333</td><td class="num">1,101,927</td><td class="num">20件</td><td class="num">211,765〜400,000</td></tr>
+<tr data-name="元浜町"><td>元浜町</td><td class="num">332,864</td><td class="num">1,100,377</td><td class="num">18件</td><td class="num">177,778〜445,547</td></tr>
+<tr data-name="菜切山町"><td>菜切山町</td><td class="num">332,864</td><td class="num">1,100,377</td><td class="num">6件</td><td class="num">250,000〜372,530</td></tr>
+<tr data-name="水堂町"><td>水堂町</td><td class="num">331,265</td><td class="num">1,095,091</td><td class="num">24件</td><td class="num">200,000〜390,833</td></tr>
+<tr data-name="大物町"><td>大物町</td><td class="num">323,810</td><td class="num">1,070,446</td><td class="num">8件</td><td class="num">246,328〜428,681</td></tr>
+<tr data-name="東本町"><td>東本町</td><td class="num">319,355</td><td class="num">1,055,719</td><td class="num">6件</td><td class="num">196,970〜380,962</td></tr>
+<tr data-name="立花町"><td>立花町</td><td class="num">311,765</td><td class="num">1,030,628</td><td class="num">10件</td><td class="num">235,294〜350,000</td></tr>
+<tr data-name="七松町"><td>七松町</td><td class="num">311,111</td><td class="num">1,028,466</td><td class="num">10件</td><td class="num">72,727〜375,000</td></tr>
+<tr data-name="塚口町"><td>塚口町</td><td class="num">311,111</td><td class="num">1,028,466</td><td class="num">29件</td><td class="num">246,667〜390,000</td></tr>
+<tr data-name="神田中通"><td>神田中通</td><td class="num">307,573</td><td class="num">1,016,770</td><td class="num">5件</td><td class="num">250,000〜361,419</td></tr>
+<tr data-name="食満"><td>食満</td><td class="num">301,436</td><td class="num">996,483</td><td class="num">26件</td><td class="num">223,960〜383,641</td></tr>
+<tr data-name="崇徳院"><td>崇徳院</td><td class="num">297,885</td><td class="num">984,744</td><td class="num">6件</td><td class="num">161,765〜300,000</td></tr>
+<tr data-name="武庫元町"><td>武庫元町</td><td class="num">296,552</td><td class="num">980,337</td><td class="num">21件</td><td class="num">214,286〜327,273</td></tr>
+<tr data-name="南塚口町"><td>南塚口町</td><td class="num">290,000</td><td class="num">958,678</td><td class="num">17件</td><td class="num">262,500〜382,609</td></tr>
+<tr data-name="栗山町"><td>栗山町</td><td class="num">289,976</td><td class="num">958,598</td><td class="num">11件</td><td class="num">154,545〜405,863</td></tr>
+<tr data-name="西長洲町"><td>西長洲町</td><td class="num">288,763</td><td class="num">954,588</td><td class="num">9件</td><td class="num">280,000〜631,797</td></tr>
+<tr data-name="若王寺"><td>若王寺</td><td class="num">288,691</td><td class="num">954,350</td><td class="num">20件</td><td class="num">162,500〜413,566</td></tr>
+<tr data-name="塚口本町"><td>塚口本町</td><td class="num">285,714</td><td class="num">944,509</td><td class="num">11件</td><td class="num">225,000〜335,714</td></tr>
+<tr data-name="常光寺"><td>常光寺</td><td class="num">280,936</td><td class="num">928,714</td><td class="num">8件</td><td class="num">239,313〜355,556</td></tr>
+<tr data-name="三反田町"><td>三反田町</td><td class="num">278,947</td><td class="num">922,139</td><td class="num">21件</td><td class="num">125,000〜430,649</td></tr>
+<tr data-name="武庫之荘"><td>武庫之荘</td><td class="num">276,000</td><td class="num">912,397</td><td class="num">22件</td><td class="num">193,548〜313,636</td></tr>
+<tr data-name="宮内町"><td>宮内町</td><td class="num">272,727</td><td class="num">901,577</td><td class="num">5件</td><td class="num">178,182〜360,000</td></tr>
+<tr data-name="武庫之荘東"><td>武庫之荘東</td><td class="num">272,727</td><td class="num">901,577</td><td class="num">15件</td><td class="num">243,108〜546,197</td></tr>
+<tr data-name="東園田町"><td>東園田町</td><td class="num">272,414</td><td class="num">900,542</td><td class="num">28件</td><td class="num">247,826〜340,000</td></tr>
+<tr data-name="常吉"><td>常吉<span class="data-ref">参考値</span></td><td class="num">269,231</td><td class="num">890,020</td><td class="num">4件</td><td class="num">263,158〜272,530</td></tr>
+<tr data-name="南七松町"><td>南七松町</td><td class="num">266,667</td><td class="num">881,544</td><td class="num">14件</td><td class="num">220,000〜330,000</td></tr>
+<tr data-name="長洲本通"><td>長洲本通</td><td class="num">266,667</td><td class="num">881,544</td><td class="num">5件</td><td class="num">171,294〜266,667</td></tr>
+<tr data-name="善法寺町"><td>善法寺町</td><td class="num">260,000</td><td class="num">859,504</td><td class="num">5件</td><td class="num">88,889〜308,303</td></tr>
+<tr data-name="西立花町"><td>西立花町</td><td class="num">260,000</td><td class="num">859,504</td><td class="num">12件</td><td class="num">166,667〜290,000</td></tr>
+<tr data-name="長洲中通"><td>長洲中通</td><td class="num">260,000</td><td class="num">859,504</td><td class="num">10件</td><td class="num">200,000〜309,091</td></tr>
+<tr data-name="名神町"><td>名神町</td><td class="num">259,459</td><td class="num">857,716</td><td class="num">15件</td><td class="num">114,286〜406,061</td></tr>
+<tr data-name="金楽寺町"><td>金楽寺町</td><td class="num">259,459</td><td class="num">857,716</td><td class="num">8件</td><td class="num">251,300〜342,857</td></tr>
+<tr data-name="東七松町"><td>東七松町</td><td class="num">256,667</td><td class="num">848,486</td><td class="num">5件</td><td class="num">81,818〜395,609</td></tr>
+<tr data-name="杭瀬北新町"><td>杭瀬北新町</td><td class="num">254,286</td><td class="num">840,615</td><td class="num">16件</td><td class="num">166,667〜350,976</td></tr>
+<tr data-name="昭和通"><td>昭和通</td><td class="num">253,333</td><td class="num">837,464</td><td class="num">12件</td><td class="num">208,000〜414,286</td></tr>
+<tr data-name="梶ケ島"><td>梶ケ島<span class="data-ref">参考値</span></td><td class="num">252,381</td><td class="num">834,317</td><td class="num">4件</td><td class="num">200,000〜666,464</td></tr>
+<tr data-name="上ノ島町"><td>上ノ島町</td><td class="num">250,000</td><td class="num">826,446</td><td class="num">9件</td><td class="num">237,500〜275,000</td></tr>
+<tr data-name="西桜木町"><td>西桜木町<span class="data-ref">参考値</span></td><td class="num">250,000</td><td class="num">826,446</td><td class="num">3件</td><td class="num">209,524〜287,250</td></tr>
+<tr data-name="西難波町"><td>西難波町</td><td class="num">250,000</td><td class="num">826,446</td><td class="num">11件</td><td class="num">227,273〜263,158</td></tr>
+<tr data-name="大西町"><td>大西町</td><td class="num">247,059</td><td class="num">816,724</td><td class="num">9件</td><td class="num">208,333〜260,000</td></tr>
+<tr data-name="西川"><td>西川</td><td class="num">247,059</td><td class="num">816,724</td><td class="num">7件</td><td class="num">80,000〜384,615</td></tr>
+<tr data-name="御園"><td>御園</td><td class="num">242,105</td><td class="num">800,347</td><td class="num">19件</td><td class="num">200,000〜366,197</td></tr>
+<tr data-name="琴浦町"><td>琴浦町<span class="data-ref">参考値</span></td><td class="num">240,964</td><td class="num">796,575</td><td class="num">3件</td><td class="num">139,130〜261,553</td></tr>
+<tr data-name="久々知西町"><td>久々知西町</td><td class="num">240,000</td><td class="num">793,388</td><td class="num">12件</td><td class="num">161,702〜399,899</td></tr>
+<tr data-name="長洲西通"><td>長洲西通<span class="data-ref">参考値</span></td><td class="num">240,000</td><td class="num">793,388</td><td class="num">4件</td><td class="num">172,567〜514,713</td></tr>
+<tr data-name="浜田町"><td>浜田町</td><td class="num">238,889</td><td class="num">789,716</td><td class="num">14件</td><td class="num">147,368〜328,085</td></tr>
+<tr data-name="尾浜町"><td>尾浜町</td><td class="num">237,500</td><td class="num">785,124</td><td class="num">9件</td><td class="num">198,000〜250,000</td></tr>
+<tr data-name="久々知"><td>久々知</td><td class="num">234,783</td><td class="num">776,142</td><td class="num">25件</td><td class="num">202,684〜377,308</td></tr>
+<tr data-name="神崎町"><td>神崎町</td><td class="num">234,647</td><td class="num">775,693</td><td class="num">6件</td><td class="num">206,897〜312,500</td></tr>
+<tr data-name="大庄中通"><td>大庄中通</td><td class="num">232,143</td><td class="num">767,415</td><td class="num">11件</td><td class="num">184,615〜251,928</td></tr>
+<tr data-name="北大物町"><td>北大物町</td><td class="num">230,769</td><td class="num">762,873</td><td class="num">11件</td><td class="num">170,000〜353,333</td></tr>
+<tr data-name="上坂部"><td>上坂部</td><td class="num">230,000</td><td class="num">760,331</td><td class="num">11件</td><td class="num">152,000〜320,833</td></tr>
+<tr data-name="杭瀬本町"><td>杭瀬本町</td><td class="num">228,571</td><td class="num">755,607</td><td class="num">9件</td><td class="num">94,737〜240,000</td></tr>
+<tr data-name="武庫の里"><td>武庫の里</td><td class="num">228,571</td><td class="num">755,607</td><td class="num">14件</td><td class="num">176,923〜320,000</td></tr>
+<tr data-name="富松町"><td>富松町</td><td class="num">225,000</td><td class="num">743,802</td><td class="num">11件</td><td class="num">211,765〜253,333</td></tr>
+<tr data-name="下坂部"><td>下坂部</td><td class="num">222,222</td><td class="num">734,618</td><td class="num">17件</td><td class="num">64,286〜299,514</td></tr>
+<tr data-name="大庄川田町"><td>大庄川田町<span class="data-ref">参考値</span></td><td class="num">221,053</td><td class="num">730,754</td><td class="num">4件</td><td class="num">109,333〜221,875</td></tr>
+<tr data-name="浜"><td>浜</td><td class="num">220,833</td><td class="num">730,026</td><td class="num">9件</td><td class="num">176,923〜262,500</td></tr>
+<tr data-name="南城内"><td>南城内</td><td class="num">215,385</td><td class="num">712,017</td><td class="num">5件</td><td class="num">175,000〜259,091</td></tr>
+<tr data-name="瓦宮"><td>瓦宮</td><td class="num">211,765</td><td class="num">700,050</td><td class="num">9件</td><td class="num">168,000〜276,538</td></tr>
+<tr data-name="常松"><td>常松</td><td class="num">207,981</td><td class="num">687,540</td><td class="num">10件</td><td class="num">181,818〜229,630</td></tr>
+<tr data-name="西本町"><td>西本町</td><td class="num">202,181</td><td class="num">668,367</td><td class="num">14件</td><td class="num">136,364〜360,067</td></tr>
+<tr data-name="南竹谷町"><td>南竹谷町<span class="data-ref">参考値</span></td><td class="num">200,000</td><td class="num">661,157</td><td class="num">4件</td><td class="num">134,440〜233,333</td></tr>
+<tr data-name="小中島"><td>小中島</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">9件</td><td class="num">140,000〜275,862</td></tr>
+<tr data-name="東難波町"><td>東難波町</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">13件</td><td class="num">108,333〜240,000</td></tr>
+<tr data-name="武庫川町"><td>武庫川町</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">14件</td><td class="num">128,571〜255,556</td></tr>
+<tr data-name="潮江"><td>潮江</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">15件</td><td class="num">90,000〜363,636</td></tr>
+<tr data-name="田能"><td>田能</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">21件</td><td class="num">130,885〜250,308</td></tr>
+<tr data-name="開明町"><td>開明町</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">5件</td><td class="num">129,991〜272,727</td></tr>
+<tr data-name="昭和南通"><td>昭和南通</td><td class="num">187,500</td><td class="num">619,835</td><td class="num">6件</td><td class="num">102,564〜193,936</td></tr>
+<tr data-name="杭瀬南新町"><td>杭瀬南新町</td><td class="num">184,615</td><td class="num">610,298</td><td class="num">9件</td><td class="num">75,000〜420,162</td></tr>
+<tr data-name="大島"><td>大島</td><td class="num">181,818</td><td class="num">601,051</td><td class="num">14件</td><td class="num">88,235〜214,286</td></tr>
+<tr data-name="西昆陽"><td>西昆陽</td><td class="num">180,964</td><td class="num">598,228</td><td class="num">21件</td><td class="num">133,333〜233,333</td></tr>
+<tr data-name="稲葉荘"><td>稲葉荘</td><td class="num">180,000</td><td class="num">595,041</td><td class="num">12件</td><td class="num">154,348〜228,571</td></tr>
+<tr id="d-osho-nishimachi" data-name="大庄西町"><td><a href="/data/amagasaki/osho-nishimachi/">大庄西町</a><span class="data-sold">成約実績あり</span></td><td class="num">171,429</td><td class="num">566,707</td><td class="num">21件</td><td class="num">148,387〜223,810</td></tr>
+<tr data-name="高田町"><td>高田町<span class="data-ref">参考値</span></td><td class="num">167,273</td><td class="num">552,969</td><td class="num">3件</td><td class="num">107,692〜295,070</td></tr>
+<tr data-name="神田南通"><td>神田南通<span class="data-ref">参考値</span></td><td class="num">160,000</td><td class="num">528,926</td><td class="num">4件</td><td class="num">144,444〜548,231</td></tr>
+<tr data-name="道意町"><td>道意町</td><td class="num">157,895</td><td class="num">521,967</td><td class="num">10件</td><td class="num">118,880〜228,404</td></tr>
+<tr data-name="稲葉元町"><td>稲葉元町</td><td class="num">154,545</td><td class="num">510,893</td><td class="num">10件</td><td class="num">72,917〜387,507</td></tr>
+<tr data-name="南清水"><td>南清水</td><td class="num">152,213</td><td class="num">503,183</td><td class="num">7件</td><td class="num">85,714〜271,419</td></tr>
+<tr data-name="南初島町"><td>南初島町</td><td class="num">152,000</td><td class="num">502,479</td><td class="num">10件</td><td class="num">100,000〜162,857</td></tr>
+<tr data-name="戸ノ内町"><td>戸ノ内町</td><td class="num">150,000</td><td class="num">495,868</td><td class="num">12件</td><td class="num">135,714〜180,684</td></tr>
+<tr data-name="今福"><td>今福<span class="data-ref">参考値</span></td><td class="num">128,000</td><td class="num">423,140</td><td class="num">3件</td><td class="num">25,000〜373,266</td></tr>
+<tr data-name="口田中"><td>口田中</td><td class="num">121,154</td><td class="num">400,509</td><td class="num">7件</td><td class="num">75,000〜226,107</td></tr>
+<tr data-name="大庄北"><td>大庄北</td><td class="num">109,091</td><td class="num">360,631</td><td class="num">14件</td><td class="num">106,000〜182,609</td></tr>
+<tr data-name="東大物町"><td>東大物町</td><td class="num">102,857</td><td class="num">340,023</td><td class="num">5件</td><td class="num">77,213〜177,143</td></tr>
+<tr data-name="杭瀬寺島"><td>杭瀬寺島</td><td class="num">95,000</td><td class="num">314,050</td><td class="num">6件</td><td class="num">62,500〜250,000</td></tr>
+<tr data-name="西大物町"><td>西大物町<span class="data-ref">参考値</span></td><td class="num">40,213</td><td class="num">132,936</td><td class="num">3件</td><td class="num">10,000〜55,000</td></tr>
 </tbody></table></div>
+<script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/kobe/">神戸市<small>420地区</small></a><a class="cms-chip" href="/data/himeji/">姫路市<small>172地区</small></a><a class="cms-chip" href="/data/akashi/">明石市<small>67地区</small></a><a class="cms-chip" href="/data/nishinomiya/">西宮市<small>167地区</small></a><a class="cms-chip" href="/data/sumoto/">洲本市<small>21地区</small></a><a class="cms-chip" href="/data/ashiya/">芦屋市<small>28地区</small></a><a class="cms-chip" href="/data/pref/hyogo/">兵庫県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>

@@ -105,8 +105,9 @@ function eeru(text) {
   return `<div class="p0-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p class="bub" style="margin:0">${text}</p></div>`;
 }
 function cta(city, pos) {
+  // 査定フォームボタンは置かない（2026-12-12 Taki意見「査定導線を最小限に」で本番ページから撤去済み。
+  // 生成器が古いままだと再生成で復活するため、ここを本番表示に同期する）
   return `<div class="p0-cta">
-<a class="a1" href="/form/" data-track="p0-${pos}-form">価格だけ知りたい</a>
 <a class="a2" href="${LINE}" target="_blank" rel="noopener" data-track="p0-${pos}-line">LINEで相談</a>
 <a class="a3" href="tel:0727028043" data-track="p0-${pos}-tel">電話 072-702-8043</a>
 </div><p class="p0-note">相談・査定は無料で、売却の義務はありません。売るかどうかは、価格を知ってから決められます。</p>`;
@@ -134,12 +135,21 @@ function blocks(slug) {
     ? `<span data-count="${Math.round(tsubo / 10000)}">約${fmt(tsubo / 10000)}</span>万円/坪`
     : `約${fmt(tsubo)}円/坪`;
 
+  // 極端な倍率（100倍超）は見出しに出さない（2026-12-15 audit P0。不信感につながるため）。
+  // 数字自体は insight ボックス（約○倍）に残す。
+  const hook = ratio > 100
+    ? `${city}の土地、地区で<em>価格が大きく</em>違います。`
+    : `${city}の土地、地区で<em>約${ratioJ}倍</em>違います。`;
+  // 伊丹のリードはSEO順位対策で個別調整済み（f6d0e5d）。再生成で戻らないよう保持する
+  const lead = slug === 'itami'
+    ? `同じ${city}でも、地区が違えば価格は別物。空き家・相続した実家の査定も、地区の相場を根拠に無料でお伝えします。売却義務はありません（実取引${fmt(total)}件・${updatedJ}時点）。`
+    : `同じ${city}でも、地区が違えば価格は別物。あなたの地区はどこらへんか、まず感覚で見てください（実取引${fmt(total)}件・${updatedJ}時点）。`;
   const bgImg = fs.existsSync(path.join(ROOT, 'assets/img', `area-bg-${slug}.webp`)) ? `/assets/img/area-bg-${slug}.webp` : '/assets/img/area-bg-residential-street.webp';
   const fv = `<!--P0-FV-->${CSS}<div class="p0-progress" aria-hidden="true"></div><section class="p0-sec p0-reveal" data-section="p0-fv" style="background-image:linear-gradient(rgba(255,253,250,.92),rgba(255,253,250,.97)),url('${bgImg}');background-size:cover;background-position:center"><div class="wrap">
 ${eeru(`ぼく、エールくん。${city}で“自分の家はいくら？”を知りたい人へ。まず地区の相場を感覚でつかもう。`)}
-<h2 class="p0-hook">${city}の土地、地区で<em>約${ratioJ}倍</em>違います。</h2>
+<h2 class="p0-hook">${hook}</h2>
 <p class="p0-note">※商業地と山間部など条件の違う地区を含む、両極の開きです。多くの地区はこの間に入ります。</p>
-<p class="p0-lead">同じ${city}でも、地区が違えば価格は別物。あなたの地区はどこらへんか、まず感覚で見てください（実取引${fmt(total)}件・${updatedJ}時点）。</p>
+<p class="p0-lead">${lead}</p>
 <div class="p0-bars" role="img" aria-label="${city}の地区別土地単価。高い地区${hiR.name}は1坪約${fmt(hiR.tsubo)}円、真ん中は約${fmt(tsubo)}円、安い地区${loR.name}は約${fmt(loR.tsubo)}円">
 <div class="p0-bar"><span class="nm">${hiR.name}<small>高い地区・${hiR.n}件</small></span><span class="track"><span class="fill" style="--w:100%"></span></span><span class="val">${tsuboVal(hiR.tsubo)}</span></div>
 <div class="p0-bar mid"><span class="nm">${city}の真ん中<small>${ds.length}地区の中央</small></span><span class="track"><span class="fill" style="--w:${barW(med)}%"></span></span><span class="val">${tsuboVal(tsubo)}</span></div>

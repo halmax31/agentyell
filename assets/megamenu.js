@@ -224,9 +224,10 @@
     cta.appendChild(formA);
     body.appendChild(cta);
 
+    /* 最初に見えるのは4分類だけ。中身は開いたときに見せる（リンク自体は残す） */
     groups.forEach(function (g) {
-      var sec = el('section', 'dw-sec');
-      sec.appendChild(el('h3', null, g.title));
+      var sec = el('details', 'dw-group');
+      sec.appendChild(el('summary', null, g.title));
       g.items.forEach(function (it) {
         if (it.sub) {
           sec.appendChild(el('div', 'dw-sub', it.sub));
@@ -241,9 +242,18 @@
       body.appendChild(sec);
     });
 
+    /* 営業番号・多言語は一般のお客さまの目に入らないよう「その他」に畳む */
+    var more = el('details', 'dw-more');
+    more.appendChild(el('summary', null, 'その他（業者の方・言語）'));
     var sales = link('tel:09081616489', 'dw-sales', '営業電話はコチラ 090-8161-6489');
     sales.setAttribute('data-track', 'drawer-sales');
-    body.appendChild(sales);
+    more.appendChild(sales);
+    [['/lp/buy-japan/', 'English'], ['/lp/buy-japan/zh/', '简体中文'], ['/lp/buy-japan/ko/', '한국어']].forEach(function (l) {
+      var la = link(l[0], 'dw-lang', l[1]);
+      la.setAttribute('data-track', 'drawer-lang');
+      more.appendChild(la);
+    });
+    body.appendChild(more);
 
     drawer.appendChild(body);
     return { overlay: overlay, drawer: drawer, closeBtn: closeBtn };

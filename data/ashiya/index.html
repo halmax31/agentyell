@@ -514,9 +514,9 @@
   }
 </script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
-<link rel="stylesheet" href="/assets/impact.css?v=20261212e">
-<link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
-<script src="/assets/megamenu.js?v=20261211b" defer></script>
+<link rel="stylesheet" href="/assets/impact.css?v=20261215b">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
+<script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261214a" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261213a">
 <script src="/assets/diag.js?v=20261213a" defer></script>
@@ -564,6 +564,12 @@
 .data-mini-next{margin:12px 0 0}
 .data-mini-next a{display:inline-block;padding:11px 18px;border:2px solid #1C3B8C;border-radius:99px;color:#1C3B8C;font-weight:700;text-decoration:none}
 .data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+.data-search{max-width:760px;margin:16px 0 4px}
+.data-search label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.data-search input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #999;border-radius:8px;min-height:44px}
+.data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
+.data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
+.data-district-wrap thead th{position:sticky;top:0;z-index:2}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"兵庫県","item":"https://agentyell.jp/data/pref/hyogo/"},{"@type":"ListItem","position":4,"name":"芦屋市","item":"https://agentyell.jp/data/ashiya/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"兵庫県芦屋市の地区別 坪単価・相場データ（全28地区）","description":"兵庫県芦屋市の全28地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引173件をまとめました（2026年12月14日時点）。芦屋市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/ashiya/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -622,7 +628,7 @@
 <div class="cms-wrap">
 <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ <a href="/data/pref/hyogo/">兵庫県</a> ＞ 芦屋市</p>
 <h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">兵庫県芦屋市の地区別 坪単価・相場データ（全28地区）</h1>
-<p class="data-summary">兵庫県芦屋市の地区別相場データです。全28地区・取引173件を集計しました（2026年12月14日時点）。中央値が最も高いのは大原町（坪単価 458.6万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
+<p class="data-summary">兵庫県芦屋市の地区別相場データです。全28地区・取引173件を集計しました（2026年12月14日時点）。中央値が最も高いのは大原町（坪単価 約458.6万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
 <p style="font-size:15.5px;line-height:1.95;max-width:760px">兵庫県芦屋市の全28地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。ご自宅の個別の価格の目安は無料AI査定でご確認いただけます。</p>
 <div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
 <div class="rs-stat"><div class="rs-stat-num">28<small>地区</small></div><div class="rs-stat-label">対象地区数</div></div>
@@ -630,36 +636,38 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">61,194〜1,387,330</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">兵庫県芦屋市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
-<tr><td>大原町<span class="data-ref">参考値</span></td><td class="num">1,387,330</td><td class="num">4,586,215</td><td class="num">4件</td><td class="num">922,013〜1,413,043</td></tr>
-<tr><td>業平町</td><td class="num">929,412</td><td class="num">3,072,436</td><td class="num">5件</td><td class="num">720,000〜1,032,864</td></tr>
-<tr><td>公光町</td><td class="num">869,565</td><td class="num">2,874,595</td><td class="num">5件</td><td class="num">812,500〜1,118,997</td></tr>
-<tr><td>津知町</td><td class="num">773,333</td><td class="num">2,556,473</td><td class="num">5件</td><td class="num">735,103〜810,504</td></tr>
-<tr><td>呉川町<span class="data-ref">参考値</span></td><td class="num">588,691</td><td class="num">1,946,086</td><td class="num">4件</td><td class="num">423,077〜734,869</td></tr>
-<tr><td>川西町<span class="data-ref">参考値</span></td><td class="num">523,642</td><td class="num">1,731,048</td><td class="num">3件</td><td class="num">512,213〜617,087</td></tr>
-<tr><td>打出小槌町<span class="data-ref">参考値</span></td><td class="num">514,286</td><td class="num">1,700,119</td><td class="num">4件</td><td class="num">292,617〜671,429</td></tr>
-<tr><td>東山町</td><td class="num">455,200</td><td class="num">1,504,793</td><td class="num">6件</td><td class="num">237,037〜813,811</td></tr>
-<tr><td>翠ケ丘町</td><td class="num">421,622</td><td class="num">1,393,792</td><td class="num">7件</td><td class="num">313,043〜486,728</td></tr>
-<tr><td>春日町<span class="data-ref">参考値</span></td><td class="num">416,530</td><td class="num">1,376,959</td><td class="num">3件</td><td class="num">342,308〜875,000</td></tr>
-<tr><td>浜芦屋町</td><td class="num">410,526</td><td class="num">1,357,111</td><td class="num">9件</td><td class="num">342,105〜553,098</td></tr>
-<tr><td>西蔵町</td><td class="num">407,407</td><td class="num">1,346,800</td><td class="num">5件</td><td class="num">271,429〜435,714</td></tr>
-<tr><td>六麓荘町<span class="data-ref">参考値</span></td><td class="num">396,018</td><td class="num">1,309,150</td><td class="num">4件</td><td class="num">362,353〜400,000</td></tr>
-<tr><td>西山町</td><td class="num">391,467</td><td class="num">1,294,106</td><td class="num">5件</td><td class="num">333,333〜517,773</td></tr>
-<tr><td>山芦屋町</td><td class="num">382,499</td><td class="num">1,264,460</td><td class="num">6件</td><td class="num">261,905〜413,380</td></tr>
-<tr><td>岩園町</td><td class="num">365,385</td><td class="num">1,207,884</td><td class="num">14件</td><td class="num">318,519〜407,407</td></tr>
-<tr><td>山手町</td><td class="num">351,184</td><td class="num">1,160,939</td><td class="num">6件</td><td class="num">192,857〜372,973</td></tr>
-<tr><td>南宮町</td><td class="num">338,462</td><td class="num">1,118,883</td><td class="num">11件</td><td class="num">280,000〜504,628</td></tr>
-<tr><td>涼風町</td><td class="num">309,293</td><td class="num">1,022,456</td><td class="num">9件</td><td class="num">276,240〜332,121</td></tr>
-<tr><td>浜町<span class="data-ref">参考値</span></td><td class="num">305,882</td><td class="num">1,011,180</td><td class="num">3件</td><td class="num">92,632〜722,092</td></tr>
-<tr><td>三条町</td><td class="num">303,763</td><td class="num">1,004,175</td><td class="num">7件</td><td class="num">270,588〜513,043</td></tr>
-<tr><td>潮見町</td><td class="num">210,526</td><td class="num">695,954</td><td class="num">5件</td><td class="num">200,000〜226,667</td></tr>
-<tr><td>朝日ケ丘町</td><td class="num">209,302</td><td class="num">691,907</td><td class="num">17件</td><td class="num">185,000〜291,827</td></tr>
-<tr><td>浜風町</td><td class="num">206,897</td><td class="num">683,957</td><td class="num">5件</td><td class="num">187,500〜242,105</td></tr>
-<tr><td>南浜町<span class="data-ref">参考値</span></td><td class="num">188,686</td><td class="num">623,755</td><td class="num">4件</td><td class="num">123,937〜260,114</td></tr>
-<tr><td>緑町<span class="data-ref">参考値</span></td><td class="num">160,000</td><td class="num">528,926</td><td class="num">3件</td><td class="num">157,143〜257,143</td></tr>
-<tr><td>奥池南町</td><td class="num">73,333</td><td class="num">242,423</td><td class="num">10件</td><td class="num">51,786〜93,548</td></tr>
-<tr><td>奥池町<span class="data-ref">参考値</span></td><td class="num">61,194</td><td class="num">202,294</td><td class="num">4件</td><td class="num">60,606〜87,891</td></tr>
+<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：大原町）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全28地区</p></div>
+<div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">兵庫県芦屋市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
+<tr data-name="大原町"><td>大原町<span class="data-ref">参考値</span></td><td class="num">1,387,330</td><td class="num">4,586,215</td><td class="num">4件</td><td class="num">922,013〜1,413,043</td></tr>
+<tr data-name="業平町"><td>業平町</td><td class="num">929,412</td><td class="num">3,072,436</td><td class="num">5件</td><td class="num">720,000〜1,032,864</td></tr>
+<tr data-name="公光町"><td>公光町</td><td class="num">869,565</td><td class="num">2,874,595</td><td class="num">5件</td><td class="num">812,500〜1,118,997</td></tr>
+<tr data-name="津知町"><td>津知町</td><td class="num">773,333</td><td class="num">2,556,473</td><td class="num">5件</td><td class="num">735,103〜810,504</td></tr>
+<tr data-name="呉川町"><td>呉川町<span class="data-ref">参考値</span></td><td class="num">588,691</td><td class="num">1,946,086</td><td class="num">4件</td><td class="num">423,077〜734,869</td></tr>
+<tr data-name="川西町"><td>川西町<span class="data-ref">参考値</span></td><td class="num">523,642</td><td class="num">1,731,048</td><td class="num">3件</td><td class="num">512,213〜617,087</td></tr>
+<tr data-name="打出小槌町"><td>打出小槌町<span class="data-ref">参考値</span></td><td class="num">514,286</td><td class="num">1,700,119</td><td class="num">4件</td><td class="num">292,617〜671,429</td></tr>
+<tr data-name="東山町"><td>東山町</td><td class="num">455,200</td><td class="num">1,504,793</td><td class="num">6件</td><td class="num">237,037〜813,811</td></tr>
+<tr data-name="翠ケ丘町"><td>翠ケ丘町</td><td class="num">421,622</td><td class="num">1,393,792</td><td class="num">7件</td><td class="num">313,043〜486,728</td></tr>
+<tr data-name="春日町"><td>春日町<span class="data-ref">参考値</span></td><td class="num">416,530</td><td class="num">1,376,959</td><td class="num">3件</td><td class="num">342,308〜875,000</td></tr>
+<tr data-name="浜芦屋町"><td>浜芦屋町</td><td class="num">410,526</td><td class="num">1,357,111</td><td class="num">9件</td><td class="num">342,105〜553,098</td></tr>
+<tr data-name="西蔵町"><td>西蔵町</td><td class="num">407,407</td><td class="num">1,346,800</td><td class="num">5件</td><td class="num">271,429〜435,714</td></tr>
+<tr data-name="六麓荘町"><td>六麓荘町<span class="data-ref">参考値</span></td><td class="num">396,018</td><td class="num">1,309,150</td><td class="num">4件</td><td class="num">362,353〜400,000</td></tr>
+<tr data-name="西山町"><td>西山町</td><td class="num">391,467</td><td class="num">1,294,106</td><td class="num">5件</td><td class="num">333,333〜517,773</td></tr>
+<tr data-name="山芦屋町"><td>山芦屋町</td><td class="num">382,499</td><td class="num">1,264,460</td><td class="num">6件</td><td class="num">261,905〜413,380</td></tr>
+<tr data-name="岩園町"><td>岩園町</td><td class="num">365,385</td><td class="num">1,207,884</td><td class="num">14件</td><td class="num">318,519〜407,407</td></tr>
+<tr data-name="山手町"><td>山手町</td><td class="num">351,184</td><td class="num">1,160,939</td><td class="num">6件</td><td class="num">192,857〜372,973</td></tr>
+<tr data-name="南宮町"><td>南宮町</td><td class="num">338,462</td><td class="num">1,118,883</td><td class="num">11件</td><td class="num">280,000〜504,628</td></tr>
+<tr data-name="涼風町"><td>涼風町</td><td class="num">309,293</td><td class="num">1,022,456</td><td class="num">9件</td><td class="num">276,240〜332,121</td></tr>
+<tr data-name="浜町"><td>浜町<span class="data-ref">参考値</span></td><td class="num">305,882</td><td class="num">1,011,180</td><td class="num">3件</td><td class="num">92,632〜722,092</td></tr>
+<tr data-name="三条町"><td>三条町</td><td class="num">303,763</td><td class="num">1,004,175</td><td class="num">7件</td><td class="num">270,588〜513,043</td></tr>
+<tr data-name="潮見町"><td>潮見町</td><td class="num">210,526</td><td class="num">695,954</td><td class="num">5件</td><td class="num">200,000〜226,667</td></tr>
+<tr data-name="朝日ケ丘町"><td>朝日ケ丘町</td><td class="num">209,302</td><td class="num">691,907</td><td class="num">17件</td><td class="num">185,000〜291,827</td></tr>
+<tr data-name="浜風町"><td>浜風町</td><td class="num">206,897</td><td class="num">683,957</td><td class="num">5件</td><td class="num">187,500〜242,105</td></tr>
+<tr data-name="南浜町"><td>南浜町<span class="data-ref">参考値</span></td><td class="num">188,686</td><td class="num">623,755</td><td class="num">4件</td><td class="num">123,937〜260,114</td></tr>
+<tr data-name="緑町"><td>緑町<span class="data-ref">参考値</span></td><td class="num">160,000</td><td class="num">528,926</td><td class="num">3件</td><td class="num">157,143〜257,143</td></tr>
+<tr data-name="奥池南町"><td>奥池南町</td><td class="num">73,333</td><td class="num">242,423</td><td class="num">10件</td><td class="num">51,786〜93,548</td></tr>
+<tr data-name="奥池町"><td>奥池町<span class="data-ref">参考値</span></td><td class="num">61,194</td><td class="num">202,294</td><td class="num">4件</td><td class="num">60,606〜87,891</td></tr>
 </tbody></table></div>
+<script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/amagasaki/">尼崎市<small>93地区</small></a><a class="cms-chip" href="/data/akashi/">明石市<small>67地区</small></a><a class="cms-chip" href="/data/nishinomiya/">西宮市<small>167地区</small></a><a class="cms-chip" href="/data/sumoto/">洲本市<small>21地区</small></a><a class="cms-chip" href="/data/itami/">伊丹市<small>60地区</small></a><a class="cms-chip" href="/data/aioi/">相生市<small>11地区</small></a><a class="cms-chip" href="/data/toyooka/">豊岡市<small>37地区</small></a><a class="cms-chip" href="/data/kakogawa/">加古川市<small>24地区</small></a><a class="cms-chip" href="/data/pref/hyogo/">兵庫県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>

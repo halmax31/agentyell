@@ -514,9 +514,9 @@
   }
 </script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
-<link rel="stylesheet" href="/assets/impact.css?v=20261212e">
-<link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
-<script src="/assets/megamenu.js?v=20261211b" defer></script>
+<link rel="stylesheet" href="/assets/impact.css?v=20261215b">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
+<script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261214a" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261213a">
 <script src="/assets/diag.js?v=20261213a" defer></script>
@@ -564,6 +564,12 @@
 .data-mini-next{margin:12px 0 0}
 .data-mini-next a{display:inline-block;padding:11px 18px;border:2px solid #1C3B8C;border-radius:99px;color:#1C3B8C;font-weight:700;text-decoration:none}
 .data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+.data-search{max-width:760px;margin:16px 0 4px}
+.data-search label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.data-search input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #999;border-radius:8px;min-height:44px}
+.data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
+.data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
+.data-district-wrap thead th{position:sticky;top:0;z-index:2}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"大阪府","item":"https://agentyell.jp/data/pref/osaka/"},{"@type":"ListItem","position":4,"name":"和泉市","item":"https://agentyell.jp/data/izumi/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"大阪府和泉市の地区別 坪単価・相場データ（全43地区）","description":"大阪府和泉市の全43地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引414件をまとめました（2026年12月14日時点）。和泉市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/izumi/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -622,7 +628,7 @@
 <div class="cms-wrap">
 <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ <a href="/data/pref/osaka/">大阪府</a> ＞ 和泉市</p>
 <h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">大阪府和泉市の地区別 坪単価・相場データ（全43地区）</h1>
-<p class="data-summary">大阪府和泉市の地区別相場データです。全43地区・取引414件を集計しました（2026年12月14日時点）。中央値が最も高いのは葛の葉町（坪単価 59.2万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
+<p class="data-summary">大阪府和泉市の地区別相場データです。全43地区・取引414件を集計しました（2026年12月14日時点）。中央値が最も高いのは葛の葉町（坪単価 約59.2万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
 <p style="font-size:15.5px;line-height:1.95;max-width:760px">大阪府和泉市の全43地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。ご自宅の個別の価格の目安は無料AI査定でご確認いただけます。</p>
 <div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
 <div class="rs-stat"><div class="rs-stat-num">43<small>地区</small></div><div class="rs-stat-label">対象地区数</div></div>
@@ -630,51 +636,53 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">4,545〜179,205</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">大阪府和泉市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
-<tr><td>葛の葉町</td><td class="num">179,205</td><td class="num">592,413</td><td class="num">18件</td><td class="num">144,752〜226,636</td></tr>
-<tr><td>万町</td><td class="num">166,667</td><td class="num">550,965</td><td class="num">10件</td><td class="num">113,333〜191,667</td></tr>
-<tr><td>いぶき野</td><td class="num">162,752</td><td class="num">538,023</td><td class="num">11件</td><td class="num">113,636〜200,000</td></tr>
-<tr><td>一条院町<span class="data-ref">参考値</span></td><td class="num">162,197</td><td class="num">536,188</td><td class="num">3件</td><td class="num">108,073〜170,000</td></tr>
-<tr><td>府中町</td><td class="num">150,000</td><td class="num">495,868</td><td class="num">20件</td><td class="num">120,000〜233,182</td></tr>
-<tr><td>肥子町<span class="data-ref">参考値</span></td><td class="num">145,984</td><td class="num">482,592</td><td class="num">4件</td><td class="num">145,984〜148,148</td></tr>
-<tr><td>のぞみ野</td><td class="num">133,333</td><td class="num">440,770</td><td class="num">9件</td><td class="num">108,571〜166,667</td></tr>
-<tr><td>室堂町</td><td class="num">130,974</td><td class="num">432,972</td><td class="num">8件</td><td class="num">82,207〜211,419</td></tr>
-<tr><td>内田町</td><td class="num">121,429</td><td class="num">401,418</td><td class="num">13件</td><td class="num">63,224〜161,419</td></tr>
-<tr><td>上町<span class="data-ref">参考値</span></td><td class="num">117,647</td><td class="num">388,916</td><td class="num">4件</td><td class="num">11,828〜118,519</td></tr>
-<tr><td>池上町</td><td class="num">116,549</td><td class="num">385,286</td><td class="num">7件</td><td class="num">66,667〜126,197</td></tr>
-<tr><td>箕形町</td><td class="num">112,500</td><td class="num">371,901</td><td class="num">13件</td><td class="num">107,692〜123,810</td></tr>
-<tr><td>黒鳥町</td><td class="num">103,030</td><td class="num">340,595</td><td class="num">8件</td><td class="num">64,384〜128,571</td></tr>
-<tr><td>みずき台<span class="data-ref">参考値</span></td><td class="num">100,063</td><td class="num">330,787</td><td class="num">4件</td><td class="num">100,063〜105,368</td></tr>
-<tr><td>はつが野</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">12件</td><td class="num">100,000〜117,647</td></tr>
-<tr><td>和気町</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">11件</td><td class="num">33,333〜135,714</td></tr>
-<tr><td>尾井町</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">5件</td><td class="num">25,641〜128,571</td></tr>
-<tr><td>緑ケ丘</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">8件</td><td class="num">86,538〜118,182</td></tr>
-<tr><td>観音寺町</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">5件</td><td class="num">90,909〜130,000</td></tr>
-<tr><td>上代町</td><td class="num">98,544</td><td class="num">325,765</td><td class="num">9件</td><td class="num">30,000〜120,000</td></tr>
-<tr><td>青葉台</td><td class="num">97,436</td><td class="num">322,102</td><td class="num">17件</td><td class="num">92,308〜125,000</td></tr>
-<tr><td>寺門町<span class="data-ref">参考値</span></td><td class="num">96,197</td><td class="num">318,007</td><td class="num">3件</td><td class="num">92,000〜154,839</td></tr>
-<tr><td>伯太町</td><td class="num">93,333</td><td class="num">308,539</td><td class="num">30件</td><td class="num">51,667〜156,197</td></tr>
-<tr><td>小田町</td><td class="num">90,000</td><td class="num">297,521</td><td class="num">8件</td><td class="num">49,333〜114,118</td></tr>
-<tr><td>三林町<span class="data-ref">参考値</span></td><td class="num">87,500</td><td class="num">289,256</td><td class="num">4件</td><td class="num">11,633〜114,185</td></tr>
-<tr><td>鶴山台</td><td class="num">83,333</td><td class="num">275,481</td><td class="num">9件</td><td class="num">72,000〜90,000</td></tr>
-<tr><td>太町</td><td class="num">82,759</td><td class="num">273,583</td><td class="num">17件</td><td class="num">34,595〜129,412</td></tr>
-<tr><td>富秋町</td><td class="num">80,000</td><td class="num">264,463</td><td class="num">17件</td><td class="num">26,000〜115,385</td></tr>
-<tr><td>池田下町</td><td class="num">80,000</td><td class="num">264,463</td><td class="num">9件</td><td class="num">48,889〜152,381</td></tr>
-<tr><td>弥生町</td><td class="num">79,167</td><td class="num">261,709</td><td class="num">13件</td><td class="num">57,355〜113,636</td></tr>
-<tr><td>伏屋町</td><td class="num">76,633</td><td class="num">253,332</td><td class="num">11件</td><td class="num">60,714〜176,000</td></tr>
-<tr><td>王子町</td><td class="num">76,471</td><td class="num">252,797</td><td class="num">13件</td><td class="num">47,451〜121,771</td></tr>
-<tr><td>阪本町</td><td class="num">75,676</td><td class="num">250,169</td><td class="num">5件</td><td class="num">51,765〜96,107</td></tr>
-<tr><td>浦田町<span class="data-ref">参考値</span></td><td class="num">75,166</td><td class="num">248,483</td><td class="num">3件</td><td class="num">21,818〜125,000</td></tr>
-<tr><td>光明台</td><td class="num">72,414</td><td class="num">239,385</td><td class="num">16件</td><td class="num">51,724〜81,818</td></tr>
-<tr><td>唐国町</td><td class="num">63,158</td><td class="num">208,787</td><td class="num">12件</td><td class="num">32,609〜106,667</td></tr>
-<tr><td>春木町</td><td class="num">61,111</td><td class="num">202,020</td><td class="num">6件</td><td class="num">32,609〜74,654</td></tr>
-<tr><td>寺田町</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">10件</td><td class="num">26,374〜86,667</td></tr>
-<tr><td>納花町</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">7件</td><td class="num">34,615〜104,762</td></tr>
-<tr><td>和田町<span class="data-ref">参考値</span></td><td class="num">43,243</td><td class="num">142,952</td><td class="num">4件</td><td class="num">38,571〜58,065</td></tr>
-<tr><td>今福町</td><td class="num">34,343</td><td class="num">113,531</td><td class="num">5件</td><td class="num">31,250〜72,213</td></tr>
-<tr><td>山荘町</td><td class="num">31,429</td><td class="num">103,898</td><td class="num">9件</td><td class="num">14,211〜71,429</td></tr>
-<tr><td>福瀬町<span class="data-ref">参考値</span></td><td class="num">4,545</td><td class="num">15,025</td><td class="num">4件</td><td class="num">3,011〜8,571</td></tr>
+<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：葛の葉町）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全43地区</p></div>
+<div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">大阪府和泉市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
+<tr data-name="葛の葉町"><td>葛の葉町</td><td class="num">179,205</td><td class="num">592,413</td><td class="num">18件</td><td class="num">144,752〜226,636</td></tr>
+<tr data-name="万町"><td>万町</td><td class="num">166,667</td><td class="num">550,965</td><td class="num">10件</td><td class="num">113,333〜191,667</td></tr>
+<tr data-name="いぶき野"><td>いぶき野</td><td class="num">162,752</td><td class="num">538,023</td><td class="num">11件</td><td class="num">113,636〜200,000</td></tr>
+<tr data-name="一条院町"><td>一条院町<span class="data-ref">参考値</span></td><td class="num">162,197</td><td class="num">536,188</td><td class="num">3件</td><td class="num">108,073〜170,000</td></tr>
+<tr data-name="府中町"><td>府中町</td><td class="num">150,000</td><td class="num">495,868</td><td class="num">20件</td><td class="num">120,000〜233,182</td></tr>
+<tr data-name="肥子町"><td>肥子町<span class="data-ref">参考値</span></td><td class="num">145,984</td><td class="num">482,592</td><td class="num">4件</td><td class="num">145,984〜148,148</td></tr>
+<tr data-name="のぞみ野"><td>のぞみ野</td><td class="num">133,333</td><td class="num">440,770</td><td class="num">9件</td><td class="num">108,571〜166,667</td></tr>
+<tr data-name="室堂町"><td>室堂町</td><td class="num">130,974</td><td class="num">432,972</td><td class="num">8件</td><td class="num">82,207〜211,419</td></tr>
+<tr data-name="内田町"><td>内田町</td><td class="num">121,429</td><td class="num">401,418</td><td class="num">13件</td><td class="num">63,224〜161,419</td></tr>
+<tr data-name="上町"><td>上町<span class="data-ref">参考値</span></td><td class="num">117,647</td><td class="num">388,916</td><td class="num">4件</td><td class="num">11,828〜118,519</td></tr>
+<tr data-name="池上町"><td>池上町</td><td class="num">116,549</td><td class="num">385,286</td><td class="num">7件</td><td class="num">66,667〜126,197</td></tr>
+<tr data-name="箕形町"><td>箕形町</td><td class="num">112,500</td><td class="num">371,901</td><td class="num">13件</td><td class="num">107,692〜123,810</td></tr>
+<tr data-name="黒鳥町"><td>黒鳥町</td><td class="num">103,030</td><td class="num">340,595</td><td class="num">8件</td><td class="num">64,384〜128,571</td></tr>
+<tr data-name="みずき台"><td>みずき台<span class="data-ref">参考値</span></td><td class="num">100,063</td><td class="num">330,787</td><td class="num">4件</td><td class="num">100,063〜105,368</td></tr>
+<tr data-name="はつが野"><td>はつが野</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">12件</td><td class="num">100,000〜117,647</td></tr>
+<tr data-name="和気町"><td>和気町</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">11件</td><td class="num">33,333〜135,714</td></tr>
+<tr data-name="尾井町"><td>尾井町</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">5件</td><td class="num">25,641〜128,571</td></tr>
+<tr data-name="緑ケ丘"><td>緑ケ丘</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">8件</td><td class="num">86,538〜118,182</td></tr>
+<tr data-name="観音寺町"><td>観音寺町</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">5件</td><td class="num">90,909〜130,000</td></tr>
+<tr data-name="上代町"><td>上代町</td><td class="num">98,544</td><td class="num">325,765</td><td class="num">9件</td><td class="num">30,000〜120,000</td></tr>
+<tr data-name="青葉台"><td>青葉台</td><td class="num">97,436</td><td class="num">322,102</td><td class="num">17件</td><td class="num">92,308〜125,000</td></tr>
+<tr data-name="寺門町"><td>寺門町<span class="data-ref">参考値</span></td><td class="num">96,197</td><td class="num">318,007</td><td class="num">3件</td><td class="num">92,000〜154,839</td></tr>
+<tr data-name="伯太町"><td>伯太町</td><td class="num">93,333</td><td class="num">308,539</td><td class="num">30件</td><td class="num">51,667〜156,197</td></tr>
+<tr data-name="小田町"><td>小田町</td><td class="num">90,000</td><td class="num">297,521</td><td class="num">8件</td><td class="num">49,333〜114,118</td></tr>
+<tr data-name="三林町"><td>三林町<span class="data-ref">参考値</span></td><td class="num">87,500</td><td class="num">289,256</td><td class="num">4件</td><td class="num">11,633〜114,185</td></tr>
+<tr data-name="鶴山台"><td>鶴山台</td><td class="num">83,333</td><td class="num">275,481</td><td class="num">9件</td><td class="num">72,000〜90,000</td></tr>
+<tr data-name="太町"><td>太町</td><td class="num">82,759</td><td class="num">273,583</td><td class="num">17件</td><td class="num">34,595〜129,412</td></tr>
+<tr data-name="富秋町"><td>富秋町</td><td class="num">80,000</td><td class="num">264,463</td><td class="num">17件</td><td class="num">26,000〜115,385</td></tr>
+<tr data-name="池田下町"><td>池田下町</td><td class="num">80,000</td><td class="num">264,463</td><td class="num">9件</td><td class="num">48,889〜152,381</td></tr>
+<tr data-name="弥生町"><td>弥生町</td><td class="num">79,167</td><td class="num">261,709</td><td class="num">13件</td><td class="num">57,355〜113,636</td></tr>
+<tr data-name="伏屋町"><td>伏屋町</td><td class="num">76,633</td><td class="num">253,332</td><td class="num">11件</td><td class="num">60,714〜176,000</td></tr>
+<tr data-name="王子町"><td>王子町</td><td class="num">76,471</td><td class="num">252,797</td><td class="num">13件</td><td class="num">47,451〜121,771</td></tr>
+<tr data-name="阪本町"><td>阪本町</td><td class="num">75,676</td><td class="num">250,169</td><td class="num">5件</td><td class="num">51,765〜96,107</td></tr>
+<tr data-name="浦田町"><td>浦田町<span class="data-ref">参考値</span></td><td class="num">75,166</td><td class="num">248,483</td><td class="num">3件</td><td class="num">21,818〜125,000</td></tr>
+<tr data-name="光明台"><td>光明台</td><td class="num">72,414</td><td class="num">239,385</td><td class="num">16件</td><td class="num">51,724〜81,818</td></tr>
+<tr data-name="唐国町"><td>唐国町</td><td class="num">63,158</td><td class="num">208,787</td><td class="num">12件</td><td class="num">32,609〜106,667</td></tr>
+<tr data-name="春木町"><td>春木町</td><td class="num">61,111</td><td class="num">202,020</td><td class="num">6件</td><td class="num">32,609〜74,654</td></tr>
+<tr data-name="寺田町"><td>寺田町</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">10件</td><td class="num">26,374〜86,667</td></tr>
+<tr data-name="納花町"><td>納花町</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">7件</td><td class="num">34,615〜104,762</td></tr>
+<tr data-name="和田町"><td>和田町<span class="data-ref">参考値</span></td><td class="num">43,243</td><td class="num">142,952</td><td class="num">4件</td><td class="num">38,571〜58,065</td></tr>
+<tr data-name="今福町"><td>今福町</td><td class="num">34,343</td><td class="num">113,531</td><td class="num">5件</td><td class="num">31,250〜72,213</td></tr>
+<tr data-name="山荘町"><td>山荘町</td><td class="num">31,429</td><td class="num">103,898</td><td class="num">9件</td><td class="num">14,211〜71,429</td></tr>
+<tr data-name="福瀬町"><td>福瀬町<span class="data-ref">参考値</span></td><td class="num">4,545</td><td class="num">15,025</td><td class="num">4件</td><td class="num">3,011〜8,571</td></tr>
 </tbody></table></div>
+<script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/neyagawa/">寝屋川市<small>103地区</small></a><a class="cms-chip" href="/data/kawachinagano/">河内長野市<small>47地区</small></a><a class="cms-chip" href="/data/matsubara/">松原市<small>28地区</small></a><a class="cms-chip" href="/data/daito/">大東市<small>32地区</small></a><a class="cms-chip" href="/data/minoh/">箕面市<small>31地区</small></a><a class="cms-chip" href="/data/kashiwara/">柏原市<small>22地区</small></a><a class="cms-chip" href="/data/habikino/">羽曳野市<small>28地区</small></a><a class="cms-chip" href="/data/kadoma/">門真市<small>44地区</small></a><a class="cms-chip" href="/data/pref/osaka/">大阪府の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>

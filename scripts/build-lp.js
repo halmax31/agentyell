@@ -193,9 +193,11 @@ function page({ lp, title, desc, crumb, main, variant }) {
       m + `\n<!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>${speech}</p></div><!--/EERU-INTENT-->`);
   }
   // FV成果物3点をFVのCTA直前に、声・代表・FAQ・CTA後の流れを締めセクションの直前に差し込む
+  // 2026-12-15 P1: FVの査定スイッチ（AI査定+LINE写真）注入を廃止。FVは悩み別CTA1本に絞り、
+  // チェック→結果→LINEを主役にする（査定入口は地区ウィジェットと締めCTAに残る）
   if (!v2 && LP_OFFER[lp] && !main.includes('lp-offer')) {
-    if (main.includes('<div class="lp-cta lp-cta-fv">')) main = main.replace('<div class="lp-cta lp-cta-fv">', lpOffer(lp) + '\n' + lpSateiSwitch() + '\n<div class="lp-cta lp-cta-fv">');
-    else main = main.replace(/<p class="lp-next">/, lpOffer(lp) + '\n' + lpSateiSwitch() + '\n<p class="lp-next">');
+    if (main.includes('<div class="lp-cta lp-cta-fv">')) main = main.replace('<div class="lp-cta lp-cta-fv">', lpOffer(lp) + '\n<div class="lp-cta lp-cta-fv">');
+    else main = main.replace(/<p class="lp-next">/, lpOffer(lp) + '\n<p class="lp-next">');
   }
   if (!v2 && !main.includes('id="trust"')) {
     main = main.replace('<section id="end"', lpTrustSec() + '\n' + lpFaqSec() + '\n<section id="end"');
@@ -222,11 +224,11 @@ function page({ lp, title, desc, crumb, main, variant }) {
     `<meta name="twitter:image" content="${img}">`,
     '<link rel="stylesheet" href="/assets/cms.css">',
     `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261212g' : '20261212g'}">`,
-    (LP_OFFER[lp] || v2) ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261213a">' : '',
+    v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261213a">' : '',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
-  return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n${v2 ? '' : LP_HEAD + '\n'}<main class="lp">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${(LP_OFFER[lp] || v2) ? '<script src="/assets/satei-switch.js?v=20261213a" defer></script>\n' : ''}<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
+  return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n${v2 ? '' : LP_HEAD + '\n'}<main class="lp">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${v2 ? '<script src="/assets/satei-switch.js?v=20261213a" defer></script>\n' : ''}<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
 }
 
 // ---------- CTA ----------
@@ -269,6 +271,17 @@ function ctaBlock(position, lead, items, extra) {
 const next = (text, id) => `<p class="lp-next"><a href="#${id}">${text}<span aria-hidden="true"> ↓</span></a></p>`;
 const sec = (id, cls, inner) => `<section id="${id}" class="lp-sec ${cls || ''}"><div class="lp-in">\n${inner}\n</div></section>`;
 const kicker = (t) => `<p class="lp-kicker">${t}</p>`;
+// 共通「当てはまる？チェック」→結果（lp.jsが件数を返す）→LINE（2026-12-15 P1）
+// 項目は各LP本文に既出の条件名だけを使う（新しい主張・文字を増やさない）
+function lpCheckSec(o) {
+  return sec('check', 'lp-sec-warm', `<div class="lp2-guide"><p>${esc(o.guide || 'まず、当てはまるか見てみよう。')}</p></div>
+<h2 class="lp-h2">当てはまる？チェック</h2>
+<ul class="lp2-checks">${o.items.map((c) => `<li><label class="lp2-check"><input type="checkbox" class="lp2-check-in"><span class="lp2-box" aria-hidden="true"></span><span>${esc(c)}</span></label></li>`).join('')}</ul>
+<p class="lp2-check-hint">当てはまるものにチェックしてみてください。</p>
+<p class="lp2-ok"><b>1つでも当てはまれば、そのままで相談OKです。</b>${esc(o.ok || '')}</p>
+${ctaBlock('check', '', [ctaLink('line', 'check', { primary: true, label: o.lineLabel, sub: o.lineSub })])}
+${o.nextText ? next(o.nextText, o.nextId) : ''}`);
+}
 
 // 写真はサイト既存プール（権利確認済みの Pexels 由来 WebP 等）だけを使う。新規の外部写真は足さない。
 // 物件そのものではないので、慣例どおり「イメージ写真」のキャプションを付ける
@@ -463,7 +476,9 @@ ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: wake, unit
 <p class="lp-lead">「買取は安い」「仲介は時間がかかる」――どちらも半分だけ正解です。売却価格から手数料・片付け・修繕・待つ期間のコストを引いた<strong>最終的な手残り</strong>で並べると、選ぶべき方が見えてきます。</p>
 ${lpFig('/assets/img/akiya-old-wooden-house-1080.webp', '空き家になった古い木造住宅', true)}
 ${ctaBlock('fv', '買取の相談は、話した方が早く進みます。', [ctaLink('phone', 'fv', { primary: true, label: '電話で買取の相談をする' }), ctaLink('line', 'fv')])}
-${next('まず、買取と仲介で何が違うのか', 'diff')}`)}
+${next('当てはまるか、チェックしてみる', 'check')}`)}
+
+${lpCheckSec({ items: fit.map((f) => f[0]), ok: '買取と仲介、両方の手残りを並べて比べられます。', nextText: '買取と仲介で何が違うのか', nextId: 'diff' })}
 
 ${sec('diff', '', `${kicker('違いを並べる')}
 <h2 class="lp-h2">買取と仲介、6つの項目で比べると</h2>
@@ -496,7 +511,6 @@ ${sec('ev', '', `${kicker('証拠')}
 <div class="lp-cases">${ev.map((r, i) => caseCard(r, { big: i === 0 })).join('\n')}</div>
 ${RESULTS_NOTE}
 <p class="lp-more"><a href="/results/">すべての成約実績を見る →</a></p>
-${ctaBlock('middle', '「うちの家はどっちが向く？」LINEでご相談ください。', [ctaLink('line', 'middle', { primary: true })])}
 ${next('買取価格の目安は、地域の実取引から出します', 'market')}`)}
 
 ${sec('market', 'lp-sec-warm', `${kicker('地域の取引データ')}
@@ -554,7 +568,7 @@ ${sec('fv', 'lp-fv lp-hero lp-hero-photo lp-hero-zeikin', `${kicker('空き家�
 ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: old.length, unit: '件', label: '1985年以前の家の成約' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
 <p class="lp-lead">空き家になった瞬間に上がるわけではありません。勧告を受けると土地部分が最大約6倍、家全体では数倍（最大約4倍強）になる場合があります。上がる条件と時期、上がる前にできることを、まず事実として整理します。ご自宅が対象になりそうかは、5つの質問で目安が分かります。</p>
 ${lpFig('/assets/img/akiya-overgrown.webp', '草木に覆われた空き家', true)}
-${ctaBlock('fv', 'まず30秒で、ご自宅のリスクの目安を。', [ctaLink('checker', 'fv', { primary: true }), ctaLink('phone', 'fv', { label: '電話で聞いてみる' })])}
+${ctaBlock('fv', 'まず30秒で、ご自宅のリスクの目安を。', [ctaLink('checker', 'fv', { primary: true })])}
 ${next('土地部分が最大約6倍になる仕組みを3行で', 'how')}`)}
 
 ${sec('how', '', `${kicker('仕組み')}
@@ -578,7 +592,7 @@ ${next('ご自宅はどうか、チェックしてみる', 'check')}`)}
 ${sec('check', 'lp-sec-warm', `${kicker('体験する')}
 <h2 class="lp-h2">5つの質問で、<br>指定されるリスクの目安を</h2>
 <p class="lp-body">建物の傷み・草木・郵便物・近所からの声・空き家になってからの期間。5つに答えると、「特定空家等」に指定されるリスクの目安が出ます。名前や連絡先の入力はありません。結果の画面から、そのまま相場の確認や相談にも進めます。</p>
-${ctaBlock('check', '', [ctaLink('checker', 'middle', { primary: true, label: '空き家リスク簡易チェックを始める' })])}
+${ctaBlock('check', '', [ctaLink('checker', 'middle', { primary: true, label: '空き家リスク簡易チェックを始める' }), ctaLink('line', 'check', { label: 'LINEで相談する', sub: 'チェックの結果を見てからで大丈夫です' })])}
 ${next('税金以外にかかる「持ち続けるコスト」', 'cost')}`)}
 
 ${sec('cost', '', `${kicker('判断材料')}
@@ -601,7 +615,6 @@ ${sec('ev', 'lp-sec-warm', `${kicker('証拠')}
 <div class="lp-cases">${ev.map((r) => caseCard(r)).join('\n')}</div>
 ${RESULTS_NOTE}
 <p class="lp-more"><a href="/results/">すべての成約実績を見る →</a></p>
-${ctaBlock('middle', '勧告が来る前の段階なら、落ち着いて比べられます。', [ctaLink('line', 'middle', { primary: true })])}
 ${next('売るといくらかを知ってから、決める', 'end')}`)}
 
 ${sec('end', 'lp-sec-navy', `<h2 class="lp-h2">売るといくらかを知ってから、<br>どうするか決めてください</h2>
@@ -626,7 +639,9 @@ ${sec('fv', 'lp-fv lp-hero', `${kicker('家を売ったら、税金はどうな�
 ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
 <p class="lp-lead">売却価格そのものに税金がかかるわけではありません。買ったときの費用などを差し引いて、利益（譲渡所得）が出た場合に、その分へ課税される仕組みです。ここでは一般的な仕組みと、よく使われる特例の概要だけを整理します。ご自身の場合にいくらかかるかは、税理士や税務署でご確認ください。</p>
 ${ctaBlock('fv', 'まず、仕組みを3分で。', [ctaLink('line', 'fv', { primary: true, label: 'LINEで相談する', sub: '売るかどうか未定でもOK' })])}
-${next('税金が決まる3つの要素', 'how')}`)}
+${next('当てはまるか、チェックしてみる', 'check')}`)}
+
+${lpCheckSec({ items: ['自分が住んでいた家を売る', '相続した空き家を売る', '相続税を払った', '買ったときの金額が分からない', '持っていた期間が5年以下'], ok: '特例が使えるかの判断は税理士が行います。まずは価格の目安から整理できます。', nextText: '税金が決まる3つの要素', nextId: 'how' })}
 
 ${sec('how', '', `${kicker('仕組み')}
 <h2 class="lp-h2">税金は、<br>3つの要素で決まります</h2>
@@ -723,7 +738,9 @@ ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: wake, unit
 <p class="lp-lead">最後にたどり着く相談先でありたい。当社の成約実績<b>${R.length}件</b>のうち<b>${wake}件</b>は、再建築不可・私道負担・相続した空き家など、売りにくい条件を抱えた家と土地でした（条件別の内訳は下の「証拠」で全件分を紹介しています）。</p>
 ${lpFig('/assets/img/area-residential-street-1080.webp', '住宅が並ぶ街並み', true)}
 ${ctaBlock('fv', '', [ctaLink('phone', 'fv', { primary: true, label: '断られた家のことを電話で相談する' })])}
-${next('なぜ「売れない」と言われるのか', 'why')}`)}
+${next('当てはまるか、チェックしてみる', 'check')}`)}
+
+${lpCheckSec({ items: types.map((t) => t[0]), ok: '断られた理由の診断だけでも大丈夫です。', nextText: 'なぜ「売れない」と言われるのか', nextId: 'why' })}
 
 ${sec('why', '', `${kicker('売れない理由の類型')}
 <h2 class="lp-h2">売れない家には、理由がある。<br>理由が分かれば、買い手の探し方が変わる</h2>
@@ -744,7 +761,6 @@ ${tc.map((t) => groups.some((g) => g.id === t.id)
 ${groupHtml}
 ${RESULTS_NOTE}
 <p class="lp-more"><a href="/results/">すべての成約実績を見る →</a></p>
-${ctaBlock('middle', '似た条件の家をお持ちなら、まずお電話を。', [ctaLink('phone', 'middle', { primary: true })])}
 ${next('売れた理由', 'reason')}`)}
 
 ${sec('reason', '', `${kicker('売れた理由')}
@@ -840,7 +856,8 @@ ${sec('check', 'lp2-sec', `${eeruGuide('まず、当てはまるか見てみよ�
 <h2 class="lp-h2">当てはまる？チェック</h2>
 <ul class="lp2-checks">${checks.map((c) => `<li><label class="lp2-check"><input type="checkbox" class="lp2-check-in"><span class="lp2-box" aria-hidden="true"></span><span>${esc(c)}</span></label></li>`).join('')}</ul>
 <p class="lp2-check-hint">当てはまるものにチェックしてみてください。</p>
-<p class="lp2-ok"><b>1つでも当てはまれば、そのままで相談OKです。</b>済ませてからでなくて大丈夫です。</p>`)}
+<p class="lp2-ok"><b>1つでも当てはまれば、そのままで相談OKです。</b>済ませてからでなくて大丈夫です。</p>
+${ctaBlock('check', '', [ctaLink('line', 'check', { primary: true })])}`)}
 
 ${sec('limit', 'lp2-sec lp-sec-warm', `${eeruGuide('次は期限の話だよ。')}
 <h2 class="lp-h2">相続の期限は3つ。</h2>
@@ -872,7 +889,7 @@ ${sec('trust', 'lp2-sec lp-sec-warm', `${eeruGuide('うちのことも、少し�
 ${sec('faq', 'lp2-sec lp2-end', `${eeruGuide('最後に、よくある不安だよ。')}
 <h2 class="lp-h2">気になること、3つ</h2>
 <div class="lp-faq">${faq.map((f) => `<details open><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('')}</div>
-${ctaBlock('end', '相談だけでも大歓迎です。', [ctaLink('line', 'end', { primary: true}), ctaLink('assess', 'end'), ctaLink('phone', 'end')], callbackForm('end'))}`)}
+${ctaBlock('end', '相談だけでも大歓迎です。', [ctaLink('line', 'end', { primary: true}), ctaLink('assess', 'end')], callbackForm('end'))}`)}
 `;
 return page({ lp: 'sozoku', variant: 'v2', crumb: '相続した実家の売却相談',
 title: '相続した実家を売るなら｜3,000万円特例の期限と仲介・買取の比較 AGEnt-YeLL',
@@ -1048,7 +1065,7 @@ ${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker('他社で販売中なの�
 ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
 <p class="lp-lead">不動産会社の査定価格は、本来「3ヶ月程度で買い手が付く価格」として算出されるものです。販売を始めて3ヶ月。売れない原因は、家ではなく<strong>価格と売り方</strong>にあるかもしれません。査定の根拠・レインズの登録状況・あなたの地区の実取引相場――3つの答え合わせで、原因が見えてきます。</p>
 ${lpFig('/assets/img/hero-residential-street.webp', '住宅が並ぶ街並み', true)}
-${ctaBlock('fv', 'まず、原因の診断だけでも。', [ctaLink('line', 'fv', { primary: true, label: 'LINEで売れない原因を診断する', sub: '今の担当者に知られずに相談できます' }), ctaLink('phone', 'fv')])}
+${ctaBlock('fv', 'まず、原因の診断だけでも。', [ctaLink('line', 'fv', { primary: true, label: 'LINEで売れない原因を診断する', sub: '今の担当者に知られずに相談できます' })])}
 ${next('当てはまるものがないか、チェックしてみる', 'quiz')}`)}
 
 ${sec('quiz', 'lp-sec-warm', `${kicker('当てはまる人はいますか')}
@@ -1126,13 +1143,11 @@ function lpCity(D, cfg) {
 <p class="lp-body">${esc(cfg.cityName)}で当社が成約までお手伝いした実績です（${R.length}件）。</p>
 <div class="lp-cases lp-cases-2">${R.map((r) => caseCard(r)).join('\n')}</div>
 ${RESULTS_NOTE}
-${ctaBlock('middle', `${esc(cfg.cityName)}の家のことなら、まずお電話を。`, [ctaLink('phone', 'middle', { primary: true })])}
 ${next(hasCases ? `${esc(cfg.cityName)}で取引された、古い家・小さい土地` : 'ご相談の進め方', hasCases ? 'market' : 'safe')}`)
     : sec('ev', '', `${kicker('実績')}
 <h2 class="lp-h2">近隣エリアの成約実績</h2>
 <p class="lp-body">${esc(cfg.cityName)}で掲載できる成約実績は、現在準備中です。兵庫・大阪・奈良・京都で成約した実績は、一覧でご覧いただけます。</p>
 <p class="lp-more"><a href="/results/">成約実績の一覧を見る →</a></p>
-${ctaBlock('middle', '', [ctaLink('phone', 'middle', { primary: true })])}
 ${next(hasCases ? `${esc(cfg.cityName)}で取引された、古い家・小さい土地` : 'ご相談の進め方', hasCases ? 'market' : 'safe')}`);
   const main = `
 ${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker(`${esc(cfg.cityName)}で家・土地を売りたい方へ`)}
@@ -1141,7 +1156,9 @@ ${statBand([{ n: R.length, unit: '件', label: `${cfg.cityName}での成約実�
 <p class="lp-lead">${R.length ? `${esc(cfg.cityName)}での当社の成約実績は<b>${R.length}件</b>。` : ''}${st ? `市内<b>${dists.length}地区</b>の実取引データから、地区ごとの相場をお見せします。` : ''}</p>
 ${lpFig(`/assets/img/area-${cfg.slug}.webp`, `${cfg.cityName}の街並み`, true)}
 ${ctaBlock('fv', '', [ctaLink('phone', 'fv', { primary: true })])}
-${next(`${esc(cfg.cityName)}はどんな街か`, 'town')}`)}
+${next('当てはまるか、チェックしてみる', 'check')}`)}
+
+${lpCheckSec({ items: [cfg.cityName + 'に空き家がある', '相続した家をどうするか決まっていない', '他社で断られた／売れていない', 'まず価格だけ知りたい'], ok: '売るかどうかは、価格を知ってから決めてください。', nextText: cfg.cityName + 'はどんな街か', nextId: 'town' })}
 
 ${featureLines.length || area.station || area.school ? sec('town', '', `${kicker('地域を知る')}
 <h2 class="lp-h2">${esc(cfg.cityName)}という街</h2>

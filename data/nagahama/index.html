@@ -514,9 +514,9 @@
   }
 </script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
-<link rel="stylesheet" href="/assets/impact.css?v=20261212e">
-<link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
-<script src="/assets/megamenu.js?v=20261211b" defer></script>
+<link rel="stylesheet" href="/assets/impact.css?v=20261215b">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
+<script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261214a" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261213a">
 <script src="/assets/diag.js?v=20261213a" defer></script>
@@ -564,6 +564,12 @@
 .data-mini-next{margin:12px 0 0}
 .data-mini-next a{display:inline-block;padding:11px 18px;border:2px solid #1C3B8C;border-radius:99px;color:#1C3B8C;font-weight:700;text-decoration:none}
 .data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+.data-search{max-width:760px;margin:16px 0 4px}
+.data-search label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.data-search input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #999;border-radius:8px;min-height:44px}
+.data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
+.data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
+.data-district-wrap thead th{position:sticky;top:0;z-index:2}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"滋賀県","item":"https://agentyell.jp/data/pref/shiga/"},{"@type":"ListItem","position":4,"name":"長浜市","item":"https://agentyell.jp/data/nagahama/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"滋賀県長浜市の地区別 坪単価・相場データ（全39地区）","description":"滋賀県長浜市の全39地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引236件をまとめました（2026年12月14日時点）。長浜市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/nagahama/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -622,7 +628,7 @@
 <div class="cms-wrap">
 <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ <a href="/data/pref/shiga/">滋賀県</a> ＞ 長浜市</p>
 <h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">滋賀県長浜市の地区別 坪単価・相場データ（全39地区）</h1>
-<p class="data-summary">滋賀県長浜市の地区別相場データです。全39地区・取引236件を集計しました（2026年12月14日時点）。中央値が最も高いのは大戌亥町（坪単価 36.7万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
+<p class="data-summary">滋賀県長浜市の地区別相場データです。全39地区・取引236件を集計しました（2026年12月14日時点）。中央値が最も高いのは大戌亥町（坪単価 約36.7万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
 <p style="font-size:15.5px;line-height:1.95;max-width:760px">滋賀県長浜市の全39地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。ご自宅の個別の価格の目安は無料AI査定でご確認いただけます。</p>
 <p class="data-note">当社の拠点は兵庫県川西市で、売却相談の対応は兵庫・大阪・京都を中心に行っています。滋賀県の物件については、所在地と状況を伺ったうえで対応できるかどうかをご案内します。</p>
 <div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
@@ -631,47 +637,49 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">3,636〜111,156</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">滋賀県長浜市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
-<tr><td>大戌亥町</td><td class="num">111,156</td><td class="num">367,458</td><td class="num">6件</td><td class="num">77,517〜141,935</td></tr>
-<tr><td>南高田町</td><td class="num">76,923</td><td class="num">254,291</td><td class="num">8件</td><td class="num">60,000〜106,039</td></tr>
-<tr><td>川崎町</td><td class="num">68,750</td><td class="num">227,273</td><td class="num">5件</td><td class="num">49,531〜68,750</td></tr>
-<tr><td>四ツ塚町</td><td class="num">66,667</td><td class="num">220,387</td><td class="num">5件</td><td class="num">56,000〜141,778</td></tr>
-<tr><td>地福寺町<span class="data-ref">参考値</span></td><td class="num">66,667</td><td class="num">220,387</td><td class="num">4件</td><td class="num">64,706〜86,486</td></tr>
-<tr><td>祇園町</td><td class="num">66,667</td><td class="num">220,387</td><td class="num">8件</td><td class="num">65,000〜70,000</td></tr>
-<tr><td>八幡中山町</td><td class="num">64,286</td><td class="num">212,516</td><td class="num">9件</td><td class="num">53,333〜118,119</td></tr>
-<tr><td>口分田町</td><td class="num">62,857</td><td class="num">207,792</td><td class="num">9件</td><td class="num">60,000〜108,724</td></tr>
-<tr><td>勝町</td><td class="num">61,905</td><td class="num">204,645</td><td class="num">5件</td><td class="num">60,870〜63,158</td></tr>
-<tr><td>高田町</td><td class="num">60,000</td><td class="num">198,347</td><td class="num">5件</td><td class="num">54,167〜60,000</td></tr>
-<tr><td>三ツ矢町<span class="data-ref">参考値</span></td><td class="num">57,143</td><td class="num">188,902</td><td class="num">3件</td><td class="num">26,087〜126,844</td></tr>
-<tr><td>元浜町<span class="data-ref">参考値</span></td><td class="num">57,143</td><td class="num">188,902</td><td class="num">4件</td><td class="num">45,000〜61,111</td></tr>
-<tr><td>神照町</td><td class="num">57,143</td><td class="num">188,902</td><td class="num">8件</td><td class="num">32,877〜70,968</td></tr>
-<tr><td>平方町</td><td class="num">55,000</td><td class="num">181,818</td><td class="num">16件</td><td class="num">39,000〜126,307</td></tr>
-<tr><td>田村町<span class="data-ref">参考値</span></td><td class="num">55,000</td><td class="num">181,818</td><td class="num">3件</td><td class="num">40,741〜119,279</td></tr>
-<tr><td>南田附町</td><td class="num">52,381</td><td class="num">173,160</td><td class="num">7件</td><td class="num">37,500〜56,364</td></tr>
-<tr><td>寺田町</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">5件</td><td class="num">30,769〜52,381</td></tr>
-<tr><td>八幡東町</td><td class="num">47,297</td><td class="num">156,354</td><td class="num">8件</td><td class="num">26,667〜62,550</td></tr>
-<tr><td>内保町</td><td class="num">45,833</td><td class="num">151,514</td><td class="num">7件</td><td class="num">32,074〜66,667</td></tr>
-<tr><td>湖北町速水<span class="data-ref">参考値</span></td><td class="num">43,333</td><td class="num">143,250</td><td class="num">3件</td><td class="num">20,645〜44,571</td></tr>
-<tr><td>相撲町</td><td class="num">41,667</td><td class="num">137,742</td><td class="num">5件</td><td class="num">40,193〜51,351</td></tr>
-<tr><td>高月町森本<span class="data-ref">参考値</span></td><td class="num">40,000</td><td class="num">132,231</td><td class="num">3件</td><td class="num">28,788〜72,258</td></tr>
-<tr><td>新庄中町</td><td class="num">38,462</td><td class="num">127,147</td><td class="num">5件</td><td class="num">35,000〜44,000</td></tr>
-<tr><td>末広町<span class="data-ref">参考値</span></td><td class="num">38,462</td><td class="num">127,147</td><td class="num">3件</td><td class="num">32,000〜62,857</td></tr>
-<tr><td>高月町宇根</td><td class="num">38,333</td><td class="num">126,721</td><td class="num">5件</td><td class="num">37,931〜39,545</td></tr>
-<tr><td>加納町<span class="data-ref">参考値</span></td><td class="num">38,178</td><td class="num">126,208</td><td class="num">4件</td><td class="num">30,000〜58,125</td></tr>
-<tr><td>三田町</td><td class="num">24,000</td><td class="num">79,339</td><td class="num">6件</td><td class="num">4,242〜35,152</td></tr>
-<tr><td>宮司町</td><td class="num">22,941</td><td class="num">75,838</td><td class="num">15件</td><td class="num">6,129〜58,750</td></tr>
-<tr><td>室町</td><td class="num">20,526</td><td class="num">67,855</td><td class="num">16件</td><td class="num">14,054〜44,545</td></tr>
-<tr><td>西浅井町余</td><td class="num">18,750</td><td class="num">61,983</td><td class="num">5件</td><td class="num">7,091〜22,500</td></tr>
-<tr><td>大寺町<span class="data-ref">参考値</span></td><td class="num">16,970</td><td class="num">56,099</td><td class="num">3件</td><td class="num">15,000〜20,000</td></tr>
-<tr><td>木之本町木之本</td><td class="num">15,252</td><td class="num">50,420</td><td class="num">6件</td><td class="num">5,172〜17,500</td></tr>
-<tr><td>高月町高月</td><td class="num">15,000</td><td class="num">49,587</td><td class="num">7件</td><td class="num">14,545〜25,926</td></tr>
-<tr><td>高月町馬上<span class="data-ref">参考値</span></td><td class="num">10,286</td><td class="num">34,003</td><td class="num">3件</td><td class="num">10,222〜11,231</td></tr>
-<tr><td>西上坂町</td><td class="num">10,145</td><td class="num">33,537</td><td class="num">7件</td><td class="num">5,385〜28,182</td></tr>
-<tr><td>法楽寺町<span class="data-ref">参考値</span></td><td class="num">6,061</td><td class="num">20,036</td><td class="num">4件</td><td class="num">5,455〜127,434</td></tr>
-<tr><td>木尾町</td><td class="num">5,930</td><td class="num">19,603</td><td class="num">5件</td><td class="num">5,789〜5,978</td></tr>
-<tr><td>桜町<span class="data-ref">参考値</span></td><td class="num">4,000</td><td class="num">13,223</td><td class="num">3件</td><td class="num">3,478〜5,000</td></tr>
-<tr><td>南浜町<span class="data-ref">参考値</span></td><td class="num">3,636</td><td class="num">12,020</td><td class="num">3件</td><td class="num">3,000〜8,333</td></tr>
+<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：大戌亥町）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全39地区</p></div>
+<div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">滋賀県長浜市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
+<tr data-name="大戌亥町"><td>大戌亥町</td><td class="num">111,156</td><td class="num">367,458</td><td class="num">6件</td><td class="num">77,517〜141,935</td></tr>
+<tr data-name="南高田町"><td>南高田町</td><td class="num">76,923</td><td class="num">254,291</td><td class="num">8件</td><td class="num">60,000〜106,039</td></tr>
+<tr data-name="川崎町"><td>川崎町</td><td class="num">68,750</td><td class="num">227,273</td><td class="num">5件</td><td class="num">49,531〜68,750</td></tr>
+<tr data-name="四ツ塚町"><td>四ツ塚町</td><td class="num">66,667</td><td class="num">220,387</td><td class="num">5件</td><td class="num">56,000〜141,778</td></tr>
+<tr data-name="地福寺町"><td>地福寺町<span class="data-ref">参考値</span></td><td class="num">66,667</td><td class="num">220,387</td><td class="num">4件</td><td class="num">64,706〜86,486</td></tr>
+<tr data-name="祇園町"><td>祇園町</td><td class="num">66,667</td><td class="num">220,387</td><td class="num">8件</td><td class="num">65,000〜70,000</td></tr>
+<tr data-name="八幡中山町"><td>八幡中山町</td><td class="num">64,286</td><td class="num">212,516</td><td class="num">9件</td><td class="num">53,333〜118,119</td></tr>
+<tr data-name="口分田町"><td>口分田町</td><td class="num">62,857</td><td class="num">207,792</td><td class="num">9件</td><td class="num">60,000〜108,724</td></tr>
+<tr data-name="勝町"><td>勝町</td><td class="num">61,905</td><td class="num">204,645</td><td class="num">5件</td><td class="num">60,870〜63,158</td></tr>
+<tr data-name="高田町"><td>高田町</td><td class="num">60,000</td><td class="num">198,347</td><td class="num">5件</td><td class="num">54,167〜60,000</td></tr>
+<tr data-name="三ツ矢町"><td>三ツ矢町<span class="data-ref">参考値</span></td><td class="num">57,143</td><td class="num">188,902</td><td class="num">3件</td><td class="num">26,087〜126,844</td></tr>
+<tr data-name="元浜町"><td>元浜町<span class="data-ref">参考値</span></td><td class="num">57,143</td><td class="num">188,902</td><td class="num">4件</td><td class="num">45,000〜61,111</td></tr>
+<tr data-name="神照町"><td>神照町</td><td class="num">57,143</td><td class="num">188,902</td><td class="num">8件</td><td class="num">32,877〜70,968</td></tr>
+<tr data-name="平方町"><td>平方町</td><td class="num">55,000</td><td class="num">181,818</td><td class="num">16件</td><td class="num">39,000〜126,307</td></tr>
+<tr data-name="田村町"><td>田村町<span class="data-ref">参考値</span></td><td class="num">55,000</td><td class="num">181,818</td><td class="num">3件</td><td class="num">40,741〜119,279</td></tr>
+<tr data-name="南田附町"><td>南田附町</td><td class="num">52,381</td><td class="num">173,160</td><td class="num">7件</td><td class="num">37,500〜56,364</td></tr>
+<tr data-name="寺田町"><td>寺田町</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">5件</td><td class="num">30,769〜52,381</td></tr>
+<tr data-name="八幡東町"><td>八幡東町</td><td class="num">47,297</td><td class="num">156,354</td><td class="num">8件</td><td class="num">26,667〜62,550</td></tr>
+<tr data-name="内保町"><td>内保町</td><td class="num">45,833</td><td class="num">151,514</td><td class="num">7件</td><td class="num">32,074〜66,667</td></tr>
+<tr data-name="湖北町速水"><td>湖北町速水<span class="data-ref">参考値</span></td><td class="num">43,333</td><td class="num">143,250</td><td class="num">3件</td><td class="num">20,645〜44,571</td></tr>
+<tr data-name="相撲町"><td>相撲町</td><td class="num">41,667</td><td class="num">137,742</td><td class="num">5件</td><td class="num">40,193〜51,351</td></tr>
+<tr data-name="高月町森本"><td>高月町森本<span class="data-ref">参考値</span></td><td class="num">40,000</td><td class="num">132,231</td><td class="num">3件</td><td class="num">28,788〜72,258</td></tr>
+<tr data-name="新庄中町"><td>新庄中町</td><td class="num">38,462</td><td class="num">127,147</td><td class="num">5件</td><td class="num">35,000〜44,000</td></tr>
+<tr data-name="末広町"><td>末広町<span class="data-ref">参考値</span></td><td class="num">38,462</td><td class="num">127,147</td><td class="num">3件</td><td class="num">32,000〜62,857</td></tr>
+<tr data-name="高月町宇根"><td>高月町宇根</td><td class="num">38,333</td><td class="num">126,721</td><td class="num">5件</td><td class="num">37,931〜39,545</td></tr>
+<tr data-name="加納町"><td>加納町<span class="data-ref">参考値</span></td><td class="num">38,178</td><td class="num">126,208</td><td class="num">4件</td><td class="num">30,000〜58,125</td></tr>
+<tr data-name="三田町"><td>三田町</td><td class="num">24,000</td><td class="num">79,339</td><td class="num">6件</td><td class="num">4,242〜35,152</td></tr>
+<tr data-name="宮司町"><td>宮司町</td><td class="num">22,941</td><td class="num">75,838</td><td class="num">15件</td><td class="num">6,129〜58,750</td></tr>
+<tr data-name="室町"><td>室町</td><td class="num">20,526</td><td class="num">67,855</td><td class="num">16件</td><td class="num">14,054〜44,545</td></tr>
+<tr data-name="西浅井町余"><td>西浅井町余</td><td class="num">18,750</td><td class="num">61,983</td><td class="num">5件</td><td class="num">7,091〜22,500</td></tr>
+<tr data-name="大寺町"><td>大寺町<span class="data-ref">参考値</span></td><td class="num">16,970</td><td class="num">56,099</td><td class="num">3件</td><td class="num">15,000〜20,000</td></tr>
+<tr data-name="木之本町木之本"><td>木之本町木之本</td><td class="num">15,252</td><td class="num">50,420</td><td class="num">6件</td><td class="num">5,172〜17,500</td></tr>
+<tr data-name="高月町高月"><td>高月町高月</td><td class="num">15,000</td><td class="num">49,587</td><td class="num">7件</td><td class="num">14,545〜25,926</td></tr>
+<tr data-name="高月町馬上"><td>高月町馬上<span class="data-ref">参考値</span></td><td class="num">10,286</td><td class="num">34,003</td><td class="num">3件</td><td class="num">10,222〜11,231</td></tr>
+<tr data-name="西上坂町"><td>西上坂町</td><td class="num">10,145</td><td class="num">33,537</td><td class="num">7件</td><td class="num">5,385〜28,182</td></tr>
+<tr data-name="法楽寺町"><td>法楽寺町<span class="data-ref">参考値</span></td><td class="num">6,061</td><td class="num">20,036</td><td class="num">4件</td><td class="num">5,455〜127,434</td></tr>
+<tr data-name="木尾町"><td>木尾町</td><td class="num">5,930</td><td class="num">19,603</td><td class="num">5件</td><td class="num">5,789〜5,978</td></tr>
+<tr data-name="桜町"><td>桜町<span class="data-ref">参考値</span></td><td class="num">4,000</td><td class="num">13,223</td><td class="num">3件</td><td class="num">3,478〜5,000</td></tr>
+<tr data-name="南浜町"><td>南浜町<span class="data-ref">参考値</span></td><td class="num">3,636</td><td class="num">12,020</td><td class="num">3件</td><td class="num">3,000〜8,333</td></tr>
 </tbody></table></div>
+<script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/otsu/">大津市<small>119地区</small></a><a class="cms-chip" href="/data/hikone/">彦根市<small>44地区</small></a><a class="cms-chip" href="/data/omihachiman/">近江八幡市<small>46地区</small></a><a class="cms-chip" href="/data/kusatsu/">草津市<small>46地区</small></a><a class="cms-chip" href="/data/moriyama/">守山市<small>30地区</small></a><a class="cms-chip" href="/data/ritto/">栗東市<small>26地区</small></a><a class="cms-chip" href="/data/pref/shiga/">滋賀県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>

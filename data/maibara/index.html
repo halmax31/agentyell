@@ -514,9 +514,9 @@
   }
 </script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
-<link rel="stylesheet" href="/assets/impact.css?v=20261212e">
-<link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
-<script src="/assets/megamenu.js?v=20261211b" defer></script>
+<link rel="stylesheet" href="/assets/impact.css?v=20261215b">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
+<script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261214a" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261213a">
 <script src="/assets/diag.js?v=20261213a" defer></script>
@@ -564,6 +564,12 @@
 .data-mini-next{margin:12px 0 0}
 .data-mini-next a{display:inline-block;padding:11px 18px;border:2px solid #1C3B8C;border-radius:99px;color:#1C3B8C;font-weight:700;text-decoration:none}
 .data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+.data-search{max-width:760px;margin:16px 0 4px}
+.data-search label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.data-search input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #999;border-radius:8px;min-height:44px}
+.data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
+.data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
+.data-district-wrap thead th{position:sticky;top:0;z-index:2}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"滋賀県","item":"https://agentyell.jp/data/pref/shiga/"},{"@type":"ListItem","position":4,"name":"米原市","item":"https://agentyell.jp/data/maibara/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"滋賀県米原市の地区別 坪単価・相場データ（全10地区）","description":"滋賀県米原市の全10地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引53件をまとめました（2026年12月14日時点）。米原市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/maibara/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -622,7 +628,7 @@
 <div class="cms-wrap">
 <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ <a href="/data/pref/shiga/">滋賀県</a> ＞ 米原市</p>
 <h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">滋賀県米原市の地区別 坪単価・相場データ（全10地区）</h1>
-<p class="data-summary">滋賀県米原市の地区別相場データです。全10地区・取引53件を集計しました（2026年12月14日時点）。中央値が最も高いのは下多良（坪単価 28.6万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
+<p class="data-summary">滋賀県米原市の地区別相場データです。全10地区・取引53件を集計しました（2026年12月14日時点）。中央値が最も高いのは下多良（坪単価 約28.6万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
 <p style="font-size:15.5px;line-height:1.95;max-width:760px">滋賀県米原市の全10地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。ご自宅の個別の価格の目安は無料AI査定でご確認いただけます。</p>
 <p class="data-note">当社の拠点は兵庫県川西市で、売却相談の対応は兵庫・大阪・京都を中心に行っています。滋賀県の物件については、所在地と状況を伺ったうえで対応できるかどうかをご案内します。</p>
 <div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
@@ -631,18 +637,20 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2,286〜86,486</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">滋賀県米原市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
-<tr><td>下多良</td><td class="num">86,486</td><td class="num">285,904</td><td class="num">8件</td><td class="num">55,357〜88,889</td></tr>
-<tr><td>入江<span class="data-ref">参考値</span></td><td class="num">81,081</td><td class="num">268,036</td><td class="num">4件</td><td class="num">56,667〜162,306</td></tr>
-<tr><td>梅ケ原栄<span class="data-ref">参考値</span></td><td class="num">54,290</td><td class="num">179,471</td><td class="num">3件</td><td class="num">38,178〜108,986</td></tr>
-<tr><td>顔戸</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">6件</td><td class="num">3,778〜50,000</td></tr>
-<tr><td>米原</td><td class="num">46,857</td><td class="num">154,899</td><td class="num">5件</td><td class="num">44,706〜56,210</td></tr>
-<tr><td>野一色<span class="data-ref">参考値</span></td><td class="num">36,000</td><td class="num">119,008</td><td class="num">3件</td><td class="num">17,241〜64,652</td></tr>
-<tr><td>宇賀野</td><td class="num">22,000</td><td class="num">72,727</td><td class="num">13件</td><td class="num">8,095〜66,667</td></tr>
-<tr><td>岩脇</td><td class="num">14,583</td><td class="num">48,208</td><td class="num">5件</td><td class="num">7,000〜22,941</td></tr>
-<tr><td>一色<span class="data-ref">参考値</span></td><td class="num">4,500</td><td class="num">14,876</td><td class="num">3件</td><td class="num">1,389〜8,333</td></tr>
-<tr><td>枝折<span class="data-ref">参考値</span></td><td class="num">2,286</td><td class="num">7,557</td><td class="num">3件</td><td class="num">1,783〜11,250</td></tr>
+<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：下多良）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全10地区</p></div>
+<div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">滋賀県米原市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
+<tr data-name="下多良"><td>下多良</td><td class="num">86,486</td><td class="num">285,904</td><td class="num">8件</td><td class="num">55,357〜88,889</td></tr>
+<tr data-name="入江"><td>入江<span class="data-ref">参考値</span></td><td class="num">81,081</td><td class="num">268,036</td><td class="num">4件</td><td class="num">56,667〜162,306</td></tr>
+<tr data-name="梅ケ原栄"><td>梅ケ原栄<span class="data-ref">参考値</span></td><td class="num">54,290</td><td class="num">179,471</td><td class="num">3件</td><td class="num">38,178〜108,986</td></tr>
+<tr data-name="顔戸"><td>顔戸</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">6件</td><td class="num">3,778〜50,000</td></tr>
+<tr data-name="米原"><td>米原</td><td class="num">46,857</td><td class="num">154,899</td><td class="num">5件</td><td class="num">44,706〜56,210</td></tr>
+<tr data-name="野一色"><td>野一色<span class="data-ref">参考値</span></td><td class="num">36,000</td><td class="num">119,008</td><td class="num">3件</td><td class="num">17,241〜64,652</td></tr>
+<tr data-name="宇賀野"><td>宇賀野</td><td class="num">22,000</td><td class="num">72,727</td><td class="num">13件</td><td class="num">8,095〜66,667</td></tr>
+<tr data-name="岩脇"><td>岩脇</td><td class="num">14,583</td><td class="num">48,208</td><td class="num">5件</td><td class="num">7,000〜22,941</td></tr>
+<tr data-name="一色"><td>一色<span class="data-ref">参考値</span></td><td class="num">4,500</td><td class="num">14,876</td><td class="num">3件</td><td class="num">1,389〜8,333</td></tr>
+<tr data-name="枝折"><td>枝折<span class="data-ref">参考値</span></td><td class="num">2,286</td><td class="num">7,557</td><td class="num">3件</td><td class="num">1,783〜11,250</td></tr>
 </tbody></table></div>
+<script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/yasu/">野洲市<small>23地区</small></a><a class="cms-chip" href="/data/konan/">湖南市<small>28地区</small></a><a class="cms-chip" href="/data/takashima/">高島市<small>42地区</small></a><a class="cms-chip" href="/data/higashiomi/">東近江市<small>52地区</small></a><a class="cms-chip" href="/data/hino/">日野町<small>9地区</small></a><a class="cms-chip" href="/data/ryuo/">竜王町<small>4地区</small></a><a class="cms-chip" href="/data/aisho/">愛荘町<small>6地区</small></a><a class="cms-chip" href="/data/toyosato/">豊郷町<small>5地区</small></a><a class="cms-chip" href="/data/pref/shiga/">滋賀県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>

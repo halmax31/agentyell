@@ -51,6 +51,9 @@ const isIndexableCity = (cityObj) => {
 const cityLabel = (cityObj) => !cityObj ? '' : (cityObj.city === cityObj.pref ? cityObj.city : (cityObj.pref || '') + cityObj.city);
 
 const fmt = (n) => Math.round(n).toLocaleString('ja-JP');
+// 冒頭の結論表示用: 坪単価を万円（小数第1位）で感覚読みできる形にする。
+// 正確値は title / description / JSON-LD / 表・注記に残す（2026-12-15 human-likable audit P0）。
+const manTsuboOf = (tsubo) => '約' + (Math.round(tsubo / 1000) / 10).toLocaleString('ja-JP', { maximumFractionDigits: 1 }) + '万円';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ymdJ = (s) => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[1]}年${Number(m[2])}月${Number(m[3])}日` : String(s || ''); };
 // build-cms.js の num と同じ(面積などの小数表示用)
@@ -256,6 +259,12 @@ const PAGE_CSS = `<style>
 .data-mini-next{margin:12px 0 0}
 .data-mini-next a{display:inline-block;padding:11px 18px;border:2px solid #1C3B8C;border-radius:99px;color:#1C3B8C;font-weight:700;text-decoration:none}
 .data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+.data-search{max-width:760px;margin:16px 0 4px}
+.data-search label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.data-search input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #999;border-radius:8px;min-height:44px}
+.data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
+.data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
+.data-district-wrap thead th{position:sticky;top:0;z-index:2}
 </style>`;
 
 // ページの枠(head+meta+header/footer)を組み立てる共通処理
@@ -289,7 +298,7 @@ function districtRow(d, citySlug, soldCount) {
   const nameHtml = def
     ? '<a href="/data/' + citySlug + '/' + def.d + '/">' + esc(d.name) + '</a>' + badge + sold
     : esc(d.name) + badge + sold;
-  const trAttr = def ? ' id="d-' + def.d + '"' : '';
+  const trAttr = (def ? ' id="d-' + def.d + '"' : '') + ' data-name="' + esc(d.name) + '"';
   return '<tr' + trAttr + '><td>' + nameHtml + '</td>' +
     '<td class="num">' + fmt(d.median) + '</td>' +
     '<td class="num">' + fmt(d.tsubo) + '</td>' +
@@ -459,24 +468,25 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
   out.push('<h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">' + esc(def.h1 || (cityName + ' ' + def.name + 'の坪単価・土地相場')) + '</h1>');
   // AI引用用サマリ: 地区名・坪単価・根拠・件数・時点(と実績件数)を1〜2文で完結させ、
   // AI検索・AI回答がそのまま引用できる自己完結した段落にする。無い項目は書かない。
-  const manTsubo = (Math.round(d.tsubo / 1000) / 10).toLocaleString('ja-JP', { maximumFractionDigits: 1 });
-  let summary = esc(cityName) + esc(def.name) + 'の土地の坪単価（取引中央値）は' + manTsubo + '万円/坪（㎡単価の中央値 ' + fmt(d.median) + '円/㎡）です。' +
+  let summary = esc(cityName) + esc(def.name) + 'の土地の坪単価（取引中央値）は' + manTsuboOf(d.tsubo) + '/坪（㎡単価の中央値 ' + fmt(d.median) + '円/㎡）です。' +
     '国土交通省「不動産情報ライブラリ」の取引事例 ' + d.n + '件をもとにした集計です（' + esc(updatedJ) + '時点）。';
   if (d.n < 5) summary += '取引件数が少ないため、参考値としてご覧ください。';
   if (mine.length) summary += 'AGEnt-YeLLの成約実績は' + mine.length + '件あります。';
-  if (def.pair) { const pair = districtByName(data, def, def.pair); summary += '価格レンジは' + fmt(d.q25) + '〜' + fmt(d.q75) + '円/㎡（真ん中50%）です。'; if (pair) summary += esc(def.pair) + 'は中央値' + fmt(pair.tsubo) + '円/坪（取引' + pair.n + '件）です。'; }
+  if (def.pair) { const pair = districtByName(data, def, def.pair); summary += '価格レンジは' + fmt(d.q25) + '〜' + fmt(d.q75) + '円/㎡（真ん中50%）です。'; if (pair) summary += esc(def.pair) + 'は中央値' + manTsuboOf(pair.tsubo) + '/坪（取引' + pair.n + '件）です。'; }
   out.push('<p class="data-summary">' + summary + '</p>');
   out.push('<p style="font-size:15.5px;line-height:1.95;max-width:760px">' +
-    esc(cityName) + esc(def.name) + 'の土地相場は、坪単価の中央値で<strong>' + fmt(d.tsubo) + '円/坪</strong>' + refBadge + '（㎡単価の中央値 ' + fmt(d.median) + '円/㎡）です。' +
+    esc(cityName) + esc(def.name) + 'の土地相場は、坪単価の中央値で<strong>' + manTsuboOf(d.tsubo) + '/坪</strong>' + refBadge + '（㎡単価の中央値 ' + fmt(d.median) + '円/㎡）です。' +
     esc(data.source || '') + 'の取引事例 ' + d.n + '件をもとに集計しました（集計時点：' + esc(updatedJ) + '）。</p>');
 
-  // 数字の帯
+  // 数字の帯（冒頭ボックス）。坪単価は万円表示、正確値は title/description/JSON-LD/表・注記に残す
   out.push('<div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">');
-  out.push('<div class="rs-stat"><div class="rs-stat-num">' + fmt(d.tsubo) + '<small>円/坪</small></div><div class="rs-stat-label">坪単価（中央値）' + (d.n < 5 ? ' ※参考値' : '') + '</div></div>');
+  out.push('<div class="rs-stat"><div class="rs-stat-num">' + manTsuboOf(d.tsubo) + '<small>/坪</small></div><div class="rs-stat-label">坪単価（中央値）' + (d.n < 5 ? ' ※参考値' : '') + '</div></div>');
   out.push('<div class="rs-stat"><div class="rs-stat-num">' + fmt(d.median) + '<small>円/㎡</small></div><div class="rs-stat-label">㎡単価（中央値）</div></div>');
   out.push('<div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">' + fmt(d.q25) + '〜' + fmt(d.q75) + '</div><div class="rs-stat-label">価格レンジ（円/㎡）</div></div>');
   out.push('<div class="rs-stat"><div class="rs-stat-num">' + d.n + '<small>件</small></div><div class="rs-stat-label">集計した取引件数</div></div>');
   out.push('</div>');
+  // ミニ査定は冒頭ボックス直下（2026-12-15 audit P0）。エールくん一言は miniAssessHtml 内の既存解釈行を使う
+  out.push(miniAssessHtml(def, d, cityName));
   if (d.n < 5) out.push('<p class="data-note">※この地区は取引件数が5件未満のため、数字は参考値としてご覧ください（件数が少ないと1件ごとの価格の影響を受けやすくなります）。</p>');
   out.push('<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。同じ地区でも、駅からの距離・接道・土地の形・建物の状態で実際の価格は変わります。</p>');
 
@@ -503,7 +513,6 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
   out.push(methodHtml(data, updatedJ));
   out.push(districtFaqHtml(data, def, d, cityName, updatedJ));
   out.push('<p style="font-size:15px;line-height:1.95;max-width:760px">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="' + formUrl(cityName, def.name) + '">無料AI査定</a>や現地確認のうえでご案内しています。</p>');
-  out.push(miniAssessHtml(def, d, cityName));
 
   // CTA
   out.push('<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">' + esc(def.name) + 'のご自宅の価格を知りたい方へ</p>' +
@@ -522,6 +531,7 @@ function buildDistrictPage(root, data, def, results, reviewsByCase) {
   const { district: d, cityName } = built;
   const updatedJ = ymdJ(data.updated);
   const url = SITE + '/data/' + def.city + '/' + def.d + '/';
+  // titleは判定窓のため不変。正確値はdescription/JSON-LD/表・注記に残す
   const title = def.title || (def.name + 'の坪単価・土地相場｜' + cityName + 'の地区別データ｜' + ORG);
   const desc = cityName + def.name + 'の坪単価は中央値 ' + fmt(d.tsubo) + '円/坪（㎡単価 ' + fmt(d.median) + '円/㎡、取引 ' + d.n + '件）。価格レンジ（' + fmt(d.q25) + '〜' + fmt(d.q75) + '円/㎡）' +
     (built.results.length ? 'と、AGEnt-YeLLの成約実績 ' + built.results.length + '件' : '') + 'を掲載。' +
@@ -586,9 +596,8 @@ function buildCityMain(data, slug, results) {
   out.push('<p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ ' +
     (c.pref ? '<a href="/data/pref/' + PREF_SLUGS[c.pref] + '/">' + esc(c.pref) + '</a> ＞ ' : '') + esc(c.city) + '</p>');
   out.push('<h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">' + esc(cityLabel(c)) + 'の地区別 坪単価・相場データ（全' + ds.length + '地区）</h1>');
-  const manTop = top ? (Math.round(top.tsubo / 1000) / 10).toLocaleString('ja-JP', { maximumFractionDigits: 1 }) : '';
   out.push('<p class="data-summary">' + esc(cityLabel(c)) + 'の地区別相場データです。全' + ds.length + '地区・取引' + fmt(totalN) + '件を集計しました（' + esc(updatedJ) + '時点）。' +
-    (top ? '中央値が最も高いのは' + esc(top.name) + '（坪単価 ' + manTop + '万円/坪）です。' : '') +
+    (top ? '中央値が最も高いのは' + esc(top.name) + '（坪単価 ' + manTsuboOf(top.tsubo) + '/坪）です。' : '') +
     esc(data.source || '') + 'をもとに当社が集計した公表データです。</p>');
   out.push('<p style="font-size:15.5px;line-height:1.95;max-width:760px">' + esc(cityLabel(c)) + 'の全' + ds.length + '地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。' +
     (tier === 1
@@ -605,11 +614,27 @@ function buildCityMain(data, slug, results) {
   out.push('<div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">' + esc(updatedJ) + '</div><div class="rs-stat-label">データ集計時点</div></div>');
   out.push('</div>');
 
-  out.push('<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(cityLabel(c)) + 'の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr>' +
+  // 地区名検索（2026-12-15 audit P0）: 表の行は全てHTMLに残し、JSで表示だけ絞り込む
+  // （クローラー・索引への影響なし）。地区数が少ない市区町村では検索欄を出さない。
+  const showSearch = ds.length >= 10;
+  if (showSearch) {
+    out.push('<div class="data-search"><label for="district-search">地区名で探す</label>' +
+      '<input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：' + esc(top ? top.name : '') + '）" aria-describedby="district-search-count">' +
+      '<p id="district-search-count" class="data-search-count" aria-live="polite">全' + ds.length + '地区</p></div>');
+  }
+  out.push('<div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(cityLabel(c)) + 'の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr>' +
     '<th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th>' +
-    '<th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>');
+    '<th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">');
   out.push(sorted.map((d) => districtRow(d, slug, soldCountOf(d.name))).join('\n'));
   out.push('</tbody></table></div>');
+  if (showSearch) {
+    out.push('<script>(function(){var i=document.getElementById("district-search");if(!i)return;' +
+      'var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");' +
+      'var norm=function(s){return String(s||"").replace(/[\\s\\u3000]/g,"").toLowerCase();};' +
+      'i.addEventListener("input",function(){var q=norm(i.value);var hit=0;' +
+      'rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});' +
+      'cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>');
+  }
   out.push('<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>');
 
   // 同じ府県の市区町村（自治体コード順で前後4件＋府県ページへの導線。羅列しない）

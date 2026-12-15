@@ -514,9 +514,9 @@
   }
 </script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
-<link rel="stylesheet" href="/assets/impact.css?v=20261212e">
-<link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
-<script src="/assets/megamenu.js?v=20261211b" defer></script>
+<link rel="stylesheet" href="/assets/impact.css?v=20261215b">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
+<script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261214a" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261213a">
 <script src="/assets/diag.js?v=20261213a" defer></script>
@@ -564,6 +564,12 @@
 .data-mini-next{margin:12px 0 0}
 .data-mini-next a{display:inline-block;padding:11px 18px;border:2px solid #1C3B8C;border-radius:99px;color:#1C3B8C;font-weight:700;text-decoration:none}
 .data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+.data-search{max-width:760px;margin:16px 0 4px}
+.data-search label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.data-search input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #999;border-radius:8px;min-height:44px}
+.data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
+.data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
+.data-district-wrap thead th{position:sticky;top:0;z-index:2}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"兵庫県","item":"https://agentyell.jp/data/pref/hyogo/"},{"@type":"ListItem","position":4,"name":"川西市","item":"https://agentyell.jp/data/kawanishi/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"兵庫県川西市の地区別 坪単価・相場データ（全52地区）","description":"兵庫県川西市の全52地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引523件をまとめました（2026年12月14日時点）。川西市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/kawanishi/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -622,7 +628,7 @@
 <div class="cms-wrap">
 <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ <a href="/data/pref/hyogo/">兵庫県</a> ＞ 川西市</p>
 <h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">兵庫県川西市の地区別 坪単価・相場データ（全52地区）</h1>
-<p class="data-summary">兵庫県川西市の地区別相場データです。全52地区・取引523件を集計しました（2026年12月14日時点）。中央値が最も高いのは火打（坪単価 99.2万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
+<p class="data-summary">兵庫県川西市の地区別相場データです。全52地区・取引523件を集計しました（2026年12月14日時点）。中央値が最も高いのは火打（坪単価 約99.2万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
 <p style="font-size:15.5px;line-height:1.95;max-width:760px">兵庫県川西市の全52地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。川西市での売却の進め方は<a href="/area/kawanishi/">川西市のエリアページ</a>、ご自宅の個別の価格は無料AI査定でご確認いただけます。</p>
 <div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
 <div class="rs-stat"><div class="rs-stat-num">52<small>地区</small></div><div class="rs-stat-label">対象地区数</div></div>
@@ -630,60 +636,62 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">18,462〜300,000</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">兵庫県川西市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
-<tr id="d-hiuchi"><td><a href="/data/kawanishi/hiuchi/">火打</a></td><td class="num">300,000</td><td class="num">991,736</td><td class="num">10件</td><td class="num">158,333〜304,762</td></tr>
-<tr><td>多田桜木<span class="data-ref">参考値</span></td><td class="num">285,714</td><td class="num">944,509</td><td class="num">4件</td><td class="num">193,750〜285,714</td></tr>
-<tr><td>中央町</td><td class="num">267,857</td><td class="num">885,478</td><td class="num">6件</td><td class="num">189,286〜844,444</td></tr>
-<tr><td>出在家町</td><td class="num">260,870</td><td class="num">862,380</td><td class="num">6件</td><td class="num">173,333〜357,456</td></tr>
-<tr><td>小戸</td><td class="num">254,545</td><td class="num">841,471</td><td class="num">9件</td><td class="num">182,609〜260,000</td></tr>
-<tr><td>小花</td><td class="num">244,992</td><td class="num">809,891</td><td class="num">11件</td><td class="num">133,333〜450,813</td></tr>
-<tr><td>栄町</td><td class="num">242,857</td><td class="num">802,833</td><td class="num">6件</td><td class="num">112,000〜285,714</td></tr>
-<tr id="d-minami-hanayashiki"><td><a href="/data/kawanishi/minami-hanayashiki/">南花屋敷</a><span class="data-sold">成約実績あり</span></td><td class="num">228,571</td><td class="num">755,607</td><td class="num">13件</td><td class="num">210,000〜276,190</td></tr>
-<tr><td>寺畑</td><td class="num">213,333</td><td class="num">705,233</td><td class="num">11件</td><td class="num">139,241〜360,483</td></tr>
-<tr><td>花屋敷</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">12件</td><td class="num">152,381〜397,024</td></tr>
-<tr><td>霞ヶ丘</td><td class="num">190,909</td><td class="num">631,104</td><td class="num">5件</td><td class="num">73,333〜235,294</td></tr>
-<tr id="d-kamo"><td><a href="/data/kawanishi/kamo/">加茂</a></td><td class="num">168,421</td><td class="num">556,764</td><td class="num">16件</td><td class="num">52,632〜238,095</td></tr>
-<tr><td>美園町</td><td class="num">168,182</td><td class="num">555,974</td><td class="num">7件</td><td class="num">130,000〜223,529</td></tr>
-<tr><td>栄根</td><td class="num">158,974</td><td class="num">525,534</td><td class="num">5件</td><td class="num">155,556〜305,863</td></tr>
-<tr><td>滝山町</td><td class="num">152,381</td><td class="num">503,739</td><td class="num">8件</td><td class="num">80,000〜172,727</td></tr>
-<tr id="d-higashi-tada"><td><a href="/data/kawanishi/higashi-tada/">東多田</a></td><td class="num">140,000</td><td class="num">462,810</td><td class="num">15件</td><td class="num">90,476〜172,000</td></tr>
-<tr><td>萩原台東<span class="data-ref">参考値</span></td><td class="num">128,571</td><td class="num">425,028</td><td class="num">4件</td><td class="num">90,476〜128,571</td></tr>
-<tr><td>萩原台西</td><td class="num">125,000</td><td class="num">413,223</td><td class="num">8件</td><td class="num">113,636〜133,333</td></tr>
-<tr id="d-kushiro"><td><a href="/data/kawanishi/kushiro/">久代</a></td><td class="num">120,000</td><td class="num">396,694</td><td class="num">15件</td><td class="num">80,000〜166,000</td></tr>
-<tr><td>美山台</td><td class="num">115,385</td><td class="num">381,438</td><td class="num">10件</td><td class="num">81,818〜128,430</td></tr>
-<tr><td>山下町<span class="data-ref">参考値</span></td><td class="num">109,091</td><td class="num">360,631</td><td class="num">4件</td><td class="num">95,000〜109,091</td></tr>
-<tr><td>鴬台</td><td class="num">108,571</td><td class="num">358,912</td><td class="num">6件</td><td class="num">105,000〜118,919</td></tr>
-<tr><td>新田</td><td class="num">104,762</td><td class="num">346,321</td><td class="num">17件</td><td class="num">77,000〜147,317</td></tr>
-<tr><td>大和東</td><td class="num">102,564</td><td class="num">339,055</td><td class="num">22件</td><td class="num">82,609〜105,000</td></tr>
-<tr id="d-nishitada"><td><a href="/data/kawanishi/nishitada/">西多田</a><span class="data-sold">成約実績あり</span></td><td class="num">100,000</td><td class="num">330,579</td><td class="num">14件</td><td class="num">56,000〜152,000</td></tr>
-<tr><td>平野</td><td class="num">97,959</td><td class="num">323,831</td><td class="num">15件</td><td class="num">40,000〜153,333</td></tr>
-<tr><td>向陽台</td><td class="num">97,297</td><td class="num">321,643</td><td class="num">12件</td><td class="num">81,481〜110,000</td></tr>
-<tr><td>大和西</td><td class="num">96,296</td><td class="num">318,334</td><td class="num">10件</td><td class="num">81,081〜104,762</td></tr>
-<tr id="d-seiwadai-higashi"><td><a href="/data/kawanishi/seiwadai-higashi/">清和台東</a></td><td class="num">95,302</td><td class="num">315,048</td><td class="num">18件</td><td class="num">81,481〜115,585</td></tr>
-<tr><td>緑台</td><td class="num">94,444</td><td class="num">312,212</td><td class="num">17件</td><td class="num">84,211〜102,703</td></tr>
-<tr><td>笹部</td><td class="num">92,308</td><td class="num">305,150</td><td class="num">11件</td><td class="num">72,000〜116,667</td></tr>
-<tr><td>見野</td><td class="num">92,308</td><td class="num">305,150</td><td class="num">14件</td><td class="num">72,727〜162,632</td></tr>
-<tr><td>丸山台</td><td class="num">92,281</td><td class="num">305,061</td><td class="num">10件</td><td class="num">85,185〜104,545</td></tr>
-<tr><td>東久代</td><td class="num">90,476</td><td class="num">299,094</td><td class="num">8件</td><td class="num">47,568〜142,857</td></tr>
-<tr><td>東畦野</td><td class="num">87,676</td><td class="num">289,838</td><td class="num">13件</td><td class="num">66,667〜100,000</td></tr>
-<tr><td>水明台</td><td class="num">84,211</td><td class="num">278,383</td><td class="num">15件</td><td class="num">68,421〜97,436</td></tr>
-<tr><td>錦松台</td><td class="num">83,516</td><td class="num">276,086</td><td class="num">13件</td><td class="num">65,333〜131,328</td></tr>
-<tr><td>鼓が滝</td><td class="num">82,857</td><td class="num">273,907</td><td class="num">21件</td><td class="num">32,308〜150,000</td></tr>
-<tr><td>湯山台</td><td class="num">80,952</td><td class="num">267,610</td><td class="num">15件</td><td class="num">54,167〜95,758</td></tr>
-<tr id="d-seiwadai-nishi"><td><a href="/data/kawanishi/seiwadai-nishi/">清和台西</a><span class="data-sold">成約実績あり</span></td><td class="num">80,808</td><td class="num">267,134</td><td class="num">8件</td><td class="num">66,667〜95,652</td></tr>
-<tr><td>松が丘町</td><td class="num">78,947</td><td class="num">260,982</td><td class="num">9件</td><td class="num">60,000〜146,461</td></tr>
-<tr><td>けやき坂</td><td class="num">77,778</td><td class="num">257,117</td><td class="num">13件</td><td class="num">70,000〜90,000</td></tr>
-<tr><td>萩原</td><td class="num">70,968</td><td class="num">234,605</td><td class="num">11件</td><td class="num">36,364〜155,766</td></tr>
-<tr><td>下加茂</td><td class="num">66,667</td><td class="num">220,387</td><td class="num">8件</td><td class="num">38,000〜228,102</td></tr>
-<tr><td>花屋敷山手町<span class="data-ref">参考値</span></td><td class="num">60,168</td><td class="num">198,902</td><td class="num">4件</td><td class="num">3,429〜149,354</td></tr>
-<tr><td>長尾町<span class="data-ref">参考値</span></td><td class="num">54,545</td><td class="num">180,314</td><td class="num">3件</td><td class="num">41,667〜180,483</td></tr>
-<tr><td>緑が丘<span class="data-ref">参考値</span></td><td class="num">53,750</td><td class="num">177,686</td><td class="num">3件</td><td class="num">44,444〜199,832</td></tr>
-<tr id="d-tadain"><td><a href="/data/kawanishi/tadain/">多田院</a><span class="data-sold">成約実績あり</span></td><td class="num">48,571</td><td class="num">160,565</td><td class="num">6件</td><td class="num">13,548〜83,333</td></tr>
-<tr><td>矢問</td><td class="num">42,778</td><td class="num">141,415</td><td class="num">6件</td><td class="num">40,000〜80,450</td></tr>
-<tr><td>山原<span class="data-ref">参考値</span></td><td class="num">40,000</td><td class="num">132,231</td><td class="num">3件</td><td class="num">3,830〜50,000</td></tr>
-<tr><td>東畦野山手</td><td class="num">31,429</td><td class="num">103,898</td><td class="num">10件</td><td class="num">17,857〜37,500</td></tr>
-<tr><td>一庫<span class="data-ref">参考値</span></td><td class="num">18,462</td><td class="num">61,031</td><td class="num">3件</td><td class="num">10,870〜54,545</td></tr>
+<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：火打）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全52地区</p></div>
+<div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">兵庫県川西市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
+<tr id="d-hiuchi" data-name="火打"><td><a href="/data/kawanishi/hiuchi/">火打</a></td><td class="num">300,000</td><td class="num">991,736</td><td class="num">10件</td><td class="num">158,333〜304,762</td></tr>
+<tr data-name="多田桜木"><td>多田桜木<span class="data-ref">参考値</span></td><td class="num">285,714</td><td class="num">944,509</td><td class="num">4件</td><td class="num">193,750〜285,714</td></tr>
+<tr data-name="中央町"><td>中央町</td><td class="num">267,857</td><td class="num">885,478</td><td class="num">6件</td><td class="num">189,286〜844,444</td></tr>
+<tr data-name="出在家町"><td>出在家町</td><td class="num">260,870</td><td class="num">862,380</td><td class="num">6件</td><td class="num">173,333〜357,456</td></tr>
+<tr data-name="小戸"><td>小戸</td><td class="num">254,545</td><td class="num">841,471</td><td class="num">9件</td><td class="num">182,609〜260,000</td></tr>
+<tr data-name="小花"><td>小花</td><td class="num">244,992</td><td class="num">809,891</td><td class="num">11件</td><td class="num">133,333〜450,813</td></tr>
+<tr data-name="栄町"><td>栄町</td><td class="num">242,857</td><td class="num">802,833</td><td class="num">6件</td><td class="num">112,000〜285,714</td></tr>
+<tr id="d-minami-hanayashiki" data-name="南花屋敷"><td><a href="/data/kawanishi/minami-hanayashiki/">南花屋敷</a><span class="data-sold">成約実績あり</span></td><td class="num">228,571</td><td class="num">755,607</td><td class="num">13件</td><td class="num">210,000〜276,190</td></tr>
+<tr data-name="寺畑"><td>寺畑</td><td class="num">213,333</td><td class="num">705,233</td><td class="num">11件</td><td class="num">139,241〜360,483</td></tr>
+<tr data-name="花屋敷"><td>花屋敷</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">12件</td><td class="num">152,381〜397,024</td></tr>
+<tr data-name="霞ヶ丘"><td>霞ヶ丘</td><td class="num">190,909</td><td class="num">631,104</td><td class="num">5件</td><td class="num">73,333〜235,294</td></tr>
+<tr id="d-kamo" data-name="加茂"><td><a href="/data/kawanishi/kamo/">加茂</a></td><td class="num">168,421</td><td class="num">556,764</td><td class="num">16件</td><td class="num">52,632〜238,095</td></tr>
+<tr data-name="美園町"><td>美園町</td><td class="num">168,182</td><td class="num">555,974</td><td class="num">7件</td><td class="num">130,000〜223,529</td></tr>
+<tr data-name="栄根"><td>栄根</td><td class="num">158,974</td><td class="num">525,534</td><td class="num">5件</td><td class="num">155,556〜305,863</td></tr>
+<tr data-name="滝山町"><td>滝山町</td><td class="num">152,381</td><td class="num">503,739</td><td class="num">8件</td><td class="num">80,000〜172,727</td></tr>
+<tr id="d-higashi-tada" data-name="東多田"><td><a href="/data/kawanishi/higashi-tada/">東多田</a></td><td class="num">140,000</td><td class="num">462,810</td><td class="num">15件</td><td class="num">90,476〜172,000</td></tr>
+<tr data-name="萩原台東"><td>萩原台東<span class="data-ref">参考値</span></td><td class="num">128,571</td><td class="num">425,028</td><td class="num">4件</td><td class="num">90,476〜128,571</td></tr>
+<tr data-name="萩原台西"><td>萩原台西</td><td class="num">125,000</td><td class="num">413,223</td><td class="num">8件</td><td class="num">113,636〜133,333</td></tr>
+<tr id="d-kushiro" data-name="久代"><td><a href="/data/kawanishi/kushiro/">久代</a></td><td class="num">120,000</td><td class="num">396,694</td><td class="num">15件</td><td class="num">80,000〜166,000</td></tr>
+<tr data-name="美山台"><td>美山台</td><td class="num">115,385</td><td class="num">381,438</td><td class="num">10件</td><td class="num">81,818〜128,430</td></tr>
+<tr data-name="山下町"><td>山下町<span class="data-ref">参考値</span></td><td class="num">109,091</td><td class="num">360,631</td><td class="num">4件</td><td class="num">95,000〜109,091</td></tr>
+<tr data-name="鴬台"><td>鴬台</td><td class="num">108,571</td><td class="num">358,912</td><td class="num">6件</td><td class="num">105,000〜118,919</td></tr>
+<tr data-name="新田"><td>新田</td><td class="num">104,762</td><td class="num">346,321</td><td class="num">17件</td><td class="num">77,000〜147,317</td></tr>
+<tr data-name="大和東"><td>大和東</td><td class="num">102,564</td><td class="num">339,055</td><td class="num">22件</td><td class="num">82,609〜105,000</td></tr>
+<tr id="d-nishitada" data-name="西多田"><td><a href="/data/kawanishi/nishitada/">西多田</a><span class="data-sold">成約実績あり</span></td><td class="num">100,000</td><td class="num">330,579</td><td class="num">14件</td><td class="num">56,000〜152,000</td></tr>
+<tr data-name="平野"><td>平野</td><td class="num">97,959</td><td class="num">323,831</td><td class="num">15件</td><td class="num">40,000〜153,333</td></tr>
+<tr data-name="向陽台"><td>向陽台</td><td class="num">97,297</td><td class="num">321,643</td><td class="num">12件</td><td class="num">81,481〜110,000</td></tr>
+<tr data-name="大和西"><td>大和西</td><td class="num">96,296</td><td class="num">318,334</td><td class="num">10件</td><td class="num">81,081〜104,762</td></tr>
+<tr id="d-seiwadai-higashi" data-name="清和台東"><td><a href="/data/kawanishi/seiwadai-higashi/">清和台東</a></td><td class="num">95,302</td><td class="num">315,048</td><td class="num">18件</td><td class="num">81,481〜115,585</td></tr>
+<tr data-name="緑台"><td>緑台</td><td class="num">94,444</td><td class="num">312,212</td><td class="num">17件</td><td class="num">84,211〜102,703</td></tr>
+<tr data-name="笹部"><td>笹部</td><td class="num">92,308</td><td class="num">305,150</td><td class="num">11件</td><td class="num">72,000〜116,667</td></tr>
+<tr data-name="見野"><td>見野</td><td class="num">92,308</td><td class="num">305,150</td><td class="num">14件</td><td class="num">72,727〜162,632</td></tr>
+<tr data-name="丸山台"><td>丸山台</td><td class="num">92,281</td><td class="num">305,061</td><td class="num">10件</td><td class="num">85,185〜104,545</td></tr>
+<tr data-name="東久代"><td>東久代</td><td class="num">90,476</td><td class="num">299,094</td><td class="num">8件</td><td class="num">47,568〜142,857</td></tr>
+<tr data-name="東畦野"><td>東畦野</td><td class="num">87,676</td><td class="num">289,838</td><td class="num">13件</td><td class="num">66,667〜100,000</td></tr>
+<tr data-name="水明台"><td>水明台</td><td class="num">84,211</td><td class="num">278,383</td><td class="num">15件</td><td class="num">68,421〜97,436</td></tr>
+<tr data-name="錦松台"><td>錦松台</td><td class="num">83,516</td><td class="num">276,086</td><td class="num">13件</td><td class="num">65,333〜131,328</td></tr>
+<tr data-name="鼓が滝"><td>鼓が滝</td><td class="num">82,857</td><td class="num">273,907</td><td class="num">21件</td><td class="num">32,308〜150,000</td></tr>
+<tr data-name="湯山台"><td>湯山台</td><td class="num">80,952</td><td class="num">267,610</td><td class="num">15件</td><td class="num">54,167〜95,758</td></tr>
+<tr id="d-seiwadai-nishi" data-name="清和台西"><td><a href="/data/kawanishi/seiwadai-nishi/">清和台西</a><span class="data-sold">成約実績あり</span></td><td class="num">80,808</td><td class="num">267,134</td><td class="num">8件</td><td class="num">66,667〜95,652</td></tr>
+<tr data-name="松が丘町"><td>松が丘町</td><td class="num">78,947</td><td class="num">260,982</td><td class="num">9件</td><td class="num">60,000〜146,461</td></tr>
+<tr data-name="けやき坂"><td>けやき坂</td><td class="num">77,778</td><td class="num">257,117</td><td class="num">13件</td><td class="num">70,000〜90,000</td></tr>
+<tr data-name="萩原"><td>萩原</td><td class="num">70,968</td><td class="num">234,605</td><td class="num">11件</td><td class="num">36,364〜155,766</td></tr>
+<tr data-name="下加茂"><td>下加茂</td><td class="num">66,667</td><td class="num">220,387</td><td class="num">8件</td><td class="num">38,000〜228,102</td></tr>
+<tr data-name="花屋敷山手町"><td>花屋敷山手町<span class="data-ref">参考値</span></td><td class="num">60,168</td><td class="num">198,902</td><td class="num">4件</td><td class="num">3,429〜149,354</td></tr>
+<tr data-name="長尾町"><td>長尾町<span class="data-ref">参考値</span></td><td class="num">54,545</td><td class="num">180,314</td><td class="num">3件</td><td class="num">41,667〜180,483</td></tr>
+<tr data-name="緑が丘"><td>緑が丘<span class="data-ref">参考値</span></td><td class="num">53,750</td><td class="num">177,686</td><td class="num">3件</td><td class="num">44,444〜199,832</td></tr>
+<tr id="d-tadain" data-name="多田院"><td><a href="/data/kawanishi/tadain/">多田院</a><span class="data-sold">成約実績あり</span></td><td class="num">48,571</td><td class="num">160,565</td><td class="num">6件</td><td class="num">13,548〜83,333</td></tr>
+<tr data-name="矢問"><td>矢問</td><td class="num">42,778</td><td class="num">141,415</td><td class="num">6件</td><td class="num">40,000〜80,450</td></tr>
+<tr data-name="山原"><td>山原<span class="data-ref">参考値</span></td><td class="num">40,000</td><td class="num">132,231</td><td class="num">3件</td><td class="num">3,830〜50,000</td></tr>
+<tr data-name="東畦野山手"><td>東畦野山手</td><td class="num">31,429</td><td class="num">103,898</td><td class="num">10件</td><td class="num">17,857〜37,500</td></tr>
+<tr data-name="一庫"><td>一庫<span class="data-ref">参考値</span></td><td class="num">18,462</td><td class="num">61,031</td><td class="num">3件</td><td class="num">10,870〜54,545</td></tr>
 </tbody></table></div>
+<script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/nishiwaki/">西脇市<small>14地区</small></a><a class="cms-chip" href="/data/takarazuka/">宝塚市<small>82地区</small></a><a class="cms-chip" href="/data/miki/">三木市<small>27地区</small></a><a class="cms-chip" href="/data/takasago/">高砂市<small>27地区</small></a><a class="cms-chip" href="/data/ono/">小野市<small>18地区</small></a><a class="cms-chip" href="/data/sanda/">三田市<small>25地区</small></a><a class="cms-chip" href="/data/kasai/">加西市<small>10地区</small></a><a class="cms-chip" href="/data/tambasasayama/">丹波篠山市<small>19地区</small></a><a class="cms-chip" href="/data/pref/hyogo/">兵庫県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>

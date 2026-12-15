@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// 広告専用LP生成: 1悩み1ページ / メニューなし / 出口はLINE・メールのみ / noindex
+// 広告専用LP生成: 1悩み1ページ / メニューなし / 出口はLINE・メール・電話 / noindex
 // デザイン型 (2026-12-13刷新):
 //   建築家事務所HP = 全面写真・明朝の大見出し(ジャンプ率)・縦書きアクセント・
-//     番号セクション・細い罫・大きな余白・英字スモールキャップス
+//     番号セクション・細い罫・大きな余白・日本語小ラベル（英語ラベルは使わない）
 //   大手LP(キリン等) = FVで数字を大きく・1画面1メッセージ・スクロールで物語・
 //     高齢層向けに文字とボタンは大きく・動きは控えめなフェードのみ
 // データ: scripts/ad-lp-data.json を編集して node scripts/build-ad-lp.js
@@ -16,6 +16,9 @@ const brk = s => esc(s).replace(/([、。？！・／｜])/g, '$1<wbr>');
 const head = s => esc(s).replace(/、/g, '、<br class="br-sp">').replace(/。/g, '。<br class="br-sp">');
 const sent = s => esc(s).replace(/。/g, '。<br class="br-pc"><wbr>');
 const LINE = 'https://lin.ee/lTGIkc2', MAIL = 'mailto:hello@agentyell.jp';
+// hero小ラベルは日本語のみ（データ側の英語eyebrowを表示時に日本語化）
+const EYEBROW_JP = { 'Inherited House': '相続した実家', 'Vacant House': '空き家', 'Hard To Sell': '売れない家',
+  'Tax Concerns': '税金の不安', 'Direct Buy': '空き家買取', 'Belongings Left Behind': '荷物が残った家' };
 const HANDOVER = JSON.parse(fs.readFileSync(path.join(__dirname, 'lp-handover-config.json'), 'utf8'));
 
 function page(d) {
@@ -26,11 +29,12 @@ function page(d) {
   const timeline = d.timeline.map((t, i) =>
     `<div class="tl"><div class="tl-when">${esc(t.when)}</div><div class="tl-body"><span class="tl-step">${esc(d.timelineLabel||'期限')} 0${i + 1}</span><p>${sent(t.what)}</p></div></div>`).join('');
   const compare = d.compare.map((c, i) =>
-    `<div class="cmp cmp-${i}"><span class="cmp-en">${esc(c.en||(i===0?'BROKERAGE':'DIRECT BUY'))}</span><h3>${head(c.name)}</h3><ul>${c.points.map(p => `<li>${brk(p)}</li>`).join('')}</ul></div>`).join('');
+    `<div class="cmp cmp-${i}"><h3>${head(c.name)}</h3><ul>${c.points.map(p => `<li>${brk(p)}</li>`).join('')}</ul></div>`).join('');
   const faq = d.faq.map(f =>
     `<details open><summary>${brk(f.q)}<span class="plus" aria-hidden="true">+</span></summary><p>${sent(f.a)}</p></details>`).join('');
-  const sec = (num, en, title, body) => `<section class="sec reveal" ${num==='01'?'id="check"':''}>
-    <div class="sec-head"><span class="sec-num">${num}</span><div><span class="eyebrow">${en}</span><h2>${head(title)}</h2></div></div>${body}</section>`;
+  const sec = (num, guide, title, body) => `<section class="sec reveal" ${num==='01'?'id="check"':''}>
+    <div class="sec-head"><span class="sec-num">${num}</span><div><h2>${head(title)}</h2></div></div>
+    <div class="sec-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="44" height="44" loading="lazy"><p>${esc(guide)}</p></div>${body}</section>`;
   return `<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -58,15 +62,14 @@ body{line-break:strict;word-break:normal;overflow-wrap:break-word}
 @media(max-width:430px){.hero h1{line-height:1.5}.sec-head h2{line-height:1.55}.final h2{line-height:1.65}}
 
 .serif{font-family:'Noto Serif JP',serif}
-.eyebrow{display:block;font-size:11px;letter-spacing:.42em;font-weight:700;color:var(--pink);text-transform:uppercase}
+.eyebrow{display:block;font-size:13.5px;letter-spacing:.18em;font-weight:700;color:var(--pink);text-transform:uppercase}
 /* ---------- hero : 全面写真 + 明朝大見出し + 縦書き ---------- */
 .hero{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;background:#0d1531}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;filter:saturate(.92)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,44,.42) 0%,rgba(10,16,44,.06) 34%,rgba(10,16,44,.38) 62%,rgba(10,16,44,.94) 100%)}
 .hero-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:20px 22px 0}
 .brand{font-family:'DM Serif Display','Noto Serif JP',serif;font-size:19px;letter-spacing:.14em}
-.brand small{display:block;font-family:'Noto Sans JP',sans-serif;font-size:10px;letter-spacing:.34em;opacity:.85;margin-top:2px}
-.hero-badge{font-size:12px;font-weight:700;letter-spacing:.18em;border:1px solid rgba(255,255,255,.75);padding:7px 12px;border-radius:999px;background:rgba(10,16,44,.28);backdrop-filter:blur(4px);white-space:nowrap}
+.hero-badge{font-size:13.5px;font-weight:700;letter-spacing:.06em;border:1px solid rgba(255,255,255,.75);padding:7px 12px;border-radius:999px;background:rgba(10,16,44,.28);backdrop-filter:blur(4px);white-space:nowrap}
 .hero-v{position:absolute;z-index:2;right:16px;top:108px;writing-mode:vertical-rl;font-family:'Noto Serif JP',serif;font-size:14px;letter-spacing:.5em;color:rgba(255,255,255,.92)}
 .hero-v::after{content:"";display:block;width:1px;height:64px;background:linear-gradient(rgba(255,255,255,.9),transparent);margin:14px auto 0}
 .hero-in{position:relative;z-index:2;padding:0 24px 34px;max-width:760px}
@@ -80,13 +83,17 @@ body{line-break:strict;word-break:normal;overflow-wrap:break-word}
 .stat+.stat{border-left:1px solid var(--line)}
 .stat b{display:block;font-family:'Noto Serif JP',serif;font-size:clamp(26px,7vw,38px);line-height:1.1;color:var(--ink)}
 .stat b i{font-style:normal;font-size:.52em;color:var(--pink);margin-left:2px}
-.stat span{display:block;margin-top:6px;font-size:12px;letter-spacing:.14em;color:var(--mut);font-weight:700}
+.stat span{display:block;margin-top:6px;font-size:13.5px;letter-spacing:.06em;color:var(--mut);font-weight:700}
 /* ---------- layout / sections ---------- */
 .wrap{max-width:720px;margin:0 auto;padding:8px 22px 20px}
 .sec{margin:76px 0 0}
 .sec-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:30px}
 .sec-num{font-family:'DM Serif Display','Noto Serif JP',serif;font-size:44px;line-height:1;color:transparent;-webkit-text-stroke:1.4px var(--pink)}
-.sec-head h2{font-family:'Noto Serif JP',serif;font-size:clamp(25px,6.4vw,34px);line-height:1.45;color:var(--ink);margin-top:6px}
+.sec-head h2{font-family:'Noto Serif JP',serif;font-size:clamp(25px,6.4vw,34px);line-height:1.45;color:var(--ink);margin-top:2px}
+.sec-guide{display:flex;gap:12px;align-items:center;margin:0 0 26px}
+.sec-guide img{width:44px;height:44px;flex:0 0 44px;object-fit:contain}
+.sec-guide p{position:relative;background:#FBEAF1;border-radius:14px;padding:10px 16px;font-size:15px;font-weight:700;line-height:1.6;color:var(--ink)}
+.sec-guide p::before{content:"";position:absolute;left:-8px;top:50%;width:14px;height:14px;background:#FBEAF1;transform:translateY(-50%) rotate(45deg)}
 .sec-head{border-bottom:1px solid var(--line);padding-bottom:20px}
 /* ---------- checklist : 編集型リスト ---------- */
 .chk{display:flex;align-items:center;gap:16px;padding:20px 4px;border-bottom:1px solid var(--line);cursor:pointer;font-size:18px;font-weight:500}
@@ -112,7 +119,7 @@ body{line-break:strict;word-break:normal;overflow-wrap:break-word}
 .exit-or{display:flex;align-items:center;gap:14px;margin:20px 0 4px;color:var(--mut);font-size:14px;font-weight:700}
 .exit-or::before,.exit-or::after{content:"";flex:1;border-top:1px solid var(--line)}
 #mailform input[type=email]{width:100%;padding:16px;font-size:17px;border:1px solid var(--line);border-radius:4px;font-family:inherit}
-.taxdate{margin:18px 0 4px;background:#FBF7F0;border:1px solid var(--line);padding:16px}.taxdate p{font-size:15px;font-weight:700;line-height:1.7}.taxdate small{display:block;color:var(--mut);font-weight:400;margin-top:4px}.taxdate .row{display:flex;gap:10px;margin-top:12px}.taxdate select,.taxdate input[type=date]{flex:1;min-width:0;padding:13px;font-size:16px;border:1px solid var(--line);border-radius:4px;font-family:inherit;background:#fff}
+.taxdate{margin:18px 0 4px;background:#FBF7F0;border:1px solid var(--line);padding:16px}.taxdate p{font-size:15px;font-weight:700;line-height:1.7}.taxdate small{display:block;color:var(--mut);font-weight:400;margin-top:4px;font-size:13.5px}.taxdate .row{display:flex;gap:10px;margin-top:12px}.taxdate select,.taxdate input[type=date]{flex:1;min-width:0;padding:13px;font-size:16px;border:1px solid var(--line);border-radius:4px;font-family:inherit;background:#fff}
 #mailmsg{margin-top:10px;font-size:15px}
 .qrbox{display:none;text-align:center;background:#FBF7F0;border:1px solid var(--line);padding:22px;margin-top:18px}.qrbox img{margin:0 auto 12px}.qrbox p{font-size:15px;line-height:1.8;color:var(--mut)}
 @media(min-width:900px){.qrbox{display:block}}
@@ -120,14 +127,13 @@ body{line-break:strict;word-break:normal;overflow-wrap:break-word}
 /* ---------- timeline ---------- */
 .tl{display:grid;grid-template-columns:118px 1fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
 .tl-when{font-family:'Noto Serif JP',serif;font-weight:700;font-size:clamp(30px,8vw,42px);line-height:1.15;color:var(--pink)}
-.tl-step{font-size:11px;font-weight:700;letter-spacing:.34em;color:var(--mut)}
+.tl-step{font-size:13.5px;font-weight:700;letter-spacing:.12em;color:var(--mut)}
 .tl-body p{margin-top:8px}
 /* ---------- compare ---------- */
 .cmp{padding:32px 26px;margin:18px 0}
 .cmp-0{background:var(--ink);color:#fff}
 .cmp-1{background:#FBEAF1;color:#2a1220;border:1px solid #F3CFDE}
-.cmp-en{font-size:11px;letter-spacing:.42em;font-weight:700;opacity:.75}
-.cmp h3{font-family:'Noto Serif JP',serif;font-size:27px;margin:10px 0 16px}
+.cmp h3{font-family:'Noto Serif JP',serif;font-size:27px;margin:0 0 16px}
 .cmp ul{list-style:none}
 .cmp li{padding:11px 0 11px 30px;position:relative;border-top:1px solid rgba(127,127,150,.28)}
 .cmp li::before{content:"";position:absolute;left:2px;top:21px;width:13px;height:7px;border-left:3px solid var(--pink);border-bottom:3px solid var(--pink);transform:rotate(-48deg)}
@@ -163,7 +169,10 @@ details p{padding:0 2px 24px;color:#33323a}
 .final .eeru{width:104px;margin:30px auto 4px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35))}
 .final .btn.mail{background:#fff;color:var(--ink);box-shadow:none}
 .final .note{color:rgba(255,255,255,.75)}
-footer{font-size:13px;color:var(--mut);text-align:center;padding:30px 20px 48px;line-height:2}
+.final-tel{margin-top:24px;font-size:15px}
+.final-tel a{color:#fff;font-weight:700;white-space:nowrap}
+.final-tel span{display:block;font-size:13.5px;opacity:.82;margin-top:2px}
+footer{font-size:14px;color:var(--mut);text-align:center;padding:30px 20px 48px;line-height:2}
 footer .brand{color:var(--ink);font-size:17px}
 /* ---------- sticky bar ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(251,247,240,.88);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
@@ -175,24 +184,24 @@ footer .brand{color:var(--ink);font-size:17px}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media(max-width:430px){
   body{font-size:16px}
-  .hero{min-height:88svh}.hero-in{padding:0 20px 30px}.hero-v{top:96px;right:12px;font-size:12px}
+  .hero{min-height:88svh}.hero-in{padding:0 20px 30px}.hero-v{top:96px;right:12px;font-size:13.5px}
   .wrap{padding:4px 20px 10px}.sec{margin-top:64px}
   .tl{grid-template-columns:96px 1fr;gap:14px}
   .trust{grid-template-columns:118px 1fr;gap:18px}.trust-ph{min-height:200px}
   .chk{font-size:17px;padding:18px 2px}
-  .hero-badge{font-size:11px;padding:6px 9px;letter-spacing:.08em}
+  .hero-badge{font-size:13.5px;padding:6px 10px;letter-spacing:.04em}
   .brand{font-size:16px}
 }${front?`/* trust-front (integrated) */.fronttrust{background:#fff;border-bottom:1px solid var(--line)}.fronttrust-in{max-width:720px;margin:0 auto;padding:26px 22px;display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}.fronttrust img{width:84px;height:84px;object-fit:cover;object-position:center 18%;border-radius:50%}.fronttrust .who2{font-size:14px;color:var(--mut);line-height:1.7}.fronttrust .who2 b{color:var(--ink);font-size:17px}.fronttrust .perm{font-family:'Noto Serif JP',serif;font-size:clamp(19px,5vw,23px);line-height:1.65;color:var(--ink);margin-top:4px}.front-perms{max-width:720px;margin:0 auto;padding:0 22px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.front-perms p{background:#FBEAF1;padding:14px 12px;font-size:14px;font-weight:700;line-height:1.65;text-align:center;color:var(--ink)}.sendex{background:#FBF7F0;border:1px solid var(--line);padding:16px 18px;margin-top:18px;font-size:15px;line-height:1.8}.sendex b{display:block;color:var(--ink)}.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.flow3 p{border-top:3px solid var(--pink);padding-top:10px;font-size:14px;line-height:1.65}.flow3 b{display:block;color:var(--ink)}@media(max-width:430px){.fronttrust-in{grid-template-columns:68px 1fr;padding:22px 20px;gap:14px}.fronttrust img{width:68px;height:68px}.front-perms{grid-template-columns:1fr;padding:0 20px 20px}.front-perms p{text-align:left}.flow3{grid-template-columns:1fr}}`:''}
 </style></head><body>
 <header class="hero">
   <img class="hero-bg" src="/assets/img/akiya-old-wooden-house-1080.webp" alt="" fetchpriority="high">
   <div class="hero-top">
-    <div class="brand">AGEnt-YeLL<small>AGENT YELL LLC</small></div>
+    <div class="brand">AGEnt-YeLL</div>
     <span class="hero-badge">${esc(d.badge)}</span>
   </div>
   <p class="hero-v" aria-hidden="true">売る前に、まず整理を。</p>
   <div class="hero-in">
-    <span class="eyebrow">${esc(d.eyebrow||'Inherited House')}</span>
+    <span class="eyebrow">${esc(EYEBROW_JP[d.eyebrow] || '空き家・相続の相談')}</span>
     <h1>${head(d.headline)}</h1>
     <p class="sub">${sent(d.sub)}</p>
     <div class="hero-rule" aria-hidden="true"></div>
@@ -204,7 +213,7 @@ footer .brand{color:var(--ink);font-size:17px}
   <div class="stat"><b>0<i>円</i></b><span>相談・査定</span></div>
 </div>
 ${front?`<section class="fronttrust" aria-label="相談相手と安心材料"><div class="fronttrust-in"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治"><div><p class="who2"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">川西拠点・相談から成約まで一貫担当</span><span class="nb">｜兵庫県知事免許（1）第300618号</span></p><p class="perm">${sent(d.trustFront.permission)}</p></div></div><div class="front-perms"><p>売らなくてもいい</p><p>電話は希望したときだけ</p><p>${brk(d.trustFront.unfinished)}</p></div></section>`:''}<div class="wrap">
-${sec('01', 'Check', '当てはまりますか？', `${checks}
+${sec('01', '当てはまるものだけで大丈夫だよ', '当てはまりますか？', `${checks}
   <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">当てはまるものに印を付けてね。次にやること1つだけ整理するよ。相談の義務はないよ。</p></div>
   <div class="exitbox" id="exitbox" aria-live="polite">
     <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
@@ -221,24 +230,25 @@ ${front?`<div class="sendex"><b>LINEで送るのは、これだけで大丈夫�
     </form>
     <p class="note">相談だけでもOKです。しつこい営業はしません。</p>
   </div>`)}
-${sec('02', 'Deadline', esc(d.timelineTitle), timeline)}
-${sec('03', 'Two Ways', '売り方を比べると', compare)}
-${sec('04', 'Reassurance', 'まだ迷っていても大丈夫です', `<div class="reassure"><video controls preload="none" poster="/assets/video/about-top60-poster.jpg" playsinline src="/assets/video/about-top60.mp4" aria-label="代表紹介動画（約60秒）"></video><div class="reassure-points"><p><b>売る・売らないは後でいい</b><span>まずは期限と選択肢を整理します。</span></p><p><b>相談だけでも歓迎</b><span>話を聞いてから決めてください。</span></p><p><b>しつこい営業はしません</b><span>代表が1件ずつ向き合います。</span></p></div></div>`)}
-${sec('05', 'About Us', '相談相手について', `<div class="trust">
+${sec('02', d.timelineTitle + 'を見よう', esc(d.timelineTitle), timeline)}
+${sec('03', '売り方、比べてみよう', '売り方を比べると', compare)}
+${sec('04', '迷っていても大丈夫だよ', 'まだ迷っていても大丈夫です', `<div class="reassure"><video controls preload="none" poster="/assets/video/about-top60-poster.jpg" playsinline src="/assets/video/about-top60.mp4" aria-label="代表紹介動画（約60秒）"></video><div class="reassure-points"><p><b>売る・売らないは後でいい</b><span>まずは期限と選択肢を整理します。</span></p><p><b>相談だけでも歓迎</b><span>話を聞いてから決めてください。</span></p><p><b>しつこい営業はしません</b><span>代表が1件ずつ向き合います。</span></p></div></div>`)}
+${sec('05', '相談相手を紹介するね', '相談相手について', `<div class="trust">
   <div class="trust-ph"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" loading="lazy"></div>
   <div><blockquote>「分からないことは、<br>一緒に考えていきましょう」</blockquote>
   <p class="who"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">兵庫県知事免許（1）第300618号</span><br>知識はAI、成約数は大手、経験は老舗に敵いません。<br class="br-pc">だからこそ、1件ずつ丁寧に向き合います。</p></div></div>`)}
-${sec('06', 'Questions', 'よくある質問', faq)}
+${sec('06', '気になる質問に答えるね', 'よくある質問', faq)}
 </div>
 <section class="final reveal">
-  <span class="eyebrow">Contact</span>
+  <span class="eyebrow">ご相談</span>
   <h2>少し安心できましたか？</h2>
   <p>よければ、相談だけでもどうぞ。<br class="br-pc">売る・売らないは、話を聞いてからで大丈夫です。</p>
   <img class="eeru" src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
   <a class="btn line" id="final-line" data-cta="line-final" href="${LINE}"><span>LINEで相談する</span><span class="arr" aria-hidden="true">→</span></a>
   <a class="btn mail" href="#check"><span>当てはまるものを確認する</span><span class="arr" aria-hidden="true">↑</span></a>
+  <p class="final-tel">電話でもどうぞ <a href="tel:0727028043">072-702-8043</a><span>受付 月〜土 10:00〜19:00（日曜・祝日休み）</span></p>
 </section>
-<footer><span class="brand">AGEnt-YeLL</span><br><span class="nb">合同会社エージェントエール</span>｜<span class="nb">兵庫県川西市火打1-20-10-1105</span><br><span class="nb">営業時間 月〜土 10:00–19:00</span>（日曜・祝日休み）${front?'<br>電話 <a class="nb" href="tel:0727028043">072-702-8043</a>':''}</footer>
+<footer><span class="brand">AGEnt-YeLL</span><br><span class="nb">合同会社エージェントエール</span>｜<span class="nb">兵庫県川西市火打1-20-10-1105</span><br><span class="nb">営業時間 月〜土 10:00〜19:00</span>（日曜・祝日休み）<br>電話 <a class="nb" href="tel:0727028043">072-702-8043</a></footer>
 <script>
 document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(){
   gtag('event','cta_click',{lp_slug:'${measureSlug}',cta:a.dataset.cta,track:'adlp-${measureSlug}-'+a.dataset.cta});

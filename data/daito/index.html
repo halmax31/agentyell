@@ -514,9 +514,9 @@
   }
 </script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
-<link rel="stylesheet" href="/assets/impact.css?v=20261212e">
-<link rel="stylesheet" href="/assets/megamenu.css?v=20261211b">
-<script src="/assets/megamenu.js?v=20261211b" defer></script>
+<link rel="stylesheet" href="/assets/impact.css?v=20261215b">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
+<script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261214a" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261213a">
 <script src="/assets/diag.js?v=20261213a" defer></script>
@@ -564,6 +564,12 @@
 .data-mini-next{margin:12px 0 0}
 .data-mini-next a{display:inline-block;padding:11px 18px;border:2px solid #1C3B8C;border-radius:99px;color:#1C3B8C;font-weight:700;text-decoration:none}
 .data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
+.data-search{max-width:760px;margin:16px 0 4px}
+.data-search label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.data-search input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #999;border-radius:8px;min-height:44px}
+.data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
+.data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
+.data-district-wrap thead th{position:sticky;top:0;z-index:2}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"大阪府","item":"https://agentyell.jp/data/pref/osaka/"},{"@type":"ListItem","position":4,"name":"大東市","item":"https://agentyell.jp/data/daito/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"大阪府大東市の地区別 坪単価・相場データ（全32地区）","description":"大阪府大東市の全32地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引346件をまとめました（2026年12月14日時点）。大東市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/daito/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -622,7 +628,7 @@
 <div class="cms-wrap">
 <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ <a href="/data/pref/osaka/">大阪府</a> ＞ 大東市</p>
 <h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">大阪府大東市の地区別 坪単価・相場データ（全32地区）</h1>
-<p class="data-summary">大阪府大東市の地区別相場データです。全32地区・取引346件を集計しました（2026年12月14日時点）。中央値が最も高いのは三住町（坪単価 162万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
+<p class="data-summary">大阪府大東市の地区別相場データです。全32地区・取引346件を集計しました（2026年12月14日時点）。中央値が最も高いのは三住町（坪単価 約162万円/坪）です。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
 <p style="font-size:15.5px;line-height:1.95;max-width:760px">大阪府大東市の全32地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。ご自宅の個別の価格の目安は無料AI査定でご確認いただけます。</p>
 <div class="rs-stats" style="margin:24px 0 8px;border-radius:8px;overflow:hidden">
 <div class="rs-stat"><div class="rs-stat-num">32<small>地区</small></div><div class="rs-stat-label">対象地区数</div></div>
@@ -630,40 +636,42 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">77,273〜489,990</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-table-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">大阪府大東市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody>
-<tr><td>三住町<span class="data-ref">参考値</span></td><td class="num">489,990</td><td class="num">1,619,802</td><td class="num">4件</td><td class="num">228,000〜489,990</td></tr>
-<tr><td>幸町<span class="data-ref">参考値</span></td><td class="num">275,288</td><td class="num">910,043</td><td class="num">3件</td><td class="num">208,696〜300,980</td></tr>
-<tr><td>灰塚</td><td class="num">220,339</td><td class="num">728,393</td><td class="num">26件</td><td class="num">114,286〜305,882</td></tr>
-<tr><td>諸福</td><td class="num">216,849</td><td class="num">716,856</td><td class="num">21件</td><td class="num">105,263〜249,654</td></tr>
-<tr><td>大野</td><td class="num">204,545</td><td class="num">676,182</td><td class="num">5件</td><td class="num">160,000〜214,286</td></tr>
-<tr><td>緑が丘</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">8件</td><td class="num">172,973〜250,000</td></tr>
-<tr><td>泉町</td><td class="num">191,667</td><td class="num">633,610</td><td class="num">5件</td><td class="num">111,111〜218,182</td></tr>
-<tr><td>西楠の里町<span class="data-ref">参考値</span></td><td class="num">191,667</td><td class="num">633,610</td><td class="num">4件</td><td class="num">191,304〜191,667</td></tr>
-<tr><td>深野</td><td class="num">178,182</td><td class="num">589,031</td><td class="num">29件</td><td class="num">108,889〜306,759</td></tr>
-<tr><td>深野北<span class="data-ref">参考値</span></td><td class="num">176,000</td><td class="num">581,818</td><td class="num">4件</td><td class="num">76,471〜185,185</td></tr>
-<tr><td>大東町<span class="data-ref">参考値</span></td><td class="num">175,676</td><td class="num">580,747</td><td class="num">3件</td><td class="num">144,118〜207,692</td></tr>
-<tr><td>赤井</td><td class="num">171,429</td><td class="num">566,707</td><td class="num">8件</td><td class="num">111,250〜183,333</td></tr>
-<tr><td>栄和町<span class="data-ref">参考値</span></td><td class="num">169,231</td><td class="num">559,441</td><td class="num">3件</td><td class="num">71,429〜245,455</td></tr>
-<tr><td>新田旭町<span class="data-ref">参考値</span></td><td class="num">168,182</td><td class="num">555,974</td><td class="num">3件</td><td class="num">139,344〜214,349</td></tr>
-<tr><td>錦町<span class="data-ref">参考値</span></td><td class="num">153,846</td><td class="num">508,582</td><td class="num">4件</td><td class="num">83,333〜402,656</td></tr>
-<tr><td>御供田</td><td class="num">150,000</td><td class="num">495,868</td><td class="num">12件</td><td class="num">81,818〜230,000</td></tr>
-<tr><td>南郷町<span class="data-ref">参考値</span></td><td class="num">149,254</td><td class="num">493,402</td><td class="num">3件</td><td class="num">34,545〜150,000</td></tr>
-<tr><td>氷野</td><td class="num">144,444</td><td class="num">477,501</td><td class="num">13件</td><td class="num">131,579〜249,771</td></tr>
-<tr><td>御領</td><td class="num">135,714</td><td class="num">448,641</td><td class="num">10件</td><td class="num">118,182〜164,444</td></tr>
-<tr><td>平野屋<span class="data-ref">参考値</span></td><td class="num">134,615</td><td class="num">445,008</td><td class="num">4件</td><td class="num">127,273〜172,727</td></tr>
-<tr><td>野崎</td><td class="num">134,000</td><td class="num">442,975</td><td class="num">21件</td><td class="num">84,375〜214,800</td></tr>
-<tr><td>南津の辺町</td><td class="num">127,273</td><td class="num">420,737</td><td class="num">15件</td><td class="num">75,000〜247,619</td></tr>
-<tr><td>寺川</td><td class="num">127,273</td><td class="num">420,737</td><td class="num">17件</td><td class="num">66,154〜158,065</td></tr>
-<tr><td>北楠の里町<span class="data-ref">参考値</span></td><td class="num">125,000</td><td class="num">413,223</td><td class="num">4件</td><td class="num">83,333〜216,667</td></tr>
-<tr><td>三箇</td><td class="num">115,789</td><td class="num">382,774</td><td class="num">11件</td><td class="num">98,780〜183,333</td></tr>
-<tr><td>中垣内</td><td class="num">102,857</td><td class="num">340,023</td><td class="num">16件</td><td class="num">63,077〜162,000</td></tr>
-<tr><td>南新田<span class="data-ref">参考値</span></td><td class="num">102,564</td><td class="num">339,055</td><td class="num">3件</td><td class="num">84,848〜244,444</td></tr>
-<tr><td>明美の里町</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">9件</td><td class="num">66,667〜162,500</td></tr>
-<tr><td>中楠の里町</td><td class="num">85,714</td><td class="num">283,352</td><td class="num">7件</td><td class="num">34,286〜160,000</td></tr>
-<tr><td>南楠の里町</td><td class="num">83,333</td><td class="num">275,481</td><td class="num">5件</td><td class="num">71,429〜217,391</td></tr>
-<tr><td>津の辺町</td><td class="num">80,343</td><td class="num">265,597</td><td class="num">7件</td><td class="num">71,429〜138,235</td></tr>
-<tr><td>北条</td><td class="num">77,273</td><td class="num">255,448</td><td class="num">59件</td><td class="num">46,667〜113,256</td></tr>
+<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：三住町）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全32地区</p></div>
+<div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">大阪府大東市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
+<tr data-name="三住町"><td>三住町<span class="data-ref">参考値</span></td><td class="num">489,990</td><td class="num">1,619,802</td><td class="num">4件</td><td class="num">228,000〜489,990</td></tr>
+<tr data-name="幸町"><td>幸町<span class="data-ref">参考値</span></td><td class="num">275,288</td><td class="num">910,043</td><td class="num">3件</td><td class="num">208,696〜300,980</td></tr>
+<tr data-name="灰塚"><td>灰塚</td><td class="num">220,339</td><td class="num">728,393</td><td class="num">26件</td><td class="num">114,286〜305,882</td></tr>
+<tr data-name="諸福"><td>諸福</td><td class="num">216,849</td><td class="num">716,856</td><td class="num">21件</td><td class="num">105,263〜249,654</td></tr>
+<tr data-name="大野"><td>大野</td><td class="num">204,545</td><td class="num">676,182</td><td class="num">5件</td><td class="num">160,000〜214,286</td></tr>
+<tr data-name="緑が丘"><td>緑が丘</td><td class="num">200,000</td><td class="num">661,157</td><td class="num">8件</td><td class="num">172,973〜250,000</td></tr>
+<tr data-name="泉町"><td>泉町</td><td class="num">191,667</td><td class="num">633,610</td><td class="num">5件</td><td class="num">111,111〜218,182</td></tr>
+<tr data-name="西楠の里町"><td>西楠の里町<span class="data-ref">参考値</span></td><td class="num">191,667</td><td class="num">633,610</td><td class="num">4件</td><td class="num">191,304〜191,667</td></tr>
+<tr data-name="深野"><td>深野</td><td class="num">178,182</td><td class="num">589,031</td><td class="num">29件</td><td class="num">108,889〜306,759</td></tr>
+<tr data-name="深野北"><td>深野北<span class="data-ref">参考値</span></td><td class="num">176,000</td><td class="num">581,818</td><td class="num">4件</td><td class="num">76,471〜185,185</td></tr>
+<tr data-name="大東町"><td>大東町<span class="data-ref">参考値</span></td><td class="num">175,676</td><td class="num">580,747</td><td class="num">3件</td><td class="num">144,118〜207,692</td></tr>
+<tr data-name="赤井"><td>赤井</td><td class="num">171,429</td><td class="num">566,707</td><td class="num">8件</td><td class="num">111,250〜183,333</td></tr>
+<tr data-name="栄和町"><td>栄和町<span class="data-ref">参考値</span></td><td class="num">169,231</td><td class="num">559,441</td><td class="num">3件</td><td class="num">71,429〜245,455</td></tr>
+<tr data-name="新田旭町"><td>新田旭町<span class="data-ref">参考値</span></td><td class="num">168,182</td><td class="num">555,974</td><td class="num">3件</td><td class="num">139,344〜214,349</td></tr>
+<tr data-name="錦町"><td>錦町<span class="data-ref">参考値</span></td><td class="num">153,846</td><td class="num">508,582</td><td class="num">4件</td><td class="num">83,333〜402,656</td></tr>
+<tr data-name="御供田"><td>御供田</td><td class="num">150,000</td><td class="num">495,868</td><td class="num">12件</td><td class="num">81,818〜230,000</td></tr>
+<tr data-name="南郷町"><td>南郷町<span class="data-ref">参考値</span></td><td class="num">149,254</td><td class="num">493,402</td><td class="num">3件</td><td class="num">34,545〜150,000</td></tr>
+<tr data-name="氷野"><td>氷野</td><td class="num">144,444</td><td class="num">477,501</td><td class="num">13件</td><td class="num">131,579〜249,771</td></tr>
+<tr data-name="御領"><td>御領</td><td class="num">135,714</td><td class="num">448,641</td><td class="num">10件</td><td class="num">118,182〜164,444</td></tr>
+<tr data-name="平野屋"><td>平野屋<span class="data-ref">参考値</span></td><td class="num">134,615</td><td class="num">445,008</td><td class="num">4件</td><td class="num">127,273〜172,727</td></tr>
+<tr data-name="野崎"><td>野崎</td><td class="num">134,000</td><td class="num">442,975</td><td class="num">21件</td><td class="num">84,375〜214,800</td></tr>
+<tr data-name="南津の辺町"><td>南津の辺町</td><td class="num">127,273</td><td class="num">420,737</td><td class="num">15件</td><td class="num">75,000〜247,619</td></tr>
+<tr data-name="寺川"><td>寺川</td><td class="num">127,273</td><td class="num">420,737</td><td class="num">17件</td><td class="num">66,154〜158,065</td></tr>
+<tr data-name="北楠の里町"><td>北楠の里町<span class="data-ref">参考値</span></td><td class="num">125,000</td><td class="num">413,223</td><td class="num">4件</td><td class="num">83,333〜216,667</td></tr>
+<tr data-name="三箇"><td>三箇</td><td class="num">115,789</td><td class="num">382,774</td><td class="num">11件</td><td class="num">98,780〜183,333</td></tr>
+<tr data-name="中垣内"><td>中垣内</td><td class="num">102,857</td><td class="num">340,023</td><td class="num">16件</td><td class="num">63,077〜162,000</td></tr>
+<tr data-name="南新田"><td>南新田<span class="data-ref">参考値</span></td><td class="num">102,564</td><td class="num">339,055</td><td class="num">3件</td><td class="num">84,848〜244,444</td></tr>
+<tr data-name="明美の里町"><td>明美の里町</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">9件</td><td class="num">66,667〜162,500</td></tr>
+<tr data-name="中楠の里町"><td>中楠の里町</td><td class="num">85,714</td><td class="num">283,352</td><td class="num">7件</td><td class="num">34,286〜160,000</td></tr>
+<tr data-name="南楠の里町"><td>南楠の里町</td><td class="num">83,333</td><td class="num">275,481</td><td class="num">5件</td><td class="num">71,429〜217,391</td></tr>
+<tr data-name="津の辺町"><td>津の辺町</td><td class="num">80,343</td><td class="num">265,597</td><td class="num">7件</td><td class="num">71,429〜138,235</td></tr>
+<tr data-name="北条"><td>北条</td><td class="num">77,273</td><td class="num">255,448</td><td class="num">59件</td><td class="num">46,667〜113,256</td></tr>
 </tbody></table></div>
+<script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/tondabayashi/">富田林市<small>39地区</small></a><a class="cms-chip" href="/data/neyagawa/">寝屋川市<small>103地区</small></a><a class="cms-chip" href="/data/kawachinagano/">河内長野市<small>47地区</small></a><a class="cms-chip" href="/data/matsubara/">松原市<small>28地区</small></a><a class="cms-chip" href="/data/izumi/">和泉市<small>43地区</small></a><a class="cms-chip" href="/data/minoh/">箕面市<small>31地区</small></a><a class="cms-chip" href="/data/kashiwara/">柏原市<small>22地区</small></a><a class="cms-chip" href="/data/habikino/">羽曳野市<small>28地区</small></a><a class="cms-chip" href="/data/pref/osaka/">大阪府の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>

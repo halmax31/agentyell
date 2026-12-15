@@ -150,7 +150,7 @@ function page({ title, desc, path: p, image, ld, main, noindex, type }) {
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${esc(img)}">`,
-    '<link rel="stylesheet" href="/assets/cms.css?v=20261212">',
+    '<link rel="stylesheet" href="/assets/cms.css?v=20261215b">',
     (ld || []).map(jld).join('\n'),
   ].filter(Boolean).join('\n');
   return `${TPL.head}\n${meta}\n</head>\n${TPL.bodyTag}\n${TPL.header}\n<main>\n${main}\n</main>\n${TPL.footer}\n${MCTA_HTML}\n${TPL.script}\n</body>\n</html>\n`;
@@ -661,6 +661,32 @@ function postAreaNavHtml(p, areas) {
 </nav>`;
 }
 
+// 各節エールくん吹き出し: 既存見出しの言い換え1行（文字を増やさない。長い見出しは切れ目で短縮）
+function eeruGuideText(heading) {
+  let t = String(heading || '').replace(/<[^>]+>/g, '').trim()
+    .replace(/^#+\s*/, '').replace(/^\d+[.．、]\s*/, '')
+    .replace(/^(結論|まとめ)[:：]\s*/, '').replace(/（FAQ）/g, '').replace(/\(FAQ\)/g, '')
+    .replace(/[「」『』]/g, '');
+  if (t === 'まとめ') return '最後に、まとめよう。';
+  if (t.includes('よくある質問')) return '気になる質問に答えるね。';
+  if (t.length > 24) {
+    const cut = t.slice(0, 24);
+    const br = Math.max(cut.lastIndexOf('、'), cut.lastIndexOf('：'), cut.lastIndexOf('（'));
+    t = (br >= 12 ? cut.slice(0, br) : cut) + '…';
+  }
+  return /[？?]$/.test(t) ? `「${t}」一緒に確認しよう。` : `「${t}」を見よう。`;
+}
+const eeruGuideHtml = (heading) =>
+  `<div class="cms-guide cms-guide-sec"><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40" loading="lazy"><p>${esc(eeruGuideText(heading))}</p></div>`;
+// 結論（第1節）直後の相談カード1つ: 本文中盤に次の一手を置く
+function consultCardHtml() {
+  return `<aside class="cms-consult-card" aria-label="相談のご案内">
+  <div class="cms-guide cms-guide-sec"><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40" loading="lazy"><p>うちの場合はどうなる？と思ったら、相談だけでもどうぞ。</p></div>
+  <div class="cms-consult-btns"><a class="cms-consult-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="blog-consult-line">LINEで相談</a><a class="cms-consult-tel" href="tel:0727028043" data-track="blog-consult-tel">072-702-8043</a></div>
+  <p class="cms-consult-note">電話の受付 月〜土 10:00〜19:00（日曜・祝日休み）／売る・売らないは話を聞いてからで大丈夫です</p>
+</aside>`;
+}
+
 function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   const url = `/blog/${encodeURIComponent(postSlug(p))}/`;
   const catLink = catOf(p) ? (() => { const c = cats.find((x) => x.name === catOf(p)); return c && c.count > 0 ? `<a href="/blog/c/${esc(c.slug)}/">${esc(catOf(p))}</a>` : esc(catOf(p)); })() : '';
@@ -682,6 +708,14 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
       src.replace(/^https?:\/\/[^/]+/, '') === imgPath ? '' : m);
   }
   const tocHtml = tocHeads.length >= 2 ? `<nav class="cms-toc" aria-label="目次"><p class="cms-toc-title">目次</p><ol>${tocHeads.map((h) => `<li><a href="#${h[0]}">${esc(h[1])}</a></li>`).join('')}</ol></nav>` : '';
+  // 結論（第1節）直後に相談カード1つ＋本文各節の見出し直下にエールくん吹き出し1行
+  let bodyWithGuide = bodyDeduped;
+  const sec2At = bodyWithGuide.search(/<h2 id="sec-2">/);
+  bodyWithGuide = sec2At >= 0
+    ? bodyWithGuide.slice(0, sec2At) + consultCardHtml() + '\n  ' + bodyWithGuide.slice(sec2At)
+    : bodyWithGuide + '\n  ' + consultCardHtml();
+  bodyWithGuide = bodyWithGuide.replace(/<h2 id="sec-\d+">([\s\S]*?)<\/h2>/gi,
+    (m, inner) => m + '\n  ' + eeruGuideHtml(inner));
   const main = `<article class="cms-article">
   <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/blog/">コラム</a>${catLink ? ` ＞ ${catLink}` : ''} ＞ ${esc(p.title)}</p>
   <div class="cms-post-meta"><span class="cms-cat">${esc([catOf(p), p.catM, p.catS].filter(Boolean).join(' / '))}</span>
@@ -692,7 +726,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   <!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>${String(postSlug(p)).startsWith('kanri-') ? 'ぼく、エールくん。売らずに持つなら、管理の続け方が大事だよね。費用と頼める範囲を順に見よう。' : 'ぼく、エールくん。この制度、“うちは当てはまる？”が一番気になるよね。条件と期限、専門家に聞く境目を順に見よう。'}</p></div><!--/EERU-INTENT-->
   ${p.image ? `<img class="cms-eyecatch" src="${esc(p.image)}" alt="${esc(p.title)}" fetchpriority="high" referrerpolicy="no-referrer">` : ''}
   ${tocHtml}
-  ${bodyDeduped}
+  ${bodyWithGuide}
   ${(p.tags || []).length ? `<div class="cms-tags">${p.tags.map((t) => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
   ${postLpLink(p)}
   ${postTaxLink(p)}
