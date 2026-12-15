@@ -552,6 +552,17 @@
 .cms-faq details p{margin:0;padding:12px 16px;font-size:15px;line-height:1.85}
 .data-compare th:first-child,.data-compare td:first-child{position:sticky;left:0;background:#fff}
 .data-compare th:first-child{background:#F8F5F0}
+.data-mini{max-width:760px;margin:20px 0;padding:16px;border:2px solid #1C3B8C;border-radius:12px;background:#fff;box-sizing:border-box}
+.data-mini-title{font-weight:700;font-size:17px;margin:0 0 4px}
+.data-mini-eeru{font-size:14px;color:#1C3B8C;margin:0 0 12px}
+.data-mini-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.data-mini-row label{font-weight:700;font-size:15px}
+.data-mini-row input{width:110px;max-width:40vw;padding:10px;font-size:17px;border:1.5px solid #999;border-radius:8px;box-sizing:border-box}
+.data-mini-row button{padding:11px 18px;font-size:16px;font-weight:700;color:#fff;background:#E84080;border:0;border-radius:99px;cursor:pointer;min-height:44px}
+.data-mini-result{font-size:17px;line-height:1.7;margin:12px 0 0;min-height:1.7em}
+.data-mini-note{font-size:13px;color:#555;line-height:1.8;margin:8px 0 0}
+.data-mini-next{margin:12px 0 0}
+.data-mini-next a{display:inline-block;padding:11px 18px;border:2px solid #1C3B8C;border-radius:99px;color:#1C3B8C;font-weight:700;text-decoration:none}
 .data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"滋賀県","item":"https://agentyell.jp/data/pref/shiga/"},{"@type":"ListItem","position":4,"name":"高島市","item":"https://agentyell.jp/data/takashima/"}]}</script>
@@ -668,8 +679,8 @@
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/ritto/">栗東市<small>26地区</small></a><a class="cms-chip" href="/data/koka/">甲賀市<small>41地区</small></a><a class="cms-chip" href="/data/yasu/">野洲市<small>23地区</small></a><a class="cms-chip" href="/data/konan/">湖南市<small>28地区</small></a><a class="cms-chip" href="/data/higashiomi/">東近江市<small>52地区</small></a><a class="cms-chip" href="/data/maibara/">米原市<small>10地区</small></a><a class="cms-chip" href="/data/hino/">日野町<small>9地区</small></a><a class="cms-chip" href="/data/ryuo/">竜王町<small>4地区</small></a><a class="cms-chip" href="/data/pref/shiga/">滋賀県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>
 <h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener">国土交通省「不動産情報ライブラリ」</a>）をもとに、当社が集計・作成したものです</dd><dt>集計時点</dt><dd>2026年12月14日時点の公表データをもとに集計（公表済みの最新は2026年第2四半期までの取引。国土交通省の公表は四半期ごとです）</dd><dt>中央値</dt><dd>地区内の取引価格（㎡単価）を安い順に並べたときの真ん中の値です</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>
-<p style="font-size:15px;line-height:1.95;max-width:760px">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="/form/">無料AI査定</a>や現地確認のうえでご案内しています。</p>
-<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">滋賀県高島市の物件について相談したい方へ</p><p style="font-size:14.5px;line-height:1.8;margin:0 0 8px">このページは、国土交通省の公表データを集計した相場データの公開ページです。当社の拠点は兵庫県川西市で、対応は兵庫・大阪・京都を中心としています。滋賀県の物件については、所在地と状況を伺ったうえで、対応できるかどうかをご案内します。価格の目安は無料AI査定でもご確認いただけます（無料・登録不要）。</p><a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="data-city-line">LINEで対応できるか相談する</a><a href="/form/" class="alt">無料AI査定をする</a></div>
+<p style="font-size:15px;line-height:1.95;max-width:760px">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="/form/?city=%E9%AB%98%E5%B3%B6%E5%B8%82">無料AI査定</a>や現地確認のうえでご案内しています。</p>
+<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">滋賀県高島市の物件について相談したい方へ</p><p style="font-size:14.5px;line-height:1.8;margin:0 0 8px">このページは、国土交通省の公表データを集計した相場データの公開ページです。当社の拠点は兵庫県川西市で、対応は兵庫・大阪・京都を中心としています。滋賀県の物件については、所在地と状況を伺ったうえで、対応できるかどうかをご案内します。価格の目安は無料AI査定でもご確認いただけます（無料・登録不要）。</p><a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="data-city-line">LINEで対応できるか相談する</a><a href="/form/?city=%E9%AB%98%E5%B3%B6%E5%B8%82" class="alt">無料AI査定をする</a></div>
 <div style="max-width:760px;margin:18px 0 0"><p style="font-weight:700;font-size:16px;margin:0 0 8px">相場を見たあと、次に気になることは？</p><div class="cms-chips"><a class="cms-chip" href="/lp/sozoku/" data-track="data-worry-city-sozoku">相続した実家をどうするか迷っている</a><a class="cms-chip" href="/akiya/" data-track="data-worry-city-akiya">空き家を置いたままになっている</a><a class="cms-chip" href="/lp/urenai/" data-track="data-worry-city-urenai">売れない・他社で断られた家がある</a></div><p style="font-size:13.5px;line-height:1.8;color:#555;margin:6px 0 0">売るかどうか決めていなくても大丈夫です。まずは状況に合うページで、進め方だけ確認してください。</p></div>
 </div>
 </main>
