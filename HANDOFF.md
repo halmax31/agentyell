@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-15: 他社事例#44実装（BERGER）。/akiya/ 5ステップ後・成約実績前に「相談から売却まで、お金と段取り」セクション追加（無料範囲／残置物・解体等は別見積り・事前説明と了承／鍵預かり・写真報告・貴重品連絡・事例掲載は同意制／仲介手数料上限速算式と500万23.1万・1,000万39.6万・2,000万72.6万の計算例＋800万円以下33万円特例注記、断定・保証なし）。akiyaは手書き静的（build-cmsはAKIYARESULTSマーカー内のみ生成）のため生成元同期不要。テストコピー先行・モバイル360-430px静的確認・verify-site 246/246。残: Claude法務チェック（親側）、実機視覚確認。
+
 - 2026-12-15: 潜在不具合HP部門4件修正（BERGER）。①lp/kawanishi FV電話CTAのis-primary除去をbuild-lp生成元へ同期 ②bake-town「次に見る」の素/form/リンク再追加を生成元から削除 ③/results/ description短縮版をbuild-cms生成元へ同期 ⑤cms.css版なし212件（data202・lp8・sell/voice）に?v=20261215b付与＋bake-data/build-lp生成元同期。テストworktreeで再現→修正→再生成（LP日本語8本差分ゼロ・bake-data冪等）→verify-site 246/246。範囲外として残置: buy-japan track.js版戻り、bake-data単体実行時の成約バッジ脱落（実績データなし時）。
 
 - 2026-12-15: 他社事例第3回採用4件実装（BERGER）。#28紹介元ページ/partners/公開、#26ケアマネ向けA4資料、#29 AI検索/MEOチェックリスト、#30年2回便りキット作成。verify-site 246/246。残: Claude法務チェック（research/case-round3-legal-pack-2026-12-15.md）、GBP操作・口コミリンク照合（Taki/父）、1枚資料の配布許可確認、便り初回選定。
