@@ -94,7 +94,6 @@ function nextNavHtml(item, neighbors) {
   links.push('<a href="/results/">成約実績の一覧</a>');
   links.push('<a href="/voice/">お客様の声</a>');
   if (item.count > 0) links.push('<a href="/blog/area/' + esc(item.slug) + '/">' + esc(item.city) + 'のコラム</a>');
-  links.push('<a href="/form/">AI査定（無料）</a>');
   (neighbors || []).forEach((n) => links.push('<a href="/area/' + esc(n.slug) + '/">' + esc(n.city) + '</a>'));
   return '<h3 style="font-size:16.5px;color:var(--navy-d);margin:22px 0 6px">次に見る</h3>'
     + '<nav class="town-next">' + links.join('') + '</nav>';

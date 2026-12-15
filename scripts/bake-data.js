@@ -301,7 +301,7 @@ function frame(tpl, o) {
     `<meta name="twitter:title" content="${esc(o.title)}">`,
     `<meta name="twitter:description" content="${esc(o.desc)}">`,
     `<meta name="twitter:image" content="${SITE}/assets/og.png">`,
-    '<link rel="stylesheet" href="/assets/cms.css">',
+    '<link rel="stylesheet" href="/assets/cms.css?v=20261215b">',
     PAGE_CSS,
     ...(o.ld || []).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`),
   ].join('\n');

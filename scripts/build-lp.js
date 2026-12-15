@@ -222,7 +222,7 @@ function page({ lp, title, desc, crumb, main, variant }) {
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${img}">`,
-    '<link rel="stylesheet" href="/assets/cms.css">',
+    '<link rel="stylesheet" href="/assets/cms.css?v=20261215b">',
     `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261212g' : '20261212g'}">`,
     v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261213a">' : '',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
@@ -1155,7 +1155,7 @@ ${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker(`${esc(cfg.cityName)}で家
 ${statBand([{ n: R.length, unit: '件', label: `${cfg.cityName}での成約実績` }, { n: dists.length, unit: '地区', label: '市内の地区相場' }, { n: cases.length, unit: '件', label: '地域の訳あり取引事例' }])}
 <p class="lp-lead">${R.length ? `${esc(cfg.cityName)}での当社の成約実績は<b>${R.length}件</b>。` : ''}${st ? `市内<b>${dists.length}地区</b>の実取引データから、地区ごとの相場をお見せします。` : ''}</p>
 ${lpFig(`/assets/img/area-${cfg.slug}.webp`, `${cfg.cityName}の街並み`, true)}
-${ctaBlock('fv', '', [ctaLink('phone', 'fv', { primary: true })])}
+${ctaBlock('fv', '', [ctaLink('phone', 'fv')])}
 ${next('当てはまるか、チェックしてみる', 'check')}`)}
 
 ${lpCheckSec({ items: [cfg.cityName + 'に空き家がある', '相続した家をどうするか決まっていない', '他社で断られた／売れていない', 'まず価格だけ知りたい'], ok: '売るかどうかは、価格を知ってから決めてください。', nextText: cfg.cityName + 'はどんな街か', nextId: 'town' })}

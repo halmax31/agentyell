@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-15: 潜在不具合HP部門4件修正（BERGER）。①lp/kawanishi FV電話CTAのis-primary除去をbuild-lp生成元へ同期 ②bake-town「次に見る」の素/form/リンク再追加を生成元から削除 ③/results/ description短縮版をbuild-cms生成元へ同期 ⑤cms.css版なし212件（data202・lp8・sell/voice）に?v=20261215b付与＋bake-data/build-lp生成元同期。テストworktreeで再現→修正→再生成（LP日本語8本差分ゼロ・bake-data冪等）→verify-site 246/246。範囲外として残置: buy-japan track.js版戻り、bake-data単体実行時の成約バッジ脱落（実績データなし時）。
+
 - 2026-12-15: 他社事例第3回採用4件実装（BERGER）。#28紹介元ページ/partners/公開、#26ケアマネ向けA4資料、#29 AI検索/MEOチェックリスト、#30年2回便りキット作成。verify-site 246/246。残: Claude法務チェック（research/case-round3-legal-pack-2026-12-15.md）、GBP操作・口コミリンク照合（Taki/父）、1枚資料の配布許可確認、便り初回選定。
 
 - 2026-12-13: 実装2+3 診断型入口＋空き家前実家相談（BERGER）。HP案内図/空き家ページ・悩みLP4本（生成元build-ad-lp/ad-lp-data）・LINE（LiffLp/LineTalk）に「煽りなし・次にやること1つ」「まだ住んでいる実家相談OK・残置物は分ける段取りから」を最小反映。sozoku/akiya LPに空き家前チェック項目追加しGAS itemAdviceとキー一致接続。テスト（verify-site 236/236・LINE単体651件・gas-copy隔離push確認）→本番GAS@201（両デプロイメント）→サイトde66211 push・本番表示確認済み。法務：処分代行と読める表現は回避（段取り相談まで）、保証・煽り表現なし。
