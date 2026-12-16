@@ -14,24 +14,36 @@
  */
 
 // wakeari: 「訳あり・売りにくい条件」に数えるか（リフォームは事情ではなく対応なので数えない）
+// キーワードの直後に否定が続く言及（「相続ではない」「告知事項なし」等）は、その事情が
+// 無いことの記載なのでタグにしない。単純な部分一致だと件数が水増しされる(2026-12-16 同型精査)。
+const NEG_AFTER = /^(?:ではなく|ではない|じゃない|でない|ではありません|じゃありません|なし|無し|ありません|には当たらない|に当たらない|該当しない|該当なし)/;
+function hasKw(n, kw) {
+  let i = n.indexOf(kw);
+  while (i >= 0) {
+    if (!NEG_AFTER.test(n.slice(i + kw.length, i + kw.length + 10))) return true;
+    i = n.indexOf(kw, i + kw.length);
+  }
+  return false;
+}
 const TAG_RULES = [
-  { id: 'saikenchiku', label: '再建築不可', wakeari: true, test: (r, n) => n.includes('再建築不可') },
-  { id: 'chosei', label: '市街化調整区域', wakeari: true, test: (r, n) => n.includes('調整区域') },
-  { id: 'mudoro', label: '無道路地', wakeari: true, test: (r, n) => n.includes('無道路地') },
-  { id: 'shido', label: '私道負担', wakeari: true, test: (r, n) => n.includes('私道負担') },
-  { id: 'kyosho', label: '狭小地', wakeari: true, test: (r, n) => n.includes('狭小地') },
+  { id: 'saikenchiku', label: '再建築不可', wakeari: true, test: (r, n) => hasKw(n, '再建築不可') },
+  { id: 'chosei', label: '市街化調整区域', wakeari: true, test: (r, n) => hasKw(n, '調整区域') },
+  { id: 'mudoro', label: '無道路地', wakeari: true, test: (r, n) => hasKw(n, '無道路地') },
+  { id: 'shido', label: '私道負担', wakeari: true, test: (r, n) => hasKw(n, '私道負担') },
+  { id: 'kyosho', label: '狭小地', wakeari: true, test: (r, n) => hasKw(n, '狭小地') },
   { id: 'chikko', label: '築古', wakeari: true, test: (r) => Number(r.builtYear) > 0 && Number(r.builtYear) <= 1985 },
-  { id: 'lifeline', label: 'ライフラインなし', wakeari: true, test: (r, n) => n.includes('ライフラインなし') },
-  { id: 'kuikigai', label: '都市計画区域外', wakeari: true, test: (r, n) => n.includes('都市計画区域外') },
-  { id: 'henkei', label: '変形地', wakeari: true, test: (r, n) => n.includes('変形') },
-  { id: 'kokuchi', label: '告知事項あり', wakeari: true, test: (r, n) => n.includes('告知事項') },
-  { id: 'genkyo', label: '現況渡し', wakeari: true, test: (r, n) => /現況|現状有姿/.test(n) },
-  { id: 'sozoku', label: '相続', wakeari: true, test: (r, n) => n.includes('相続') },
-  { id: 'akiya', label: '空き家', wakeari: true, test: (r, n) => n.includes('空き家') },
-  { id: 'shakuchi', label: '借地', wakeari: true, test: (r, n) => n.includes('借地') },
-  { id: 'jiko', label: '事故物件', wakeari: true, test: (r, n) => n.includes('事故物件') },
-  { id: 'enpo', label: '遠方在住', wakeari: false, test: (r, n) => n.includes('遠方') },
-  { id: 'reform', label: 'リフォームあり', wakeari: false, test: (r, n) => /リフォーム(あり|済)/.test(n) },
+  { id: 'lifeline', label: 'ライフラインなし', wakeari: true, test: (r, n) => hasKw(n, 'ライフラインなし') },
+  { id: 'kuikigai', label: '都市計画区域外', wakeari: true, test: (r, n) => hasKw(n, '都市計画区域外') },
+  { id: 'henkei', label: '変形地', wakeari: true, test: (r, n) => hasKw(n, '変形') },
+  { id: 'kokuchi', label: '告知事項あり', wakeari: true, test: (r, n) => hasKw(n, '告知事項') },
+  // 「現況確認済み」のような現況の言及だけでは現況渡しとは言えないため、渡し方を示す語に限る
+  { id: 'genkyo', label: '現況渡し', wakeari: true, test: (r, n) => hasKw(n, '現況渡し') || hasKw(n, '現況のまま') || hasKw(n, '現状有姿') || hasKw(n, '現況有姿') },
+  { id: 'sozoku', label: '相続', wakeari: true, test: (r, n) => hasKw(n, '相続') },
+  { id: 'akiya', label: '空き家', wakeari: true, test: (r, n) => hasKw(n, '空き家') },
+  { id: 'shakuchi', label: '借地', wakeari: true, test: (r, n) => hasKw(n, '借地') },
+  { id: 'jiko', label: '事故物件', wakeari: true, test: (r, n) => hasKw(n, '事故物件') },
+  { id: 'enpo', label: '遠方在住', wakeari: false, test: (r, n) => hasKw(n, '遠方') },
+  { id: 'reform', label: 'リフォームあり', wakeari: false, test: (r, n) => hasKw(n, 'リフォームあり') || hasKw(n, 'リフォーム済') },
 ];
 
 const noteOf = (r) => String((r && (r.note != null ? r.note : r.desc)) || '');
@@ -56,7 +68,7 @@ const tagLabels = (r) => tagsOf(r).map((t) => t.label);
 // 「訳あり・売りにくい条件の実績 ○件」の集計は従来定義のまま（note 内キーワード7種のみ）。
 // TAG_RULES の広いタグ（調整区域・無道路地・築古…）は集計に入れない（表示数字を変えないため）。
 const LEGACY_WAKEARI = ['再建築不可', '相続', '空き家', '私道負担', '狭小地', '借地', '事故物件'];
-const isWakeari = (r) => LEGACY_WAKEARI.some((k) => noteOf(r).includes(k));
+const isWakeari = (r) => LEGACY_WAKEARI.some((k) => hasKw(noteOf(r), k));
 
 // 件数集計: [{id,label,wakeari,count,items}]（0件のタグは返さない）
 function countTags(list) {

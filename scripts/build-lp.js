@@ -1296,7 +1296,13 @@ function ixFormBtn(L, position) {
 function pageIntl(lang, L, main) {
   const p = INTL_PATH_OF[lang];
   const url = SITE + p;
-  const head = TPL.head.replace('<html lang="ja">', `<html lang="${L.htmlLang}">`);
+  // 枠の head には track.js が既に入っている。末尾で足すと計測が二重になるため足さない。
+  // 海外LPでは診断(diag.js)を出さない仕様で、メガメニューも使わないので読み込まない。
+  const head = TPL.head.replace('<html lang="ja">', `<html lang="${L.htmlLang}">`)
+    .replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '')
+    .replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')
+    .replace(/<link[^>]*diag\.css[^>]*>\n?/g, '')
+    .replace(/<script[^>]*diag\.js[^>]*><\/script>\n?/g, '');
   const hreflang = [['en', INTL_PATH_OF.en], ['zh-Hans', INTL_PATH_OF.zh], ['ko', INTL_PATH_OF.ko], ['x-default', INTL_PATH_OF.en]]
     .map(([hl, hp]) => `<link rel="alternate" hreflang="${hl}" href="${SITE}${hp}">`).join('\n');
   const meta = [
@@ -1339,7 +1345,7 @@ function pageIntl(lang, L, main) {
 <a class="ix-bar-mail" href="${ixMailHref(L)}" data-lp-cta="bar" data-kind="mail">${L.barMail}</a>
 <a class="ix-bar-form" href="/form/" data-lp-cta="bar" data-kind="assess">${L.barForm}</a>
 </nav>`;
-  return `${head}\n${meta}\n</head>\n<body data-lp="buy-japan-${lang}">\n${header}\n<main class="ix">\n${main}\n</main>\n${footer}\n${bar}\n<script src="/assets/track.js?v=20261212b" defer></script>\n<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
+  return `${head}\n${meta}\n</head>\n<body data-lp="buy-japan-${lang}">\n${header}\n<main class="ix">\n${main}\n</main>\n${footer}\n${bar}\n<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
 }
 
 // ---------- 外国人LPのセクション部品 ----------

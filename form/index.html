@@ -1077,9 +1077,13 @@ function doAssess(){
   funnelSubmitted=true;
   funnelEvent('form_submit',{email_mode:emailMode?'on':'off',completed_fields:funnelCompleteCount()});
   
-  var cityParts=city.match(/^(.*?[市区町村])(.*)/)||[city,city,''];
-  var mainCity=cityParts[1]||city;
-  var districtKey=(cityParts[2]||'').trim()||(addr.replace(/[0-9\-－\s]/g,'').substring(0,4))||'';
+  // 市区町村と地区の分割。先頭の「市」等に反応しないよう、都道府県を除いたうえで
+  // 2文字以上の市名+市区町村で切る(市川市・町田市などの誤分割防止)。
+  // 地区名は切り詰めない(旧仕様の4文字切り詰めで東畦野山手→東畦野山となり別地区扱いになっていた)。
+  var cityNoPref=city.replace(/^(北海道|東京都|京都府|大阪府|.{2,3}県)/,'');
+  var cityParts=cityNoPref.match(/^(.{2,}?[市区町村])(.*)/)||[cityNoPref,cityNoPref,''];
+  var mainCity=city.slice(0,city.length-cityNoPref.length)+(cityParts[1]||cityNoPref);
+  var districtKey=(cityParts[2]||'').trim()||(addr.replace(/[0-9\-－\s]/g,''))||'';
   var cityDistrict=mainCity+'_'+districtKey;
 
   // 結果表示の分岐用（査定ログ自体はGASがスプレッドシートに記録する）

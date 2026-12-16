@@ -770,6 +770,23 @@ function buildDistrictSitemap(data) {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ' + urls.join('\n  ') + '\n</urlset>\n';
 }
 
+// 実績データなしで再生成したとき、既存ページの「成約実績あり」バッジを消さない。
+// 地区ページは実績なし時に生成自体を止めているが、市ページは常時生成のため
+// バッジだけが脱落していた(2026-12-15残置→2026-12-16 同型精査で修正)。
+function preserveSoldBadges(before, after) {
+  if (!before || !after || !before.includes('data-sold')) return after;
+  const soldNames = new Set();
+  const re = /<tr[^>]*data-name="([^"]+)"[^>]*>(?:(?!<\/tr>)[\s\S])*?data-sold/g;
+  let m;
+  while ((m = re.exec(before))) soldNames.add(m[1]);
+  if (!soldNames.size) return after;
+  // バッジは「参考値」スパンの後ろに付く元の並びを保つため、セル末尾へ入れる
+  return after.replace(/<tr[^>]*data-name="([^"]+)"[^>]*><td>[\s\S]*?<\/td>/g,
+    (whole, name) => soldNames.has(name) && !whole.includes('data-sold')
+      ? whole.replace(/<\/td>$/, '<span class="data-sold">成約実績あり</span></td>')
+      : whole);
+}
+
 function bakeAll(root, results, reviewsByCase) {
   const log = [];
   try {
@@ -793,7 +810,8 @@ function bakeAll(root, results, reviewsByCase) {
       const cf = path.join(root, 'data', slug, 'index.html');
       fs.mkdirSync(path.dirname(cf), { recursive: true });
       const cb = fs.existsSync(cf) ? fs.readFileSync(cf, 'utf8') : null;
-      if (cb !== builtCity.page) { fs.writeFileSync(cf, builtCity.page); cityMade++; }
+      const cityPage = Array.isArray(results) ? builtCity.page : preserveSoldBadges(cb, builtCity.page);
+      if (cb !== cityPage) { fs.writeFileSync(cf, cityPage); cityMade++; }
     }
     log.push('市区町村ページ ' + Object.keys(data.cities || {}).length + '件(更新 ' + cityMade + '件)');
     // 府県ページ
@@ -840,4 +858,4 @@ if (require.main === module) {
   console.log('[bake-data] ' + (log.join(' / ') || '変更なし'));
 }
 
-module.exports = { bakeAll, buildPage, buildMain, buildCityPage, buildPrefPage, buildDistrictPage, DISTRICT_PAGES, matchResults, isIndexableCity, tierOf };
+module.exports = { bakeAll, buildPage, buildMain, buildCityPage, buildPrefPage, buildDistrictPage, DISTRICT_PAGES, matchResults, isIndexableCity, tierOf, preserveSoldBadges };
