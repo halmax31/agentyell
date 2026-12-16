@@ -515,6 +515,7 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
     out.push('<p class="data-city-lead">この地区では、AGEnt-YeLLが実際に売却をお手伝いした成約実績があります。取引価格のデータとあわせて、売却の参考にしてください。</p>');
     out.push('<div class="cms-grid">' + mine.map((r) => resultCard(r, reviewsByCase)).join('\n') + '</div>');
     if (mine.some((r) => String(r.type || '').includes('マンション'))) out.push('<p class="data-note">※上の相場データは土地の取引です。マンションの成約事例とは比較できません。</p>');
+    if (mine.some((r) => String(r.type || '').includes('戸建'))) out.push('<p class="data-note">※上記の取引価格データは土地の取引です。戸建の成約事例とは比較できません。</p>');
     out.push('<p class="data-note">掲載は売主様・買主様の同意をいただいたもののみ。所在地は町名までとし、番地は掲載していません。全ての実績は<a href="/results/">成約実績の一覧</a>でご覧いただけます。</p>');
   }
 
