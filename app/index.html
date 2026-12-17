@@ -20,6 +20,7 @@ h1{font-size:26px;margin:16px 0 4px}
 .sub{font-size:15px;opacity:.85;margin:0 0 28px;line-height:1.7}
 a.open,button.install{display:block;width:100%;border:0;border-radius:14px;padding:18px;font-size:19px;font-weight:700;text-decoration:none;cursor:pointer}
 a.open{background:#E84080;color:#fff}
+a.media{display:block;width:100%;border-radius:14px;padding:18px;font-size:19px;font-weight:700;text-decoration:none;background:#fff;color:#1C3B8C;margin-top:14px}
 button.install{background:#fff;color:#1C3B8C;margin-top:14px;display:none}
 .card{background:rgba(255,255,255,.12);border-radius:14px;padding:16px 18px;margin-top:22px;text-align:left;font-size:15px;line-height:1.9;display:none}
 .card b{font-size:16px}
@@ -32,6 +33,7 @@ button.install{background:#fff;color:#1C3B8C;margin-top:14px;display:none}
   <h1>エール管理</h1>
   <p class="sub" id="sub">HP管理（今日やること・顧客・口コミ）の入口です。</p>
   <a class="open" id="open" href="https://script.google.com/a/macros/agentyell.jp/s/AKfycbyVMM856U28Fn0WuegzYLV_lLXua9oOp50ASjGgWHS4Hw9SoUaQ8DrI3JN1QwIyCYTP/exec?page=cms">HP管理を開く</a>
+  <a class="media" href="/app/media/">媒体ダッシュボード</a>
   <button class="install" id="install">ホーム画面にアプリとして追加</button>
   <div class="card" id="ios">
     <b>iPhoneでの追加方法</b><br>
@@ -54,9 +56,8 @@ button.install{background:#fff;color:#1C3B8C;margin-top:14px;display:none}
     navigator.serviceWorker.register('/app/sw.js', { scope: '/app/' }).catch(function () {});
   }
   if (standalone) {
-    // アプリとして起動されたら、そのままHP管理へ（ボタンも残す＝自動遷移が止まっても押せる）
-    document.getElementById('sub').textContent = 'HP管理を開いています…';
-    setTimeout(function () { location.replace(CMS); }, 350);
+    // アプリ起動時はメニューを表示（HP管理／媒体ダッシュボードを選べる）
+    document.getElementById('sub').textContent = 'どちらを開きますか？';
     return;
   }
   var deferred = null;

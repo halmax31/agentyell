@@ -1,6 +1,6 @@
 // エール管理 PWA シェル用 Service Worker
 // キャッシュするのはこの入口ページ（シェル）だけ。HP管理（GAS）側の画面・データは一切キャッシュしない。
-var CACHE = 'eeru-app-shell-v1';
+var CACHE = 'eeru-app-shell-v2';
 var SHELL = [
   '/app/',
   '/app/manifest.webmanifest',
@@ -30,6 +30,8 @@ self.addEventListener('fetch', function (e) {
   // 同一オリジン・GET・/app/ 配下（とアイコン）だけ扱う。それ以外は素通し。
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (url.pathname.indexOf('/app/') !== 0 && url.pathname.indexOf('/assets/img/icon-') !== 0) return;
+  // 管理データ（媒体ダッシュボードのJSON）はキャッシュしない
+  if (url.pathname === '/app/media/data.json') return;
   // ナビゲーションはネットワーク優先（最新シェル）、オフライン時はキャッシュ
   if (e.request.mode === 'navigate') {
     e.respondWith(

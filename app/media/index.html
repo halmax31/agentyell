@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>媒体ダッシュボード | エール管理</title>
+<meta name="theme-color" content="#1C3B8C">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:#F2F5FB;color:#1A2333}
+header{background:#1C3B8C;color:#fff;padding:18px 16px 14px}
+header h1{font-size:24px;margin:0}
+header .updated{font-size:14px;opacity:.85;margin-top:4px}
+header a{color:#fff;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:14px 12px 40px}
+h2{font-size:19px;margin:22px 4px 10px}
+.alert{border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.6;margin-bottom:10px;background:#FFF3E0;border-left:6px solid #E67E22}
+.alert.info{background:#E8F0FE;border-left-color:#1C3B8C}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:430px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card .name{font-size:15px;color:#5A6B8A;font-weight:700}
+.card .headline{font-size:21px;font-weight:800;margin:4px 0 8px;line-height:1.4}
+.card ul{margin:0;padding-left:18px;font-size:15px;line-height:1.8}
+.bar{background:#DCE4F5;border-radius:999px;height:16px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:#E84080;border-radius:999px}
+.big{font-size:20px;font-weight:800}
+.sub{font-size:14px;color:#5A6B8A;line-height:1.7}
+.sched{background:#fff;border-radius:14px;padding:6px 16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.sched .row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E6EBF5;font-size:16px;line-height:1.7}
+.sched .row:last-child{border-bottom:0}
+.sched .date{font-weight:800;min-width:76px;color:#1C3B8C}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08);font-size:14px}
+.tblwrap{overflow-x:auto;border-radius:14px}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #E6EBF5;line-height:1.5}
+th{background:#1C3B8C;color:#fff;font-size:13px}
+td.title{font-weight:700;font-size:15px}
+.chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:700;white-space:nowrap}
+.ok{background:#E0F2E4;color:#1E7B34}.res{background:#E8F0FE;color:#1C3B8C}
+.warn{background:#FDE8E8;color:#B3261E}.none{background:#EEF1F6;color:#8A97AD}
+.todo{background:#FFF3E0;color:#9A5B00}
+.err{background:#FDE8E8;border-radius:12px;padding:16px;font-size:16px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <h1>媒体ダッシュボード</h1>
+  <div class="updated" id="updated">読み込み中…</div>
+  <div style="margin-top:8px"><a href="/app/">← エール管理トップ</a></div>
+</header>
+<main id="main"></main>
+<script>
+function chip(v){
+  var cls='none';
+  if(v.indexOf('公開済')===0)cls='ok';
+  else if(v.indexOf('予約')===0)cls='res';
+  else if(v.indexOf('要確認')===0)cls='warn';
+  else if(v==='未'||v==='未投稿')cls='todo';
+  return '<span class="chip '+cls+'">'+v+'</span>';
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+fetch('/app/media/data.json',{cache:'no-store'}).then(function(r){
+  if(!r.ok)throw new Error(r.status);return r.json();
+}).then(function(d){
+  document.getElementById('updated').textContent='更新：'+d.updated;
+  var h='';
+  h+='<h2>⚠️ 要確認・お知らせ</h2>';
+  d.alerts.forEach(function(a){h+='<div class="alert '+(a.level==='info'?'info':'')+'">'+esc(a.text)+'</div>'});
+  h+='<h2>媒体ごとの今</h2><div class="cards">';
+  d.media.forEach(function(m){
+    h+='<div class="card"><div class="name">'+m.icon+' '+esc(m.name)+'</div><div class="headline">'+esc(m.headline)+'</div><ul>';
+    m.lines.forEach(function(l){h+='<li>'+esc(l)+'</li>'});
+    h+='</ul></div>';
+  });
+  h+='</div>';
+  var w=d.wordingTest,pct=Math.round(w.done/w.total*100);
+  h+='<h2>進み具合</h2><div class="card"><div class="big">'+esc(w.label)+'</div>'
+    +'<div class="bar"><i style="width:'+pct+'%"></i></div>'
+    +'<div class="sub">'+w.done+'／'+w.total+'本　'+esc(w.note)+'</div></div>';
+  var n=d.note,npct=Math.round(n.published/(n.published+n.scheduled)*100);
+  h+='<div class="card" style="margin-top:10px"><div class="big">'+esc(n.label)+'</div>'
+    +'<div class="bar"><i style="width:'+npct+'%"></i></div>'
+    +'<div class="sub">公開'+n.published+'本／予約'+n.scheduled+'本　'+esc(n.note)+'</div></div>';
+  h+='<h2>直近の予定</h2><div class="sched">';
+  d.schedule.forEach(function(s){
+    h+='<div class="row"><div class="date">'+esc(s.date)+'</div><div>'+s.items.map(esc).join('<br>')+'</div></div>';
+  });
+  h+='</div>';
+  h+='<h2>横展開の状態</h2><div class="tblwrap"><table><tr><th>コンテンツ</th><th>IG</th><th>FB</th><th>YT</th><th>TT</th><th>note</th></tr>';
+  d.crossMedia.forEach(function(r){
+    h+='<tr><td class="title">'+esc(r.title)+'</td><td>'+chip(r.ig)+'</td><td>'+chip(r.fb)+'</td><td>'+chip(r.yt)+'</td><td>'+chip(r.tt)+'</td><td>'+chip(r.note)+'</td></tr>';
+  });
+  h+='</table></div>';
+  h+='<h2>数字の判定</h2><div class="card"><div class="big">'+esc(d.pdca.label)+'</div><ul style="margin:8px 0 0;padding-left:18px;font-size:15px;line-height:1.8">';
+  d.pdca.lines.forEach(function(l){h+='<li>'+esc(l)+'</li>'});
+  h+='</ul></div>';
+  document.getElementById('main').innerHTML=h;
+}).catch(function(){
+  document.getElementById('updated').textContent='';
+  document.getElementById('main').innerHTML='<div class="err">データを読み込めませんでした。通信を確認して再読み込みしてください。</div>';
+});
+</script>
+</body>
+</html>
