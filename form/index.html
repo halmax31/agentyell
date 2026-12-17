@@ -1157,8 +1157,13 @@ function feeCap(price){
   return Math.floor(base*1.1);
 }
 function showResult(data){
-  if(!window.__assessTracked){window.__assessTracked=true;if(typeof gtag==='function')gtag('event','assess_complete',{page:location.pathname});if(typeof window.clarity==='function'){window.clarity('event','assess-complete');window.clarity('set','form_completed','yes');}if(typeof fbq==='function')fbq('track','Lead',{content_name:'assess_complete',content_category:location.pathname});}
   var isFallback=!!(data&&data.fallback);
+  var inquiry=!!(lastAssessProps&&lastAssessProps.is_inquiry);
+  // 完了計測（GA4 assess_complete / Clarity / Meta Lead）は「査定額が出た」か
+  // 「連絡先付きで個別査定を受け付けた」ときだけ送る。タイムアウト表示・匿名の
+  // 金額なしエラーでは送らない（Lead誤発火防止。遅れて本応答が届けばその時に送る）。
+  var assessDone=!isFallback&&!!data&&((data.success&&data.aiAmount>0)||inquiry);
+  if(assessDone&&!window.__assessTracked){window.__assessTracked=true;if(typeof gtag==='function')gtag('event','assess_complete',{page:location.pathname});if(typeof window.clarity==='function'){window.clarity('event','assess-complete');window.clarity('set','form_completed','yes');}if(typeof fbq==='function')fbq('track','Lead',{content_name:'assess_complete',content_category:location.pathname});}
   if(assessPhase==='done') return; // 本物の結果を表示済みなら、二重応答は無視する
   if(!isFallback){
     assessPhase='done';
@@ -1167,7 +1172,6 @@ function showResult(data){
   document.getElementById('result-section').className='result-wrap show';
   document.getElementById('r-net').style.display='none'; // 金額が出たときだけ下で表示する
   if(!window.__assessResultViewed){window.__assessResultViewed=true;if(typeof gtag==='function')gtag('event','assess_result_view',{page:location.pathname});}
-  var inquiry=!!(lastAssessProps&&lastAssessProps.is_inquiry);
   var nsBox=document.getElementById('next-steps');
   if(nsBox){
     nsBox.style.display='block';

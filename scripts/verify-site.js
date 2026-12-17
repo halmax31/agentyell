@@ -215,6 +215,19 @@ for (const p of PAGES) {
   }
 }
 
+// ---------- 8. Meta Pixel 全ページ存在確認（2026-12-17: area/about/akiya等23件の設置漏れ再発防止） ----------
+// terms は noindex のため対象外。内部ページ(app/liff/line-admin/progress)は PAGES に含めない。
+section('8. Meta Pixel（ID+PageView+内部除外ガード）の全ページ存在確認');
+for (const p of PAGES) {
+  if (p === 'terms/index.html') continue;
+  const text = readPage(p);
+  const hasPixel = (text.match(/1350679777120300/g) || []).length === 1
+    && text.includes("fbq('track', 'PageView')")
+    && text.includes('!window.__AE_INTERNAL');
+  if (hasPixel) pass(`${p}: Meta Pixel 確認`);
+  else fail(`${p}: Meta Pixel 欠落または二重設置`);
+}
+
 // ---------- 9. Internal link crawl: no dead internal hrefs ----------
 section('9. 内部リンク全数チェック(存在しないページへのリンクがないか)');
 {
