@@ -22,8 +22,8 @@
 
 ## 本番反映・配信確認
 - mainへcommit・push（Vercel自動デプロイ）。
-- commit: （push後に追記）
-- 本番確認: （curl結果を追記）
+- commit: 8807cd0（main、push済み。対象1行＋HANDOFF 1項目＋本記録）
+- 本番確認: push約2分後に `curl https://agentyell.jp/area/kawanishi/` で新定義文の配信を確認（HTTP 200、旧文「取引事例を安い順」は0件）。780行目の別定義文は範囲外のため本番にも残置。
 
 ## 備考
 - `git pull` がSSH接続リセットで失敗したため、AGENTS.mdの既知手順どおり `/root/.ssh/` へ設定・鍵・known_hostsをコピーして復旧（`ssh -G github.com` で hostname=ssh.github.com / port=443 を確認）。pull結果は Already up to date。
