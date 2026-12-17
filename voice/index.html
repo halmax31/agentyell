@@ -299,7 +299,7 @@ footer a{color:rgba(255,255,255,.5)}
     <p>掲載の許可をいただいたお客様の声を、こちらでご紹介します。</p>
     <p style="margin-top:14px">当社で売却・購入された方、相談だけされた方へ。率直なご感想を募集しています。</p>
     <p style="margin-top:14px"><a href="#review-form" data-track="voice-hero-request" style="display:inline-block;background:#fff;color:var(--navy);font-weight:700;padding:12px 26px;border-radius:999px;text-decoration:none">ご感想を投稿する</a></p>
-    <p style="margin-top:18px"><a href="https://www.google.com/maps/search/?api=1&query=%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%82%A8%E3%83%BC%E3%83%AB%20%E5%B7%9D%E8%A5%BF%E5%B8%82" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;font-weight:700">Googleマップのレビューを見る →</a></p>
+    <p style="margin-top:18px"><a href="https://g.page/r/CRshGtYBdqaQECE/review" target="_blank" rel="noopener" data-track="voice-google-review" style="color:#fff;text-decoration:underline;font-weight:700">Googleマップに口コミを投稿する →</a></p>
   </div>
 </section>
 <div class="aud-bar seg-sell"><div class="aud-in"><span class="aud-badge">売りたい方へ</span><span class="aud-text">成約実績とあわせて、これから売る方の参考に</span><span class="aud-links"><a href="/form/">無料AI査定</a><a href="/akiya/">空き家・相続の売却</a></span></div></div>
@@ -454,10 +454,10 @@ footer a{color:rgba(255,255,255,.5)}
         <div class="success-title">ありがとうございます！</div>
         <p class="success-text">ご感想を受け付けました。確認後にホームページに掲載します。</p>
         <div class="gmap-box">
-          <p class="success-text">最後にもうひとつお願いです。Googleマップの口コミが、私たちにとって一番の励みになります。任意ではありますが、ぜひ投稿をお願いいたします。<br>ボタンを押すと、入力した文面をコピーしてGoogleマップを開きます。貼り付けた文面は、そのまま自由に編集できます。</p>
-          <a class="btn-gmap" id="gmap-post-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%82%A8%E3%83%BC%E3%83%AB%20%E5%B7%9D%E8%A5%BF%E5%B8%82" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Googleマップでも投稿する（ぜひお願いします）</a>
+          <p class="success-text">最後にもうひとつお願いです。Googleマップの口コミが、私たちにとって一番の励みになります。任意ではありますが、ぜひ投稿をお願いいたします。<br>ボタンを押すと、入力した文面をコピーしてGoogleの口コミ投稿画面を開きます。貼り付けた文面は、そのまま自由に編集できます。</p>
+          <a class="btn-gmap" id="gmap-post-btn" href="https://g.page/r/CRshGtYBdqaQECE/review" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Googleマップでも投稿する（ぜひお願いします）</a>
           <p class="form-note" id="gmap-msg" role="status" aria-live="polite"></p>
-          <p class="form-note"><a href="https://www.google.com/maps/search/?api=1&query=%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%82%A8%E3%83%BC%E3%83%AB%20%E5%B7%9D%E8%A5%BF%E5%B8%82" target="_blank" rel="noopener">Googleマップが開かない場合はこちら</a></p>
+          <p class="form-note"><a href="https://g.page/r/CRshGtYBdqaQECE/review" target="_blank" rel="noopener">Googleマップが開かない場合はこちら</a></p>
         </div>
       </div>
     </div>
@@ -533,8 +533,8 @@ document.getElementById('review-form-el').addEventListener('submit',async(e)=>{
   btn.disabled=false;btn.innerHTML='声を投稿する';
 });
 
-// 投稿完了後：感想文をコピーして Googleマップ（当社検索結果）を開く
-const GMAP_URL='https://www.google.com/maps/search/?api=1&query=%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%82%A8%E3%83%BC%E3%83%AB%20%E5%B7%9D%E8%A5%BF%E5%B8%82';
+// 投稿完了後：感想文をコピーして Google口コミ投稿画面（g.page依頼リンク）を開く
+const GMAP_URL='https://g.page/r/CRshGtYBdqaQECE/review';
 document.getElementById('gmap-post-btn').addEventListener('click',()=>{
   const msg=document.getElementById('gmap-msg');
   let copied=false;
@@ -549,8 +549,8 @@ document.getElementById('gmap-post-btn').addEventListener('click',()=>{
     if(!copied&&navigator.clipboard)navigator.clipboard.writeText(submittedText).catch(()=>{});
   }
   msg.textContent=copied
-    ? 'ご感想をコピーしました。開いたGoogleマップの「クチコミ」から貼り付けて投稿してください。'
-    : 'Googleマップを開きます。お手数ですが、ご感想の文面を貼り付けて投稿してください。';
+    ? 'ご感想をコピーしました。開いた投稿画面に貼り付けて投稿してください。'
+    : 'Googleの口コミ投稿画面を開きます。お手数ですが、ご感想の文面を貼り付けて投稿してください。';
   if(typeof window.clarity==='function')window.clarity('event','voice-gmap-click');
 });
 
