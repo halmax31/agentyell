@@ -317,3 +317,47 @@ lastY = y;
 if (maxScroll > 0.6 && upFast >= 3 && y < innerHeight) show();
 }, { passive: true});
 })();
+
+/* Clarityカスタムタグ/イベント（2026-12-17 ハルマ承認）
+ * 録画を「ページ種別・市区町村・地区・流入元」で絞り、LINE/査定/電話/問い合わせ
+ * タップをイベントで追えるようにする。identifyは使わない。個人情報は送らない
+ * （city/districtはURLスラッグ、sourceはutm_sourceの媒体名のみ）。
+ * 内部アクセス（ae_internal）時はClarity自体が読み込まれないが、ここでも明示ガード。
+ * Clarity未読込時は公式スタブのキューに積まれる。スタブ自体が無い環境では何もしない。 */
+(function () {
+  try {
+    if (window.__AE_INTERNAL) return;
+    try { if (localStorage.getItem('ae_internal') === '1') return; } catch (e) {}
+    if (typeof window.clarity !== 'function') return;
+    var path = location.pathname || '/';
+    var pageType = 'other';
+    if (path === '/' || path === '/index.html') pageType = 'top';
+    else if (path.indexOf('/data/') === 0) pageType = 'district';
+    else if (path.indexOf('/lp/') === 0 || path.indexOf('/lp-ad/') === 0) pageType = 'lp';
+    else if (path.indexOf('/blog/') === 0) pageType = 'column';
+    else if (path.indexOf('/area/') === 0) pageType = 'area';
+    window.clarity('set', 'page_type', pageType);
+    var m = path.match(/^\/(?:data|area)\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?\//);
+    if (m) {
+      window.clarity('set', 'city', m[1]);
+      if (pageType === 'district' && m[2]) window.clarity('set', 'district', m[2]);
+    }
+    var src = '';
+    try { src = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase(); } catch (e) {}
+    if (/^[a-z0-9][a-z0-9_-]{0,39}$/.test(src)) window.clarity('set', 'source', src);
+
+    document.addEventListener('click', function (e) {
+      if (!e.target || !e.target.closest || typeof window.clarity !== 'function') return;
+      var a = e.target.closest('a[href]');
+      var track = e.target.closest('[data-track]');
+      var trackName = track ? (track.getAttribute('data-track') || '') : '';
+      var href = a ? (a.getAttribute('href') || '') : '';
+      var name = '';
+      if (href.indexOf('tel:') === 0) name = 'phone_tap';
+      else if (href.indexOf('line.me') > -1 || href.indexOf('lin.ee') > -1) name = 'line_tap';
+      else if (href.indexOf('mailto:') === 0 || trackName === 'cta-callback') name = 'contact_tap';
+      else if (/^\/(form|lp\/satei)(\/|$|\?)/.test(href) || trackName === 'cta-primary' || trackName === 'hero-form') name = 'assessment_start';
+      if (name) window.clarity('event', name);
+    }, true);
+  } catch (e) {}
+})();
