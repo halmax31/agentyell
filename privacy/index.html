@@ -5,7 +5,7 @@
 <!-- Clarity -->
 
 <script id="ae-internal-guard">/*内部除外: ?ae_internal=1 で自社端末を計測対象外に(解除は=0)*/try{var _q=new URLSearchParams(location.search);if(_q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(_q.get('ae_internal')==='0')localStorage.removeItem('ae_internal');if(localStorage.getItem('ae_internal')==='1'){window.__AE_INTERNAL=true;window['ga-disable-G-1JHXRYR3V4']=true;}}catch(e){}</script>
-<script>if(!window.__AE_INTERNAL&&!/\.vercel\.app$/.test(location.hostname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","x9e7w60u34");}</script>
+<script src="/assets/consent.js?v=20261217"></script>
 
 <head>
 
@@ -261,24 +261,11 @@ a{color:var(--navy)}
   gtag('js', new Date());
   gtag('config', 'G-1JHXRYR3V4');
 </script>
-<!-- Meta Pixel（__META_PIXEL_ID__ を実IDに差し替えるまで無効：数字IDのときだけ読み込む） -->
-<script>
-  window.__META_PIXEL_ID__ = '1350679777120300';
-  if (!window.__AE_INTERNAL && /^\d{10,}$/.test(window.__META_PIXEL_ID__)) {
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', window.__META_PIXEL_ID__);
-    fbq('track', 'PageView');
-  }
-</script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
 <link rel="stylesheet" href="/assets/impact.css?v=20261215b">
 <link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
 <script src="/assets/megamenu.js?v=20261215b" defer></script>
-<script src="/assets/track.js?v=20261217a" defer></script>
+<script src="/assets/track.js?v=20261217b" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261213a">
 <script src="/assets/diag.js?v=20261213a" defer></script>
 </head>
@@ -561,6 +548,8 @@ a{color:var(--navy)}
 
       <tr><td>Meta Pixel<br>（Meta Platforms, Inc.）</td><td>広告の配信・効果測定</td><td>Cookie ID・閲覧ページ・操作イベント（匿名ID）</td></tr>
 
+      <tr><td>国土地理院<br>住所検索サービス</td><td>査定対象物件の位置・用途地域等の確認</td><td>物件の住所（番地まで）</td></tr>
+
     </table>
 
     <p class="prv-p">これらのサービスはそれぞれのプライバシーポリシーに基づいて情報を管理します。当社は委託先に対して適切な監督を行います。</p>
@@ -603,23 +592,27 @@ a{color:var(--navy)}
 
     <h2 class="prv-h2"><span class="num">07</span>CookieおよびWebサイト解析ツール</h2>
 
-    <p class="prv-p">当社ウェブサイトでは、サービス改善を目的として以下のツールを使用しています。</p>
+    <p class="prv-p">当社ウェブサイトでは、サービス改善と広告の効果測定のため、以下のツールを使用しています。送信先はいずれも米国など海外の事業者です。お名前・住所・電話番号・メールアドレスなど、フォームに入力された内容がこれらのツールへ送信されることはありません。</p>
 
-    <ul class="prv-ul">
+    <table class="prv-table">
 
-      <li><strong>Google アナリティクス 4（GA4）：</strong>ページの閲覧数・流入経路・滞在時間等を匿名で収集・分析します。取得データは個人を特定できない形式で処理されます。</li>
+      <tr><th>送信先</th><th>送信される情報</th><th>当社の目的</th><th>送信先での利用</th><th>送信のタイミング</th></tr>
 
-      <li><strong>Microsoft Clarity：</strong>クリック位置・スクロール動作等のユーザー操作を記録・分析します（ヒートマップ機能）。個人情報を含む画面はマスクされます。</li>
+      <tr><td>Google LLC<br>（Google アナリティクス 4）</td><td>Cookieの匿名識別子、閲覧したページのURL、操作イベント、IPアドレス・ブラウザ情報</td><td>サイトの利用状況の把握と改善</td><td>Googleのプライバシーポリシーに基づく集計・分析</td><td>ページを表示したとき</td></tr>
 
-      <li><strong>Meta Pixel（Meta Platforms, Inc.）：</strong>広告の配信と効果測定のため、閲覧したページのURL、電話・LINE・査定ボタン等の操作イベント、Cookieに保存された匿名の識別子、IPアドレスやブラウザ情報等がMeta Platforms, Inc.へ送信されます。氏名・住所・電話番号・メールアドレスなど、フォームに入力された内容は送信されません。送信された情報は、Metaのプライバシーポリシーに基づいて管理されます。</li>
+      <tr><td>Microsoft Corp.<br>（Microsoft Clarity）</td><td>Cookieの匿名識別子、クリック・スクロール等の操作、閲覧したページのURL</td><td>サイトの使いやすさの改善（ヒートマップ分析。個人情報を含む画面はマスクされます）</td><td>Microsoftのプライバシーポリシーに基づく分析</td><td>同意いただいた場合のみ</td></tr>
 
-    </ul>
+      <tr><td>Meta Platforms, Inc.<br>（Meta Pixel）</td><td>Cookieの匿名識別子、閲覧したページのURL、電話・LINE・査定ボタン等の操作イベント、IPアドレス・ブラウザ情報</td><td>広告の配信と効果測定</td><td>Metaのプライバシーポリシーに基づく広告配信・効果測定（Metaのアカウント情報と照合される場合があります）</td><td>同意いただいた場合のみ</td></tr>
 
-    <p class="prv-p">Cookieの利用を希望されない場合は、お使いのブラウザの設定からCookieを無効にすることができます。ただし、一部のサービスが正常に動作しない場合があります。</p>
+    </table>
 
-    <p class="prv-p">Google アナリティクスのオプトアウトは、<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google アナリティクス オプトアウト アドオン</a>からも可能です。</p>
+    <p class="prv-p">Microsoft ClarityとMeta Pixelは、サイト下部に表示されるお知らせで同意いただいた場合にのみ読み込まれ、情報が送信されます。同意しなくても、査定やご相談などすべての機能をご利用いただけます。同意の状態はお使いのブラウザに12か月間保存され、期間が過ぎた場合や送信内容が変わった場合は、改めてお尋ねします。</p>
 
-    <p class="prv-p">Meta Pixelによる情報送信を希望されない場合は、ブラウザの設定からCookieを無効にするか、<a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener noreferrer">Metaの広告設定</a>から広告のパーソナライズを管理できます。</p>
+    <p class="prv-p">同意の変更・撤回は、ページ下部の「広告の計測の設定」からいつでも行えます。撤回された場合は、次にページを表示したときから送信を停止し、識別用のCookie（_fbp・_fbc・_clck・_clsk）を削除します。</p>
+
+    <p class="prv-p">Cookieの利用を希望されない場合は、お使いのブラウザの設定からCookieを無効にすることもできます。ただし、一部のサービスが正常に動作しない場合があります。Google アナリティクスのオプトアウトは、<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google アナリティクス オプトアウト アドオン</a>からも可能です。Metaの広告のパーソナライズは、<a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener noreferrer">Metaの広告設定</a>からも管理できます。</p>
+
+    <p class="prv-p">査定のお申し込みにあたっては、対象物件の位置や用途地域などを確認するため、入力された物件の住所（番地まで。部屋番号・建物名は送りません）を、国土地理院の住所検索サービスへ送信する場合があります。お名前・電話番号・メールアドレスなどは送信しません。</p>
 
   </section>
 

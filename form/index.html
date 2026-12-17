@@ -4,7 +4,7 @@
 <!-- Clarity -->
 <script id="ae-refill-scrub">/*個人情報URL防御(2026-12-17): refill等の氏名・連絡先・住所入りパラメータは計測タグ(Clarity/GA4/Meta)読込前にメモリへ退避しURLから除去する。新しいメールリンクはフラグメント(#)形式で、サーバーにも送信されない*/try{(function(){var q=new URLSearchParams(location.search);var h=new URLSearchParams((location.hash||'').replace(/^#/,''));var keys=['name','email','tel','addr','case'];var has=q.get('refill')==='1'||h.get('refill')==='1';for(var i=0;i<keys.length;i++){if(q.has(keys[i])||h.has(keys[i]))has=true;}if(!has)return;var m=new URLSearchParams();q.forEach(function(v,k){m.set(k,v);});h.forEach(function(v,k){m.set(k,v);});window.__AE_REFILL_PARAMS=m.toString();var clean=new URLSearchParams();q.forEach(function(v,k){if(k.indexOf('utm_')===0)clean.set(k,v);});history.replaceState(null,'',location.pathname+(clean.toString()?'?'+clean.toString():''));})();}catch(e){}</script>
 <script id="ae-internal-guard">/*内部除外: ?ae_internal=1 で自社端末を計測対象外に(解除は=0)*/try{var _q=new URLSearchParams(location.search);if(_q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(_q.get('ae_internal')==='0')localStorage.removeItem('ae_internal');if(localStorage.getItem('ae_internal')==='1'){window.__AE_INTERNAL=true;window['ga-disable-G-1JHXRYR3V4']=true;}}catch(e){}</script>
-<script>if(!window.__AE_INTERNAL&&!/\.vercel\.app$/.test(location.hostname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","x9e7w60u34");}</script>
+<script src="/assets/consent.js?v=20261217"></script>
 
 <head>
 <meta charset="UTF-8">
@@ -260,24 +260,11 @@ select{
   gtag('js', new Date());
   gtag('config', 'G-1JHXRYR3V4');
 </script>
-<!-- Meta Pixel（__META_PIXEL_ID__ を実IDに差し替えるまで無効：数字IDのときだけ読み込む） -->
-<script>
-  window.__META_PIXEL_ID__ = '1350679777120300';
-  if (!window.__AE_INTERNAL && /^\d{10,}$/.test(window.__META_PIXEL_ID__)) {
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', window.__META_PIXEL_ID__);
-    fbq('track', 'PageView');
-  }
-</script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
 <link rel="stylesheet" href="/assets/impact.css?v=20261215b">
 <link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
 <script src="/assets/megamenu.js?v=20261215b" defer></script>
-<script src="/assets/track.js?v=20261217a" defer></script>
+<script src="/assets/track.js?v=20261217b" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261213a">
 <script src="/assets/diag.js?v=20261213a" defer></script>
 </head>
@@ -421,6 +408,7 @@ select{
       <div class="field" id="addr-f" style="display:none;">
         <label for="f-addr">町名・番地（自動で入ります。番地まで入れると精度UP）</label>
         <input type="text" id="f-addr" placeholder="例：1-2-3">
+        <div style="font-size:13px;color:#666;line-height:1.6;margin-top:6px">※査定の精度確認のため、入力された住所（番地まで。部屋番号・建物名は送りません）を国土地理院の住所検索サービスへ送信し、位置などを確認する場合があります。</div>
       </div>
 
       <!-- メールで受け取る（初期はオン。外すと、メールアドレスは不要） -->

@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-17: 同意ゲート案A+実装（BERGER）。Meta Pixel＋Clarityは同意があるまで読み込まない共通 assets/consent.js（ver=1、localStorage {consent,ver,at}、12か月・版変更で聞き直し、フッター「広告の計測の設定」で撤回可、不同意・撤回で _fbp/_fbc/_clck/_clsk 削除、同意前イベント後送りなし）を計測270ページへ一括置換（scripts/bake-consent-gate.js、生成元build-ad-lp同期、bake-meta-pixel廃止）。privacy §7に送信先表（Google/Microsoft/Meta・送信情報・目的・送信先利用・タイミング）と撤回方法、国土地理院送信（番地まで）を追記、査定フォームにも注記。GASは国土地理院へ送る住所を番地までに切り取る stripToBanchi_ をテスト→本番@247反映。提供記録ひな形 research/consent-provision-record-2026-12-17.md。verify-site 297/297、同意前後スタブDOMテスト11件パス。残: GA4設定（シグナル/データ共有/Google広告リンク）の管理画面確認、実機バナー視覚確認。
+
 - 2026-12-17: 川西市ページ（/area/kawanishi/）の中央値定義文を地区ページ現行定義（㎡単価・新しい取引ほど重く・土地付き建物の建物価値推定差し引き・極端な面積除外）へ是正（BERGER）。対象は出典注記の定義文1行のみ、テストworktree先行・verify-site 246/246・モバイル360-430px静的確認。詳細 research/kawanishi-definition-fix-2026-12-17.md。残: 同ページ780行目の別定義文と他エリア10ページの旧定義文は範囲外で残置（揃えるか要判断）、実機視覚確認。
 
 - 2026-12-16: 同型バグ精査B（HP生成器・査定・顧客DB・LP・AI査定、BERGER）。AI査定の地区突合が先頭2文字部分一致で別地区単価になっていた実害（清和台西→清和台東等、模擬で74%）を完全一致優先・曖昧は市レベルへ修正し本番API test=1実測（清和台西80,808円/㎡）。buy-japan track.js二重読み込み除去（生成元build-lp同期）、査定書事例の別地区混入、実績タグ否定形、フォーム地区名4文字切り詰め、bake-data単体実行の成約バッジ脱落、顧客DBへのサンプル取込、郡名付き市名の事例突合を修正。テストscripts/test-latent-sweep-b.js 53件・verify-site 246/246・生成器再実行ドリフト差分0。詳細 research/latent-sweep-b-2026-12-16.md。残: test-funnel.js既存失敗（scrollY未定義）、会社情報.js死にコードの同型残置。

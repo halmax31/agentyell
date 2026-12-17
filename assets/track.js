@@ -323,12 +323,17 @@ if (maxScroll > 0.6 && upFast >= 3 && y < innerHeight) show();
  * タップをイベントで追えるようにする。identifyは使わない。個人情報は送らない
  * （city/districtはURLスラッグ、sourceはutm_sourceの媒体名のみ）。
  * 内部アクセス（ae_internal）時はClarity自体が読み込まれないが、ここでも明示ガード。
- * Clarity未読込時は公式スタブのキューに積まれる。スタブ自体が無い環境では何もしない。 */
-(function () {
+ * Clarityは同意ゲート（assets/consent.js）で同意後に読み込まれる。同意前は
+ * スタブ自体が無く何もしない（イベントの後送りもしない）。同意したページでは
+ * 'ae-consent-granted' でタグ付けだけ追いつく。 */
+var __aeClarityTagsDone = false;
+function __aeClarityTags() {
+  if (__aeClarityTagsDone) return;
   try {
     if (window.__AE_INTERNAL) return;
     try { if (localStorage.getItem('ae_internal') === '1') return; } catch (e) {}
     if (typeof window.clarity !== 'function') return;
+    __aeClarityTagsDone = true;
     var path = location.pathname || '/';
     var pageType = 'other';
     if (path === '/' || path === '/index.html') pageType = 'top';
@@ -360,4 +365,6 @@ if (maxScroll > 0.6 && upFast >= 3 && y < innerHeight) show();
       if (name) window.clarity('event', name);
     }, true);
   } catch (e) {}
-})();
+}
+__aeClarityTags();
+document.addEventListener('ae-consent-granted', __aeClarityTags);

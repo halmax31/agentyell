@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/* Meta Pixel不足ページへの焼き込み（2026-12-17）
+/* 【廃止 2026-12-17】同意ゲート導入によりPixel直接焼き込みは禁止。不足ページには consent.js を焼く。
+ * Meta Pixel不足ページへの焼き込み（2026-12-17）
  * 対象: 公開(indexable)ページでPixel未設置の23件。
  * スニペットは index.html の既存実装と完全同一（__AE_INTERNAL内部除外ガード付き）。
  * GA4ブロック直後に挿入。冪等（設置済みはスキップ）。
@@ -9,20 +10,7 @@ const path = require('path');
 const ROOT = process.argv[2];
 if (!ROOT) { console.error('root required'); process.exit(1); }
 
-const SNIPPET = `<!-- Meta Pixel（__META_PIXEL_ID__ を実IDに差し替えるまで無効：数字IDのときだけ読み込む） -->
-<script>
-  window.__META_PIXEL_ID__ = '1350679777120300';
-  if (!window.__AE_INTERNAL && /^\\d{10,}$/.test(window.__META_PIXEL_ID__)) {
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', window.__META_PIXEL_ID__);
-    fbq('track', 'PageView');
-  }
-</script>
-`;
+const SNIPPET = '<script src="/assets/consent.js?v=20261217"></script>' + String.fromCharCode(10);
 
 const TARGETS = [
   'about/index.html', 'akiya/index.html', 'akiya/kanri/index.html', 'akiya/shien-hojin/index.html',
@@ -48,7 +36,7 @@ let changed = 0, skipped = 0;
 for (const rel of TARGETS) {
   const file = path.join(ROOT, rel);
   let html = fs.readFileSync(file, 'utf8');
-  if (html.includes('1350679777120300')) { skipped++; continue; }
+  if (html.includes('/assets/consent.js')) { skipped++; continue; }
   if (html.includes(GA_BLOCK)) html = html.replace(GA_BLOCK, GA_BLOCK + SNIPPET);
   else if (html.includes(GA_MIN)) html = html.replace(GA_MIN, GA_MIN + SNIPPET);
   else { console.error('GA block not found: ' + rel); process.exit(1); }

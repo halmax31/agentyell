@@ -207,7 +207,9 @@ for (const p of PAGES) {
   const hasOgImage = text.includes('property="og:image"');
   // GA4はsrc+configの2回＋内部除外ガード(ga-disable-)の1回=3回が正(2026-12-12)
   const hasGA4 = (text.match(/G-1JHXRYR3V4/g) || []).length === 3 && text.includes('ae-internal-guard');
-  const hasClarity = (text.match(/x9e7w60u34/g) || []).length === 1;
+  // Clarity/Pixelは同意ゲート(assets/consent.js)経由。直接スニペットが残っていたら不合格(2026-12-17)
+  const hasClarity = (text.match(/assets\/consent\.js/g) || []).length === 1
+    && !text.includes('clarity.ms/tag') && !text.includes('connect.facebook.net');
   if (hasCanonical && hasOgImage && hasGA4 && hasClarity) {
     pass(`${p}: canonical/OGP/GA4/Clarity すべて確認`);
   } else {
@@ -217,13 +219,14 @@ for (const p of PAGES) {
 
 // ---------- 8. Meta Pixel 全ページ存在確認（2026-12-17: area/about/akiya等23件の設置漏れ再発防止） ----------
 // terms は noindex のため対象外。内部ページ(app/liff/line-admin/progress)は PAGES に含めない。
-section('8. Meta Pixel（ID+PageView+内部除外ガード）の全ページ存在確認');
+section('8. 同意ゲート（consent.js+内部除外ガード、Pixel直接設置なし）の全ページ存在確認');
 for (const p of PAGES) {
   if (p === 'terms/index.html') continue;
   const text = readPage(p);
-  const hasPixel = (text.match(/1350679777120300/g) || []).length === 1
-    && text.includes("fbq('track', 'PageView')")
-    && text.includes('!window.__AE_INTERNAL');
+  // 同意ゲート方式: consent.js が1回だけあり、Pixel直接スニペットが無いこと(2026-12-17)
+  const hasPixel = (text.match(/assets\/consent\.js/g) || []).length === 1
+    && !text.includes('connect.facebook.net')
+    && text.includes('ae-internal-guard');
   if (hasPixel) pass(`${p}: Meta Pixel 確認`);
   else fail(`${p}: Meta Pixel 欠落または二重設置`);
 }
