@@ -143,13 +143,30 @@ const DISTRICT_PAGES = [
   // --- 成約実績がある地区(最優先) ---
   { city: 'kawanishi', d: 'nishitada', name: '西多田', townBase: '西多田', reason: '成約実績1件(2026-09・土地1,900万円)' },
   { city: 'kawanishi', d: 'minami-hanayashiki', name: '南花屋敷', townBase: '南花屋敷', reason: '成約実績2件(2026-01・2024-04)' },
-  { city: 'kawanishi', d: 'seiwadai-nishi', name: '清和台西', townBase: '清和台西', pair: '清和台東', compare: ['清和台西','清和台東','西多田','東多田','多田院'], title: '清和台の坪単価｜清和台西・清和台東の土地の取引価格（坪単価）比較｜川西市の地区別データ｜' + ORG, h1: '川西市 清和台（清和台西・清和台東）の坪単価・土地相場', reason: '成約実績1件(2024-09・マンション)。n=8だが実績優先で選定' },
+  { city: 'kawanishi', d: 'seiwadai-nishi', name: '清和台西', townBase: '清和台西', pair: '清和台東', compare: ['清和台西','清和台東','西多田','東多田','多田院'], title: '清和台の坪単価｜清和台西・清和台東の土地の取引価格（坪単価）比較｜川西市の地区別データ｜' + ORG, h1: '川西市 清和台（清和台西・清和台東）の坪単価・土地相場', reason: '成約実績1件(2024-09・マンション)。n=8だが実績優先で選定',
+    // 公的地価(2026-12-21追加)。清和台内の地点は公示=東4丁目の住宅地・基準=西4丁目の商業地が
+    // 各1地点のみ。地点名・用途の併記必須(西の住宅地公示・東の基準地は存在しない)。
+    // 更新: 公示は毎年3月下旬・基準地価は毎年9月下旬に新値。seriesに1行足し date/source/checked を更新。
+    landPrice: {
+      areaLabel: '清和台',
+      checked: '2026年12月21日',
+      desc: '東4丁目の住宅地の公示地価75,000円/㎡（2026年）、西4丁目の商業地の基準地価90,800円/㎡と推移も掲載。',
+      points: [
+        { kind: '公示地価', use: '住宅地', place: '清和台東4丁目2番29', code: '川西-3', date: '2026年1月1日', dateShort: '1月1日時点',
+          source: '国土交通省「地価公示」令和8年（標準地番号 川西-3、価格時点：令和8年1月1日）',
+          series: [[2022, 66000, null], [2023, 68000, 3.0], [2024, 70300, 3.4], [2025, 73000, 3.8], [2026, 75000, 2.7]] },
+        { kind: '基準地価', use: '商業地', place: '清和台西4丁目1番7外', code: '川西5-3', date: '2026年7月1日', dateShort: '7月1日時点',
+          note: '大通り沿いの店舗用地（商業地）の価格です。住宅地の価格ではありません。',
+          source: '兵庫県「令和8年都道府県地価調査（基準地価）」（基準地番号 川西5-3、価格時点：令和8年7月1日）',
+          series: [[2022, 87500, null], [2023, 87500, 0.0], [2024, 89000, 1.7], [2025, 90000, 1.1], [2026, 90800, 0.9]] },
+      ],
+    } },
   { city: 'kawanishi', d: 'tadain', name: '多田院', townBase: '多田院', extraTowns: ['多田院西'], reason: '成約実績1件(2024-02・戸建)。n=6だが実績優先で選定' },
   { city: 'osaka', d: 'ikuno-tsuruhashi', name: '生野区 鶴橋', townBase: '鶴橋', apiCities: ['大阪市生野区'], reason: '成約実績1件(2024-03・戸建890万円)' },
   { city: 'amagasaki', d: 'osho-nishimachi', name: '大庄西町', townBase: '大庄西町', reason: '成約実績1件(2023-08・戸建280万円)。n=21' },
   { city: 'kyoto', d: 'higashiyama-fukuine-kakinomotocho', name: '東山区 福稲柿本町', townBase: '福稲柿本町', apiCities: ['京都市東山区'], reason: '成約実績1件(2023-09・戸建1,025万円)。n=3(参考値)だが実績優先で選定' },
   // --- 川西市の主要地区(データ件数・需要) ---
-  { city: 'kawanishi', d: 'seiwadai-higashi', name: '清和台東', townBase: '清和台東', pair: '清和台西', compare: ['清和台西','清和台東','西多田','東多田','多田院'], reason: 'n=18。「清和台 坪単価」で競合ページがAI回答に引用された地区' },
+  { city: 'kawanishi', d: 'seiwadai-higashi', name: '清和台東', townBase: '清和台東', pair: '清和台西', compare: ['清和台西','清和台東','西多田','東多田','多田院'], landPriceLink: '/data/kawanishi/seiwadai-nishi/#landprice', reason: 'n=18。「清和台 坪単価」で競合ページがAI回答に引用された地区' },
   { city: 'kawanishi', d: 'kamo', name: '加茂', townBase: '加茂', reason: 'n=16' },
   { city: 'kawanishi', d: 'higashi-tada', name: '東多田', townBase: '東多田', reason: 'n=15。多田エリアの中心(統計に「多田」単独の地区は無い)' },
   { city: 'kawanishi', d: 'kushiro', name: '久代', townBase: '久代', reason: 'n=15' },
@@ -457,6 +474,48 @@ function compareTableHtml(data, def) {
   }).join('');
   return '<h2 class="cms-h2">近隣地区との坪単価比較</h2><div class="data-table-wrap"><table class="data-table data-compare"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(def.name) + 'と近隣地区の相場比較（中央値・表は横にスクロールできます）</caption><thead><tr><th>地区名</th><th class="num">坪単価（円/坪）</th><th class="num">㎡単価（円/㎡）</th><th class="num">価格レンジ（円/㎡）</th><th class="num">取引件数</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="data-note">価格レンジは第1四分位〜第3四分位です。地区ごとに取引件数が違うため、中央値だけで優劣を断定せず、レンジと件数もあわせてご覧ください。</p>';
 }
+// 公的地価ブロック(landPrice を持つ地区のみ。他地区は空文字=無影響)。
+// 法務反映(2026-12-21 Claude確認・条件付き可): 用途・地点を数字の直近に明記、
+// 上昇率は過去形+両地点併記+将来保証でない旨、出典は調査名・地点番号・価格時点・確認日まで。
+const lpManTsubo = (yenPerSqm) => '約' + (Math.round(yenPerSqm * 3.30579 / 1000) / 10).toLocaleString('ja-JP', { maximumFractionDigits: 1 }) + '万円/坪';
+const lpLatest = (p) => p.series[p.series.length - 1];
+const lpRate = (r) => r == null ? '—' : (r > 0 ? '+' : '') + r.toFixed(1) + '%';
+function landPriceHtml(def) {
+  if (!def.landPrice) {
+    return def.landPriceLink
+      ? '<p style="font-size:15px;line-height:1.95;max-width:760px">清和台の公示地価・基準地価（地点・用途別）と直近5年の推移は、<a href="' + def.landPriceLink + '">清和台の坪単価ページ</a>にまとめています。</p>'
+      : '';
+  }
+  const lp = def.landPrice;
+  const cards = lp.points.map((p) => {
+    const last = lpLatest(p);
+    return '<div style="flex:1 1 240px;border:1px solid #E0DDD5;border-radius:8px;padding:14px 16px;background:#fff;box-sizing:border-box">' +
+      '<p style="font-weight:700;font-size:15px;margin:0 0 2px">' + esc(p.kind) + '（' + esc(p.use) + '）</p>' +
+      '<p style="font-size:26px;font-weight:700;line-height:1.3;margin:0">' + fmt(last[1]) + '<small style="font-size:15px">円/㎡</small></p>' +
+      '<p style="font-size:14.5px;margin:2px 0 0">参考換算 ' + lpManTsubo(last[1]) + '</p>' +
+      '<p style="font-size:13.5px;color:#5a5a6a;line-height:1.8;margin:6px 0 0">' + esc(p.place) + 'の地点（' + esc(p.code) + '）<br>' + esc(p.date) + '時点・前年比 ' + lpRate(last[2]) + '</p>' +
+      (p.note ? '<p style="font-size:13.5px;font-weight:700;line-height:1.8;margin:6px 0 0">※' + esc(p.note) + '</p>' : '') +
+      '</div>';
+  }).join('');
+  const years = lp.points[0].series.map((r) => r[0]);
+  const rows = years.map((y, i) => '<tr><td style="border:1px solid #E0DDD5;padding:7px 10px;white-space:nowrap">' + y + '年</td>' +
+    lp.points.map((p) => { const r = p.series[i]; return '<td style="border:1px solid #E0DDD5;padding:7px 10px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap">' + fmt(r[1]) + '円/㎡<br><small style="color:#5a5a6a">前年比 ' + lpRate(r[2]) + '</small></td>'; }).join('') + '</tr>').join('');
+  const change = lp.points.map((p) => {
+    const a = p.series[0], b = lpLatest(p);
+    const pct = Math.round((b[1] / a[1] - 1) * 1000) / 10;
+    return esc(p.kind) + '（' + esc(p.code) + '・' + esc(p.use) + '）は' + a[0] + '年' + fmt(a[1]) + '円/㎡から' + b[0] + '年' + fmt(b[1]) + '円/㎡へ、' + (b[0] - a[0]) + '年間で約' + pct.toFixed(1) + '%の上昇でした（当社計算）';
+  }).join('。');
+  return '<h2 class="cms-h2" id="landprice">' + esc(lp.areaLabel) + 'の公示地価・基準地価と推移</h2>' +
+    '<p style="font-size:15px;line-height:1.95;max-width:760px">国や県が毎年調べる「公的な土地の価格」です。' + esc(lp.areaLabel) + 'には、公示地価と基準地価の地点が1つずつあります。用途の異なる2地点のため、数字をそのまま比べることはできません。</p>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:12px;max-width:760px;margin:16px 0">' + cards + '</div>' +
+    '<div style="max-width:760px;margin:16px 0 8px"><table style="width:100%;border-collapse:collapse;font-size:15px"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(lp.areaLabel) + 'の公的地価の推移（円/㎡）</caption>' +
+    '<thead><tr><th style="border:1px solid #E0DDD5;padding:7px 10px;background:#F8F5F0;text-align:left;white-space:nowrap">年</th>' +
+    lp.points.map((p) => '<th style="border:1px solid #E0DDD5;padding:7px 10px;background:#F8F5F0;text-align:right">' + esc(p.kind) + '（' + esc(p.use) + '）<br><small>' + esc(p.dateShort) + '</small></th>').join('') +
+    '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p style="font-size:15px;line-height:1.95;max-width:760px">' + change + '。いずれも過去の公表値で、今後の価格を示すものではありません。</p>' +
+    '<p style="font-size:15px;line-height:1.95;max-width:760px"><strong>実取引との違い</strong>：上の「坪単価（中央値）」は実際に売買された土地の価格の集計です。公示地価は土地鑑定委員会、基準地価は都道府県知事が、不動産鑑定士の鑑定評価をもとに判定した、決まった1地点の価格です。売買価格そのものではなく、地点や用途が違うため、実取引の数字とずれることがあります。ご自宅の価格は、立地・接道・土地の形・建物の状態で変わります。</p>' +
+    '<p class="data-note">出典：' + lp.points.map((p) => esc(p.source)).join('／') + '。推移は各年の同一地点の公表価格です。坪単価と上昇率は公表値をもとに当社が算出しました（1坪＝約3.306㎡で換算し、万円は小数第2位を四捨五入。坪表示は参考換算です）。' + esc(lp.checked) + '確認。</p>';
+}
 function districtFaqHtml(data, def, d, cityName, updatedJ) {
   if (!def.pair) return '';
   const pair = districtByName(data, def, def.pair);
@@ -466,6 +525,14 @@ function districtFaqHtml(data, def, d, cityName, updatedJ) {
     [esc(def.name) + 'の坪単価はいくらですか？', esc(cityName) + esc(def.name) + 'の坪単価（取引中央値）は' + fmt(d.tsubo) + '円/坪、㎡単価の中央値は' + fmt(d.median) + '円/㎡です。価格レンジは' + fmt(d.q25) + '〜' + fmt(d.q75) + '円/㎡（真ん中50%）で、国土交通省「不動産情報ライブラリ」の取引事例' + d.n + '件をもとにした集計です（' + esc(updatedJ) + '時点）。'],
   ];
   if (pair) qa.push([esc(def.pair) + 'とどちらが高いですか？', '中央値では' + esc(def.name) + 'が' + fmt(d.tsubo) + '円/坪（取引' + d.n + '件）、' + esc(def.pair) + 'が' + fmt(pair.tsubo) + '円/坪（取引' + pair.n + '件）です。ただし価格レンジが重なっており件数も限られるため、一概にどちらが高いとは言えません。詳しくは' + pairLink + 'をご覧ください。']);
+  if (def.landPrice) {
+    const lp = def.landPrice;
+    const ans = '用途の異なる2地点の価格があります。' + lp.points.map((p) => {
+      const last = lpLatest(p);
+      return esc(p.kind) + 'は' + esc(p.place.replace(/2番29$|1番7外$/, '')) + 'の<strong>' + esc(p.use) + '</strong>地点（' + esc(p.code) + '）で' + fmt(last[1]) + '円/㎡（参考換算' + lpManTsubo(last[1]) + '、' + esc(p.date) + '時点、前年比' + lpRate(last[2]) + '）です' + (p.use === '商業地' ? '。住宅地の価格ではありません' : '');
+    }).join('。') + '。どちらも決まった1地点の評価価格で、実際の売買価格とは異なります。推移は<a href="#landprice">公示地価・基準地価の推移</a>をご覧ください。';
+    qa.push([esc(lp.areaLabel) + 'の公示地価・基準地価はいくらですか？', ans]);
+  }
   qa.push(['売るときの注意点はありますか？', '同じ地区でも、駅からの距離・接道・土地の形・建物の状態で実際の価格は変わります。地区の相場は目安として、個別の価格は<a href="/area/' + def.city + '/">' + esc(cityName) + 'のエリアページ</a>で地区相場の見方をご確認ください。']);
   return '<h2 class="cms-h2">よくある質問</h2><div class="cms-faq">' + qa.map((r) => '<details><summary>' + r[0] + '</summary><p>' + r[1] + '</p></details>').join('') + '</div>';
 }
@@ -521,6 +588,8 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
 
   // 近隣地区・関連ページ
   out.push(compareTableHtml(data, def));
+  const lpHtml = landPriceHtml(def); // 公的地価(対象地区のみ。他地区は差分なし)
+  if (lpHtml) out.push(lpHtml);
   const sameCity = DISTRICT_PAGES.filter((p) => !(p.city === def.city && p.d === def.d)).sort((a,b)=>((b.name===def.pair)-(a.name===def.pair)));
   out.push('<h2 class="cms-h2">近隣地区と関連ページ</h2>');
   out.push('<div class="cms-chips">' +
@@ -557,6 +626,7 @@ function buildDistrictPage(root, data, def, results, reviewsByCase) {
   const title = def.title || (def.name + 'の坪単価・土地相場｜' + cityName + 'の地区別データ｜' + ORG);
   const desc = cityName + def.name + 'の坪単価は中央値 ' + fmt(d.tsubo) + '円/坪（㎡単価 ' + fmt(d.median) + '円/㎡、取引 ' + d.n + '件）。' + (d.n < 5 ? '' : '価格レンジ（' + fmt(d.q25) + '〜' + fmt(d.q75) + '円/㎡）') +
     (built.results.length ? (d.n < 5 ? 'AGEnt-YeLLの成約実績 ' : 'と、AGEnt-YeLLの成約実績 ') + built.results.length + '件を掲載。' : (d.n < 5 ? '' : 'を掲載。')) +
+    (def.landPrice && def.landPrice.desc ? def.landPrice.desc : '') +
     (data.source || '') + 'をもとに集計（' + updatedJ + '時点）。';
   const ld = [
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList',

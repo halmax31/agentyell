@@ -661,6 +661,12 @@ function postAreaNavHtml(p, areas) {
     + (fs.existsSync(path.join(ROOT, 'data', primary.slug, 'index.html'))
       ? `<a class="cms-chip" href="/data/${esc(primary.slug)}/" data-track="post-to-area-data">${esc(primary.city)}の地区別 坪単価・相場データ</a>` : '')
     + (primary.count > 0 ? `<a class="cms-chip" href="/blog/area/${esc(primary.slug)}/" data-track="post-to-area-blog">${esc(primary.city)}の空き家・相続コラム一覧</a>` : '')
+    // 川西市が主エリアの記事のみ: 空き家受け皿と清和台データへの文脈リンク(2026-12-21。
+    // コラム本文からの被リンクが無かったため、エリア導線の並びに追加)
+    + (primary.slug === 'kawanishi'
+      ? '<a class="cms-chip" href="/akiya/" data-track="post-to-akiya">川西市の空き家売却・相談</a>'
+        + '<a class="cms-chip" href="/data/kawanishi/seiwadai-nishi/#landprice" data-track="post-to-seiwadai">清和台の坪単価・公示地価</a>'
+      : '')
     + '<a class="cms-chip" href="/area/" data-track="post-to-area-index">対応エリアの一覧</a>';
   return `<nav aria-label="エリア別の相場・売却情報">
   <h2 class="cms-h2">お住まいのエリアの相場・売却情報</h2>
