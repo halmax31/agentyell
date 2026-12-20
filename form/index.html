@@ -1124,6 +1124,12 @@ function doAssess(){
 
   var qs=Object.keys(params).map(k=>k+'='+encodeURIComponent(params[k])).join('&');
   var s=document.createElement('script');
+  s.onerror=function(){
+    if(assessPhase==='loading'){
+      funnelEvent('form_submit_error',{reason:'network'});
+      showResult({success:false,error:'network',fallback:true,cityDistrict:params.cityDistrict});
+    }
+  };
   s.src=GAS_URL+'?'+qs+'&callback=showResult';
   document.head.appendChild(s);
 
