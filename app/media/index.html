@@ -67,6 +67,12 @@ fetch('/app/media/data.json',{cache:'no-store'}).then(function(r){
   var h='';
   h+='<h2>⚠️ 要確認・お知らせ</h2>';
   d.alerts.forEach(function(a){h+='<div class="alert '+(a.level==='info'?'info':'')+'">'+esc(a.text)+'</div>'});
+  if(d.metrics){h+='<h2>📊 '+esc(d.metrics.label)+'</h2><div class="cards">';
+  d.metrics.cards.forEach(function(m){
+    h+='<div class="card"><div class="name">'+esc(m.name)+'</div><div class="headline">'+esc(m.headline)+'</div><ul>';
+    m.lines.forEach(function(l){h+='<li>'+esc(l)+'</li>'});
+    h+='</ul></div>';
+  });h+='</div>';}
   h+='<h2>媒体ごとの今</h2><div class="cards">';
   d.media.forEach(function(m){
     h+='<div class="card"><div class="name">'+m.icon+' '+esc(m.name)+'</div><div class="headline">'+esc(m.headline)+'</div><ul>';
