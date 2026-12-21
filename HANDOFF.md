@@ -10,7 +10,9 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
-- 2026-12-21: 体験査定を主役・LINEは相談だけ脇に実装（BERGER、Taki指示「これ実装」）。/taiken/新設（タップ式サンプル計算→全画面→住所・メール必須の専用画面→既存査定API、サンプル/保証なし明記、GA4 taiken_view＋data-track、同意ゲート・免許番号・sitemap追加）。トップ（査定タブ・下部CTA・スマホ固定バー・PCレール）と/akiya/下部CTAの主役を/taiken/へ、LINEは「相談だけはこちら」表記で維持。テストworktree先行・verify-site 302/302・モバイル390px確認・Claude法務チェック重大指摘なし。残: 実機視覚確認、反応（taiken_view→査定完了率）観測。
+- 2026-12-21: 他社事例第10回#118〜122実装（BERGER）。ファクト一次確認＋Claude法務（条件付き可・指摘反映）後、#118リースバック比較／#119再建築不可・接道／#120成年後見・処分許可のFAQ3件を/akiya/可視＋JSON-LDへ追加、#118〜122内部キット research/case10-internal-kit-2026-12-21.md 作成。運用開始は父確認後（father-mail-pending追加候補5件）。verify-site 297/297。残: 本番表示確認、父確認、#120改正法施行時のFAQ見直し。
+
+- 2026-12-21: 他社事例第10回#118〜122実装（BERGER）。ファクト一次確認＋Claude法務（条件付き可・指摘反映）後、#118リースバック比較／#119再建築不可・接道／#120成年後見・処分許可のFAQ3件を/akiya/可視＋JSON-LDへ追加、#118〜122内部キット research/case10-internal-kit-2026-12-21.md 作成。運用開始は父確認後（father-mail-pending追加候補5件）。verify-site 297/297。残: 本番表示確認、父確認、#120改正法施行時のFAQ見直し。
 
 - 2026-12-17: 同意ゲート案A+実装（BERGER）。Meta Pixel＋Clarityは同意があるまで読み込まない共通 assets/consent.js（ver=1、localStorage {consent,ver,at}、12か月・版変更で聞き直し、フッター「広告の計測の設定」で撤回可、不同意・撤回で _fbp/_fbc/_clck/_clsk 削除、同意前イベント後送りなし）を計測270ページへ一括置換（scripts/bake-consent-gate.js、生成元build-ad-lp同期、bake-meta-pixel廃止）。privacy §7に送信先表（Google/Microsoft/Meta・送信情報・目的・送信先利用・タイミング）と撤回方法、国土地理院送信（番地まで）を追記、査定フォームにも注記。GASは国土地理院へ送る住所を番地までに切り取る stripToBanchi_ をテスト→本番@247反映。提供記録ひな形 research/consent-provision-record-2026-12-17.md。verify-site 297/297、同意前後スタブDOMテスト11件パス。残: GA4設定（シグナル/データ共有/Google広告リンク）の管理画面確認、実機バナー視覚確認。
 
