@@ -26,7 +26,7 @@ const PAGES = [
   'area/itami/index.html', 'area/kobe/index.html', 'area/kyoto/index.html',
   'area/neyagawa/index.html', 'area/nishinomiya/index.html', 'area/osaka/index.html', 'area/ikeda/index.html',
   'area/takarazuka/index.html', 'buyer/index.html', 'for-agent/index.html', 'partners/index.html',
-  'form/index.html', 'privacy/index.html', 'sell/index.html', 'staff/koji/index.html',
+  'form/index.html', 'taiken/index.html', 'privacy/index.html', 'sell/index.html', 'staff/koji/index.html',
   'voice/index.html', 'terms/index.html', 'blog/index.html',
   // IGプロフィール用リンク集（noindex。2026-12-11 追加）
   'links/index.html',
@@ -252,7 +252,7 @@ section('9. 内部リンク全数チェック(存在しないページへのリ�
     }
   };
   for (const d of scanDirs) scanRecursive(path.join(ROOT, d), `/${d}/`);
-  for (const d of ['results', 'sitemap', 'voice', 'akiya', 'buyer', 'form', 'privacy', 'about']) {
+  for (const d of ['results', 'sitemap', 'voice', 'akiya', 'buyer', 'form', 'privacy', 'about', 'taiken']) {
     if (fs.existsSync(path.join(ROOT, d, 'index.html'))) existing.add(`/${d}/`);
   }
 
