@@ -1096,3 +1096,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証: verify-site第51節追加で **2946/2946パス**。commit `18bf1bf4`（2ファイル、他作業research除外）push済み。本番はpush直後時点で未反映（taiken noscript 0件、200維持）。
 - 作るたび診断: ①ちゃちさ○通常表示は初期質問文のみで見た目不変 ②数字・図表○既存維持 ③感覚読み○JS無効・読込前でも質問と次の導線が分かる ④CTA○フォーム・電話導線を明示、計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 残り: 第54〜63弾の本番反映再確認（site-polish.css版数l・forced-colors／form `role="checkbox"`・aeScrollBehavior／字幕VTT／voice radiogroup・lp-ad check-title／kaitori相互リンク／track.js版数r・ae-contact-link／geo-area.css版数g／takeover inert・satei-switch.js版数b／taiken noscript）。従来の判断要は不変: 実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+### 第64弾（.vercelignore全階層一致でサイト動画が本番404だった事故の是正）
+- 本番反映再確認（第54〜63弾）: 反映済みを実測。トップ版数site-polish.css `20261226l`・track.js `20261226r`・geo-area.css `20261226g`・satei-switch.js `20261226b`、form `role="checkbox"`／aeScrollBehavior、voice radiogroup、taiken noscript、前編「売却実績12件」0件。トップ200・Last-Modified 2026-12-25 23:43 UTC。デプロイ遅れ解消。ただし字幕VTTだけ404のまま。
+- 診断: VTTだけでなく `assets/video/` 配下すべて（紹介60/90秒・悩み30秒4本・ポスター）が本番404。原因は第17弾で内部 `video/` を除外した `.vercelignore` の先頭/なし `video` が全階層に一致し、`assets/video/` まで除外していたこと（gitignore仕様）。同型の衝突は他パターンに無し（README.mdの入れ子は明示除外済み）。
+- 修正: ルート直下パターン全件を `/` 固定（/video・/research・/docs等）、注意コメント追加。テスト空間（git worktree）で先行検証後に本番ツリーへ適用。
+- 検証: verify-site第52節追加（先頭/なしパターン検出＋PAGESの動画参照先実在）で **3004/3004パス**。commit `0c40c987`（2ファイル、他作業research除外）push済み。本番はpush後約2分時点で未反映（VTT 404・トップLast-Modified据え置き、デプロイ遅れ）。
+- 作るたび診断: ①ちゃちさ○見た目不変（動画・ポスターが表示されるようになる） ②数字・図表○既存維持、字幕も届く ③感覚読み○動画が見られる前提が回復 ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 残り: 第64弾の本番反映再確認（assets/video/about-top60-ja.vtt・about-top60-web.mp4・worry動画が200、research/等内部資料が404のまま）。従来の判断要は不変: 実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
