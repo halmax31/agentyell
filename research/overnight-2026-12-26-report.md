@@ -529,3 +529,6 @@ inline旧色1,264件物理置換、本番旧色0件、verify322/322。範囲外1
 - ④CTA: 合格（既存維持） — CTA位置・文言・data-track不変。dataのCTA題がh3になり導線の塊として拾える。
 - 併用: verify-site 322/322パス。本文テキスト・title/meta/robots・法務文言はHEADと機械照合で一致（LPは再生成の空行3行のみ差分）。AI臭チェック: 新規文言ゼロ。
 - 結論: 公開可。
+
+## 担当AF完了 4d92615c
+LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322。本番最終実測（02:27 JST）: 対象22URL全200・旧色0・og寸法/locale全件有・h3は全22URLで1件以上（norikae6/kaitori13/sozoku7/satei5、data3/data川西2/清和台西5、lp.css v20261226g反映確認）。
