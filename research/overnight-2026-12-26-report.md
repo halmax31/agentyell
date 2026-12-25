@@ -1010,3 +1010,12 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：verify-site第41節追加で **2366/2366パス**。commit `8dc10672` push済み（research除外）。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○読み上げで「エールくん」の重複が消える ④CTA○導線・計測・文言不変。法務文言・title・metaは不変、/akiya/本文は不触（版数行のみ）。
 - 残り：第45〜53弾の本番反映再確認（track.js版数q・ailekun配線）。従来の判断要は不変：実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+## 夜通し第54弾：forced-colors（ハイコントラスト）対応
+- 本番反映再確認（第45〜53弾）：未反映のまま。トップ200・Last-Modified 2026-12-25 23:13 UTC、track.js版数20261226l（第53弾はq）。デプロイ遅れ継続。
+- 診断：`@media(forced-colors:active)` が全ページ欠落。Windowsハイコントラスト等で背景色が強制置換される環境では、色だけで示すCTA・選択状態・黄リングのフォーカス表示が消える（ラベル無しSVG17件は全てaria-hidden親の中で問題なし、汎用リンク文言・iframe title欠落も0件を確認済みで、次に効く穴はここだった）。
+- 実行：共通CSS site-polish.cssにforced-colorsブロック追加。フォーカスはHighlight 3px、リンクはLinkText、ボタン・入力・CTA系リンク・skip linkにButtonText輪郭、選択中タブ・チップにHighlight内側輪郭、写真・動画はforced-color-adjust:noneで色保持。版数site-polish.css `20261226k→l` を280ファイル（生成器5本含む）へ反映（HTML・生成器の差分は版数行のみ機械確認）。テスト用コピーで構文確認後に本番CSSへ適用。
+- 検証：verify-site第42節追加で **2424/2424パス**。commit `226d79cc` push済み（282ファイル、他作業research除外）。
+- 作るたび診断：①ちゃちさ○通常表示は不変 ②数字・図表○既存維持、写真・動画の色は保持 ③感覚読み○ハイコントラストでもCTA・選択状態・フォーカス位置が分かる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文不触（版数行のみ）。
+- 本番実測：push直後時点で未反映（site-polish.css版数k・forced-colors 0件、トップ200・Last-Modified 2026-12-25 23:15 UTC）。
+- 残り：第45〜54弾の本番反映再確認（track.js版数q／site-polish.css版数l・forced-colors）。従来の判断要は不変：実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
