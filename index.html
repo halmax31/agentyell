@@ -456,6 +456,26 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
   .photo-strip img,.guide-card img{transition:none}
   html{scroll-behavior:auto}
 }
+/* 2026-12-26 U2: 主導線6枚以外の選択肢をdetailsで塊化し初期表示を絞る（リンク・文言・data-track不変） */
+.guide-other .guide-other-grid{display:block}
+.guide-other .guide-fold{border-top:1px solid #E0DDD5}
+.guide-other .guide-fold summary{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 2px;font-size:15.5px;font-weight:700;color:var(--navy-d);cursor:pointer;list-style:none}
+.guide-other .guide-fold summary::-webkit-details-marker{display:none}
+.guide-other .guide-fold summary::after{content:"›";margin-left:auto;font-size:24px;line-height:1;font-weight:700;color:#C93366;transition:transform .2s}
+.guide-other .guide-fold[open] summary::after{transform:rotate(90deg)}
+.guide-other .guide-fold .fold-n{font-size:13.5px;font-weight:700;color:var(--muted)}
+.guide-other .guide-fold-links{display:flex;flex-wrap:wrap;gap:2px 6px;padding:0 0 12px}
+.guide-other .guide-fold-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;font-size:14px;font-weight:700;color:var(--navy)}
+.guide-other .guide-fold-links a:hover{color:#C93366;text-decoration:underline}
+.hd-embed .hd-fold{margin-top:6px}
+.hd-embed .hd-fold summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 2px;font-size:14px;font-weight:700;color:var(--navy-d);cursor:pointer;list-style:none}
+.hd-embed .hd-fold summary::-webkit-details-marker{display:none}
+.hd-embed .hd-fold summary::after{content:"›";margin-left:auto;font-size:22px;line-height:1;font-weight:700;color:#C93366;transition:transform .2s}
+.hd-embed .hd-fold[open] summary::after{transform:rotate(90deg)}
+.hd-embed .hd-cities a{min-height:44px}
+.guide-other .guide-fold summary:focus-visible,.hd-embed .hd-fold summary:focus-visible{outline:3px solid #0F2660;outline-offset:2px;box-shadow:0 0 0 6px #FFD166;border-radius:8px}
+@media(min-width:821px){.guide-other .guide-other-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}}
+@media(prefers-reduced-motion:reduce){.guide-other .guide-fold summary::after,.hd-embed .hd-fold summary::after{transition:none}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
@@ -714,24 +734,30 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
     <div class="guide-other rv">
       <h3>その他のページ</h3>
       <nav class="guide-other-grid" aria-label="その他のページ">
-        <div class="guide-other-group">
-          <h4>買う方へ</h4>
-          <a href="/buyer/" data-track="guide-buyer">買いたい方</a>
-          <a href="/sell/" data-track="guide-sell">売物件一覧</a>
-        </div>
-        <div class="guide-other-group">
-          <h4>業者・専門家の方へ</h4>
-          <a href="/for-agent/" data-track="guide-agent">業者・士業の方</a>
-          <a href="/akiya/shien-hojin/" data-track="guide-shien">支援法人について</a>
-        </div>
-        <div class="guide-other-group">
-          <h4>ツール・制度</h4>
-          <a href="/akiya/kanri/" data-track="guide-kanri">空き家管理</a>
-          <a href="/tools/tax-check/" data-track="guide-tax">固定資産税チェック</a>
-          <a href="/lp/norikae/" data-track="guide-norikae">販売中の家の原因診断</a>
-          <a href="/blog/" data-track="guide-blog">コラム</a>
-          <a href="/links/" data-track="guide-links">リンク集</a>
-        </div>
+        <details class="guide-fold">
+          <summary>困りごと・売り方<span class="fold-n">3件</span></summary>
+          <div class="guide-fold-links">
+            <a href="/akiya/kanri/" data-track="guide-kanri">空き家管理</a>
+            <a href="/tools/tax-check/" data-track="guide-tax">固定資産税チェック</a>
+            <a href="/lp/norikae/" data-track="guide-norikae">販売中の家の原因診断</a>
+          </div>
+        </details>
+        <details class="guide-fold">
+          <summary>実績・会社・コラム<span class="fold-n">2件</span></summary>
+          <div class="guide-fold-links">
+            <a href="/blog/" data-track="guide-blog">コラム</a>
+            <a href="/akiya/shien-hojin/" data-track="guide-shien">支援法人について</a>
+          </div>
+        </details>
+        <details class="guide-fold">
+          <summary>その他<span class="fold-n">4件</span></summary>
+          <div class="guide-fold-links">
+            <a href="/buyer/" data-track="guide-buyer">買いたい方</a>
+            <a href="/sell/" data-track="guide-sell">売物件一覧</a>
+            <a href="/for-agent/" data-track="guide-agent">業者・士業の方</a>
+            <a href="/links/" data-track="guide-links">リンク集</a>
+          </div>
+        </details>
       </nav>
     </div>
   </div>
@@ -773,10 +799,12 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
         <ul class="hd-suggest" id="hdSuggest" hidden></ul>
         <div class="hd-result" id="hdResult" hidden></div>
         </form>
-        <p class="hd-cities-label">市・町から選ぶ（メイン11市・町）</p>
+        <details class="hd-fold">
+        <summary>市・町から選ぶ（メイン11市・町）</summary>
         <div class="hd-cities">
           <a href="/area/kawanishi/#calc" data-track="hero-city-kawanishi">川西市</a><a href="/area/inagawa/#calc" data-track="hero-city-inagawa">猪名川町</a><a href="/area/takarazuka/#calc" data-track="hero-city-takarazuka">宝塚市</a><a href="/area/itami/#calc" data-track="hero-city-itami">伊丹市</a><a href="/area/amagasaki/#calc" data-track="hero-city-amagasaki">尼崎市</a><a href="/area/kobe/#calc" data-track="hero-city-kobe">神戸市</a><a href="/area/osaka/#calc" data-track="hero-city-osaka">大阪市</a><a href="/area/nishinomiya/#calc" data-track="hero-city-nishinomiya">西宮市</a><a href="/area/neyagawa/#calc" data-track="hero-city-neyagawa">寝屋川市</a><a href="/area/kyoto/#calc" data-track="hero-city-kyoto">京都市</a><a href="/area/ikeda/#calc" data-track="hero-city-ikeda">池田市</a>
         </div>
+        </details>
       </div>
           </section>
           <section class="ssw-panel" aria-label="相談だけはこちら（LINE）">
