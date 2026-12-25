@@ -898,3 +898,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行：megamenu.jsで閉時 inert 付与（開時解除、閉時はハンバーガーへフォーカスを戻してから付与）、開時はTabをドロワー内の表示中要素で循環（先頭/末尾折返し・外なら先頭へ引き戻し）。megamenu.cssは閉時 visibility:hidden（閉じアニメーション後に隠す transition 遅延付き）・開時 visible。版数 megamenu.js?v=20261226b→c／megamenu.css?v=20261226g→h（追跡255ファイル、HTML差分は版数行のみ機械確認）。verify第27節追加で1554/1554パス。commit c796c7f5 push済み（git add -u限定・research除外、258ファイル）。
 - 作るたび診断：①ちゃちさ○見た目・開閉アニメーション不変 ②数字・図表○既存維持 ③感覚読み○見えないメニューへTabで迷い込まない、開いている間も現在地が分かる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文不触（版数行のみ）。
 - 本番実測：push直後時点で未反映見込み（デプロイ遅れ）。次弾で第33〜39弾まとめて再確認（megamenu.js inert／版数c・h）。
+
+## 夜通し第40弾（08:09〜、地区相場・税チェッカー結果の読み上げ）
+- 本番反映再確認：第33〜39弾は未反映のまま（megamenu.js inert 0件・版数b、track.js aria-modal 0件、トップ200）。デプロイ遅れ継続。
+- 診断：地区相場の概算結果（.dist-result）と地区一覧の表示件数（.dist-count）、固定資産税チェッカー結果（.tc-result）に aria-live が無く、入力・検索・判定の結果が読み上げられなかった。税チェッカーは未回答時にスクロールのみでフォーカス移動も無し（第36・37弾で直した型の未波及）。
+- 実行：district.jsで概算結果に role=status・aria-live=polite・aria-atomic、一覧件数に role=status・aria-live=polite。revamp.jsで税チェッカー結果に role=status・aria-live=polite・tabindex=-1＋判定後にフォーカス、未回答時は最初の未回答質問のラジオへフォーカス。版数 district.js?v=20261212→20261226a（11ファイル＋生成器bake-area-p0同期）、revamp.jsに版数20261226a付与（14ファイル）。HTML差分は版数行のみ。verify第28節追加で1612/1612パス。commit 5608a0b8 push済み（git add -u限定・research除外、18ファイル）。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持、概算・件数・判定結果が読み上げで分かる ③感覚読み○結果へ現在地が移る ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文不触。
+- 本番実測：push直後時点で未反映（district.js aria-live 0件、/area/kawanishi/・/tools/tax-check/ 200）。次弾で第33〜40弾まとめて再確認。
