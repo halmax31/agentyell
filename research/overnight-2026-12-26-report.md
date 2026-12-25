@@ -1080,3 +1080,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証: verify-site第49節追加で **2830/2830パス**。commit `dfb062e3`（7ファイル、他作業research除外）push済み。
 - 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○閉じた画面・非表示パネルへTabや読み上げで迷い込まない ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 残り: 第54〜61弾の本番反映再確認（site-polish.css版数l・forced-colors／form `role="checkbox"`／字幕VTT／voice radiogroup・lp-ad check-title／kaitori相互リンク／track.js版数r・ae-contact-link／geo-area.css版数g／takeover inert・satei-switch.js版数b）。従来の判断要は不変: 実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+### 第62弾（JSなめらかスクロールの動きを減らす設定対応）
+- 本番反映再確認（第54〜61弾）: 未反映のまま。トップ・form・voice・about・blog/kaitori-chukai-1とも200、トップ版数はsite-polish.css `20261226k`・track.js `20261226q`・geo-area.css `20261226f`・satei-switch.js `20261226a`、forced-colors／form `role="checkbox"`／voice radiogroupとも0件、字幕VTT 404、前編に「売却実績12件」残存。Last-Modifiedトップ2026-12-25 23:28 UTC。デプロイ遅れ継続。
+- 診断: CSS側はsite-polishでprefers-reduced-motion対応済み（scroll-behavior:auto）だが、JSの `behavior:'smooth'` 固定がform4件・taiken7件に残り、「動きを減らす」設定でも画面がなめらかに流れて酔い・見失いの原因になっていた（revamp.js・voiceは対応済みを確認）。
+- 修正: form・taikenに `aeScrollBehavior()`（reduced-motion時は'auto'、通常は'smooth'）を新設し全11件を置換。テスト空間（git worktree）で先行検証（インラインscript構文・helperのauto/smooth切替）後に本番ツリーへ適用。
+- 検証: verify-site第50節追加で **2888/2888パス**。commit `909f5aa3`（3ファイル、他作業research除外）push済み。本番はpush直後時点で未反映（form・taikenともaeScrollBehavior 0件、トップ200維持）。
+- 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○動きを減らす設定では即座に目的位置へ移る ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 残り: 第54〜62弾の本番反映再確認（site-polish.css版数l・forced-colors／form `role="checkbox"`・aeScrollBehavior／字幕VTT／voice radiogroup・lp-ad check-title／kaitori相互リンク／track.js版数r・ae-contact-link／geo-area.css版数g／takeover inert・satei-switch.js版数b）。従来の判断要は不変: 実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
