@@ -741,6 +741,22 @@ for (const p of PAGES) {
   else pass(`${p}: satei-switch版数 OK`);
 }
 
+section('31. 診断シートのステップ移動フォーカス');
+{
+  const diag = fs.readFileSync(path.join(ROOT, 'assets/diag.js'), 'utf8');
+  const problems = [];
+  if (!diag.includes("wrap.setAttribute('aria-label', lastQuestion)")) problems.push('選択肢グループの質問ラベルなし');
+  if (!diag.includes('focusFirst(wrap)')) problems.push('次ステップ先頭へのフォーカスなし');
+  if (!diag.includes('rh.focus({ preventScroll: true })')) problems.push('結果見出しへのフォーカスなし');
+  if (problems.length === 0) pass('診断シートのステップ移動配線 OK');
+  else fail(`診断シート: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('diag.js?v=20261226k')) fail(`${p}: diag旧版数のまま`);
+  else pass(`${p}: diag版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

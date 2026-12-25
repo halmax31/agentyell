@@ -254,6 +254,8 @@
   });
 
   function scrollDown() { body.scrollTop = body.scrollHeight; }
+  var lastQuestion = '';
+  function focusFirst(wrap) { var b = wrap.querySelector('button, a[href]'); if (b && sheet.classList.contains('open')) b.focus({ preventScroll: true }); }
   function bubble(text, me, stamp) {
     var row = el('div', 'diag-row' + (me ? ' me' : ''));
     if (!me) {
@@ -261,6 +263,7 @@
       img.src = ICON; img.alt = 'エールくん';
       row.appendChild(img);
     }
+    if (!me) lastQuestion = text;
     var b = el('div', 'diag-bubble', text);
     if (stamp) {
       var s = el('img', 'diag-stamp');
@@ -274,6 +277,8 @@
   /* A: 絵カード選択（2列グリッド、選択で弾む） */
   function cards(list, onPick) {
     var wrap = el('div', 'diag-cards diag-cards-' + list.length);
+    wrap.setAttribute('role', 'group');
+    if (lastQuestion) wrap.setAttribute('aria-label', lastQuestion);
     list.forEach(function (c) {
       var b = el('button', 'diag-card');
       b.type = 'button';
@@ -299,6 +304,7 @@
     });
     body.appendChild(wrap);
     scrollDown();
+    focusFirst(wrap);
   }
   function restartBtn() {
     var b = el('button', 'diag-restart', '最初から話す');
@@ -342,6 +348,8 @@
     setProgress(1);
     bubble('エールくんだよ、今日はどうしたの？\n近いものを押してね。');
     var wrap=el('div','diag-genres');
+    wrap.setAttribute('role','group');
+    if (lastQuestion) wrap.setAttribute('aria-label', lastQuestion);
     GENRES.forEach(function(g){
       var b=el('button','',g.label); b.type='button';
       b.setAttribute('data-track','diag-genre-'+g.id);
@@ -356,19 +364,19 @@
       });
       wrap.appendChild(b);
     });
-    body.appendChild(wrap); scrollDown();
+    body.appendChild(wrap); scrollDown(); focusFirst(wrap);
   }
   function genreLanding(g){
     setProgress(4);
     var card=el('div','diag-result');
-    card.appendChild(el('h3','',g.title));
+    var gh=el('h3','',g.title); gh.tabIndex=-1; card.appendChild(gh);
     card.appendChild(el('p','',g.desc));
     var a=el('a','diag-cta'+(g.href==='LINE'?' line':''), g.href==='LINE'?'LINEで相談する':'見てみる');
     a.href = g.href==='LINE' ? LINE_URL : g.href;
     if(g.href==='LINE'){a.target='_blank';a.rel='noopener';}
     a.setAttribute('data-track','diag-genre-cta-'+g.id);
     card.appendChild(a); body.appendChild(card);
-    restartBtn(); scrollDown();
+    restartBtn(); scrollDown(); gh.focus({ preventScroll: true });
   }
   function q1cards() {
     setProgress(1);
@@ -715,7 +723,7 @@
       ctaLabel = '読んでみる'; ctaHref = l.href + '&q2=' + answers.q2 + '&q3=' + answers.q3 + '&ds=' + diagCode; ctaTrack = 'diag-result-learn-' + l.from; ctaCls = '';
       subLabel = 'やっぱり人に聞きたい（LINE相談）'; subHref = lineConsultUrl(); subTrack = 'diag-result-learn-line';
     }
-    card.appendChild(el('h3', '', title));
+    var rh = el('h3', '', title); rh.tabIndex = -1; card.appendChild(rh);
     card.appendChild(el('p', '', desc));
     if (kind === 'price') card.appendChild(graphBlock(card));
     if (bo) {
@@ -762,5 +770,6 @@
     bubble('一人で抱えなくて大丈夫。\n諦めるのはまだ早いよ！', false, 'cheer');
     restartBtn();
     scrollDown();
+    rh.focus({ preventScroll: true });
   }
 })();
