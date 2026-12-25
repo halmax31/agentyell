@@ -705,3 +705,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - LINE応答: 「売れない」に媒介契約の種類・残りの期間・報告の行＋解除条件、「売却の流れ」に名義・家族の意向確認（0番目）・AI査定は鑑定評価ではない旨・買取業者との違い/当社は仲介・当社以外費用を追加。法務提案のリンク先 /blog/baikyaku-nagare-1/ は存在しないため入れていない（既存リンク維持）。テスト698件パス（6件追加）→テスト環境push→本番push、version260・両デプロイ@260。SS_ID分離確認、push前リモート差分はLineTalk.jsのみ。
 - ブログkaitori-chukai-1/-2確認: 「当社が買い取ります」等の直接表現はなし。ただし当社仲介の明記もなかったため、冒頭付近に「この記事の『買取』は買取業者に売る場合の話。当社は買取業者ではなく仲介として…」を追加（生成器build-cms.js同期、二重挿入ガード付き）。verify-site 322/322。
 - 診断4項目: ①ちゃちさ○ 型維持・重なり解消 ②数字・図表○ 3か月以内/約4.2倍は根拠ある数字のみ ③感覚読み○ 本文47px・注記31〜38px維持 ④CTA○ 投稿とLINE応答が一致。予約・公開なし（IG）。残り: LINE実機で「売れない」「売却の流れ」確認、シート側原文修正（ブログ注記）。
+
+## 夜通し第17弾A サイト残件（2026-12-26 06:14〜）
+- 診断: 残件候補のうち判断不要で効くのは内部資料の公開除外。実測で research/（追跡300ファイル・78MB）・HANDOFF.md・scripts/verify-site.js・未使用フォント500面・JPG原本が本番URLで200だった。サイトHTML/JS/CSSからresearch/等への参照はコメントのみ（build-cms/build-lp/fonts.css）、sitemap/robotsにも無し、build-cms.jsはresearch/docs/gas/instagram/video/HANDOFF等を読まない（sell/index.html・assets/data/results.json・area/data存在確認のみ）ことを確認。
+- 実施: .vercelignoreへ research/**・HANDOFF.md・CLAUDE.md・DEPLOY.md・docs/**・instagram/**・gas-prod/**・gas-copy/**・video/**・assets/fonts/README.md を追加（リポジトリには残置）。あわせて未使用フォント500面3点（jp/sc/kr計592KB、@font-faceなし・参照0・転送0）も除外。デプロイ削減は追跡分で約81MB。
+- 触らなかったもの: 未使用JPG原本5点（hero-residential-street/akiya-old-wooden-house/area-residential-street/blog-key-handover/blog-calculator-documents、計約1.35MB）はサイト内・og:image参照0を確認したが、外部参照不明の既存判断を維持し残置（便益はデプロイ容量のみ）。blog吹き出しは見出し言い換えの生成文で、差し替えは文言・見た目判断要のため不触。LD住所（GBP確認要）・terms/resultsヒストグラム/フォント見た目変更も不触。scripts/はVercel buildCommand（node scripts/build-cms.js）必須のためvercelignore不可で公開のまま（対策は判断要として残す）。
+- 診断4項目: ①ちゃちさ○ ②動画・数字・図表・動き○ ③感覚読み○ ④CTA○ — いずれもページ・CSS・文言の変更ゼロ（デプロイ除外のみ）で既存維持、360/390/430px横はみ出しも不変。法務文言・title/meta不変、生成器同期不要（生成物に影響なし）。
+- verify-site.js 322/322パス。

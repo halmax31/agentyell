@@ -16,3 +16,28 @@ aelegance-opening-clip.mp3
 assets/video/about-v2-97f07a9a
 assets/video/about-v2-97f07a9a/**
 assets/video/about-top60.mp4
+
+# 内部資料（サイト表示に不使用・公開URLで200だったため除外。リポジトリには残す）
+# 確認済み(2026-12-26): サイトHTML/JS/CSSからresearch/等への参照はコメントのみ、
+# build-cms.jsはこれらを読まない（sell/index.html・assets/data/results.json・area/data存在確認のみ）
+research
+research/**
+HANDOFF.md
+CLAUDE.md
+DEPLOY.md
+docs
+docs/**
+instagram
+instagram/**
+gas-prod
+gas-prod/**
+gas-copy
+gas-copy/**
+video
+video/**
+assets/fonts/README.md
+
+# 未使用フォント500面（@font-faceなし・参照0・転送0。見た目不変でデプロイ容量のみ削減）
+assets/fonts/noto-sans-jp-500.woff2
+assets/fonts/noto-sans-sc-500.woff2
+assets/fonts/noto-sans-kr-500.woff2
