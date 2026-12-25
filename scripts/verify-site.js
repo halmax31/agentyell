@@ -1321,6 +1321,30 @@ for (const p of PAGES) {
   else fail(`${p}: 結果LINE導線なし`);
 }
 
+
+section('58. 公開ページのfavicon・apple-touch-icon統一');
+{
+  // lp-ad6本だけapple-touch-icon・favicon.png・manifestが無く、iPhoneでホーム画面に追加すると汎用アイコンだった。
+  const problems = [];
+  for (const p of PAGES) {
+    const text = readPage(p);
+    if (!text.includes('<link rel="icon" href="/favicon.ico?v=20261212" sizes="16x16 32x32 48x48">')) problems.push(`${p}: favicon.ico標準形なし`);
+    if (!text.includes('<link rel="icon" href="/assets/favicon.png?v=20261212" type="image/png" sizes="192x192">')) problems.push(`${p}: favicon.png標準形なし`);
+    if (!text.includes('<link rel="manifest" href="/manifest.webmanifest">')) problems.push(`${p}: manifestなし`);
+    if (!text.includes('<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261212" sizes="180x180">')) problems.push(`${p}: apple-touch-icon標準形なし`);
+  }
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-ad-lp.js'), 'utf8');
+  if (!gen.includes('apple-touch-icon')) problems.push('build-ad-lp.js: apple-touch-icon生成なし');
+  if (!fs.existsSync(path.join(ROOT, 'assets/apple-touch-icon.png'))) problems.push('apple-touch-icon.png実体なし');
+  if (problems.length === 0) pass('公開ページのfavicon・apple-touch-icon統一 OK');
+  else fail(`アイコン統一: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('apple-touch-icon')) pass(`${p}: apple-touch-icon OK`);
+  else fail(`${p}: apple-touch-iconなし`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
