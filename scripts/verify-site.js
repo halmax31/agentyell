@@ -650,6 +650,25 @@ section('25. 動的表示の読み上げ（管理相談・口コミ入力・体�
   else fail(`動的表示の読み上げ: ${problems.join(', ')}`);
 }
 
+section('26. 診断シートTab循環・同意バナー開き直しのフォーカス');
+{
+  const diag = fs.readFileSync(path.join(ROOT, 'assets/diag.js'), 'utf8');
+  const consent = fs.readFileSync(path.join(ROOT, 'assets/consent.js'), 'utf8');
+  const problems = [];
+  if (!diag.includes("e.key !== 'Tab'")) problems.push('diag Tab循環なし');
+  if (!diag.includes('focusables.indexOf(document.activeElement)')) problems.push('diag シート外フォーカス引き戻しなし');
+  if (!consent.includes("setAttribute('aria-describedby', 'ae-consent-text')")) problems.push('consent 説明文の関連付けなし');
+  if (!consent.includes('showBanner(a)')) problems.push('consent 開き直し元の保持なし');
+  if (!consent.includes('returnFocus.focus()')) problems.push('consent 閉じた後のフォーカス復帰なし');
+  if (problems.length === 0) pass('診断シート・同意バナーのフォーカス配線 OK');
+  else fail(`診断シート・同意バナー: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('diag.js?v=20261226j') || text.includes('consent.js?v=20261226"')) fail(`${p}: diag/consent旧版数のまま`);
+  else pass(`${p}: diag/consent版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

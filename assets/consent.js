@@ -75,19 +75,28 @@
 
   /* ---------- バナー ---------- */
   var banner = null;
-  function closeBanner() { if (banner) { banner.remove(); banner = null; } }
+  var returnFocus = null; // フッターから開き直したときだけ、閉じたら元のリンクへ戻す
+  function closeBanner() {
+    if (!banner) return;
+    banner.remove(); banner = null;
+    if (returnFocus && returnFocus.focus) returnFocus.focus();
+    returnFocus = null;
+  }
   function choose(consent) {
     save(consent);
     closeBanner();
     if (consent) loadTrackers();
     else deleteCookies(); // 撤回・不同意：識別子Cookieを削除（読み込み済みページは次回表示から停止）
   }
-  function showBanner() {
+  function showBanner(fromEl) {
     if (banner || isInternal()) return;
+    returnFocus = fromEl || null;
     banner = document.createElement('div');
     banner.id = 'ae-consent-banner';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', '広告の計測への同意のお願い');
+    banner.setAttribute('aria-describedby', 'ae-consent-text');
+    banner.tabIndex = -1;
     // 見た目だけ圧縮（2026-12-26: 初回表示の下37〜42%を占有していた）。文言・同意ロジックは不変。
     // ボタンは44px（タップ下限）維持、本文14px/行高1.55、余白を詰めて占有率を下げる
     banner.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#fff;color:#222;' +
@@ -96,7 +105,7 @@
       'font-size:14px;line-height:1.55;box-sizing:border-box';
     banner.innerHTML =
       '<div style="max-width:760px;margin:0 auto">' +
-      '<p style="margin:0 0 8px">サイトの使いやすさの改善と広告の効果測定のため、閲覧したページや操作の情報を、' +
+      '<p id="ae-consent-text" style="margin:0 0 8px">サイトの使いやすさの改善と広告の効果測定のため、閲覧したページや操作の情報を、' +
       'Microsoft（Clarity）とMeta（Facebook・Instagramの運営会社）へ送ってもよろしいですか。送信先は米国です。' +
       'お名前・住所・電話番号などは送りません。同意しなくても、査定や相談などすべての機能をご利用いただけます。' +
       '詳しくは<a href="/privacy/#s7" style="color:#2b6cb0;text-decoration:underline">プライバシーポリシー</a>をご覧ください。</p>' +
@@ -109,6 +118,8 @@
     document.body.appendChild(banner);
     document.getElementById('ae-consent-yes').addEventListener('click', function () { choose(true); });
     document.getElementById('ae-consent-no').addEventListener('click', function () { choose(false); });
+    // 初回表示ではフォーカスを奪わない。フッターから開き直したときだけバナーへ移す
+    if (returnFocus) banner.focus();
   }
 
   /* ---------- フッター「広告の計測の設定」リンク ---------- */
@@ -121,7 +132,7 @@
     a.href = '#';
     a.textContent = '広告の計測の設定';
     a.style.cssText = 'color:inherit;text-decoration:underline;opacity:.85';
-    a.addEventListener('click', function (e) { e.preventDefault(); showBanner(); });
+    a.addEventListener('click', function (e) { e.preventDefault(); showBanner(a); });
     wrap.appendChild(a);
     var footer = document.querySelector('footer');
     if (footer) footer.appendChild(wrap);

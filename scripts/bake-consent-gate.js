@@ -7,7 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = process.argv[2] ? path.resolve(process.argv[2]) : path.join(__dirname, '..');
-const TAG = '<script src="/assets/consent.js?v=20261226"></script>';
+const TAG = '<script src="/assets/consent.js?v=20261226a"></script>';
 const SKIP = new Set(['backups', 'node_modules', '.git', 'instagram', 'gas-copy', 'gas-prod',
   'research', 'hidden_files', 'app', 'liff', 'line-admin', 'doc-samples', '.r3work']);
 

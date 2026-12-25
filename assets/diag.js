@@ -237,7 +237,20 @@
   closeBtn.addEventListener('click', close);
   overlay.addEventListener('click', close);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && sheet.classList.contains('open')) close();
+    if (!sheet.classList.contains('open')) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab') return;
+    // aria-modal表示中はTabをシート内で循環させ、背後のページへ迷い込ませない
+    var focusables = Array.prototype.filter.call(
+      sheet.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+      function (elm) { return !elm.disabled && elm.getClientRects().length > 0; }
+    );
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (focusables.indexOf(document.activeElement) === -1) { e.preventDefault(); first.focus(); }
   });
 
   function scrollDown() { body.scrollTop = body.scrollHeight; }

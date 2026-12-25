@@ -4,7 +4,7 @@
 <!-- Clarity -->
 <script id="ae-refill-scrub">/*個人情報URL防御(2026-12-17): refill等の氏名・連絡先・住所入りパラメータは計測タグ(Clarity/GA4/Meta)読込前にメモリへ退避しURLから除去する。新しいメールリンクはフラグメント(#)形式で、サーバーにも送信されない*/try{(function(){var q=new URLSearchParams(location.search);var h=new URLSearchParams((location.hash||'').replace(/^#/,''));var keys=['name','email','tel','addr','case'];var has=q.get('refill')==='1'||h.get('refill')==='1';for(var i=0;i<keys.length;i++){if(q.has(keys[i])||h.has(keys[i]))has=true;}if(!has)return;var m=new URLSearchParams();q.forEach(function(v,k){m.set(k,v);});h.forEach(function(v,k){m.set(k,v);});window.__AE_REFILL_PARAMS=m.toString();var clean=new URLSearchParams();q.forEach(function(v,k){if(k.indexOf('utm_')===0)clean.set(k,v);});history.replaceState(null,'',location.pathname+(clean.toString()?'?'+clean.toString():''));})();}catch(e){}</script>
 <script id="ae-internal-guard">/*内部除外: ?ae_internal=1 で自社端末を計測対象外に(解除は=0)*/try{var _q=new URLSearchParams(location.search);if(_q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(_q.get('ae_internal')==='0')localStorage.removeItem('ae_internal');if(localStorage.getItem('ae_internal')==='1'){window.__AE_INTERNAL=true;window['ga-disable-G-1JHXRYR3V4']=true;}}catch(e){}</script>
-<script src="/assets/consent.js?v=20261226"></script>
+<script src="/assets/consent.js?v=20261226a"></script>
 
 <head>
 <meta charset="UTF-8">
@@ -323,7 +323,7 @@ select{
 <script src="/assets/megamenu.js?v=20261226b" defer></script>
 <script src="/assets/track.js?v=20261226l" defer></script>
 <!-- 診断シートは初期表示に不要なため load後のidle/スクロール/操作で遅延読込（2026-12-26性能P2。CSS→JS順で無地表示を防ぐ） -->
-<script data-diag-loader>(function(){var done=false;function load(){if(done)return;done=true;var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/diag.css?v=20261226j';var s=function(){if(document.querySelector('script[src*="diag.js"]'))return;var j=document.createElement('script');j.src='/assets/diag.js?v=20261226j';j.defer=true;document.head.appendChild(j)};l.onload=s;l.onerror=s;document.head.appendChild(l);setTimeout(s,1200)}function arm(){if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200)}['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});window.addEventListener('scroll',function(){if(window.scrollY>240)load()},{passive:true});if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true})})();</script>
+<script data-diag-loader>(function(){var done=false;function load(){if(done)return;done=true;var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/diag.css?v=20261226j';var s=function(){if(document.querySelector('script[src*="diag.js"]'))return;var j=document.createElement('script');j.src='/assets/diag.js?v=20261226k';j.defer=true;document.head.appendChild(j)};l.onload=s;l.onerror=s;document.head.appendChild(l);setTimeout(s,1200)}function arm(){if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200)}['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});window.addEventListener('scroll',function(){if(window.scrollY>240)load()},{passive:true});if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true})})();</script>
 <link rel="stylesheet" href="/assets/site-polish.css?v=20261226k">
 <style>/* r5a 2026-12-26 ちゃちさ再診断 */
 .trust{color:#fff;font-size:14px}
