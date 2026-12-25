@@ -406,7 +406,7 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
 </div>
 
 <section class="hero hero-photo hero-photo-sm" data-section="hero">
-  <picture class="hero-bg" aria-hidden="true"><source srcset="/assets/img/akiya-overgrown.webp" type="image/webp"><img src="/assets/img/akiya-overgrown.webp" alt="" width="1000" height="1498" fetchpriority="high"></picture>
+  <picture class="hero-bg" aria-hidden="true"><source srcset="/assets/img/akiya-overgrown.webp" type="image/webp"><img src="/assets/img/akiya-overgrown.webp" alt="" role="presentation" aria-hidden="true" width="1000" height="1498" fetchpriority="high"></picture>
   <div class="hero-deco" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-badge"><span class="hero-badge-dot"></span><span>川西市拠点｜兵庫・大阪・京都を中心に空き家売却・相続不動産に対応</span></div>
@@ -558,12 +558,12 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
       <form onsubmit="submitInlineForm(event)" novalidate>
         <div class="form-row">
           <div class="form-field">
-            <label>市区町村名</label>
-            <input type="text" name="city" class="form-input" placeholder="例：川西市" required>
+            <label for="inline-city">市区町村名</label>
+            <input type="text" id="inline-city" name="city" class="form-input" placeholder="例：川西市" required>
           </div>
           <div class="form-field">
-            <label>土地面積（㎡）</label>
-            <input type="number" name="area" class="form-input" placeholder="例：150" min="1">
+            <label for="inline-area">土地面積（㎡）</label>
+            <input type="number" id="inline-area" name="area" class="form-input" placeholder="例：150" min="1">
           </div>
           <div>
             <label class="ak-form-spacer">　</label>
@@ -889,7 +889,7 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
   <div class="ft-in">
     <div class="ft-top">
       <div class="ft-brand">
-        <p class="ft-logo"><span><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55"></picture></span></p>
+        <p class="ft-logo"><span><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" loading="lazy" decoding="async"></picture></span></p>
         <p class="ft-name">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
         <p>〒666-0017 兵庫県川西市火打1丁目20-10-1105</p>
         <p>TEL: <a href="tel:0727028043">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>

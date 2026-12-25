@@ -388,7 +388,7 @@ footer a{color:rgba(255,255,255,.5)}
         <div class="rvc-panel">
           <div class="rvc-head">
             <div class="rvc-head-row">
-              <img class="rvc-head-av" src="/assets/img/ailekun.webp" alt="" width="40" height="40">
+              <img class="rvc-head-av" src="/assets/img/ailekun.webp" alt="" role="presentation" aria-hidden="true" width="40" height="40">
               <span class="rvc-name">エールくん</span>
               <span class="rvc-step" id="rvc-step">1 / 5</span>
             </div>
@@ -400,7 +400,7 @@ footer a{color:rgba(255,255,255,.5)}
       </div>
       <form id="review-form-el" novalidate>
         <div class="field">
-          <label>あなたはどちらですか？ <span style="color:var(--muted);font-size:12px">（任意）</span></label>
+          <label for="r-type">あなたはどちらですか？ <span style="color:var(--muted);font-size:12px">（任意）</span></label>
           <select name="type" id="r-type">
             <option value="">選択してください</option>
             <option value="売却(成約)">売却で成約した</option>
@@ -442,7 +442,7 @@ footer a{color:rgba(255,255,255,.5)}
           </div>
         </div>
         <div class="field">
-          <label>ご感想・コメント <span style="color:var(--pink)">*</span></label>
+          <label for="r-comment">ご感想・コメント <span style="color:var(--pink)">*</span></label>
           <textarea name="comment" id="r-comment" placeholder="一言でも大丈夫です。良かった点も、気になった点も、自由にお書きください。" maxlength="1000" required></textarea>
         </div>
         <div class="submit-area">
@@ -474,7 +474,7 @@ footer a{color:rgba(255,255,255,.5)}
   <div class="ft-in">
     <div class="ft-top">
       <div class="ft-brand">
-        <p class="ft-logo"><span><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55"></picture></span></p>
+        <p class="ft-logo"><span><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" loading="lazy" decoding="async"></picture></span></p>
         <p class="ft-name">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
         <p>〒666-0017 兵庫県川西市火打1丁目20-10-1105</p>
         <p>TEL: <a href="tel:0727028043">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>

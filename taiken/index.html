@@ -546,12 +546,12 @@ html{scroll-behavior:auto}
 <input class="big" id="inZip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="8" placeholder="郵便番号 7桁（例：666-0000）">
 <div class="addr-found" id="addrFound">
 <span id="addrFoundText"></span>
-<div class="banchi"><span>番地（任意）</span><input id="inBanchi" type="text" autocomplete="address-line2" placeholder="例：1-2-3"></div>
+<div class="banchi"><span>番地（任意）</span><input id="inBanchi" type="text" aria-label="番地（任意）" autocomplete="address-line2" placeholder="例：1-2-3"></div>
 </div>
 <p class="sub-note" id="zipNote">郵便番号を入れると、住所が自動で出ます。番地は任意です。</p>
 <button class="manual-link" id="manualToggle" type="button">郵便番号がわからない場合は、住所を手入力する</button>
 <div class="manual-field" id="manualField">
-<input id="inManualAddr" type="text" autocomplete="address-line1" placeholder="例：兵庫県川西市清和台西">
+<input id="inManualAddr" type="text" aria-label="物件の住所（手入力）" autocomplete="address-line1" placeholder="例：兵庫県川西市清和台西">
 <p class="sub-note">市区町村から入力してください。番地まで入れると精度が上がります。</p>
 </div>
 </div>

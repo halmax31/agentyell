@@ -440,7 +440,7 @@ select{
         <label for="f-land"><span class="opt">任意</span> 土地面積</label>
         <div class="two">
           <input type="number" id="f-land" placeholder="100" min="0" step="0.1" onchange="updatePrec()">
-          <select id="f-land-unit" onchange="convertUnit('f-land',this)">
+          <select id="f-land-unit" aria-label="土地面積の単位" onchange="convertUnit('f-land',this)">
             <option value="m2">m²</option>
             <option value="tsubo">坪</option>
           </select>
@@ -452,7 +452,7 @@ select{
         <label for="f-bldg"><span class="opt">任意</span> 建物面積</label>
         <div class="two">
           <input type="number" id="f-bldg" placeholder="50" min="0" step="0.1" onchange="updatePrec()">
-          <select id="f-bldg-unit" onchange="convertUnit('f-bldg',this)">
+          <select id="f-bldg-unit" aria-label="建物面積の単位" onchange="convertUnit('f-bldg',this)">
             <option value="m2">m²</option>
             <option value="tsubo">坪</option>
           </select>
@@ -470,7 +470,7 @@ select{
             <option value="r">令和</option>
             <option value="w">西暦</option>
           </select>
-          <input type="number" id="f-age-year" placeholder="63" min="1" max="150" onchange="updatePrec()" style="display:none;">
+          <input type="number" id="f-age-year" aria-label="築年数の年" placeholder="63" min="1" max="150" onchange="updatePrec()" style="display:none;">
         </div>
         <div class="hint">年号と年数を選択すると精度UP</div>
       </div>
@@ -1408,7 +1408,7 @@ function sendViaLine(){
   <div class="ft-in">
     <div class="ft-top">
       <div class="ft-brand">
-        <p class="ft-logo"><span><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55"></picture></span></p>
+        <p class="ft-logo"><span><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" loading="lazy" decoding="async"></picture></span></p>
         <p class="ft-name">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
         <p>〒666-0017 兵庫県川西市火打1丁目20-10-1105</p>
         <p>TEL: <a href="tel:0727028043">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>

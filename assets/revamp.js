@@ -119,7 +119,7 @@
        <div class="rank-app" data-ranking-app>
          <div class="rank-controls">
            <select class="rank-city" aria-label="市を選ぶ"></select>
-           <input class="rank-search" type="search" placeholder="地区名で検索">
+           <input class="rank-search" type="search" aria-label="地区名で検索" placeholder="地区名で検索">
          </div>
          <div class="rank-hit" aria-live="polite"></div>
          <ol class="rank-list"></ol>

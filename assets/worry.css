@@ -14,8 +14,8 @@
 .stat b small{font-size:15px}
 .stat span{font-size:13px;color:var(--muted);font-weight:700}
 section .wrap{counter-reset:sec}
-section h3{font-size:clamp(21px,4.5vw,26px);margin:52px 0 18px;padding-left:52px;position:relative;line-height:1.5}
-section h3:before{counter-increment:sec;content:counter(sec);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-family:'Noto Sans JP',sans-serif}
+section h2.worry-h{font-family:'Noto Sans JP',sans-serif;font-size:clamp(21px,4.5vw,26px);margin:52px 0 18px;padding-left:52px;position:relative;line-height:1.5}
+section h2.worry-h:before{counter-increment:sec;content:counter(sec);position:absolute;left:0;top:-2px;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-family:'Noto Sans JP',sans-serif}
 section p,section li{font-size:17px;line-height:1.9}
 .check-list li{padding:0;border:0;background:none;margin:10px 0}
 .check-list button{width:100%;text-align:left;font:inherit;font-size:17px;font-weight:600;line-height:1.6;background:var(--cream);border:2px solid var(--border);border-radius:14px;padding:16px 18px 16px 54px;position:relative;cursor:pointer;min-height:56px;color:var(--text)}
@@ -24,8 +24,8 @@ section p,section li{font-size:17px;line-height:1.9}
 .check-list button[aria-pressed="true"]:before{background:var(--pink,#C93366);border-color:var(--pink,#C93366);content:"✓";color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .check-result{display:none;background:#eef4ff;border:2px solid var(--navy);border-radius:16px;padding:20px 22px;margin:18px 0}
 .check-result.show{display:block}
-.check-result h4{margin:0 0 10px;color:var(--navy-d);font-size:18px;display:flex;align-items:center;gap:10px}
-.check-result h4 img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+.check-result h3.worry-sub{margin:0 0 10px;padding-left:0;color:var(--navy-d);font-size:18px;display:flex;align-items:center;gap:10px}
+.check-result h3.worry-sub img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
 .check-result li{margin:8px 0}
 section ol{list-style:none;padding:0;counter-reset:step}
 section ol li{counter-increment:step;position:relative;background:#fff;border:1px solid var(--border);border-left:5px solid var(--navy);border-radius:12px;padding:16px 18px 16px 64px;margin:12px 0}
@@ -35,8 +35,8 @@ section ol li:before{content:counter(step);position:absolute;left:16px;top:16px;
 .tbl-wrap th{background:var(--navy);color:#fff;font-size:16px}
 .tbl-wrap td:first-child{font-weight:700;color:var(--navy-d);background:var(--warm)}
 .video-box{margin:36px 0;background:var(--navy-d);border-radius:20px;padding:26px;color:#fff}
-.video-box h4{margin:0 0 6px;font-size:20px;display:flex;align-items:center;gap:12px}
-.video-box h4 img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}
+.video-box h3.worry-sub{margin:0 0 6px;padding-left:0;color:inherit;font-size:20px;display:flex;align-items:center;gap:12px}
+.video-box h3.worry-sub img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}
 .video-box p{color:rgba(255,255,255,.82);margin:0 0 16px;font-size:15.5px}
 .video-box video{width:100%;aspect-ratio:16/9;display:block;border-radius:14px;background:#000}
 .cta-box{background:linear-gradient(135deg,#fff4f8,#fff);border:2px solid #f6c3d8;border-radius:20px;padding:28px 24px;box-shadow:0 12px 32px rgba(201,51,102,.10)}
@@ -47,7 +47,7 @@ summary{font-size:17px;padding:14px 0;min-height:48px}
  .hero{padding:44px 0 62px}
  .stats{grid-template-columns:repeat(2,1fr);margin-top:-40px}
  .stat b{font-size:28px}
- section h3{padding-left:48px}
+ section h2.worry-h{padding-left:48px}
  .tbl-wrap table,.tbl-wrap tbody,.tbl-wrap tr,.tbl-wrap td{display:block;width:100%}
  .tbl-wrap tr{border-bottom:2px solid var(--border);padding:8px 0}
  .tbl-wrap th{display:none}

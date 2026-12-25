@@ -507,14 +507,14 @@ var bar=document.querySelector('.p0-progress');addEventListener('scroll',functio
       <h3 class="calc-h3">地区を選んで簡易計算</h3>
       <p class="calc-sub">地区を選んで土地面積を入力すると、その地区の取引中央値から参考価格を計算します。<br>そのまま査定申込にも進めます。</p>
       <div class="form-group">
-        <label class="form-label">📍 地区を選択</label>
-        <select class="form-select dist-select">
+        <label class="form-label" for="dist-select">📍 地区を選択</label>
+        <select class="form-select dist-select" id="dist-select">
           <option value="">地区を選んでください</option>
         </select>
       </div>
       <div class="form-group">
-        <label class="form-label">📏 土地面積（㎡）</label>
-        <input type="number" class="form-input dist-area" placeholder="例：100" min="1">
+        <label class="form-label" for="dist-area">📏 土地面積（㎡）</label>
+        <input type="number" class="form-input dist-area" id="dist-area" placeholder="例：100" min="1">
       </div>
       <div class="api-strip">
         <h4>📊 選択地区のデータ</h4>
@@ -556,7 +556,7 @@ var bar=document.querySelector('.p0-progress');addEventListener('scroll',functio
     <h2 class="h2 rv">宝塚市の<span class="pk">地区別単価一覧</span></h2>
     <p class="rv" style="font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.8">以下、宝塚市の82地区について、地区ごとの中央値と取引件数を掲載しています。気になる地区はもちろん、隣接する地区の水準もあわせて確認すると、相場の位置づけがつかみやすくなります。</p>
     <div class="search-wrap">
-      <input type="text" class="dist-search" placeholder="地区名で検索" style="width:100%;max-width:400px;padding:11px 14px;font-size:16px;border:1.5px solid var(--border);border-radius:var(--r);font-family:var(--sans)">
+      <input type="text" class="dist-search" id="dist-search" aria-label="地区名で検索" placeholder="地区名で検索" style="width:100%;max-width:400px;padding:11px 14px;font-size:16px;border:1.5px solid var(--border);border-radius:var(--r);font-family:var(--sans)">
     </div>
     <p class="dist-scroll-hint">表は上下・左右にスクロールできます ↕ ↔</p>
     <div class="dist-table-wrap" tabindex="0" role="region" aria-label="地区別単価一覧（スクロールできます）">
@@ -947,7 +947,7 @@ var bar=document.querySelector('.p0-progress');addEventListener('scroll',functio
   <div class="ft-in">
     <div class="ft-top">
       <div class="ft-brand">
-        <p class="ft-logo"><span><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55"></picture></span></p>
+        <p class="ft-logo"><span><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" loading="lazy" decoding="async"></picture></span></p>
         <p class="ft-name">合同会社エージェントエール（AGEnt-YeLL エージェントエール）</p>
         <p>〒666-0017 兵庫県川西市火打1丁目20-10-1105</p>
         <p>TEL: <a href="tel:0727028043">072-702-8043</a>｜営業時間 10:00〜19:00（日曜・祝日定休）</p>
