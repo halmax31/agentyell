@@ -22,7 +22,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1C3B8C">
     <script id="ae-internal-guard">/*内部除外: ?ae_internal=1 で自社端末を計測対象外に(解除は=0)*/try{var _q=new URLSearchParams(location.search);if(_q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(_q.get('ae_internal')==='0')localStorage.removeItem('ae_internal');if(localStorage.getItem('ae_internal')==='1'){window.__AE_INTERNAL=true;window['ga-disable-G-1JHXRYR3V4']=true;}}catch(e){}</script>
-<script src="/assets/consent.js?v=20261217"></script>
+<script src="/assets/consent.js?v=20261226"></script>
     <link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
 
@@ -523,6 +523,7 @@
 <meta name="twitter:description" content="奈良県の30市区町村、全510地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引3,700件をまとめました（2026年12月14日時点）。">
 <meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
 <link rel="stylesheet" href="/assets/cms.css?v=20261215b">
+<link rel="stylesheet" href="/assets/site-polish.css?v=20261226c">
 <style>
 .data-table-wrap{overflow-x:auto;margin:16px 0 8px}
 .data-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
@@ -580,6 +581,31 @@
 .data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
 .data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
 .data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
+/* 固定バー「案内図」見切れ修正（2026-12-26 担当K）:
+   テンプレ nav{margin-left:40px} が .m-cta に漏れてバーが右へ40pxずれ、
+   さらに丸型LINEボタン（.float-btn-container、bottom24px）が案内図セルに重なっていた。
+   バー自体にLINE導線があるため、スマホでは丸ボタンを出さない（impact.cssの意図どおり）。 */
+.m-cta{margin:0}
+@media(max-width:860px){.float-btn-container{display:none!important}}
+/* 地区表のモバイルカード化（2026-12-26 担当K）:
+   min-width:560pxの横スクロール表を、640px以下では1行=1カードにし、
+   列名は data-label で各値の左に出す。数字・文言は表のまま（表示だけ変更）。 */
+@media(max-width:640px){
+.data-table-wrap{overflow-x:visible}
+.data-district-wrap{overflow-x:hidden;overflow-y:auto;padding:10px;box-sizing:border-box}
+.data-table{display:block;min-width:0;font-size:15px}
+.data-table caption{display:block}
+.data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.data-table tbody{display:block}
+.data-table tr{display:block;border:1px solid #E0DDD5;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fff}
+.data-table td{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border:0;padding:3px 0}
+.data-table td::before{content:attr(data-label);font-size:13.5px;color:#5a5a6a;font-weight:700;flex:none}
+.data-table td:first-child{justify-content:flex-start;font-size:16.5px;font-weight:700;padding:0 0 6px;margin:0 0 4px;border-bottom:1px solid #EDE9E1}
+.data-table td:first-child::before{content:none}
+.data-table .data-band{flex:1 1 100%;min-width:0}
+.data-compare td:first-child{position:static}
+.data-ref,.data-sold{font-size:13px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"奈良県","item":"https://agentyell.jp/data/pref/nara/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"奈良県の地区別 坪単価・相場データ（全510地区）","description":"奈良県の30市区町村、全510地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引3,700件をまとめました（2026年12月14日時点）。","url":"https://agentyell.jp/data/pref/nara/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -642,36 +668,36 @@
 <p style="font-size:15.5px;line-height:1.95;max-width:760px">市区町村名を選ぶと、その市区町村の全地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめた表が見られます。</p>
 <p class="data-note">当社の拠点は兵庫県川西市で、売却相談の対応は兵庫・大阪・京都を中心に行っています。奈良県の物件については、所在地と状況を伺ったうえで対応できるかどうかをご案内します。</p>
 <div class="data-table-wrap"><table class="data-table"><thead><tr><th>市区町村</th><th class="num">地区数</th><th class="num">取引件数</th><th class="num">地区中央値の範囲（円/㎡）</th><th>中央値が最も高い地区</th></tr></thead><tbody>
-<tr><td><a href="/data/nara/">奈良市</a></td><td class="num">119地区</td><td class="num">890件</td><td class="num">1,833〜570,000<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:99.7%"></i></span></td><td>西大寺栄町（570,000円/㎡）</td></tr>
-<tr><td><a href="/data/yamatotakada/">大和高田市</a></td><td class="num">32地区</td><td class="num">210件</td><td class="num">12,889〜140,574<span class="data-band" aria-hidden="true"><i style="left:2.3%;width:22.4%"></i></span></td><td>大中南町（140,574円/㎡）</td></tr>
-<tr><td><a href="/data/yamatokoriyama/">大和郡山市</a></td><td class="num">33地区</td><td class="num">229件</td><td class="num">12,500〜190,443<span class="data-band" aria-hidden="true"><i style="left:2.2%;width:31.2%"></i></span></td><td>魚町（190,443円/㎡）</td></tr>
-<tr><td><a href="/data/tenri/">天理市</a></td><td class="num">28地区</td><td class="num">147件</td><td class="num">5,435〜191,182<span class="data-band" aria-hidden="true"><i style="left:1.0%;width:32.6%"></i></span></td><td>岩室町（191,182円/㎡）</td></tr>
-<tr><td><a href="/data/kashihara/">橿原市</a></td><td class="num">47地区</td><td class="num">339件</td><td class="num">24,706〜158,451<span class="data-band" aria-hidden="true"><i style="left:4.3%;width:23.5%"></i></span></td><td>小槻町（158,451円/㎡）</td></tr>
-<tr><td><a href="/data/sakurai/">桜井市</a></td><td class="num">24地区</td><td class="num">158件</td><td class="num">7,600〜103,226<span class="data-band" aria-hidden="true"><i style="left:1.3%;width:16.8%"></i></span></td><td>大字上之庄（103,226円/㎡）</td></tr>
-<tr><td><a href="/data/gojo/">五條市</a></td><td class="num">7地区</td><td class="num">32件</td><td class="num">5,532〜33,333<span class="data-band" aria-hidden="true"><i style="left:1.0%;width:4.9%"></i></span></td><td>田園（33,333円/㎡）</td></tr>
-<tr><td><a href="/data/gose/">御所市</a></td><td class="num">8地区</td><td class="num">50件</td><td class="num">6,000〜34,375<span class="data-band" aria-hidden="true"><i style="left:1.1%;width:5%"></i></span></td><td>大字東松本（34,375円/㎡）</td></tr>
-<tr><td><a href="/data/ikoma/">生駒市</a></td><td class="num">47地区</td><td class="num">398件</td><td class="num">4,800〜250,148<span class="data-band" aria-hidden="true"><i style="left:0.8%;width:43%"></i></span></td><td>生駒台南（250,148円/㎡）</td></tr>
-<tr><td><a href="/data/kashiba/">香芝市</a></td><td class="num">25地区</td><td class="num">259件</td><td class="num">9,545〜197,945<span class="data-band" aria-hidden="true"><i style="left:1.7%;width:33.1%"></i></span></td><td>すみれ野（197,945円/㎡）</td></tr>
-<tr><td><a href="/data/katsuragi/">葛城市</a></td><td class="num">21地区</td><td class="num">138件</td><td class="num">20,000〜113,333<span class="data-band" aria-hidden="true"><i style="left:3.5%;width:16.4%"></i></span></td><td>八川（113,333円/㎡）</td></tr>
-<tr><td><a href="/data/uda/">宇陀市</a></td><td class="num">5地区</td><td class="num">33件</td><td class="num">13,793〜21,333<span class="data-band" aria-hidden="true"><i style="left:2.4%;width:1.5%"></i></span></td><td>榛原萩原（21,333円/㎡）</td></tr>
-<tr><td><a href="/data/heguri/">平群町</a></td><td class="num">13地区</td><td class="num">80件</td><td class="num">9,231〜99,236<span class="data-band" aria-hidden="true"><i style="left:1.6%;width:15.8%"></i></span></td><td>菊美台（99,236円/㎡）</td></tr>
-<tr><td><a href="/data/sango/">三郷町</a></td><td class="num">11地区</td><td class="num">77件</td><td class="num">30,303〜90,909<span class="data-band" aria-hidden="true"><i style="left:5.3%;width:10.6%"></i></span></td><td>勢野西（90,909円/㎡）</td></tr>
-<tr><td><a href="/data/ikaruga/">斑鳩町</a></td><td class="num">14地区</td><td class="num">117件</td><td class="num">33,929〜178,086<span class="data-band" aria-hidden="true"><i style="left:6.0%;width:25.3%"></i></span></td><td>法隆寺南（178,086円/㎡）</td></tr>
-<tr><td><a href="/data/ando/">安堵町</a></td><td class="num">3地区</td><td class="num">20件</td><td class="num">7,818〜50,000<span class="data-band" aria-hidden="true"><i style="left:1.4%;width:7.4%"></i></span></td><td>大字東安堵（50,000円/㎡）</td></tr>
-<tr><td><a href="/data/kawanishi-nara/">川西町</a></td><td class="num">1地区</td><td class="num">19件</td><td class="num">88,889〜88,889<span class="data-band" aria-hidden="true"><i style="left:15.6%;width:1.5%"></i></span></td><td>大字結崎（88,889円/㎡）</td></tr>
-<tr><td><a href="/data/miyake/">三宅町</a></td><td class="num">4地区</td><td class="num">26件</td><td class="num">18,750〜66,667<span class="data-band" aria-hidden="true"><i style="left:3.3%;width:8.4%"></i></span></td><td>大字伴堂（66,667円/㎡）</td></tr>
-<tr><td><a href="/data/tawaramoto/">田原本町</a></td><td class="num">15地区</td><td class="num">106件</td><td class="num">18,235〜129,247<span class="data-band" aria-hidden="true"><i style="left:3.2%;width:19.5%"></i></span></td><td>大字十六面（129,247円/㎡）</td></tr>
-<tr><td><a href="/data/mitsue/">御杖村</a></td><td class="num">1地区</td><td class="num">7件</td><td class="num">15,954〜15,954<span class="data-band" aria-hidden="true"><i style="left:2.8%;width:1.5%"></i></span></td><td>大字神末（15,954円/㎡）</td></tr>
-<tr><td><a href="/data/takatori/">高取町</a></td><td class="num">2地区</td><td class="num">14件</td><td class="num">22,500〜26,364<span class="data-band" aria-hidden="true"><i style="left:3.9%;width:1.5%"></i></span></td><td>大字観覚寺（26,364円/㎡）</td></tr>
-<tr><td><a href="/data/asuka/">明日香村</a></td><td class="num">2地区</td><td class="num">8件</td><td class="num">11,448〜53,846<span class="data-band" aria-hidden="true"><i style="left:2.0%;width:7.4%"></i></span></td><td>大字檜前（53,846円/㎡）</td></tr>
-<tr><td><a href="/data/kanmaki/">上牧町</a></td><td class="num">10地区</td><td class="num">68件</td><td class="num">29,333〜74,469<span class="data-band" aria-hidden="true"><i style="left:5.1%;width:7.9%"></i></span></td><td>下牧（74,469円/㎡）</td></tr>
-<tr><td><a href="/data/oji/">王寺町</a></td><td class="num">8地区</td><td class="num">55件</td><td class="num">60,526〜179,310<span class="data-band" aria-hidden="true"><i style="left:10.6%;width:20.8%"></i></span></td><td>久度（179,310円/㎡）</td></tr>
-<tr><td><a href="/data/koryo/">広陵町</a></td><td class="num">14地区</td><td class="num">102件</td><td class="num">20,625〜156,436<span class="data-band" aria-hidden="true"><i style="left:3.6%;width:23.8%"></i></span></td><td>馬見中（156,436円/㎡）</td></tr>
-<tr><td><a href="/data/kawai/">河合町</a></td><td class="num">6地区</td><td class="num">43件</td><td class="num">9,730〜94,118<span class="data-band" aria-hidden="true"><i style="left:1.7%;width:14.8%"></i></span></td><td>星和台（94,118円/㎡）</td></tr>
-<tr><td><a href="/data/oyodo/">大淀町</a></td><td class="num">4地区</td><td class="num">44件</td><td class="num">10,000〜15,789<span class="data-band" aria-hidden="true"><i style="left:1.8%;width:1.5%"></i></span></td><td>大字土田（15,789円/㎡）</td></tr>
-<tr><td><a href="/data/shimoichi/">下市町</a></td><td class="num">3地区</td><td class="num">16件</td><td class="num">2,529〜14,000<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:2%"></i></span></td><td>大字新住（14,000円/㎡）</td></tr>
-<tr><td><a href="/data/tenkawa/">天川村</a></td><td class="num">1地区</td><td class="num">6件</td><td class="num">7,458〜7,458<span class="data-band" aria-hidden="true"><i style="left:1.3%;width:1.5%"></i></span></td><td>大字洞川（7,458円/㎡）</td></tr>
-<tr><td><a href="/data/higashiyoshino/">東吉野村</a></td><td class="num">2地区</td><td class="num">9件</td><td class="num">2,308〜27,273<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:4.4%"></i></span></td><td>大字平野（27,273円/㎡）</td></tr>
+<tr><td><a href="/data/nara/">奈良市</a></td><td class="num" data-label="地区数">119地区</td><td class="num" data-label="取引件数">890件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">1,833〜570,000<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:99.7%"></i></span></td><td data-label="中央値が最も高い地区">西大寺栄町（570,000円/㎡）</td></tr>
+<tr><td><a href="/data/yamatotakada/">大和高田市</a></td><td class="num" data-label="地区数">32地区</td><td class="num" data-label="取引件数">210件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">12,889〜140,574<span class="data-band" aria-hidden="true"><i style="left:2.3%;width:22.4%"></i></span></td><td data-label="中央値が最も高い地区">大中南町（140,574円/㎡）</td></tr>
+<tr><td><a href="/data/yamatokoriyama/">大和郡山市</a></td><td class="num" data-label="地区数">33地区</td><td class="num" data-label="取引件数">229件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">12,500〜190,443<span class="data-band" aria-hidden="true"><i style="left:2.2%;width:31.2%"></i></span></td><td data-label="中央値が最も高い地区">魚町（190,443円/㎡）</td></tr>
+<tr><td><a href="/data/tenri/">天理市</a></td><td class="num" data-label="地区数">28地区</td><td class="num" data-label="取引件数">147件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">5,435〜191,182<span class="data-band" aria-hidden="true"><i style="left:1.0%;width:32.6%"></i></span></td><td data-label="中央値が最も高い地区">岩室町（191,182円/㎡）</td></tr>
+<tr><td><a href="/data/kashihara/">橿原市</a></td><td class="num" data-label="地区数">47地区</td><td class="num" data-label="取引件数">339件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">24,706〜158,451<span class="data-band" aria-hidden="true"><i style="left:4.3%;width:23.5%"></i></span></td><td data-label="中央値が最も高い地区">小槻町（158,451円/㎡）</td></tr>
+<tr><td><a href="/data/sakurai/">桜井市</a></td><td class="num" data-label="地区数">24地区</td><td class="num" data-label="取引件数">158件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">7,600〜103,226<span class="data-band" aria-hidden="true"><i style="left:1.3%;width:16.8%"></i></span></td><td data-label="中央値が最も高い地区">大字上之庄（103,226円/㎡）</td></tr>
+<tr><td><a href="/data/gojo/">五條市</a></td><td class="num" data-label="地区数">7地区</td><td class="num" data-label="取引件数">32件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">5,532〜33,333<span class="data-band" aria-hidden="true"><i style="left:1.0%;width:4.9%"></i></span></td><td data-label="中央値が最も高い地区">田園（33,333円/㎡）</td></tr>
+<tr><td><a href="/data/gose/">御所市</a></td><td class="num" data-label="地区数">8地区</td><td class="num" data-label="取引件数">50件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">6,000〜34,375<span class="data-band" aria-hidden="true"><i style="left:1.1%;width:5%"></i></span></td><td data-label="中央値が最も高い地区">大字東松本（34,375円/㎡）</td></tr>
+<tr><td><a href="/data/ikoma/">生駒市</a></td><td class="num" data-label="地区数">47地区</td><td class="num" data-label="取引件数">398件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">4,800〜250,148<span class="data-band" aria-hidden="true"><i style="left:0.8%;width:43%"></i></span></td><td data-label="中央値が最も高い地区">生駒台南（250,148円/㎡）</td></tr>
+<tr><td><a href="/data/kashiba/">香芝市</a></td><td class="num" data-label="地区数">25地区</td><td class="num" data-label="取引件数">259件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">9,545〜197,945<span class="data-band" aria-hidden="true"><i style="left:1.7%;width:33.1%"></i></span></td><td data-label="中央値が最も高い地区">すみれ野（197,945円/㎡）</td></tr>
+<tr><td><a href="/data/katsuragi/">葛城市</a></td><td class="num" data-label="地区数">21地区</td><td class="num" data-label="取引件数">138件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">20,000〜113,333<span class="data-band" aria-hidden="true"><i style="left:3.5%;width:16.4%"></i></span></td><td data-label="中央値が最も高い地区">八川（113,333円/㎡）</td></tr>
+<tr><td><a href="/data/uda/">宇陀市</a></td><td class="num" data-label="地区数">5地区</td><td class="num" data-label="取引件数">33件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">13,793〜21,333<span class="data-band" aria-hidden="true"><i style="left:2.4%;width:1.5%"></i></span></td><td data-label="中央値が最も高い地区">榛原萩原（21,333円/㎡）</td></tr>
+<tr><td><a href="/data/heguri/">平群町</a></td><td class="num" data-label="地区数">13地区</td><td class="num" data-label="取引件数">80件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">9,231〜99,236<span class="data-band" aria-hidden="true"><i style="left:1.6%;width:15.8%"></i></span></td><td data-label="中央値が最も高い地区">菊美台（99,236円/㎡）</td></tr>
+<tr><td><a href="/data/sango/">三郷町</a></td><td class="num" data-label="地区数">11地区</td><td class="num" data-label="取引件数">77件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">30,303〜90,909<span class="data-band" aria-hidden="true"><i style="left:5.3%;width:10.6%"></i></span></td><td data-label="中央値が最も高い地区">勢野西（90,909円/㎡）</td></tr>
+<tr><td><a href="/data/ikaruga/">斑鳩町</a></td><td class="num" data-label="地区数">14地区</td><td class="num" data-label="取引件数">117件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">33,929〜178,086<span class="data-band" aria-hidden="true"><i style="left:6.0%;width:25.3%"></i></span></td><td data-label="中央値が最も高い地区">法隆寺南（178,086円/㎡）</td></tr>
+<tr><td><a href="/data/ando/">安堵町</a></td><td class="num" data-label="地区数">3地区</td><td class="num" data-label="取引件数">20件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">7,818〜50,000<span class="data-band" aria-hidden="true"><i style="left:1.4%;width:7.4%"></i></span></td><td data-label="中央値が最も高い地区">大字東安堵（50,000円/㎡）</td></tr>
+<tr><td><a href="/data/kawanishi-nara/">川西町</a></td><td class="num" data-label="地区数">1地区</td><td class="num" data-label="取引件数">19件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">88,889〜88,889<span class="data-band" aria-hidden="true"><i style="left:15.6%;width:1.5%"></i></span></td><td data-label="中央値が最も高い地区">大字結崎（88,889円/㎡）</td></tr>
+<tr><td><a href="/data/miyake/">三宅町</a></td><td class="num" data-label="地区数">4地区</td><td class="num" data-label="取引件数">26件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">18,750〜66,667<span class="data-band" aria-hidden="true"><i style="left:3.3%;width:8.4%"></i></span></td><td data-label="中央値が最も高い地区">大字伴堂（66,667円/㎡）</td></tr>
+<tr><td><a href="/data/tawaramoto/">田原本町</a></td><td class="num" data-label="地区数">15地区</td><td class="num" data-label="取引件数">106件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">18,235〜129,247<span class="data-band" aria-hidden="true"><i style="left:3.2%;width:19.5%"></i></span></td><td data-label="中央値が最も高い地区">大字十六面（129,247円/㎡）</td></tr>
+<tr><td><a href="/data/mitsue/">御杖村</a></td><td class="num" data-label="地区数">1地区</td><td class="num" data-label="取引件数">7件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">15,954〜15,954<span class="data-band" aria-hidden="true"><i style="left:2.8%;width:1.5%"></i></span></td><td data-label="中央値が最も高い地区">大字神末（15,954円/㎡）</td></tr>
+<tr><td><a href="/data/takatori/">高取町</a></td><td class="num" data-label="地区数">2地区</td><td class="num" data-label="取引件数">14件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">22,500〜26,364<span class="data-band" aria-hidden="true"><i style="left:3.9%;width:1.5%"></i></span></td><td data-label="中央値が最も高い地区">大字観覚寺（26,364円/㎡）</td></tr>
+<tr><td><a href="/data/asuka/">明日香村</a></td><td class="num" data-label="地区数">2地区</td><td class="num" data-label="取引件数">8件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">11,448〜53,846<span class="data-band" aria-hidden="true"><i style="left:2.0%;width:7.4%"></i></span></td><td data-label="中央値が最も高い地区">大字檜前（53,846円/㎡）</td></tr>
+<tr><td><a href="/data/kanmaki/">上牧町</a></td><td class="num" data-label="地区数">10地区</td><td class="num" data-label="取引件数">68件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">29,333〜74,469<span class="data-band" aria-hidden="true"><i style="left:5.1%;width:7.9%"></i></span></td><td data-label="中央値が最も高い地区">下牧（74,469円/㎡）</td></tr>
+<tr><td><a href="/data/oji/">王寺町</a></td><td class="num" data-label="地区数">8地区</td><td class="num" data-label="取引件数">55件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">60,526〜179,310<span class="data-band" aria-hidden="true"><i style="left:10.6%;width:20.8%"></i></span></td><td data-label="中央値が最も高い地区">久度（179,310円/㎡）</td></tr>
+<tr><td><a href="/data/koryo/">広陵町</a></td><td class="num" data-label="地区数">14地区</td><td class="num" data-label="取引件数">102件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">20,625〜156,436<span class="data-band" aria-hidden="true"><i style="left:3.6%;width:23.8%"></i></span></td><td data-label="中央値が最も高い地区">馬見中（156,436円/㎡）</td></tr>
+<tr><td><a href="/data/kawai/">河合町</a></td><td class="num" data-label="地区数">6地区</td><td class="num" data-label="取引件数">43件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">9,730〜94,118<span class="data-band" aria-hidden="true"><i style="left:1.7%;width:14.8%"></i></span></td><td data-label="中央値が最も高い地区">星和台（94,118円/㎡）</td></tr>
+<tr><td><a href="/data/oyodo/">大淀町</a></td><td class="num" data-label="地区数">4地区</td><td class="num" data-label="取引件数">44件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">10,000〜15,789<span class="data-band" aria-hidden="true"><i style="left:1.8%;width:1.5%"></i></span></td><td data-label="中央値が最も高い地区">大字土田（15,789円/㎡）</td></tr>
+<tr><td><a href="/data/shimoichi/">下市町</a></td><td class="num" data-label="地区数">3地区</td><td class="num" data-label="取引件数">16件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">2,529〜14,000<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:2%"></i></span></td><td data-label="中央値が最も高い地区">大字新住（14,000円/㎡）</td></tr>
+<tr><td><a href="/data/tenkawa/">天川村</a></td><td class="num" data-label="地区数">1地区</td><td class="num" data-label="取引件数">6件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">7,458〜7,458<span class="data-band" aria-hidden="true"><i style="left:1.3%;width:1.5%"></i></span></td><td data-label="中央値が最も高い地区">大字洞川（7,458円/㎡）</td></tr>
+<tr><td><a href="/data/higashiyoshino/">東吉野村</a></td><td class="num" data-label="地区数">2地区</td><td class="num" data-label="取引件数">9件</td><td class="num" data-label="地区中央値の範囲（円/㎡）">2,308〜27,273<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:4.4%"></i></span></td><td data-label="中央値が最も高い地区">大字平野（27,273円/㎡）</td></tr>
 </tbody></table></div>
 <p class="data-note">「地区中央値の範囲」は、その市区町村の各地区の中央値（㎡単価）のうち最小のものから最大のものまでの幅で、下の帯はその位置を示しています。掲載は取引事例が3件以上ある地区を持つ市区町村分で、奈良県の全ての自治体を網羅するものではありません。</p>
 <h2 class="cms-h2">他の府県の地区別データ</h2>

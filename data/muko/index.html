@@ -22,7 +22,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1C3B8C">
     <script id="ae-internal-guard">/*内部除外: ?ae_internal=1 で自社端末を計測対象外に(解除は=0)*/try{var _q=new URLSearchParams(location.search);if(_q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(_q.get('ae_internal')==='0')localStorage.removeItem('ae_internal');if(localStorage.getItem('ae_internal')==='1'){window.__AE_INTERNAL=true;window['ga-disable-G-1JHXRYR3V4']=true;}}catch(e){}</script>
-<script src="/assets/consent.js?v=20261217"></script>
+<script src="/assets/consent.js?v=20261226"></script>
     <link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
 
@@ -523,6 +523,7 @@
 <meta name="twitter:description" content="京都府向日市の全5地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引78件をまとめました（2026年12月14日時点）。向日市で売却を考えるときの相場の目安としてご覧いただけます。">
 <meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
 <link rel="stylesheet" href="/assets/cms.css?v=20261215b">
+<link rel="stylesheet" href="/assets/site-polish.css?v=20261226c">
 <style>
 .data-table-wrap{overflow-x:auto;margin:16px 0 8px}
 .data-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
@@ -580,6 +581,31 @@
 .data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
 .data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
 .data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
+/* 固定バー「案内図」見切れ修正（2026-12-26 担当K）:
+   テンプレ nav{margin-left:40px} が .m-cta に漏れてバーが右へ40pxずれ、
+   さらに丸型LINEボタン（.float-btn-container、bottom24px）が案内図セルに重なっていた。
+   バー自体にLINE導線があるため、スマホでは丸ボタンを出さない（impact.cssの意図どおり）。 */
+.m-cta{margin:0}
+@media(max-width:860px){.float-btn-container{display:none!important}}
+/* 地区表のモバイルカード化（2026-12-26 担当K）:
+   min-width:560pxの横スクロール表を、640px以下では1行=1カードにし、
+   列名は data-label で各値の左に出す。数字・文言は表のまま（表示だけ変更）。 */
+@media(max-width:640px){
+.data-table-wrap{overflow-x:visible}
+.data-district-wrap{overflow-x:hidden;overflow-y:auto;padding:10px;box-sizing:border-box}
+.data-table{display:block;min-width:0;font-size:15px}
+.data-table caption{display:block}
+.data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.data-table tbody{display:block}
+.data-table tr{display:block;border:1px solid #E0DDD5;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fff}
+.data-table td{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border:0;padding:3px 0}
+.data-table td::before{content:attr(data-label);font-size:13.5px;color:#5a5a6a;font-weight:700;flex:none}
+.data-table td:first-child{justify-content:flex-start;font-size:16.5px;font-weight:700;padding:0 0 6px;margin:0 0 4px;border-bottom:1px solid #EDE9E1}
+.data-table td:first-child::before{content:none}
+.data-table .data-band{flex:1 1 100%;min-width:0}
+.data-compare td:first-child{position:static}
+.data-ref,.data-sold{font-size:13px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"京都府","item":"https://agentyell.jp/data/pref/kyoto/"},{"@type":"ListItem","position":4,"name":"向日市","item":"https://agentyell.jp/data/muko/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"京都府向日市の地区別 坪単価・相場データ（全5地区）","description":"京都府向日市の全5地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引78件をまとめました（2026年12月14日時点）。向日市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/muko/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -647,11 +673,11 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
 <div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">京都府向日市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
-<tr data-name="寺戸町"><td>寺戸町</td><td class="num">284,615<span class="data-band" aria-hidden="true"><i style="left:70.7%;width:29.3%"></i><b style="left:85.4%"></b></span></td><td class="num">940,876</td><td class="num">35件</td><td class="num">235,714〜333,333</td></tr>
-<tr data-name="物集女町"><td>物集女町</td><td class="num">247,619<span class="data-band" aria-hidden="true"><i style="left:67.8%;width:13.4%"></i><b style="left:74.3%"></b></span></td><td class="num">818,575</td><td class="num">11件</td><td class="num">226,087〜270,588</td></tr>
-<tr data-name="鶏冠井町"><td>鶏冠井町</td><td class="num">215,054<span class="data-band" aria-hidden="true"><i style="left:62.3%;width:18.4%"></i><b style="left:64.5%"></b></span></td><td class="num">710,922</td><td class="num">10件</td><td class="num">207,692〜268,966</td></tr>
-<tr data-name="上植野町"><td>上植野町</td><td class="num">207,407<span class="data-band" aria-hidden="true"><i style="left:45.0%;width:21.3%"></i><b style="left:62.2%"></b></span></td><td class="num">685,643</td><td class="num">12件</td><td class="num">150,000〜221,053</td></tr>
-<tr data-name="森本町"><td>森本町</td><td class="num">175,058<span class="data-band" aria-hidden="true"><i style="left:11.8%;width:53.2%"></i><b style="left:52.5%"></b></span></td><td class="num">578,704</td><td class="num">10件</td><td class="num">39,286〜216,662</td></tr>
+<tr data-name="寺戸町"><td>寺戸町</td><td class="num" data-label="中央値（円/㎡）">284,615<span class="data-band" aria-hidden="true"><i style="left:70.7%;width:29.3%"></i><b style="left:85.4%"></b></span></td><td class="num" data-label="坪単価（円/坪）">940,876</td><td class="num" data-label="取引件数">35件</td><td class="num" data-label="価格レンジ（円/㎡）">235,714〜333,333</td></tr>
+<tr data-name="物集女町"><td>物集女町</td><td class="num" data-label="中央値（円/㎡）">247,619<span class="data-band" aria-hidden="true"><i style="left:67.8%;width:13.4%"></i><b style="left:74.3%"></b></span></td><td class="num" data-label="坪単価（円/坪）">818,575</td><td class="num" data-label="取引件数">11件</td><td class="num" data-label="価格レンジ（円/㎡）">226,087〜270,588</td></tr>
+<tr data-name="鶏冠井町"><td>鶏冠井町</td><td class="num" data-label="中央値（円/㎡）">215,054<span class="data-band" aria-hidden="true"><i style="left:62.3%;width:18.4%"></i><b style="left:64.5%"></b></span></td><td class="num" data-label="坪単価（円/坪）">710,922</td><td class="num" data-label="取引件数">10件</td><td class="num" data-label="価格レンジ（円/㎡）">207,692〜268,966</td></tr>
+<tr data-name="上植野町"><td>上植野町</td><td class="num" data-label="中央値（円/㎡）">207,407<span class="data-band" aria-hidden="true"><i style="left:45.0%;width:21.3%"></i><b style="left:62.2%"></b></span></td><td class="num" data-label="坪単価（円/坪）">685,643</td><td class="num" data-label="取引件数">12件</td><td class="num" data-label="価格レンジ（円/㎡）">150,000〜221,053</td></tr>
+<tr data-name="森本町"><td>森本町</td><td class="num" data-label="中央値（円/㎡）">175,058<span class="data-band" aria-hidden="true"><i style="left:11.8%;width:53.2%"></i><b style="left:52.5%"></b></span></td><td class="num" data-label="坪単価（円/坪）">578,704</td><td class="num" data-label="取引件数">10件</td><td class="num" data-label="価格レンジ（円/㎡）">39,286〜216,662</td></tr>
 </tbody></table></div>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>

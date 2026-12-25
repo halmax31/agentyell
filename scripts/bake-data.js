@@ -334,6 +334,31 @@ const PAGE_CSS = `<style>
 .data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
 .data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
 .data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
+/* 固定バー「案内図」見切れ修正（2026-12-26 担当K）:
+   テンプレ nav{margin-left:40px} が .m-cta に漏れてバーが右へ40pxずれ、
+   さらに丸型LINEボタン（.float-btn-container、bottom24px）が案内図セルに重なっていた。
+   バー自体にLINE導線があるため、スマホでは丸ボタンを出さない（impact.cssの意図どおり）。 */
+.m-cta{margin:0}
+@media(max-width:860px){.float-btn-container{display:none!important}}
+/* 地区表のモバイルカード化（2026-12-26 担当K）:
+   min-width:560pxの横スクロール表を、640px以下では1行=1カードにし、
+   列名は data-label で各値の左に出す。数字・文言は表のまま（表示だけ変更）。 */
+@media(max-width:640px){
+.data-table-wrap{overflow-x:visible}
+.data-district-wrap{overflow-x:hidden;overflow-y:auto;padding:10px;box-sizing:border-box}
+.data-table{display:block;min-width:0;font-size:15px}
+.data-table caption{display:block}
+.data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.data-table tbody{display:block}
+.data-table tr{display:block;border:1px solid #E0DDD5;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fff}
+.data-table td{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border:0;padding:3px 0}
+.data-table td::before{content:attr(data-label);font-size:13.5px;color:#5a5a6a;font-weight:700;flex:none}
+.data-table td:first-child{justify-content:flex-start;font-size:16.5px;font-weight:700;padding:0 0 6px;margin:0 0 4px;border-bottom:1px solid #EDE9E1}
+.data-table td:first-child::before{content:none}
+.data-table .data-band{flex:1 1 100%;min-width:0}
+.data-compare td:first-child{position:static}
+.data-ref,.data-sold{font-size:13px}
+}
 </style>`;
 
 // ページの枠(head+meta+header/footer)を組み立てる共通処理
@@ -354,6 +379,8 @@ function frame(tpl, o) {
     `<meta name="twitter:description" content="${esc(o.desc)}">`,
     `<meta name="twitter:image" content="${SITE}/assets/og.png">`,
     '<link rel="stylesheet" href="/assets/cms.css?v=20261215b">',
+    // site-polish（2026-12-26 担当K）: AA色・focus-visible・小文字下限を地区/dataへ波及。版数は他ページ最新に合わせる
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226c">',
     PAGE_CSS,
     ...(o.ld || []).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`),
   ].join('\n');
@@ -376,10 +403,10 @@ function districtRow(d, citySlug, soldCount, scaleMax) {
       '<b style="left:' + pctOf(d.median, scaleMax) + '%"></b></span>'
     : '';
   return '<tr' + trAttr + '><td>' + nameHtml + '</td>' +
-    '<td class="num">' + fmt(d.median) + band + '</td>' +
-    '<td class="num">' + fmt(d.tsubo) + '</td>' +
-    '<td class="num">' + d.n + '件</td>' +
-    '<td class="num">' + (d.n < 5 ? '—' : fmt(d.q25) + '〜' + fmt(d.q75)) + '</td></tr>';
+    '<td class="num" data-label="中央値（円/㎡）">' + fmt(d.median) + band + '</td>' +
+    '<td class="num" data-label="坪単価（円/坪）">' + fmt(d.tsubo) + '</td>' +
+    '<td class="num" data-label="取引件数">' + d.n + '件</td>' +
+    '<td class="num" data-label="価格レンジ（円/㎡）">' + (d.n < 5 ? '—' : fmt(d.q25) + '〜' + fmt(d.q75)) + '</td></tr>';
 }
 
 function cityRows(data) {
@@ -406,10 +433,10 @@ function citySummaryTable(rows) {
       ? '<span class="data-band" aria-hidden="true"><i style="left:' + pctOf(r.minMedian, scaleMax) + '%;width:' + Math.max(1.5, pctOf(r.maxMedian - r.minMedian, scaleMax)) + '%"></i></span>'
       : '';
     out.push('<tr><td><a href="/data/' + r.slug + '/">' + esc(r.city) + '</a></td>' +
-      '<td class="num">' + r.districts.length + '地区</td>' +
-      '<td class="num">' + fmt(r.totalN) + '件</td>' +
-      '<td class="num">' + fmt(r.minMedian) + '〜' + fmt(r.maxMedian) + band + '</td>' +
-      '<td>' + (r.top ? esc(r.top.name) + '（' + fmt(r.top.median) + '円/㎡）' : '—') + '</td></tr>');
+      '<td class="num" data-label="地区数">' + r.districts.length + '地区</td>' +
+      '<td class="num" data-label="取引件数">' + fmt(r.totalN) + '件</td>' +
+      '<td class="num" data-label="地区中央値の範囲（円/㎡）">' + fmt(r.minMedian) + '〜' + fmt(r.maxMedian) + band + '</td>' +
+      '<td data-label="中央値が最も高い地区">' + (r.top ? esc(r.top.name) + '（' + fmt(r.top.median) + '円/㎡）' : '—') + '</td></tr>');
   }
   out.push('</tbody></table></div>');
   return out.join('\n');
@@ -571,9 +598,9 @@ function compareTableHtml(data, def) {
     const page = DISTRICT_PAGES.find((x) => x.city === def.city && x.name === name);
     const label = page ? '<a href="/data/' + page.city + '/' + page.d + '/">' + esc(name) + '</a>' : esc(name);
     const strong = name === def.name ? ' style="font-weight:700"' : '';
-    return '<tr' + strong + '><td>' + label + (name === def.name ? '（このページ）' : '') + '</td><td class="num">' + fmt(d.tsubo) + '</td><td class="num">' + fmt(d.median) + '</td><td class="num">' + (d.n < 5 ? '—' : fmt(d.q25) + '〜' + fmt(d.q75)) + '</td><td class="num">' + d.n + '</td></tr>';
+    return '<tr' + strong + '><td>' + label + (name === def.name ? '（このページ）' : '') + '</td><td class="num" data-label="坪単価（円/坪）">' + fmt(d.tsubo) + '</td><td class="num" data-label="㎡単価（円/㎡）">' + fmt(d.median) + '</td><td class="num" data-label="価格レンジ（円/㎡）">' + (d.n < 5 ? '—' : fmt(d.q25) + '〜' + fmt(d.q75)) + '</td><td class="num" data-label="取引件数">' + d.n + '</td></tr>';
   }).join('');
-  return '<div class="data-table-wrap"><table class="data-table data-compare"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(def.name) + 'と近隣地区の相場比較（中央値・表は横にスクロールできます）</caption><thead><tr><th>地区名</th><th class="num">坪単価（円/坪）</th><th class="num">㎡単価（円/㎡）</th><th class="num">価格レンジ（円/㎡）</th><th class="num">取引件数</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="data-note">価格レンジは第1四分位〜第3四分位です。地区ごとに取引件数が違うため、中央値だけで優劣を断定せず、レンジと件数もあわせてご覧ください。</p>';
+  return '<div class="data-table-wrap"><table class="data-table data-compare"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(def.name) + 'と近隣地区の相場比較（中央値）</caption><thead><tr><th>地区名</th><th class="num">坪単価（円/坪）</th><th class="num">㎡単価（円/㎡）</th><th class="num">価格レンジ（円/㎡）</th><th class="num">取引件数</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="data-note">価格レンジは第1四分位〜第3四分位です。地区ごとに取引件数が違うため、中央値だけで優劣を断定せず、レンジと件数もあわせてご覧ください。</p>';
 }
 // 公的地価ブロック(landPrice を持つ地区のみ。他地区は空文字=無影響)。
 // 法務反映(2026-12-21 Claude確認・条件付き可): 用途・地点を数字の直近に明記、

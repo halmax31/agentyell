@@ -22,7 +22,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1C3B8C">
     <script id="ae-internal-guard">/*内部除外: ?ae_internal=1 で自社端末を計測対象外に(解除は=0)*/try{var _q=new URLSearchParams(location.search);if(_q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(_q.get('ae_internal')==='0')localStorage.removeItem('ae_internal');if(localStorage.getItem('ae_internal')==='1'){window.__AE_INTERNAL=true;window['ga-disable-G-1JHXRYR3V4']=true;}}catch(e){}</script>
-<script src="/assets/consent.js?v=20261217"></script>
+<script src="/assets/consent.js?v=20261226"></script>
     <link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
 
@@ -523,6 +523,7 @@
 <meta name="twitter:description" content="大阪府藤井寺市の全24地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引226件をまとめました（2026年12月14日時点）。藤井寺市で売却を考えるときの相場の目安としてご覧いただけます。">
 <meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
 <link rel="stylesheet" href="/assets/cms.css?v=20261215b">
+<link rel="stylesheet" href="/assets/site-polish.css?v=20261226c">
 <style>
 .data-table-wrap{overflow-x:auto;margin:16px 0 8px}
 .data-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
@@ -580,6 +581,31 @@
 .data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
 .data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
 .data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
+/* 固定バー「案内図」見切れ修正（2026-12-26 担当K）:
+   テンプレ nav{margin-left:40px} が .m-cta に漏れてバーが右へ40pxずれ、
+   さらに丸型LINEボタン（.float-btn-container、bottom24px）が案内図セルに重なっていた。
+   バー自体にLINE導線があるため、スマホでは丸ボタンを出さない（impact.cssの意図どおり）。 */
+.m-cta{margin:0}
+@media(max-width:860px){.float-btn-container{display:none!important}}
+/* 地区表のモバイルカード化（2026-12-26 担当K）:
+   min-width:560pxの横スクロール表を、640px以下では1行=1カードにし、
+   列名は data-label で各値の左に出す。数字・文言は表のまま（表示だけ変更）。 */
+@media(max-width:640px){
+.data-table-wrap{overflow-x:visible}
+.data-district-wrap{overflow-x:hidden;overflow-y:auto;padding:10px;box-sizing:border-box}
+.data-table{display:block;min-width:0;font-size:15px}
+.data-table caption{display:block}
+.data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.data-table tbody{display:block}
+.data-table tr{display:block;border:1px solid #E0DDD5;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fff}
+.data-table td{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border:0;padding:3px 0}
+.data-table td::before{content:attr(data-label);font-size:13.5px;color:#5a5a6a;font-weight:700;flex:none}
+.data-table td:first-child{justify-content:flex-start;font-size:16.5px;font-weight:700;padding:0 0 6px;margin:0 0 4px;border-bottom:1px solid #EDE9E1}
+.data-table td:first-child::before{content:none}
+.data-table .data-band{flex:1 1 100%;min-width:0}
+.data-compare td:first-child{position:static}
+.data-ref,.data-sold{font-size:13px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"大阪府","item":"https://agentyell.jp/data/pref/osaka/"},{"@type":"ListItem","position":4,"name":"藤井寺市","item":"https://agentyell.jp/data/fujiidera/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"大阪府藤井寺市の地区別 坪単価・相場データ（全24地区）","description":"大阪府藤井寺市の全24地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引226件をまとめました（2026年12月14日時点）。藤井寺市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/fujiidera/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -648,30 +674,30 @@
 </div>
 <div class="data-search"><label for="district-search"><svg class="data-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：岡）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全24地区</p></div>
 <div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">大阪府藤井寺市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
-<tr data-name="岡"><td>岡</td><td class="num">242,807<span class="data-band" aria-hidden="true"><i style="left:67.5%;width:27%"></i><b style="left:82.0%"></b></span></td><td class="num">802,668</td><td class="num">13件</td><td class="num">200,000〜280,000</td></tr>
-<tr data-name="御舟町"><td>御舟町<span class="data-ref">参考値</span></td><td class="num">231,806<span class="data-band" aria-hidden="true"><b style="left:78.3%"></b></span></td><td class="num">766,301</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="恵美坂"><td>恵美坂</td><td class="num">200,000<span class="data-band" aria-hidden="true"><i style="left:59.5%;width:22.6%"></i><b style="left:67.5%"></b></span></td><td class="num">661,157</td><td class="num">15件</td><td class="num">176,316〜243,243</td></tr>
-<tr data-name="春日丘"><td>春日丘</td><td class="num">194,737<span class="data-band" aria-hidden="true"><i style="left:62.2%;width:24%"></i><b style="left:65.7%"></b></span></td><td class="num">643,759</td><td class="num">14件</td><td class="num">184,138〜255,172</td></tr>
-<tr data-name="小山藤の里町"><td>小山藤の里町</td><td class="num">184,000<span class="data-band" aria-hidden="true"><i style="left:58.7%;width:41.3%"></i><b style="left:62.1%"></b></span></td><td class="num">608,264</td><td class="num">5件</td><td class="num">173,913〜296,213</td></tr>
-<tr data-name="藤井寺"><td>藤井寺</td><td class="num">156,250<span class="data-band" aria-hidden="true"><i style="left:41.3%;width:13.1%"></i><b style="left:52.7%"></b></span></td><td class="num">516,529</td><td class="num">8件</td><td class="num">122,222〜161,111</td></tr>
-<tr data-name="藤ヶ丘"><td>藤ヶ丘</td><td class="num">146,756<span class="data-band" aria-hidden="true"><i style="left:39.3%;width:27%"></i><b style="left:49.5%"></b></span></td><td class="num">485,144</td><td class="num">15件</td><td class="num">116,364〜196,429</td></tr>
-<tr data-name="惣社"><td>惣社</td><td class="num">136,000<span class="data-band" aria-hidden="true"><i style="left:34.7%;width:31.1%"></i><b style="left:45.9%"></b></span></td><td class="num">449,587</td><td class="num">6件</td><td class="num">102,740〜194,752</td></tr>
-<tr data-name="西古室"><td>西古室</td><td class="num">121,212<span class="data-band" aria-hidden="true"><i style="left:23.6%;width:47.3%"></i><b style="left:40.9%"></b></span></td><td class="num">400,701</td><td class="num">12件</td><td class="num">70,000〜210,106</td></tr>
-<tr data-name="北條町"><td>北條町<span class="data-ref">参考値</span></td><td class="num">120,242<span class="data-band" aria-hidden="true"><b style="left:40.6%"></b></span></td><td class="num">397,494</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="大井"><td>大井</td><td class="num">118,696<span class="data-band" aria-hidden="true"><i style="left:15.8%;width:38.2%"></i><b style="left:40.1%"></b></span></td><td class="num">392,383</td><td class="num">13件</td><td class="num">46,844〜160,000</td></tr>
-<tr data-name="沢田"><td>沢田</td><td class="num">111,111<span class="data-band" aria-hidden="true"><i style="left:15.0%;width:45%"></i><b style="left:37.5%"></b></span></td><td class="num">367,309</td><td class="num">13件</td><td class="num">44,444〜177,778</td></tr>
-<tr data-name="道明寺"><td>道明寺</td><td class="num">111,111<span class="data-band" aria-hidden="true"><i style="left:25.3%;width:26.8%"></i><b style="left:37.5%"></b></span></td><td class="num">367,309</td><td class="num">21件</td><td class="num">75,000〜154,348</td></tr>
-<tr data-name="北岡"><td>北岡</td><td class="num">109,677<span class="data-band" aria-hidden="true"><i style="left:34.9%;width:53.5%"></i><b style="left:37.0%"></b></span></td><td class="num">362,569</td><td class="num">7件</td><td class="num">103,333〜261,888</td></tr>
-<tr data-name="小山"><td>小山</td><td class="num">100,000<span class="data-band" aria-hidden="true"><i style="left:32.0%;width:10.7%"></i><b style="left:33.8%"></b></span></td><td class="num">330,579</td><td class="num">17件</td><td class="num">94,737〜126,316</td></tr>
-<tr data-name="青山"><td>青山</td><td class="num">100,000<span class="data-band" aria-hidden="true"><i style="left:26.3%;width:16.7%"></i><b style="left:33.8%"></b></span></td><td class="num">330,579</td><td class="num">6件</td><td class="num">77,778〜127,273</td></tr>
-<tr data-name="古室"><td>古室</td><td class="num">96,429<span class="data-band" aria-hidden="true"><i style="left:18.1%;width:21.5%"></i><b style="left:32.6%"></b></span></td><td class="num">318,774</td><td class="num">5件</td><td class="num">53,752〜117,500</td></tr>
-<tr data-name="野中"><td>野中</td><td class="num">92,308<span class="data-band" aria-hidden="true"><i style="left:22.6%;width:11.1%"></i><b style="left:31.2%"></b></span></td><td class="num">305,150</td><td class="num">10件</td><td class="num">67,000〜100,000</td></tr>
-<tr data-name="国府"><td>国府</td><td class="num">71,429<span class="data-band" aria-hidden="true"><i style="left:23.1%;width:34.8%"></i><b style="left:24.1%"></b></span></td><td class="num">236,129</td><td class="num">8件</td><td class="num">68,571〜171,792</td></tr>
-<tr data-name="梅が園町"><td>梅が園町</td><td class="num">70,944<span class="data-band" aria-hidden="true"><i style="left:12.7%;width:12.4%"></i><b style="left:24.0%"></b></span></td><td class="num">234,526</td><td class="num">5件</td><td class="num">37,611〜74,362</td></tr>
-<tr data-name="林"><td>林</td><td class="num">60,000<span class="data-band" aria-hidden="true"><i style="left:19.3%;width:10%"></i><b style="left:20.3%"></b></span></td><td class="num">198,347</td><td class="num">9件</td><td class="num">57,143〜86,667</td></tr>
-<tr data-name="川北"><td>川北<span class="data-ref">参考値</span></td><td class="num">52,857<span class="data-band" aria-hidden="true"><b style="left:17.8%"></b></span></td><td class="num">174,734</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="津堂"><td>津堂</td><td class="num">30,769<span class="data-band" aria-hidden="true"><i style="left:8.4%;width:12.4%"></i><b style="left:10.4%"></b></span></td><td class="num">101,716</td><td class="num">9件</td><td class="num">25,000〜61,667</td></tr>
-<tr data-name="船橋町"><td>船橋町<span class="data-ref">参考値</span></td><td class="num">28,571<span class="data-band" aria-hidden="true"><b style="left:9.6%"></b></span></td><td class="num">94,450</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="岡"><td>岡</td><td class="num" data-label="中央値（円/㎡）">242,807<span class="data-band" aria-hidden="true"><i style="left:67.5%;width:27%"></i><b style="left:82.0%"></b></span></td><td class="num" data-label="坪単価（円/坪）">802,668</td><td class="num" data-label="取引件数">13件</td><td class="num" data-label="価格レンジ（円/㎡）">200,000〜280,000</td></tr>
+<tr data-name="御舟町"><td>御舟町<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">231,806<span class="data-band" aria-hidden="true"><b style="left:78.3%"></b></span></td><td class="num" data-label="坪単価（円/坪）">766,301</td><td class="num" data-label="取引件数">4件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="恵美坂"><td>恵美坂</td><td class="num" data-label="中央値（円/㎡）">200,000<span class="data-band" aria-hidden="true"><i style="left:59.5%;width:22.6%"></i><b style="left:67.5%"></b></span></td><td class="num" data-label="坪単価（円/坪）">661,157</td><td class="num" data-label="取引件数">15件</td><td class="num" data-label="価格レンジ（円/㎡）">176,316〜243,243</td></tr>
+<tr data-name="春日丘"><td>春日丘</td><td class="num" data-label="中央値（円/㎡）">194,737<span class="data-band" aria-hidden="true"><i style="left:62.2%;width:24%"></i><b style="left:65.7%"></b></span></td><td class="num" data-label="坪単価（円/坪）">643,759</td><td class="num" data-label="取引件数">14件</td><td class="num" data-label="価格レンジ（円/㎡）">184,138〜255,172</td></tr>
+<tr data-name="小山藤の里町"><td>小山藤の里町</td><td class="num" data-label="中央値（円/㎡）">184,000<span class="data-band" aria-hidden="true"><i style="left:58.7%;width:41.3%"></i><b style="left:62.1%"></b></span></td><td class="num" data-label="坪単価（円/坪）">608,264</td><td class="num" data-label="取引件数">5件</td><td class="num" data-label="価格レンジ（円/㎡）">173,913〜296,213</td></tr>
+<tr data-name="藤井寺"><td>藤井寺</td><td class="num" data-label="中央値（円/㎡）">156,250<span class="data-band" aria-hidden="true"><i style="left:41.3%;width:13.1%"></i><b style="left:52.7%"></b></span></td><td class="num" data-label="坪単価（円/坪）">516,529</td><td class="num" data-label="取引件数">8件</td><td class="num" data-label="価格レンジ（円/㎡）">122,222〜161,111</td></tr>
+<tr data-name="藤ヶ丘"><td>藤ヶ丘</td><td class="num" data-label="中央値（円/㎡）">146,756<span class="data-band" aria-hidden="true"><i style="left:39.3%;width:27%"></i><b style="left:49.5%"></b></span></td><td class="num" data-label="坪単価（円/坪）">485,144</td><td class="num" data-label="取引件数">15件</td><td class="num" data-label="価格レンジ（円/㎡）">116,364〜196,429</td></tr>
+<tr data-name="惣社"><td>惣社</td><td class="num" data-label="中央値（円/㎡）">136,000<span class="data-band" aria-hidden="true"><i style="left:34.7%;width:31.1%"></i><b style="left:45.9%"></b></span></td><td class="num" data-label="坪単価（円/坪）">449,587</td><td class="num" data-label="取引件数">6件</td><td class="num" data-label="価格レンジ（円/㎡）">102,740〜194,752</td></tr>
+<tr data-name="西古室"><td>西古室</td><td class="num" data-label="中央値（円/㎡）">121,212<span class="data-band" aria-hidden="true"><i style="left:23.6%;width:47.3%"></i><b style="left:40.9%"></b></span></td><td class="num" data-label="坪単価（円/坪）">400,701</td><td class="num" data-label="取引件数">12件</td><td class="num" data-label="価格レンジ（円/㎡）">70,000〜210,106</td></tr>
+<tr data-name="北條町"><td>北條町<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">120,242<span class="data-band" aria-hidden="true"><b style="left:40.6%"></b></span></td><td class="num" data-label="坪単価（円/坪）">397,494</td><td class="num" data-label="取引件数">4件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="大井"><td>大井</td><td class="num" data-label="中央値（円/㎡）">118,696<span class="data-band" aria-hidden="true"><i style="left:15.8%;width:38.2%"></i><b style="left:40.1%"></b></span></td><td class="num" data-label="坪単価（円/坪）">392,383</td><td class="num" data-label="取引件数">13件</td><td class="num" data-label="価格レンジ（円/㎡）">46,844〜160,000</td></tr>
+<tr data-name="沢田"><td>沢田</td><td class="num" data-label="中央値（円/㎡）">111,111<span class="data-band" aria-hidden="true"><i style="left:15.0%;width:45%"></i><b style="left:37.5%"></b></span></td><td class="num" data-label="坪単価（円/坪）">367,309</td><td class="num" data-label="取引件数">13件</td><td class="num" data-label="価格レンジ（円/㎡）">44,444〜177,778</td></tr>
+<tr data-name="道明寺"><td>道明寺</td><td class="num" data-label="中央値（円/㎡）">111,111<span class="data-band" aria-hidden="true"><i style="left:25.3%;width:26.8%"></i><b style="left:37.5%"></b></span></td><td class="num" data-label="坪単価（円/坪）">367,309</td><td class="num" data-label="取引件数">21件</td><td class="num" data-label="価格レンジ（円/㎡）">75,000〜154,348</td></tr>
+<tr data-name="北岡"><td>北岡</td><td class="num" data-label="中央値（円/㎡）">109,677<span class="data-band" aria-hidden="true"><i style="left:34.9%;width:53.5%"></i><b style="left:37.0%"></b></span></td><td class="num" data-label="坪単価（円/坪）">362,569</td><td class="num" data-label="取引件数">7件</td><td class="num" data-label="価格レンジ（円/㎡）">103,333〜261,888</td></tr>
+<tr data-name="小山"><td>小山</td><td class="num" data-label="中央値（円/㎡）">100,000<span class="data-band" aria-hidden="true"><i style="left:32.0%;width:10.7%"></i><b style="left:33.8%"></b></span></td><td class="num" data-label="坪単価（円/坪）">330,579</td><td class="num" data-label="取引件数">17件</td><td class="num" data-label="価格レンジ（円/㎡）">94,737〜126,316</td></tr>
+<tr data-name="青山"><td>青山</td><td class="num" data-label="中央値（円/㎡）">100,000<span class="data-band" aria-hidden="true"><i style="left:26.3%;width:16.7%"></i><b style="left:33.8%"></b></span></td><td class="num" data-label="坪単価（円/坪）">330,579</td><td class="num" data-label="取引件数">6件</td><td class="num" data-label="価格レンジ（円/㎡）">77,778〜127,273</td></tr>
+<tr data-name="古室"><td>古室</td><td class="num" data-label="中央値（円/㎡）">96,429<span class="data-band" aria-hidden="true"><i style="left:18.1%;width:21.5%"></i><b style="left:32.6%"></b></span></td><td class="num" data-label="坪単価（円/坪）">318,774</td><td class="num" data-label="取引件数">5件</td><td class="num" data-label="価格レンジ（円/㎡）">53,752〜117,500</td></tr>
+<tr data-name="野中"><td>野中</td><td class="num" data-label="中央値（円/㎡）">92,308<span class="data-band" aria-hidden="true"><i style="left:22.6%;width:11.1%"></i><b style="left:31.2%"></b></span></td><td class="num" data-label="坪単価（円/坪）">305,150</td><td class="num" data-label="取引件数">10件</td><td class="num" data-label="価格レンジ（円/㎡）">67,000〜100,000</td></tr>
+<tr data-name="国府"><td>国府</td><td class="num" data-label="中央値（円/㎡）">71,429<span class="data-band" aria-hidden="true"><i style="left:23.1%;width:34.8%"></i><b style="left:24.1%"></b></span></td><td class="num" data-label="坪単価（円/坪）">236,129</td><td class="num" data-label="取引件数">8件</td><td class="num" data-label="価格レンジ（円/㎡）">68,571〜171,792</td></tr>
+<tr data-name="梅が園町"><td>梅が園町</td><td class="num" data-label="中央値（円/㎡）">70,944<span class="data-band" aria-hidden="true"><i style="left:12.7%;width:12.4%"></i><b style="left:24.0%"></b></span></td><td class="num" data-label="坪単価（円/坪）">234,526</td><td class="num" data-label="取引件数">5件</td><td class="num" data-label="価格レンジ（円/㎡）">37,611〜74,362</td></tr>
+<tr data-name="林"><td>林</td><td class="num" data-label="中央値（円/㎡）">60,000<span class="data-band" aria-hidden="true"><i style="left:19.3%;width:10%"></i><b style="left:20.3%"></b></span></td><td class="num" data-label="坪単価（円/坪）">198,347</td><td class="num" data-label="取引件数">9件</td><td class="num" data-label="価格レンジ（円/㎡）">57,143〜86,667</td></tr>
+<tr data-name="川北"><td>川北<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">52,857<span class="data-band" aria-hidden="true"><b style="left:17.8%"></b></span></td><td class="num" data-label="坪単価（円/坪）">174,734</td><td class="num" data-label="取引件数">4件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="津堂"><td>津堂</td><td class="num" data-label="中央値（円/㎡）">30,769<span class="data-band" aria-hidden="true"><i style="left:8.4%;width:12.4%"></i><b style="left:10.4%"></b></span></td><td class="num" data-label="坪単価（円/坪）">101,716</td><td class="num" data-label="取引件数">9件</td><td class="num" data-label="価格レンジ（円/㎡）">25,000〜61,667</td></tr>
+<tr data-name="船橋町"><td>船橋町<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">28,571<span class="data-band" aria-hidden="true"><b style="left:9.6%"></b></span></td><td class="num" data-label="坪単価（円/坪）">94,450</td><td class="num" data-label="取引件数">3件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
 </tbody></table></div>
 <script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>

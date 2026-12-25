@@ -22,7 +22,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1C3B8C">
     <script id="ae-internal-guard">/*内部除外: ?ae_internal=1 で自社端末を計測対象外に(解除は=0)*/try{var _q=new URLSearchParams(location.search);if(_q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(_q.get('ae_internal')==='0')localStorage.removeItem('ae_internal');if(localStorage.getItem('ae_internal')==='1'){window.__AE_INTERNAL=true;window['ga-disable-G-1JHXRYR3V4']=true;}}catch(e){}</script>
-<script src="/assets/consent.js?v=20261217"></script>
+<script src="/assets/consent.js?v=20261226"></script>
     <link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
 
@@ -523,6 +523,7 @@
 <meta name="twitter:description" content="和歌山県有田川町の全11地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引64件をまとめました（2026年12月14日時点）。有田川町で売却を考えるときの相場の目安としてご覧いただけます。">
 <meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
 <link rel="stylesheet" href="/assets/cms.css?v=20261215b">
+<link rel="stylesheet" href="/assets/site-polish.css?v=20261226c">
 <style>
 .data-table-wrap{overflow-x:auto;margin:16px 0 8px}
 .data-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
@@ -580,6 +581,31 @@
 .data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
 .data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
 .data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
+/* 固定バー「案内図」見切れ修正（2026-12-26 担当K）:
+   テンプレ nav{margin-left:40px} が .m-cta に漏れてバーが右へ40pxずれ、
+   さらに丸型LINEボタン（.float-btn-container、bottom24px）が案内図セルに重なっていた。
+   バー自体にLINE導線があるため、スマホでは丸ボタンを出さない（impact.cssの意図どおり）。 */
+.m-cta{margin:0}
+@media(max-width:860px){.float-btn-container{display:none!important}}
+/* 地区表のモバイルカード化（2026-12-26 担当K）:
+   min-width:560pxの横スクロール表を、640px以下では1行=1カードにし、
+   列名は data-label で各値の左に出す。数字・文言は表のまま（表示だけ変更）。 */
+@media(max-width:640px){
+.data-table-wrap{overflow-x:visible}
+.data-district-wrap{overflow-x:hidden;overflow-y:auto;padding:10px;box-sizing:border-box}
+.data-table{display:block;min-width:0;font-size:15px}
+.data-table caption{display:block}
+.data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.data-table tbody{display:block}
+.data-table tr{display:block;border:1px solid #E0DDD5;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fff}
+.data-table td{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border:0;padding:3px 0}
+.data-table td::before{content:attr(data-label);font-size:13.5px;color:#5a5a6a;font-weight:700;flex:none}
+.data-table td:first-child{justify-content:flex-start;font-size:16.5px;font-weight:700;padding:0 0 6px;margin:0 0 4px;border-bottom:1px solid #EDE9E1}
+.data-table td:first-child::before{content:none}
+.data-table .data-band{flex:1 1 100%;min-width:0}
+.data-compare td:first-child{position:static}
+.data-ref,.data-sold{font-size:13px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"和歌山県","item":"https://agentyell.jp/data/pref/wakayama/"},{"@type":"ListItem","position":4,"name":"有田川町","item":"https://agentyell.jp/data/aridagawa/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"和歌山県有田川町の地区別 坪単価・相場データ（全11地区）","description":"和歌山県有田川町の全11地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引64件をまとめました（2026年12月14日時点）。有田川町で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/aridagawa/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -649,17 +675,17 @@
 </div>
 <div class="data-search"><label for="district-search"><svg class="data-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：大字天満）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全11地区</p></div>
 <div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">和歌山県有田川町の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
-<tr data-name="大字天満"><td>大字天満</td><td class="num">62,069<span class="data-band" aria-hidden="true"><i style="left:11.8%;width:88.2%"></i><b style="left:91.3%"></b></span></td><td class="num">205,187</td><td class="num">7件</td><td class="num">8,000〜68,000</td></tr>
-<tr data-name="大字土生"><td>大字土生</td><td class="num">58,824<span class="data-band" aria-hidden="true"><i style="left:8.6%;width:79.6%"></i><b style="left:86.5%"></b></span></td><td class="num">194,460</td><td class="num">6件</td><td class="num">5,875〜60,000</td></tr>
-<tr data-name="大字下津野"><td>大字下津野</td><td class="num">54,857<span class="data-band" aria-hidden="true"><i style="left:75.5%;width:9.6%"></i><b style="left:80.7%"></b></span></td><td class="num">181,345</td><td class="num">10件</td><td class="num">51,351〜57,895</td></tr>
-<tr data-name="大字庄"><td>大字庄<span class="data-ref">参考値</span></td><td class="num">35,000<span class="data-band" aria-hidden="true"><b style="left:51.5%"></b></span></td><td class="num">115,702</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="大字野田"><td>大字野田</td><td class="num">30,000<span class="data-band" aria-hidden="true"><i style="left:8.9%;width:67.6%"></i><b style="left:44.1%"></b></span></td><td class="num">99,174</td><td class="num">9件</td><td class="num">6,032〜52,000</td></tr>
-<tr data-name="大字明王寺"><td>大字明王寺<span class="data-ref">参考値</span></td><td class="num">18,519<span class="data-band" aria-hidden="true"><b style="left:27.2%"></b></span></td><td class="num">61,220</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="大字徳田"><td>大字徳田</td><td class="num">18,000<span class="data-band" aria-hidden="true"><i style="left:8.0%;width:56%"></i><b style="left:26.5%"></b></span></td><td class="num">59,504</td><td class="num">12件</td><td class="num">5,429〜43,478</td></tr>
-<tr data-name="大字水尻"><td>大字水尻<span class="data-ref">参考値</span></td><td class="num">14,738<span class="data-band" aria-hidden="true"><b style="left:21.7%"></b></span></td><td class="num">48,721</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="大字二川"><td>大字二川<span class="data-ref">参考値</span></td><td class="num">14,483<span class="data-band" aria-hidden="true"><b style="left:21.3%"></b></span></td><td class="num">47,878</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="大字小島"><td>大字小島<span class="data-ref">参考値</span></td><td class="num">14,189<span class="data-band" aria-hidden="true"><b style="left:20.9%"></b></span></td><td class="num">46,906</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="大字上中島"><td>大字上中島<span class="data-ref">参考値</span></td><td class="num">3,226<span class="data-band" aria-hidden="true"><b style="left:4.7%"></b></span></td><td class="num">10,664</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="大字天満"><td>大字天満</td><td class="num" data-label="中央値（円/㎡）">62,069<span class="data-band" aria-hidden="true"><i style="left:11.8%;width:88.2%"></i><b style="left:91.3%"></b></span></td><td class="num" data-label="坪単価（円/坪）">205,187</td><td class="num" data-label="取引件数">7件</td><td class="num" data-label="価格レンジ（円/㎡）">8,000〜68,000</td></tr>
+<tr data-name="大字土生"><td>大字土生</td><td class="num" data-label="中央値（円/㎡）">58,824<span class="data-band" aria-hidden="true"><i style="left:8.6%;width:79.6%"></i><b style="left:86.5%"></b></span></td><td class="num" data-label="坪単価（円/坪）">194,460</td><td class="num" data-label="取引件数">6件</td><td class="num" data-label="価格レンジ（円/㎡）">5,875〜60,000</td></tr>
+<tr data-name="大字下津野"><td>大字下津野</td><td class="num" data-label="中央値（円/㎡）">54,857<span class="data-band" aria-hidden="true"><i style="left:75.5%;width:9.6%"></i><b style="left:80.7%"></b></span></td><td class="num" data-label="坪単価（円/坪）">181,345</td><td class="num" data-label="取引件数">10件</td><td class="num" data-label="価格レンジ（円/㎡）">51,351〜57,895</td></tr>
+<tr data-name="大字庄"><td>大字庄<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">35,000<span class="data-band" aria-hidden="true"><b style="left:51.5%"></b></span></td><td class="num" data-label="坪単価（円/坪）">115,702</td><td class="num" data-label="取引件数">4件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="大字野田"><td>大字野田</td><td class="num" data-label="中央値（円/㎡）">30,000<span class="data-band" aria-hidden="true"><i style="left:8.9%;width:67.6%"></i><b style="left:44.1%"></b></span></td><td class="num" data-label="坪単価（円/坪）">99,174</td><td class="num" data-label="取引件数">9件</td><td class="num" data-label="価格レンジ（円/㎡）">6,032〜52,000</td></tr>
+<tr data-name="大字明王寺"><td>大字明王寺<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">18,519<span class="data-band" aria-hidden="true"><b style="left:27.2%"></b></span></td><td class="num" data-label="坪単価（円/坪）">61,220</td><td class="num" data-label="取引件数">3件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="大字徳田"><td>大字徳田</td><td class="num" data-label="中央値（円/㎡）">18,000<span class="data-band" aria-hidden="true"><i style="left:8.0%;width:56%"></i><b style="left:26.5%"></b></span></td><td class="num" data-label="坪単価（円/坪）">59,504</td><td class="num" data-label="取引件数">12件</td><td class="num" data-label="価格レンジ（円/㎡）">5,429〜43,478</td></tr>
+<tr data-name="大字水尻"><td>大字水尻<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">14,738<span class="data-band" aria-hidden="true"><b style="left:21.7%"></b></span></td><td class="num" data-label="坪単価（円/坪）">48,721</td><td class="num" data-label="取引件数">4件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="大字二川"><td>大字二川<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">14,483<span class="data-band" aria-hidden="true"><b style="left:21.3%"></b></span></td><td class="num" data-label="坪単価（円/坪）">47,878</td><td class="num" data-label="取引件数">3件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="大字小島"><td>大字小島<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">14,189<span class="data-band" aria-hidden="true"><b style="left:20.9%"></b></span></td><td class="num" data-label="坪単価（円/坪）">46,906</td><td class="num" data-label="取引件数">3件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="大字上中島"><td>大字上中島<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">3,226<span class="data-band" aria-hidden="true"><b style="left:4.7%"></b></span></td><td class="num" data-label="坪単価（円/坪）">10,664</td><td class="num" data-label="取引件数">3件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
 </tbody></table></div>
 <script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>

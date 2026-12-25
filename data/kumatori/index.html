@@ -22,7 +22,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1C3B8C">
     <script id="ae-internal-guard">/*内部除外: ?ae_internal=1 で自社端末を計測対象外に(解除は=0)*/try{var _q=new URLSearchParams(location.search);if(_q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(_q.get('ae_internal')==='0')localStorage.removeItem('ae_internal');if(localStorage.getItem('ae_internal')==='1'){window.__AE_INTERNAL=true;window['ga-disable-G-1JHXRYR3V4']=true;}}catch(e){}</script>
-<script src="/assets/consent.js?v=20261217"></script>
+<script src="/assets/consent.js?v=20261226"></script>
     <link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
 
@@ -523,6 +523,7 @@
 <meta name="twitter:description" content="大阪府熊取町の全22地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引131件をまとめました（2026年12月14日時点）。熊取町で売却を考えるときの相場の目安としてご覧いただけます。">
 <meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
 <link rel="stylesheet" href="/assets/cms.css?v=20261215b">
+<link rel="stylesheet" href="/assets/site-polish.css?v=20261226c">
 <style>
 .data-table-wrap{overflow-x:auto;margin:16px 0 8px}
 .data-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
@@ -580,6 +581,31 @@
 .data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
 .data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
 .data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
+/* 固定バー「案内図」見切れ修正（2026-12-26 担当K）:
+   テンプレ nav{margin-left:40px} が .m-cta に漏れてバーが右へ40pxずれ、
+   さらに丸型LINEボタン（.float-btn-container、bottom24px）が案内図セルに重なっていた。
+   バー自体にLINE導線があるため、スマホでは丸ボタンを出さない（impact.cssの意図どおり）。 */
+.m-cta{margin:0}
+@media(max-width:860px){.float-btn-container{display:none!important}}
+/* 地区表のモバイルカード化（2026-12-26 担当K）:
+   min-width:560pxの横スクロール表を、640px以下では1行=1カードにし、
+   列名は data-label で各値の左に出す。数字・文言は表のまま（表示だけ変更）。 */
+@media(max-width:640px){
+.data-table-wrap{overflow-x:visible}
+.data-district-wrap{overflow-x:hidden;overflow-y:auto;padding:10px;box-sizing:border-box}
+.data-table{display:block;min-width:0;font-size:15px}
+.data-table caption{display:block}
+.data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.data-table tbody{display:block}
+.data-table tr{display:block;border:1px solid #E0DDD5;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fff}
+.data-table td{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border:0;padding:3px 0}
+.data-table td::before{content:attr(data-label);font-size:13.5px;color:#5a5a6a;font-weight:700;flex:none}
+.data-table td:first-child{justify-content:flex-start;font-size:16.5px;font-weight:700;padding:0 0 6px;margin:0 0 4px;border-bottom:1px solid #EDE9E1}
+.data-table td:first-child::before{content:none}
+.data-table .data-band{flex:1 1 100%;min-width:0}
+.data-compare td:first-child{position:static}
+.data-ref,.data-sold{font-size:13px}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"大阪府","item":"https://agentyell.jp/data/pref/osaka/"},{"@type":"ListItem","position":4,"name":"熊取町","item":"https://agentyell.jp/data/kumatori/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"大阪府熊取町の地区別 坪単価・相場データ（全22地区）","description":"大阪府熊取町の全22地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引131件をまとめました（2026年12月14日時点）。熊取町で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/kumatori/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -648,28 +674,28 @@
 </div>
 <div class="data-search"><label for="district-search"><svg class="data-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：大久保北）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全22地区</p></div>
 <div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">大阪府熊取町の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
-<tr data-name="大久保北"><td>大久保北</td><td class="num">91,118<span class="data-band" aria-hidden="true"><i style="left:36.5%;width:63.5%"></i><b style="left:77.5%"></b></span></td><td class="num">301,217</td><td class="num">7件</td><td class="num">42,941〜117,533</td></tr>
-<tr data-name="野田"><td>野田</td><td class="num">86,667<span class="data-band" aria-hidden="true"><i style="left:54.4%;width:25.1%"></i><b style="left:73.7%"></b></span></td><td class="num">286,502</td><td class="num">18件</td><td class="num">63,881〜93,333</td></tr>
-<tr data-name="小垣内"><td>小垣内</td><td class="num">84,215<span class="data-band" aria-hidden="true"><i style="left:39.8%;width:51.9%"></i><b style="left:71.7%"></b></span></td><td class="num">278,397</td><td class="num">5件</td><td class="num">46,730〜107,692</td></tr>
-<tr data-name="青葉台"><td>青葉台</td><td class="num">71,429<span class="data-band" aria-hidden="true"><i style="left:58.5%;width:3.2%"></i><b style="left:60.8%"></b></span></td><td class="num">236,129</td><td class="num">12件</td><td class="num">68,750〜72,500</td></tr>
-<tr data-name="大久保東"><td>大久保東<span class="data-ref">参考値</span></td><td class="num">68,421<span class="data-band" aria-hidden="true"><b style="left:58.2%"></b></span></td><td class="num">226,185</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="大久保中"><td>大久保中<span class="data-ref">参考値</span></td><td class="num">64,516<span class="data-band" aria-hidden="true"><b style="left:54.9%"></b></span></td><td class="num">213,276</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="山の手台"><td>山の手台<span class="data-ref">参考値</span></td><td class="num">56,429<span class="data-band" aria-hidden="true"><b style="left:48.0%"></b></span></td><td class="num">186,542</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="つばさが丘北"><td>つばさが丘北</td><td class="num">54,706<span class="data-band" aria-hidden="true"><i style="left:44.7%;width:10%"></i><b style="left:46.5%"></b></span></td><td class="num">180,846</td><td class="num">8件</td><td class="num">52,571〜64,274</td></tr>
-<tr data-name="希望が丘"><td>希望が丘<span class="data-ref">参考値</span></td><td class="num">52,174<span class="data-band" aria-hidden="true"><b style="left:44.4%"></b></span></td><td class="num">172,476</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="小谷北"><td>小谷北<span class="data-ref">参考値</span></td><td class="num">52,000<span class="data-band" aria-hidden="true"><b style="left:44.2%"></b></span></td><td class="num">171,901</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="若葉"><td>若葉<span class="data-ref">参考値</span></td><td class="num">47,222<span class="data-band" aria-hidden="true"><b style="left:40.2%"></b></span></td><td class="num">156,106</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="桜が丘"><td>桜が丘</td><td class="num">46,897<span class="data-band" aria-hidden="true"><i style="left:36.0%;width:22.7%"></i><b style="left:39.9%"></b></span></td><td class="num">155,031</td><td class="num">5件</td><td class="num">42,308〜68,966</td></tr>
-<tr data-name="つばさが丘東"><td>つばさが丘東<span class="data-ref">参考値</span></td><td class="num">45,455<span class="data-band" aria-hidden="true"><b style="left:38.7%"></b></span></td><td class="num">150,264</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="大久保南"><td>大久保南</td><td class="num">44,828<span class="data-band" aria-hidden="true"><i style="left:24.7%;width:23.4%"></i><b style="left:38.1%"></b></span></td><td class="num">148,192</td><td class="num">12件</td><td class="num">29,070〜56,522</td></tr>
-<tr data-name="紺屋"><td>紺屋</td><td class="num">44,615<span class="data-band" aria-hidden="true"><i style="left:19.7%;width:56.6%"></i><b style="left:38.0%"></b></span></td><td class="num">147,488</td><td class="num">5件</td><td class="num">23,158〜89,655</td></tr>
-<tr data-name="五門西"><td>五門西</td><td class="num">42,941<span class="data-band" aria-hidden="true"><i style="left:35.4%;width:11%"></i><b style="left:36.5%"></b></span></td><td class="num">141,954</td><td class="num">5件</td><td class="num">41,559〜54,545</td></tr>
-<tr data-name="朝代東"><td>朝代東<span class="data-ref">参考値</span></td><td class="num">38,519<span class="data-band" aria-hidden="true"><b style="left:32.8%"></b></span></td><td class="num">127,336</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="大宮"><td>大宮</td><td class="num">32,258<span class="data-band" aria-hidden="true"><i style="left:8.0%;width:33.1%"></i><b style="left:27.4%"></b></span></td><td class="num">106,638</td><td class="num">10件</td><td class="num">9,459〜48,387</td></tr>
-<tr data-name="五門東"><td>五門東</td><td class="num">31,429<span class="data-band" aria-hidden="true"><i style="left:26.7%;width:10%"></i><b style="left:26.7%"></b></span></td><td class="num">103,898</td><td class="num">5件</td><td class="num">31,429〜43,182</td></tr>
-<tr data-name="朝代西"><td>朝代西<span class="data-ref">参考値</span></td><td class="num">29,167<span class="data-band" aria-hidden="true"><b style="left:24.8%"></b></span></td><td class="num">96,420</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="七山西"><td>七山西<span class="data-ref">参考値</span></td><td class="num">21,739<span class="data-band" aria-hidden="true"><b style="left:18.5%"></b></span></td><td class="num">71,864</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="五月ヶ丘"><td>五月ヶ丘</td><td class="num">11,111<span class="data-band" aria-hidden="true"><i style="left:5.3%;width:13.6%"></i><b style="left:9.5%"></b></span></td><td class="num">36,731</td><td class="num">7件</td><td class="num">6,250〜22,222</td></tr>
+<tr data-name="大久保北"><td>大久保北</td><td class="num" data-label="中央値（円/㎡）">91,118<span class="data-band" aria-hidden="true"><i style="left:36.5%;width:63.5%"></i><b style="left:77.5%"></b></span></td><td class="num" data-label="坪単価（円/坪）">301,217</td><td class="num" data-label="取引件数">7件</td><td class="num" data-label="価格レンジ（円/㎡）">42,941〜117,533</td></tr>
+<tr data-name="野田"><td>野田</td><td class="num" data-label="中央値（円/㎡）">86,667<span class="data-band" aria-hidden="true"><i style="left:54.4%;width:25.1%"></i><b style="left:73.7%"></b></span></td><td class="num" data-label="坪単価（円/坪）">286,502</td><td class="num" data-label="取引件数">18件</td><td class="num" data-label="価格レンジ（円/㎡）">63,881〜93,333</td></tr>
+<tr data-name="小垣内"><td>小垣内</td><td class="num" data-label="中央値（円/㎡）">84,215<span class="data-band" aria-hidden="true"><i style="left:39.8%;width:51.9%"></i><b style="left:71.7%"></b></span></td><td class="num" data-label="坪単価（円/坪）">278,397</td><td class="num" data-label="取引件数">5件</td><td class="num" data-label="価格レンジ（円/㎡）">46,730〜107,692</td></tr>
+<tr data-name="青葉台"><td>青葉台</td><td class="num" data-label="中央値（円/㎡）">71,429<span class="data-band" aria-hidden="true"><i style="left:58.5%;width:3.2%"></i><b style="left:60.8%"></b></span></td><td class="num" data-label="坪単価（円/坪）">236,129</td><td class="num" data-label="取引件数">12件</td><td class="num" data-label="価格レンジ（円/㎡）">68,750〜72,500</td></tr>
+<tr data-name="大久保東"><td>大久保東<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">68,421<span class="data-band" aria-hidden="true"><b style="left:58.2%"></b></span></td><td class="num" data-label="坪単価（円/坪）">226,185</td><td class="num" data-label="取引件数">3件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="大久保中"><td>大久保中<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">64,516<span class="data-band" aria-hidden="true"><b style="left:54.9%"></b></span></td><td class="num" data-label="坪単価（円/坪）">213,276</td><td class="num" data-label="取引件数">3件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="山の手台"><td>山の手台<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">56,429<span class="data-band" aria-hidden="true"><b style="left:48.0%"></b></span></td><td class="num" data-label="坪単価（円/坪）">186,542</td><td class="num" data-label="取引件数">4件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="つばさが丘北"><td>つばさが丘北</td><td class="num" data-label="中央値（円/㎡）">54,706<span class="data-band" aria-hidden="true"><i style="left:44.7%;width:10%"></i><b style="left:46.5%"></b></span></td><td class="num" data-label="坪単価（円/坪）">180,846</td><td class="num" data-label="取引件数">8件</td><td class="num" data-label="価格レンジ（円/㎡）">52,571〜64,274</td></tr>
+<tr data-name="希望が丘"><td>希望が丘<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">52,174<span class="data-band" aria-hidden="true"><b style="left:44.4%"></b></span></td><td class="num" data-label="坪単価（円/坪）">172,476</td><td class="num" data-label="取引件数">4件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="小谷北"><td>小谷北<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">52,000<span class="data-band" aria-hidden="true"><b style="left:44.2%"></b></span></td><td class="num" data-label="坪単価（円/坪）">171,901</td><td class="num" data-label="取引件数">3件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="若葉"><td>若葉<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">47,222<span class="data-band" aria-hidden="true"><b style="left:40.2%"></b></span></td><td class="num" data-label="坪単価（円/坪）">156,106</td><td class="num" data-label="取引件数">3件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="桜が丘"><td>桜が丘</td><td class="num" data-label="中央値（円/㎡）">46,897<span class="data-band" aria-hidden="true"><i style="left:36.0%;width:22.7%"></i><b style="left:39.9%"></b></span></td><td class="num" data-label="坪単価（円/坪）">155,031</td><td class="num" data-label="取引件数">5件</td><td class="num" data-label="価格レンジ（円/㎡）">42,308〜68,966</td></tr>
+<tr data-name="つばさが丘東"><td>つばさが丘東<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">45,455<span class="data-band" aria-hidden="true"><b style="left:38.7%"></b></span></td><td class="num" data-label="坪単価（円/坪）">150,264</td><td class="num" data-label="取引件数">3件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="大久保南"><td>大久保南</td><td class="num" data-label="中央値（円/㎡）">44,828<span class="data-band" aria-hidden="true"><i style="left:24.7%;width:23.4%"></i><b style="left:38.1%"></b></span></td><td class="num" data-label="坪単価（円/坪）">148,192</td><td class="num" data-label="取引件数">12件</td><td class="num" data-label="価格レンジ（円/㎡）">29,070〜56,522</td></tr>
+<tr data-name="紺屋"><td>紺屋</td><td class="num" data-label="中央値（円/㎡）">44,615<span class="data-band" aria-hidden="true"><i style="left:19.7%;width:56.6%"></i><b style="left:38.0%"></b></span></td><td class="num" data-label="坪単価（円/坪）">147,488</td><td class="num" data-label="取引件数">5件</td><td class="num" data-label="価格レンジ（円/㎡）">23,158〜89,655</td></tr>
+<tr data-name="五門西"><td>五門西</td><td class="num" data-label="中央値（円/㎡）">42,941<span class="data-band" aria-hidden="true"><i style="left:35.4%;width:11%"></i><b style="left:36.5%"></b></span></td><td class="num" data-label="坪単価（円/坪）">141,954</td><td class="num" data-label="取引件数">5件</td><td class="num" data-label="価格レンジ（円/㎡）">41,559〜54,545</td></tr>
+<tr data-name="朝代東"><td>朝代東<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">38,519<span class="data-band" aria-hidden="true"><b style="left:32.8%"></b></span></td><td class="num" data-label="坪単価（円/坪）">127,336</td><td class="num" data-label="取引件数">3件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="大宮"><td>大宮</td><td class="num" data-label="中央値（円/㎡）">32,258<span class="data-band" aria-hidden="true"><i style="left:8.0%;width:33.1%"></i><b style="left:27.4%"></b></span></td><td class="num" data-label="坪単価（円/坪）">106,638</td><td class="num" data-label="取引件数">10件</td><td class="num" data-label="価格レンジ（円/㎡）">9,459〜48,387</td></tr>
+<tr data-name="五門東"><td>五門東</td><td class="num" data-label="中央値（円/㎡）">31,429<span class="data-band" aria-hidden="true"><i style="left:26.7%;width:10%"></i><b style="left:26.7%"></b></span></td><td class="num" data-label="坪単価（円/坪）">103,898</td><td class="num" data-label="取引件数">5件</td><td class="num" data-label="価格レンジ（円/㎡）">31,429〜43,182</td></tr>
+<tr data-name="朝代西"><td>朝代西<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">29,167<span class="data-band" aria-hidden="true"><b style="left:24.8%"></b></span></td><td class="num" data-label="坪単価（円/坪）">96,420</td><td class="num" data-label="取引件数">3件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="七山西"><td>七山西<span class="data-ref">参考値</span></td><td class="num" data-label="中央値（円/㎡）">21,739<span class="data-band" aria-hidden="true"><b style="left:18.5%"></b></span></td><td class="num" data-label="坪単価（円/坪）">71,864</td><td class="num" data-label="取引件数">3件</td><td class="num" data-label="価格レンジ（円/㎡）">—</td></tr>
+<tr data-name="五月ヶ丘"><td>五月ヶ丘</td><td class="num" data-label="中央値（円/㎡）">11,111<span class="data-band" aria-hidden="true"><i style="left:5.3%;width:13.6%"></i><b style="left:9.5%"></b></span></td><td class="num" data-label="坪単価（円/坪）">36,731</td><td class="num" data-label="取引件数">7件</td><td class="num" data-label="価格レンジ（円/㎡）">6,250〜22,222</td></tr>
 </tbody></table></div>
 <script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
 <p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
