@@ -870,3 +870,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行：aria-modal=true、Escで閉じる、Tabをダイアログ内（表示中のボタン・textarea）で循環、表示時に最初の選択肢へフォーカス、選択後はtextareaへ、送信後は閉じるボタンへ、閉じたら元の要素へフォーカス復帰、textareaにaria-label追加。版数track.js?v=20261226k→lを267ファイルへ（HTML差分は版数行のみ機械確認）、verify第23節追加で1436/1436。commit cd83bd5e push済み（対象269ファイルのみ、他作業のresearch変更は含めず）。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○キーボードでも迷わず閉じて戻れる ④CTA○導線・計測・送信内容不変。法務文言/title/meta不変、/akiya/本文不触。
 - 本番実測：push直後時点で未反映（aria-modal/form-link 0件・版数i）。第33〜35弾まとめて反映見込み、次弾で再確認。
+
+## 夜通し第36弾（08:05〜、査定フォームのエラー読み上げ）
+- 本番反映再確認：第33〜35弾は未反映のまま（track.js aria-modal/form-link/beforeprint 0件・版数i、トップ200）。デプロイ遅れ継続。
+- 診断：申込フォーム（/form/）のエラー箱 assess-err に role が無く、郵便番号メッセージ zip-msg にも aria-live が無かった。エラー時は該当欄へフォーカス移動するが、読み上げでは「何が足りないか」が伝わらず、50〜60代の入力完了を止める穴。装飾ループ動画の reduced-motion 対応は既存で問題なしを確認。
+- 実行：assess-err に role="alert"、zip-msg に role="status" aria-live="polite"、assessError で該当欄へ aria-invalid＋aria-describedby="assess-err" を付け、clearAssessError／次のエラー時に解除。verify-site第24節追加で1437/1437。最小DOMテストで設定・解除を確認。commit 0c6ff11d push済み（form＋verifyのみ、他作業のresearch変更は含めず）。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○エラー理由が読み上げで分かる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番実測：push直後時点で未反映見込み（デプロイ遅れ約30分が常態化）。次弾で `curl -s https://agentyell.jp/form/ | grep 'role="alert"'` と第33〜35弾分を合わせて再確認。
