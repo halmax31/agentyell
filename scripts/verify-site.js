@@ -1005,7 +1005,7 @@ section('44. 紹介動画の日本語字幕');
     if (!vtt.includes('代表の瀧：代表の瀧です。')) problems.push(`${rel}: 代表セリフ字幕なし`);
   }
   const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-ad-lp.js'), 'utf8');
-  if (!gen.includes('<track kind="captions" src="/assets/video/about-top60-ja.vtt" srclang="ja" label="日本語字幕">')) problems.push('生成器build-ad-lpに字幕trackなし');
+  if (!gen.includes('<track kind="captions" src="/assets/video/about-top60-ja.vtt?v=20261226" srclang="ja" label="日本語字幕">')) problems.push('生成器build-ad-lpに字幕trackなし');
   if (problems.length === 0) pass('紹介動画の日本語字幕ファイル・生成器同期 OK');
   else fail(`紹介動画字幕: ${problems.join(', ')}`);
 }
@@ -1013,8 +1013,8 @@ for (const p of PAGES) {
   const text = readPage(p);
   const needs60 = text.includes('about-top60-web.mp4');
   const needs90 = text.includes('about-full90.mp4');
-  const has60 = text.includes('<track kind="captions" src="/assets/video/about-top60-ja.vtt" srclang="ja" label="日本語字幕">');
-  const has90 = text.includes('<track kind="captions" src="/assets/video/about-full90-ja.vtt" srclang="ja" label="日本語字幕">');
+  const has60 = text.includes('<track kind="captions" src="/assets/video/about-top60-ja.vtt?v=20261226" srclang="ja" label="日本語字幕">');
+  const has90 = text.includes('<track kind="captions" src="/assets/video/about-full90-ja.vtt?v=20261226" srclang="ja" label="日本語字幕">');
   if ((needs60 && !has60) || (needs90 && !has90)) fail(`${p}: 紹介動画に日本語字幕trackなし`);
   else pass(`${p}: 紹介動画字幕 OK`);
 }
@@ -1207,6 +1207,27 @@ for (const p of PAGES) {
   const missing = refs.filter(r => !fs.existsSync(path.join(ROOT, r)));
   if (missing.length) fail(`${p}: 参照する動画資産が実在しない ${missing.join(', ')}`);
   else pass(`${p}: 動画資産の参照先 OK`);
+}
+
+section('53. サイト動画資産の版数（404キャッシュ回避）');
+{
+  // /assets/* は Cache-Control: public, max-age=604800。assets/video が
+  // 本番404だった期間に取得したブラウザ/CDNは404を最大7日保持しうるため、
+  // 動画・ポスター・字幕の参照には版数を付けて新しいURLで取得させる。
+  const problems = [];
+  for (const gen of ['scripts/build-ad-lp.js', 'scripts/build-lp.js']) {
+    const text = fs.readFileSync(path.join(ROOT, gen), 'utf8');
+    const refs = [...text.matchAll(/\/assets\/video\/[\w.-]+\.(?:mp4|jpg|vtt)(\?v=[\w]+)?/g)];
+    if (refs.some(m => m[1] !== '?v=20261226')) problems.push(`${gen}: 版数なし/旧版数の動画参照あり`);
+  }
+  if (problems.length === 0) pass('生成器の動画参照は全て版数20261226 OK');
+  else fail(`動画版数: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const refs = [...text.matchAll(/(?:src|poster)="(\/assets\/video\/[\w.-]+\.(?:mp4|jpg|vtt))(\?v=[\w]+)?"/g)];
+  if (refs.some(m => m[2] !== '?v=20261226')) fail(`${p}: 版数なし/旧版数の動画参照あり`);
+  else pass(`${p}: 動画参照の版数 OK`);
 }
 
 // ---------- Summary ----------
