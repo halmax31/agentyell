@@ -392,6 +392,11 @@ a{color:inherit;text-decoration:none}
 .page-h1 .pk{color:#FF8FB5}
 .info-table td a{color:#FF8FB5}
 .info-table th,.info-table td{font-size:15.5px}
+/* r7a 2026-12-26 about共通ヘッダー是正: 固定ヘッダー(61px)裏にパンくずが隠れていた。
+   スマホは電話帯42px+main margin42px前提で60px足すと帯直下に来る */
+.breadcrumb{margin-top:61px}
+@media(max-width:860px){.breadcrumb{margin-top:103px}}
+.page-hero-tag{color:#FF8FB5} /* 紺地ピンクAA化（h1 .pkと同色） */ /* main margin42と相殺するため帯下端103pxを直接指定 */
 @media(max-width:640px){
 .page-h1{font-size:clamp(21px,6.2vw,26px)}
 .mid-cta-in{flex-direction:column;align-items:stretch;text-align:center}
@@ -408,7 +413,7 @@ a{color:inherit;text-decoration:none}
 
 <header class="hdr">
 
-  <div class="hdr-main">
+  <div class="hdr-main hdr-inner">
 
     <div class="hdr-left">
 
@@ -506,7 +511,6 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <div class="mid-cta"><div class="mid-cta-in"><p>査定は無料・売却義務なし。</p><a href="/taiken/" class="btn btn-pk-lg" data-track="about-hero-taiken">体験査定をはじめる</a><a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="btn btn-gw" target="_blank" rel="noopener noreferrer" data-track="about-hero-line">LINEで相談する</a></div></div>
-<figure class="photo-band"><picture><source srcset="/assets/img/about-meeting.webp" type="image/webp"><img src="/assets/img/about-meeting.webp" alt="打ち合わせ・相談のイメージ写真" width="1080" height="720" loading="lazy"></picture></figure>
 
 
 

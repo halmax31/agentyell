@@ -210,7 +210,7 @@ function page({ title, desc, path: p, image, ld, main, noindex, type, polish }) 
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${esc(img)}">`,
-    '<link rel="stylesheet" href="/assets/cms.css?v=20261226g">',
+    '<link rel="stylesheet" href="/assets/cms.css?v=20261226h">',
     polish ? '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226f">' : '',
     (ld || []).map(jld).join('\n'),
   ].filter(Boolean).join('\n');
@@ -765,6 +765,29 @@ function eeruGuideText(heading) {
 }
 const eeruGuideHtml = (heading) =>
   `<div class="cms-guide cms-guide-sec"><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40" loading="lazy"><p>${esc(eeruGuideText(heading))}</p></div>`;
+// FV主役数字カード（2026-12-26夜通し第7弾）: 本文に既にある数字だけをヒーロー直下に大きく出す。
+// 新規の主張・法務文言は足さない。数字の意味は本文の表現のまま短く添える。
+// 対象外: kaitori-chukai-2（本文内で実績12件/17件が不一致）、kanri-keiyaku/kanri-kihon（主役数字が3段階のみ）、
+// kanri-matome（窓口一覧で主役数字なし）。本文の数字を直したらここも合わせて直すこと。
+const NUM_CARDS = {
+  'jusho-henko-touki-gimuka': [['2年以内', '住所・氏名の変更日から申請期限'], ['2028年', '3月31日が期限（施行前の変更）'], ['5万円以下', '怠った場合の過料の対象']],
+  'kaitori-chukai-1': [['最大約4.2倍', '勧告で土地部分の固定資産税'], ['2027年', '3月31日が相続登記の猶予期限（既存物件）'], ['3,000万円', '空き家売却の特別控除（最大・要件あり）']],
+  'kanri-choice': [['900万2千戸', '全国の空き家（2023年・過去最多）'], ['13.8%', '空き家率（過去最高）'], ['385万戸', '使い道未定の「その他の空き家」']],
+  'kanri-fuzen': [['3,211件', '管理不全空家への指導（2025年3月31日時点）'], ['378件', '管理不全空家への勧告（同時点）'], ['最大約4.2倍', '勧告で土地部分の固定資産税']],
+  'kanri-souba': [['4,400円', '公開月額の中央値（掲載46社）'], ['約2,750〜5,500円', '外から見る点検のみ（月1回）'], ['約6,600〜11,000円', '家の中の作業を含む（月1回）']],
+  'kanri-sozokumae': [['23%', '相続前に対策していた世帯'], ['約1.5倍', '対策なしで空き家継続の割合'], ['57.9%', '空き家を手に入れた経緯「相続」']],
+  'kanri-tsugi': [['40.6%', '「空き家のまま所有」の意向'], ['18.3%', '「売却」の意向'], ['7割超', '相続した空き家は1980年以前の建築']],
+  'souzoku-tochi-kokko-kizoku': [['14,000円', '審査手数料（土地1筆あたり）'], ['20万円', '負担金（1筆ごとに基本）'], ['10年分', '負担金の算定（標準的な管理費用）']],
+  'sozoku-tokurei': [['3,000万円', '譲渡所得から控除できる最大額'], ['2,000万円', '相続人が3人以上の場合の各人の控除額'], ['2027年', '12月31日までの売却が現行法の対象']],
+  'zeikin-6bai': [['最大約4.2倍', '土地部分の固定資産税'], ['最大約2.1倍', '土地部分の都市計画税'], ['翌年度', '勧告を受けた翌年度分から']],
+};
+function numCardsHtml(slug) {
+  const cards = NUM_CARDS[slug];
+  if (!cards) return '';
+  const inner = cards.map(([big, cap]) =>
+    `<div class="cms-num-card"><div class="cms-num-big${big.length > 7 ? ' cms-num-long' : ''}">${esc(big)}</div><p class="cms-num-cap">${esc(cap)}</p></div>`).join('');
+  return `<div class="cms-num-grid" aria-label="この記事の主な数字">${inner}</div>`;
+}
 // 結論（第1節）直後の相談カード1つ: 本文中盤に次の一手を置く
 function consultCardHtml(track = 'blog-consult') {
   return `<aside class="cms-consult-card" aria-label="相談のご案内">
@@ -811,6 +834,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
     ${p.author ? `<span>執筆：${esc(p.author)}</span>` : ''}</div>
   <h1>${esc(p.title)}</h1>
   <!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>${String(postSlug(p)).startsWith('kanri-') ? 'ぼく、エールくん。売らずに持つなら、管理の続け方が大事だよね。費用と頼める範囲を順に見よう。' : 'ぼく、エールくん。この制度、“うちは当てはまる？”が一番気になるよね。条件と期限、専門家に聞く境目を順に見よう。'}</p></div><!--/EERU-INTENT-->
+  ${numCardsHtml(postSlug(p))}
   ${p.image ? `<img class="cms-eyecatch" src="${esc(p.image)}" alt="${esc(p.title)}"${dimAttr(p.image)} fetchpriority="high" referrerpolicy="no-referrer">` : ''}
   ${tocHtml}
   ${bodyWithGuide}
