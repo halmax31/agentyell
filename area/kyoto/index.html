@@ -514,7 +514,7 @@ var bar=document.querySelector('.p0-progress');addEventListener('scroll',functio
       </div>
       <div class="form-group">
         <label class="form-label" for="dist-area"><svg class="ae-ic" style="width:1.05em;height:1.05em;vertical-align:-.14em;flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="m8 16 1.5 1.5M11 13l1.5 1.5M14 10l1.5 1.5"/></svg> 土地面積（㎡）</label>
-        <input type="number" class="form-input dist-area" id="dist-area" placeholder="例：100" min="1">
+        <input type="number" inputmode="decimal" class="form-input dist-area" id="dist-area" placeholder="例：100" min="1">
       </div>
       <div class="api-strip">
         <h4><svg class="ae-ic" style="width:1.05em;height:1.05em;vertical-align:-.14em;flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M11 20V6M17 20v-9"/><path d="M3 20h18"/></svg> 選択地区のデータ</h4>
@@ -556,7 +556,7 @@ var bar=document.querySelector('.p0-progress');addEventListener('scroll',functio
     <h2 class="h2 rv">京都市の<span class="pk">地区別単価一覧</span></h2>
     <p class="rv" style="font-size:14.5px;color:var(--muted);margin-top:8px;line-height:1.8">京都市の地区別相場は、区・学区名つきで689地区分を掲載しています。地区数が多いため、まずはお住まいの区から学区を絞り込み、該当学区の中央値と取引件数をご確認ください。</p>
     <div class="search-wrap">
-      <input type="text" class="dist-search" id="dist-search" aria-label="地区名で検索" placeholder="地区名で検索" style="width:100%;max-width:400px;padding:11px 14px;font-size:16px;border:1.5px solid var(--border);border-radius:var(--r);font-family:var(--sans)">
+      <input type="search" autocomplete="off" class="dist-search" id="dist-search" aria-label="地区名で検索" placeholder="地区名で検索" style="width:100%;max-width:400px;padding:11px 14px;font-size:16px;border:1.5px solid var(--border);border-radius:var(--r);font-family:var(--sans)">
     </div>
     <p class="dist-scroll-hint">表は上下・左右にスクロールできます ↕ ↔</p>
     <div class="dist-table-wrap" tabindex="0" role="region" aria-label="地区別単価一覧（スクロールできます）">

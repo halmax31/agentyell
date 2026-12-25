@@ -356,6 +356,26 @@ for (const p of [...PAGES, ...LP_AD_PAGES, 'liff/index.html', 'line-admin/index.
   else fail(`${p}: ${problems.join(', ')}`);
 }
 
+// ---------- 13. 入力キーボード・検索type・button type（2026-12-26夜通し第25弾） ----------
+// 数値/電話はスマホで数字キーボード直行（50〜60代の入力負担）。地区検索はtype=search、
+// 内部ページのbuttonは暗黙submit防止にtype明示。
+section('13. inputmode・検索type・button type');
+for (const p of [...PAGES, ...LP_AD_PAGES, 'app/index.html', 'liff/index.html', 'line-admin/index.html', 'progress/index.html']) {
+  const text = readPage(p);
+  const problems = [];
+  for (const m of text.matchAll(/<input\b[^>]*>/gi)) {
+    if (/type="(?:number|tel)"/i.test(m[0]) && !/inputmode=/i.test(m[0])) problems.push(m[0].slice(0, 60));
+    if (/class="dist-search"/.test(m[0]) && !/type="search"/.test(m[0])) problems.push('dist-searchがtype=searchでない');
+  }
+  if (['app/index.html', 'liff/index.html', 'progress/index.html'].includes(p)) {
+    for (const m of text.matchAll(/<button\b[^>]*>/gi)) {
+      if (!/\btype=/.test(m[0])) problems.push(m[0].slice(0, 60));
+    }
+  }
+  if (problems.length === 0) pass(`${p}: inputmode等 OK`);
+  else fail(`${p}: ${problems.join(', ')}`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

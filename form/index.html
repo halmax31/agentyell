@@ -505,7 +505,7 @@ select{
       <div class="field">
         <label for="f-land"><span class="opt">任意</span> 土地面積</label>
         <div class="two">
-          <input type="number" id="f-land" placeholder="100" min="0" step="0.1" onchange="updatePrec()">
+          <input type="number" inputmode="decimal" id="f-land" placeholder="100" min="0" step="0.1" onchange="updatePrec()">
           <select id="f-land-unit" aria-label="土地面積の単位" onchange="convertUnit('f-land',this)">
             <option value="m2">m²</option>
             <option value="tsubo">坪</option>
@@ -517,7 +517,7 @@ select{
       <div class="field">
         <label for="f-bldg"><span class="opt">任意</span> 建物面積</label>
         <div class="two">
-          <input type="number" id="f-bldg" placeholder="50" min="0" step="0.1" onchange="updatePrec()">
+          <input type="number" inputmode="decimal" id="f-bldg" placeholder="50" min="0" step="0.1" onchange="updatePrec()">
           <select id="f-bldg-unit" aria-label="建物面積の単位" onchange="convertUnit('f-bldg',this)">
             <option value="m2">m²</option>
             <option value="tsubo">坪</option>
@@ -536,7 +536,7 @@ select{
             <option value="r">令和</option>
             <option value="w">西暦</option>
           </select>
-          <input type="number" id="f-age-year" aria-label="築年数の年" placeholder="63" min="1" max="150" onchange="updatePrec()" style="display:none;">
+          <input type="number" inputmode="numeric" id="f-age-year" aria-label="築年数の年" placeholder="63" min="1" max="150" onchange="updatePrec()" style="display:none;">
         </div>
         <div class="hint">年号と年数を選択すると精度UP</div>
       </div>
@@ -579,7 +579,7 @@ select{
         </div>
         <div class="field">
           <label for="f-tel"><span class="opt">任意</span> 電話番号</label>
-          <input type="tel" id="f-tel" placeholder="090-1234-5678" autocomplete="tel">
+          <input type="tel" inputmode="tel" id="f-tel" placeholder="090-1234-5678" autocomplete="tel">
           <div class="hint">お名前・電話番号は、メールで受け取る場合のご連絡先として使います</div>
         </div>
       </div>
