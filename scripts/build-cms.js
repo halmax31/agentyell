@@ -128,7 +128,11 @@ function loadTemplate() {
     .replace(/<meta name="twitter:[^>]*>/g, '')
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   const header = (src.match(/<header>[\s\S]*?<\/header>/) || [''])[0];
-  const footer = (src.match(/<!-- Float Button Container -->[\s\S]*?<\/footer>/) || [''])[0];
+  // フッターロゴ（非ヒーロー）は遅延読込。ヘッダーロゴはeager維持（2026-12-26速度P1）。
+  // テンプレ元 sell/index.html 側も同形に揃えてあるが、戻っても再生成で崩れないようここでも保証する。
+  const footer = ((src.match(/<!-- Float Button Container -->[\s\S]*?<\/footer>/) || [''])[0])
+    .replace('<img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55">',
+      '<img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" loading="lazy" decoding="async">');
   const script = (src.match(/<script>\s*\/\/ Float Button[\s\S]*?<\/script>/) || [''])[0];
   const bodyTag = '<body>';
   TPL = { head, header, footer, script, bodyTag };
@@ -136,10 +140,19 @@ function loadTemplate() {
 
 // og:image:width/height は実寸を出す（og.pngは1200x630、ブログ/物件写真は実寸が違うため
 // 一律1200x630と書くと嘘になる）。自サイト内のローカル画像だけヘッダから読む。読めなければ出さない。
-function ogImageSize(img) {
+// img の width/height（CLS対策、2026-12-26速度P1）も同じ実寸読みを使う。
+const KNOWN_IMG_DIMS = {
+  // 公式LINE QR（外部画像でローカルに無い。2026-12-26に実ファイルのIHDRで360x360を確認）
+  'https://qr-official.line.me/gs/M_181zlaqz_GW.png?oat_content=qr': { w: 360, h: 360 },
+};
+function localImageSize(img) {
   try {
-    if (!img || !img.startsWith(SITE + '/')) return null;
-    const buf = fs.readFileSync(path.join(ROOT, decodeURIComponent(img.slice(SITE.length + 1)).split('?')[0]));
+    if (!img) return null;
+    if (KNOWN_IMG_DIMS[img]) return KNOWN_IMG_DIMS[img];
+    const rel = img.startsWith(SITE + '/') ? img.slice(SITE.length + 1)
+      : img.startsWith('/') ? img.slice(1) : null;
+    if (!rel) return null;
+    const buf = fs.readFileSync(path.join(ROOT, decodeURIComponent(rel).split('?')[0]));
     if (buf.length > 24 && buf.toString('ascii', 1, 4) === 'PNG')
       return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
     if (buf.length > 30 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') {
@@ -160,6 +173,20 @@ function ogImageSize(img) {
     }
   } catch (e) { /* 読めない画像は寸法を出さない */ }
   return null;
+}
+const ogImageSize = (img) => localImageSize(img);
+// img用 width/height 属性（実寸が読めたときだけ。表示寸法はCSSが決めるので見た目は不変）
+function dimAttr(src) {
+  const d = localImageSize(src);
+  return d ? ` width="${d.w}" height="${d.h}"` : '';
+}
+// 既存imgタグへ実寸を補う（width/height両方あるものは触らない）
+function addImgDims(tag) {
+  if (/\bwidth\s*=/.test(tag) && /\bheight\s*=/.test(tag)) return tag;
+  const srcM = tag.match(/\bsrc\s*=\s*"([^"]+)"/i) || tag.match(/\bsrc\s*=\s*'([^']+)'/i);
+  if (!srcM) return tag;
+  const dims = dimAttr(srcM[1].replace(/&amp;/g, '&'));
+  return dims ? tag.replace(/\s*\/?>$/, dims + '>') : tag;
 }
 
 function page({ title, desc, path: p, image, ld, main, noindex, type, polish }) {
@@ -345,8 +372,8 @@ function postCard(p, h) {
   const H = h || 'h3';
   const href = `/blog/${encodeURIComponent(postSlug(p))}/`;
   const fb = POST_THUMB_FALLBACK[postSlug(p)];
-  const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" referrerpolicy="no-referrer">`
-    : fb ? `<img src="${fb}" alt="${esc(p.title)}（イメージ写真）" loading="lazy">`
+  const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}"${dimAttr(p.image)} loading="lazy" referrerpolicy="no-referrer">`
+    : fb ? `<img src="${fb}" alt="${esc(p.title)}（イメージ写真）"${dimAttr(fb)} loading="lazy">`
     : '<div class="cms-card-noimg">AGEnt-YeLL</div>';
   return `<article class="cms-card">
   <a class="cms-card-img" href="${href}">${img}</a>
@@ -382,6 +409,7 @@ function blogListPage({ title, h1, lead, path: p, posts, cats, areas, current, c
   ${blogNav(cats, areas, current)}
   ${intro || ''}
   ${posts.length ? groups : '<div class="cms-empty">コラムは準備中です。</div>'}
+  ${p === '/blog/' && posts.length ? consultCardHtml('blog-list-consult') : ''}
 </div>`;
   const firstImg = (posts.find((x) => x.image) || {}).image;
   return page({ title: `${title}｜${ORG}`, desc: lead, path: p, main, image: firstImg, noindex: noindex || !posts.length,
@@ -523,6 +551,7 @@ function fixBodyHtml(html, fallbackTitle, resultCount) {
       '$1\n  <p>あわせて、制度そのものにも期限があります。この特例の対象になるのは、現行法では<strong>2027年12月31日までの売却</strong>です（2026年12月18日の与党税制改正大綱では、2028年1月1日以後の売却について適用期限を4年延長する方針が示されています。法改正の成立前です）。相続から3年を経過する年の12月31日がそれより早い場合は、早い方が期限になります。</p>');
   }
   // 本文画像の alt 補完：既知ID→文脈見出し→記事タイトルの順で決める（SEO/アクセシビリティ基礎）
+  // あわせて実寸 width/height を補う（CLS対策、2026-12-26速度P1。表示寸法はCSSが決める）
   let lastHeading = '';
   return out.replace(/<h[23][^>]*>([\s\S]*?)<\/h[23]>|<img\b[^>]*>/gi, (m, htext) => {
     if (htext !== undefined) {
@@ -530,16 +559,16 @@ function fixBodyHtml(html, fallbackTitle, resultCount) {
       return m;
     }
     const altM = m.match(/\balt\s*=\s*"([^"]*)"/i) || m.match(/\balt\s*=\s*'([^']*)'/i);
-    if (altM && altM[1].trim()) return m;
+    if (altM && altM[1].trim()) return addImgDims(m);
     let alt = '';
     const idM = m.match(/[?&]id=([A-Za-z0-9_-]+)/) || m.match(/\/d\/([A-Za-z0-9_-]+)/);
     if (idM && BODY_IMG_ALTS[idM[1]]) alt = BODY_IMG_ALTS[idM[1]];
     else if (lastHeading) alt = '「' + lastHeading + '」のイメージ';
     else if (fallbackTitle) alt = '「' + String(fallbackTitle).trim() + '」のイメージ';
-    if (!alt) return m;
+    if (!alt) return addImgDims(m);
     const safe = alt.replace(/"/g, '&quot;');
-    if (altM) return m.replace(/\balt\s*=\s*"[^"]*"|\balt\s*=\s*'[^']*'/i, 'alt="' + safe + '"');
-    return m.replace(/<img\b/i, '<img alt="' + safe + '"');
+    if (altM) return addImgDims(m.replace(/\balt\s*=\s*"[^"]*"|\balt\s*=\s*'[^']*'/i, 'alt="' + safe + '"'));
+    return addImgDims(m.replace(/<img\b/i, '<img alt="' + safe + '"'));
   });
 }
 
@@ -733,10 +762,10 @@ function eeruGuideText(heading) {
 const eeruGuideHtml = (heading) =>
   `<div class="cms-guide cms-guide-sec"><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40" loading="lazy"><p>${esc(eeruGuideText(heading))}</p></div>`;
 // 結論（第1節）直後の相談カード1つ: 本文中盤に次の一手を置く
-function consultCardHtml() {
+function consultCardHtml(track = 'blog-consult') {
   return `<aside class="cms-consult-card" aria-label="相談のご案内">
   <div class="cms-guide cms-guide-sec"><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40" loading="lazy"><p>うちの場合はどうなる？と思ったら、相談だけでもどうぞ。</p></div>
-  <div class="cms-consult-btns"><a class="cms-consult-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="blog-consult-line">LINEで相談</a><a class="cms-consult-tel" href="tel:0727028043" data-track="blog-consult-tel">072-702-8043</a></div>
+  <div class="cms-consult-btns"><a class="cms-consult-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="${track}-line">LINEで相談</a><a class="cms-consult-tel" href="tel:0727028043" data-track="${track}-tel">072-702-8043</a></div>
   <p class="cms-consult-note">電話の受付 月〜土 10:00〜19:00（日曜・祝日休み）／売る・売らないは話を聞いてからで大丈夫です</p>
 </aside>`;
 }
@@ -778,7 +807,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
     ${p.author ? `<span>執筆：${esc(p.author)}</span>` : ''}</div>
   <h1>${esc(p.title)}</h1>
   <!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>${String(postSlug(p)).startsWith('kanri-') ? 'ぼく、エールくん。売らずに持つなら、管理の続け方が大事だよね。費用と頼める範囲を順に見よう。' : 'ぼく、エールくん。この制度、“うちは当てはまる？”が一番気になるよね。条件と期限、専門家に聞く境目を順に見よう。'}</p></div><!--/EERU-INTENT-->
-  ${p.image ? `<img class="cms-eyecatch" src="${esc(p.image)}" alt="${esc(p.title)}" fetchpriority="high" referrerpolicy="no-referrer">` : ''}
+  ${p.image ? `<img class="cms-eyecatch" src="${esc(p.image)}" alt="${esc(p.title)}"${dimAttr(p.image)} fetchpriority="high" referrerpolicy="no-referrer">` : ''}
   ${tocHtml}
   ${bodyWithGuide}
   ${(p.tags || []).length ? `<div class="cms-tags">${p.tags.map((t) => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}

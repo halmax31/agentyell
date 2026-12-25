@@ -82,7 +82,10 @@ function loadTemplate() {
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
     .replace(/<link rel="preload" as="image"[^>]*>/g, ''); // テンプレ元のヒーローpreloadを持ち込まない（LCP二重読み防止 2026-12-26）
   const header = (src.match(/<header>[\s\S]*?<\/header>/) || [''])[0];
-  const footer = (src.match(/<!-- Float Button Container -->[\s\S]*?<\/footer>/) || [''])[0];
+  // フッターロゴ（非ヒーロー）は遅延読込。ヘッダーロゴはeager維持（2026-12-26速度P1、build-cms.jsと同形）
+  const footer = ((src.match(/<!-- Float Button Container -->[\s\S]*?<\/footer>/) || [''])[0])
+    .replace('<img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55">',
+      '<img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" loading="lazy" decoding="async">');
   const script = (src.match(/<script>\s*\/\/ Float Button[\s\S]*?<\/script>/) || [''])[0];
   TPL = { head, header, footer, script };
 }
