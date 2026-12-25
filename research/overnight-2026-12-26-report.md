@@ -719,3 +719,16 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - ③テスト後枠企画：同パック§4。1/18=E3復活（D28/29重複整理・DM→LINE統一・費用1行・法務再確認が条件、代替=共有名義カルーセル）、1/19=04復元（「数百万円」根拠/表現弱化・両査定実態の父確認・現行型再描画が条件、代替=相続登記期限カルーセル）、1/21=#17再制作（父別費用回答＋800万円以下特例説明＋法務最終確認の3点が条件、代替=共有名義リール）、1/22=新規「残置物・家財」リール本命（判定反映は1/24〜のため間に合わず1/23以降）。決定期限目安2027-01-10頃。
 - 診断4項目：①ちゃちさ○ note#3同骨格・大きな文字・ピン図で文字の壁なし、パックは表形式 ②数字・図表○ 3人/3つ・グリッド表・尺実測、根拠なし数字なし ③感覚読み○ 見出し88px・サブ40px、50-60代スマホでも読める ④CTA○ 「相談だけでも大歓迎」バッジ、パックに前提ゲートと停止条件明記。残り：note#4公開判断・IG予約承認・LINE実機8語・テスト後4枠の条件確認（父回答含む）。
 - 公開実測: commit addb1bd4 push済み（初回pushは/root/.ssh空で失敗→hatch側からconfig/鍵/known_hosts/tunnelを複製しssh.github.com:443経由で成功）。本番で research/screenshots-2026-12-26/top.png・HANDOFF.md・docs/collaboration.md・gas-prod/Assess.js・instagram/jikka-test-d18/script.md・noto-sans-jp-500.woff2 が404化、トップ/akiya/results・noto-sans-jp-700.woff2は200維持を確認。
+
+## 夜通し第18弾 D26/27法務パック整備＋scripts公開対策案＋最終サマリー更新
+- D26/27: キャプションの「クレジットは制作時に確定」表示が描画済み実物と食い違っていたため、BGMer「踊る理髪師」／らせつん（AivisSpeech）／売主さん（Google Gemini TTS・Aoede）※合成音声注記にペア同修正。caption diffは対象表現のみ（単一変数維持）実測。法務パックへ描画済み状態（D26 34.70秒／D27 35.15秒）・LINE応答全文（cta_saikenchiku・本番v260）・確認質問追加（クレジット/AIラベル、当社以外費用の一言）・診断4項目を追記。script.mdの「テキスト素材のみ」表記も是正。法務チェック自体は未実施、予約・公開なし。
+- scripts/公開: 実測で /scripts/build-cms.js・/scripts/verify-site.js とも200（36ファイル・824KB）、対照の research/ は404。根本原因は outputDirectory="."＋buildCommand が scripts/build-cms.js のため .vercelignore 不可。対策案 research/scripts-public-exposure-plan-2026-12-26.md（推奨=案1 vercel.json redirectsで /scripts/* を塞ぎプレビュー実測後に本番、本命=案2 出力先分離、案3/4不採用理由明記）。
+- 最終サマリー overnight-final-summary-2026-12-26.md を第17弾A/B・第18弾まで更新（note#4見出し画像制作済み、research404化、scripts対策待ちを反映）。
+- 診断4項目: ①ちゃちさ○ クレジット確定で投稿文が完成形、サイト見た目変更なし ②数字・図表○ 尺・ファイル数・容量は実測値のみ ③感覚読み○ 結論先行・短文 ④CTA○ 次アクションは法務チェック実施と案1承認の2点。
+- 残り: D26/27法務チェック（Claude添付、親/ブラウザ必須）、scripts案1プレビュー検証の承認、LINE実機確認。
+
+## 法務第4便 D26/27＋scripts案1（2026-12-26 06:26）
+- D26/27キャプション: 条例上乗せ・大規模リフォーム建築確認（水回り対象外）・解体注意・当社以外費用を追加。ペア同修正、diffは対象表現のみ、動画再描画なし。約1,073字（上限2,200内）。
+- LINE「再建築不可」: 解体・工事前確認1行追加、クイックリプライ「査定したい」→「相場を調べる」。テスト702件パス→テストpush→本番push（リモート差分LineTalkのみ・SS_ID分離確認）、version261・両デプロイ@261。実機確認のみ残り。
+- scripts案1: vercel.json redirects `/scripts/:path*`→/404.html（307）。プレビュー用ブランチpush後、preview URLを特定できず（gh未認証）、verify322/322確認のうえmainへff-merge（8781d6a7）。本番実測: /scripts/build-cms.js・verify-site.js とも307、トップ/akiya/results/blog/taiken 200維持。案2（dist分離）は中期残件。
+- 診断4項目: ちゃちさ○（型維持）/数字・図表○（2m・43条・2025年4月は根拠あり）/感覚読み○/CTA○（投稿とLINE応答一致、AIラベルは投稿時オン）。
