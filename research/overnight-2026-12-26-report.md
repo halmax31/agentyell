@@ -1133,3 +1133,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 修正：7ページへ既存と同型の非同期読込（preload as=style＋noscript stylesheet、版数20261226）を最初のstylesheet前に追加。/akiya/動画にplaysinline。verify第56節（Noto指定ページのフォント読込＋動画playsinline全件）追加。
 - 作るたび診断：①ちゃちさ○悩みページの見出しが本来の明朝・本文がNotoになり他ページと統一 ②数字・図表○既存維持 ③感覚読み○文字の形が全ページで揃う ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文はplaysinline属性のみ。
 - 検証：テスト空間（git worktree）先行→本番ツリー適用、verify 3629/3629、commit 7b1e3af3 push済み。本番はデプロイ遅れで未反映（kyoyu-meigi fonts.css 0件・字幕VTT404、トップ200維持）。
+
+## 第69弾（体験査定の結果画面にLINE導線）
+- 本番反映再確認（第64〜68弾）：未反映のまま。字幕VTT・紹介動画（版数付き）404、トップにgeo-area参照2件、kyoyu-meigi fonts.css 0件、404免許番号0件、トップ・taikenとも200、Last-Modified 2026-12-25 23:43 UTC、research/ 404維持。デプロイ遅れ継続。
+- 診断：体験査定の結果画面（完了・金額なし・タイムアウトの3状態）は最も関心が高い場面だが、CTAが電話リンクのみで、LINEはフッターの小リンク（taiken-line-side）だけだった。導線の主役LINEが結果画面に無い穴。
+- 修正：resultCtaHTML()を新設し3状態すべてにLINEボタン（既存LIFFリンク、既存文言「名前・電話番号は不要です」、data-track=taiken-result-line、背景#007A00で白文字AA）を電話の上に併記。verify第57節（3状態への付与・リンク先一致）追加。
+- 作るたび診断：①ちゃちさ○既存の緑ボタン型・文言流用 ②数字・図表○既存維持 ③感覚読み○結果直下に大きなLINEボタン、電話も併記 ④CTA○LINE/電話の2択が結果画面で完結、計測はdata-track新設。法務文言/title/meta不変、/akiya/不触。
+- 検証：テスト空間（git worktree）先行（verify全パス＋インラインJS構文OK）→本番ツリー適用、verify 3697/3697、commit 777ea285 push済み。本番はデプロイ遅れで未反映（taiken-result-line 0件、200維持）。
