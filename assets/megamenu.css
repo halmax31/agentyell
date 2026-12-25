@@ -49,7 +49,7 @@
     color: var(--navy-d, #0F2660);
   }
   .mm-top:focus-visible {
-    outline: 2px solid var(--pink, #E84080);
+    outline: 2px solid var(--pink, #C93366);
     outline-offset: 2px;
   }
   .mm-caret {
@@ -62,7 +62,7 @@
   .mm-group:focus-within .mm-caret,
   .mm-group.mm-open .mm-caret { transform: rotate(180deg); }
   /* 現在地の分類 */
-  .mm-top.mm-active { color: var(--pink, #E84080); }
+  .mm-top.mm-active { color: var(--pink, #C93366); }
   .mm-top.mm-active::after {
     content: '';
     position: absolute;
@@ -71,7 +71,7 @@
     bottom: 4px;
     height: 3px;
     border-radius: 2px;
-    background: var(--pink, #E84080);
+    background: var(--pink, #C93366);
   }
 
   /* ---- ドロップダウンパネル ---- */
@@ -127,9 +127,9 @@
     text-decoration: none;
   }
   .mm-item:hover,
-  .mm-item:focus-visible { background: rgba(232, 64, 128, .06); }
+  .mm-item:focus-visible { background: rgba(201,51,102, .06); }
   .mm-item:focus-visible {
-    outline: 2px solid var(--pink, #E84080);
+    outline: 2px solid var(--pink, #C93366);
     outline-offset: -2px;
   }
   .mm-ic {
@@ -197,7 +197,7 @@
     text-align: right;
     font-size: 13.5px;
     font-weight: 700;
-    color: var(--pink, #E84080);
+    color: var(--pink, #C93366);
     text-decoration: none;
     padding: 10px 12px 4px;
   }
@@ -212,8 +212,8 @@
     background: rgba(255, 255, 255, .13);
     color: #fff;
   }
-  .mm-nav.mm-on-dark .mm-top.mm-active { color: var(--pink-l, #F0558A); }
-  .mm-nav.mm-on-dark .mm-top.mm-active::after { background: var(--pink-l, #F0558A); }
+  .mm-nav.mm-on-dark .mm-top.mm-active { color: var(--pink-l, #FF8FB5); }
+  .mm-nav.mm-on-dark .mm-top.mm-active::after { background: var(--pink-l, #FF8FB5); }
 }
 
 /* ============================================================
@@ -244,7 +244,7 @@
   }
   .dw-btn svg { width: 22px; height: 22px; display: block; }
   .dw-btn:focus-visible {
-    outline: 2px solid var(--pink, #E84080);
+    outline: 2px solid var(--pink, #C93366);
     outline-offset: 2px;
   }
 
@@ -338,8 +338,8 @@
     border: 1.5px solid var(--navy, #1C3B8C);
     color: var(--navy-d, #0F2660);
   }
-  .dw-cta .dw-line { background: #06C755; color: #fff; }
-  .dw-cta .dw-satei { background: var(--pink, #E84080); color: #fff; }
+  .dw-cta .dw-line { background: #007A00; border-color: #007A00; color: #fff; }
+  .dw-cta .dw-satei { background: var(--pink, #C93366); border-color: var(--pink, #C93366); color: #fff; }
 
   /* ---- 分類セクション（メガメニューの4分類を流用） ---- */
   .dw-sec { padding: 18px 18px 0; }
@@ -370,7 +370,7 @@
     flex: 0 0 auto;
     font-size: 18px;
     font-weight: 700;
-    color: var(--pink, #E84080);
+    color: var(--pink, #C93366);
   }
   .dw-sub {
     margin: 13px 0 1px;
@@ -405,7 +405,7 @@
 .dw-group,.dw-more{margin:0 18px;border-bottom:1px solid rgba(28,59,140,.12)}
 .dw-group summary,.dw-more summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 2px;font-size:16px;font-weight:700;color:#1a1a2e;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
 .dw-group summary::-webkit-details-marker,.dw-more summary::-webkit-details-marker{display:none}
-.dw-group summary::after,.dw-more summary::after{content:'›';flex:0 0 auto;font-size:20px;font-weight:700;color:var(--pink,#E84080);transition:transform .18s}
+.dw-group summary::after,.dw-more summary::after{content:'›';flex:0 0 auto;font-size:20px;font-weight:700;color:var(--pink,#C93366);transition:transform .18s}
 .dw-group[open] summary::after,.dw-more[open] summary::after{transform:rotate(90deg)}
 .dw-group .dw-link,.dw-group .dw-sub,.dw-group .dw-cities{margin-left:2px;margin-right:2px}
 .dw-more{margin-bottom:26px}

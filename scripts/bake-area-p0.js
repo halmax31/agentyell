@@ -313,7 +313,7 @@ for (const slug of Object.keys(stats.cities)) {
   html = html.replace('<section class="faq-sec" data-section="faq">',
     '<section class="faq-sec" id="faq" data-section="faq">');
   html = html.replace('表の中を上下にスクロールできます ↓', '表は上下・左右にスクロールできます ↕ ↔');
-  html = html.replace(/revamp\.css\?v=[0-9a-z]+/g, 'revamp.css?v=20261212b');
+  html = html.replace(/revamp\.css\?v=[0-9a-z]+/g, 'revamp.css?v=20261226f');
   html = html.replace(/district\.js\?v=[0-9a-z]+/g, 'district.js?v=20261212');
   // FV+悩み: heroセクション直後（strip/photo-bandの前ではなく calc-sec の前に入れ、視線を一直線に）
   const calcIdx = html.indexOf('<section class="calc-sec"');

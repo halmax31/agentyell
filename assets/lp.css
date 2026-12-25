@@ -91,7 +91,7 @@ main.lp{max-width:none!important;padding:0!important;margin:0!important}
 .lp-btn.is-primary{background:var(--pink,#C93366);border-color:var(--pink,#C93366);color:#fff!important;box-shadow:0 10px 26px rgba(201,51,102,.38)}
 .lp-btn-line.is-primary{background:#007A00;border-color:#007A00;box-shadow:0 10px 26px rgba(0,122,0,.32)}
 .lp-btn-line:not(.is-primary){border-color:#007A00;color:#006100!important}
-.lp-sec-navy .lp-btn-line:not(.is-primary){border-color:#007A00}
+.lp-sec-navy .lp-btn.lp-btn-line:not(.is-primary){border-color:#007A00}
 .lp-sec-navy .lp-btn:not(.is-primary){background:transparent;border-color:rgba(255,255,255,.7);color:#fff!important}
 .lp-hero .lp-btn:not(.is-primary){background:rgba(255,255,255,.96)}
 .lp-sub-cta{margin-top:12px}

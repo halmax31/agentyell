@@ -1,7 +1,7 @@
 /* エールくん診断シート（全ページ共通・diag.jsが注入）
  * 入口ボタン → ボトムシート（画面7割まで）で3問診断 → Know/Do着地 */
 .diag-entry{max-width:760px;margin:28px auto;padding:0 16px}
-.diag-entry button{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:14px 18px;border:2px solid #E84080;border-radius:16px;background:#FFFCF8;color:#0F2660;font-size:16.5px;font-weight:800;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(15,38,96,.08)}
+.diag-entry button{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:14px 18px;border:2px solid #C93366;border-radius:16px;background:#FFFCF8;color:#0F2660;font-size:16.5px;font-weight:800;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(15,38,96,.08)}
 .diag-entry button:active{transform:scale(.99)}
 .diag-entry img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:#FFF3E0}
 .diag-entry small{display:block;font-size:13px;font-weight:500;color:#5b6b8c;margin-top:2px;line-height:1.5}
@@ -20,56 +20,56 @@
 .diag-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:#FFF3E0;border:1px solid #efe6da}
 .diag-bubble{max-width:82%;padding:11px 14px;border-radius:16px;line-height:1.65;font-size:15px;white-space:pre-line}
 .diag-row .diag-bubble{background:#F8F5F0;color:#1c2b4a;border-bottom-left-radius:4px}
-.diag-row.me .diag-bubble{background:#06C755;color:#fff;border-bottom-right-radius:4px}
+.diag-row.me .diag-bubble{background:#007A00;border-color:#007A00;color:#fff;border-bottom-right-radius:4px}
 .diag-opts{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px 44px}
 .diag-opts button{min-height:52px;padding:12px 14px;border-radius:12px;border:2px solid #1C3B8C;background:#fff;color:#0F2660;font-size:15.5px;font-weight:700;cursor:pointer;text-align:left;line-height:1.5}
 .diag-opts button:active{background:#eef2fb}
-.diag-result{margin:14px 0 4px 44px;padding:16px;border:2px solid #E84080;border-radius:14px;background:#fff}
+.diag-result{margin:14px 0 4px 44px;padding:16px;border:2px solid #C93366;border-radius:14px;background:#fff}
 .diag-result h3{margin:0 0 6px;font-size:16.5px;color:#0F2660}
 .diag-result p{margin:0 0 12px;font-size:14px;color:#5b6b8c;line-height:1.7;white-space:pre-line}
-.diag-result a.diag-cta{display:block;text-align:center;padding:14px;border-radius:11px;background:#E84080;color:#fff;font-size:15.5px;font-weight:800;text-decoration:none;min-height:52px;box-sizing:border-box}
-.diag-result a.diag-cta.line{background:#06C755}
+.diag-result a.diag-cta{border-color:#C93366;display:block;text-align:center;padding:14px;border-radius:11px;background:#C93366;color:#fff;font-size:15.5px;font-weight:800;text-decoration:none;min-height:52px;box-sizing:border-box}
+.diag-result a.diag-cta.line{background:#007A00;border-color:#007A00}
 .diag-result a.diag-sub{display:block;text-align:center;margin-top:10px;font-size:14px;color:#1C3B8C;font-weight:700;padding:8px}
 .diag-restart{margin:14px 0 0 44px;background:none;border:1px solid #ddd2c2;color:#5b6b8c;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;font-size:14px}
 .diag-result p.diag-next{margin:12px 0 0;padding-top:10px;border-top:1px dashed #efe6da;font-size:13.5px}
-.diag-result p.diag-next strong{display:block;color:#E84080;font-size:12.5px;margin-bottom:2px}
+.diag-result p.diag-next strong{display:block;color:#C93366;font-size:12.5px;margin-bottom:2px}
 
 /* 自由入力チャット（公開スイッチON時のみ表示） */
 .diag-chat-note{margin:10px 0 4px 44px;font-size:12px;line-height:1.7;color:#5b6b8c}
 .diag-chat-row{display:flex;gap:8px;margin:10px 0 4px 44px;align-items:flex-end}
 .diag-chat-input{flex:1;min-height:52px;padding:11px 12px;border:2px solid #1C3B8C;border-radius:12px;font-size:15px;font-family:inherit;resize:vertical;box-sizing:border-box}
-.diag-chat-send{flex:none;min-width:64px;min-height:52px;border:none;border-radius:12px;background:#E84080;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+.diag-chat-send{border-color:#C93366;flex:none;min-width:64px;min-height:52px;border:none;border-radius:12px;background:#C93366;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
 .diag-chat-send:disabled{opacity:.5}
-.diag-chat-line{display:block;margin:10px 0 4px 44px;text-align:center;padding:14px;border-radius:11px;background:#06C755;color:#fff;font-size:15px;font-weight:800;text-decoration:none;min-height:52px;box-sizing:border-box}
+.diag-chat-line{border-color:#007A00;display:block;margin:10px 0 4px 44px;text-align:center;padding:14px;border-radius:11px;background:#007A00;color:#fff;font-size:15px;font-weight:800;text-decoration:none;min-height:52px;box-sizing:border-box}
 
 /* 2026-12-12 A〜E: 入口チップ・絵カード・進捗・グラフ・保存 */
 .diag-entry-main img{width:56px;height:56px}
 .diag-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.diag-badges span{font-size:12px;font-weight:800;color:#E84080;background:#FFF0F5;border-radius:999px;padding:4px 10px}
+.diag-badges span{font-size:12px;font-weight:800;color:#C93366;background:#FFF0F5;border-radius:999px;padding:4px 10px}
 .diag-entry-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .diag-entry-chips button{min-height:44px;padding:10px 14px;border-radius:999px;border:2px solid #1C3B8C;background:#fff;color:#0F2660;font-size:14px;font-weight:800;cursor:pointer}
 .diag-entry-chips button:active{background:#eef2fb}
-.diag-progress{font-size:13px;color:#E84080;font-weight:800;margin-left:auto;margin-right:4px;letter-spacing:2px}
+.diag-progress{font-size:13px;color:#C93366;font-weight:800;margin-left:auto;margin-right:4px;letter-spacing:2px}
 .diag-stamp{width:54px;height:54px;object-fit:contain;display:block;margin-top:6px}
 .diag-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px 44px}
 .diag-card{border:2px solid #1C3B8C;border-radius:14px;background:#fff;padding:0 0 12px;overflow:hidden;cursor:pointer;text-align:center;color:#0F2660;min-height:64px;transition:transform .18s}
 .diag-card img{width:100%;height:74px;object-fit:cover;display:block;margin-bottom:8px}
 .diag-card strong{display:block;font-size:15px;line-height:1.45;padding:0 8px}
 .diag-card:active{transform:scale(.97)}
-.diag-card.picked{border-color:#E84080;background:#FFF0F5;transform:scale(1.04)}
+.diag-card.picked{border-color:#C93366;background:#FFF0F5;transform:scale(1.04)}
 .diag-summary{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .diag-summary span{font-size:12.5px;font-weight:800;color:#1C3B8C;background:#EEF2FB;border-radius:999px;padding:5px 11px}
 .diag-check{background:#F8F5F0;border-radius:12px;padding:12px 14px;margin:12px 0}
-.diag-check strong{color:#E84080;font-size:13px}
+.diag-check strong{color:#C93366;font-size:13px}
 .diag-check ul{margin:8px 0;padding-left:20px;font-size:14px;line-height:1.8;color:#1c2b4a}
 .diag-check p.diag-check-note{font-size:12.5px;margin:0}
 .diag-steps{display:flex;gap:6px;list-style:none;margin:12px 0;padding:0;counter-reset:ds}
 .diag-steps li{flex:1;text-align:center;font-size:12px;font-weight:700;color:#0F2660;background:#EEF2FB;border-radius:10px;padding:22px 4px 8px;position:relative;line-height:1.4}
-.diag-steps li::before{counter-increment:ds;content:counter(ds);position:absolute;top:5px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:#E84080;color:#fff;font-size:11px;line-height:16px}
+.diag-steps li::before{border-color:#C93366;counter-increment:ds;content:counter(ds);position:absolute;top:5px;left:50%;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;background:#C93366;color:#fff;font-size:11px;line-height:16px}
 .diag-share{display:flex;gap:8px;margin-top:12px}
 .diag-share button,.diag-share a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer;text-decoration:none;box-sizing:border-box}
 .diag-share button{border:2px solid #1C3B8C;background:#fff;color:#0F2660}
-.diag-share a{background:#06C755;color:#fff}
+.diag-share a{background:#007A00;border-color:#007A00;color:#fff}
 .diag-result p.diag-privacy{font-size:11.5px;margin:10px 0 0}
 .diag-graph{margin:12px 0}
 .diag-graph-title{font-weight:800;color:#0F2660}
@@ -78,20 +78,20 @@
 .diag-city-chips button.on{background:#1C3B8C;color:#fff}
 .diag-graph-hint{font-size:13.5px}
 .diag-graph-big{font-size:16px;color:#0F2660}
-.diag-graph-big strong{font-size:30px;color:#E84080}
+.diag-graph-big strong{font-size:30px;color:#C93366}
 .diag-bar{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12.5px}
 .diag-bar .nm{width:34%;color:#1c2b4a;font-weight:700;line-height:1.35}
 .diag-bar .nm small{display:block;color:#5b6b8c;font-weight:500}
 .diag-bar .track{flex:1;height:16px;background:#EEF2FB;border-radius:99px;overflow:hidden}
 .diag-bar .fill{display:block;height:100%;background:#9db4e4;border-radius:99px;transition:width .7s ease}
-.diag-bar.mid .fill{background:#E84080}
+.diag-bar.mid .fill{background:#C93366}
 .diag-bar .val{width:26%;text-align:right;font-weight:800;color:#0F2660}
 .diag-result p.diag-graph-note{font-size:11px;line-height:1.65;margin-top:10px}
 @media(max-width:380px){.diag-cards{margin-left:0}.diag-result{margin-left:0}.diag-opts{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.diag-card,.diag-bar .fill{transition:none}}
 
 /* トップ用：丸い追従エールくんボタン（2026-12-12） */
-.diag-fab{position:fixed;left:14px;bottom:24px;z-index:460;width:68px;height:68px;border-radius:50%;border:3px solid #E84080;background:#FFFCF8;box-shadow:0 8px 22px rgba(15,38,96,.28);cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.diag-fab{position:fixed;left:14px;bottom:24px;z-index:460;width:68px;height:68px;border-radius:50%;border:3px solid #C93366;background:#FFFCF8;box-shadow:0 8px 22px rgba(15,38,96,.28);cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
 .diag-fab img{width:42px;height:42px;object-fit:contain;pointer-events:none}
 .diag-fab-label{font-size:10.5px;font-weight:800;color:#0F2660;line-height:1;pointer-events:none}
 .diag-fab:active{transform:scale(.96)}
@@ -107,7 +107,7 @@
 .diag-cards-3 .diag-card:nth-child(3) img{height:64px}
 .diag-card strong{font-size:15.5px;color:#0F2660}
 .diag-card small{display:block;font-size:12px;color:#5b6b8c;padding:2px 8px 0;line-height:1.5}
-.diag-card.picked{outline:3px solid #E84080;outline-offset:-3px;background:#FFF0F5}
+.diag-card.picked{outline:3px solid #C93366;outline-offset:-3px;background:#FFF0F5}
 .diag-entry-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#FFF1F6;border:2px solid #f6c3d8;border-radius:18px;padding:6px}
 .diag-entry-chips button{border:none;border-radius:12px;background:#FFFCF8;min-height:56px;font-size:15px;box-shadow:0 2px 8px rgba(15,38,96,.06)}
 .diag-entry-chips button:nth-child(2),.diag-entry-chips button:nth-child(3){background:#FCD4E5}
@@ -116,12 +116,12 @@
 /* 2026-12-13 吹き出し＋ゆらゆら＋ジャンル選択 */
 .diag-fab-wrap{position:fixed;left:14px;bottom:24px;z-index:460;display:flex;align-items:center;gap:6px}
 .diag-fab-wrap .diag-fab{position:static}
-.diag-fab-bubble{background:#fff;border:2px solid #E84080;color:#0F2660;font-size:12.5px;font-weight:800;border-radius:999px;padding:7px 11px;box-shadow:0 4px 14px rgba(15,38,96,.18);white-space:nowrap;pointer-events:none}
+.diag-fab-bubble{background:#fff;border:2px solid #C93366;color:#0F2660;font-size:12.5px;font-weight:800;border-radius:999px;padding:7px 11px;box-shadow:0 4px 14px rgba(15,38,96,.18);white-space:nowrap;pointer-events:none}
 @keyframes diagWiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-2px)}}
 .diag-fab{animation:diagWiggle 2.6s ease-in-out infinite}
 @media(max-width:820px){.diag-fab-wrap{bottom:96px}}
 @media(prefers-reduced-motion:reduce){.diag-fab{animation:none}}
 .diag-genres{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px 44px}
-.diag-genres button{min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid #06C755;background:#fff;color:#0F2660;font-size:15px;font-weight:800;cursor:pointer}
+.diag-genres button{min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid #007A00;background:#fff;color:#0F2660;font-size:15px;font-weight:800;cursor:pointer}
 .diag-genres button:active{background:#e6f9ee}
 @media(max-width:380px){.diag-genres{margin-left:0}}

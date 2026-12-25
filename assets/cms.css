@@ -1,6 +1,6 @@
 /* 記事末尾の監修者ブロック */
 .cms-author{margin:40px 0 8px;padding:20px 22px;background:#F8F5F0;border:1px solid #E0DDD5;border-left:4px solid var(--navy,#1C3B8C);border-radius:8px}
-.cms-author-label{font-size:13.5px;font-weight:700;letter-spacing:.12em;color:var(--pink,#E84080);margin:0 0 6px}
+.cms-author-label{font-size:13.5px;font-weight:700;letter-spacing:.12em;color:var(--pink,#C93366);margin:0 0 6px}
 .cms-author-name{font-size:19px;font-weight:700;color:var(--navy,#1C3B8C);margin:0 0 8px;line-height:1.5}
 .cms-author-name span{font-size:14px;font-weight:500}
 .cms-author-org{font-size:14px;line-height:1.8;color:#3d3d4d;margin:0 0 10px}
@@ -9,7 +9,7 @@
 .cms-author-link a:hover{text-decoration:underline}
 /* 物件・ブログ・口コミ(スプレッドシート連携ページ)の共通スタイル */
 .cms-wrap{max-width:960px;margin:0 auto;padding:32px 20px 24px}
-.cms-h2{font-size:20px;font-weight:700;color:var(--navy,#1C3B8C);margin:40px 0 16px;padding-left:10px;border-left:4px solid var(--pink,#E84080)}
+.cms-h2{font-size:20px;font-weight:700;color:var(--navy,#1C3B8C);margin:40px 0 16px;padding-left:10px;border-left:4px solid var(--pink,#C93366)}
 .cms-empty{background:#F8F5F0;border:1px solid #E0C6B0;border-radius:8px;padding:20px 24px;text-align:center;color:var(--navy,#1C3B8C);font-weight:500;margin-bottom:32px}
 .cms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;margin-bottom:32px}
 .cms-card{background:#fff;border:1px solid #E0DDD5;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(0,0,0,.05)}
@@ -22,9 +22,9 @@
 .cms-toc{background:#F8F5F0;border:1px solid #E0DDD5;border-radius:8px;padding:16px 20px;margin:20px 0}
 .cms-toc-title{font-weight:700;margin:0 0 8px}
 .cms-toc ol{margin:0;padding-left:20px;line-height:1.9}
-.cms-badge{align-self:flex-start;font-size:13.5px;font-weight:700;padding:2px 10px;border-radius:20px;background:var(--pink,#E84080);color:#fff}
-.cms-badge.talk{background:#e37400}
-.cms-badge.sold{background:#5f6368}
+.cms-badge{border-color:var(--pink,#C93366);align-self:flex-start;font-size:13.5px;font-weight:700;padding:2px 10px;border-radius:20px;background:var(--pink,#C93366);color:#fff}
+.cms-badge.talk{background:#e37400;border-color:#fff}
+.cms-badge.sold{background:#5f6368;border-color:#fff}
 .cms-price{font-size:22px;font-weight:700;color:var(--navy,#1C3B8C)}
 .cms-specs{list-style:none;margin:0;padding:0;font-size:14.5px;color:#5a5a6a;display:grid;gap:4px}
 .cms-specs b{color:#333;font-weight:600;margin-right:6px}
@@ -40,14 +40,14 @@
 .cms-dl dt{background:#F8F5F0;font-weight:600;color:#333}
 .cms-desc{white-space:pre-wrap;line-height:1.9;font-size:15px;margin:12px 0 24px}
 .cms-cta{background:#F8F5F0;border-radius:8px;padding:24px;text-align:center;margin:32px 0}
-.cms-cta a{display:inline-block;margin:6px;padding:12px 24px;border-radius:6px;background:var(--pink,#E84080);color:#fff;text-decoration:none;font-weight:700}
-.cms-cta a.alt{background:var(--navy,#1C3B8C)}
+.cms-cta a{border-color:var(--pink,#C93366);display:inline-block;margin:6px;padding:12px 24px;border-radius:6px;background:var(--pink,#C93366);color:#fff;text-decoration:none;font-weight:700}
+.cms-cta a.alt{background:var(--navy,#1C3B8C);border-color:var(--navy,#1C3B8C)}
 /* ブログ */
 .cms-post-meta{font-size:13.5px;color:#5a5a6a;display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
-.cms-cat{color:var(--pink,#E84080);font-weight:700}
+.cms-cat{color:var(--pink,#C93366);font-weight:700}
 .cms-article{max-width:760px;margin:0 auto;padding:32px 20px}
 .cms-article h1{font-size:26px;line-height:1.5;margin:8px 0 12px}
-.cms-article h2{font-size:21px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid #E84080}
+.cms-article h2{font-size:21px;margin:36px 0 12px;padding-bottom:6px;border-bottom:2px solid #C93366}
 .cms-article h3{font-size:18px;margin:28px 0 10px}
 .cms-article p{line-height:2;margin:0 0 18px;font-size:16px}
 .cms-article ul{margin:0 0 18px 1.4em;line-height:1.9}
@@ -76,7 +76,7 @@
 .cms-callout-title{font-weight:700;color:#1C3B8C;font-size:14.5px !important;letter-spacing:.05em}
 .cms-callout.warn{border-left-color:#c5221f;background:#fff1f0}.cms-callout.warn .cms-callout-title{color:#c5221f}
 .cms-callout.note{border-left-color:#188038;background:#eefaf1}.cms-callout.note .cms-callout-title{color:#188038}
-.cms-callout.box{border-left-color:#E84080;background:#fff4f8}.cms-callout.box .cms-callout-title{color:#E84080}
+.cms-callout.box{border-left-color:#C93366;background:#fff4f8}.cms-callout.box .cms-callout-title{color:#C93366}
 .cms-faq{border:1px solid #E0DDD5;border-radius:8px;margin:14px 0;overflow:hidden}
 .cms-faq .q{margin:0;padding:12px 16px;background:#F8F5F0;font-weight:700;font-size:15px}
 .cms-faq .a{margin:0;padding:12px 16px;font-size:15px}
@@ -106,7 +106,7 @@
 .cms-comment-note{margin:0 0 12px;font-size:13.5px;color:#5a5a6a;line-height:1.6}
 .cms-comment-form label{display:block;font-weight:700;font-size:14px;margin:12px 0}
 .cms-comment-form input[type=text],.cms-comment-form textarea{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #cfc9bd;border-radius:6px;font-size:16px;font-weight:400;background:#fff;box-sizing:border-box}
-.cms-comment-btn{display:inline-block;padding:12px 28px;border:none;border-radius:6px;background:var(--pink,#E84080);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.cms-comment-btn{border-color:var(--pink,#C93366);display:inline-block;padding:12px 28px;border:none;border-radius:6px;background:var(--pink,#C93366);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 .cms-comment-done{color:#1C7A3D;font-weight:700;margin:12px 0 0}
 .cms-comment-err{color:#B3261E;font-weight:700;margin:12px 0 0}
 /* 成約実績ページ(ヒーロー・数字の帯・豪華カード) */
@@ -144,16 +144,16 @@
 .rs-bar-row{display:grid;grid-template-columns:88px 1fr 48px;align-items:center;gap:10px;font-size:15.5px;color:#0f2660}
 .rs-bar-label{font-weight:700}.rs-bar-row b{text-align:right;font-size:17px}
 .rs-bar-track{display:block;height:20px;background:#dfe6f5;border-radius:999px;overflow:hidden}
-.rs-bar{display:block;height:100%;border-radius:999px}.rs-bar-kodate{background:#1c3b8c}.rs-bar-tochi{background:#e84080}.rs-bar-mansion{background:#5f6368}
+.rs-bar{display:block;height:100%;border-radius:999px}.rs-bar-kodate{background:#1c3b8c}.rs-bar-tochi{background:#C93366}.rs-bar-mansion{background:#5f6368}
 .rs-filter{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:12px;align-items:end}
 .rs-filter label{font-size:14.5px;font-weight:700;color:#0f2660}
 .rs-filter select{display:block;width:100%;box-sizing:border-box;min-height:52px;margin-top:6px;padding:10px;border:1.5px solid #b9c6e2;border-radius:10px;background:#fff;color:#0f2660;font:inherit;font-size:16px}
 .rs-filter button{min-height:52px;padding:10px 16px;border:1.5px solid #1c3b8c;border-radius:10px;background:#fff;color:#1c3b8c;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.rs-filter select:focus-visible,.rs-filter button:focus-visible{outline:3px solid #e84080;outline-offset:2px}
+.rs-filter select:focus-visible,.rs-filter button:focus-visible{outline:3px solid #C93366;outline-offset:2px}
 .rs-filter-count{margin:14px 0 0;font-size:15.5px;font-weight:700;color:#0f2660}
 .rs-filter-empty{margin:12px 0 0;padding:14px;background:#fff;border:1px solid #d9e1ef;border-radius:10px;font-size:15.5px}
 .rs-card[hidden]{display:none!important}
-.rs-card[data-type="戸建"]{border-top:5px solid #1c3b8c}.rs-card[data-type="土地"]{border-top:5px solid #e84080}.rs-card[data-type="マンション"]{border-top:5px solid #5f6368}
+.rs-card[data-type="戸建"]{border-top:5px solid #1c3b8c}.rs-card[data-type="土地"]{border-top:5px solid #C93366}.rs-card[data-type="マンション"]{border-top:5px solid #5f6368}
 .rs-card .cms-specs{gap:0;border:1px solid #e6e1d8;border-radius:10px;overflow:hidden}
 .rs-card .cms-specs li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:8px 10px;background:#fff;line-height:1.55}
 .rs-card .cms-specs li:nth-child(even){background:#f8f5f0}
@@ -162,7 +162,7 @@
 @media(max-width:600px){.rs-hero{padding:48px 16px 40px}.rs-hero h1{font-size:30px}.rs-hero-sub{font-size:15px}.rs-stat{flex:1 1 40%;border-left:none}.rs-stat-num{font-size:26px}.rs-price-num{font-size:29px}.rs-panel{padding:16px}.rs-bar-row{grid-template-columns:78px 1fr 44px;gap:8px}.rs-card .cms-specs li{grid-template-columns:84px 1fr}}
 /* 記事末 → 集客用LP への本文リンク（build-cms.js postLpLink） */
 .cms-lp-link{display:block;margin:28px 0 8px;padding:16px 18px;border:2px solid var(--navy,#1C3B8C);border-radius:12px;text-decoration:none;color:var(--navy-d,#0F2660);background:#fff}
-.cms-lp-link span{display:block;font-size:13.5px;font-weight:700;letter-spacing:.08em;color:var(--pink,#E84080)}
+.cms-lp-link span{display:block;font-size:13.5px;font-weight:700;letter-spacing:.08em;color:var(--pink,#C93366)}
 .cms-lp-link b{display:block;font-size:17px;line-height:1.6;margin:2px 0}
 .cms-lp-link small{display:block;font-size:13.5px;color:#5a5a6a}
 .cms-lp-link:hover{background:#F8F5F0}
@@ -188,12 +188,12 @@
 .cms-guide p{margin:0;background:#fff7fa;border:1.5px solid #f6c3d8;border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.6;color:#0F2660}
 .cms-first3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:8px}
 .cms-first3-item{display:flex;gap:12px;align-items:flex-start;border:1px solid #E0DDD5;border-radius:14px;padding:16px 14px;background:#fff;text-decoration:none;color:#1a1a2e}
-.cms-first3-num{flex:none;width:32px;height:32px;border-radius:50%;background:#E84080;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.cms-first3-num{border-color:#C93366;flex:none;width:32px;height:32px;border-radius:50%;background:#C93366;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
 .cms-first3-item b{display:block;font-size:15px;line-height:1.55;color:#0F2660}
 .cms-first3-item small{display:block;margin-top:6px;font-size:13.5px;color:#5a5a6a;line-height:1.6}
 .cms-intents{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:8px}
 .cms-intent{border:1px solid #E0DDD5;border-top:4px solid #1C3B8C;border-radius:14px;padding:16px 14px;background:#fff}
-.cms-intent:nth-child(2){border-top-color:#E84080}.cms-intent:nth-child(3){border-top-color:#06C755}
+.cms-intent:nth-child(2){border-top-color:#C93366}.cms-intent:nth-child(3){border-top-color:#007A00}
 .cms-intent>b{display:block;font-size:16px;color:#0F2660}
 .cms-intent>small{display:block;font-size:13.5px;color:#5a5a6a;margin:4px 0 10px;line-height:1.6}
 .cms-intent a{display:block;padding:9px 2px;border-top:1px solid #eceef4;font-size:14px;line-height:1.6;color:#1C3B8C;text-decoration:none;font-weight:600}
@@ -207,6 +207,6 @@
 .cms-consult-card .cms-guide-sec{margin-bottom:12px}
 .cms-consult-btns{display:flex;gap:10px;flex-wrap:wrap}
 .cms-consult-btns a{flex:1 1 130px;text-align:center;padding:13px 10px;border-radius:8px;font-weight:700;text-decoration:none;color:#fff;font-size:15.5px;white-space:nowrap}
-.cms-consult-line{background:#06C755}
+.cms-consult-line{background:#007A00;border-color:#007A00;color:#fff}
 .cms-consult-tel{background:var(--navy,#1C3B8C)}
 .cms-consult-note{margin:10px 0 0;font-size:13.5px;color:#5a5a6a;line-height:1.7;text-align:center}

@@ -4,7 +4,7 @@
 
    前提: 各ページ側で定義済みの CSS 変数を使う。
      --navy:#1C3B8C; --navy-d:#0F2660; --navy-deep:#071d4d;
-     --pink:#E84080; --pink-l:#F0558A;
+     --pink:#C93366; --pink-l:#FF8FB5;（紺地用）
      --warm:#FFFCF8; --cream:#F8F5F0;
      --text:#1a1a2e; --muted:#5a5a6a; --border:#E0DDD5;
      --r:8px; --ease:cubic-bezier(.22,1,.36,1)（ページ側定義時）
@@ -193,7 +193,7 @@ ol.rank-list > li.rank-item:nth-child(-n+3) .rank-name {
   padding: 10px 12px 12px;
   background: #fff;
   border: 1px solid var(--border);
-  border-left: 3px solid var(--pink);
+  border-left: 3px solid var(--pink,#C93366);
   border-radius: var(--r);
   margin-bottom: 8px;
 }
@@ -332,7 +332,7 @@ ol.rank-list > li.rank-item:nth-child(-n+3) .rank-name {
   font-size: 15px;
   font-weight: 700;
   color: #fff;
-  background: var(--pink);
+  background: var(--pink,#C93366);
   border: none;
   border-radius: var(--r);
   cursor: pointer;
@@ -341,7 +341,7 @@ ol.rank-list > li.rank-item:nth-child(-n+3) .rank-name {
 }
 
 .tc-submit:hover {
-  background: var(--pink-l);
+  background: #A81E52;
 }
 
 /* 結果 */
@@ -454,7 +454,7 @@ ol.rank-list > li.rank-item:nth-child(-n+3) .rank-name {
 }
 
 .dist-table-wrap:focus-visible {
-  outline: 2px solid var(--pink);
+  outline: 2px solid var(--pink,#C93366);
   outline-offset: 2px;
 }
 

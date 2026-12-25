@@ -369,3 +369,14 @@ consent/lp.css/cms.css版数統一、トップ動画5.7MB→1.3MB、法務注記
 - 併用: verify-site.js 322/322パス。AI臭（新規文言なし、ラベルは既存文の部分文字列のみ）/図表（0起点・比例・最大約と条件併記、有利誤認なし）/WCAG（AA色・aria-label・aria-hidden重複回避）。
 - 結論: 公開可。
 
+## 公開前診断 2026-12-26 担当X 旧色二重管理解消（assets/*.css＋版数統一）
+- 変更: assets/*.css内の旧色 #E84080（107件）→#C93366、#06C755/#00B900（19件）→#007A00 を全置換（cms/diag/geo-area/impact/lp/megamenu/revamp/satei-switch/site-polish/worryの10ファイル）。rgba(232,64,128)→rgba(201,51,102)、rgba(6,199,85)→rgba(0,122,0)、lp主CTAグラデ（#F0508F始点）→単色#C93366（従来もsite-polish上書きで単色表示だったため見た目同一）、geo-area fallback #e5447a→#C93366、var(--pink) fallbackなし箇所へ#C93366付与、紺地用 --pink-l fallback #F0558A→#FF8FB5（紺#0F2660で4.34→6.72:1）。法務文言・title/meta・計測不変。
+- 二重管理解消: impact.cssとsite-polish.cssの:rootで --pink:#C93366 / --pink-l:#FF8FB5 を再定義し、ページinline旧定義を後勝ちで無効化（area系はsite-polish未読込のためimpact側が効く）。site-polishの上書きリストからassets定義分（lp/cms/diag/ssw/m-cta/dw/tc-submit/geo-btn/worry-check/check-list/ix等）を除去し、inline定義分（btn-*/float-*/buyer-button/cta-line-button等）と紺地#FF8FB5・hover・小文字下限のみ残置。残存旧色は a.btn-gw[style*="#E84080"] の1件のみ（inline style属性に旧色が残るボタン用セレクタで意図的維持）。
+- 版数統一: 変更10 CSSの読込参照を全て ?v=20261226f へ（追跡HTML＋生成器scripts/build-lp・build-cms・bake-data・bake-area-p0、計271ファイル1,475参照。版なし参照にも付与）。担当Wがlp.cssを20261226eへ上げていたため競合回避でfを採用。
+- computed実測（390px、トップ/LP urenai・norikae/悩みkyoyu-meigi/results/akiya/area川西/buy-japan、代表要素のcolor/background/border前後比較）: CTA・文字色は前後同一（ピンクCTA rgb(201,51,102)、LINE rgb(0,122,0)、紺地ピンク rgb(255,143,181)維持）。差分は意図したもののみ10件: diag入口枠・results土地バー等の装飾色が旧ピンク→AAピンクへ濃化、site-polish未読込のarea川西でh2ピンク文字・固定バーCTAが旧色→AA色へ改善（3.83→5.06:1、LINE 2.26→5.55:1）。--pink computedは全代表ページで#C93366、--pink-lは#FF8FB5。
+- ①ちゃちさ: 合格 — 390px前後スクショ並列（x-before/x-after-{top,lp-urenai,results,area-kawanishi}-390.png）で見た目同一（areaのみCTA濃化）。②動画・数字・図表・動き: 既存維持（色のみ、results種別バーはAAピンク化）。③感覚読み: 合格 — 8ページ×360/390/430px全て横はみ出し0。④CTA: 合格 — 主CTA/LINE/電話の位置・文言・色（AA）不変、コントラストは全て4.5:1以上（#C93366/白5.06、#007A00/白5.55、#FF8FB5/紺6.72）。
+- 併用: verify-site.js 322/322パス。残件: ページinline <style>/style属性内の旧色自体は範囲外（--pink再定義＋site-polish inline分上書きで表示はAA化済み。inline旧色の物理除去は生成器・テンプレ側の次回作業）。area系float-ln等のinline定義LINEボタンはsite-polish未読込のため旧緑のまま（次回areaへpolish読込かinline修正で解消）。
+- 結論: 公開可。
+
+## 担当W完了 cc7dd2cd LP動画
+動画ゼロLP10本に15秒動画組込、buy-japan h3役割分け、verify322/322、本番確認。

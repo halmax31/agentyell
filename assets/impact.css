@@ -3,14 +3,16 @@
    assets/impact.css
 
    方針:
-     - ブランド（紺 #1C3B8C / ピンク #E84080）は壊さない。色はこの2色の濃淡＋スレートで完結させる
+     - ブランド（紺 #1C3B8C / ピンク #C93366）は壊さない。色はこの2色の濃淡＋スレートで完結させる
      - 動かすのは transform / opacity のみ。入場は ease-out、同時多発させない
      - 文字のコントラストは落とさない（写真背景には必ず濃紺のオーバーレイを重ねる）
      - prefers-reduced-motion ではアニメーションを止める
    ============================================================ */
 
 :root {
-  --seg-sell: #E84080;   /* 売りたい人（ブランドのピンク） */
+  /* 旧色二重管理解消 2026-12-26: ページ側inlineの旧--pink/--pink-lを後勝ちでAA色へ統一（白地/白文字=C93366、紺地=FF8FB5） */
+  --pink:#C93366; --pink-l:#FF8FB5;
+  --seg-sell: #C93366;   /* 売りたい人（ブランドのピンク） */
   --seg-care: #1C3B8C;   /* 相続・空き家で困っている人（ブランドの紺） */
   --seg-buy:  #2F5FB3;   /* 買いたい人（紺の明るい段） */
   --seg-agent:#5A5A6A;   /* 業者・営業/提携（スレート） */
@@ -58,7 +60,7 @@
   width: 64px;
   height: 6px;
   border-radius: 3px;
-  background: var(--pink, #E84080);
+  background: var(--pink, #C93366);
   margin-bottom: 22px;
 }
 
@@ -175,14 +177,14 @@
   font-size: 13px;
   font-weight: 700;
   letter-spacing: .14em;
-  color: var(--pink, #E84080);
+  color: var(--pink, #C93366);
 }
 .needs-eyebrow::before {
   content: '';
   width: 34px;
   height: 4px;
   border-radius: 2px;
-  background: var(--pink, #E84080);
+  background: var(--pink, #C93366);
 }
 .needs-title {
   font-family: var(--serif, 'Noto Serif JP', serif);
@@ -327,13 +329,13 @@
   text-decoration: none;
   transition: border-color .2s, transform .2s;
 }
-.worry-item:hover { border-color: var(--pink, #E84080); transform: translateY(-2px); }
+.worry-item:hover { border-color: var(--pink, #C93366); transform: translateY(-2px); }
 .worry-check {
   flex: 0 0 auto;
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--pink, #E84080);
+  background: var(--pink, #C93366);
   color: #fff;
   font-size: 14px;
   font-weight: 900;
@@ -428,7 +430,7 @@
     linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px),
     var(--navy-deep, #071d4d);
   background-size: 44px 44px, 44px 44px, auto;
-  border-top: 6px solid var(--pink, #E84080);
+  border-top: 6px solid var(--pink, #C93366);
   color: #fff;
 }
 .band-navy .h2, .band-navy h2 { color: #fff; }
@@ -456,14 +458,14 @@
   font-size: 13px;
   font-weight: 700;
   letter-spacing: .14em;
-  color: var(--pink, #E84080);
+  color: var(--pink, #C93366);
 }
 .sec-tag::before {
   content: '';
   width: 34px;
   height: 4px;
   border-radius: 2px;
-  background: var(--pink, #E84080);
+  background: var(--pink, #C93366);
 }
 
 /* ============================================================
@@ -508,8 +510,8 @@
   .m-cta a:first-child { border-left: none; }
   .m-cta a .ic { display: flex; line-height: 0; }
   .m-cta a .ic svg { width: 21px; height: 21px; }
-  .m-cta a.primary { background: var(--pink, #E84080); color: #fff; }
-  .m-cta a.line { background: #06C755; color: #fff; }
+  .m-cta a.primary { background: var(--pink, #C93366); border-color: var(--pink, #C93366); color: #fff; }
+  .m-cta a.line { background: #007A00; border-color: #007A00; color: #fff; }
   body:has(.m-cta) { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
   /* SPでは既存フローティングボタンと重複させない */
   .float { display: none !important; }
@@ -592,7 +594,7 @@
   header .hdr-sales b{font-size:14px;font-weight:800;color:#454a63}
   header .htel,header .header-tel,header .htel-wrap{left:0;color:var(--navy,#1C3B8C);font-size:15px;font-weight:800;letter-spacing:.02em}
   header .htel::before,header .header-tel::before,header .htel-wrap::before{
-    content:"ご相談・ご依頼";font-size:13.5px;font-weight:700;color:var(--pink,#E84080);letter-spacing:.02em}
+    content:"ご相談・ご依頼";font-size:13.5px;font-weight:700;color:var(--pink,#C93366);letter-spacing:.02em}
   header .htel-wrap .htel{position:static;width:auto;height:auto;background:none;border:none}
   header .htel-wrap .htel::before{content:none}
   .hact{gap:8px}
