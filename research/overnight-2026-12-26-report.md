@@ -779,3 +779,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行: th 1,313件へscope明示（thead内=col／行見出し・theadなし先頭行=col、それ以外=row）223ページ＋liff/progress aria-label 4件。生成器同期: build-cms.js fixBodyHtmlにscope変換、bake-data/build-lp thead th、bake-area-p0。verify-site第14節追加で579/579。属性追加のみで本文・法務文言・title/meta不変を機械確認（非属性差分0）。
 - 事故と是正: commit時に `git add -A '*.html'` で未追跡の内部HTML 120件（.r3work/backups等）を巻き込みpush。直後に全件をindexから外してamend＋force-with-lease pushで是正（新規追加0件・230ファイル）。本番で内部パス404・トップ/akiya/data 200、/data/・/about/にscope反映を実測。教訓: addは追跡ファイル限定（git add -u）を使う。
 - 作るたび診断: ①ちゃちさ○（見た目不変）②動画・数字・図表○（表の読み上げ判別が改善）③感覚読み○（50〜60代の読み上げ・入力補助）④CTA○（導線・計測不変）。
+
+## 夜通し第27弾（メガメニューaria-controls）
+- 診断: 追跡HTML282件走査で、メガメニュー開閉ボタン aria-expanded 996件（249ページ×4分類）に aria-controls が無く、読み上げで開閉先パネルが分からなかった。モバイルドロワーのハンバーガーも同様。blogコメント欄・results絞り込みはlabel内包で問題なし（誤検出を除外して確認）。
+- 実行: assets/megamenu.js 1ファイルで配線（パネルへ mm-panel-<分類> のid付与＋ボタンへaria-controls、ドロワーへ id=dw-drawer＋ハンバーガーへaria-controls）。版数 megamenu.js?v=20261215b→20261226a を255ファイルへ波及（HTML差分は版数行のみ機械確認）。verify-site第15節追加で637/637。commit 972a2437 push済み（git add -u限定、未追跡巻き込みなし）。
+- 作るたび診断: ①ちゃちさ○見た目不変 ②動画・数字・図表○既存維持 ③感覚読み○読み上げで開閉先が分かる ④CTA○導線・計測不変。法務文言/title/meta不変、/akiya/判定窓不触。
+- 本番実測: デプロイ反映後トップで新版数、megamenu.js内にaria-controls 3件、トップ200。
