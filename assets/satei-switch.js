@@ -28,8 +28,18 @@
       dots.forEach(function (d, j) { d.classList.toggle('on', j === i); });
       panels.forEach(function (p, j) {
         p.setAttribute('aria-hidden', j === i ? 'false' : 'true');
-        p.querySelectorAll('a,button').forEach(function (el) {
-          if (j === i) el.removeAttribute('tabindex'); else el.setAttribute('tabindex', '-1');
+        /* 非表示パネル内の入力欄・選択欄もTabで入らないよう全フォーカス要素を外す。
+           元のtabindexは復帰用に保持する（-1指定の要素を勝手に戻さない）。 */
+        p.querySelectorAll('a[href],button,input,select,textarea,[tabindex]').forEach(function (el) {
+          if (j === i) {
+            if (el.dataset.aeTab === undefined) return;
+            if (el.dataset.aeTab === '') el.removeAttribute('tabindex');
+            else el.setAttribute('tabindex', el.dataset.aeTab);
+            delete el.dataset.aeTab;
+          } else {
+            if (el.dataset.aeTab === undefined) el.dataset.aeTab = el.getAttribute('tabindex') || '';
+            el.setAttribute('tabindex', '-1');
+          }
         });
       });
     }

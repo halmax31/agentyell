@@ -602,7 +602,7 @@ html{scroll-behavior:auto}
 </div>
 
 <!-- full-screen handoff: appears automatically just after the receipt -->
-<div class="takeover" id="takeover" role="dialog" aria-modal="true" aria-labelledby="tkTitle" aria-hidden="true">
+<div class="takeover" id="takeover" role="dialog" aria-modal="true" aria-labelledby="tkTitle" aria-hidden="true" inert>
 <button class="tk-close" id="tkClose" type="button" aria-label="閉じてレシートを見る">✕</button>
 <div class="tk-inner">
 <div class="tk-owl-row"><div class="tk-owl" id="tkOwl" aria-hidden="true"></div>
@@ -1075,14 +1075,14 @@ return "<b>診断のやり直しはありません。あとは必須項目だけ
 var tkTimer=null;
 function openTakeover(){
 var tk=$("takeover");
-tk.classList.add("show"); tk.setAttribute("aria-hidden","false");
+tk.removeAttribute("inert"); tk.classList.add("show"); tk.setAttribute("aria-hidden","false");
 document.body.style.overflow="hidden";
 $("tkCta").focus({preventScroll:true});
 }
 function closeTakeover(showSticky){
 var tk=$("takeover");
 var wasShown=tk.classList.contains("show");
-tk.classList.remove("show"); tk.setAttribute("aria-hidden","true");
+tk.classList.remove("show"); tk.setAttribute("aria-hidden","true"); tk.setAttribute("inert","");
 document.body.style.overflow="";
 if(showSticky){
 $("stickyCta").classList.add("show");

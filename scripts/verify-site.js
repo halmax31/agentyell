@@ -1124,6 +1124,29 @@ for (const p of PAGES) {
   else pass(`${p}: 資産版数 OK`);
 }
 
+section('49. aria-hidden内のフォーカス要素整理（takeover inert・査定パネル入力欄）');
+{
+  const problems = [];
+  const taiken = fs.readFileSync(path.join(ROOT, 'taiken/index.html'), 'utf8');
+  if (!taiken.includes('id="takeover" role="dialog" aria-modal="true" aria-labelledby="tkTitle" aria-hidden="true" inert')) problems.push('takeover初期inertなし');
+  if (!taiken.includes('tk.removeAttribute("inert")')) problems.push('takeover開く時にinert解除なし');
+  if (!taiken.includes('tk.setAttribute("inert","")')) problems.push('takeover閉じる時にinert付与なし');
+  const ssw = fs.readFileSync(path.join(ROOT, 'assets/satei-switch.js'), 'utf8');
+  if (!ssw.includes("'a[href],button,input,select,textarea,[tabindex]'")) problems.push('査定パネルのフォーカス対象が入力欄まで広がっていない');
+  if (!ssw.includes('dataset.aeTab')) problems.push('査定パネルで元のtabindexを保持していない');
+  for (const f of ['index.html', 'links/index.html', 'lp/sozoku/index.html', 'scripts/build-lp.js']) {
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    if (!text.includes('satei-switch.js?v=20261226b')) problems.push(`${f}: satei-switch版数bでない`);
+  }
+  if (problems.length === 0) pass('takeover inert・査定パネル入力欄のTab整理 OK');
+  else fail(`aria-hiddenフォーカス: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('satei-switch.js?v=20261226a')) fail(`${p}: satei-switch旧版数のまま`);
+  else pass(`${p}: satei-switch版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
