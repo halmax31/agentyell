@@ -1104,3 +1104,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証: verify-site第52節追加（先頭/なしパターン検出＋PAGESの動画参照先実在）で **3004/3004パス**。commit `0c40c987`（2ファイル、他作業research除外）push済み。本番はpush後約2分時点で未反映（VTT 404・トップLast-Modified据え置き、デプロイ遅れ）。
 - 作るたび診断: ①ちゃちさ○見た目不変（動画・ポスターが表示されるようになる） ②数字・図表○既存維持、字幕も届く ③感覚読み○動画が見られる前提が回復 ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 残り: 第64弾の本番反映再確認（assets/video/about-top60-ja.vtt・about-top60-web.mp4・worry動画が200、research/等内部資料が404のまま）。従来の判断要は不変: 実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+### 第65弾（サイト動画の404キャッシュ回避）
+- 本番反映再確認（第64弾）: 未反映のまま。assets/video/about-top60-ja.vtt・about-full90-ja.vtt・about-top60-web.mp4 とも404、トップ・悩みページ200、research/ 404維持。デプロイ遅れ継続。
+- 診断: /assets/* は vercel.json で Cache-Control: public, max-age=604800（7日）。本番404応答にも同ヘッダーが付くことを実測。assets/video が404だった期間にポスター・動画・字幕を取得したブラウザ/CDNは、404を最大7日保持しうる。第64弾で除外を直しても、版数なしURLのままでは既存訪問者に動画が戻らない。
+- 修正: 動画・ポスター・字幕の参照全件（トップ・/akiya/・悩み4本・about・partners・lp9本・lp-ad6本の計24ページ＋生成器build-ad-lp.js/build-lp.js、about-full90の旧版数20261218も含む）に ?v=20261226 を付与。テスト空間（git worktree）で先行検証後に本番ツリーへ適用、HTML差分は版数付与のみ。
+- 検証: verify-site第53節追加（PAGES全件＋生成器の動画参照版数統一、第44節の字幕track文字列も版数付きに同期）で **3062/3062パス**。commit `8dcde7fc`（27ファイル、他作業research除外）push済み。本番はpush直後時点で未反映（トップに版数付き参照0件・版数付きVTT/動画404・トップ200・research 404維持、デプロイ遅れ）。
+- 作るたび診断: ①ちゃちさ○見た目不変（ポスター・動画が表示されるようになる） ②数字・図表○既存維持、字幕も届く ③感覚読み○動画が見られる前提が既存訪問者にも回復 ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文は版数付与のみ。
+- 残り: 第64・65弾の本番反映再確認（assets/video/about-top60-ja.vtt?v=20261226・about-top60-web.mp4?v=20261226・worry動画が200、トップに版数付き参照、research/等内部資料が404のまま）。従来の判断要は不変: 実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
