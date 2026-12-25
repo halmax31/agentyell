@@ -597,6 +597,23 @@ function fixBodyHtml(html, fallbackTitle, resultCount) {
     out = out.replace(/(放置している間に期限が切れるケースが一番もったいないパターンです。<\/p>)/,
       '$1\n  <p>あわせて、制度そのものにも期限があります。この特例の対象になるのは、現行法では<strong>2027年12月31日までの売却</strong>です（2026年12月18日の与党税制改正大綱では、2028年1月1日以後の売却について適用期限を4年延長する方針が示されています。法改正の成立前です）。相続から3年を経過する年の12月31日がそれより早い場合は、早い方が期限になります。</p>');
   }
+  // 表ヘッダーの scope 明示(2026-12-26夜通し第26弾): 読み上げで列/行見出しを判別できる形に。
+  // thead内=col、それ以外=row。シート本文に scope が無くても再生成で戻らない。
+  out = out.replace(/<table\b[\s\S]*?<\/table>/gi, (tbl) => {
+    const hm = tbl.match(/<thead\b[\s\S]*?<\/thead>/i);
+    const addScope = (tag, scope) => /\bscope=/i.test(tag) ? tag : tag.replace(/<th\b/i, '<th scope="' + scope + '"');
+    if (hm) {
+      const head = hm[0].replace(/<th\b[^>]*>/gi, (t) => addScope(t, 'col'));
+      const rest = tbl.slice(hm.index + hm[0].length).replace(/<th\b[^>]*>/gi, (t) => addScope(t, 'row'));
+      return tbl.slice(0, hm.index) + head + rest;
+    }
+    let first = true;
+    return tbl.replace(/<tr\b[\s\S]*?<\/tr>/gi, (row) => {
+      const scope = (first && /<th\b/i.test(row) && !/<td\b/i.test(row)) ? 'col' : 'row';
+      first = false;
+      return row.replace(/<th\b[^>]*>/gi, (t) => addScope(t, scope));
+    });
+  });
   // 本文画像の alt 補完：既知ID→文脈見出し→記事タイトルの順で決める（SEO/アクセシビリティ基礎）
   // あわせて実寸 width/height を補う（CLS対策、2026-12-26速度P1。表示寸法はCSSが決める）
   let lastHeading = '';

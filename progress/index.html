@@ -30,10 +30,10 @@ h2{font-size:19px;color:#1C3B8C;border-left:5px solid #C93366;padding-left:12px;
 <div class="card" id="list"><p>読み込んでいるよ…</p></div>
 <div id="taxbox" hidden><label style="border:none;padding-bottom:0">税金の期限・取得した時期（任意）</label>
 <p class="small">分かれば期限に合わせて案内するよ。分からなければ空欄でOK。</p>
-<select class="mail" id="taxkind"><option value="deadline">いつまで（期限）</option><option value="acquired">いつ取ったか（取得時期）</option></select>
-<input class="mail" id="taxdate" type="date"></div>
+<select class="mail" id="taxkind" aria-label="税金の時期の種類"><option value="deadline">いつまで（期限）</option><option value="acquired">いつ取ったか（取得時期）</option></select>
+<input class="mail" id="taxdate" type="date" aria-label="税金の日付"></div>
 <div id="mailbox" hidden><label style="border:none;padding-bottom:0">進捗メールを受け取るアドレス（任意）</label>
-<input class="mail" id="email" type="email" autocomplete="email" placeholder="example@mail.jp"></div>
+<input class="mail" id="email" type="email" aria-label="メールアドレス" autocomplete="email" placeholder="example@mail.jp"></div>
 <button type="button" id="send" disabled>チェックして進捗をまとめて送る</button>
 <button type="button" class="line" id="linebtn" disabled>チェックするとLINEで送れるよ</button>
 <p class="small">LINEが開けない・エラーになる人は、この画面でチェックして上のボタンで送ってね。メールでも進捗が届くよ。</p>

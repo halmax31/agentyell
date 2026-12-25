@@ -449,8 +449,8 @@ function cityRows(data) {
 }
 function citySummaryTable(rows) {
   const out = ['<div class="data-table-wrap"><table class="data-table"><thead><tr>' +
-    '<th>市区町村</th><th class="num">地区数</th><th class="num">取引件数</th>' +
-    '<th class="num">地区中央値の範囲（円/㎡）</th><th>中央値が最も高い地区</th></tr></thead><tbody>'];
+    '<th scope="col">市区町村</th><th scope="col" class="num">地区数</th><th scope="col" class="num">取引件数</th>' +
+    '<th scope="col" class="num">地区中央値の範囲（円/㎡）</th><th scope="col">中央値が最も高い地区</th></tr></thead><tbody>'];
   const scaleMax = Math.max(...rows.map((r) => r.maxMedian), 0);
   for (const r of rows) {
     const band = scaleMax
@@ -624,7 +624,7 @@ function compareTableHtml(data, def) {
     const strong = name === def.name ? ' style="font-weight:700"' : '';
     return '<tr' + strong + '><td>' + label + (name === def.name ? '（このページ）' : '') + '</td><td class="num" data-label="坪単価（円/坪）">' + fmt(d.tsubo) + '</td><td class="num" data-label="㎡単価（円/㎡）">' + fmt(d.median) + '</td><td class="num" data-label="価格レンジ（円/㎡）">' + (d.n < 5 ? '—' : fmt(d.q25) + '〜' + fmt(d.q75)) + '</td><td class="num" data-label="取引件数">' + d.n + '</td></tr>';
   }).join('');
-  return '<div class="data-table-wrap"><table class="data-table data-compare"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(def.name) + 'と近隣地区の相場比較（中央値）</caption><thead><tr><th>地区名</th><th class="num">坪単価（円/坪）</th><th class="num">㎡単価（円/㎡）</th><th class="num">価格レンジ（円/㎡）</th><th class="num">取引件数</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="data-note">価格レンジは第1四分位〜第3四分位です。地区ごとに取引件数が違うため、中央値だけで優劣を断定せず、レンジと件数もあわせてご覧ください。</p>';
+  return '<div class="data-table-wrap"><table class="data-table data-compare"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(def.name) + 'と近隣地区の相場比較（中央値）</caption><thead><tr><th scope="col">地区名</th><th scope="col" class="num">坪単価（円/坪）</th><th scope="col" class="num">㎡単価（円/㎡）</th><th scope="col" class="num">価格レンジ（円/㎡）</th><th scope="col" class="num">取引件数</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="data-note">価格レンジは第1四分位〜第3四分位です。地区ごとに取引件数が違うため、中央値だけで優劣を断定せず、レンジと件数もあわせてご覧ください。</p>';
 }
 // 公的地価ブロック(landPrice を持つ地区のみ。他地区は空文字=無影響)。
 // 法務反映(2026-12-21 Claude確認・条件付き可): 用途・地点を数字の直近に明記、
@@ -661,8 +661,8 @@ function landPriceHtml(def) {
     '<p class="data-body">国や県が毎年調べる「公的な土地の価格」です。' + esc(lp.areaLabel) + 'には、公示地価と基準地価の地点が1つずつあります。用途の異なる2地点のため、数字をそのまま比べることはできません。</p>' +
     '<div style="display:flex;flex-wrap:wrap;gap:12px;max-width:760px;margin:16px 0">' + cards + '</div>' +
     '<div style="max-width:760px;margin:16px 0 8px"><table style="width:100%;border-collapse:collapse;font-size:15px"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(lp.areaLabel) + 'の公的地価の推移（円/㎡）</caption>' +
-    '<thead><tr><th style="border:1px solid #E0DDD5;padding:7px 10px;background:#F8F5F0;text-align:left;white-space:nowrap">年</th>' +
-    lp.points.map((p) => '<th style="border:1px solid #E0DDD5;padding:7px 10px;background:#F8F5F0;text-align:right">' + esc(p.kind) + '（' + esc(p.use) + '）<br><small>' + esc(p.dateShort) + '</small></th>').join('') +
+    '<thead><tr><th scope="col" style="border:1px solid #E0DDD5;padding:7px 10px;background:#F8F5F0;text-align:left;white-space:nowrap">年</th>' +
+    lp.points.map((p) => '<th scope="col" style="border:1px solid #E0DDD5;padding:7px 10px;background:#F8F5F0;text-align:right">' + esc(p.kind) + '（' + esc(p.use) + '）<br><small>' + esc(p.dateShort) + '</small></th>').join('') +
     '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<p class="data-body">' + change + '。いずれも過去の公表値で、今後の価格を示すものではありません。</p>' +
     '<p class="data-body"><strong>実取引との違い</strong>：上の「坪単価（中央値）」は実際に売買された土地の価格の集計です。公示地価は土地鑑定委員会、基準地価は都道府県知事が、不動産鑑定士の鑑定評価をもとに判定した、決まった1地点の価格です。売買価格そのものではなく、地点や用途が違うため、実取引の数字とずれることがあります。ご自宅の価格は、立地・接道・土地の形・建物の状態で変わります。</p>' +
@@ -871,8 +871,8 @@ function buildCityMain(data, slug, results) {
       '<p id="district-search-count" class="data-search-count" aria-live="polite">全' + ds.length + '地区</p></div>');
   }
   out.push('<div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(cityLabel(c)) + 'の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr>' +
-    '<th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th>' +
-    '<th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">');
+    '<th scope="col">地区名</th><th scope="col" class="num">中央値（円/㎡）</th><th scope="col" class="num">坪単価（円/坪）</th>' +
+    '<th scope="col" class="num">取引件数</th><th scope="col" class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">');
   const bandScale = Math.max(0, ...ds.map((d) => d.n < 5 ? d.median : Math.max(d.q75, d.median)));
   out.push(sorted.map((d) => districtRow(d, slug, soldCountOf(d.name), bandScale)).join('\n'));
   out.push('</tbody></table></div>');

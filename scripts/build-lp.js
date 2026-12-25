@@ -450,7 +450,7 @@ function caseCard(r, opt) {
 }
 function casesLedger(list) {
   return `<div class="lp-ledger-wrap"><table class="lp-ledger">
-  <thead><tr><th>成約</th><th>所在地</th><th>種別・面積</th><th>成約価格</th><th>個別の事情</th></tr></thead>
+  <thead><tr><th scope="col">成約</th><th scope="col">所在地</th><th scope="col">種別・面積</th><th scope="col">成約価格</th><th scope="col">個別の事情</th></tr></thead>
   <tbody>${list.map((r) => {
     const reason = reasonOf(r);
     return `<tr><td>${esc(ymText(r.date) || '—')}</td><td>${esc(placeOf(r) || r.city)}</td><td>${esc([r.type, landOf(r) ? `土地${num(landOf(r))}㎡` : (r.areaText || '')].filter(Boolean).join('・'))}</td><td class="num">${esc(r.priceText || man(r.priceMan))}</td><td>${reason ? esc(reason.text) : ''}</td></tr>`;
@@ -493,7 +493,7 @@ function districtWidget(D, opt) {
   <div class="lp-dist-out" aria-live="polite">
     ${top.length ? `<div class="lp-dist-static">
       <p class="lp-dist-cap">${esc(c ? c.city : '')}・取引件数の多い地区（中央値は円/㎡）</p>
-      <table class="lp-mini"><thead><tr><th>地区</th><th>中央値</th><th>坪単価</th><th>件数</th></tr></thead><tbody>
+      <table class="lp-mini"><thead><tr><th scope="col">地区</th><th scope="col">中央値</th><th scope="col">坪単価</th><th scope="col">件数</th></tr></thead><tbody>
       ${top.map((d) => `<tr><td>${esc(d.name)}</td><td class="num">${yen(d.median)}</td><td class="num">${yen(d.tsubo)}</td><td class="num">${d.n}件</td></tr>`).join('')}
       </tbody></table>
     </div>` : ''}
@@ -536,7 +536,7 @@ function casesWidget(D, opt) {
   return `<div class="lp-ac" data-lp-ac data-city="${def}">
   ${o.lockCity || slugs.length < 2 ? '' : `<label class="lp-ac-pick"><span>市・町を選ぶ</span><select class="lp-ac-city">${slugs.map((s) => `<option value="${s}"${s === def ? ' selected' : ''}>${esc(data[s].city)}</option>`).join('')}</select></label>`}
   <div class="lp-ledger-wrap"><table class="lp-ledger lp-ac-table">
-    <thead><tr><th>地区</th><th>取引価格</th><th>面積</th><th>建築年・構造</th><th>条件</th><th>時期</th></tr></thead>
+    <thead><tr><th scope="col">地区</th><th scope="col">取引価格</th><th scope="col">面積</th><th scope="col">建築年・構造</th><th scope="col">条件</th><th scope="col">時期</th></tr></thead>
     <tbody>${casesRows(data[def].items)}</tbody>
   </table></div>
   <p class="lp-note">${CASES_SOURCE}。「条件」は取引データの項目（築年・面積・前面道路の幅など）から機械的に付けた目安です。</p>
@@ -769,7 +769,7 @@ ${sec('how', '', `${kicker('仕組み')}
   <div><h3 class="lp-facts-h">③ 持っていた期間</h3><p>所有期間が5年を超えるかどうかで税率が変わります（下の表）。相続した家は、亡くなった方が取得した時期を引き継いで数えるのが原則です。</p></div>
 </div>
 <table class="lp-mini">
-  <thead><tr><th>所有期間</th><th>所得税</th><th>住民税</th></tr></thead>
+  <thead><tr><th scope="col">所有期間</th><th scope="col">所得税</th><th scope="col">住民税</th></tr></thead>
   <tbody>
     <tr><td>5年超（長期）</td><td>15％</td><td>5％</td></tr>
     <tr><td>5年以下（短期）</td><td>30％</td><td>9％</td></tr>
@@ -1137,7 +1137,7 @@ function lpSatei(D) {
   const near = diffs.slice().sort((a, b) => Math.abs(a.pct) - Math.abs(b.pct)).slice(0, 2);
   const diffHtml = diffs.length
     ? `<p class="lp-body">当社の成約実績のうち、AI査定額と実際の成約価格の両方が記録されているのは<b>${diffs.length}件</b>です。差が小さかった例を2件挙げます（差が大きかった例もあります）。</p>
-<div class="lp-ledger-wrap"><table class="lp-ledger"><thead><tr><th>所在地</th><th>AI査定額</th><th>成約価格</th><th>差</th></tr></thead><tbody>
+<div class="lp-ledger-wrap"><table class="lp-ledger"><thead><tr><th scope="col">所在地</th><th scope="col">AI査定額</th><th scope="col">成約価格</th><th scope="col">差</th></tr></thead><tbody>
 ${near.map((x) => `<tr><td>${esc(placeOf(x.r))}</td><td class="num">${man(x.r.aiPriceMan)}</td><td class="num">${man(x.r.priceMan)}</td><td class="num">${x.pct > 0 ? '+' : ''}${x.pct.toFixed(1)}%</td></tr>`).join('')}
 </tbody></table></div>`
     : '';
@@ -1267,7 +1267,7 @@ function lpNorikae(D) {
   } else if (diffs.length) {
     evInner = `<h2 class="lp-h2">査定額と成約価格には、<br>差が出るのが普通です</h2>
 <p class="lp-body">当社の成約実績のうち、AI査定額と実際の成約価格の両方が記録されているのは<b>${diffs.length}件</b>です。差が小さかった例を2件挙げます（差が大きかった例もあります）。大切なのは、差が出たときに「なぜか」を説明できることです。</p>
-<div class="lp-ledger-wrap"><table class="lp-ledger"><thead><tr><th>所在地</th><th>AI査定額</th><th>成約価格</th><th>差</th></tr></thead><tbody>
+<div class="lp-ledger-wrap"><table class="lp-ledger"><thead><tr><th scope="col">所在地</th><th scope="col">AI査定額</th><th scope="col">成約価格</th><th scope="col">差</th></tr></thead><tbody>
 ${near.map((x) => `<tr><td>${esc(placeOf(x.r))}</td><td class="num">${man(x.r.aiPriceMan)}</td><td class="num">${man(x.r.priceMan)}</td><td class="num">${x.pct > 0 ? '+' : ''}${x.pct.toFixed(1)}%</td></tr>`).join('')}
 </tbody></table></div>`;
   } else {
@@ -1389,7 +1389,7 @@ ${st ? sec('price', 'lp-sec-warm', `${kicker('地区相場')}
 <h2 class="lp-h2">${esc(cfg.cityName)}の地区別相場</h2>
 <p class="lp-body">${small ? `市内${dists.length}地区すべて` : `市内${dists.length}地区のうち、取引件数の多い${tableRows.length}地区`}を表示しています（取引件数の多い順）。</p>
 <div class="lp-ledger-wrap"><table class="lp-ledger">
-  <thead><tr><th>地区</th><th>中央値（円/㎡）</th><th>坪単価（円）</th><th>中央の約半数の幅（円/㎡）</th><th>取引件数</th></tr></thead>
+  <thead><tr><th scope="col">地区</th><th scope="col">中央値（円/㎡）</th><th scope="col">坪単価（円）</th><th scope="col">中央の約半数の幅（円/㎡）</th><th scope="col">取引件数</th></tr></thead>
   <tbody>${tableRows.map((d) => `<tr><td>${esc(d.name)}${d.n < 5 ? '<small class="lp-ref">参考値</small>' : ''}</td><td class="num">${yen(d.median)}</td><td class="num">${yen(d.tsubo)}</td><td class="num">${yen(d.q25)}〜${yen(d.q75)}</td><td class="num">${d.n}件</td></tr>`).join('\n')}</tbody>
 </table></div>
 <h3 class="lp-h3">ご自宅の地区を選んで確認</h3>
@@ -1603,7 +1603,7 @@ function ixPrices(D, lang, L, cls) {
   if (!st) return '';
   const top = st.districts.slice().sort((a, b) => b.n - a.n).slice(0, 6);
   return ixSec('prices', cls, `${ixKick(L.prices.kicker)}<h2 class="ix-h2">${L.prices.h2}</h2><p class="ix-body">${L.prices.lead}</p>
-<div class="ix-table-wrap"><table class="ix-table"><thead><tr><th>${L.prices.colD}</th><th>${L.prices.colM}</th><th>${L.prices.colT}</th><th>${L.prices.colN}</th></tr></thead>
+<div class="ix-table-wrap"><table class="ix-table"><thead><tr><th scope="col">${L.prices.colD}</th><th scope="col">${L.prices.colM}</th><th scope="col">${L.prices.colT}</th><th scope="col">${L.prices.colN}</th></tr></thead>
 <tbody>${top.map((d) => `<tr><td>${esc(st.city)} ${esc(d.name)}</td><td class="num">${yen(d.median)}</td><td class="num">${yen(d.tsubo)}</td><td class="num">${d.n}</td></tr>`).join('')}</tbody></table></div>
 <p class="ix-note">${L.prices.src.replace('{updated}', esc(D.stats.updated))}</p>`);
 }

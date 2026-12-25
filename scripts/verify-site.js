@@ -376,6 +376,29 @@ for (const p of [...PAGES, ...LP_AD_PAGES, 'app/index.html', 'liff/index.html', 
   else fail(`${p}: ${problems.join(', ')}`);
 }
 
+// ---------- 14. 表ヘッダーのscope・内部入力のラベル（2026-12-26夜通し第26弾） ----------
+// thはthead内=col/行見出し=rowを明示し、読み上げで列・行を判別できる形を維持する。
+// 内部ページの入力はplaceholder頼みにせずaria-labelを持つ。
+section('14. 表ヘッダーのscope・内部入力のラベル');
+for (const p of [...PAGES, ...LP_AD_PAGES, 'app/index.html', 'liff/index.html', 'line-admin/index.html', 'progress/index.html']) {
+  const text = readPage(p).replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
+  const problems = [];
+  for (const m of text.matchAll(/<th\b[^>]*>/gi)) {
+    if (!/\bscope="(?:col|row)"/i.test(m[0])) problems.push(m[0].slice(0, 60));
+  }
+  if (['liff/index.html', 'progress/index.html'].includes(p)) {
+    for (const m of text.matchAll(/<(?:input|select|textarea)\b[^>]*>/gi)) {
+      if (/type="hidden"/i.test(m[0]) || /display:\s*none/i.test(m[0])) continue;
+      if (!/aria-label=|aria-labelledby=/i.test(m[0])) {
+        const idm = m[0].match(/\bid="([^"]+)"/i);
+        if (!(idm && text.includes(`for="${idm[1]}"`))) problems.push(m[0].slice(0, 60));
+      }
+    }
+  }
+  if (problems.length === 0) pass(`${p}: th scope等 OK`);
+  else fail(`${p}: ${problems.slice(0, 3).join(', ')}`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
