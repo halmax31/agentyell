@@ -79,7 +79,8 @@ function loadTemplate() {
     .replace(/<link rel="canonical"[^>]*>/, '')
     .replace(/<meta property="og:[^>]*>/g, '')
     .replace(/<meta name="twitter:[^>]*>/g, '')
-    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
+    .replace(/<link rel="preload" as="image"[^>]*>/g, ''); // テンプレ元のヒーローpreloadを持ち込まない（LCP二重読み防止 2026-12-26）
   const header = (src.match(/<header>[\s\S]*?<\/header>/) || [''])[0];
   const footer = (src.match(/<!-- Float Button Container -->[\s\S]*?<\/footer>/) || [''])[0];
   const script = (src.match(/<script>\s*\/\/ Float Button[\s\S]*?<\/script>/) || [''])[0];
