@@ -944,3 +944,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - verify-site第33節追加で**1902/1902パス**。commit `3f6709fe` push済み（git add -u・research除外、17ファイル）。
 - 作るたび診断：①ちゃちさ○見た目不変（エラー文は空欄時のみ正確化）②数字・図表○既存維持 ③感覚読み○エラー理由・完了・次質問が読み上げとフォーカスで分かる ④CTA○導線・計測・送信内容・文言（法務）不変。title/meta不変、/akiya/不触。
 - 残り：第45弾の本番反映再確認（voice r-err／blog cmtErr role=alert）。
+
+## 夜通し第46弾：折り返し依頼のエラー/完了読み上げ
+- 本番反映再確認（第45弾）：未反映のまま（voice r-err 0件・blog cmtErr role=alert 0件、トップ200・Last-Modified 2026-12-25 23:15 UTC）。デプロイ遅れ。
+- 診断：トップ／formの折り返し依頼は電話番号不正・送信失敗がalert()で、成功時はフォーム非表示でフォーカス喪失、完了表示にroleなし（第36〜45弾で直した型の未波及。LP分は第41弾で対応済み）。
+- 実行：cb-err（role=alert）新設しalertをインライン化、aria-invalid/aria-describedby＋入力欄へフォーカス、成功はcb-done（role=status・tabindex=-1）へ・失敗はエラーへフォーカス。文言は従来どおり。
+- verify-site第34節追加で**1960/1960パス**。commit `d3e7f4b9` push済み（対象3ファイルのみ、他作業research除外）。
+- 作るたび診断：①ちゃちさ○見た目不変（エラー時のみ表示）②数字・図表○既存維持 ③感覚読み○エラー理由・完了が読み上げとフォーカスで分かる ④CTA○導線・計測・送信内容・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 残り：第45・46弾の本番反映再確認（voice r-err／cb-err-top）。
