@@ -1308,6 +1308,7 @@ tel:"",
 addr:addr
 };
 applyPhase="loading";
+if(typeof gtag==='function')gtag('event','taiken_submit');
 var btn=$("applySubmit");
 btn.disabled=true;
 btn.textContent="査定しています…（少し時間がかかる場合があります）";
@@ -1319,6 +1320,7 @@ var cbName="__aeTaikenCb"+Date.now();
 var timer=setTimeout(function(){
 if(settled||seq!==applySeq) return;
 applyPhase="done";
+if(typeof gtag==='function')gtag('event','taiken_timeout');
 renderApplyResult(
 '<div class="lab">詳しい査定</div>'
 +'<div class="amt" style="font-size:clamp(24px,6.5vw,34px)">送信しました</div>'
@@ -1332,6 +1334,7 @@ clearTimeout(timer);
 applyPhase="done";
 try{delete window[cbName];}catch(e){window[cbName]=null;}
 if(data&&data.success&&data.aiAmount>0){
+if(typeof gtag==='function')gtag('event','taiken_complete');
 var meta="地区："+esc(data.district||"市区町村平均")+"　／　参照事例："+esc(data.samples)+"件";
 if(data.samples&&data.samples<10) meta+="<br>※参照事例が少ないため、この金額は参考値としてご覧ください。";
 meta+="<br>※国土交通省「不動産情報ライブラリ」の実取引データをもとにした机上査定の概算です。不動産鑑定士による鑑定評価ではなく、実際の成約価格を保証するものではありません。正式な査定は現地確認のうえでお知らせします。";
@@ -1343,6 +1346,7 @@ renderApplyResult(
 +resultNextHTML(data)
 +'<a class="tel" href="tel:0727028043">☎ 072-702-8043</a>');
 }else{
+if(typeof gtag==='function')gtag('event','taiken_no_amount');
 renderApplyResult(
 '<div class="lab">詳しい査定</div>'
 +'<div class="amt" style="font-size:clamp(24px,6.5vw,34px)">個別に査定します</div>'
@@ -1361,6 +1365,7 @@ clearTimeout(timer);
 applyPhase="idle";
 btn.disabled=false;
 btn.textContent="この"+applyReqCount+"つで、査定結果を見る →";
+if(typeof gtag==='function')gtag('event','taiken_error');
 applyError("送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。うまくいかない場合は、下の「入力内容を引き継いだ査定フォーム」からどうぞ（入力済みの内容は引き継がれます）。",null);
 };
 s.src=GAS_URL+"?"+qs+"&callback="+cbName;
