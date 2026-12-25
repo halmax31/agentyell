@@ -52,7 +52,7 @@ const LP_CITIES = [
 // kaitori/zeikin は法務修正反映（research/lp-kaitori-zeikin-legal-answer-2026-12-25.md）後に追加（2026-12-25）
 const INDEX_LPS = new Set(['urenai', 'norikae', 'kaitori', 'zeikin']);
 // LP本文の最終更新日（内容を変更したらここも更新する）
-const LP_UPDATED = '2026年12月25日';
+const LP_UPDATED = '2026年12月26日';
 const LP_CITY_DEMO = [
   { slug: 'inagawa', cityName: '猪名川町', statsKey: 'inagawa', areaCasesCity: '猪名川町' },
 ];
@@ -231,9 +231,9 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${img}">`,
     '<link rel="stylesheet" href="/assets/cms.css?v=20261215b">',
-    `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261212g' : '20261212g'}">`,
+    `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261226a' : '20261226a'}">`,
     v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261213a">' : '',
-    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226">',
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226b">',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
@@ -505,17 +505,15 @@ ${lpCheckSec({ items: fit.map((f) => f[0]), ok: '買取と仲介、両方の手�
 
 ${sec('diff', '', `${kicker('違いを並べる')}
 <h2 class="lp-h2">買取と仲介、6つの項目で比べると</h2>
-<div class="lp-ledger-wrap"><table class="lp-compare">
-  <thead><tr><th></th><th>買取<small>買取業者が直接買う</small></th><th>仲介<small>一般の買主を探す</small></th></tr></thead>
-  <tbody>
-    <tr><th>売却価格の目安</th><td>相場より低くなりやすい（業者が再販までの費用と利益を見込むため）</td><td>相場に近い価格を目指せる場合があるが、売れるまで価格を見直すこともある</td></tr>
-    <tr><th>現金化までの期間</th><td>条件が合えば短期間で決まることが多い</td><td>数か月かかることが多い</td></tr>
-    <tr><th>仲介手数料</th><td>買取業者と直接契約：不要／当社が仲介する場合：必要（法定上限内）</td><td>必要（法定上限内）</td></tr>
-    <tr><th>荷物・修繕</th><td>残置物そのまま・現状渡しに応じる業者が多い（業者による）</td><td>原則は片付け・状況整理が必要（例外あり）</td></tr>
-    <tr><th>売却後の責任<small>契約不適合責任</small></th><td>免責とすることが多い（業者による）</td><td>原則あり（古家は特約で免責にすることもできますが、知っていて告げなかった不具合は免責されません）</td></tr>
-    <tr><th>向いているケース</th><td>急ぐ／再建築不可や深刻な老朽化など一般市場で売りにくい</td><td>少しでも高く／立地や条件を活かして手取りを最大化したい</td></tr>
-  </tbody>
-</table></div>
+<div class="lp2-vs">
+<div class="lp2-vs-head"><p class="lp2-vs-b">買取<small>買取業者が直接買う</small></p><p class="lp2-vs-a">仲介<small>一般の買主を探す</small></p></div>
+<div class="lp2-vs-row"><p class="lp2-vs-label">売却価格の目安</p><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">相場より低くなりやすい（業者が再販までの費用と利益を見込むため）</p><p class="lp2-vs-cell is-a" aria-label="仲介">相場に近い価格を目指せる場合があるが、売れるまで価格を見直すこともある</p></div></div>
+<div class="lp2-vs-row"><p class="lp2-vs-label">現金化までの期間</p><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">条件が合えば短期間で決まることが多い</p><p class="lp2-vs-cell is-a" aria-label="仲介">数か月かかることが多い</p></div></div>
+<div class="lp2-vs-row"><p class="lp2-vs-label">仲介手数料</p><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">買取業者と直接契約：不要／当社が仲介する場合：必要（法定上限内）</p><p class="lp2-vs-cell is-a" aria-label="仲介">必要（法定上限内）</p></div></div>
+<div class="lp2-vs-row"><p class="lp2-vs-label">荷物・修繕</p><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">残置物そのまま・現状渡しに応じる業者が多い（業者による）</p><p class="lp2-vs-cell is-a" aria-label="仲介">原則は片付け・状況整理が必要（例外あり）</p></div></div>
+<div class="lp2-vs-row"><p class="lp2-vs-label">売却後の責任（契約不適合責任）</p><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">免責とすることが多い（業者による）</p><p class="lp2-vs-cell is-a" aria-label="仲介">原則あり（古家は特約で免責にすることもできますが、知っていて告げなかった不具合は免責されません）</p></div></div>
+<div class="lp2-vs-row"><p class="lp2-vs-label">向いているケース</p><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">急ぐ／再建築不可や深刻な老朽化など一般市場で売りにくい</p><p class="lp2-vs-cell is-a" aria-label="仲介">少しでも高く／立地や条件を活かして手取りを最大化したい</p></div></div>
+</div>
 ${meikiBox}
 <p class="lp-note">※ 目安は、買取業者が実際に提示する金額ではありません。業者の提示額は現地確認などで変わり、当社が保証するものではありません。目安は一般的な傾向で、物件・地域・時期によって変わります。詳しい解説はコラム<a href="/blog/kaitori-chukai-1/">【前編】空き家売却は買取vs仲介どっちが得？</a>と<a href="/blog/kaitori-chukai-2/">【後編】空き家売却は入口が9割！</a>で。</p>
 <p class="lp-body">ポイントは、<strong>価格だけを比べないこと</strong>。仲介で高く売れても、片付け費用や売れるまでの固定資産税・管理の手間がかかれば、手残りの差は縮みます。逆に、条件の良い家を買取に出すと、本来受け取れたはずの差額を手放すことになります。</p>
@@ -613,6 +611,15 @@ ${sec('how', '', `${kicker('仕組み')}
   </ol></div>
 </div>
 <p class="lp-note">※ 特定空家等・管理不全空家等と判断されただけでは、税額は変わりません。勧告を受けた後の1月1日時点の状況で、その年度の固定資産税から特例が外れます。</p>
+<div class="lp-taxbar" role="img" aria-label="勧告で住宅用地の特例が外れた場合、200平方メートル以下の土地部分の固定資産税は最大で約4.2倍、都市計画税は最大で約2.1倍になる場合があります">
+<p class="lp-taxbar-h">勧告で特例が外れると、土地の税は最大で<small>200㎡以下の部分・土地部分のみ。建物の税は変わりません</small></p>
+<div class="lp-taxbar-g"><p class="lp-taxbar-t">土地の固定資産税</p>
+<p class="lp-taxbar-row"><span class="lp-taxbar-l">特例あり</span><span class="lp-taxbar-track"><span class="lp-taxbar-fill" style="width:24%"></span></span><span class="lp-taxbar-v">1.0倍</span></p>
+<p class="lp-taxbar-row is-hot"><span class="lp-taxbar-l">勧告の後</span><span class="lp-taxbar-track"><span class="lp-taxbar-fill" style="width:100%"></span></span><span class="lp-taxbar-v">最大約4.2倍</span></p></div>
+<div class="lp-taxbar-g"><p class="lp-taxbar-t">土地の都市計画税</p>
+<p class="lp-taxbar-row"><span class="lp-taxbar-l">特例あり</span><span class="lp-taxbar-track"><span class="lp-taxbar-fill" style="width:24%"></span></span><span class="lp-taxbar-v">1.0倍</span></p>
+<p class="lp-taxbar-row is-hot"><span class="lp-taxbar-l">勧告の後</span><span class="lp-taxbar-track"><span class="lp-taxbar-fill" style="width:50%"></span></span><span class="lp-taxbar-v">最大約2.1倍</span></p></div>
+</div>
 <div class="lp-facts">
   <div><p class="lp-facts-h">なぜ「6分の1」が外れると大きく上がるのか</p><p>家が建っている土地は「住宅用地の特例」で、固定資産税の課税標準が200㎡以下の部分は6分の1、200㎡を超える部分は3分の1に軽減されています。勧告でこの特例が外れると、課税標準は評価額の70%を上限に計算されるため、200㎡以下の部分では土地の固定資産税が最大で約4.2倍、都市計画税が最大で約2.1倍になります（負担調整により、上がり方が段階的になる場合があります）。</p></div>
   <div><p class="lp-facts-h">上がるのは土地の分だけ</p><p>建物の固定資産税は変わりません。家全体の納税額は、土地と建物の割合によって変わり、土地だけの倍率より小さくなります。</p></div>
@@ -1338,7 +1345,9 @@ function pageIntl(lang, L, main) {
     .replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '')
     .replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')
     .replace(/<link[^>]*diag\.css[^>]*>\n?/g, '')
-    .replace(/<script[^>]*diag\.js[^>]*><\/script>\n?/g, '');
+    .replace(/<script[^>]*diag\.js[^>]*><\/script>\n?/g, '')
+    // 同意バナー圧縮（2026-12-26）反映のため consent.js の版を上げる（文言・同意ロジック不変）
+    .replace('/assets/consent.js?v=20261217', '/assets/consent.js?v=20261226');
   const hreflang = [['en', INTL_PATH_OF.en], ['zh-Hans', INTL_PATH_OF.zh], ['ko', INTL_PATH_OF.ko], ['x-default', INTL_PATH_OF.en]]
     .map(([hl, hp]) => `<link rel="alternate" hreflang="${hl}" href="${SITE}${hp}">`).join('\n');
   const meta = [
@@ -1360,7 +1369,10 @@ function pageIntl(lang, L, main) {
     hreflang,
     L.font ? `<link rel="preload" as="style" href="${L.font}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="${L.font}" rel="stylesheet"></noscript>` : '',
     L.heroImg ? `<link rel="preload" as="image" href="${L.heroImg}" fetchpriority="high">` : '',
-    '<link rel="stylesheet" href="/assets/lp-intl.css?v=20261212g">',
+    '<link rel="stylesheet" href="/assets/lp-intl.css?v=20261226">',
+    // site-polish は日本語LPの page() にだけ入っていて pageIntl に無く、英語版は手当て・
+    // zh/koは未適用・再生成で英語版も消える状態だった（2026-12-26原因特定）。3言語共通で入れる
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226b">',
     jld(crumbLd([['AGEnt-YeLL', '/'], [L.crumb, p]])),
   ].filter(Boolean).join('\n');
   const langNav = [['en', 'English'], ['zh', '简体中文'], ['ko', '한국어']]
@@ -1387,15 +1399,17 @@ function pageIntl(lang, L, main) {
 // ---------- 外国人LPのセクション部品 ----------
 const ixSec = (id, cls, inner) => `<section id="${id}" class="ix-sec ${cls || ''}"><div class="ix-in">\n${inner}\n</div></section>`;
 const ixKick = (t) => `<p class="ix-kicker">${t}</p>`;
+// ヒーロー順序: 見出し→主CTA→注記→リード（2026-12-26。長いリードがCTAを初回表示の外へ
+// 押し出していたため。文言は不変で順序だけ変更。写真高さ圧縮は lp-intl.css スマホ側）
 function ixHero(L) {
   return `<section class="ix-hero">
 <figure class="ix-hero-fig"><img src="${L.heroImg}"${dimAttr(L.heroImg)} alt="${esc(L.heroAlt)}" fetchpriority="high"><figcaption>${esc(L.imgNote)}</figcaption></figure>
 <div class="ix-hero-body"><div class="ix-in">
 ${ixKick(L.kicker)}
 <h1 class="ix-h1">${L.h1}</h1>
-<p class="ix-lead">${L.lead}</p>
 <div class="ix-cta-row">${ixMailBtn(L, 'fv', true)}${ixFormBtn(L, 'fv')}</div>
 <p class="ix-form-note">${L.formNote}</p>
+<p class="ix-lead">${L.lead}</p>
 </div></div>
 <div class="ix-stats"><div class="ix-in ix-stats-grid">
 ${L.stats.map((s) => `<div class="ix-stat"><b>${s.n}</b><span>${s.t}</span></div>`).join('')}

@@ -43,8 +43,12 @@ main.lp{max-width:none!important;padding:0!important;margin:0!important}
 /* 写真フルブリード型：写真をFV全体の背景にし、特大見出しと数字バンドを重ねる */
 .lp-hero{overflow:hidden}
 .lp-hero-photo{background:var(--navy-deep,#071d4d);color:#fff;border-bottom:none}
-.lp-hero-photo .lp-in{z-index:2}
-.lp-hero-photo .lp-fig-hero{position:absolute;inset:0;z-index:0;margin:0}
+/* 2026-12-26 FV文字が写真の下に隠れる不具合の修正: .lp-in が重なり文脈を作ると
+   中の写真(z0)が本文(非配置)より上に描画され、::afterの暗幕も写真の下になる。
+   .lp-in を static に戻し、写真0 < 暗幕1 < 本文2 の順をセクション直下で作る */
+.lp-hero-photo .lp-in{position:static}
+.lp-hero-photo .lp-in>*{position:relative;z-index:2}
+.lp-hero-photo .lp-in>.lp-fig-hero{position:absolute;inset:0;z-index:0;margin:0}
 .lp-hero-photo .lp-fig-hero img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto;border-radius:0}
 .lp-hero-photo .lp-fig-hero figcaption{position:absolute;right:10px;bottom:8px;z-index:3;color:rgba(255,255,255,.75);margin:0;font-size:11px}
 .lp-hero-photo::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(102deg,rgba(7,29,77,.88) 30%,rgba(7,29,77,.55) 68%,rgba(232,64,128,.28) 100%);pointer-events:none}
@@ -65,7 +69,7 @@ main.lp{max-width:none!important;padding:0!important;margin:0!important}
 /* FVの数字バンド（実データの自動計算。カウントアップは lp.js） */
 .lp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:18px 0 6px}
 .lp-stat{background:rgba(7,29,77,.55);border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:12px 6px 10px;text-align:center;backdrop-filter:blur(3px)}
-.lp-stat-n{display:block;font-family:var(--disp,'DM Serif Display',serif);font-size:32px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.lp-stat-n{display:block;white-space:nowrap;font-family:var(--disp,'DM Serif Display',serif);font-size:32px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
 .lp-stat-n small{font-size:15px;margin-left:2px;font-family:var(--sans,'Noto Sans JP',sans-serif);font-weight:700}
 .lp-stat-l{display:block;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.88);margin-top:5px}
 
@@ -370,7 +374,7 @@ body[data-lp="sozoku"] .lp-sec::before{display:none}
 .lp2-checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .lp2-checks li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--lp-line);border-radius:12px;padding:13px 16px;font-weight:600;line-height:1.55;box-shadow:0 3px 10px rgba(15,38,96,.05)}
 .lp2-yes{flex:none;background:var(--pink,#E84080);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:3px 10px}
-.lp2-ok{margin-top:16px;background:#FFF3F7;border:2px solid #F5B8D0;border-radius:12px;padding:14px 16px;line-height:1.75}
+.lp2-ok{margin-top:16px;color:var(--lp-ink,#1a1a2e);background:#FFF3F7;border:2px solid #F5B8D0;border-radius:12px;padding:14px 16px;line-height:1.75}
 .lp2-ok b{color:var(--pink,#E84080)}
 .lp2-tl{list-style:none;margin:6px 0 0;padding:0;position:relative}
 .lp2-tl::before{content:"";position:absolute;left:52px;top:14px;bottom:14px;width:3px;border-radius:2px;background:linear-gradient(180deg,#F5B8D0,var(--pink,#E84080))}
@@ -459,6 +463,29 @@ body[data-lp="sozoku"] .lp-sec::before{display:none}
   .lp2-tl::before{left:37px}
   .lp2-tl-when{width:76px}
   .lp2-vs-cell{font-size:13.5px;padding:10px}
+  .lp-ledger-wrap{margin:8px -16px;padding:0 16px}
+  .lp-stat-n{font-size:25px}
+  .lp-stat-n small{font-size:13px}
   .lp-rep{flex-direction:column;gap:12px}
   .lp-rep img{width:120px;height:auto}
+}
+
+/* 税額バー（zeikin 2026-12-26）: 既存文言の倍率（最大約4.2倍/約2.1倍）を比例バーで見せる。
+   基準1.0との比較。軸は0起点・長さは倍率に比例（有利誤認防止） */
+.lp-taxbar{background:#fff;border:1px solid var(--lp-line);border-radius:14px;padding:18px 16px 12px;margin:20px 0 4px;box-shadow:0 3px 10px rgba(15,38,96,.05)}
+.lp-taxbar-h{margin:0 0 14px;font-weight:800;color:var(--navy-d,#0F2660);font-size:16px;line-height:1.5}
+.lp-taxbar-h small{display:block;font-size:12.5px;font-weight:600;color:var(--lp-muted);margin-top:2px}
+.lp-taxbar-g{margin:0 0 16px}
+.lp-taxbar-g:last-child{margin-bottom:6px}
+.lp-taxbar-t{margin:0 0 6px;font-weight:800;color:var(--navy-d,#0F2660);font-size:14.5px}
+.lp-taxbar-row{display:grid;grid-template-columns:6em 1fr 5.4em;align-items:center;gap:8px;margin:5px 0}
+.lp-taxbar-l{font-size:13px;font-weight:700;color:var(--lp-muted);line-height:1.4}
+.lp-taxbar-track{background:#EEF2FB;border-radius:999px;height:18px;overflow:hidden}
+.lp-taxbar-fill{display:block;height:100%;border-radius:999px;background:var(--navy,#1C3B8C)}
+.lp-taxbar-row.is-hot .lp-taxbar-fill{background:var(--pink,#E84080)}
+.lp-taxbar-v{font-size:15px;font-weight:800;color:var(--navy-d,#0F2660);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lp-taxbar-row.is-hot .lp-taxbar-v{color:var(--pink,#E84080);font-size:17px}
+@media (max-width:759px){
+  .lp-taxbar-row{grid-template-columns:5.4em 1fr 5.2em;gap:6px}
+  .lp-taxbar-l{font-size:12.5px}
 }
