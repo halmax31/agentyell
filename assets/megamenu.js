@@ -204,6 +204,8 @@
     drawer.id = 'dw-drawer';
     drawer.setAttribute('aria-label', 'サイトメニュー');
     drawer.setAttribute('aria-hidden', 'true');
+    /* 閉じている間は画面外にあるだけだとTabで中へ入れてしまうため inert で外す */
+    drawer.setAttribute('inert', '');
 
     var head = el('div', 'dw-head');
     head.appendChild(el('span', null, 'メニュー'));
@@ -310,9 +312,11 @@
       btn.setAttribute('aria-expanded', val ? 'true' : 'false');
       document.documentElement.classList.toggle('dw-lock', val);
       if (val) {
+        parts.drawer.removeAttribute('inert');
         parts.closeBtn.focus();
       } else {
         btn.focus();
+        parts.drawer.setAttribute('inert', '');
       }
     }
 
@@ -324,7 +328,20 @@
       if (a) setOpen(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (open && (e.key === 'Escape' || e.keyCode === 27)) setOpen(false);
+      if (!open) return;
+      if (e.key === 'Escape' || e.keyCode === 27) { setOpen(false); return; }
+      /* 開いている間はTabをドロワー内で循環させる（背後へ迷い込ませない） */
+      if (e.key !== 'Tab') return;
+      var focusables = Array.prototype.filter.call(
+        parts.drawer.querySelectorAll('a[href], button, summary, [tabindex]'),
+        function (n) { return n.offsetParent !== null || n === document.activeElement; }
+      );
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (focusables.indexOf(document.activeElement) === -1) { e.preventDefault(); first.focus(); }
     });
     if (window.matchMedia) {
       var mq = window.matchMedia('(min-width: 1100px)');

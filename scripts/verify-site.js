@@ -669,6 +669,25 @@ for (const p of PAGES) {
   else pass(`${p}: diag/consent版数 OK`);
 }
 
+section('27. ドロワーの閉時inert・Tab循環');
+{
+  const js = fs.readFileSync(path.join(ROOT, 'assets/megamenu.js'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'assets/megamenu.css'), 'utf8');
+  const problems = [];
+  if (!js.includes("drawer.setAttribute('inert', '')")) problems.push('閉時inertなし');
+  if (!js.includes("parts.drawer.removeAttribute('inert')")) problems.push('開時inert解除なし');
+  if (!js.includes("if (e.key !== 'Tab') return;")) problems.push('ドロワーTab循環なし');
+  if (!js.includes('focusables.indexOf(document.activeElement)')) problems.push('ドロワー外フォーカス引き戻しなし');
+  if (!css.includes('visibility: hidden;')) problems.push('閉時visibility:hiddenなし');
+  if (problems.length === 0) pass('ドロワーのフォーカス配線 OK');
+  else fail(`ドロワー: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('megamenu.js?v=20261226b') || text.includes('megamenu.css?v=20261226g')) fail(`${p}: megamenu旧版数のまま`);
+  else pass(`${p}: megamenu版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
