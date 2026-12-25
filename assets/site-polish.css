@@ -72,3 +72,8 @@ footer{color:rgba(255,255,255,.78)!important}
 .trs-more,.honest-links a,.ak-link-b,.lp-type a{display:inline-flex;align-items:center;min-height:44px}
 .ft-brand a[href^="tel:"],.ft-sales a{display:inline-flex;align-items:center;min-height:44px}
 .ft-legal>p a,.trs-voice p a{display:inline-flex;align-items:center;min-height:44px}
+/* 夜通し第13弾A: 同意設定フッターリンク(25px)・buyer言語カードLINE(41px)・buyerヘッダー無料相談(40px)の44px化。
+   buyer言語切替の薄色(--light #999=2.85:1)は#666(5.74:1)へ。見た目は高さのみ最小変更 */
+#ae-consent-setting{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+.lang-card a,.cta-primary{display:inline-flex;align-items:center;min-height:44px}
+.lang-switcher a{display:inline-flex;align-items:center;min-height:44px;color:#666!important}

@@ -14,7 +14,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 // brk=文節の切れ目に<wbr>（ブラウザが幅で選ぶ）/ head=見出しは携帯だけ読点で改行 / sent=本文はPCだけ文ごとに改行
 const brk = s => esc(s).replace(/([、。？！・／｜])/g, '$1<wbr>');
 const head = s => esc(s).replace(/、/g, '、<br class="br-sp">').replace(/。/g, '。<br class="br-sp">');
-const sent = s => esc(s).replace(/。/g, '。<br class="br-pc"><wbr>');
+// 括弧内の。では改行しない（sozoku-jikka税特例の注記が括弧途中で割れるドリフト防止・2026-12-26）
+const sent = s => { let depth = 0, out = ''; for (const ch of esc(s)) { if (ch === '（' || ch === '(') depth++; if (ch === '）' || ch === ')') depth = Math.max(0, depth - 1); out += ch; if (ch === '。' && depth === 0) out += '<br class="br-pc"><wbr>'; } return out; };
 const LINE = 'https://lin.ee/lTGIkc2', MAIL = 'mailto:hello@agentyell.jp';
 // hero小ラベルは日本語のみ（データ側の英語eyebrowを表示時に日本語化）
 const EYEBROW_JP = { 'Inherited House': '相続した実家', 'Vacant House': '空き家', 'Hard To Sell': '売れない家',
@@ -40,6 +41,20 @@ function page(d) {
 <meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="https://agentyell.jp/lp-ad/${d.slug}/">
 <title>${esc(d.title)}｜合同会社エージェントエール</title>
+<meta name="description" content="${esc(d.sub)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentyell.jp/lp-ad/${d.slug}/">
+<meta property="og:title" content="${esc(d.title)}｜合同会社エージェントエール">
+<meta property="og:description" content="${esc(d.sub)}">
+<meta property="og:image" content="https://agentyell.jp/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="AGEnt-YeLL エージェントエール">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(d.title)}｜合同会社エージェントエール">
+<meta name="twitter:description" content="${esc(d.sub)}">
+<meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
 <link rel="icon" href="/favicon.ico?v=20261212">
 <link rel="preload" as="style" href="/assets/fonts/fonts.css?v=20261226" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="/assets/fonts/fonts.css?v=20261226" rel="stylesheet"></noscript>
@@ -174,6 +189,8 @@ details p{padding:0 2px 24px;color:#33323a}
 .final-tel a{color:#fff;font-weight:700;white-space:nowrap}
 .final-tel span{display:block;font-size:13.5px;opacity:.82;margin-top:2px}
 footer{font-size:14px;color:var(--mut);text-align:center;padding:30px 20px 48px;line-height:2}
+.final-tel a,footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+@media(max-width:380px){.trust{grid-template-columns:96px minmax(0,1fr);gap:12px}.trust .who .nb{white-space:normal}}
 footer .brand{color:var(--ink);font-size:17px}
 /* ---------- sticky bar ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(251,247,240,.88);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
@@ -193,7 +210,7 @@ footer .brand{color:var(--ink);font-size:17px}
   .hero-badge{font-size:13.5px;padding:6px 10px;letter-spacing:.04em}
   .brand{font-size:16px}
 }${front?`/* trust-front (integrated) */.fronttrust{background:#fff;border-bottom:1px solid var(--line)}.fronttrust-in{max-width:720px;margin:0 auto;padding:26px 22px;display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}.fronttrust img{width:84px;height:84px;object-fit:cover;object-position:center 18%;border-radius:50%}.fronttrust .who2{font-size:14px;color:var(--mut);line-height:1.7}.fronttrust .who2 b{color:var(--ink);font-size:17px}.fronttrust .perm{font-family:'Noto Serif JP',serif;font-size:clamp(19px,5vw,23px);line-height:1.65;color:var(--ink);margin-top:4px}.front-perms{max-width:720px;margin:0 auto;padding:0 22px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.front-perms p{background:#FBEAF1;padding:14px 12px;font-size:14px;font-weight:700;line-height:1.65;text-align:center;color:var(--ink)}.sendex{background:#FBF7F0;border:1px solid var(--line);padding:16px 18px;margin-top:18px;font-size:15px;line-height:1.8}.sendex b{display:block;color:var(--ink)}.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.flow3 p{border-top:3px solid var(--pink);padding-top:10px;font-size:14px;line-height:1.65}.flow3 b{display:block;color:var(--ink)}@media(max-width:430px){.fronttrust-in{grid-template-columns:68px 1fr;padding:22px 20px;gap:14px}.fronttrust img{width:68px;height:68px}.front-perms{grid-template-columns:1fr;padding:0 20px 20px}.front-perms p{text-align:left}.flow3{grid-template-columns:1fr}}`:''}
-</style><link rel="stylesheet" href="/assets/site-polish.css?v=20261226h">
+</style><link rel="stylesheet" href="/assets/site-polish.css?v=20261226i">
 </head><body>
 <header class="hero">
   <img class="hero-bg" src="/assets/img/akiya-old-wooden-house-1080.webp" alt="" width="1080" height="1620" fetchpriority="high">

@@ -292,7 +292,7 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
     '<link rel="stylesheet" href="/assets/cms.css?v=20261226i">',
     `<link rel="stylesheet" href="/assets/lp.css?v=20261226h">`,
     v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261226g">' : '',
-    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226h">',
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226i">',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}"${srcsetAttr(heroM[1], true).replace(' srcset=', ' imagesrcset=').replace(' sizes=', ' imagesizes=')} fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
@@ -1549,7 +1549,7 @@ function pageIntl(lang, L, main) {
     '<link rel="stylesheet" href="/assets/lp-intl.css?v=20261226b">',
     // site-polish は日本語LPの page() にだけ入っていて pageIntl に無く、英語版は手当て・
     // zh/koは未適用・再生成で英語版も消える状態だった（2026-12-26原因特定）。3言語共通で入れる
-    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226h">',
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226i">',
     jld(crumbLd([['AGEnt-YeLL', '/'], [L.crumb, p]])),
   ].filter(Boolean).join('\n');
   const langNav = [['en', 'English'], ['zh', '简体中文'], ['ko', '한국어']]
