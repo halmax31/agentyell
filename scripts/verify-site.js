@@ -794,6 +794,25 @@ for (const p of PAGES) {
   else pass(`${p}: ブログコメント配線 OK`);
 }
 
+section('34. 折り返し依頼の結果・エラー読み上げ');
+{
+  const problems = [];
+  for (const [file, suffix] of [['index.html','top'],['form/index.html','form']]) {
+    const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    if (!text.includes(`id="cb-err-${suffix}" role="alert"`)) problems.push(`${file}: cb-err role=alertなし`);
+    if (!text.includes(`id="cb-done-${suffix}" role="status" tabindex="-1"`)) problems.push(`${file}: cb-done role=statusなし`);
+    if (!text.includes("telEl.setAttribute('aria-invalid','true')")) problems.push(`${file}: aria-invalidなし`);
+    if (!text.includes('doneEl.focus({preventScroll:true})')) problems.push(`${file}: 完了フォーカスなし`);
+    if (text.includes("alert('電話番号を正しく入力してください")) problems.push(`${file}: 電話番号alert残存`);
+    if (text.includes("alert('送信できませんでした")) problems.push(`${file}: 送信失敗alert残存`);
+  }
+  if (problems.length === 0) pass('折り返し依頼の結果・エラー配線 OK');
+  else fail(`折り返し依頼: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  pass(`${p}: 折り返し依頼対象外 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

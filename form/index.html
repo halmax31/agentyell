@@ -1426,7 +1426,8 @@ function sendViaLine(){
       <span style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" id="cb-website-form" tabindex="-1" autocomplete="off"></label></span>
       <button type="submit">折り返しを依頼する</button>
     </form>
-    <p class="cb-done" id="cb-done-form" hidden>✓ 受け付けました。担当の瀧幸治から、営業時間（10:00〜19:00／日曜・祝日定休）内に、翌営業日を目安に折り返しご連絡します。</p>
+    <p class="cb-err" id="cb-err-form" role="alert" tabindex="-1" hidden style="background:#fdecea;border:1px solid #f5c6c0;color:#8a1f11;border-radius:8px;padding:13px;font-size:14.5px;font-weight:700;margin-top:10px"></p>
+    <p class="cb-done" id="cb-done-form" role="status" tabindex="-1" hidden>✓ 受け付けました。担当の瀧幸治から、営業時間（10:00〜19:00／日曜・祝日定休）内に、翌営業日を目安に折り返しご連絡します。</p>
     <p class="cb-note">折り返しは営業時間（10:00〜19:00／日曜・祝日除く）にお電話します。<br>※業者さまからの営業・勧誘は、ヘッダーの営業用番号へお願いします。査定フォームからの営業連絡には対応いたしかねます。</p>
   </div>
 </section>
@@ -1441,7 +1442,9 @@ function sendViaLine(){
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var tel=(document.getElementById('cb-tel-form').value||'').replace(/[^0-9]/g,'');
-    if(tel.length<10||tel.length>11){alert('電話番号を正しく入力してください。');return;}
+    var telEl=document.getElementById('cb-tel-form'),errEl=document.getElementById('cb-err-form');
+    if(tel.length<10||tel.length>11){errEl.textContent='電話番号を正しく入力してください。';errEl.hidden=false;telEl.setAttribute('aria-invalid','true');telEl.setAttribute('aria-describedby','cb-err-form');telEl.focus();return;}
+    errEl.hidden=true;telEl.removeAttribute('aria-invalid');telEl.removeAttribute('aria-describedby');
     var btn=form.querySelector('button');
     btn.disabled=true;btn.textContent='送信中...';
     fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -1449,13 +1452,13 @@ function sendViaLine(){
         website:(document.getElementById('cb-website-form')||{}).value||'',elapsed:Date.now()-loaded})})
     .then(function(){
       form.style.display='none';
-      document.getElementById('cb-done-form').hidden=false;
+      var doneEl=document.getElementById('cb-done-form');doneEl.hidden=false;doneEl.focus({preventScroll:true});
       if(typeof window.clarity==='function')window.clarity('event','callback-form');
       if(typeof gtag==='function')gtag('event','callback_submit',{page:location.pathname});
       if(typeof fbq==='function')fbq('track','Lead',{content_name:'callback',content_category:location.pathname});
     })
     .catch(function(){
-      alert('送信できませんでした。お手数ですが、お電話（072-702-8043）でご連絡ください。');
+      errEl.textContent='送信できませんでした。お手数ですが、お電話（072-702-8043）でご連絡ください。';errEl.hidden=false;errEl.focus({preventScroll:true});
       btn.disabled=false;btn.textContent='折り返しを依頼する';
     });
   });
