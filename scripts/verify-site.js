@@ -724,6 +724,23 @@ for (const p of PAGES) {
   else pass(`${p}: geo-area/lp版数 OK`);
 }
 
+section('30. 査定入口タブの配線');
+{
+  const ssw = fs.readFileSync(path.join(ROOT, 'assets/satei-switch.js'), 'utf8');
+  const problems = [];
+  if (!ssw.includes("panels[j].setAttribute('role', 'tabpanel')")) problems.push('tabpanelなし');
+  if (!ssw.includes("t.setAttribute('aria-controls', panels[j].id)")) problems.push('aria-controlsなし');
+  if (!ssw.includes("e.key === 'ArrowRight'")) problems.push('矢印キーなし');
+  if (!ssw.includes("t.setAttribute('tabindex', j === i ? '0' : '-1')")) problems.push('roving tabindexなし');
+  if (problems.length === 0) pass('査定入口タブの配線 OK');
+  else fail(`査定入口タブ: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('satei-switch.js?v=20261213a')) fail(`${p}: satei-switch旧版数のまま`);
+  else pass(`${p}: satei-switch版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

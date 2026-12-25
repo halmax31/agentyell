@@ -298,7 +298,7 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
   ].filter(Boolean).join('\n');
   return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')
     // 同意バナー圧縮（2026-12-26）反映のため consent.js の版を上げる（文言・同意ロジック不変、担当O）
-    .replace('/assets/consent.js?v=20261217', '/assets/consent.js?v=20261226a')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n<a class="skip-link" href="#main">本文へスキップ</a>\n${v2 ? '' : LP_HEAD + '\n'}<main class="lp" id="main" tabindex="-1">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${v2 ? '<script src="/assets/satei-switch.js?v=20261213a" defer></script>\n' : ''}<script src="/assets/lp.js?v=20261226a" defer></script>\n</body>\n</html>\n`;
+    .replace('/assets/consent.js?v=20261217', '/assets/consent.js?v=20261226a')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n<a class="skip-link" href="#main">本文へスキップ</a>\n${v2 ? '' : LP_HEAD + '\n'}<main class="lp" id="main" tabindex="-1">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${v2 ? '<script src="/assets/satei-switch.js?v=20261226a" defer></script>\n' : ''}<script src="/assets/lp.js?v=20261226a" defer></script>\n</body>\n</html>\n`;
 }
 
 // ---------- CTA ----------
