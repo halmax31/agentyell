@@ -1019,3 +1019,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 作るたび診断：①ちゃちさ○通常表示は不変 ②数字・図表○既存維持、写真・動画の色は保持 ③感覚読み○ハイコントラストでもCTA・選択状態・フォーカス位置が分かる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文不触（版数行のみ）。
 - 本番実測：push直後時点で未反映（site-polish.css版数k・forced-colors 0件、トップ200・Last-Modified 2026-12-25 23:15 UTC）。
 - 残り：第45〜54弾の本番反映再確認（track.js版数q／site-polish.css版数l・forced-colors）。従来の判断要は不変：実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+## 夜通し第55弾：フォームのメール受取トグル・必須・充実度メーターのaria配線
+- 本番反映再確認（第45〜54弾）：第45〜53弾は反映済みを実測（track.js版数20261226q・ae-newtab-noteあり、トップ200・Last-Modified 2026-12-25 23:28 UTC）。第54弾（site-polish.css版数l・forced-colors）のみ未反映でデプロイ遅れ継続。
+- 診断：査定フォームの「査定結果をメールで受け取る」トグルがdiv onclickのみで、role・tabindex・キーボード操作・aria-checkedが無く、キーボード・読み上げ利用者はメール受取を外せず必須メール欄に縛られていた（追跡HTMLでdiv/span onclickはこの1件のみ）。必須3欄（物件種別・郵便番号・メール）も見た目の「必須」だけでaria-required無し。入力の充実度メーターも視覚バーのみでprogressbar無し。
+- 実行：トグルにrole=checkbox・tabindex=0・aria-checked・aria-controls・aria-label、Space/Enterで切替、チェック絵柄はaria-hidden。toggleEmail()でaria-checkedとメール欄aria-requiredを同期。物件種別・郵便番号・メールにaria-required=true。充実度メーターにrole=progressbar（aria-valuemin/max/now、updatePrecで更新）。テスト用コピーで最小DOMテスト（ON/OFF同期・キーボード配線・inline script構文）合格後に本番ファイルへ適用。
+- 検証：verify-site第43節追加（フォーム配線＋全ページのキーボード不可div/span onclick検出）で **2482/2482パス**。commit `6aaee628` push済み（form＋verifyの2ファイル、他作業research除外）。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持、充実度%が読み上げでも分かる ③感覚読み○トグルの状態・必須欄が読み上げとキーボードで分かる ④CTA○導線・計測・送信内容・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 残り：第54・55弾の本番反映再確認（site-polish.css版数l・forced-colors／form role=checkbox）。従来の判断要は不変：実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。

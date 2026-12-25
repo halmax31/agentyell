@@ -137,3 +137,4 @@
 - 第52弾：ブログ・物件カード「続きを読む」81件＋「詳細を見る」1件に記事名・物件名入りaria-label、重複する画像リンク82件をaria-hidden＋tabindex=-1で読み上げ・Tabから整理（生成器build-cms同期）。commit 0ed533cb、verify 2308/2308、本番反映待ち（第45〜51弾も未反映でデプロイ遅れ継続、トップ200維持）。
 - 第53弾：エールくん画像279件のalt重複を整理（リンク・ボタンの唯一の内容でないものだけ装飾扱い、track.js配線・後生成追随）。版数q、commit 8dc10672、verify 2366/2366、本番反映待ち（第45〜52弾も未反映でデプロイ遅れ継続、トップ200維持）。
 - 第54弾：forced-colors（Windowsハイコントラスト）対応を共通CSSに追加（フォーカスHighlight・リンクLinkText・操作要素ButtonText輪郭・選択状態の輪郭・写真動画の色保持）。版数l、commit 226d79cc、verify 2424/2424、本番反映待ち（第45〜53弾も未反映でデプロイ遅れ継続、トップ200維持）。
+- 第55弾：査定フォームのメール受取トグル（div onclickのみでキーボード・読み上げ不可）をrole=checkbox化（Space/Enter・aria-checked同期）、必須3欄にaria-required、充実度メーターにprogressbar配線。commit 6aaee628、verify 2482/2482、本番反映待ち（第45〜53弾は反映済み実測、第54弾forced-colorsも未反映でデプロイ遅れ、トップ200維持）。
