@@ -1,7 +1,46 @@
 # 夜通し作業レポート 2026-12-26朝
 
+## 朝報告サマリー（担当Z最終集約・2026-12-26 02:00 JST時点）
 開始: 2026-12-26 01:06 JST（ハルマ「明日の朝までトークン使い続けてやってみて」）
-制約: 支払い・課金・広告開始・父名義手続きなし / 法務文言不変 / /akiya/ title・meta不触（判定窓）/ 本番変更はテスト検証・モバイル360-430px前後比較・verify通過後のみ
+制約遵守: 支払い・課金・広告開始・父名義手続きなし / 法務文言不変 / /akiya/ title・meta不触（判定窓）/ 各変更は公開前診断＋verify322/322＋360/390/430px横はみ出し0確認後
+結論: 対象22URL全て本番200・CSS版数20261226f統一・assets旧色は意図的セレクタ1件のみ。残りは下記「残り・要確認」のみ。
+
+### 変更一覧（commit、00:54〜02:00の39件から主要分）
+- 導線・計測: 体験査定ファネルイベント103d58af / ヒーロー直下2択昇格8353d46f / 悩み2本公開b07590ba
+- 格上げ第1弾: 悩み4本9ecca4be / トップ・akiya P0 db22e04a / LP index化5本32f2d1a9 / partners7cf66497
+- 担当A〜D: LP FV不可視・横はみ出し解消d01a465d / 地区図解a53c0452 / results図表化+FAQ絞り込みba5c5c86 / AA色・focus-visible ca72fbb8 / taiken格上げea4448ac
+- 担当G〜N: buy-japan3言語+同意バナー圧縮7b8e6228 / akiya文字の壁68cecf1e / 悩み4本30秒動画3e191ab3 / urenai横棒+診断連動b0abaa9c+895c48b8 / LP4本再ビルド86cecf20 / 地区表カード化ecf15cf8 / LPヒーロー24svh+CTA前倒し676f3666 / site-polish誤爆修正464bc256 / partners図表化00f80c18
+- 第2波P〜T: SEO技術25394c54 / 性能（diag遅延・フォント-266KB・動画5.7→1.3MB）806b1a28 / results条件図解8561672b / 版数統一+法務注記色修正f7bb1cc3
+- 第3波U2〜X: トップ初期表示リンク77→57 4e0c7399 / akiya本文図解化+CTA初出820→466px f7e1a4c3 / LP10本に15秒動画cc7dd2cd / 旧色126件→AA色・版数f統一4891a3f0
+- 第4波Y: diag FAB吹き出し被り解消（初期非表示→スクロールで一度だけ表示）＋area旧色136件AA化・diag版数g統一53259ffd
+- 素材: 圧縮動画・悩み別30秒・条件図解22763401。各担当の診断・実測詳細は本文各節。
+
+### 最終本番実測（担当Z、02:00 JST）
+| 対象 | HTTP | 版数 | 旧色inline |
+|---|---|---|---|
+| トップ / akiya | 200 / 200 | site-polish・impact f、consent/fonts 20261226 | 4 / 2 |
+| 悩み4本（共有名義・再建築不可・相続登記・残置物） | 全200 | site-polish・worry f | 0 |
+| LP9本（urenai/norikae/kaitori/zeikin/baikyaku-zeikin/sozoku/satei/kawanishi/buy-japan） | 全200 | site-polish・lp・cms・impact f（buy-japanはlp-intl b） | 各3 |
+| results / partners / taiken | 全200 | f（taikenはsite-polish未読込・consent 20261226） | 3 / 1 / 0 |
+| data / data川西 / 地区・清和台西 / area川西 | 全200 | f（areaはsite-polish未読込、diag g） | 6 / 6 / 6 / 0（担当Y反映後02:03再実測） |
+- assets CSS11本（site-polish/lp/lp-intl/cms/impact/worry/diag/geo-area/megamenu/revamp/satei-switch）全200、旧色#E84080/#06C755/#00B900はsite-polishのbtn-gw属性セレクタ1件のみ（意図的維持）。
+- 横はみ出し代表: トップ/akiya/共有名義/norikae/buy-japan/urenai/results/partners/taiken/data川西/清和台西/area川西の12ページ×360/390/430px＝36通り全てscrollWidth=innerWidth（Chrome→本番接続遮断のため、版数一致を確認した同一コミットのローカル描画で実測）。
+- 担当Y反映を02:03再実測: トップ/akiya/area川西/area一覧ともdiag.css/js v20261226g、area旧色inline 0件。
+- verify-site.js 322/322パス（担当Z再実行）。
+
+### スクショ
+research/screenshots-2026-12-26/ 全74枚（390px中心）。本集約commitで未commit33枚を新規追加＋2枚更新（data-kawanishi-390 / district-seiwadai-nishi-390。y-*4枚は担当Y commit 53259ffdに収録済み）。代表: top.png / akiya.png / partners.png / taiken.png / lp-{urenai,norikae,kaitori,zeikin,buy-japan}.png / x-before・x-after-*.png / y-before・y-after-*.png。
+
+### 残り・要確認
+1. 要確認（ハルマ判断）: 実機での見た目最終確認（ちゃちさ）/ results価格ヒストグラム可否（景表法論点は本文担当C節）/ フォント残り約1.17MBの削減（900→700・Serif削減は見た目変更を伴う）。
+2. inline旧色の物理除去（areaは担当Yで0件化。残りはトップ4/akiya2/LP各3/results3/partners1/data各6で、表示は--pink再定義＋site-polish上書きでAA化済み。生成器・テンプレ側の次回作業）。
+3. diag FAB吹き出しの被りは担当Yで解消。FAB円本体（62px）の初期表示でのリード文左端への重なりは導線維持とのトレードオフで残置（要確認）。
+4. results事例写真ゼロのまま（実写必須・生成代替不可。条件図解で代替済み、写真入手が前提）。
+5. og:image寸法/locale未設定、LD住所表記ゆれ（GBP表記確認後に統一）。
+6. リポジトリ個別ファイルの版数同期一部（kaitori/norikae/zeikin/buy-japanのcms版数、data202件のcms版数は次回再ビルド/bake時。本番ビルド生成分は反映済み）。
+7. 他担当の無関係な未commit変更13ファイル（HANDOFF.md・research各資料・results/index.html等）は本commitに含めていない。
+
+---
 
 ## 既に完了（開始時点で本番反映済み・実測待ち含む）
 - 悩みページ4本デザイン格上げ commit 9ecca4b（hero写真+エールくん吹き出し/数字カード/状況チェックタップ化/手順・表の図表化/60秒動画）
@@ -390,6 +429,10 @@ consent/lp.css/cms.css版数統一、トップ動画5.7MB→1.3MB、法務注記
 - 公開完了（担当X）: commit 4891a3f0 push済み。本番実測: トップ/LP urenai/area川西とも変更CSS版数20261226f反映、本番assets 10 CSSの旧色はsite-polishのbtn-gw属性セレクタ1件のみ（他9ファイル0件）。
 ## 担当X完了 4891a3f0 旧色二重管理解消
 assets旧色126件→AA色、--pink再定義、site-polish上書きはinline分のみ、版数20261226f統一、computed前後同一（装飾・area改善除く）、verify322/322、本番確認。残存旧色1件（意図的セレクタ）。
+
+## 担当X完了 4891a3f0 旧色解消
+assets CSS旧色126件→AA色、版数f統一271ファイル、verify322/322、本番確認。残りinline旧色・area polish未読込。
+## 第4波開始（01:56）
 
 ## 公開前診断 2026-12-26 担当Y diag FAB吹き出し被り＋area旧色AA化
 - 変更①（全ページ共通・assets/diag.css/diag.js）: FAB吹き出し「困ったら押してね」は初期表示でヒーローリード文に被っていた（390px実測: akiyaリードy666〜819に対し吹き出しx82・y696・幅126pxが2〜3行目を覆う）。吹き出しを初期非表示（opacity0/visibility:hidden）にし、ヒーローを過ぎるスクロール（max(560px, 画面高の75%)）で一度だけ表示→7秒で自動消去、最上部へ戻れば即消去に変更。吹き出し自体も12.5→12px・余白詰めで小型化。FAB本体（エールくん＋「相談する」）は常時表示で診断導線・data-track=diag-openは不変（クリックでシートが開くことを実測）。prefers-reduced-motion時は遷移なし。
