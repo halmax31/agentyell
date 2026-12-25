@@ -1063,3 +1063,12 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証: テスト空間で最小DOMテスト（通常文の3件リンク化・FAX除外・既存リンク/ボタン内スキップ・+81変換）合格後に適用。verify-site第47節追加で **2714/2714パス**。commit `3f83516c`（270ファイル、他作業research除外）push済み。
 - 本番実測: push後時点で未反映（track.js版数q・ae-contact-link 0件、トップ200維持）。第54〜59弾まとめてデプロイ遅れ。
 - 作るたび診断: ①ちゃちさ○（下線のみ、色は継承）②数字・図表○（既存維持、番号表記不変）③感覚読み○（見えている番号をそのままタップで発信できる）④CTA○（電話・メール導線が実際に機能し、計測にも乗る）。法務文言/title/meta不変、/akiya/本文は版数行のみ。
+
+## 夜通し第60弾：資産版数の不統一是正（geo-area.css／mobile.css）
+- 本番反映再確認（第54〜59弾）: 未反映のまま。トップ・form・voice・lp-ad・blog/kaitori-chukai-1とも200、site-polish.css版数`20261226k`・forced-colors 0件、form `role="checkbox"` 0件、voice radiogroup 0件、lp-ad check-title 0件、字幕VTT 404、前編に「売却実績12件」残存、track.js版数q・ae-contact-link 0件。デプロイ遅れ継続。
+- 診断: 追跡HTML282件の資産版数（/assets/*.js|css?v=）を全数走査し、不統一2件を発見。①geo-area.cssはarea/indexが`20261226g`、トップindexだけ`20261226f`＝第5弾のgeo-area修正がトップにキャッシュで届かない状態。②mobile.cssは248件が`20261212d`、blog系19件だけ`20261215a`（実体は12/11以降不変、生成器build-cmsのテンプレ元sell/index.htmlは12dのため再生成でも12dに戻る残存）。第59弾でresultsだけtrack.js旧版数が取り残されていた同型事故で、版数波及の漏れを機械検出する仕組みが無かったのが根本原因。その他観点（lang/h1/canonical/description/og:image/zoom禁止/noopener/iframe title/電話・メールinput type/title・description重複/滝誤字/http内部リンク/こちらリンク/img寸法）は内部ページ・ハニーポット・researchプレビュー以外問題なしを確認。
+- 実行: トップのgeo-area.css版数f→g、blog系19件のmobile.css版数15a→12d（生成器テンプレと一致、影響最小側に統一）。verify-site第48節を新設し、追跡HTML全体で同一資産の版数が1種類であることを機械確認（git ls-files走査、PAGES毎に少数派版数も検出）。テスト空間（git worktree）で節追加→不統一3件の失敗検出→版数修正→全パス、HTML差分は版数行のみを機械確認してから本番ツリーへ適用。
+- 検証: verify-site第48節追加で **2772/2772パス**。commit `8b85c1f3`（21ファイル、他作業research除外）push済み。
+- 本番実測: push直後時点で未反映（トップ geo-area.css版数f・site-polish.css版数k・track.js版数q、トップ200維持）。第54〜60弾まとめてデプロイ遅れ。
+- 作るたび診断: ①ちゃちさ○見た目不変（版数行のみ）②数字・図表○既存維持 ③感覚読み○表示・操作不変、トップに最新CSSが届く ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 残り: 第54〜60弾の本番反映再確認（site-polish.css版数l・forced-colors／form `role="checkbox"`／字幕VTT／voice radiogroup・lp-ad check-title／kaitori相互リンク／track.js版数r・ae-contact-link／geo-area.css版数g・mobile.css版数統一）。従来の判断要は不変: 実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
