@@ -1027,3 +1027,12 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：verify-site第43節追加（フォーム配線＋全ページのキーボード不可div/span onclick検出）で **2482/2482パス**。commit `6aaee628` push済み（form＋verifyの2ファイル、他作業research除外）。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持、充実度%が読み上げでも分かる ③感覚読み○トグルの状態・必須欄が読み上げとキーボードで分かる ④CTA○導線・計測・送信内容・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 残り：第54・55弾の本番反映再確認（site-polish.css版数l・forced-colors／form role=checkbox）。従来の判断要は不変：実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+## 夜通し第56弾：紹介動画60秒・90秒の日本語字幕
+- 本番反映再確認（第54・55弾）：未反映のまま。トップ・formとも200、site-polish.css版数20261226k、forced-colors 0件、form role=checkbox 0件。デプロイ遅れ継続。
+- 診断：音声付き紹介動画（60秒・90秒）に字幕trackが無く、音を出せない場面・聞き取りにくい利用者はナレーション内容を追えなかった。悩み30秒動画4本は音声トラックなし、15秒動画は短縮台詞（a1s/a9s）が台本未記録のため逐語字幕を作らず残件とした。
+- 実行：台本（video/script-top60.md・script-about90.md）と父セリフ実文、実音声尺・atempoからタイミングを算出し、WebVTT字幕を新設（60秒22キュー／90秒33キュー、話者名付き、最大29字）。トップ・/akiya/・lp-ad6本・/about/の計9ページへtrack kind=captions（srclang=ja・label=日本語字幕）を追加し、生成器build-ad-lp.jsも同期。テスト空間でVTT形式・キュー順序・重なりなしを検証後に適用。
+- 検証：verify-site第44節追加で **2540/2540パス**。commit `1090f7ca` push済み（13ファイル、他作業research除外）。
+- 作るたび診断：①ちゃちさ○見た目不変（字幕は再生コントロールから選択） ②数字・図表○既存維持、動画の内容が文字でも追える ③感覚読み○無音でも60・90秒動画の筋が分かる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文は字幕track追加のみ。
+- 本番実測：push直後時点で未反映（字幕VTT 2件とも404、トップ/aboutのtrack 0件、200維持）。第54〜56弾まとめて反映再確認待ち。
+- 残り：第54〜56弾の本番反映再確認（site-polish.css版数l・forced-colors／form role=checkbox／about-top60-ja.vtt・about-full90-ja.vtt）。15秒動画の字幕はa1s/a9s逐語確認後に追加。従来の判断要は不変：実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
