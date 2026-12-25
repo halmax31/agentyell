@@ -575,6 +575,12 @@ function fixBodyHtml(html, fallbackTitle, resultCount) {
     ['神崎郡市 川町', '神崎郡市川町'],
   ];
   for (const [a, b] of CLAIM_FIX) out = out.split(a).join(b);
+  // kaitori-chukai-1/-2当社買取誤認防止(2026-12-26法務第3便): シート本文に無い間は補う(シート側も要修正)。二重挿入しない。
+  const KAITORI_NOTE = '※この記事の「買取」は、買取業者に売る場合の話です。当社は買取業者ではなく、仲介として、買取業者の提示額と仲介で売った場合の手残りを並べてご説明します。';
+  if (!out.includes(KAITORI_NOTE)) {
+    out = out.replace('という疑問です。</p>', 'という疑問です。</p>\n<p>' + KAITORI_NOTE + '</p>');
+    out = out.replace('ご納得いただける最善策を一緒に選びます。</li>', 'ご納得いただける最善策を一緒に選びます。</li>\n<li>' + KAITORI_NOTE + '</li>');
+  }
   out = out.replace(/>(\s*)##\s+/g, '>$1');
   // 税制改正大綱(2026-12-20法務チェック条件付き可): シート本文が旧文言の間は置換する(シート側も要修正)。
   const TAX_OUTLINE_FIX = [
