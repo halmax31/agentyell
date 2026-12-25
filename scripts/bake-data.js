@@ -286,6 +286,12 @@ const PAGE_CSS = `<style>
 .data-ref{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid #E84080;color:#E84080;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
 .data-city-lead{font-size:15px;line-height:1.9;color:#333;margin:4px 0 4px}
 .data-note{font-size:13.5px;color:#5a5a6a;line-height:1.8;margin:8px 0 24px}
+/* 2026-12-26 性能P2: 生成器の繰り返しインラインstyleを集約（宣言は従来と同一・見た目不変） */
+.data-h1{font-size:27px;line-height:1.5;margin:8px 0 12px}
+.data-lead{font-size:15.5px;line-height:1.95;max-width:760px}
+.data-body{font-size:15px;line-height:1.95;max-width:760px}
+.data-cta-t{font-weight:700;font-size:17px;margin:0 0 6px}
+.data-cta-p{font-size:14.5px;line-height:1.8;margin:0 0 8px}
 .data-sec{margin:0 0 8px}
 .data-sold{display:inline-block;margin-left:6px;padding:1px 7px;background:#1C3B8C;color:#fff;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
 .cms-faq details+details{border-top:1px solid #E0DDD5}
@@ -378,7 +384,7 @@ function frame(tpl, o) {
     `<meta name="twitter:title" content="${esc(o.title)}">`,
     `<meta name="twitter:description" content="${esc(o.desc)}">`,
     `<meta name="twitter:image" content="${SITE}/assets/og.png">`,
-    '<link rel="stylesheet" href="/assets/cms.css?v=20261215b">',
+    '<link rel="stylesheet" href="/assets/cms.css?v=20261226c">',
     // site-polish（2026-12-26 担当K）: AA色・focus-visible・小文字下限を地区/dataへ波及。版数は他ページ最新に合わせる
     '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226d">',
     PAGE_CSS,
@@ -452,8 +458,8 @@ function buildMain(data, results) {
   const out = [];
   out.push('<div class="cms-wrap">');
   out.push('<p class="cms-crumb"><a href="/">トップ</a> ＞ 地区別 坪単価・相場データ</p>');
-  out.push('<h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">地区別 坪単価・相場データ（関西2府4県・全' + fmt(totalDistricts) + '地区）</h1>');
-  out.push('<p style="font-size:15.5px;line-height:1.95;max-width:760px">兵庫・大阪・京都・奈良・滋賀・和歌山の' + rows.length + '市区町村、全' + fmt(totalDistricts) + '地区の不動産取引相場をまとめた公開データです。' +
+  out.push('<h1 class="data-h1">地区別 坪単価・相場データ（関西2府4県・全' + fmt(totalDistricts) + '地区）</h1>');
+  out.push('<p class="data-lead">兵庫・大阪・京都・奈良・滋賀・和歌山の' + rows.length + '市区町村、全' + fmt(totalDistricts) + '地区の不動産取引相場をまとめた公開データです。' +
     esc(data.source || '') + 'をもとに当社が集計し、地区ごとに取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジをまとめました（集計時点：' + esc(updatedJ) + '）。売却や購入の検討、相場調べの参考資料としてご利用ください。</p>');
   out.push('<p class="data-note">掲載は、取引事例が3件以上ある地区を持つ市区町村分です（政令指定都市は市単位でまとめ、地区名に区名を付けています）。データのある全ての自治体を網羅するものではありません。当社の拠点は兵庫県川西市で、売却相談の対応は兵庫・大阪・京都を中心に行っています。地区の取引価格のデータを公開するメインエリアは11市・町です。</p>');
 
@@ -481,12 +487,12 @@ function buildMain(data, results) {
   out.push('<p class="data-note">「地区中央値の範囲」は、その市区町村の各地区の中央値（㎡単価）のうち最小のものから最大のものまでの幅で、下の帯はその位置を示しています（目盛りは府県ごとに合わせています）。各地区の詳しい数字は市区町村ページの地区別表をご覧ください。</p>');
 
   out.push(methodHtml(data, updatedJ));
-  out.push('<p style="font-size:15px;line-height:1.95;max-width:760px">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="/form/">無料AI査定</a>や現地確認のうえでご案内しています。</p>');
+  out.push('<p class="data-body">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="/form/">無料AI査定</a>や現地確認のうえでご案内しています。</p>');
   out.push('<div class="cms-callout box"><p class="cms-callout-title">このデータの引用について</p>' +
     '<p>本ページのデータは、出典として「AGEnt-YeLL 地区別 取引価格のデータ」と明記のうえ、ご自由に引用いただけます。引用の際は、このページ（https://agentyell.jp/data/）へのリンクをお願いします。数字を加工・集計し直した場合も、出典は元の公表データ（国土交通省「不動産情報ライブラリ」不動産取引価格情報）と本ページを併記してください。</p></div>');
   out.push(AREA_NOTE);
-  out.push('<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">自分の家の価格を知りたい方へ</p>' +
-    '<p style="font-size:14.5px;line-height:1.8;margin:0 0 8px">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。対応は兵庫・大阪・京都を中心に行っており、奈良・滋賀・和歌山など関西の他地域の物件は、所在地と状況を伺ったうえで対応できるかどうかをご案内します。</p>' +
+  out.push('<div class="cms-cta"><p class="data-cta-t">自分の家の価格を知りたい方へ</p>' +
+    '<p class="data-cta-p">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。対応は兵庫・大阪・京都を中心に行っており、奈良・滋賀・和歌山など関西の他地域の物件は、所在地と状況を伺ったうえで対応できるかどうかをご案内します。</p>' +
     '<a href="/form/">無料AI査定をする</a><a href="/area/" class="alt">エリアページを見る</a></div>');
   out.push(worryGuideHtml('index'));
   out.push('</div>');
@@ -611,7 +617,7 @@ const lpRate = (r) => r == null ? '—' : (r > 0 ? '+' : '') + r.toFixed(1) + '%
 function landPriceHtml(def) {
   if (!def.landPrice) {
     return def.landPriceLink
-      ? '<p style="font-size:15px;line-height:1.95;max-width:760px">清和台の公示地価・基準地価（地点・用途別）と直近5年の推移は、<a href="' + def.landPriceLink + '">清和台の坪単価ページ</a>にまとめています。</p>'
+      ? '<p class="data-body">清和台の公示地価・基準地価（地点・用途別）と直近5年の推移は、<a href="' + def.landPriceLink + '">清和台の坪単価ページ</a>にまとめています。</p>'
       : '';
   }
   const lp = def.landPrice;
@@ -634,14 +640,14 @@ function landPriceHtml(def) {
     return esc(p.kind) + '（' + esc(p.code) + '・' + esc(p.use) + '）は' + a[0] + '年' + fmt(a[1]) + '円/㎡から' + b[0] + '年' + fmt(b[1]) + '円/㎡へ、' + (b[0] - a[0]) + '年間で約' + pct.toFixed(1) + '%の上昇でした（当社計算）';
   }).join('。');
   return '<h2 class="cms-h2" id="landprice">' + esc(lp.areaLabel) + 'の公示地価・基準地価と推移</h2>' +
-    '<p style="font-size:15px;line-height:1.95;max-width:760px">国や県が毎年調べる「公的な土地の価格」です。' + esc(lp.areaLabel) + 'には、公示地価と基準地価の地点が1つずつあります。用途の異なる2地点のため、数字をそのまま比べることはできません。</p>' +
+    '<p class="data-body">国や県が毎年調べる「公的な土地の価格」です。' + esc(lp.areaLabel) + 'には、公示地価と基準地価の地点が1つずつあります。用途の異なる2地点のため、数字をそのまま比べることはできません。</p>' +
     '<div style="display:flex;flex-wrap:wrap;gap:12px;max-width:760px;margin:16px 0">' + cards + '</div>' +
     '<div style="max-width:760px;margin:16px 0 8px"><table style="width:100%;border-collapse:collapse;font-size:15px"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(lp.areaLabel) + 'の公的地価の推移（円/㎡）</caption>' +
     '<thead><tr><th style="border:1px solid #E0DDD5;padding:7px 10px;background:#F8F5F0;text-align:left;white-space:nowrap">年</th>' +
     lp.points.map((p) => '<th style="border:1px solid #E0DDD5;padding:7px 10px;background:#F8F5F0;text-align:right">' + esc(p.kind) + '（' + esc(p.use) + '）<br><small>' + esc(p.dateShort) + '</small></th>').join('') +
     '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<p style="font-size:15px;line-height:1.95;max-width:760px">' + change + '。いずれも過去の公表値で、今後の価格を示すものではありません。</p>' +
-    '<p style="font-size:15px;line-height:1.95;max-width:760px"><strong>実取引との違い</strong>：上の「坪単価（中央値）」は実際に売買された土地の価格の集計です。公示地価は土地鑑定委員会、基準地価は都道府県知事が、不動産鑑定士の鑑定評価をもとに判定した、決まった1地点の価格です。売買価格そのものではなく、地点や用途が違うため、実取引の数字とずれることがあります。ご自宅の価格は、立地・接道・土地の形・建物の状態で変わります。</p>' +
+    '<p class="data-body">' + change + '。いずれも過去の公表値で、今後の価格を示すものではありません。</p>' +
+    '<p class="data-body"><strong>実取引との違い</strong>：上の「坪単価（中央値）」は実際に売買された土地の価格の集計です。公示地価は土地鑑定委員会、基準地価は都道府県知事が、不動産鑑定士の鑑定評価をもとに判定した、決まった1地点の価格です。売買価格そのものではなく、地点や用途が違うため、実取引の数字とずれることがあります。ご自宅の価格は、立地・接道・土地の形・建物の状態で変わります。</p>' +
     '<p class="data-note">出典：' + lp.points.map((p) => esc(p.source)).join('／') + '。推移は各年の同一地点の公表価格です。坪単価と上昇率は公表値をもとに当社が算出しました（1坪＝約3.306㎡で換算し、万円は小数第2位を四捨五入。坪表示は参考換算です）。' + esc(lp.checked) + '確認。</p>';
 }
 function districtFaqHtml(data, def, d, cityName, updatedJ) {
@@ -679,7 +685,7 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
   const out = [];
   out.push('<div class="cms-wrap">');
   out.push('<p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ <a href="/data/' + def.city + '/">' + esc(cityName) + '</a> ＞ ' + esc(def.name) + '</p>');
-  out.push('<h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">' + esc(def.h1 || (cityName + ' ' + def.name + 'の坪単価・土地相場')) + '</h1>');
+  out.push('<h1 class="data-h1">' + esc(def.h1 || (cityName + ' ' + def.name + 'の坪単価・土地相場')) + '</h1>');
   // AI引用用サマリ: 地区名・坪単価・根拠・件数・時点(と実績件数)を1〜2文で完結させ、
   // AI検索・AI回答がそのまま引用できる自己完結した段落にする。無い項目は書かない。
   let summary = esc(cityName) + esc(def.name) + 'の土地の坪単価（取引中央値）は' + manTsuboOf(d.tsubo) + '/坪（㎡単価の中央値 ' + fmt(d.median) + '円/㎡）です。' +
@@ -688,7 +694,7 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
   if (mine.length) summary += 'AGEnt-YeLLの成約実績は' + mine.length + '件あります。';
   if (def.pair) { const pair = districtByName(data, def, def.pair); summary += '価格レンジは' + fmt(d.q25) + '〜' + fmt(d.q75) + '円/㎡（真ん中50%）です。'; if (pair) summary += esc(def.pair) + 'は中央値' + manTsuboOf(pair.tsubo) + '/坪（取引' + pair.n + '件）です。'; }
   out.push('<p class="data-summary">' + summary + '</p>');
-  out.push('<p style="font-size:15.5px;line-height:1.95;max-width:760px">' +
+  out.push('<p class="data-lead">' +
     esc(cityName) + esc(def.name) + 'の土地相場は、坪単価の中央値で<strong>' + manTsuboOf(d.tsubo) + '/坪</strong>' + refBadge + '（㎡単価の中央値 ' + fmt(d.median) + '円/㎡）です。' +
     esc(data.source || '') + 'の取引事例 ' + d.n + '件をもとに集計しました（集計時点：' + esc(updatedJ) + '）。</p>');
 
@@ -734,12 +740,12 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
 
   out.push(methodHtml(data, updatedJ));
   out.push(districtFaqHtml(data, def, d, cityName, updatedJ));
-  out.push('<p style="font-size:15px;line-height:1.95;max-width:760px">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="' + formUrl(cityName, def.name) + '">無料AI査定</a>や現地確認のうえでご案内しています。</p>');
+  out.push('<p class="data-body">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="' + formUrl(cityName, def.name) + '">無料AI査定</a>や現地確認のうえでご案内しています。</p>');
 
   // CTA
   out.push(AREA_NOTE);
-  out.push('<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">' + esc(def.name) + 'のご自宅の価格を知りたい方へ</p>' +
-    '<p style="font-size:14.5px;line-height:1.8;margin:0 0 8px">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p>' +
+  out.push('<div class="cms-cta"><p class="data-cta-t">' + esc(def.name) + 'のご自宅の価格を知りたい方へ</p>' +
+    '<p class="data-cta-p">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p>' +
     '<a href="' + formUrl(cityName, def.name) + '">無料AI査定をする</a><a href="/area/' + def.city + '/" class="alt">' + esc(cityName) + 'のエリアページを見る</a></div>');
   out.push(worryGuideHtml('district'));
 
@@ -784,17 +790,17 @@ function ctaHtml(slug, c) {
   const label = cityLabel(c);
   const fUrl = slug ? formUrl(c.city) : '/form/';
   if (tier === 1) {
-    return '<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">' + esc(c.city) + 'のご自宅の価格を知りたい方へ</p>' +
-      '<p style="font-size:14.5px;line-height:1.8;margin:0 0 8px">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p>' +
+    return '<div class="cms-cta"><p class="data-cta-t">' + esc(c.city) + 'のご自宅の価格を知りたい方へ</p>' +
+      '<p class="data-cta-p">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p>' +
       '<a href="' + fUrl + '">無料AI査定をする</a><a href="/area/' + slug + '/" class="alt">' + esc(c.city) + 'のエリアページを見る</a></div>';
   }
   if (tier === 2) {
-    return '<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">' + esc(label) + 'のご自宅の価格を知りたい方へ</p>' +
-      '<p style="font-size:14.5px;line-height:1.8;margin:0 0 8px">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。当社の拠点は兵庫県川西市で、対応は兵庫・大阪・京都を中心に行っています。' + esc(c.city) + 'の物件もまずはご相談ください。</p>' +
+    return '<div class="cms-cta"><p class="data-cta-t">' + esc(label) + 'のご自宅の価格を知りたい方へ</p>' +
+      '<p class="data-cta-p">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。当社の拠点は兵庫県川西市で、対応は兵庫・大阪・京都を中心に行っています。' + esc(c.city) + 'の物件もまずはご相談ください。</p>' +
       '<a href="' + fUrl + '">無料AI査定をする</a><a href="/area/" class="alt">対応エリアを見る</a></div>';
   }
-  return '<div class="cms-cta"><p style="font-weight:700;font-size:17px;margin:0 0 6px">' + esc(label) + 'の物件について相談したい方へ</p>' +
-    '<p style="font-size:14.5px;line-height:1.8;margin:0 0 8px">このページは、国土交通省の公表データを集計した相場データの公開ページです。当社の拠点は兵庫県川西市で、対応は兵庫・大阪・京都を中心としています。' + esc(c.pref) + 'の物件については、所在地と状況を伺ったうえで、対応できるかどうかをご案内します。価格の目安は無料AI査定でもご確認いただけます（無料・登録不要）。</p>' +
+  return '<div class="cms-cta"><p class="data-cta-t">' + esc(label) + 'の物件について相談したい方へ</p>' +
+    '<p class="data-cta-p">このページは、国土交通省の公表データを集計した相場データの公開ページです。当社の拠点は兵庫県川西市で、対応は兵庫・大阪・京都を中心としています。' + esc(c.pref) + 'の物件については、所在地と状況を伺ったうえで、対応できるかどうかをご案内します。価格の目安は無料AI査定でもご確認いただけます（無料・登録不要）。</p>' +
     '<a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="data-city-line">LINEで対応できるか相談する</a><a href="' + fUrl + '" class="alt">無料AI査定をする</a></div>';
 }
 
@@ -819,11 +825,11 @@ function buildCityMain(data, slug, results) {
   out.push('<div class="cms-wrap">');
   out.push('<p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ ' +
     (c.pref ? '<a href="/data/pref/' + PREF_SLUGS[c.pref] + '/">' + esc(c.pref) + '</a> ＞ ' : '') + esc(c.city) + '</p>');
-  out.push('<h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">' + esc(cityLabel(c)) + 'の地区別 坪単価・相場データ（全' + ds.length + '地区）</h1>');
+  out.push('<h1 class="data-h1">' + esc(cityLabel(c)) + 'の地区別 坪単価・相場データ（全' + ds.length + '地区）</h1>');
   out.push('<p class="data-summary">' + esc(cityLabel(c)) + 'の地区別 取引価格のデータです。全' + ds.length + '地区・取引' + fmt(totalN) + '件を集計しました（' + esc(updatedJ) + '時点）。' +
     (top ? '中央値が最も高いのは' + esc(top.name) + '（坪単価 ' + manTsuboOf(top.tsubo) + '/坪）です。' : '') +
     esc(data.source || '') + 'をもとに当社が集計した公表データです。</p>');
-  out.push('<p style="font-size:15.5px;line-height:1.95;max-width:760px">' + esc(cityLabel(c)) + 'の全' + ds.length + '地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。' +
+  out.push('<p class="data-lead">' + esc(cityLabel(c)) + 'の全' + ds.length + '地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめました。' +
     (tier === 1
       ? esc(c.city) + 'での売却の進め方は<a href="/area/' + slug + '/">' + esc(c.city) + 'のエリアページ</a>、ご自宅の個別の価格は無料AI査定でご確認いただけます。'
       : 'ご自宅の個別の価格の目安は無料AI査定でご確認いただけます。') + '</p>');
@@ -873,7 +879,7 @@ function buildCityMain(data, slug, results) {
     '<a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>');
 
   out.push(methodHtml(data, updatedJ));
-  out.push('<p style="font-size:15px;line-height:1.95;max-width:760px">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="' + formUrl(c.city) + '">無料AI査定</a>や現地確認のうえでご案内しています。</p>');
+  out.push('<p class="data-body">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="' + formUrl(c.city) + '">無料AI査定</a>や現地確認のうえでご案内しています。</p>');
   out.push(AREA_NOTE);
   out.push(ctaHtml(slug, c));
   out.push(worryGuideHtml('city'));
@@ -919,10 +925,10 @@ function buildPrefPage(root, data, pref) {
   const out = [];
   out.push('<div class="cms-wrap">');
   out.push('<p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/data/">地区別 坪単価・相場データ</a> ＞ ' + esc(pref) + '</p>');
-  out.push('<h1 style="font-size:27px;line-height:1.5;margin:8px 0 12px">' + esc(pref) + 'の地区別 坪単価・相場データ（' + rows.length + '市区町村・全' + fmt(totalDistricts) + '地区）</h1>');
+  out.push('<h1 class="data-h1">' + esc(pref) + 'の地区別 坪単価・相場データ（' + rows.length + '市区町村・全' + fmt(totalDistricts) + '地区）</h1>');
   out.push('<p class="data-summary">' + esc(pref) + 'の地区別 取引価格のデータです。' + rows.length + '市区町村・全' + fmt(totalDistricts) + '地区・取引' + fmt(totalN) + '件を集計しました（' + esc(updatedJ) + '時点）。' +
     esc(data.source || '') + 'をもとに当社が集計した公表データです。</p>');
-  out.push('<p style="font-size:15.5px;line-height:1.95;max-width:760px">市区町村名を選ぶと、その市区町村の全地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめた表が見られます。</p>');
+  out.push('<p class="data-lead">市区町村名を選ぶと、その市区町村の全地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめた表が見られます。</p>');
   if (['奈良県', '滋賀県', '和歌山県'].includes(pref)) {
     out.push('<p class="data-note">当社の拠点は兵庫県川西市で、売却相談の対応は兵庫・大阪・京都を中心に行っています。' + esc(pref) + 'の物件については、所在地と状況を伺ったうえで対応できるかどうかをご案内します。</p>');
   }
@@ -933,7 +939,7 @@ function buildPrefPage(root, data, pref) {
     '<a class="cms-chip" href="/data/pref/' + PREF_SLUGS[pr] + '/">' + esc(pr) + '</a>').join('') +
     '<a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>');
   out.push(methodHtml(data, updatedJ));
-  out.push('<p style="font-size:15px;line-height:1.95;max-width:760px">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="/form/">無料AI査定</a>や現地確認のうえでご案内しています。</p>');
+  out.push('<p class="data-body">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="/form/">無料AI査定</a>や現地確認のうえでご案内しています。</p>');
   out.push(AREA_NOTE);
   out.push(ctaHtml('', { city: pref, pref }));
   out.push(worryGuideHtml('pref'));

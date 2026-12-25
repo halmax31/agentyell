@@ -22,9 +22,9 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1C3B8C">
     <script id="ae-internal-guard">/*内部除外: ?ae_internal=1 で自社端末を計測対象外に(解除は=0)*/try{var _q=new URLSearchParams(location.search);if(_q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(_q.get('ae_internal')==='0')localStorage.removeItem('ae_internal');if(localStorage.getItem('ae_internal')==='1'){window.__AE_INTERNAL=true;window['ga-disable-G-1JHXRYR3V4']=true;}}catch(e){}</script>
-<script src="/assets/consent.js?v=20261217"></script>
-    <link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
+<script src="/assets/consent.js?v=20261226"></script>
+    <link rel="preload" as="style" href="/assets/fonts/fonts.css?v=20261226" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="/assets/fonts/fonts.css?v=20261226" rel="stylesheet"></noscript>
 
     <style>
         :root {
@@ -503,8 +503,8 @@
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
 <link rel="stylesheet" href="/assets/impact.css?v=20261215b">
 <script src="/assets/track.js?v=20261217b" defer></script>
-<link rel="stylesheet" href="/assets/diag.css?v=20261213a">
-<script src="/assets/diag.js?v=20261213a" defer></script>
+<!-- 診断シートは初期表示に不要なため load後のidle/スクロール/操作で遅延読込（2026-12-26性能P2。CSS→JS順で無地表示を防ぐ） -->
+<script data-diag-loader>(function(){var done=false;function load(){if(done)return;done=true;var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/diag.css?v=20261213a';var s=function(){if(document.querySelector('script[src*="diag.js"]'))return;var j=document.createElement('script');j.src='/assets/diag.js?v=20261213a';j.defer=true;document.head.appendChild(j)};l.onload=s;l.onerror=s;document.head.appendChild(l);setTimeout(s,1200)}function arm(){if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200)}['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});window.addEventListener('scroll',function(){if(window.scrollY>240)load()},{passive:true});if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true})})();</script>
 
 
 <title>家を売ったときの税金の仕組みと特例の概要｜AGEnt-YeLL</title>
@@ -521,8 +521,8 @@
 <meta name="twitter:title" content="家を売ったときの税金の仕組みと特例の概要｜AGEnt-YeLL">
 <meta name="twitter:description" content="不動産売却の税金は、売却価格ではなく利益（譲渡所得）にかかります。取得費・所有期間・税率、3,000万円特別控除や相続した空き家の特例の概要、確定申告の時期を一般的な制度として整理しました。個別の判断は税理士・税務署へ。相談・査定は無料です。">
 <meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
-<link rel="stylesheet" href="/assets/cms.css?v=20261215b">
-<link rel="stylesheet" href="/assets/lp.css?v=20261226c">
+<link rel="stylesheet" href="/assets/cms.css?v=20261226c">
+<link rel="stylesheet" href="/assets/lp.css?v=20261226d">
 <link rel="stylesheet" href="/assets/site-polish.css?v=20261226d">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGEnt-YeLL","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"売却時の税金の仕組み","item":"https://agentyell.jp/lp/baikyaku-zeikin/"}]}</script>
 </head>
@@ -537,15 +537,16 @@
 <p class="lp-kicker">家を売ったら、税金はどうなる？</p>
 <h1 class="lp-h1">売ったときの税金は、<br><em>利益が出た分</em>にかかります</h1>
 <div class="lp-stats"><div class="lp-stat"><b class="lp-stat-n"><span data-countup="17">17</span><small>件</small></b><span class="lp-stat-l">成約実績</span></div><div class="lp-stat"><b class="lp-stat-n"><span data-countup="6361">6,361</span><small>地区</small></b><span class="lp-stat-l">相場データ</span></div></div>
-<p class="lp-lead">売却価格そのものに税金がかかるわけではありません。買ったときの費用などを差し引いて、利益（譲渡所得）が出た場合に、その分へ課税される仕組みです。ここでは一般的な仕組みと、よく使われる特例の概要だけを整理します。ご自身の場合にいくらかかるかは、税理士や税務署でご確認ください。</p>
-<!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>ぼく、エールくん。売った後の税金が心配だよね。仕組みだけ先に整理して、個別の判断は税理士へつなごう。</p></div><!--/EERU-INTENT-->
-<div class="lp-offer"><p class="lp-offer-h">相談すると、まずこれが分かります</p><ul><li>税金の仕組みの整理（一般的な制度の概要）</li><li>売る場合の価格の幅</li><li>税理士へ相談する前の段取り</li></ul><p class="lp-offer-s">相談・査定は無料。売るかどうかは、その後に決めてください。</p></div>
 <div class="lp-cta lp-cta-fv">
   <p class="lp-cta-lead">まず、仕組みを3分で。</p>
   <div class="lp-cta-btns"><a class="lp-btn lp-btn-line is-primary" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-lp-cta="fv" data-kind="line"><span class="lp-btn-main">LINEで相談する</span><span class="lp-btn-sub">売るかどうか未定でもOK</span></a></div>
   <p class="lp-note" style="background:rgba(255,255,255,.94);border-radius:8px;padding:6px 10px">相談・査定は無料／売却の義務はありません（売却が成立した場合は仲介手数料がかかります）</p>
   
 </div>
+<p class="lp-lead">売却価格そのものに税金がかかるわけではありません。買ったときの費用などを差し引いて、利益（譲渡所得）が出た場合に、その分へ課税される仕組みです。ここでは一般的な仕組みと、よく使われる特例の概要だけを整理します。ご自身の場合にいくらかかるかは、税理士や税務署でご確認ください。</p>
+<!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>ぼく、エールくん。売った後の税金が心配だよね。仕組みだけ先に整理して、個別の判断は税理士へつなごう。</p></div><!--/EERU-INTENT-->
+<div class="lp-offer"><p class="lp-offer-h">相談すると、まずこれが分かります</p><ul><li>税金の仕組みの整理（一般的な制度の概要）</li><li>売る場合の価格の幅</li><li>税理士へ相談する前の段取り</li></ul><p class="lp-offer-s">相談・査定は無料。売るかどうかは、その後に決めてください。</p></div>
+
 <p class="lp-next"><a href="#check">当てはまるか、チェックしてみる<span aria-hidden="true"> ↓</span></a></p>
 </div></section>
 

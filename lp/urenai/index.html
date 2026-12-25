@@ -22,9 +22,9 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1C3B8C">
     <script id="ae-internal-guard">/*内部除外: ?ae_internal=1 で自社端末を計測対象外に(解除は=0)*/try{var _q=new URLSearchParams(location.search);if(_q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(_q.get('ae_internal')==='0')localStorage.removeItem('ae_internal');if(localStorage.getItem('ae_internal')==='1'){window.__AE_INTERNAL=true;window['ga-disable-G-1JHXRYR3V4']=true;}}catch(e){}</script>
-<script src="/assets/consent.js?v=20261217"></script>
-    <link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
+<script src="/assets/consent.js?v=20261226"></script>
+    <link rel="preload" as="style" href="/assets/fonts/fonts.css?v=20261226" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="/assets/fonts/fonts.css?v=20261226" rel="stylesheet"></noscript>
 
     <style>
         :root {
@@ -503,9 +503,9 @@
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
 <link rel="stylesheet" href="/assets/impact.css?v=20261215b">
 <script src="/assets/track.js?v=20261217b" defer></script>
-<link rel="stylesheet" href="/assets/diag.css?v=20261213a">
-<script src="/assets/diag.js?v=20261213a" defer></script>
-<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/sell-house-exterior-1080.webp 1080w, /assets/img/sell-house-exterior.webp 1400w" imagesizes="100vw" fetchpriority="high">
+<!-- 診断シートは初期表示に不要なため load後のidle/スクロール/操作で遅延読込（2026-12-26性能P2。CSS→JS順で無地表示を防ぐ） -->
+<script data-diag-loader>(function(){var done=false;function load(){if(done)return;done=true;var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/diag.css?v=20261213a';var s=function(){if(document.querySelector('script[src*="diag.js"]'))return;var j=document.createElement('script');j.src='/assets/diag.js?v=20261213a';j.defer=true;document.head.appendChild(j)};l.onload=s;l.onerror=s;document.head.appendChild(l);setTimeout(s,1200)}function arm(){if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200)}['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});window.addEventListener('scroll',function(){if(window.scrollY>240)load()},{passive:true});if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true})})();</script>
+
 
 <title>売れない家・他社で断られた家の売却相談｜再建築不可・無道路地・狭小地の成約実績 AGEnt-YeLL</title>
 <meta name="robots" content="index,follow">
@@ -521,60 +521,11 @@
 <meta name="twitter:title" content="売れない家・他社で断られた家の売却相談｜再建築不可・無道路地・狭小地の成約実績 AGEnt-YeLL">
 <meta name="twitter:description" content="他社で「売れません」と言われた家、長く売れていない家の売却相談。再建築不可・無道路地・市街化調整区域・私道負担・狭小地など、条件別の成約実績と件数を掲載しています。売れない理由の診断だけでも、無料でご相談いただけます。まずはお気軽にどうぞ。">
 <meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
-<link rel="stylesheet" href="/assets/cms.css?v=20261215b">
-<link rel="stylesheet" href="/assets/lp.css?v=20261212g">
-<link rel="preload" as="image" href="/assets/img/area-residential-street-1080.webp" fetchpriority="high">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGEnt-YeLL","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"売れない家・断られた家の相談","item":"https://agentyell.jp/lp/urenai/"}]}</script>
+<link rel="stylesheet" href="/assets/cms.css?v=20261226c">
+<link rel="stylesheet" href="/assets/lp.css?v=20261226d">
 <link rel="stylesheet" href="/assets/site-polish.css?v=20261226d">
-<style id="urenai-i2">
-/* 2026-12-26 担当I2: 条件別横棒+診断連動CTA+FV CTA初回表示内（build-lp.js lpUrenaiと同期） */
-/* 本番lp.css旧版ではFV文字が写真の下に隠れるため、このページで重なり順を固定 */
-body[data-lp="urenai"] .lp-hero-photo .lp-in{position:static}
-body[data-lp="urenai"] .lp-hero-photo .lp-in>*{position:relative;z-index:2}
-body[data-lp="urenai"] .lp-hero-photo .lp-in>.lp-fig-hero{position:absolute;inset:0;z-index:0;margin:0}
-body[data-lp="urenai"] .lp-fv{padding:30px 0 30px}
-body[data-lp="urenai"] .lp-fv .lp-h1{margin-bottom:14px}
-body[data-lp="urenai"] .lp-stats{margin:14px 0 12px}
-body[data-lp="urenai"] .lp-stat-l{font-size:12.5px}
-body[data-lp="urenai"] .lp-lead{line-height:1.75;margin-bottom:16px}
-body[data-lp="urenai"] .lp-cta-fv{margin:0 0 16px}
-body[data-lp="urenai"] .lp-offer{margin-top:0}
-body[data-lp="urenai"] .lp-next{margin-top:22px}
-/* 診断チェック */
-body[data-lp="urenai"] .lp2-check{min-height:56px;font-size:16.5px}
-body[data-lp="urenai"] .lp2-guide video{width:64px;height:64px;object-fit:contain;flex:none}
-.ur-result{display:none;margin-top:16px;background:#fff;border:2px solid #1C3B8C;border-radius:14px;padding:16px 18px;line-height:1.7}
-.ur-result.is-on{display:block}
-.ur-result-h{margin:0 0 6px;font-weight:800;color:#0F2660;font-size:17px}
-.ur-result-h b{color:#C93366;font-size:24px;font-variant-numeric:tabular-nums}
-.ur-result p{margin:0}
-.ur-result ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
-.ur-result li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;color:#0F2660}
-.ur-result li a{font-size:14px;white-space:nowrap}
-.ur-result li span b{color:#C93366;font-size:19px;font-variant-numeric:tabular-nums}
-/* 条件別 横棒グラフ（軸0起点・長さは件数に比例・最大12件=100%） */
-.ur-bars{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
-.ur-bar{display:grid;grid-template-columns:8.2em 1fr 3.4em;align-items:center;gap:10px;min-height:46px;padding:3px 2px;border-radius:8px;text-decoration:none}
-a.ur-bar:hover,a.ur-bar:focus-visible{background:#fff}
-.ur-bar-l{font-size:14.5px;font-weight:700;color:#0F2660;line-height:1.35}
-.ur-bar-track{display:block;height:20px;background:#E7EBF5;border-radius:999px;overflow:hidden}
-.ur-bar-fill{display:block;height:100%;width:var(--w);background:#1C3B8C;border-radius:999px}
-.ur-bars.pre .ur-bar-fill{width:0}
-.ur-bars.pre.is-in .ur-bar-fill{width:var(--w);transition:width .9s cubic-bezier(.2,.7,.2,1)}
-.ur-bar-n{font-size:15px;font-weight:700;color:#0F2660;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ur-bar-n b{font-size:22px;color:#C93366;margin-right:1px}
-body[data-lp="urenai"] a:focus-visible,body[data-lp="urenai"] .lp2-check-in:focus-visible+.lp2-box{outline:3px solid #0F2660;outline-offset:2px;box-shadow:0 0 0 6px #FFD94D}
-@media (max-width:430px){
- body[data-lp="urenai"] .lp-fv{padding:24px 0 26px}
- body[data-lp="urenai"] .lp-fv .lp-h1{font-size:33px;line-height:1.38}
- .ur-bar{grid-template-columns:7.4em 1fr 3.2em;gap:8px}
- .ur-bar-l{font-size:13.5px}
-}
-@media (prefers-reduced-motion:reduce){
- .ur-bars.pre .ur-bar-fill{width:var(--w)}
- .ur-bars.pre.is-in .ur-bar-fill{transition:none}
-}
-</style>
+<link rel="preload" as="image" href="/assets/img/area-residential-street-1080.webp" imagesrcset="/assets/img/area-residential-street-860.webp 860w, /assets/img/area-residential-street-1080.webp 1080w" imagesizes="100vw" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGEnt-YeLL","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"売れない家・断られた家の相談","item":"https://agentyell.jp/lp/urenai/"}]}</script>
 </head>
 <body data-lp="urenai">
 <header class="lp-head"><div class="lp-head-in">
@@ -587,14 +538,16 @@ body[data-lp="urenai"] a:focus-visible,body[data-lp="urenai"] .lp2-check-in:focu
 <p class="lp-kicker">他社で断られた方・長く売れていない方へ</p>
 <h1 class="lp-h1"><em>“売れません”</em>と<br>言われた家こそ、<br>見せてください</h1>
 <div class="lp-stats"><div class="lp-stat"><b class="lp-stat-n"><span data-countup="17">17</span><small>件</small></b><span class="lp-stat-l">成約実績</span></div><div class="lp-stat"><b class="lp-stat-n"><span data-countup="5">5</span><small>件</small></b><span class="lp-stat-l">訳あり条件の成約</span></div><div class="lp-stat"><b class="lp-stat-n"><span data-countup="10">10</span><small>種類</small></b><span class="lp-stat-l">条件の内訳</span></div></div>
-<p class="lp-lead">最後にたどり着く相談先でありたい。当社の成約実績<b>17件</b>のうち<b>5件</b>は、再建築不可・私道負担・相続した空き家など、売りにくい条件を抱えた家と土地でした（条件別の内訳は下の「証拠」で全件分を紹介しています）。</p>
-<!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>ぼく、エールくん。断られた理由が分からないと、次に進めないよね。原因を一緒にほどこう。</p></div><!--/EERU-INTENT-->
-<figure class="lp-fig lp-fig-hero"><img src="/assets/img/area-residential-street-1080.webp" width="1080" height="1439" alt="住宅が並ぶ街並み" fetchpriority="high"><figcaption>イメージ写真</figcaption></figure>
 <div class="lp-cta lp-cta-fv">
   
   <div class="lp-cta-btns"><a class="lp-btn lp-btn-phone is-primary" href="tel:0727028043" data-lp-cta="fv" data-kind="phone"><span class="lp-btn-main">断られた家のことを電話で相談する</span><span class="lp-btn-sub">072-702-8043（10:00〜19:00／日曜・祝日休み）</span></a></div>
+  <p class="lp-note" style="background:rgba(255,255,255,.94);border-radius:8px;padding:6px 10px">相談・査定は無料／売却の義務はありません（売却が成立した場合は仲介手数料がかかります）</p>
   
 </div>
+<p class="lp-lead">最後にたどり着く相談先でありたい。当社の成約実績<b>17件</b>のうち<b>5件</b>は、再建築不可・私道負担・相続した空き家など、売りにくい条件を抱えた家と土地でした（条件別の内訳は下の「証拠」で全件分を紹介しています）。</p>
+<!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>ぼく、エールくん。断られた理由が分からないと、次に進めないよね。原因を一緒にほどこう。</p></div><!--/EERU-INTENT-->
+<figure class="lp-fig lp-fig-hero"><img src="/assets/img/area-residential-street-1080.webp" srcset="/assets/img/area-residential-street-860.webp 860w, /assets/img/area-residential-street-1080.webp 1080w" sizes="100vw" width="1080" height="1439" alt="住宅が並ぶ街並み" fetchpriority="high"><figcaption>イメージ写真</figcaption></figure>
+
 <div class="lp-offer"><p class="lp-offer-h">相談すると、まずこれが分かります</p><ul><li>断られた理由の診断（条件のどこが問題か）</li><li>条件に合った売り方と買い手の探し方</li><li>価格の幅と、買取も含めた手残りの比較</li></ul><p class="lp-offer-s">相談・査定は無料。売るかどうかは、その後に決めてください。</p></div>
 <p class="lp-next"><a href="#check">当てはまるか、チェックしてみる<span aria-hidden="true"> ↓</span></a></p>
 </div></section>
@@ -602,13 +555,14 @@ body[data-lp="urenai"] a:focus-visible,body[data-lp="urenai"] .lp2-check-in:focu
 <section id="check" class="lp-sec lp-sec-warm"><div class="lp-in">
 <div class="lp2-guide"><video src="/taiken/eeru-loop.mp4" poster="/taiken/eeru-loop-poster.webp" width="64" height="64" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><p>まず、当てはまるか見てみよう。</p></div>
 <h2 class="lp-h2">当てはまる？チェック</h2>
-<ul class="lp2-checks"><li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="再建築不可" data-n="3" data-href="#tag-saikenchiku"><span class="lp2-box" aria-hidden="true"></span><span>再建築不可</span></label></li><li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="接道・道路の問題" data-n="4" data-href="#tag-mudoro"><span class="lp2-box" aria-hidden="true"></span><span>接道・道路の問題</span></label></li><li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="狭小・変形" data-n="1" data-href="#tag-henkei"><span class="lp2-box" aria-hidden="true"></span><span>狭小・変形</span></label></li><li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="市街化調整区域・区域外" data-n="4" data-href="#tag-chosei"><span class="lp2-box" aria-hidden="true"></span><span>市街化調整区域・区域外</span></label></li><li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="ライフラインなし" data-n="2" data-href="#ev"><span class="lp2-box" aria-hidden="true"></span><span>ライフライン</span></label></li><li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="告知事項ありなど権利・事情" data-n="1" data-href="#tag-kokuchi"><span class="lp2-box" aria-hidden="true"></span><span>権利・事情</span></label></li></ul>
+<ul class="lp2-checks"><li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="再建築不可" data-n="3" data-href="#tag-saikenchiku"><span class="lp2-box" aria-hidden="true"></span><span>再建築不可</span></label></li><li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="接道・道路の問題" data-n="4" data-href="#tag-mudoro"><span class="lp2-box" aria-hidden="true"></span><span>接道・道路の問題</span></label></li><li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="狭小・変形" data-n="1" data-href="#tag-henkei"><span class="lp2-box" aria-hidden="true"></span><span>狭小・変形</span></label></li><li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="市街化調整区域・区域外" data-n="4" data-href="#tag-chosei"><span class="lp2-box" aria-hidden="true"></span><span>市街化調整区域・区域外</span></label></li><li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="ライフライン" data-n="2" data-href="#ev"><span class="lp2-box" aria-hidden="true"></span><span>ライフライン</span></label></li><li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="権利・事情" data-n="1" data-href="#tag-kokuchi"><span class="lp2-box" aria-hidden="true"></span><span>権利・事情</span></label></li></ul>
 <p class="lp2-check-hint">当てはまるものにチェックしてみてください。</p>
 <div class="ur-result" id="ur-result" aria-live="polite"></div>
 <p class="lp2-ok"><b>1つでも当てはまれば、そのままで相談OKです。</b>断られた理由の診断だけでも大丈夫です。</p>
 <div class="lp-cta lp-cta-check">
   
   <div class="lp-cta-btns"><a class="lp-btn lp-btn-line is-primary" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-lp-cta="check" data-kind="line"><span class="lp-btn-main">LINEで相談する</span><span class="lp-btn-sub">外観写真があると目安も出しやすく</span></a></div>
+  <p class="lp-note" style="background:rgba(255,255,255,.94);border-radius:8px;padding:6px 10px">相談・査定は無料／売却の義務はありません（売却が成立した場合は仲介手数料がかかります）</p>
   
 </div>
 <p class="lp-next"><a href="#why">なぜ「売れない」と言われるのか<span aria-hidden="true"> ↓</span></a></p>
@@ -836,7 +790,7 @@ body[data-lp="urenai"] a:focus-visible,body[data-lp="urenai"] .lp2-check-in:focu
 <section id="flow" class="lp-sec lp-sec-warm"><div class="lp-in">
 <p class="lp-kicker">進め方</p>
 <h2 class="lp-h2">まず「なぜ断られたか」を、<br>一緒に確認するところから</h2>
-<figure class="lp-fig"><img src="/assets/img/voice-consultation-hands.webp" width="1400" height="934" alt="相談を受ける様子" loading="lazy"><figcaption>イメージ写真</figcaption></figure>
+<figure class="lp-fig"><img src="/assets/img/voice-consultation-hands.webp" srcset="/assets/img/voice-consultation-hands-860.webp 860w, /assets/img/voice-consultation-hands.webp 1400w" sizes="(max-width: 760px) 100vw, 760px" width="1400" height="934" alt="相談を受ける様子" loading="lazy"><figcaption>イメージ写真</figcaption></figure>
 <ol class="lp-steps">
   <li><b>お話を伺う</b><span>他社で言われたこと、困っていることをそのままお聞かせください。</span></li>
   <li><b>現地と権利関係の確認</b><span>道路・境界・登記・ライフラインなど、売れない理由を特定します。</span></li>
@@ -851,8 +805,8 @@ body[data-lp="urenai"] a:focus-visible,body[data-lp="urenai"] .lp2-check-in:focu
 <section id="trust" class="lp-sec lp-sec-warm"><div class="lp-in">
 <p class="lp-kicker">お客様の声と、代表のこと</p>
 <h2 class="lp-h2">声の数より、<br>成約の事実で選んでください</h2>
-<div class="lp-voices"><figure class="lp-voice"><div class="lp2-voice-who"><span class="lp2-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="8" fill="#F5B8D0"/><path d="M8 42c2-8 8-12 16-12s14 4 16 12" fill="#1C3B8C"/></svg></span><figcaption>不動産オーナー　L様</figcaption></div><blockquote>私は関西を中心に大家業をしている者です。先日、売却することにした物件があるのですが売却を決めた日から迅速に動いていただきとても助かりました。初めてお会いした時から、電話やメールのやり取りもとても丁寧でとても助かっています。他の会社では預かってくれないような小さな物件でもとても親身になって相談してくださりました。また次回も、是非エージェントエールさんにお願いしたいと考えています。今後ともよろしくお願い申し上げます。</blockquote></figure><figure class="lp-voice"><div class="lp2-voice-who"><span class="lp2-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="8" fill="#F5B8D0"/><path d="M8 42c2-8 8-12 16-12s14 4 16 12" fill="#1C3B8C"/></svg></span><figcaption>売主　門真市の西岡様</figcaption></div><blockquote>依頼中もアフターフォローもすごく丁寧に対応していただきました。とても信頼、安心してお任せすることが出来ました。ありがとうございました。</blockquote></figure></div>
-<p class="lp-note">掲載の許可をいただいた声のうち2件を、原文のまま抜粋しています（全件は下のリンクから）。<a href="/voice/">すべてのお客様の声を見る →</a></p>
+<div class="lp-voices"><figure class="lp-voice"><div class="lp2-voice-who"><span class="lp2-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="8" fill="#F5B8D0"/><path d="M8 42c2-8 8-12 16-12s14 4 16 12" fill="#1C3B8C"/></svg></span><figcaption>不動産オーナー　L様</figcaption></div><blockquote>私は関西を中心に大家業をしている者です。先日、売却することにした物件があるのですが売却を決めた日から迅速に動いていただきとても助かりました。初めてお会いした時から、電話やメールのやり取りもとても丁寧でとても助かっています。（中略）とても親身になって相談してくださりました。また次回も、是非エージェントエールさんにお願いしたいと考えています。今後ともよろしくお願い申し上げます。</blockquote></figure><figure class="lp-voice"><div class="lp2-voice-who"><span class="lp2-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="8" fill="#F5B8D0"/><path d="M8 42c2-8 8-12 16-12s14 4 16 12" fill="#1C3B8C"/></svg></span><figcaption>売主　門真市の西岡様</figcaption></div><blockquote>依頼中もアフターフォローもすごく丁寧に対応していただきました。とても信頼、安心してお任せすることが出来ました。ありがとうございました。</blockquote></figure></div>
+<p class="lp-note">掲載の許可をいただいた声のうち2件を抜粋しています（一部（中略）。全件は下のリンクから）。<a href="/voice/">すべてのお客様の声を見る →</a></p>
 <div class="lp-rep"><img src="/assets/img/koji-rep.jpg" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
 <div><p class="lp-rep-name">代表　瀧幸治<span>宅地建物取引士（国家資格）</span></p>
 <p>正直に言います。知識はAI、成約数は大手、経験は老舗に敵いません。</p><p>それでも「分からない」を調べずに終わらせないこと、一人で急がず伴走することは、うちの約束です。</p><p>相談だけでも大歓迎です。</p></div></div>
@@ -860,7 +814,8 @@ body[data-lp="urenai"] a:focus-visible,body[data-lp="urenai"] .lp2-check-in:focu
 <section id="faq" class="lp-sec "><div class="lp-in">
 <p class="lp-kicker">よくある不安に、先にお答えします</p>
 <h2 class="lp-h2">相談の前に、<br>気になること</h2>
-<div class="lp-faq"><details open><summary>査定や相談をしたら、営業の電話がたくさん来ますか？</summary><p>当社は一括査定サイトではないため、ご相談いただいた情報が自動で他社に送られることはありません。他社に物件や連絡先の情報をお渡しするのは、事前にご説明してご同意をいただいた場合だけです。「もう連絡しないで」と言っていただければ、そこで止めます。</p></details><details open><summary>売るかどうか決まっていなくても相談できますか？</summary><p>できます。むしろ決める前の方が、選択肢が多く残ります。価格の幅と選択肢を整理したうえで、売らないという結論でも構いません。</p></details><details open><summary>遠方に住んでいても大丈夫ですか？</summary><p>大丈夫です。現地確認や役所の調査はこちらで行い、ご連絡は電話・LINE・郵送など、ご都合に合わせます。</p></details><details open><summary>相談や査定に費用はかかりますか？</summary><p>かかりません。相談・AI査定は無料で、売却の義務もありません。実際に売却が成約した場合に、法定上限内の仲介手数料をいただきます。</p></details><details open><summary>連絡したら、返信はいつ来ますか？</summary><p>営業時間（10:00〜19:00／日曜・祝日除く）内に受け付けたものは、原則として翌営業日までにご連絡します。<br>年末年始などの休業期間や、営業時間外に受け付けたものは、その次の営業日以降のご連絡になります。<br>外観写真を送っていただけると、査定の目安も出しやすくなります。</p></details></div>
+<div class="lp-faq">
+<details open><summary>査定や相談をしたら、営業の電話がたくさん来ますか？</summary><p>当社は一括査定サイトではないため、ご相談いただいた情報が自動で他社に送られることはありません。他社に物件や連絡先の情報をお渡しするのは、事前にご説明してご同意をいただいた場合だけです。「もう連絡しないで」と言っていただければ、そこで止めます。</p></details><details open><summary>売るかどうか決まっていなくても相談できますか？</summary><p>できます。むしろ決める前の方が、選択肢が多く残ります。価格の幅と選択肢を整理したうえで、売らないという結論でも構いません。</p></details><details open><summary>遠方に住んでいても大丈夫ですか？</summary><p>大丈夫です。現地確認や役所の調査はこちらで行い、ご連絡は電話・LINE・郵送など、ご都合に合わせます。</p></details><details open><summary>相談や査定に費用はかかりますか？</summary><p>かかりません。相談・AI査定は無料で、売却の義務もありません。実際に売却が成約した場合に、法定上限内の仲介手数料をいただきます。買主（買取業者）からも仲介手数料を受け取る場合は、事前にお伝えします。当社は、買取業者へ売るか一般の買主へ売るかを、手残りを並べてお客さまに選んでいただきます。</p></details><details open><summary>連絡したら、返信はいつ来ますか？</summary><p>営業時間（10:00〜19:00／日曜・祝日除く）内に受け付けたものは、原則として翌営業日までにご連絡します。<br>年末年始などの休業期間や、営業時間外に受け付けたものは、その次の営業日以降のご連絡になります。<br>外観写真を送っていただけると、査定の目安も出しやすくなります。</p></details></div>
 <div class="lp-after"><p class="lp-after-h">ボタンを押した後は、こうなります</p>
 <ol><li><b>LINE・電話・AI査定</b>のどれかで、状況をお聞かせください。外観写真があると、査定の目安も出しやすくなります。</li>
 <li><b>原則として翌営業日までに</b>、代表の瀧からご連絡します。しつこい営業はしません。</li>
@@ -873,35 +828,60 @@ body[data-lp="urenai"] a:focus-visible,body[data-lp="urenai"] .lp2-check-in:focu
   <p class="lp-eeru"><img src="/assets/img/ailekun.webp" alt="エールくん" width="46" height="46" loading="lazy"><span>諦めるのはまだ早いよ！</span></p>
   <div class="lp-cta-btns"><a class="lp-btn lp-btn-phone is-primary" href="tel:0727028043" data-lp-cta="end" data-kind="phone"><span class="lp-btn-main">電話で相談する</span><span class="lp-btn-sub">072-702-8043（10:00〜19:00／日曜・祝日休み）</span></a>
 <a class="lp-btn lp-btn-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-lp-cta="end" data-kind="line"><span class="lp-btn-main">LINEで相談する</span><span class="lp-btn-sub">外観写真があると目安も出しやすく</span></a></div>
+  <p class="lp-note" style="background:rgba(255,255,255,.94);border-radius:8px;padding:6px 10px">相談・査定は無料／売却の義務はありません（売却が成立した場合は仲介手数料がかかります）</p>
   
 </div>
 <p class="lp-links">あわせて見る：<a href="/lp/norikae/">既に他社で販売中の方はこちら（売れない原因の診断）</a>／<a href="/results/">成約実績</a>／<a href="/voice/">お客様の声</a>／<a href="/form/" data-lp-cta="links" data-kind="assess">無料AI査定</a></p>
 </div></section>
-
-</main>
-<footer class="lp-foot"><div class="lp-in">
-<p class="lp-foot-name">合同会社エージェントエール（AGEnt-YeLL）</p>
-<p>〒666-0017 兵庫県川西市火打1丁目20-10-1105／TEL 072-702-8043（10:00〜19:00／日曜・祝日休み）</p>
-<p>宅地建物取引業者 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
-<p class="lp-foot-links"><a href="/about/">会社概要</a>／<a href="/privacy/">プライバシーポリシー</a>／<a href="/">トップページ</a></p>
-</div></footer>
-<nav class="m-cta" aria-label="スマホ用クイック連絡">
-  <a href="tel:0727028043" data-track="bar-tel" data-lp-cta="bar" data-kind="phone"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>電話する</a>
-  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener" data-track="bar-line" data-lp-cta="bar" data-kind="line"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>LINEで相談</a>
-  <a href="/#needs" class="primary" data-track="bar-guide" data-lp-cta="bar" data-kind="guide"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h17"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg></span>案内図</a>
-</nav>
-<script>
-        // Float Button: Show/Hide on Scroll
-        window.addEventListener('scroll', () => {
-            const container = document.querySelector('.float-btn-container');
-            if (window.scrollY >= 400) {
-                document.body.classList.add('scroll-down');
-            } else {
-                document.body.classList.remove('scroll-down');
-            }
-        });
-    </script>
-<script src="/assets/lp.js" defer></script>
+<style id="urenai-i2">
+/* 2026-12-26 担当I2: 条件別横棒+診断連動CTA+FV CTA初回表示内（build-lp.js lpUrenaiと同期） */
+/* 本番lp.css旧版ではFV文字が写真の下に隠れるため、このページで重なり順を固定 */
+body[data-lp="urenai"] .lp-hero-photo .lp-in{position:static}
+body[data-lp="urenai"] .lp-hero-photo .lp-in>*{position:relative;z-index:2}
+body[data-lp="urenai"] .lp-hero-photo .lp-in>.lp-fig-hero{position:absolute;inset:0;z-index:0;margin:0}
+body[data-lp="urenai"] .lp-fv{padding:30px 0 30px}
+body[data-lp="urenai"] .lp-fv .lp-h1{margin-bottom:14px}
+body[data-lp="urenai"] .lp-stats{margin:14px 0 12px}
+body[data-lp="urenai"] .lp-stat-l{font-size:12.5px}
+body[data-lp="urenai"] .lp-lead{line-height:1.75;margin-bottom:16px}
+body[data-lp="urenai"] .lp-cta-fv{margin:0 0 16px}
+body[data-lp="urenai"] .lp-offer{margin-top:0}
+body[data-lp="urenai"] .lp-next{margin-top:22px}
+/* 診断チェック */
+body[data-lp="urenai"] .lp2-check{min-height:56px;font-size:16.5px}
+body[data-lp="urenai"] .lp2-guide video{width:64px;height:64px;object-fit:contain;flex:none}
+.ur-result{display:none;margin-top:16px;background:#fff;border:2px solid #1C3B8C;border-radius:14px;padding:16px 18px;line-height:1.7}
+.ur-result.is-on{display:block}
+.ur-result-h{margin:0 0 6px;font-weight:800;color:#0F2660;font-size:17px}
+.ur-result-h b{color:#C93366;font-size:24px;font-variant-numeric:tabular-nums}
+.ur-result p{margin:0}
+.ur-result ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.ur-result li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;color:#0F2660}
+.ur-result li a{font-size:14px;white-space:nowrap}
+.ur-result li span b{color:#C93366;font-size:19px;font-variant-numeric:tabular-nums}
+/* 条件別 横棒グラフ（軸0起点・長さは件数に比例・最大12件=100%） */
+.ur-bars{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
+.ur-bar{display:grid;grid-template-columns:8.2em 1fr 3.4em;align-items:center;gap:10px;min-height:46px;padding:3px 2px;border-radius:8px;text-decoration:none}
+a.ur-bar:hover,a.ur-bar:focus-visible{background:#fff}
+.ur-bar-l{font-size:14.5px;font-weight:700;color:#0F2660;line-height:1.35}
+.ur-bar-track{display:block;height:20px;background:#E7EBF5;border-radius:999px;overflow:hidden}
+.ur-bar-fill{display:block;height:100%;width:var(--w);background:#1C3B8C;border-radius:999px}
+.ur-bars.pre .ur-bar-fill{width:0}
+.ur-bars.pre.is-in .ur-bar-fill{width:var(--w);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.ur-bar-n{font-size:15px;font-weight:700;color:#0F2660;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ur-bar-n b{font-size:22px;color:#C93366;margin-right:1px}
+body[data-lp="urenai"] a:focus-visible,body[data-lp="urenai"] .lp2-check-in:focus-visible+.lp2-box{outline:3px solid #0F2660;outline-offset:2px;box-shadow:0 0 0 6px #FFD94D}
+@media (max-width:430px){
+ body[data-lp="urenai"] .lp-fv{padding:24px 0 26px}
+ body[data-lp="urenai"] .lp-fv .lp-h1{font-size:33px;line-height:1.38}
+ .ur-bar{grid-template-columns:7.4em 1fr 3.2em;gap:8px}
+ .ur-bar-l{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+ .ur-bars.pre .ur-bar-fill{width:var(--w)}
+ .ur-bars.pre.is-in .ur-bar-fill{transition:none}
+}
+</style>
 <script>
 (function(){
  var boxes=[].slice.call(document.querySelectorAll('.lp2-check-in[data-name]'));
@@ -934,5 +914,31 @@ body[data-lp="urenai"] a:focus-visible,body[data-lp="urenai"] .lp2-check-in:focu
  }
 })();
 </script>
+
+</main>
+<footer class="lp-foot"><div class="lp-in">
+<p class="lp-foot-name">合同会社エージェントエール（AGEnt-YeLL）</p>
+<p>〒666-0017 兵庫県川西市火打1丁目20-10-1105／TEL 072-702-8043（10:00〜19:00／日曜・祝日休み）</p>
+<p>宅地建物取引業者 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
+<p class="lp-foot-links"><a href="/about/">会社概要</a>／<a href="/privacy/">プライバシーポリシー</a>／<a href="/">トップページ</a></p>
+<p>最終更新：2026年12月26日</p>
+</div></footer>
+<nav class="m-cta" aria-label="スマホ用クイック連絡">
+  <a href="tel:0727028043" data-track="bar-tel" data-lp-cta="bar" data-kind="phone"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>電話する</a>
+  <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener" data-track="bar-line" data-lp-cta="bar" data-kind="line"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>LINEで相談</a>
+  <a href="/#needs" class="primary" data-track="bar-guide" data-lp-cta="bar" data-kind="guide"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h17"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg></span>案内図</a>
+</nav>
+<script>
+        // Float Button: Show/Hide on Scroll
+        window.addEventListener('scroll', () => {
+            const container = document.querySelector('.float-btn-container');
+            if (window.scrollY >= 400) {
+                document.body.classList.add('scroll-down');
+            } else {
+                document.body.classList.remove('scroll-down');
+            }
+        });
+    </script>
+<script src="/assets/lp.js" defer></script>
 </body>
 </html>

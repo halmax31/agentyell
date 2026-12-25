@@ -40,8 +40,8 @@ function page(d) {
 <meta name="robots" content="noindex,nofollow">
 <title>${esc(d.title)}｜合同会社エージェントエール</title>
 <link rel="icon" href="/favicon.ico?v=20261212">
-<link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="/assets/fonts/fonts.css?v=20261226" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="/assets/fonts/fonts.css?v=20261226" rel="stylesheet"></noscript>
 <script>try{var q=new URLSearchParams(location.search);if(q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(localStorage.getItem('ae_internal')==='1')window['ga-disable-G-1JHXRYR3V4']=true;}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1JHXRYR3V4');
@@ -232,7 +232,7 @@ ${front?`<div class="sendex"><b>LINEで送るのは、これだけで大丈夫�
   </div>`)}
 ${sec('02', d.timelineTitle + 'を見よう', esc(d.timelineTitle), timeline)}
 ${sec('03', '売り方、比べてみよう', '売り方を比べると', compare)}
-${sec('04', '迷っていても大丈夫だよ', 'まだ迷っていても大丈夫です', `<div class="reassure"><video controls preload="none" poster="/assets/video/about-top60-poster.jpg?v=20261218" playsinline src="/assets/video/about-top60.mp4?v=20261218" aria-label="代表紹介動画（約60秒）"></video><div class="reassure-points"><p><b>売る・売らないは後でいい</b><span>まずは期限と選択肢を整理します。</span></p><p><b>相談だけでも歓迎</b><span>話を聞いてから決めてください。</span></p><p><b>しつこい営業はしません</b><span>代表が1件ずつ向き合います。</span></p></div></div>`)}
+${sec('04', '迷っていても大丈夫だよ', 'まだ迷っていても大丈夫です', `<div class="reassure"><video controls preload="none" poster="/assets/video/about-top60-web-poster.jpg" playsinline src="/assets/video/about-top60-web.mp4" aria-label="代表紹介動画（約60秒）"></video><div class="reassure-points"><p><b>売る・売らないは後でいい</b><span>まずは期限と選択肢を整理します。</span></p><p><b>相談だけでも歓迎</b><span>話を聞いてから決めてください。</span></p><p><b>しつこい営業はしません</b><span>代表が1件ずつ向き合います。</span></p></div></div>`)}
 ${sec('05', '相談相手を紹介するね', '相談相手について', `<div class="trust">
   <div class="trust-ph"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" loading="lazy"></div>
   <div><blockquote>「分からないことは、<br>一緒に考えていきましょう」</blockquote>

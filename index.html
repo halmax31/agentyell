@@ -71,9 +71,9 @@
 
 <script id="ae-internal-guard">/*内部除外: ?ae_internal=1 で自社端末を計測対象外に(解除は=0)*/try{var _q=new URLSearchParams(location.search);if(_q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(_q.get('ae_internal')==='0')localStorage.removeItem('ae_internal');if(localStorage.getItem('ae_internal')==='1'){window.__AE_INTERNAL=true;window['ga-disable-G-1JHXRYR3V4']=true;}}catch(e){}</script>
 <script src="/assets/consent.js?v=20261226"></script>
-<link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
-<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-residential-street-1080.webp 1080w, /assets/img/hero-residential-street.webp 1400w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="style" href="/assets/fonts/fonts.css?v=20261226" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="/assets/fonts/fonts.css?v=20261226" rel="stylesheet"></noscript>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/hero-residential-street-860.webp 860w, /assets/img/hero-residential-street-1080.webp 1080w, /assets/img/hero-residential-street.webp 1400w" imagesizes="100vw" fetchpriority="high">
 <style>
 :root{
   --navy:#1C3B8C;--navy-d:#0F2660;--navy-deep:#071d4d;
@@ -471,8 +471,8 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 <link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
 <script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261217b" defer></script>
-<link rel="stylesheet" href="/assets/diag.css?v=20261213a">
-<script src="/assets/diag.js?v=20261213a" defer></script>
+<!-- 診断シートは初期表示に不要なため load後のidle/スクロール/操作で遅延読込（2026-12-26性能P2。CSS→JS順で無地表示を防ぐ） -->
+<script data-diag-loader>(function(){var done=false;function load(){if(done)return;done=true;var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/diag.css?v=20261213a';var s=function(){if(document.querySelector('script[src*="diag.js"]'))return;var j=document.createElement('script');j.src='/assets/diag.js?v=20261213a';j.defer=true;document.head.appendChild(j)};l.onload=s;l.onerror=s;document.head.appendChild(l);setTimeout(s,1200)}function arm(){if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200)}['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});window.addEventListener('scroll',function(){if(window.scrollY>240)load()},{passive:true});if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true})})();</script>
 <link rel="stylesheet" href="/assets/geo-area.css">
 <link rel="stylesheet" href="/assets/satei-switch.css?v=20261213a">
 <script src="/assets/satei-switch.js?v=20261213a" defer></script>
@@ -537,7 +537,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 <main id="main">
 
 <section class="hero hero-photo" id="hero" data-section="hero">
-  <picture class="hero-bg" aria-hidden="true"><source srcset="/assets/img/hero-residential-street-1080.webp 1080w, /assets/img/hero-residential-street.webp 1400w" sizes="100vw" type="image/webp"><img src="/assets/img/hero-residential-street-1080.webp" alt="" width="1080" height="810" fetchpriority="high"></picture>
+  <picture class="hero-bg" aria-hidden="true"><source srcset="/assets/img/hero-residential-street-860.webp 860w, /assets/img/hero-residential-street-1080.webp 1080w, /assets/img/hero-residential-street.webp 1400w" sizes="100vw" type="image/webp"><img src="/assets/img/hero-residential-street-1080.webp" alt="" width="1080" height="810" fetchpriority="high"></picture>
   <div class="hero-grid-bg" aria-hidden="true"></div>
   <div class="hero-inner">
     <div>
@@ -597,7 +597,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
     <div class="guide-head rv"><img src="/assets/img/ailekun.webp" alt="エールくん" width="52" height="52" loading="lazy"><p>まずは動画で、どんな会社か見てみてね。</p></div>
   <div class="wrap">
     <div class="trust-video rv">
-      <video controls preload="none" poster="/assets/video/about-top60-poster.jpg?v=20261218" playsinline src="/assets/video/about-top60.mp4?v=20261218" width="1920" height="1080" aria-label="紹介動画：エージェントエールとは（約60秒）"></video>
+      <video controls preload="none" poster="/assets/video/about-top60-web-poster.jpg" playsinline src="/assets/video/about-top60-web.mp4" width="854" height="480" aria-label="紹介動画：エージェントエールとは（約60秒）"></video>
       <p>動画で紹介：エージェントエールとは（約60秒・音声が出ます）</p>
     </div>
   </div>
@@ -686,19 +686,19 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
     </div>
     <div class="guide-grid">
       <a class="guide-card rv" href="/akiya/" data-track="guide-sozoku">
-        <img src="/assets/img/akiya-interior.webp" alt="空き家の室内" width="1080" height="1512" loading="lazy" decoding="async">
+        <img src="/assets/img/akiya-interior.webp" srcset="/assets/img/akiya-interior-860.webp 860w, /assets/img/akiya-interior.webp 1080w" sizes="(max-width: 760px) 100vw, 400px" alt="空き家の室内" width="1080" height="1512" loading="lazy" decoding="async">
         <div class="guide-body"><p class="guide-title">相続した実家、<span>どうしたらいい？</span></p><p class="guide-sub">登記がまだ・遠方・特例の期限。進め方を整理します。</p><p class="guide-more">相続の相談ページへ →</p></div>
       </a>
       <a class="guide-card rv" data-d="1" href="/akiya/" data-track="guide-akiya">
-        <img src="/assets/img/akiya-old-wooden-house.webp" alt="相続した実家の古い木造住宅" width="1400" height="2100" loading="lazy" decoding="async">
+        <img src="/assets/img/akiya-old-wooden-house.webp" srcset="/assets/img/akiya-old-wooden-house-860.webp 860w, /assets/img/akiya-old-wooden-house.webp 1400w" sizes="(max-width: 760px) 100vw, 400px" alt="相続した実家の古い木造住宅" width="1400" height="2100" loading="lazy" decoding="async">
         <div class="guide-body"><p class="guide-title">空き家を<span>置いたままにしている</span></p><p class="guide-sub">まだ住んでいる実家もOK。荷物の段取りから。</p><p class="guide-more">空き家売却のページへ →</p></div>
       </a>
       <a class="guide-card rv" data-d="2" href="/lp/urenai/" data-track="guide-urenai">
-        <img src="/assets/img/sell-house-exterior.webp" alt="売却を考える家の外観" width="1400" height="933" loading="lazy" decoding="async">
+        <img src="/assets/img/sell-house-exterior.webp" srcset="/assets/img/sell-house-exterior-860.webp 860w, /assets/img/sell-house-exterior.webp 1400w" sizes="(max-width: 760px) 100vw, 400px" alt="売却を考える家の外観" width="1400" height="933" loading="lazy" decoding="async">
         <div class="guide-body"><p class="guide-title">他社で<span>断られてしまった</span></p><p class="guide-sub">他社で断られた・再建築不可など、条件が悪い物件も。</p><p class="guide-more">売れない家の相談へ →</p></div>
       </a>
       <a class="guide-card rv" href="/area/" data-track="guide-area">
-        <img src="/assets/img/area-kawanishi.webp" alt="川西市の住宅街" width="1080" height="1440" loading="lazy" decoding="async">
+        <img src="/assets/img/area-kawanishi.webp" srcset="/assets/img/area-kawanishi-860.webp 860w, /assets/img/area-kawanishi.webp 1080w" sizes="(max-width: 760px) 100vw, 400px" alt="川西市の住宅街" width="1080" height="1440" loading="lazy" decoding="async">
         <div class="guide-body"><p class="guide-title">この家、<span>いくらくらい？</span></p><p class="guide-sub">関西183市区町村・6,361地区の相場データ。国土交通省の実取引データから。</p><p class="guide-more">地区別の相場を見る →</p></div>
       </a>
       <a class="guide-card rv" data-d="1" href="/area/kawanishi/" data-track="guide-fee">

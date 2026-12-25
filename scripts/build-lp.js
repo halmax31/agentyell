@@ -276,11 +276,11 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${img}">`,
-    '<link rel="stylesheet" href="/assets/cms.css?v=20261215b">',
+    '<link rel="stylesheet" href="/assets/cms.css?v=20261226c">',
     `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261226d' : '20261226d'}">`,
     v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261213a">' : '',
     '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226d">',
-    heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
+    heroM ? `<link rel="preload" as="image" href="${heroM[1]}"${srcsetAttr(heroM[1], true).replace(' srcset=', ' imagesrcset=').replace(' sizes=', ' imagesizes=')} fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
   return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')
@@ -321,7 +321,7 @@ function ctaBlock(position, lead, items, extra) {
   return `<div class="lp-cta lp-cta-${position}">
   ${lead ? `<p class="lp-cta-lead">${lead}</p>` : ''}
   ${eeru}<div class="lp-cta-btns">${items.join('\n')}</div>
-  <p class="lp-note" style="background:rgba(255,255,255,.94);border-radius:8px;padding:6px 10px">相談・査定は無料／売却の義務はありません（売却が成立した場合は仲介手数料がかかります）</p>
+  <p class="lp-note" style="background:rgba(255,255,255,.94);color:#3f3f4d;border-radius:8px;padding:6px 10px">相談・査定は無料／売却の義務はありません（売却が成立した場合は仲介手数料がかかります）</p>
   ${extra || ''}
 </div>`;
 }
@@ -365,7 +365,24 @@ function imgDim(src) {
 }
 const dimAttr = (src) => { const d = imgDim(src); return d ? ` width="${d.w}" height="${d.h}"` : ''; };
 
-const lpFig = (src, alt, hero) => `<figure class="lp-fig${hero ? ' lp-fig-hero' : ''}"><img src="${src}"${dimAttr(src)} alt="${esc(alt)}"${hero ? ' fetchpriority="high"' : ' loading="lazy"'}><figcaption>イメージ写真</figcaption></figure>`;
+// 2026-12-26 性能P2: -860 / -1080 変種が実在する画像だけ srcset 化（スマホ390px・DPR2で860wを選ばせ、
+// 1400w原寸の転送を避ける）。変種が無い画像は従来どおり単一src。sizesはヒーロー=全幅、それ以外=本文幅上限。
+function srcsetAttr(src, hero) {
+  if (!src || !src.endsWith('.webp')) return '';
+  const base = src.slice(0, -5).replace(/-(860|1080)$/, '');
+  const cands = [];
+  for (const w of [860, 1080]) {
+    const v = `${base}-${w}.webp`;
+    const d = imgDim(v);
+    if (d && d.w === w) cands.push(`${v} ${w}w`);
+  }
+  const d0 = imgDim(src);
+  if (d0 && !cands.some((c) => c.endsWith(` ${d0.w}w`))) cands.push(`${src} ${d0.w}w`);
+  if (cands.length < 2) return '';
+  return ` srcset="${cands.join(', ')}" sizes="${hero ? '100vw' : '(max-width: 760px) 100vw, 760px'}"`;
+}
+
+const lpFig = (src, alt, hero) => `<figure class="lp-fig${hero ? ' lp-fig-hero' : ''}"><img src="${src}"${srcsetAttr(src, hero)}${dimAttr(src)} alt="${esc(alt)}"${hero ? ' fetchpriority="high"' : ' loading="lazy"'}><figcaption>イメージ写真</figcaption></figure>`;
 
 // FVの数字バンド：すべて実データの自動計算。0件の項目は出さない（推測で埋めない原則どおり）。
 // 数字は最終値をHTMLに書き、assets/lp.js が表示時にカウントアップさせる（JSなしでも数字は読める）
@@ -1487,6 +1504,8 @@ function pageIntl(lang, L, main) {
     .replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')
     .replace(/<link[^>]*diag\.css[^>]*>\n?/g, '')
     .replace(/<script[^>]*diag\.js[^>]*><\/script>\n?/g, '')
+    // 2026-12-26 性能P2: 診断は遅延ローダー化したので、海外LPではローダーごと外す
+    .replace(/<!-- 診断シートは初期表示に不要なため[^\n]*\n<script data-diag-loader>[\s\S]*?<\/script>\n?/g, '')
     // 同意バナー圧縮（2026-12-26）反映のため consent.js の版を上げる（文言・同意ロジック不変）
     .replace('/assets/consent.js?v=20261217', '/assets/consent.js?v=20261226');
   const hreflang = [['en', INTL_PATH_OF.en], ['zh-Hans', INTL_PATH_OF.zh], ['ko', INTL_PATH_OF.ko], ['x-default', INTL_PATH_OF.en]]
@@ -1509,7 +1528,7 @@ function pageIntl(lang, L, main) {
     `<meta name="twitter:image" content="${SITE}/assets/og.png">`,
     hreflang,
     L.font ? `<link rel="preload" as="style" href="${L.font}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="${L.font}" rel="stylesheet"></noscript>` : '',
-    L.heroImg ? `<link rel="preload" as="image" href="${L.heroImg}" fetchpriority="high">` : '',
+    L.heroImg ? `<link rel="preload" as="image" href="${L.heroImg}"${srcsetAttr(L.heroImg, true).replace(' srcset=', ' imagesrcset=').replace(' sizes=', ' imagesizes=')} fetchpriority="high">` : '',
     '<link rel="stylesheet" href="/assets/lp-intl.css?v=20261226">',
     // site-polish は日本語LPの page() にだけ入っていて pageIntl に無く、英語版は手当て・
     // zh/koは未適用・再生成で英語版も消える状態だった（2026-12-26原因特定）。3言語共通で入れる
@@ -1544,7 +1563,7 @@ const ixKick = (t) => `<p class="ix-kicker">${t}</p>`;
 // 押し出していたため。文言は不変で順序だけ変更。写真高さ圧縮は lp-intl.css スマホ側）
 function ixHero(L) {
   return `<section class="ix-hero">
-<figure class="ix-hero-fig"><img src="${L.heroImg}"${dimAttr(L.heroImg)} alt="${esc(L.heroAlt)}" fetchpriority="high"><figcaption>${esc(L.imgNote)}</figcaption></figure>
+<figure class="ix-hero-fig"><img src="${L.heroImg}"${srcsetAttr(L.heroImg, true)}${dimAttr(L.heroImg)} alt="${esc(L.heroAlt)}" fetchpriority="high"><figcaption>${esc(L.imgNote)}</figcaption></figure>
 <div class="ix-hero-body"><div class="ix-in">
 ${ixKick(L.kicker)}
 <h1 class="ix-h1">${L.h1}</h1>
@@ -1677,7 +1696,7 @@ IX_COPY.en = (S) => ({
 });
 
 IX_COPY.zh = (S) => ({
-  htmlLang: 'zh-Hans', font: '/assets/fonts/fonts-zh.css', priceCity: 'osaka',
+  htmlLang: 'zh-Hans', font: '/assets/fonts/fonts-zh.css?v=20261226', priceCity: 'osaka',
   title: '在日本买房｜大阪·神户·京都都市圈的非公开房源与空置房 — AGEnt-YeLL',
   desc: '日元处于历史低位，海外买家正在买入日本房产。AGEnt-YeLL 专营日本本地市场难以出售的房产——空置房、继承房、不可重建地块，并可介绍未在公开门户发布的非公开房源。我们提供中文咨询，从询价到登记全程协助，价格以日元为准。欢迎联系。',
   crumb: '在日本买房',
@@ -1750,7 +1769,7 @@ IX_COPY.zh = (S) => ({
   },
 });
 IX_COPY.ko = (S) => ({
-  htmlLang: 'ko', font: '/assets/fonts/fonts-ko.css', priceCity: 'osaka',
+  htmlLang: 'ko', font: '/assets/fonts/fonts-ko.css?v=20261226', priceCity: 'osaka',
   title: '일본 부동산 구매｜오사카·고베·교토의 비공개 매물과 빈집 — AGEnt-YeLL',
   desc: '서울 집값과 엔저를 배경으로 일본 부동산을 찾는 한국인 구매자가 늘고 있습니다. AGEnt-YeLL은 일본 현지에서 팔기 어려운 집—빈집, 상속 주택, 재건축 불가 토지—을 전문으로 하며, 비공개 매물도 찾아드립니다. 한국어 문의 가능.',
   crumb: '일본에서 집 사기',

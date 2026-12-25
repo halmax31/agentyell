@@ -183,6 +183,28 @@ norikae 6,361地区、ウィジェット併記、partners反映確認、kaitori�
 
 ## 担当H完了 68cecf1e
 akiya文字の壁対策（動画/数字カード2帯/中間CTA/h3 19件/details2件/流れピンク誤爆打ち消し）、verify322/322、本番反映確認（midcta・動画・ak-sum・h3・FAQ52件）。
+- 公開完了（担当J）: commit 3e191ab3 push済み（E素材22763401含む）。本番4ページとも site-polish.css?v=20261226b・worry-{slug}-30s.mp4・#C93366 の反映をcurl実測、mp4/poster各200。
+
+## 担当H完了 68cecf1e akiya格上げ
+60秒動画軽量版、数字カード帯2本、中間CTA、h3 19件、段階的開示、verify322/322、本番確認。site-polish .flow-step誤爆はakiya側で打ち消し、本体修正要。
+
+## 担当J完了 3e191ab3 悩み4本
+site-polish読込、CTA AA色、テーマ別30秒動画差替（テロップ法務目視一致）、verify322/322、本番200。
+- 担当G公開後実測: commit 7b8e6228 push済み。本番fetch確認: en/zh/koとも200・site-polish v20261226b有・lp-intl v20261226・consent.js v20261226（圧縮版）・CTAがリードより前。390pxスクショ research/screenshots-2026-12-26/lp-buy-japan.png 更新（Chromeから本番へのトンネル接続が遮断されるため、同コミットのローカル描画。数値は上記実測どおり）。
+
+## 担当G完了 7b8e6228 buy-japan+同意バナー
+3言語site-polish、言語切替縦書き/横はみ出し解消、ヒーロー24svh+CTA前倒し、同意バナー37%→27%（文言・ロジック不変）、verify322/322、本番確認。
+残り: 日本語LPヒーロー高さ/CTA順序、consent.js版上げ焼き込み。
+
+## 公開前診断 2026-12-26 担当L lp/baikyaku-zeikin・sozoku・satei・kawanishi 再ビルド
+- 変更: 生成器（build-lp.js）で再ビルドし4本のみ反映（urenai/buy-japan不触）。lp.css v20261212g→v20261226c（下記ヒーロー修正で版上げ。生成器も同版数に更新）、site-polish v20261226b読込追加、テンプレ由来sell-house preload除去（kawanishiは自前ヒーローarea-kawanishi preload維持、sozokuはailekun維持）、baikyaku-zeikin FV 2,144→6,361地区。生成器既入りの法務文言も反映（差分目視済み）: CTA下「相談・査定は無料／売却の義務はありません（売却が成立した場合は仲介手数料がかかります）」追加、AI査定ボタン副文「データによる目安で、鑑定評価ではありません」、FAQ両手数料の事前開示、出典注記（当社集計・加重中央値・建物分推定差引）、声の抜粋（中略）明示、kawanishi台帳の「格安」タグ除去、フッター最終更新2026年12月26日。noindexは4本とも維持（robots実測）。
+- 【追加バグ修正】再ビルドだけではbaikyaku-zeikin/sateiのヒーロー不可視が残っていた: .lp-hero白文字前提なのにbaikyakuは濃色指定なし、sateiはlp-hero-data濃紺が後段.lp-fv暖色背景（同詳細度・後勝ち）で上書きされ、両方とも淡背景に白見出し・白リードでほぼ不可視（390px変更前スクショで確認）。修正: 生成器でbaikyakuにlp-hero-data付与、lp.cssの.lp-fv暖色を:not(.lp-hero-photo):not(.lp-hero-data)に限定。写真型（kawanishi/urenai等）は写真下地が濃紺に戻るのみで見た目不変。
+- ①ちゃちさ: 合格 — 360/390/430px変更前後比較。baikyaku/sateiは淡背景+白文字→濃紺グラデーション+白見出し・数字カード・リードが読める状態に復旧。sozoku/kawanishiは見た目維持（sozoku CTA文字がsite-polishで白化し締まった）。
+- ②動画・数字・図表・動き: 合格 — 主役数字は既存維持（baikyaku 17件/6,361地区、satei 183市区町村/6,361地区/15件、kawanishi 5件/52地区/6件、sozoku 17件）。動画追加なし（再ビルド範囲）。不要preload除去でLCP二重読み解消。
+- ③感覚読み: 合格 — 4本×360/390/430px全てscrollWidth=innerWidth（横はみ出し0）。390px h1 top163（sozoku142）でFV内に見出し・数字・リードが収まる。
+- ④CTA: 合格 — 導線・data-lp-cta不変。390px FV CTA上端: baikyaku LINE796 / sozoku AI査定524 / satei地区査定ウィジェットFV内・電話1231 / kawanishi電話647。同意バナー圧縮版はconsent.js版上げ待ち（担当G残り）で現状表示のまま。
+- 併用: verify-site.js 322/322パス。法務文言は生成器既入り分のみ反映し新規文言なし。390pxスクショ research/screenshots-2026-12-26/l-{baikyaku-zeikin,sozoku,satei,kawanishi}-390.png。
+- 結論: 公開可。
 
 ## 公開前診断 2026-12-26 担当O 日本語LPヒーロー24svh＋主CTA前倒し＋consent.js版上げ焼き込み
 変更: (1) assets/lp.css スマホ（≤759px）で写真ヒーローを上部24svhの帯に上限（従来FV全高が写真背景）。暗幕は帯下端で濃紺地（#071d4d）へ溶かし白文字の可読性維持、キャプションは帯上部へ。lp.css版数20261226d。(2) scripts/build-lp.js page()に fvCtaBeforeLead() 追加: 主CTA（lp-cta-fv）を長いリードより前へ移動（buy-japan ixHero型の日本語展開、文言不変・順序のみ）。kaitoriの法務明記（lp2-ok）は「hero直下CTA前」指定のため明記→CTAの順で一緒に前倒し。offerはリード後ろに残置。CTA無しLP（satei）・v2（sozoku）は対象外。(3) consent.js版上げ v20261217→v20261226 を生成器（build-lp.js page()、bake-consent-gate.js、bake-meta-pixel.js、build-ad-lp.js）と静的ページ263ファイルへ焼き込み（差分はconsent行のみを機械確認）。同意バナー圧縮（担当G）のキャッシュ反映用で、文言・同意ロジック不変。
@@ -195,6 +217,22 @@ akiya文字の壁対策（動画/数字カード2帯/中間CTA/h3 19件/details2
 - 未反映（競合範囲・要再ビルド）: lp/urenai・baikyaku-zeikin・kawanishi は生成器側で順序変更が効く状態（/tmp生成で順序確認済み）だが他担当編集中のため未再生成。lp/sozoku（v2・CTA無し）と lp/satei（FV CTA無し）は順序変更の対象外だが、lp.css v20261226d読込とconsent版上げは未反映。partners/index.html は他担当編集中（未コミット変更あり）のためconsent版上げ未適用。残り旧版consentはこの6ファイルのみ。
 - 結論: 公開可。
 
+## 担当L完了 86cecf20
+baikyaku-zeikin/sozoku/satei/kawanishi再ビルド（lp.css v20261226c・site-polish v20261226b・sell-house preload除去・baikyaku FV 6,361地区・生成器法務文言反映・noindex維持）＋baikyaku/sateiヒーロー不可視修正（lp-hero-data付与・.lp-fv暖色上書き除外）。verify322/322、360/390/430px横はみ出し0、本番4本HTML・lp.cssがcommitと完全一致をcurl実測（デプロイはbuild-cms再生成のため生成器同期済みが前提）。
+
+## 公開前診断 2026-12-26 担当K 地区/data site-polish読込・表カード化・固定バー見切れ修正（scripts/bake-data.js + data/** のみ）
+- 変更: (1) 生成器frame()に site-polish.css?v=20261226c（他ページ最新版数）読込を202ファイル全件へ追加。AA色（案内図#C93366=5.06:1・LINE#007A00=5.55:1）・focus-visible・reduced-motionが地区/dataへ波及。(2) 地区表（市区町村183件の地区表・/data/と府県6件の市区町村一覧・地区12件の近隣比較表）の min-width:560px 横スクロールを640px以下で1行=1カード化。列名は data-label で各値の左に表示、価格帯バーはカード内で全幅。数字・文言は表のまま（比較表captionの「表は横にスクロールできます」だけカード化に伴い削除）。PC幅は従来の表のまま。(3) 固定バー「案内図」見切れ修正: 原因はテンプレ nav{margin-left:40px} が .m-cta に漏れてバーが右へ40pxずれていたこと＋丸型LINEボタン（.float-btn-container）が案内図セルに重なっていたこと（重なり実測1,890px²）。生成器CSSで .m-cta{margin:0} とし、860px以下ではバー内LINE導線と重複する丸ボタンを非表示。
+- サンドボックス代表検証: 現行生成器の再生成が現行202ファイルと完全一致（ベースライン）を確認後、変更版で202件生成。差分は site-polish読込行・data-label・PAGE_CSS追加・caption1箇所のみで、title/meta/canonical不変・意図外差分0・5件未満地区の価格レンジ漏れ0を機械照合。本番ツリー生成物はサンドボックスと一致（担当Oのconsent.js版上げ行を除く。同行は作業ツリーに既に入っていたため本commitのdata差分にも含まれる）。
+- ①ちゃちさ: 合格 — 360/390/430px変更前後スクショ並列比較（代表3ページ）。横スクロールで右半分が切れていた表が、地区名見出し＋ラベル/値の整列カードになり、帯グラフも全幅で読める。色はブランド紺・淡青・AAピンク/緑のみ、カード入れ子なし（AI臭/図表チェック）。
+- ②動画・数字・図表・動き: 合格（既存維持） — 主役数字・価格帯バー・近隣横棒は不変で、カード内でも帯が全幅表示になり図表として読みやすくなった。動画は地区データページの性質上追加せず。prefers-reduced-motionはsite-polish経由で有効化。
+- ③感覚読み: 合格 — 3ページ×360/390/430px全て表ラッパーのscrollWidth=clientWidth（変更前は560〜606pxを294〜366px枠で横スクロール）、ページ横はみ出し0。カード内ラベル13.5px・値15px・地区名16.5px、参考値/成約バッジ12→13px。地区検索フィルタもカード表示で動作確認（「清和台」で2地区）。
+- ④CTA: 合格 — 固定バーが全幅（x=0・幅=画面幅）に戻り、案内図セルへの重なり0。電話/LINE/案内図の3導線・data-track・文言は不変で、色だけAA化。ミニ査定・無料AI査定導線も不変。
+- 併用: verify-site.js 322/322パス。法務文言・数字・title/meta不変、5件未満レンジ非表示維持。390pxスクショ research/screenshots-2026-12-26/{data-kawanishi-390,district-seiwadai-nishi-390,k-data-390,k-before-data-kawanishi-390}.png（公開commit同一コードのローカル描画、本番HTMLは別途実測）。
+- 結論: 公開可。
+
+## 担当L完了 86cecf20
+baikyaku-zeikin/sozoku/satei/kawanishi再ビルド、6,361地区、ヒーロー不可視追加修正、noindex維持、verify322/322、本番一致。
+
 ## 公開前診断 2026-12-26 担当M site-polish.css汎用クラス誤爆の本体修正＋版数d統一
 - 精査方法: site-polish全セレクタ×読込ページ（トップ/akiya/悩み4/partners/results/LP11/地区代表3）を390px実DOMで照合（マッチ数・最大要素寸法・computed色・非表示・コントラスト）＋ページ側CSSのバリアント定義（.cls.variantの色指定）全件照合。地区202件はクラス実在を全件grep（flow-step0件・cms-badge sold8件）。
 - 誤爆4件を本体で修正: ①.flow-step→.flow-card .flow-step（トップのピル限定。akiya流れ5行は透明地のまま、akiya側打ち消しは不要化・残置無害） ②.cms-badge→:not(.sold):not(.talk)（成約済の灰#5f6368・商談中の橙を復活。results17件＋地区8件） ③.cms-cta a→:not(.alt)（紺の副CTA復活） ④≤640pxの.hdr-sales/.sales非表示を撤廃（営業電話は隠さない2026-12-12指示。悩み4ページで営業電話が消えていた。復活に伴い360pxで番号が折れるため.hdr .req/.salesの電話だけ14.5px+nowrap）。意図通り確認: .guide-other淡地・.lang-pill非表示・footer白文字（全ページ紺地）・ピンク/緑地は全て小さいCTA/バッジのみ。白文字コントラスト警告は紺グラデーション地の誤検出と確認。
@@ -202,4 +240,71 @@ akiya文字の壁対策（動画/数字カード2帯/中間CTA/h3 19件/details2
 - 版数: 読込220ページ＋生成器3本（build-lp/build-cms/bake-data）をv20261226dへ統一。partnersは担当N編集中のため未更新（v20261226b残り、Nのcommit時にdへ）。
 - 実測: verify-site 322/322。390pxスクショ research/screenshots-2026-12-26/m-{akiya-flow,worry-header-360/390/430,results-badges,top-header}-390.png等。法務文言・数字・計測不変。
 - 結論: 公開可。
+- 公開完了（担当I2）: commit b0abaa9c（lp/urenai/index.html）＋895c48b8（生成器同期 build-lp.js lpUrenaiのみ、他担当の未commit変更は除外）。本番ビルドがLPを再生成するため生成器同期が必須だった。生成テスト（CMS_OUT=/tmp）で再生成後も横棒10本・チェック件数・CTA順序が残ることを確認。本番 https://agentyell.jp/lp/urenai/ 200、HTMLに ur-bars/ur-result/eeru-loop 反映をcurl実測（01:32 JST）。Chrome→本番直撮りはトンネル不可のため390pxスクショは公開コード同一のローカル描画。
+
+## 担当I2完了 b0abaa9c+895c48b8 urenai
+条件別横棒10本、診断連動パネル、FV CTA前倒し、エールくんループ、生成器同期、verify322/322、本番確認。
+
+## 公開前診断 2026-12-26 担当N /partners/ 図表・代表写真・動画・CTA格上げ（監査P1-2）
+- 変更: ヒーローCTA直下に数字カード3枚（成約実績17件HP掲載分/成約エリア13市町/相場データ6,361地区・関西183市区町村、いずれも既存数字のみ、カウントアップ1回・aria-label付き）。素材E軽量版 about-15s-web.mp4（876KB・本番200実測、テロップ全カット目視で数字・約束なし）を「15秒で見る」枠に組込（poster先行・preload=none・controls・autoplayなし）。紹介フロー3ステップを接続線＋矢印の流れ図化（到達で線が伸長、カード順次出現）。末尾の代表写真120×150→240×320px拡大＋キャプション、旧数字カード2枚を成約17件の種類別横棒（戸建12/土地4/マンション1、results掲載の既存内訳・合計17・最大12件=100%比例、到達で伸長）へ置換し/results/へリンク。CTAは高さ60px・主CTA矢印＋影、モバイルはメール/電話を2カラムで1行維持。site-polish v20261226d・consent.js v20261226へ版数統一（担当M/Oの残件回収）。
+- 法務: 既存本文・title/meta・data-trackは機械照合で不変（追加文言は動画見出しと既存数字のラベルのみ）。紹介料・提携条件の新規約束なし。
+- ①ちゃちさ: 合格 — 360/390/430px変更前後並列比較。ボタン折返し・6,361「地区」孤立・マンションラベル折返し・動画height720px固定・流れ番号の線被りを実測で見つけて全て修正。横はみ出し0（scrollWidth=innerWidth全幅）。
+- ②動画・数字・図表・動き: 合格 — 15秒動画（再生readyState4・進行実測）＋数字カード3枚＋内訳横棒3本（390px実測171/57/14pxで件数比例）＋流れ図の線・矢印。動きはtransform/opacityのみ。
+- ③感覚読み: 合格 — 本文15.5pxへ引上げ（約束/流れ/表/注記）、紺地ピンク文字を#FF8FB5、白地ラベルを#C93366へ。ヒーロー余白圧縮で390pxはCTA上端約509px・数字カードまでFV内（844px）。
+- ④CTA: 合格 — ヒーロー/末尾とも主CTA60px・#C93366（白文字5.06:1）、末尾メール318px幅。focus-visibleはsite-polish共通。prefers-reduced-motion実測でカウント・バー・線は静止最終形、JS無効でもnoscriptで表示。
+- 併用: verify-site.js 322/322パス。390pxスクショ research/screenshots-2026-12-26/partners.png 更新（同意済み状態・ローカル描画、本番HTML一致は公開後実測）。
+- 結論: 公開可。
+- 公開結果（担当K）: commit ecf15cf8（scripts/bake-data.js＋data202件）push済み。直後に担当Mが site-polish を v20261226d へ統一（data含む）。本番実測: /data/・/data/kawanishi/・/data/kawanishi/seiwadai-nishi/・/data/pref/hyogo/ 全て200、カード化CSS・data-label・site-polish読込あり、/data/kawanishi/ はHEADファイルと完全一致（cmp）。
+
+## 担当M完了 464bc256
+site-polish誤爆4件本体修正（flow-step/cms-badge/cms-cta/営業電話非表示撤廃）、220ページ版数d統一、verify322/322、本番確認。partners版数はN担当で上げる。
+
+## 担当K完了 ecf15cf8 地区/data
+site-polish読込202件、地区表モバイルカード化、固定バー見切れ修正、verify322/322、本番確認。
 - 公開完了（担当O）: commit 676f3666 push済み。本番実測: kaitori/norikae/zeikinとも200・lp.css v20261226d・consent.js v20261226・順序（見出し>数字>主CTA>リード、kaitoriは法務明記>主CTA）反映、assets/lp.cssはローカルと完全一致（24svh指定あり）。Vercelビルド（build-cms）が全LPを再生成するため、urenai/baikyaku-zeikin/kawanishi/sozoku/sateiも本番では順序・版数・consent反映済み（リポジトリ内の個別ファイルは次回再ビルド時に同期）。partnersのみconsent旧版（担当N編集中）。390pxスクショは本番HTML/CSS一致確認後、同一コードのローカル描画（Chromeから本番への接続遮断のため）。
+
+## 担当O完了 676f3666
+LPヒーロー24svh、主CTAリード前、consent版上げ263件、verify322/322、本番確認。partnersのみconsent旧版（N担当）。
+- 公開完了（担当N）: commit 00f80c18 push済み（partners/index.html＋390pxスクショのみ、他担当の未commit変更は除外）。site-polish v20261226d・consent.js v20261226統一も同commitに含む。本番 https://agentyell.jp/partners/ HTMLがリポジトリと完全一致をcurl実測（pn-nums/pn-chart/about-15s-web反映、mp4/poster/代表写真各200）。
+
+## 担当N完了 00f80c18 partners
+数字カード3枚、15秒動画、流れ図、代表写真240×320、成約内訳横棒、CTA60px、版数統一d/v20261226、verify322/322、本番一致。
+
+## 担当N完了 00f80c18 partners
+数字カード3枚、15秒動画、流れ図、代表写真240x320、種別横棒、版数統一、verify322/322、本番一致。
+## 第2波開始（01:35）P2・性能・SEO・再監査
+
+## 再監査S完了 research/overnight-reaudit-2026-12-26.md
+悩み4本全○、partnersほぼ解消。残P0: consent旧版5LP・版数不統一、results写真ゼロ、トップ動画5.7MB。P1: トップ導線、akiya本文、LP動画、taiken共通化。P2: fonts二重、旧色二重管理。
+
+## 公開前診断 2026-12-26 担当Q SEO技術点検（構造化データ/canonical/sitemap/robots/内部リンク/OGP/alt）
+- 点検範囲: 公開HTML282件（research/instagram/素材系除外）全件機械照合。/akiya/ title/meta不触、法務本文不変、判定窓タイトル不触。
+- 修正: ①staff/koji Person JSON-LD構文エラー（末尾カンマで全体が無効）修正 ②akiya/kanri・shien-hojin FAQ構造化データを可視FAQ全文と一致化（非表示Q1件・文言ずれ解消、kanri3→5問/shien3→4問）③area11件+buyer RealEstateAgentに営業時間（月〜土10:00-19:00、表示と一致）追加、buyer電話/住所/priceRangeを他ページ標準形へ統一 ④terms（noindex）をsitemap-mainから除去、sitemap index lastmod更新 ⑤akiya/kanri相談欄に体験査定リンク追加（悩み→地区/area/→査定の三角完成）⑥トップ悩みカード画像6件にalt補完（ヒーロー背景aria-hidden装飾はalt空が正のため不変）。
+- 点検結果: canonical自己参照282/282（404除く）、OGP title/description/image/url/type・twitter:card欠落0（og.png実寸1200x630、参照先実在0欠落）、title重複0、hreflang buy-japan 3言語相互一致、BreadcrumbList267件位置/URL不良0、Dataset202件、Article15件、口コミ/評価の構造化データ0（盛りなし）、FAQ18ページ133問全て可視一致、内部リンク切れ0、孤立index対象0、sitemap230URL死リンク0・noindex混入解消、robotsはSemrushBotのみDisallowでnoindex併用矛盾なし、img alt属性欠落0（空alt残8件は装飾）。
+- 残件（未修正・理由付き）: og:image:width/height・og:locale全ページなし（任意項目、生成器3本+静的への一斉追加は変更範囲大のため次回生成器改修時に）、blog/nini-baikyaku・blog/c/sellはCMS生成済みだがsitemap未収録（次回build-cmsでcms区画が再生成され収録される想定、要本番確認）、LD住所表記「火打1丁目20-10-1105」とフッター「火打1-20-10-1105」の表記ゆれ（同一住所、GBP表記確認後に統一）。
+- ①ちゃちさ: 合格 — 見た目変更はkanri相談欄の1行のみ（既存.sub様式流用）。②動画・数字・図表・動き: 既存維持（SEO技術修正のため追加なし）。③感覚読み: 合格 — 追加文1行・具体アンカー「体験査定で価格の目安を見る」。④CTA: 合格 — kanriに査定導線が増え、既存フォーム/LINE/電話は不変。
+- 併用: verify-site.js 322/322パス。法務文言・title/meta・計測不変。
+- 結論: 公開可。
+- 公開完了（担当Q）: commit 25394c54 push済み。本番実測: /akiya/kanri/ 体験査定リンク反映、sitemap-mainからterms消滅、blog/nini-baikyaku・blog/c/sellは本番sitemapに収録済み（CMSビルド生成）を確認。
+
+## 担当Q完了 25394c54 SEO技術
+282件照合、Person JSON-LD構文エラー修正、FAQ LD一致化、営業時間LD、sitemap terms除去、kanri査定リンク、alt補完、verify322/322、本番確認。
+
+## 公開前診断 2026-12-26 担当R /results/ 条件図解カード組込
+- 変更: 絞り込みパネル直下・事例グリッド直前に独立セクション「売りにくい条件のイメージ図」を追加。条件図解4枚（再建築不可/共有名義/残置物あり/相続登記未了、1200x800 WebP各約21〜25KB、lazy・width/height明示）をモバイル2列・760px以上4列で配置し、各カードは対応する悩みページ（/akiya/saikenchiku-fuka/ 等）へのリンク。事例カードの物件写真枠には入れていない。セクション直上に誤認防止注記「図は条件の説明用イメージで、成約事例の物件写真ではありません。各事例の条件はカードのタグをご覧ください。押すと条件別の相談ページへ進みます。」を置き、altにも「イメージ図（実物件の写真ではありません）」を明示（図内焼き込み注記と二重）。共有名義・残置物・相続登記未了は掲載実績の条件タグに無いため件数・実績とは結び付けていない。法務文言・実績表記（17件/5件/13市町）・title/meta・絞り込みJS・計測data-track既存分は不変（新規data-trackはresults-condition-* 4件のみ）。
+- 生成器同期: 本番ビルド（build-cms.js）が /results/ を再生成するため、results/index.html と scripts/build-cms.js（resultsConditionCards()）の両方へ同一内容を組込。CMS_OUTサンドボックス生成で図解セクションが再生成後も残ることを確認（生成差分は他担当のfonts/diag変更とAPI側リフォームあり件数の漂移のみで、本変更分は一致）。
+- 素材修正: 共有名義カードは青丸がタイトル「共有名義」と副題に重なっていたため、上部帯だけ再描画して丸を右側へ移し文字被りを解消（assets/img/results-condition-kyoyu.webp、文言・注記は不変）。
+- ①ちゃちさ: 合格 — 360/390/430px変更前後スクショ並列比較。360pxで「相続登記未了」の「了」孤立折返しを実測で見つけ、キャプション15px+nowrapで解消。カード入れ子・グラデ追加なし、色は既存の紺+AAピンク#C93366のみ（AI臭チェック）。
+- ②動画・数字・図表・動き: 合格 — 条件図解4枚が図表として機能。主役数字（17件/5件/13市町）と種別バーは不変。動画追加なし（実績一覧の性質上、事例到達を遅らせない）。lazy読込で初期表示は重くならない。
+- ③感覚読み: 合格 — 見出し19px・注記14px・キャプション15px。390px実測: セクション高469px・画像155x103px、事例グリッド開始1508→2004px。360/390/430/1280px全てscrollWidth=innerWidth（横はみ出し0）、画像4枚ともnaturalWidth=1200で読込完了。
+- ④CTA: 合格（既存維持） — 固定バー・末尾CTA・絞り込みは位置・文言とも不変。図解カードはタップ領域48px超（カード全体がリンク）で悩みページへ接続。
+- 併用: verify-site.js 322/322パス。390pxスクショ research/screenshots-2026-12-26/r-results-cond-390.png。
+- 結論: 公開可。
+
+## 公開前診断 2026-12-26 担当P 性能P2（生成器・共通資産のみ）
+- 実測（390px・DPR2・ローカル配信、テキストは本番gzipでさらに小）: 重い順はフォント＞ヒーロー画像＞diag。norikae初回フォント計1,431KB（Serif700 358KB＋Sans400/500/700/900各264〜268KB＋DM 12KB）、ヒーロー216KB、diag.js42KB+diag.css11.8KB（CSSはheadでレンダリングブロック）。トップはposter109KB＋動画5.7MB（preload=none）。
+- 変更: (1)fonts.css「二重link」はpreload非同期＋noscriptの正規パターンで実ダウンロードは1回のため除去せず、代わりに500ウェイト面を外し（使用は副文など小さい文字のみ→400代替）版数?v=20261226でキャッシュ更新。zh/koも同様。(2)diagは共通テンプレsell/index.html＋静的262ファイルで、head直読込→load後idle（timeout2.5s）/スクロール240px/操作でCSS→JS順に遅延読込。buy-japanは生成器でローダーごと除去（diag文字列0を生成物で確認）。(3)860w変種10枚を新規作成し、LP生成器lpFig/ixHeroにsrcset+sizes（変種実在時のみ）＋preload imagesrcset追随、トップヒーロー/カード4枚にもsrcset。LP11本は生成器出力で差分がsrcset/版数のみを確認して反映。(4)トップ＋広告LP6本の60秒動画を軽量版854x480（1.33MB）＋軽量posterへ。(5)bake-dataの繰り返しインラインstyle26箇所（5種）をPAGE_CSSクラスへ集約（宣言同一）。地区202件は本番ビルド生成で反映（サンドボックス生成で確認、results依存文言は本番値が入る）。
+- 削減量（実測）: norikae初回クリティカル約458KB減（フォント500 -266KB、ヒーロー216→78KB -138KB、diag54KBを初期表示後へ）。トップ: ヒーロー139→78KB、poster109→35KB、diag開始660→2,935ms（load後idle）、動画再生時5.71→1.33MB（-4.38MB）。kaitori/buy-japanヒーロー160→116KB、kawanishi173→128KB、urenai193→130KB。diag総量はidleで読むため不変（初期表示・INP競合の回避が目的、と明記）。
+- ①ちゃちさ: 合格 — 390px変更前後スクショ並列で見た目同一（p-norikae-390/p-top-390/p-data-390）。500→400は副文のみで目視差なし。②動画・数字・図表・動き: 既存維持 — 動画は同内容の軽量版、diagのFAB/入口は遅延後も表示確認（diagFab/diagEntry true）。③感覚読み: 合格 — 360/390/430px横はみ出し0。④CTA: 合格 — 主CTA・固定バー不変、FABはload後idleで出現（スクロール/操作では即時）。
+- 併用: verify-site.js 322/322。法務文言・title/meta・計測属性不変。残る最大要因はフォント残り約1.17MB（Serif700 358KB＋Sans3ウェイト796KB）で、900→700化やSerif削減は見た目変更を伴うため今回は見送り（次回判断材料）。
+- 結論: 公開可。
