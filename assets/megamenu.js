@@ -47,6 +47,12 @@
     groups.forEach(function (g) {
       var btn = g.querySelector('.mm-top');
       if (!btn) return;
+      /* 開閉ボタンとパネルを aria-controls で結ぶ（読み上げで開閉先が分かる） */
+      var panel = g.querySelector('.mm-panel');
+      if (panel) {
+        if (!panel.id) panel.id = 'mm-panel-' + (g.getAttribute('data-mm') || 'menu');
+        btn.setAttribute('aria-controls', panel.id);
+      }
 
       /* クリックで開閉を固定（タッチPC・キーボード操作向け） */
       btn.addEventListener('click', function () {
@@ -195,6 +201,7 @@
     overlay.setAttribute('aria-hidden', 'true');
 
     var drawer = el('nav', 'dw-drawer');
+    drawer.id = 'dw-drawer';
     drawer.setAttribute('aria-label', 'サイトメニュー');
     drawer.setAttribute('aria-hidden', 'true');
 
@@ -268,6 +275,7 @@
     btn.type = 'button';
     btn.setAttribute('aria-label', 'メニューを開く');
     btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'dw-drawer');
     btn.setAttribute('data-track', 'hamburger');
     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 6h17M3.5 12h17M3.5 18h17" stroke="#1C3B8C" stroke-width="2.2" stroke-linecap="round"/></svg>';
 

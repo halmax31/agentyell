@@ -399,6 +399,26 @@ for (const p of [...PAGES, ...LP_AD_PAGES, 'app/index.html', 'liff/index.html', 
   else fail(`${p}: ${problems.slice(0, 3).join(', ')}`);
 }
 
+
+// ---------- 15. メガメニューのaria-controls（2026-12-26夜通し第27弾） ----------
+// aria-expandedだけでは読み上げで開閉先が分からない。megamenu.jsがパネルへidを振り
+// ボタンへaria-controlsを設定する配線と、キャッシュ版数の更新を維持する。
+section('15. メガメニューのaria-controls');
+{
+  const js = fs.readFileSync(path.join(ROOT, 'assets/megamenu.js'), 'utf8');
+  const problems = [];
+  if (!js.includes("btn.setAttribute('aria-controls', panel.id)")) problems.push('mm-top aria-controls配線なし');
+  if (!js.includes("drawer.id = 'dw-drawer'")) problems.push('drawer idなし');
+  if (!js.includes("btn.setAttribute('aria-controls', 'dw-drawer')")) problems.push('hamburger aria-controlsなし');
+  if (problems.length === 0) pass('assets/megamenu.js: aria-controls配線 OK');
+  else fail(`assets/megamenu.js: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('megamenu.js?v=20261215b')) fail(`${p}: megamenu.js旧版数のまま`);
+  else pass(`${p}: megamenu.js版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
