@@ -698,7 +698,7 @@ function postEvidenceHtml(p, allResults, reviewsByCase, areas) {
 const AUTHOR_PERSON = { name: '瀧 幸治', jobTitle: '宅地建物取引士', url: SITE + '/staff/koji/' };
 const AUTHOR_LICENSE = '兵庫県知事（1）第300618号';
 function authorBlockHtml() {
-  return `<aside class="cms-author">
+  return `<aside class="cms-author" aria-label="監修者について">
   <p class="cms-author-label">監修</p>
   <p class="cms-author-name">${AUTHOR_PERSON.name}<span>（代表・${AUTHOR_PERSON.jobTitle}）</span></p>
   <p class="cms-author-org">合同会社エージェントエール<br>宅地建物取引業者 ${AUTHOR_LICENSE}</p>

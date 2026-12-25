@@ -874,6 +874,27 @@ for (const p of PAGES) {
   else pass(`${p}: track.js版数 OK`);
 }
 
+section('38. asideランドマークの名前付け');
+{
+  const problems = [];
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-cms.js'), 'utf8');
+  if (!gen.includes('<aside class="cms-author" aria-label="監修者について">')) problems.push('生成器の監修asideラベルなし');
+  let blogFiles = [];
+  try { blogFiles = require('child_process').execSync('git ls-files blog', { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(f => f.endsWith('/index.html')); } catch (e) { blogFiles = []; }
+  for (const rel of blogFiles) {
+    const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    if (text.includes('<aside class="cms-author">')) problems.push(`${rel}: 監修asideラベルなし`);
+  }
+  if (problems.length === 0) pass('asideランドマーク名前付け OK');
+  else fail(`asideランドマーク: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const unlabeled = (text.match(/<aside(?![^>]*aria-label)[^>]*>/g) || []).length;
+  if (unlabeled > 0) fail(`${p}: ラベル無しaside ${unlabeled}件`);
+  else pass(`${p}: asideラベル OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
