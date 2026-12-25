@@ -961,3 +961,12 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 作るたび診断：①ちゃちさ○ 通常時見た目不変、通知は紺地・黄枠・15pxで既存ブランド内 ②数字・図表○ 既存維持、電話番号と営業時間は従来文言 ③感覚読み○ 読み上げで成否が分かり、閉じるボタン44px、フォーカスを奪わない ④CTA○ 電話計測・導線不変、タッチ端末は確認なしで発信。法務文言/title/meta不変、/akiya/本文不触（版数行のみ）。
 - 本番実測：push直後時点で未反映（voice/blog/トップ/formともtrack.js版数l、form `phone-copy-status` 0件、track.js `ae-phone-notice` 0件、トップ200）。第45〜47弾まとめて反映再確認待ち。
 - 残り：第45〜47弾の本番反映再確認（voice `r-err`／`cb-err-top`／track.js版数m・`ae-phone-notice`）。従来の判断要は不変：実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+## 夜通し第48弾：新しいタブで開くリンクの予告
+- 本番反映再確認（第45〜47弾）：未反映のまま（voice `r-err`／トップ・form `cb-err`／track.js `ae-phone-notice` とも0件、track.js版数l、トップ200・Last-Modified 2026-12-25 23:15 UTC）。デプロイ遅れ継続。
+- 診断：`target="_blank"` が全ページ2,274件あるのに「新しいタブで開きます」の注記が無く、読み上げではタブが増えることが事前に分からなかった（WCAG G201）。公開ページのalert()残存は0件を確認済みで、次に効く穴はここだった。
+- 実行：track.jsで一括配線。aria-labelがあるリンクはラベル末尾へ追記、無いリンクは視覚的に隠したspan（ae-newtab-note）を末尾に追加。data-ae-newtabで二重注記防止、MutationObserverでドロワー等あとから生成されるリンクにも追随。track.jsを読まない404.htmlはLINEリンクへaria-labelで静的付与。版数track.js `20261226m→n` を267ページへ反映（404以外のHTML差分は版数行のみ機械確認）。
+- 検証：最小DOMテストで通常リンク／aria-label付き／注記済み／通常タブの4ケースと二重実行時の冪等性を確認。verify-site第36節追加で**2076/2076パス**。commit `093c7bbe` push済み（270ファイル、他作業research除外）。
+- 作るたび診断：①ちゃちさ○見た目不変（注記は視覚的に非表示）②数字・図表○既存維持 ③感覚読み○読み上げで新しいタブが事前に分かる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文不触（版数行のみ）。
+- 本番実測：push後約20秒時点で未反映（track.js `ae-newtab-note` 0件・版数l、トップ200）。第45〜48弾まとめて反映再確認待ち。
+- 残り：第45〜48弾の本番反映再確認（voice `r-err`／`cb-err-top`／track.js版数n・`ae-newtab-note`）。従来の判断要は不変：実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
