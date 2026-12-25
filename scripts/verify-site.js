@@ -620,6 +620,20 @@ for (const p of PAGES) {
   else pass(`${p}: track.js版数 OK`);
 }
 
+
+section('24. 査定フォームのエラー読み上げ');
+{
+  const html = readPage('form/index.html');
+  const problems = [];
+  if (!html.includes('id="assess-err" class="assess-err" role="alert"')) problems.push('assess-errにrole=alertなし');
+  if (!html.includes('id="zip-msg" role="status" aria-live="polite"')) problems.push('zip-msgにaria-liveなし');
+  if (!html.includes("setAttribute('aria-invalid','true')")) problems.push('aria-invalid配線なし');
+  if (!html.includes("setAttribute('aria-describedby','assess-err')")) problems.push('aria-describedby配線なし');
+  if (!html.includes("removeAttribute('aria-invalid')")) problems.push('aria-invalid解除なし');
+  if (problems.length === 0) pass('form/index.html: エラー読み上げ配線 OK');
+  else fail(`form/index.html: ${problems.join(', ')}`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

@@ -432,7 +432,7 @@ select{
           <input type="text" id="f-zip" placeholder="123-4567" maxlength="8" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9-]/g,'');if(this.value.replace(/-/g,'').length===7)doZipLookup()">
           <button type="button" class="zip-btn" onclick="doZipLookup()">住所検索</button>
         </div>
-        <div class="zip-msg" id="zip-msg"></div>
+        <div class="zip-msg" id="zip-msg" role="status" aria-live="polite"></div>
         <div class="zip-manual"><button type="button" class="zip-manual-btn" onclick="enableManualAddr()">郵便番号が分からない・見つからない場合はこちら（住所を手入力）</button></div>
       </div>
 
@@ -607,7 +607,7 @@ select{
 
     <div class="consent-note">「査定結果を表示」を押すと、<a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとして扱います。</div>
 
-    <div id="assess-err" class="assess-err" hidden></div>
+    <div id="assess-err" class="assess-err" role="alert" hidden></div>
     <button type="button" id="assess-submit-btn" class="btn-submit" onclick="doAssess()">査定結果を表示</button>
     <div class="submit-note">※土地面積を入れると概算額が表示されます<br>金額が出せない場合は、メールで受け取る設定のときに限り、担当者が個別にご連絡します</div>
     <div class="submit-note">※業者さまからの営業・勧誘は、ヘッダーの営業用番号へお願いします。査定フォームからの営業連絡には対応いたしかねます。</div>
@@ -1117,8 +1117,10 @@ var assessPhase='idle'; // idle | loading | fallback | done
 function assessError(msg,el){
   var box=document.getElementById('assess-err');
   if(box){box.textContent=msg;box.hidden=false;}
-  document.querySelectorAll('#form-section .miss').forEach(function(n){n.classList.remove('miss');});
+  document.querySelectorAll('#form-section .miss').forEach(function(n){n.classList.remove('miss');n.removeAttribute('aria-invalid');n.removeAttribute('aria-describedby');});
   if(el){
+    el.setAttribute('aria-invalid','true');
+    el.setAttribute('aria-describedby','assess-err');
     var det=el.closest?el.closest('details'):null;
     if(det&&!det.open) det.open=true;
     el.classList.add('miss');
@@ -1131,7 +1133,7 @@ function assessError(msg,el){
 function clearAssessError(){
   var box=document.getElementById('assess-err');
   if(box){box.hidden=true;box.textContent='';}
-  document.querySelectorAll('#form-section .miss').forEach(function(n){n.classList.remove('miss');});
+  document.querySelectorAll('#form-section .miss').forEach(function(n){n.classList.remove('miss');n.removeAttribute('aria-invalid');n.removeAttribute('aria-describedby');});
 }
 
 // 査定実行
