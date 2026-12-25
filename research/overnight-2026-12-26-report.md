@@ -1112,3 +1112,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証: verify-site第53節追加（PAGES全件＋生成器の動画参照版数統一、第44節の字幕track文字列も版数付きに同期）で **3062/3062パス**。commit `8dcde7fc`（27ファイル、他作業research除外）push済み。本番はpush直後時点で未反映（トップに版数付き参照0件・版数付きVTT/動画404・トップ200・research 404維持、デプロイ遅れ）。
 - 作るたび診断: ①ちゃちさ○見た目不変（ポスター・動画が表示されるようになる） ②数字・図表○既存維持、字幕も届く ③感覚読み○動画が見られる前提が既存訪問者にも回復 ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文は版数付与のみ。
 - 残り: 第64・65弾の本番反映再確認（assets/video/about-top60-ja.vtt?v=20261226・about-top60-web.mp4?v=20261226・worry動画が200、トップに版数付き参照、research/等内部資料が404のまま）。従来の判断要は不変: 実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+### 第66弾（Permissions-Policyで現在地機能が常時失敗していた是正）
+- 本番反映再確認（第64・65弾）: 未反映のまま。assets/video/about-top60-ja.vtt?v=20261226・about-top60-web.mp4?v=20261226 とも404、トップ200、research/ 404維持、track.js版数r。デプロイ遅れ継続。
+- 診断: vercel.jsonのPermissions-Policyが `geolocation=(), microphone=(), camera=()` で、本番ヘッダーでも同値を確認。`geolocation=()` は自サイトでも位置情報を遮断するため、エリア一覧の「現在地の相場を見る」（assets/geo-area.jsのnavigator.geolocation.getCurrentPosition）は許可ダイアログすら出ず必ず失敗表示になる導線の穴だった。第64弾の.vercelignore巻き込みと同型の「設定が機能を殺していた」事故。あわせてトップは現在地ボックス（data-geo-area）が無いのにgeo-area.css/jsだけ読み込む死荷重（約10KB）だった。
+- 修正: Permissions-Policyを `geolocation=(self), microphone=(), camera=()` へ（自サイトのみ許可、使わないmic/camera遮断は維持）。トップの未使用geo-area.css/js読込2行を除去。テスト空間（git worktree）で先行検証後に本番ツリーへ適用。
+- 検証: verify-site第54節追加（vercel.jsonのPermissions-Policy整合＋PAGES全件でgeo-area読込と現在地ボックスの対応）で **3120/3120パス**。commit `afd18ac5`（3ファイル、他作業research除外）push済み。本番はpush後約20秒時点で未反映（Permissions-Policy旧値geolocation=()・トップgeo-area参照2件・字幕VTT404・トップ200維持、デプロイ遅れ）。
+- 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持、現在地から地区相場が出る前提が回復 ③感覚読み○許可すれば現在地の相場が見られ、許可しない場合は従来どおり一覧・検索案内 ④CTA○導線・計測・文言不変（位置情報は国土地理院API変換のみ・保存なしの既存注記どおり）。法務文言/title/meta不変、/akiya/不触。
+- 残り: 第64〜66弾の本番反映再確認（Permissions-Policy geolocation=(self)・字幕VTT/動画200・トップgeo-area参照0件、research/等404維持）。従来の判断要は不変: 実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
