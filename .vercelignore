@@ -47,3 +47,6 @@ gas-analytics
 gas-analytics/**
 README.md
 LICENSE
+
+# リポジトリ設定ファイル（本番200だったため除外）
+.gitattributes
