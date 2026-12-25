@@ -231,7 +231,7 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${img}">`,
     '<link rel="stylesheet" href="/assets/cms.css?v=20261215b">',
-    `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261226a' : '20261226a'}">`,
+    `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261226c' : '20261226c'}">`,
     v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261213a">' : '',
     '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226b">',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
@@ -674,7 +674,7 @@ ${ctaBlock('end', '', [ctaLink('assess', 'end', { primary: true }), ctaLink('pho
 function lpBaikyakuZeikin(D) {
   const R = D.results;
   const main = `
-${sec('fv', 'lp-fv lp-hero', `${kicker('家を売ったら、税金はどうなる？')}
+${sec('fv', 'lp-fv lp-hero lp-hero-data', `${kicker('家を売ったら、税金はどうなる？')}
 <h1 class="lp-h1">売ったときの税金は、<br><em>利益が出た分</em>にかかります</h1>
 ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
 <p class="lp-lead">売却価格そのものに税金がかかるわけではありません。買ったときの費用などを差し引いて、利益（譲渡所得）が出た場合に、その分へ課税される仕組みです。ここでは一般的な仕組みと、よく使われる特例の概要だけを整理します。ご自身の場合にいくらかかるかは、税理士や税務署でご確認ください。</p>

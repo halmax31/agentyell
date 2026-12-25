@@ -422,7 +422,9 @@ body[data-lp="sozoku"] .lp-sec::before{display:none}
    LP全体を暖白（#FFFBF5）にし、交互セクションは薄ピンク寄りに統一。カードの白は残す。 */
 .lp{background:#FFFBF5}
 .lp-sec-warm{background:#FFF1F6}
-.lp-fv{background:linear-gradient(180deg,#FFF9F0 0%,#FFF1F6 100%)}
+/* 写真/データ型ヒーローは濃色背景が前提（白文字）。暖色FV背景で上書きすると
+   baikyaku-zeikin/satei で見出し・リードが不可視になるため除外（2026-12-26 担当L） */
+.lp-fv:not(.lp-hero-photo):not(.lp-hero-data){background:linear-gradient(180deg,#FFF9F0 0%,#FFF1F6 100%)}
 .lp2-end{background:linear-gradient(180deg,#FFFBF5 0%,#FFF1F6 100%)}
 .lp h1,.lp h2{text-wrap:balance;overflow-wrap:break-word}
 .lp p,.lp li,.lp td{overflow-wrap:break-word}
