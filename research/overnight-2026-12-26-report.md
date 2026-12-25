@@ -1,11 +1,11 @@
 # 夜通し作業レポート 2026-12-26朝
 
-## 朝報告サマリー（担当Z最終集約・2026-12-26 02:00 JST時点）
+## 朝報告サマリー（第6波担当AE最終再監査・2026-12-26 02:15 JST時点）
 開始: 2026-12-26 01:06 JST（ハルマ「明日の朝までトークン使い続けてやってみて」）
-制約遵守: 支払い・課金・広告開始・父名義手続きなし / 法務文言不変 / /akiya/ title・meta不触（判定窓）/ 各変更は公開前診断＋verify322/322＋360/390/430px横はみ出し0確認後
-結論: 対象22URL全て本番200・CSS版数20261226f統一・assets旧色は意図的セレクタ1件のみ。残りは下記「残り・要確認」のみ。
+制約遵守: 支払い・課金・広告開始・父名義手続きなし / 法務文言不変 / /akiya/ title・meta不触（判定窓）/ 各変更は公開前診断＋verify322/322＋360/390/430px横はみ出し0確認後。AEは読み取り＋本レポート集約のみ（ページ変更なし）。
+結論: 対象22URL全て本番200・旧色inline 0件・og寸法/locale全22URL有・verify322/322（AE再実行）。致命的な残件なし。残りは下記「残り・要確認」のみ。
 
-### 変更一覧（commit、00:54〜02:00の39件から主要分）
+### 変更一覧（commit、00:54〜02:11の45件から主要分）
 - 導線・計測: 体験査定ファネルイベント103d58af / ヒーロー直下2択昇格8353d46f / 悩み2本公開b07590ba
 - 格上げ第1弾: 悩み4本9ecca4be / トップ・akiya P0 db22e04a / LP index化5本32f2d1a9 / partners7cf66497
 - 担当A〜D: LP FV不可視・横はみ出し解消d01a465d / 地区図解a53c0452 / results図表化+FAQ絞り込みba5c5c86 / AA色・focus-visible ca72fbb8 / taiken格上げea4448ac
@@ -13,32 +13,36 @@
 - 第2波P〜T: SEO技術25394c54 / 性能（diag遅延・フォント-266KB・動画5.7→1.3MB）806b1a28 / results条件図解8561672b / 版数統一+法務注記色修正f7bb1cc3
 - 第3波U2〜X: トップ初期表示リンク77→57 4e0c7399 / akiya本文図解化+CTA初出820→466px f7e1a4c3 / LP10本に15秒動画cc7dd2cd / 旧色126件→AA色・版数f統一4891a3f0
 - 第4波Y: diag FAB吹き出し被り解消（初期非表示→スクロールで一度だけ表示）＋area旧色136件AA化・diag版数g統一53259ffd
+- 第5波AA〜AC: inline旧色1,264件物理除去32d290b9 / og寸法・locale268ページ＋taiken site-polish読込d53c5f1c / results h2=3・h3=17階層化＋悩みチェックaria静的出力27件70d8d707
 - 素材: 圧縮動画・悩み別30秒・条件図解22763401。各担当の診断・実測詳細は本文各節。
 
-### 最終本番実測（担当Z、02:00 JST）
-| 対象 | HTTP | 版数 | 旧色inline |
-|---|---|---|---|
-| トップ / akiya | 200 / 200 | site-polish・impact f、consent/fonts 20261226 | 4 / 2 |
-| 悩み4本（共有名義・再建築不可・相続登記・残置物） | 全200 | site-polish・worry f | 0 |
-| LP9本（urenai/norikae/kaitori/zeikin/baikyaku-zeikin/sozoku/satei/kawanishi/buy-japan） | 全200 | site-polish・lp・cms・impact f（buy-japanはlp-intl b） | 各3 |
-| results / partners / taiken | 全200 | f（taikenはsite-polish未読込・consent 20261226） | 3 / 1 / 0 |
-| data / data川西 / 地区・清和台西 / area川西 | 全200 | f（areaはsite-polish未読込、diag g） | 6 / 6 / 6 / 0（担当Y反映後02:03再実測） |
-- assets CSS11本（site-polish/lp/lp-intl/cms/impact/worry/diag/geo-area/megamenu/revamp/satei-switch）全200、旧色#E84080/#06C755/#00B900はsite-polishのbtn-gw属性セレクタ1件のみ（意図的維持）。
-- 横はみ出し代表: トップ/akiya/共有名義/norikae/buy-japan/urenai/results/partners/taiken/data川西/清和台西/area川西の12ページ×360/390/430px＝36通り全てscrollWidth=innerWidth（Chrome→本番接続遮断のため、版数一致を確認した同一コミットのローカル描画で実測）。
-- 担当Y反映を02:03再実測: トップ/akiya/area川西/area一覧ともdiag.css/js v20261226g、area旧色inline 0件。
-- verify-site.js 322/322パス（担当Z再実行）。
+### 最終診断4項目（担当AE、対象22URL全件・本番HTML実測02:12〜02:15 JST）
+診断: ①ちゃちくないか ②動画・数字・図表・動き ③感覚読み（50〜60代スマホ） ④CTAが目に入るか。AE実測は本番HTTP・旧色・版数・og・video/img/svg/table・見出し・CTA計測属性の全件照合＋verify再実行。3幅横はみ出し・computed色・CTA位置は各担当の直近実測（本文各節）を継承し、AEでは再描画していない。
+| 対象 | HTTP/旧色 | ① | ② | ③ | ④ | 根拠 |
+|---|---|---|---|---|---|---|
+| トップ / akiya | 200/0・200/0 | ○ | ○ | ○ | ○ | 動画各1、svg27/25、akiya h2=13/h3=19、CTA計測56/26、電話7/6 |
+| 悩み4本（共有名義・再建築不可・相続登記・残置物） | 全200/0 | ○ | ○ | ○ | ○ | テーマ別30秒動画各1、表1〜2、チェックaria-pressed 7/8/6/6件、CTA計測各9 |
+| LP9本（urenai/norikae/kaitori/zeikin/baikyaku-zeikin/sozoku/satei/kawanishi/buy-japan） | 全200/0 | ○ | ○ | △ | ○ | 15秒動画各1（urenaiはループ）、主CTAリード前。△はnorikae/kaitori/sozoku/sateiのh3=0（h2=5〜9で骨格は通る）。buy-japanは電話0でメールCTAが主 |
+| results | 200/0 | △ | ○ | ○ | ○ | △は事例写真ゼロ（条件図解4枚+種別バーで代替、svg23）。h2=3/h3=17、CTA計測19 |
+| partners / taiken | 200/0・200/0 | ○ | ○ | ○ | ○ | partners15秒動画+内訳横棒、taiken動画+数字カード+site-polish読込済み（footer法務注記色維持） |
+| data / data川西 / 地区・清和台西 | 全200/0 | ○ | ○ | △ | ○ | 動画なしはデータページの性質上。価格帯・横棒・表カード化済み（svg23〜24）。△はh3=0 |
+| area川西 | 200/0 | △ | ○ | ○ | ○ | △はsite-polish未読込（担当Yがinline直接AA化を選択、旧色0・impact f）。img12/svg24/表4、h2=20/h3=11、CTA計測22 |
+- 版数: site-polish/lp/cms/impact/worry等は20261226f、diag g、worry.js h、lp-intl b（buy-japan）が最新。assets CSS12本の旧色#E84080/#06C755/#00B900は0件（btn-gw属性セレクタも担当AAで除去済み）。
+- og:image:width/height＋og:localeは対象22URL全件有（buy-japan en_US、zh/koは各言語locale）。
+- verify-site.js 322/322パス（担当AE再実行）。本番とリポジトリの差分はLP各+3B（空行）・results/dataのビルド生成差分のみで、表示・法務文言への影響なし。
 
 ### スクショ
-research/screenshots-2026-12-26/ 全74枚（390px中心）。本集約commitで未commit33枚を新規追加＋2枚更新（data-kawanishi-390 / district-seiwadai-nishi-390。y-*4枚は担当Y commit 53259ffdに収録済み）。代表: top.png / akiya.png / partners.png / taiken.png / lp-{urenai,norikae,kaitori,zeikin,buy-japan}.png / x-before・x-after-*.png / y-before・y-after-*.png。
+research/screenshots-2026-12-26/ 全80枚（34MB、390px中心）。AE確認: 全80枚git追跡済み・未commit/未追跡0枚。第5波分aa-*4枚・ac-*2枚も収録済み。代表: top.png / akiya.png / partners.png / taiken.png / lp-{urenai,norikae,kaitori,zeikin,buy-japan}.png / x-before・x-after-*.png / y-before・y-after-*.png / aa-after-*.png / ac-{results-hierarchy,kyoyu-check}-390.png。
 
 ### 残り・要確認
 1. 要確認（ハルマ判断）: 実機での見た目最終確認（ちゃちさ）/ results価格ヒストグラム可否（景表法論点は本文担当C節）/ フォント残り約1.17MBの削減（900→700・Serif削減は見た目変更を伴う）。
-2. inline旧色の物理除去（areaは担当Yで0件化。残りはトップ4/akiya2/LP各3/results3/partners1/data各6で、表示は--pink再定義＋site-polish上書きでAA化済み。生成器・テンプレ側の次回作業）。
+2. 対象外の旧色残存125件・48ファイル（blog57/lp-ad18/form12/line-admin5/akiya下層4/scripts4等、AE実測。対象22URLとassets CSSは0件）。次回範囲で物理除去。
 3. diag FAB吹き出しの被りは担当Yで解消。FAB円本体（62px）の初期表示でのリード文左端への重なりは導線維持とのトレードオフで残置（要確認）。
 4. results事例写真ゼロのまま（実写必須・生成代替不可。条件図解で代替済み、写真入手が前提）。
-5. og:image寸法/locale未設定、LD住所表記ゆれ（GBP表記確認後に統一）。
-6. リポジトリ個別ファイルの版数同期一部（kaitori/norikae/zeikin/buy-japanのcms版数、data202件のcms版数は次回再ビルド/bake時。本番ビルド生成分は反映済み）。
-7. 他担当の無関係な未commit変更13ファイル（HANDOFF.md・research各資料・results/index.html等）は本commitに含めていない。
+5. LD住所表記ゆれ（「火打1丁目20-10-1105」と「火打1-20-10-1105」併存、GBP表記確認後に統一）。og寸法/localeは担当ABで解消済み。
+6. area系site-polish未読込（focus-visible等の共通指定が波及しない。旧色は直接AA化済みで表示は問題なし）。
+7. LP4本・data3件のh3=0（h2骨格で感覚読みは通るが、見出しジャンプの細分化は次回）。
+8. 他担当の無関係な未commit変更12ファイル（HANDOFF.md・research各資料・results/index.html等）は本commitに含めていない。results本番の「リフォームあり8件」はビルド生成側のデータ漂移で、リポジトリ側7件とは次回再生成で同期。
 
 ---
 
@@ -448,6 +452,10 @@ assets CSS旧色126件→AA色、版数f統一271ファイル、verify322/322、
 ## 担当Y完了 53259ffd
 diag吹き出し初期非表示→スクロール後表示→7秒消去、area旧色136件AA化、verify322/322、本番確認。
 
+## 最終集約Z完了 dcb0b8f3+c8792b7a
+朝報告サマリー冒頭追加、スクショ全74枚、全ページ200・版数統一・横はみ出し36通り0、verify322/322。
+## 第5波開始（02:03、朝まで継続）
+
 ## 公開前診断 2026-12-26 第5波担当AB og寸法/locale＋taiken polish
 - 変更①（生成器3本＋静的268ページ）: og:image直後にog:image:width/height＋og:localeを追加。og.png使用243ページは1200/630、ブログ・area写真25ページは実寸（例1080x720・640x427）をPIL実測で記載（一律1200x630は実寸と違うため不採用）。生成器はbuild-cms（画像ヘッダから実寸を読むogImageSize追加、全22種のog画像でPILと一致・外部/欠損は寸法省略）/bake-data/build-lp（og.png固定1200/630）。localeはja_JP、buy-japanのみen_US/zh_CN/ko_KR（生成器pageIntlも言語別）。og無し14件は全てnoindex/内部用で対象外。title/meta内容・法務文言は不変（HTML差分は追加3行のみ、他担当編集中のakiya悩み4件・resultsは自分のhunkのみcommit）。
 - 変更②（taiken）: site-polish.css?v=20261226f読込。ただしpolishのfooter白文字（紺地フッター用）が淡地taikenの法務注記を消すため、直後にfooter{color:var(--muted)!important}で戻した。クラス衝突は.reqのみで.hdr配下限定のため影響なしを実測確認。
@@ -482,3 +490,16 @@ diag吹き出し初期非表示→スクロール後表示→7秒消去、area�
 
 ## 担当AC完了 70d8d707 results h2階層＋悩みチェック静的出力
 節h2=3・事例h3=17（文言不変・生成器同期）、悩み4本チェック27件aria-pressed/controls＋status静的出力、JS無効でも状態・読み方可読、verify322/322、本番確認。
+
+## 担当AC完了 70d8d707
+results h2 20→3+h3 17階層化、悩みチェックaria静的出力27件、verify322/322、本番確認。
+
+## 担当AB完了 d53c5f1c
+og寸法/locale268ページ（実寸記載）、taiken polish読込、verify322/322、本番確認。
+
+## 担当AA完了 32d290b9
+inline旧色1,264件物理置換、本番旧色0件、verify322/322。範囲外126件（blog/lp-ad/form等）残り。
+## 第6波開始（02:11）
+
+## 第6波担当AE完了（最終再監査・朝報告更新）
+対象22URL全件本番200・旧色0・og寸法/locale全件有・verify322/322再実行、最終診断4項目を冒頭サマリーに表化（△はLP/dataのh3=0・results写真ゼロ・area polish未読込のみ）、スクショ全80枚追跡済み・未commit0枚を確認、残り・要確認8件に棚卸し更新。ページ変更なし、レポート集約のみ。
