@@ -749,3 +749,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行: llms.txt新設（会社名・免許番号・代表瀧幸治、相談査定無料＋成約時仲介手数料＋当社以外費用、当社買取でない旨、対応11市町、相談/悩み4本/データ/実績/会社情報へのリンク15件、専門家振り分け）。文言は既存公開文言の範囲のみ、新規の数字・主張なし。リンク先15件の実ファイル存在を機械確認。.vercelignoreへ .gitattributes 追加。commit 2decd8be push済み、verify322/322。
 - 本番実測: デプロイ反映後 /llms.txt 200、/.gitattributes 404、トップ200維持。
 - 診断4項目: ①ちゃちさ○ ページ見た目変更なし ②数字・図表○ 既存維持、根拠なし数字なし ③感覚読み○ 結論先行・短文の案内 ④CTA○ 相談・体験査定・フォームを冒頭に配置。法務文言/title/meta不変、/akiya/不触。
+
+## 夜通し第22弾（06:37〜、robots内部除外＋最終サマリー完成）
+- 診断: 第19弾で内部4ページにnoindexヘッダーを付けたが、robots.txtは全許可でクロール自体は可能だった（progressはトークンURL）。追跡トップレベル全数点検でvercel.json/.gitignore/.vercelignore/tools等は404確認済み、露出残りはrobotsのみ。
+- 実行: robots.txtの許可5群（*/GPTBot/ClaudeBot/PerplexityBot/AhrefsBot）全てに /progress/ /app/ /line-admin/ /liff/ /scripts/ のDisallow追加（特定UA群は*を上書きするため各群に明記）。commit d85fbbf2 push済み、verify 322/322、法務文言/title/meta不変。
+- 作るたび診断: ①ちゃちさ○（見た目変更なし）②動画・数字・図表○（既存維持）③感覚読み○ ④CTA○（導線不変、内部URLのクロール防止のみ）。
+- 本番実測: push直後は旧robots（Disallow1件=SemrushBotのみ）でデプロイ反映待ち。トップ200維持。
