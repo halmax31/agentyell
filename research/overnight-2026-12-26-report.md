@@ -1036,3 +1036,12 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 作るたび診断：①ちゃちさ○見た目不変（字幕は再生コントロールから選択） ②数字・図表○既存維持、動画の内容が文字でも追える ③感覚読み○無音でも60・90秒動画の筋が分かる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文は字幕track追加のみ。
 - 本番実測：push直後時点で未反映（字幕VTT 2件とも404、トップ/aboutのtrack 0件、200維持）。第54〜56弾まとめて反映再確認待ち。
 - 残り：第54〜56弾の本番反映再確認（site-polish.css版数l・forced-colors／form role=checkbox／about-top60-ja.vtt・about-full90-ja.vtt）。15秒動画の字幕はa1s/a9s逐語確認後に追加。従来の判断要は不変：実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+## 夜通し第57弾：選択肢グループの名前付け（lp-adチェック・口コミ星評価）
+- 本番反映再確認（第54〜56弾）：未反映のまま。トップ・form・aboutとも200、site-polish.css版数20261226k・forced-colors 0件、form role=checkbox 0件、字幕VTT 2件とも404。デプロイ遅れ継続。
+- 診断：lp-ad6本の「当てはまりますか？」チェック群は見出しとチェックボックス群の関連付けが無く、チェック後のhint文（「nつ当てはまりました」）もaria-live無しで読み上げられなかった。口コミの星評価はラベルがtitle属性と「★」のみで、読み上げでは何星か分からず、グループ名も無かった（tax-checkのラジオはfieldset+legend済みで問題なしと確認）。
+- 実行：lp-adチェックsectionにrole=group＋aria-labelledby=check-title（h2にid付与）、hintにrole=status・aria-live=polite。生成器build-ad-lp.js同期。voice星評価にrole=radiogroup・aria-label「評価（任意）」、各ラジオにaria-label「n星」。テスト用コピーで属性追加のみの差分と生成器構文を確認後に適用。
+- 検証：verify-site第45節追加で **2598/2598パス**。commit `a0b86539` push済み（9ファイル、他作業research除外）。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持、当てはまった件数が読み上げでも分かる ③感覚読み○チェック群の見出しと星の数が読み上げで分かる ④CTA○導線・計測・送信内容・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番実測：push直後時点で未反映（voice radiogroup 0件・lp-ad check-title 0件、トップ200）。第54〜57弾まとめて反映再確認待ち。
+- 残り：第54〜57弾の本番反映再確認（site-polish.css版数l・forced-colors／form role=checkbox／字幕VTT／voice radiogroup・lp-ad check-title）。従来の判断要は不変：実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
