@@ -105,4 +105,4 @@
 - **第19弾（06:26〜、内部ページヘッダー）**: progress/app/line-admin/liffに X-Robots-Tag noindex,nofollow / Cache-Control no-store / Referrer-Policy no-referrer を追加（progressのトークンURL漏えい防止。commit 980fc34d＋0abb33ff、verify322/322、本番/progress/で反映・トップ通常ヘッダー維持を実測）。診断4項目は見た目変更なしで既存維持。
 - **第20弾**: gas-analytics/README/LICENSEをデプロイ除外（本番404実測、commit 90b6927c）。
 - **第21弾**: llms.txt新設（AI検索向け、既存公開文言のみ・リンク15件実在確認）＋.gitattributes除外（本番200/404実測、commit 2decd8be）。
-- **第22弾（最終）**: robots.txtで内部ページ（progress/app/line-admin/liff/scripts）を許可bot5群全てでDisallow（commit d85fbbf2、verify322/322）。追跡トップレベルの露出点検完了（vercel.json等404確認）。本番反映はデプロイ待ち時点で記録。
+- **第22弾（最終）**: robots.txtで内部ページ（progress/app/line-admin/liff/scripts）を許可bot5群全てでDisallow（commit d85fbbf2、verify322/322）。追跡トップレベルの露出点検完了（vercel.json等404確認）。本番反映実測済み（5群分Disallow確認）。
