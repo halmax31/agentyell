@@ -6,12 +6,14 @@
 .ix{--ix-pink:#C93366}
 /* P1-6 フォーカス可視化（全ページ共通）: 紺アウトライン+黄リングの二重で白地/紺地/CTA色地のどれでも見える */
 :focus-visible{outline:3px solid #0F2660!important;outline-offset:2px;box-shadow:0 0 0 6px #FFD166}
-/* ピンク地に白文字のCTA・バッジ（旧#E84080=3.83:1 → #C93366=5.06:1） */
-.btn-hdr,.btn-lg,.btn-pk,.float-pk,.hero-direct .hd-form,.quiz-cta,.quiz-chip.on,.quiz-step,.flow-step,.cb-form button,
+/* ピンク地に白文字のCTA・バッジ（旧#E84080=3.83:1 → #C93366=5.06:1）
+   汎用クラス名は必ず親/除外で限定する: .flow-stepはトップのピル(.flow-card内)と
+   akiyaの流れ行(grid)で同名衝突、.cms-badgeは状態色(.sold灰/.talk橙)、.cms-cta a.altは紺 */
+.btn-hdr,.btn-lg,.btn-pk,.float-pk,.hero-direct .hd-form,.quiz-cta,.quiz-chip.on,.quiz-step,.flow-card .flow-step,.cb-form button,
 .ssw-btn-ai,.m-cta a.primary,.dw-cta .dw-satei,
 .lp-kicker,.lp-btn.is-primary,.lp-cb-form button,.lp-compare thead th:nth-child(2),.lp-quiz-btn.is-yes.is-sel,.lp2-yes,.lp2-vs-b,.lp-steps li.is-hot::before,
 .diag-result a.diag-cta,.diag-chat-send,.diag-steps li::before,
-.cms-badge,.cms-cta a,.cms-comment-btn,.cms-first3-num,
+.cms-badge:not(.sold):not(.talk),.cms-cta a:not(.alt),.cms-comment-btn,.cms-first3-num,
 .buyer-button,.float-btn-inquiry,.hd-row button,.hd-go,.tc-submit,.geo-btn,.worry-check,.form-submit,.check-list button[aria-pressed="true"]:before,.lp2-check-in:checked + .lp2-box,.ix-btn.is-primary,.ix-head-mail,.ix-bar-mail,.ix-hero .ix-kicker
 {background:var(--pink-aa)!important;border-color:var(--pink-aa)!important;color:#fff!important}
 a.btn-gw[style*="#E84080"]{background:var(--pink-aa)!important;border-color:var(--pink-aa)!important}
@@ -64,6 +66,10 @@ footer{color:rgba(255,255,255,.78)!important}
 }
 .trust-video,.video{max-width:760px!important}
 @media(max-width:640px){
-  .lang-pill,.hdr-sales,.sales{display:none!important}
+  /* 営業電話(.hdr-sales/.sales)は隠さない（2026-12-12 Taki指示・impact.css）。悩みページの.sales非表示は誤爆だった */
+  .lang-pill{display:none!important}
   .htel,.hdr a[href^="tel:"]{font-size:17px!important}
+  /* 悩みページのヘッダー電話2件は17pxだと360pxで番号が折れるため一段小さく+折返し禁止 */
+  .hdr .req,.hdr .sales{white-space:nowrap}
+  .hdr .req a,.hdr .sales a{font-size:14.5px!important}
 }

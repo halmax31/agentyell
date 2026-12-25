@@ -194,3 +194,11 @@ akiya文字の壁対策（動画/数字カード2帯/中間CTA/h3 19件/details2
 - 併用: verify-site.js 322/322パス。法務文言不変（順序変更のみ、明記の位置指定も維持）。390pxスクショ research/screenshots-2026-12-26/o-{kaitori,norikae,zeikin}-390.png。
 - 未反映（競合範囲・要再ビルド）: lp/urenai・baikyaku-zeikin・kawanishi は生成器側で順序変更が効く状態（/tmp生成で順序確認済み）だが他担当編集中のため未再生成。lp/sozoku（v2・CTA無し）と lp/satei（FV CTA無し）は順序変更の対象外だが、lp.css v20261226d読込とconsent版上げは未反映。partners/index.html は他担当編集中（未コミット変更あり）のためconsent版上げ未適用。残り旧版consentはこの6ファイルのみ。
 - 結論: 公開可。
+
+## 公開前診断 2026-12-26 担当M site-polish.css汎用クラス誤爆の本体修正＋版数d統一
+- 精査方法: site-polish全セレクタ×読込ページ（トップ/akiya/悩み4/partners/results/LP11/地区代表3）を390px実DOMで照合（マッチ数・最大要素寸法・computed色・非表示・コントラスト）＋ページ側CSSのバリアント定義（.cls.variantの色指定）全件照合。地区202件はクラス実在を全件grep（flow-step0件・cms-badge sold8件）。
+- 誤爆4件を本体で修正: ①.flow-step→.flow-card .flow-step（トップのピル限定。akiya流れ5行は透明地のまま、akiya側打ち消しは不要化・残置無害） ②.cms-badge→:not(.sold):not(.talk)（成約済の灰#5f6368・商談中の橙を復活。results17件＋地区8件） ③.cms-cta a→:not(.alt)（紺の副CTA復活） ④≤640pxの.hdr-sales/.sales非表示を撤廃（営業電話は隠さない2026-12-12指示。悩み4ページで営業電話が消えていた。復活に伴い360pxで番号が折れるため.hdr .req/.salesの電話だけ14.5px+nowrap）。意図通り確認: .guide-other淡地・.lang-pill非表示・footer白文字（全ページ紺地）・ピンク/緑地は全て小さいCTA/バッジのみ。白文字コントラスト警告は紺グラデーション地の誤検出と確認。
+- ①ちゃちさ: 合格 — 新規装飾なし、色の意味（状態色・主副CTA・営業電話導線）が戻るだけ。②動画・数字・図表・動き: 既存維持。③感覚読み: 合格 — 360/390/430px横はみ出し0、悩みヘッダー高108pxで変更前と同等（☰折返しは従前から）、電話番号14.5px折返しなし、akiya流れは番号丸だけピンク。④CTA: 合格 — 主CTAピンクAA・LINE緑AA・副CTA紺・営業電話常時表示。
+- 版数: 読込220ページ＋生成器3本（build-lp/build-cms/bake-data）をv20261226dへ統一。partnersは担当N編集中のため未更新（v20261226b残り、Nのcommit時にdへ）。
+- 実測: verify-site 322/322。390pxスクショ research/screenshots-2026-12-26/m-{akiya-flow,worry-header-360/390/430,results-badges,top-header}-390.png等。法務文言・数字・計測不変。
+- 結論: 公開可。
