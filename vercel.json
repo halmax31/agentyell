@@ -3,6 +3,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/scripts/:path*",
+      "destination": "/404.html",
+      "permanent": false
+    },
+    {
       "source": "/blog/akiya-kaitori-vs-chukai-01",
       "destination": "/blog/kaitori-chukai-1/",
       "permanent": true
