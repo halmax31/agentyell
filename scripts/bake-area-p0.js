@@ -25,9 +25,9 @@ const CSS = `<style>
 .p0-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
 .p0-num{border:1px solid #e3e6ee;border-radius:14px;padding:16px 10px;text-align:center;background:#fff}
 .p0-num b{display:block;font-size:clamp(19px,4.6vw,28px);color:#1C3B8C;line-height:1.2}
-.p0-num span{font-size:12.5px;color:#555}
+.p0-num span{font-size:13.5px;color:#555}
 .p0-badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.p0-badges span{border:1px solid #1C3B8C;color:#1C3B8C;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;background:#fff}
+.p0-badges span{border:1px solid #1C3B8C;color:#1C3B8C;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700;background:#fff}
 .p0-person{display:flex;gap:14px;align-items:center;border:1px solid #e3e6ee;border-radius:14px;padding:14px;background:#fff;margin:16px 0}
 .p0-person img{width:64px;height:64px;object-fit:cover;border-radius:50%;flex:none}
 .p0-person p{margin:0;font-size:14.5px;line-height:1.75}
@@ -45,14 +45,14 @@ const CSS = `<style>
 .p0-table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0;background:#fff}
 .p0-table th,.p0-table td{border:1px solid #e3e6ee;padding:10px;text-align:left;line-height:1.65;vertical-align:top;color:#1F2430}
 .p0-table th{background:#eef1f8;color:var(--navy-d,#0F2660)}
-.p0-note{font-size:13px;color:#666;line-height:1.8}
+.p0-note{font-size:13.5px;color:#666;line-height:1.8}
 .p0-steps{counter-reset:p0s;margin:16px 0;padding:0;list-style:none}
 .p0-steps li{position:relative;padding:0 0 20px 46px;font-size:15px;line-height:1.85}
 .p0-steps li::before{counter-increment:p0s;content:counter(p0s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#1C3B8C;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
 .p0-needs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
 .p0-need{display:block;border:1px solid #e3e6ee;border-top:4px solid #1C3B8C;border-radius:14px;padding:16px 14px;background:#fff;text-decoration:none;color:#1F2430}
 .p0-need:nth-child(2){border-top-color:#C93366}.p0-need:nth-child(3){border-top-color:#007A00}
-.p0-need small{display:block;font-size:12px;font-weight:800;color:#888;letter-spacing:.08em}
+.p0-need small{display:block;font-size:13.5px;font-weight:800;color:#888;letter-spacing:.08em}
 .p0-need b{display:block;font-size:16.5px;margin:4px 0 8px;color:#0F2660}
 .p0-need .ans{display:block;font-size:14px;line-height:1.75;color:#444}
 .p0-need .ans strong{color:#1C3B8C;font-size:17px}

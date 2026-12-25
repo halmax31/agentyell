@@ -84,8 +84,8 @@ img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:non
 .htel-note{font-size:13px;color:var(--muted)}
 .hnav{display:flex;gap:18px}.hnav a{font-size:13px;font-weight:500;color:var(--muted);transition:color .2s}.hnav a:hover{color:var(--navy-d)}
 /* WELCOME BANNER */
-.welcome{background:linear-gradient(135deg,var(--navy-d),var(--navy));color:rgba(255,255,255,.9);padding:10px 5%;text-align:center;font-size:14.5px;margin-top:63px}
-.welcome strong{color:var(--pink)}
+.welcome{background:linear-gradient(135deg,var(--navy-d),var(--navy));color:rgba(255,255,255,.9);padding:10px 4%;text-align:center;font-size:min(14.5px,3.6vw);white-space:nowrap;margin-top:63px}
+.welcome strong{color:#FF8FB5}
 /* BREADCRUMB */
 .bc{background:var(--warm);padding:9px 5%;border-bottom:1px solid var(--border)}
 .bc-in{max-width:1080px;margin:0 auto;display:flex;gap:6px;font-size:13.5px;color:var(--muted)}
@@ -118,7 +118,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:non
 .calc-sec{background:var(--warm);padding:72px 0}
 .calc-card{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:32px;box-shadow:0 8px 32px rgba(28,59,140,.1)}
 .calc-h3{font-size:18px;font-weight:700;color:var(--navy-d);margin-bottom:8px;display:flex;align-items:center;gap:8px}
-.calc-h3::before{content:'🏠'}
+
 .calc-sub{font-size:14.5px;color:var(--muted);margin-bottom:28px;line-height:1.8}
 .form-group{margin-bottom:20px}
 .form-label{display:block;font-size:14.5px;font-weight:600;color:var(--navy-d);margin-bottom:8px}
@@ -349,9 +349,9 @@ td strong{color:var(--navy-d);font-weight:700}
 .p0-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
 .p0-num{border:1px solid #e3e6ee;border-radius:14px;padding:16px 10px;text-align:center;background:#fff}
 .p0-num b{display:block;font-size:clamp(19px,4.6vw,28px);color:#1C3B8C;line-height:1.2}
-.p0-num span{font-size:12.5px;color:#555}
+.p0-num span{font-size:13.5px;color:#555}
 .p0-badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.p0-badges span{border:1px solid #1C3B8C;color:#1C3B8C;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;background:#fff}
+.p0-badges span{border:1px solid #1C3B8C;color:#1C3B8C;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700;background:#fff}
 .p0-person{display:flex;gap:14px;align-items:center;border:1px solid #e3e6ee;border-radius:14px;padding:14px;background:#fff;margin:16px 0}
 .p0-person img{width:64px;height:64px;object-fit:cover;border-radius:50%;flex:none}
 .p0-person p{margin:0;font-size:14.5px;line-height:1.75}
@@ -369,14 +369,14 @@ td strong{color:var(--navy-d);font-weight:700}
 .p0-table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0;background:#fff}
 .p0-table th,.p0-table td{border:1px solid #e3e6ee;padding:10px;text-align:left;line-height:1.65;vertical-align:top;color:#1F2430}
 .p0-table th{background:#eef1f8;color:var(--navy-d,#0F2660)}
-.p0-note{font-size:13px;color:#666;line-height:1.8}
+.p0-note{font-size:13.5px;color:#666;line-height:1.8}
 .p0-steps{counter-reset:p0s;margin:16px 0;padding:0;list-style:none}
 .p0-steps li{position:relative;padding:0 0 20px 46px;font-size:15px;line-height:1.85}
 .p0-steps li::before{counter-increment:p0s;content:counter(p0s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#1C3B8C;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
 .p0-needs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
 .p0-need{display:block;border:1px solid #e3e6ee;border-top:4px solid #1C3B8C;border-radius:14px;padding:16px 14px;background:#fff;text-decoration:none;color:#1F2430}
 .p0-need:nth-child(2){border-top-color:#C93366}.p0-need:nth-child(3){border-top-color:#007A00}
-.p0-need small{display:block;font-size:12px;font-weight:800;color:#888;letter-spacing:.08em}
+.p0-need small{display:block;font-size:13.5px;font-weight:800;color:#888;letter-spacing:.08em}
 .p0-need b{display:block;font-size:16.5px;margin:4px 0 8px;color:#0F2660}
 .p0-need .ans{display:block;font-size:14px;line-height:1.75;color:#444}
 .p0-need .ans strong{color:#1C3B8C;font-size:17px}
@@ -504,20 +504,20 @@ var bar=document.querySelector('.p0-progress');addEventListener('scroll',functio
     </div>
     <p class="rv" style="font-size:15.5px;line-height:1.9;margin-top:10px">宝塚市では82地区・694件の土地取引を集計しました。地区中央値の真ん中は189,039円/㎡ですが、地区によって3,636円から482,213円/㎡まで開きがあります。最も高い長尾町は482,213円/㎡（8件）で真ん中の約2.6倍、山本西318,017円/㎡、仁川北313,043円/㎡、中州302,255円/㎡と30万円台の地区も複数あります。地区ごとの差が大きい市なので、市全体の平均像ではなく地区単位で見ることが欠かせません。</p>
     <div class="calc-card rv" data-district-calc data-city="takarazuka" style="margin-top:26px">
-      <h3 class="calc-h3">地区を選んで簡易計算</h3>
+      <h3 class="calc-h3"><svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg> 地区を選んで簡易計算</h3>
       <p class="calc-sub">地区を選んで土地面積を入力すると、その地区の取引中央値から参考価格を計算します。<br>そのまま査定申込にも進めます。</p>
       <div class="form-group">
-        <label class="form-label" for="dist-select">📍 地区を選択</label>
+        <label class="form-label" for="dist-select"><svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> 地区を選択</label>
         <select class="form-select dist-select" id="dist-select">
           <option value="">地区を選んでください</option>
         </select>
       </div>
       <div class="form-group">
-        <label class="form-label" for="dist-area">📏 土地面積（㎡）</label>
+        <label class="form-label" for="dist-area"><svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="m8 16 1.5 1.5M11 13l1.5 1.5M14 10l1.5 1.5"/></svg> 土地面積（㎡）</label>
         <input type="number" class="form-input dist-area" id="dist-area" placeholder="例：100" min="1">
       </div>
       <div class="api-strip">
-        <h4>📊 選択地区のデータ</h4>
+        <h4><svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M11 20V6M17 20v-9"/><path d="M3 20h18"/></svg> 選択地区のデータ</h4>
         <div class="api-data">
           <div class="api-data-item">
             <div class="api-data-label">中央値（㎡単価）</div>
@@ -538,7 +538,7 @@ var bar=document.querySelector('.p0-progress');addEventListener('scroll',functio
         </div>
       </div>
       <div class="calc-result dist-result">
-        <div class="calc-result-lbl">📌 参考価格（土地）</div>
+        <div class="calc-result-lbl"><svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> 参考価格（土地）</div>
         <div class="calc-result-val dist-estimate">-</div>
         <div class="calc-result-note dist-est-note"></div>
         <div class="calc-result-note">※ 国土交通省「不動産情報ライブラリ」の実取引データをもとにした統計的概算値です。実際の査定額とは異なる場合があります。</div>
@@ -853,11 +853,11 @@ var bar=document.querySelector('.p0-progress');addEventListener('scroll',functio
     <div class="local-info">
       <h2>宝塚市の不動産売却に関する公的情報</h2>
       <ul>
-        <li><a href="https://www.city.takarazuka.hyogo.jp/" target="_blank" rel="noopener">📍 宝塚市公式HP</a></li>
-        <li><a href="https://www.city.takarazuka.hyogo.jp/" target="_blank" rel="noopener">💰 固定資産税について</a></li>
-        <li><a href="https://akiya.hyogo.jp/" target="_blank" rel="noopener">🏠 兵庫県空き家バンク</a></li>
-        <li><a href="https://www.nta.go.jp/index.htm" target="_blank" rel="noopener">📋 国土交通省 地価公示</a></li>
-        <li><a href="https://www.moj.go.jp/" target="_blank" rel="noopener">⚖️ 法務局（相続登記窓口）</a></li>
+        <li><a href="https://www.city.takarazuka.hyogo.jp/" target="_blank" rel="noopener"><svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> 宝塚市公式HP</a></li>
+        <li><a href="https://www.city.takarazuka.hyogo.jp/" target="_blank" rel="noopener"><svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 5 5 6 5-6"/><path d="M12 11v8"/><path d="M8.5 13.5h7M8.5 16.5h7"/></svg> 固定資産税について</a></li>
+        <li><a href="https://akiya.hyogo.jp/" target="_blank" rel="noopener"><svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg> 兵庫県空き家バンク</a></li>
+        <li><a href="https://www.nta.go.jp/index.htm" target="_blank" rel="noopener"><svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M9.5 12h5M9.5 16h5"/></svg> 国土交通省 地価公示</a></li>
+        <li><a href="https://www.moj.go.jp/" target="_blank" rel="noopener"><svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M6 20h12"/><path d="M5 6h14"/><path d="M5 6 2.5 12a3.5 3.5 0 0 0 5 0L5 6z"/><path d="M19 6l-2.5 6a3.5 3.5 0 0 0 5 0L19 6z"/></svg> 法務局（相続登記窓口）</a></li>
       </ul>
     </div>
   </div>
@@ -896,7 +896,7 @@ var bar=document.querySelector('.p0-progress');addEventListener('scroll',functio
       <a href="/form/" class="btn btn-pk" data-track="cta-calc">AI査定を試す →</a>
       <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="btn btn-gw" target="_blank" rel="noopener" data-track="cta-line">LINEで相談</a>
     </div>
-    <p class="cta-note">📞 072-702-8043 | 平日・土 10:00〜19:00</p>
+    <p class="cta-note"><svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> 072-702-8043 | 平日・土 10:00〜19:00</p>
     <p class="cta-disclaimer">※査定結果は国土交通省「不動産情報ライブラリ」の実取引データをもとにした統計的概算値（机上査定）です。不動産鑑定士による不動産鑑定評価書ではなく、実際の成約価格を保証するものではありません。</p>
   </div>
 </section>
@@ -909,7 +909,7 @@ var bar=document.querySelector('.p0-progress');addEventListener('scroll',functio
     <div class="overview-grid" data-d="1">
       <div class="info-card rv" data-d="1">
         <div class="info-card-head">
-          <span class="ttl">📍 市の基本情報</span>
+          <span class="ttl"><svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> 市の基本情報</span>
         </div>
         <div class="info-row">
           <div class="info-th">位置</div>
@@ -930,7 +930,7 @@ var bar=document.querySelector('.p0-progress');addEventListener('scroll',functio
       </div>
 
       <div class="char-card rv" data-d="2">
-        <h3>🏠 不動産売却の特性</h3>
+        <h3><svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg> 不動産売却の特性</h3>
         <ul>
           <li>✓ 駅徒歩10分圏内で需要高（賃貸需要も）</li>
           <li>✓ 幅広いエリア・物件タイプに対応</li>

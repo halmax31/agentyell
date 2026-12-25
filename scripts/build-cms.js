@@ -210,7 +210,7 @@ function page({ title, desc, path: p, image, ld, main, noindex, type, polish }) 
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${esc(img)}">`,
-    '<link rel="stylesheet" href="/assets/cms.css?v=20261226f">',
+    '<link rel="stylesheet" href="/assets/cms.css?v=20261226g">',
     polish ? '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226f">' : '',
     (ld || []).map(jld).join('\n'),
   ].filter(Boolean).join('\n');
@@ -413,7 +413,7 @@ function blogListPage({ title, h1, lead, path: p, posts, cats, areas, current, c
 </div>`;
   const firstImg = (posts.find((x) => x.image) || {}).image;
   return page({ title: `${title}｜${ORG}`, desc: lead, path: p, main, image: firstImg, noindex: noindex || !posts.length,
-    ld: [crumbLd([['AGEnt-YeLL', '/'], ['コラム', '/blog/']].concat(p === '/blog/' ? [] : [[h1, p]]))] });
+    ld: [crumbLd([['AGEnt-YeLL', '/'], ['コラム', '/blog/']].concat(p === '/blog/' ? [] : [[h1, p]]))], polish: true });
 }
 
 // コラム一覧の意図別入口（2026-12-12）: 記事が増えても迷わないよう、
@@ -843,7 +843,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
       publisher: { '@type': 'Organization', '@id': SITE + '/#business', name: '合同会社エージェントエール', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo.png' } } },
   ];
   // FAQのリッチリザルトは Google が2026年5月に廃止したため、FAQPage の自動付与は行わない(Q&A本文自体は読者向けに残る)。
-  return page({ title: `${p.title}｜${ORG}`, desc: p.seoDescription, path: url, image: p.image, ld, main, type: 'article' });
+  return page({ title: `${p.title}｜${ORG}`, desc: p.seoDescription, path: url, image: p.image, ld, main, type: 'article', polish: true });
 }
 
 // ---------- 口コミ ----------

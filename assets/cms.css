@@ -210,3 +210,19 @@
 .cms-consult-line{background:#007A00;border-color:#007A00;color:#fff}
 .cms-consult-tel{background:var(--navy,#1C3B8C)}
 .cms-consult-note{margin:10px 0 0;font-size:13.5px;color:#5a5a6a;line-height:1.7;text-align:center}
+
+/* 夜通し第5弾B(2026-12-26): テンプレinline nav漏れ修正+感覚読み底上げ
+   テンプレの nav{display:flex;margin-left:40px} とスマホ nav{display:none} が
+   目次(.cms-toc)・エリア導線navをスマホで消し、固定バー/フッターナビを40pxずらしていた */
+.cms-article nav,.cms-wrap nav{display:block;margin-left:0}
+.cms-wrap nav.cms-chips{display:flex}
+nav.m-cta,footer nav.ft-links{margin-left:0}
+.cms-crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cms-toc ol{padding-left:22px}
+.cms-toc li a{display:flex;align-items:center;min-height:44px;padding:4px 0;line-height:1.6}
+.cms-chip{padding:10px 16px;min-height:44px;box-sizing:border-box}
+.cms-btn{padding:13px 16px;min-height:48px;box-sizing:border-box}
+@media(max-width:600px){
+  .cms-article p{font-size:16.5px}
+  .cms-article ul,.cms-article ol{font-size:16.5px}
+}

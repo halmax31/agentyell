@@ -30,6 +30,26 @@ const RANK_DEFAULT_CITY = 'kawanishi';
 const fmt = (n) => Math.round(n).toLocaleString('ja-JP');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// 夜通し第5弾B(2026-12-26): areaページの絵文字→SVG統一ガード（再生成で戻らない形に）。
+// .calc-h3::before の絵文字はCSS側を消し、見出し先頭へSVGを入れる。
+const AREA_EMOJI_SVG = {
+  '🏠': '<svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
+  '📍': '<svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+  '📏': '<svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="m8 16 1.5 1.5M11 13l1.5 1.5M14 10l1.5 1.5"/></svg>',
+  '📊': '<svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-6M11 20V6M17 20v-9"/><path d="M3 20h18"/></svg>',
+  '📌': '<svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+  '💰': '<svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 5 5 6 5-6"/><path d="M12 11v8"/><path d="M8.5 13.5h7M8.5 16.5h7"/></svg>',
+  '📋': '<svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M9.5 12h5M9.5 16h5"/></svg>',
+  '⚖': '<svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M6 20h12"/><path d="M5 6h14"/><path d="M5 6 2.5 12a3.5 3.5 0 0 0 5 0L5 6z"/><path d="M19 6l-2.5 6a3.5 3.5 0 0 0 5 0L19 6z"/></svg>',
+  '📞': '<svg class="ae-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'
+};
+function fixAreaEmoji(html) {
+  let out = html.replace(".calc-h3::before{content:'🏠'}", '');
+  out = out.replace(/(<h3 class="calc-h3">)(?!<svg)/g, '$1' + AREA_EMOJI_SVG['🏠'] + ' ');
+  for (const [e, s] of Object.entries(AREA_EMOJI_SVG)) out = out.split(e + '️').join(s).split(e).join(s);
+  return out;
+}
+
 function districtRow(d, maxMedian) {
   const badge = d.n < 5
     ? '<span style="display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--pink);color:var(--pink);border-radius:99px;font-size:12.5px;font-weight:700;">参考値</span>'
@@ -130,7 +150,7 @@ function bakeAll(root) {
       const html = fs.readFileSync(file, 'utf8');
       if (!html.includes('dist-tbody')) continue;
       const r = bakeDistrictTable(html, cities[slug]);
-      r.html = fixCountupInitial(areaNextStep(r.html, cities[slug].city || slug));
+      r.html = fixAreaEmoji(fixCountupInitial(areaNextStep(r.html, cities[slug].city || slug)));
       if (r.html !== html) {
         fs.writeFileSync(file, r.html);
         log.push(slug + ': ' + r.picked + '/' + r.total + '地区を静的焼き込み' + (r.excerpt ? '（抜粋）' : ''));
