@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1C3B8C">
 <meta name="robots" content="noindex,nofollow">
 <title>進捗管理｜エージェントエール</title>
 <style>
@@ -32,7 +33,7 @@ h2{font-size:19px;color:#1C3B8C;border-left:5px solid #C93366;padding-left:12px;
 <select class="mail" id="taxkind"><option value="deadline">いつまで（期限）</option><option value="acquired">いつ取ったか（取得時期）</option></select>
 <input class="mail" id="taxdate" type="date"></div>
 <div id="mailbox" hidden><label style="border:none;padding-bottom:0">進捗メールを受け取るアドレス（任意）</label>
-<input class="mail" id="email" type="email" placeholder="example@mail.jp"></div>
+<input class="mail" id="email" type="email" autocomplete="email" placeholder="example@mail.jp"></div>
 <button id="send" disabled>チェックして進捗をまとめて送る</button>
 <button class="line" id="linebtn" disabled>チェックするとLINEで送れるよ</button>
 <p class="small">LINEが開けない・エラーになる人は、この画面でチェックして上のボタンで送ってね。メールでも進捗が届くよ。</p>

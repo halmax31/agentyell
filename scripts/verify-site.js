@@ -339,6 +339,23 @@ for (const p of PAGES) {
   else fail(`${p}: 重複属性 ${[...new Set(dupes)].join(', ')}`);
 }
 
+// ---------- 12. theme-color・入力autocomplete（2026-12-26: lp-ad/taiken等で欠落発見、再発防止） ----------
+// theme-colorは全ページ共通値。email/tel入力は50〜60代の入力負担軽減のためautocomplete必須
+// （ハニーポットのautocomplete="off"も属性ありとして可）。
+section('12. theme-color・email/tel入力のautocomplete');
+const LP_AD_PAGES = ['akiya-hochi','akiya-kaitori','nimotsu-sonomama','sozoku-jikka','urenai-ie','zeikin-fuan']
+  .map((slug) => `lp-ad/${slug}/index.html`);
+for (const p of [...PAGES, ...LP_AD_PAGES, 'liff/index.html', 'line-admin/index.html', 'progress/index.html']) {
+  const text = readPage(p);
+  const problems = [];
+  if (!text.includes('<meta name="theme-color" content="#1C3B8C">')) problems.push('theme-colorなし/値違い');
+  for (const m of text.matchAll(/<input\b[^>]*>/gi)) {
+    if (/type="(?:email|tel)"/i.test(m[0]) && !/autocomplete=/i.test(m[0])) problems.push(m[0].slice(0, 60));
+  }
+  if (problems.length === 0) pass(`${p}: theme-color/autocomplete OK`);
+  else fail(`${p}: ${problems.join(', ')}`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
