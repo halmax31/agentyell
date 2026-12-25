@@ -478,3 +478,7 @@ diag吹き出し初期非表示→スクロール後表示→7秒消去、area�
 - ④CTA: 合格（既存維持） — 固定バー・末尾CTA・絞り込み（17件表示を実測）は位置・文言・計測とも不変。JS無効実測（kyoyu/saiken）: button全件aria-pressed=false・aria-controls付きで未選択状態が分かり、「読み方」本文も表示されたまま読める。JS有効時はタップでaria-pressed true→結果表示→再タップでfalse→非表示を4本とも実測。
 - 併用: verify-site.js 322/322パス。AI臭（新規文言なし、結果見出しは従来JS生成文言の静的化のみ）/WCAG（見出し階層順序・aria-pressed/controls/status・タップ63px以上・状態は✓の形でも表示）。
 - 結論: 公開可。
+- 公開完了（担当AC）: commit 70d8d707 push済み。本番実測: /results/ 200・h2=3/h3=17、悩み4本とも200・aria-pressed=false（7/8/6/6件）・aria-controls同数・#check-result role=status 1個・worry.js?v=20261226h反映、assets/worry.js 200で静的再利用コード確認。results/index.htmlのfonts/diag遅延読込等の他担当未commit差分は含めず残置。
+
+## 担当AC完了 70d8d707 results h2階層＋悩みチェック静的出力
+節h2=3・事例h3=17（文言不変・生成器同期）、悩み4本チェック27件aria-pressed/controls＋status静的出力、JS無効でも状態・読み方可読、verify322/322、本番確認。
