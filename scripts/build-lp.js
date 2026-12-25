@@ -168,7 +168,7 @@ const LP_VOICES = [
 // poster先行・preload=noneで初期表示の転送はposter(61KB)のみ、動画本体876KBは再生時。
 // urenaiはエールくんループ動画が既にあるため入れない（1ページ1本）。
 function lpVideoFig() {
-  return `<figure class="lp-video"><p class="lp-video-h">15秒で見る、代表と会社</p><video class="lp-video-el" controls preload="none" playsinline poster="/assets/video/about-15s-web-poster.jpg" width="1280" height="720" aria-label="会社紹介動画（15秒・音声が出ます）"><source src="/assets/video/about-15s-web.mp4" type="video/mp4"></video><figcaption>会社紹介（15秒・音声が出ます）</figcaption></figure>`;
+  return `<figure class="lp-video"><h3 class="lp-video-h">15秒で見る、代表と会社</h3><video class="lp-video-el" controls preload="none" playsinline poster="/assets/video/about-15s-web-poster.jpg" width="1280" height="720" aria-label="会社紹介動画（15秒・音声が出ます）"><source src="/assets/video/about-15s-web.mp4" type="video/mp4"></video><figcaption>会社紹介（15秒・音声が出ます）</figcaption></figure>`;
 }
 function lpTrustSec(lp) {
   return sec('trust', 'lp-sec-warm', `${kicker('お客様の声と、代表のこと')}
@@ -192,7 +192,7 @@ function lpFaqSec(faqFirst) {
 <h2 class="lp-h2">相談の前に、<br>気になること</h2>
 <div class="lp-faq">${faqFirst || ''}
 ${LP_FAQ.map((f) => `<details open><summary>${esc(f[0])}</summary><p>${esc(f[1]).replace(/&lt;br&gt;/g, '<br>')}</p></details>`).join('')}</div>
-<div class="lp-after"><p class="lp-after-h">ボタンを押した後は、こうなります</p>
+<div class="lp-after"><h3 class="lp-after-h">ボタンを押した後は、こうなります</h3>
 <ol><li><b>LINE・電話・AI査定</b>のどれかで、状況をお聞かせください。外観写真があると、査定の目安も出しやすくなります。</li>
 <li><b>原則として翌営業日までに</b>、代表の瀧からご連絡します。しつこい営業はしません。</li>
 <li>価格の幅と選択肢を整理してお渡しします。<b>売るかどうかは、その後に決めてください。</b></li></ol></div>`);
@@ -287,7 +287,7 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${img}">`,
     '<link rel="stylesheet" href="/assets/cms.css?v=20261226f">',
-    `<link rel="stylesheet" href="/assets/lp.css?v=20261226f">`,
+    `<link rel="stylesheet" href="/assets/lp.css?v=20261226g">`,
     v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261226f">' : '',
     '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226f">',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}"${srcsetAttr(heroM[1], true).replace(' srcset=', ' imagesrcset=').replace(' sizes=', ' imagesizes=')} fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
@@ -582,12 +582,12 @@ ${sec('diff', '', `${kicker('違いを並べる')}
 <h2 class="lp-h2">買取と仲介、6つの項目で比べると</h2>
 <div class="lp2-vs">
 <div class="lp2-vs-head"><p class="lp2-vs-b">買取<small>買取業者が直接買う</small></p><p class="lp2-vs-a">仲介<small>一般の買主を探す</small></p></div>
-<div class="lp2-vs-row"><p class="lp2-vs-label">売却価格の目安</p><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">相場より低くなりやすい（業者が再販までの費用と利益を見込むため）</p><p class="lp2-vs-cell is-a" aria-label="仲介">相場に近い価格を目指せる場合があるが、売れるまで価格を見直すこともある</p></div></div>
-<div class="lp2-vs-row"><p class="lp2-vs-label">現金化までの期間</p><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">条件が合えば短期間で決まることが多い</p><p class="lp2-vs-cell is-a" aria-label="仲介">数か月かかることが多い</p></div></div>
-<div class="lp2-vs-row"><p class="lp2-vs-label">仲介手数料</p><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">買取業者と直接契約：不要／当社が仲介する場合：必要（法定上限内）</p><p class="lp2-vs-cell is-a" aria-label="仲介">必要（法定上限内）</p></div></div>
-<div class="lp2-vs-row"><p class="lp2-vs-label">荷物・修繕</p><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">残置物そのまま・現状渡しに応じる業者が多い（業者による）</p><p class="lp2-vs-cell is-a" aria-label="仲介">原則は片付け・状況整理が必要（例外あり）</p></div></div>
-<div class="lp2-vs-row"><p class="lp2-vs-label">売却後の責任（契約不適合責任）</p><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">免責とすることが多い（業者による）</p><p class="lp2-vs-cell is-a" aria-label="仲介">原則あり（古家は特約で免責にすることもできますが、知っていて告げなかった不具合は免責されません）</p></div></div>
-<div class="lp2-vs-row"><p class="lp2-vs-label">向いているケース</p><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">急ぐ／再建築不可や深刻な老朽化など一般市場で売りにくい</p><p class="lp2-vs-cell is-a" aria-label="仲介">少しでも高く／立地や条件を活かして手取りを最大化したい</p></div></div>
+<div class="lp2-vs-row"><h3 class="lp2-vs-label">売却価格の目安</h3><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">相場より低くなりやすい（業者が再販までの費用と利益を見込むため）</p><p class="lp2-vs-cell is-a" aria-label="仲介">相場に近い価格を目指せる場合があるが、売れるまで価格を見直すこともある</p></div></div>
+<div class="lp2-vs-row"><h3 class="lp2-vs-label">現金化までの期間</h3><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">条件が合えば短期間で決まることが多い</p><p class="lp2-vs-cell is-a" aria-label="仲介">数か月かかることが多い</p></div></div>
+<div class="lp2-vs-row"><h3 class="lp2-vs-label">仲介手数料</h3><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">買取業者と直接契約：不要／当社が仲介する場合：必要（法定上限内）</p><p class="lp2-vs-cell is-a" aria-label="仲介">必要（法定上限内）</p></div></div>
+<div class="lp2-vs-row"><h3 class="lp2-vs-label">荷物・修繕</h3><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">残置物そのまま・現状渡しに応じる業者が多い（業者による）</p><p class="lp2-vs-cell is-a" aria-label="仲介">原則は片付け・状況整理が必要（例外あり）</p></div></div>
+<div class="lp2-vs-row"><h3 class="lp2-vs-label">売却後の責任（契約不適合責任）</h3><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">免責とすることが多い（業者による）</p><p class="lp2-vs-cell is-a" aria-label="仲介">原則あり（古家は特約で免責にすることもできますが、知っていて告げなかった不具合は免責されません）</p></div></div>
+<div class="lp2-vs-row"><h3 class="lp2-vs-label">向いているケース</h3><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">急ぐ／再建築不可や深刻な老朽化など一般市場で売りにくい</p><p class="lp2-vs-cell is-a" aria-label="仲介">少しでも高く／立地や条件を活かして手取りを最大化したい</p></div></div>
 </div>
 ${meikiBox}
 <p class="lp-note">※ 目安は、買取業者が実際に提示する金額ではありません。業者の提示額は現地確認などで変わり、当社が保証するものではありません。目安は一般的な傾向で、物件・地域・時期によって変わります。詳しい解説はコラム<a href="/blog/kaitori-chukai-1/">【前編】空き家売却は買取vs仲介どっちが得？</a>と<a href="/blog/kaitori-chukai-2/">【後編】空き家売却は入口が9割！</a>で。</p>
@@ -597,7 +597,7 @@ ${next('では、買取が向くのはどんな家か', 'fit')}`)}
 ${sec('fit', 'lp-sec-warm', `${kicker('買取が向くケース')}
 <h2 class="lp-h2">一般の買主が付きにくい条件ほど、<br>買取が選択肢になる</h2>
 <ol class="lp-fit">
-${fit.map((f) => { const n = f[1] ? cnt(f[1]) : 0; return `<li><div><p class="lp-fit-h">${esc(f[0])}</p><p>${esc(f[2])}</p></div>${n ? `<a class="lp-fit-n" href="#ev">この条件の当社成約 <b>${n}</b>件</a>` : ''}</li>`; }).join('\n')}
+${fit.map((f) => { const n = f[1] ? cnt(f[1]) : 0; return `<li><div><h3 class="lp-fit-h">${esc(f[0])}</h3><p>${esc(f[2])}</p></div>${n ? `<a class="lp-fit-n" href="#ev">この条件の当社成約 <b>${n}</b>件</a>` : ''}</li>`; }).join('\n')}
 </ol>
 <p class="lp-note">※ 件数は当社の成約実績（ホームページ掲載分）のうち、記録上その条件があった件数です。当社が買い取った実績ではありません。</p>
 ${next('実際に、こうした条件の家を成約させてきました', 'ev')}`)}
@@ -673,12 +673,12 @@ ${next('土地の税額が上がる仕組みを見る', 'how')}`)}
 ${sec('how', '', `${kicker('仕組み')}
 <h2 class="lp-h2">税金が上がるのは、<br>「勧告」を受けた後から</h2>
 <div class="lp-facts">
-  <div><p class="lp-facts-h">管理不全空家等の場合</p>
+  <div><h3 class="lp-facts-h">管理不全空家等の場合</h3>
   <ol class="lp-steps lp-steps-flow">
     <li><b>指導</b></li>
     <li class="is-hot"><b>勧告</b><span>住宅用地特例が外れる＝ここで税が上がる</span></li>
   </ol></div>
-  <div><p class="lp-facts-h">特定空家等の場合</p>
+  <div><h3 class="lp-facts-h">特定空家等の場合</h3>
   <ol class="lp-steps lp-steps-flow">
     <li><b>助言・指導</b></li>
     <li class="is-hot"><b>勧告</b><span>住宅用地特例が外れる＝ここで税が上がる</span></li>
@@ -696,10 +696,10 @@ ${sec('how', '', `${kicker('仕組み')}
 <p class="lp-taxbar-row is-hot"><span class="lp-taxbar-l">勧告の後</span><span class="lp-taxbar-track"><span class="lp-taxbar-fill" style="width:50%"></span></span><span class="lp-taxbar-v">最大約2.1倍</span></p></div>
 </div>
 <div class="lp-facts">
-  <div><p class="lp-facts-h">なぜ「6分の1」が外れると大きく上がるのか</p><p>家が建っている土地は「住宅用地の特例」で、固定資産税の課税標準が200㎡以下の部分は6分の1、200㎡を超える部分は3分の1に軽減されています。勧告でこの特例が外れると、課税標準は評価額の70%を上限に計算されるため、200㎡以下の部分では土地の固定資産税が最大で約4.2倍、都市計画税が最大で約2.1倍になります（負担調整により、上がり方が段階的になる場合があります）。</p></div>
-  <div><p class="lp-facts-h">上がるのは土地の分だけ</p><p>建物の固定資産税は変わりません。家全体の納税額は、土地と建物の割合によって変わり、土地だけの倍率より小さくなります。</p></div>
-  <div><p class="lp-facts-h">2023年の法改正で対象が広がった</p><p>2023年12月13日施行の改正空家法で「管理不全空家等」が新設され、放置すれば特定空家等になるおそれがある段階でも、勧告を受けると特例が外れるようになりました。</p></div>
-  <div><p class="lp-facts-h">解体すれば安くなる、とは限らない</p><p>家を取り壊すと建物分の税はなくなりますが、土地は住宅用地特例の対象外になり、土地の税額は上がります。解体の前に、市区町村で土地の税額の見込みを確認してください。</p></div>
+  <div><h3 class="lp-facts-h">なぜ「6分の1」が外れると大きく上がるのか</h3><p>家が建っている土地は「住宅用地の特例」で、固定資産税の課税標準が200㎡以下の部分は6分の1、200㎡を超える部分は3分の1に軽減されています。勧告でこの特例が外れると、課税標準は評価額の70%を上限に計算されるため、200㎡以下の部分では土地の固定資産税が最大で約4.2倍、都市計画税が最大で約2.1倍になります（負担調整により、上がり方が段階的になる場合があります）。</p></div>
+  <div><h3 class="lp-facts-h">上がるのは土地の分だけ</h3><p>建物の固定資産税は変わりません。家全体の納税額は、土地と建物の割合によって変わり、土地だけの倍率より小さくなります。</p></div>
+  <div><h3 class="lp-facts-h">2023年の法改正で対象が広がった</h3><p>2023年12月13日施行の改正空家法で「管理不全空家等」が新設され、放置すれば特定空家等になるおそれがある段階でも、勧告を受けると特例が外れるようになりました。</p></div>
+  <div><h3 class="lp-facts-h">解体すれば安くなる、とは限らない</h3><p>家を取り壊すと建物分の税はなくなりますが、土地は住宅用地特例の対象外になり、土地の税額は上がります。解体の前に、市区町村で土地の税額の見込みを確認してください。</p></div>
 </div>
 <p class="lp-note">参考：<a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000138.html" target="_blank" rel="noopener">国土交通省「空家等対策の推進に関する特別措置法」関連情報</a>／詳しい解説は<a href="/blog/zeikin-6bai/">コラムでも整理しています</a>。個別の税額は市区町村の資産税担当課へ、相続税・譲渡所得税や特例が使えるかどうかは税理士へご確認ください。当社は税金の個別判断は行いません。</p>
 ${next('ご自宅はどうか、チェックしてみる', 'check')}`)}
@@ -761,9 +761,9 @@ ${lpCheckSec({ items: ['自分が住んでいた家を売る', '相続した空�
 ${sec('how', '', `${kicker('仕組み')}
 <h2 class="lp-h2">税金は、<br>3つの要素で決まります</h2>
 <div class="lp-facts">
-  <div><p class="lp-facts-h">① 利益（譲渡所得）の大きさ</p><p>譲渡所得は「売却価格 −（取得費＋譲渡費用）」で計算します。取得費は買ったときの代金や諸費用、譲渡費用は仲介手数料など売るためにかかった費用です。利益が出なければ、譲渡所得税はかかりません。</p></div>
-  <div><p class="lp-facts-h">② 取得費が分かるかどうか</p><p>取得費が分からない場合や、実際の取得費が売却価格の5％に満たない場合は、売却価格の5％を取得費として計算できます（概算取得費）。実際の取得費が売却価格の5％を超える場合は、実際の取得費で計算します。</p></div>
-  <div><p class="lp-facts-h">③ 持っていた期間</p><p>所有期間が5年を超えるかどうかで税率が変わります（下の表）。相続した家は、亡くなった方が取得した時期を引き継いで数えるのが原則です。</p></div>
+  <div><h3 class="lp-facts-h">① 利益（譲渡所得）の大きさ</h3><p>譲渡所得は「売却価格 −（取得費＋譲渡費用）」で計算します。取得費は買ったときの代金や諸費用、譲渡費用は仲介手数料など売るためにかかった費用です。利益が出なければ、譲渡所得税はかかりません。</p></div>
+  <div><h3 class="lp-facts-h">② 取得費が分かるかどうか</h3><p>取得費が分からない場合や、実際の取得費が売却価格の5％に満たない場合は、売却価格の5％を取得費として計算できます（概算取得費）。実際の取得費が売却価格の5％を超える場合は、実際の取得費で計算します。</p></div>
+  <div><h3 class="lp-facts-h">③ 持っていた期間</h3><p>所有期間が5年を超えるかどうかで税率が変わります（下の表）。相続した家は、亡くなった方が取得した時期を引き継いで数えるのが原則です。</p></div>
 </div>
 <table class="lp-mini">
   <thead><tr><th>所有期間</th><th>所得税</th><th>住民税</th></tr></thead>
@@ -778,9 +778,9 @@ ${next('税金が軽くなる特例の概要', 'tokurei')}`)}
 ${sec('tokurei', 'lp-sec-warm', `${kicker('特例の概要')}
 <h2 class="lp-h2">条件を満たすと、<br>税金が軽くなる制度があります</h2>
 <div class="lp-facts">
-  <div><p class="lp-facts-h">住んでいた家を売る場合（3,000万円特別控除）</p><p>自分が住んでいた家を売る場合、所有期間にかかわらず譲渡所得から最大3,000万円を差し引ける制度があります。住まなくなってから売るまでの期間など、要件があります。</p></div>
-  <div><p class="lp-facts-h">相続した空き家を売る場合（空き家特例）</p><p>相続した空き家についても、一定の要件を満たすと譲渡所得から最大3,000万円を差し引ける制度があります。売却の期限は、相続の開始があった日から3年を経過する日の属する年の12月31日までとされ、現行法では制度自体も2027年12月31日までの売却が対象です（2026年12月18日の与党税制改正大綱では、2028年1月1日以後の売却について適用期限を4年延長する方針が示されています。法改正の成立前です）。建物の建築時期や売却価格の上限などの要件もあります。</p></div>
-  <div><p class="lp-facts-h">相続税を払った場合（取得費加算）</p><p>相続税が課税された財産を一定期間内に売る場合、払った相続税の一部を取得費に加算できる制度があります。空き家特例とは併用できないなど、選び方で結果が変わります。</p></div>
+  <div><h3 class="lp-facts-h">住んでいた家を売る場合（3,000万円特別控除）</h3><p>自分が住んでいた家を売る場合、所有期間にかかわらず譲渡所得から最大3,000万円を差し引ける制度があります。住まなくなってから売るまでの期間など、要件があります。</p></div>
+  <div><h3 class="lp-facts-h">相続した空き家を売る場合（空き家特例）</h3><p>相続した空き家についても、一定の要件を満たすと譲渡所得から最大3,000万円を差し引ける制度があります。売却の期限は、相続の開始があった日から3年を経過する日の属する年の12月31日までとされ、現行法では制度自体も2027年12月31日までの売却が対象です（2026年12月18日の与党税制改正大綱では、2028年1月1日以後の売却について適用期限を4年延長する方針が示されています。法改正の成立前です）。建物の建築時期や売却価格の上限などの要件もあります。</p></div>
+  <div><h3 class="lp-facts-h">相続税を払った場合（取得費加算）</h3><p>相続税が課税された財産を一定期間内に売る場合、払った相続税の一部を取得費に加算できる制度があります。空き家特例とは併用できないなど、選び方で結果が変わります。</p></div>
 </div>
 <p class="lp-note">いずれも要件の確認が必要です。当社では「使えるかどうか」の判断や税額の計算は行いません。参考：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3306.htm" target="_blank" rel="noopener">国税庁タックスアンサーNo.3306（空き家特例）</a>。詳しい解説コラムも順次公開しています。</p>
 ${next('売ったあとの手続き', 'after')}`)}
@@ -1074,14 +1074,14 @@ ${sec('limit', 'lp2-sec lp-sec-warm', `${eeruGuide('次は期限の話だよ。'
 <li><p class="lp2-tl-when"><b>10</b>か月以内</p><p class="lp2-tl-what"><b>相続税の申告・納付</b><span>相続の開始を知った日の翌日から。対象になる場合のみ。</span></p></li>
 <li><p class="lp2-tl-when"><b>3</b>年以内</p><p class="lp2-tl-what"><b>相続登記／3,000万円控除</b><span>登記は相続を知った日から3年以内。控除は相続から3年を経過する日の属する年の12月31日までの売却が条件です。</span></p></li>
 </ol>
-<div style="background:#fff;border:1.5px solid #f6c3d8;border-radius:16px;padding:14px 18px;margin:16px 0;text-align:left"><p style="margin:0 0 8px;font-weight:800;color:#0F2660">放棄も考えている方は、片付けの前に</p><p style="margin:0;line-height:1.9;font-size:15px">借金や維持費が心配で相続放棄も考えている方は、家財の処分・解体・亡くなった方の預金の使用の前に、家庭裁判所・弁護士・司法書士へご相談ください。放棄の申述は、自分が相続人になったことを知ったときから3か月以内が原則です。遺産の一部を処分すると相続を承認したものとみなされ、放棄が認められない場合があります（傷みを防ぐ応急処置など財産を守るための行為は例外とされますが、判断は個別です）。3か月で決めきれないときは、期間内に家庭裁判所へ期間の延長を申し立てる方法もあります。当社が放棄の可否を判定することはできませんが、相談先の整理から一緒にできます。売る・売らないの判断は、その後で大丈夫です。</p></div>
+<div style="background:#fff;border:1.5px solid #f6c3d8;border-radius:16px;padding:14px 18px;margin:16px 0;text-align:left"><h3 style="margin:0 0 8px;font-weight:800;color:#0F2660;font-size:inherit">放棄も考えている方は、片付けの前に</h3><p style="margin:0;line-height:1.9;font-size:15px">借金や維持費が心配で相続放棄も考えている方は、家財の処分・解体・亡くなった方の預金の使用の前に、家庭裁判所・弁護士・司法書士へご相談ください。放棄の申述は、自分が相続人になったことを知ったときから3か月以内が原則です。遺産の一部を処分すると相続を承認したものとみなされ、放棄が認められない場合があります（傷みを防ぐ応急処置など財産を守るための行為は例外とされますが、判断は個別です）。3か月で決めきれないときは、期間内に家庭裁判所へ期間の延長を申し立てる方法もあります。当社が放棄の可否を判定することはできませんが、相談先の整理から一緒にできます。売る・売らないの判断は、その後で大丈夫です。</p></div>
 <p class="lp-note">※ 特例が使えるのは、現行法では2027年12月31日までの売却です（2026年12月18日の与党税制改正大綱では、2028年1月1日以後の売却について適用期限を4年延長する方針が示されています。法改正の成立前です）。2024年4月1日より前の相続の登記期限は、2027年3月31日か取得を知った日から3年のいずれか遅い日で、正当な理由なく怠ると法務局からの催告を経て10万円以下の過料の対象になる場合があります。条件の詳細は<a href="/blog/sozoku-tokurei/">3,000万円特別控除のコラム</a>へ。個別の税務判断は税理士にご確認ください（参考：<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3306.htm" target="_blank" rel="noopener">国税庁 No.3306</a>／<a href="https://www.moj.go.jp/MINJI/minji05_00599.html" target="_blank" rel="noopener">法務省</a>）。</p>`)}
 
 ${sec('compare', 'lp2-sec', `${eeruGuide('売り方は2つ。比べてみよう。')}
 <h2 class="lp-h2">仲介と買取、違いはここ</h2>
 <div class="lp2-vs">
 <div class="lp2-vs-head"><p class="lp2-vs-a">仲介<small>一般の買主を探す</small></p><p class="lp2-vs-b">買取<small>不動産会社が直接買う</small></p></div>
-${compare.map((r) => `<div class="lp2-vs-row"><p class="lp2-vs-label">${esc(r[0])}</p><div class="lp2-vs-cells"><p class="lp2-vs-cell is-a">${esc(r[1])}</p><p class="lp2-vs-cell is-b">${esc(r[2])}</p></div></div>`).join('')}
+${compare.map((r) => `<div class="lp2-vs-row"><h3 class="lp2-vs-label">${esc(r[0])}</h3><div class="lp2-vs-cells"><p class="lp2-vs-cell is-a">${esc(r[1])}</p><p class="lp2-vs-cell is-b">${esc(r[2])}</p></div></div>`).join('')}
 </div>
 <p class="lp-note">※ 一般的な傾向で、物件・地域・時期によって変わります。両方の手残りを並べてから選んでください。詳しくはコラム<a href="/blog/kaitori-chukai-1/">空き家売却は買取vs仲介どっちが得？</a>へ。</p>`)}
 
@@ -1168,7 +1168,7 @@ ${ev.length ? sec('ev', '', `${kicker('証拠')}
 <p class="lp-body">左は地区の中央値に土地面積を掛けた参考価格（当サイトの簡易計算と同じ方法）、右は実際の成約価格です。条件のある家は、相場から大きく離れることがあります。だから、査定には現地確認が欠かせません。</p>
 <div class="lp-vs">
 ${ev.map((x) => `<div class="lp-vs-row">
-  <p class="lp-vs-place">${esc(placeOf(x.r))}<span>${esc(x.r.type || '')}・土地${num(landOf(x.r))}㎡・${esc(ymText(x.r.date))}成約</span></p>
+  <h3 class="lp-vs-place">${esc(placeOf(x.r))}<span>${esc(x.r.type || '')}・土地${num(landOf(x.r))}㎡・${esc(ymText(x.r.date))}成約</span></h3>
   <div class="lp-vs-cols">
     <div><span>地区（${esc(x.d.name)}）の中央値×面積</span><b>約${manFromYen(x.d.median * landOf(x.r))}</b><small>中央値 ${yen(x.d.median)}円/㎡・取引${x.d.n}件</small></div>
     <div class="is-real"><span>実際の成約価格</span><b>${esc(x.r.priceText || man(x.r.priceMan))}</b><small>${esc((reasonOf(x.r) || {}).text || '')}</small></div>
@@ -1289,10 +1289,10 @@ ${next('なぜ「3ヶ月」が区切りなのか', 'three')}`)}
 ${sec('three', '', `${kicker('3ヶ月という区切り')}
 <h2 class="lp-h2">「3ヶ月」は、制度と統計の<br>両方に出てくる区切りです</h2>
 <div class="lp-facts">
-  <div><p class="lp-facts-h">査定価格の設計目安は「3ヶ月」</p><p>価格査定マニュアル（不動産流通推進センター）の査定価格は、「3ヶ月程度で買い手が付くこと」を目安に算出されます。根拠のある査定とは、本来そういう価格です。</p></div>
-  <div><p class="lp-facts-h">専任媒介の有効期間も「3ヶ月」</p><p>専任媒介契約の有効期間は3ヶ月以内と法律で決まっています（宅地建物取引業法 第34条の2）。更新は売主からの申出があった場合のみで、自動更新はありません。</p></div>
-  <div><p class="lp-facts-h">成約までの平均も約3ヶ月</p><p>近畿圏の中古戸建は、レインズ登録から成約まで平均91.7日（近畿圏不動産流通機構「市況レポート」特集・2020年実績）。首都圏の2025年統計でも平均100.9日と、成約までの平均は地域によらずおおむね3ヶ月です。3ヶ月は、見直しを考えるのに早すぎる区切りではありません。</p></div>
-  <div><p class="lp-facts-h">売主には「確認する権利」があります</p><p>2025年1月からは、レインズに登録された自分の物件のステータス（公開中／申込みあり／一時紹介停止中）を、登録証明書の二次元コードから自分で確認できるようになりました。国土交通省が2025年3月に実施した事業者向けアンケートでは、約7割の事業者がこの仕組みを売主へ説明していない場合があるという結果でした。</p></div>
+  <div><h3 class="lp-facts-h">査定価格の設計目安は「3ヶ月」</h3><p>価格査定マニュアル（不動産流通推進センター）の査定価格は、「3ヶ月程度で買い手が付くこと」を目安に算出されます。根拠のある査定とは、本来そういう価格です。</p></div>
+  <div><h3 class="lp-facts-h">専任媒介の有効期間も「3ヶ月」</h3><p>専任媒介契約の有効期間は3ヶ月以内と法律で決まっています（宅地建物取引業法 第34条の2）。更新は売主からの申出があった場合のみで、自動更新はありません。</p></div>
+  <div><h3 class="lp-facts-h">成約までの平均も約3ヶ月</h3><p>近畿圏の中古戸建は、レインズ登録から成約まで平均91.7日（近畿圏不動産流通機構「市況レポート」特集・2020年実績）。首都圏の2025年統計でも平均100.9日と、成約までの平均は地域によらずおおむね3ヶ月です。3ヶ月は、見直しを考えるのに早すぎる区切りではありません。</p></div>
+  <div><h3 class="lp-facts-h">売主には「確認する権利」があります</h3><p>2025年1月からは、レインズに登録された自分の物件のステータス（公開中／申込みあり／一時紹介停止中）を、登録証明書の二次元コードから自分で確認できるようになりました。国土交通省が2025年3月に実施した事業者向けアンケートでは、約7割の事業者がこの仕組みを売主へ説明していない場合があるという結果でした。</p></div>
 </div>
 ${next('あなたの地区の相場で、答え合わせ', 'market')}`)}
 

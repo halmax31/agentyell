@@ -22,6 +22,8 @@ main.lp{max-width:none!important;padding:0!important;margin:0!important}
 .lp-sec-navy .lp-h2{color:#fff;text-align:center}
 .lp-h3{font-size:18px;font-weight:700;color:var(--navy,#1C3B8C);margin:34px 0 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
 .lp-h3 span{font-size:13.5px;font-weight:700;color:var(--pink,#C93366)}
+/* 2026-12-26 見出し階層補完: 既存ラベルpをh3化した分の見た目固定（文言・寸法不変） */
+h3.lp-facts-h,h3.lp-fit-h,h3.lp-vs-place,h3.lp-after-h{font-size:inherit}
 .lp-lead{font-size:16.5px;color:var(--lp-ink);margin-bottom:22px}
 .lp-lead b,.lp-body b{color:var(--navy-d,#0F2660);font-size:1.1em}
 .lp-body{margin:14px 0}

@@ -84,7 +84,7 @@ function worryGuideHtml(source) {
     ['空き家を置いたままになっている', '/akiya/', 'akiya'],
     ['売れない・他社で断られた家がある', '/lp/urenai/', 'urenai'],
   ];
-  return '<div style="max-width:760px;margin:18px 0 0"><p style="font-weight:700;font-size:16px;margin:0 0 8px">相場を見たあと、次に気になることは？</p>' +
+  return '<div style="max-width:760px;margin:18px 0 0"><h3 style="font-weight:700;font-size:16px;margin:0 0 8px">相場を見たあと、次に気になることは？</h3>' +
     '<div class="cms-chips">' + items.map((r) =>
       '<a class="cms-chip" href="' + r[1] + '" data-track="data-worry-' + source + '-' + r[2] + '">' + r[0] + '</a>').join('') +
     '</div><p style="font-size:13.5px;line-height:1.8;color:#555;margin:6px 0 0">売るかどうか決めていなくても大丈夫です。まずは状況に合うページで、進め方だけ確認してください。</p></div>';
@@ -109,7 +109,7 @@ function miniAssessHtml(def, d, cityName) {
     ? '取引が少ない地区だから、参考値として見てね。'
     : (d.n >= 15 ? '取引が多い地区で、目安として使いやすいよ。' : '件数はほどほど。幅もあわせて見てね。');
   return '<section class="data-mini" aria-label="土地価格の目安計算">' +
-    '<p class="data-mini-title">' + esc(def.name) + 'の土地、広さから目安を出す</p>' +
+    '<h2 class="data-mini-title">' + esc(def.name) + 'の土地、広さから目安を出す</h2>' +
     '<p class="data-mini-eeru">エールくん：' + eeru + '</p>' +
     '<div class="data-mini-row"><label for="mini-area">土地の広さ</label>' +
     '<input id="mini-area" type="number" inputmode="decimal" min="1" max="33058" step="0.01" placeholder="例：132" aria-describedby="mini-note">' +
@@ -491,10 +491,10 @@ function buildMain(data, results) {
 
   out.push(methodHtml(data, updatedJ));
   out.push('<p class="data-body">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="/form/">無料AI査定</a>や現地確認のうえでご案内しています。</p>');
-  out.push('<div class="cms-callout box"><p class="cms-callout-title">このデータの引用について</p>' +
+  out.push('<div class="cms-callout box"><h3 class="cms-callout-title" style="margin:0 0 6px;line-height:1.9">このデータの引用について</h3>' +
     '<p>本ページのデータは、出典として「AGEnt-YeLL 地区別 取引価格のデータ」と明記のうえ、ご自由に引用いただけます。引用の際は、このページ（https://agentyell.jp/data/）へのリンクをお願いします。数字を加工・集計し直した場合も、出典は元の公表データ（国土交通省「不動産情報ライブラリ」不動産取引価格情報）と本ページを併記してください。</p></div>');
   out.push(AREA_NOTE);
-  out.push('<div class="cms-cta"><p class="data-cta-t">自分の家の価格を知りたい方へ</p>' +
+  out.push('<div class="cms-cta"><h3 class="data-cta-t">自分の家の価格を知りたい方へ</h3>' +
     '<p class="data-cta-p">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。対応は兵庫・大阪・京都を中心に行っており、奈良・滋賀・和歌山など関西の他地域の物件は、所在地と状況を伺ったうえで対応できるかどうかをご案内します。</p>' +
     '<a href="/form/">無料AI査定をする</a><a href="/area/" class="alt">エリアページを見る</a></div>');
   out.push(worryGuideHtml('index'));
@@ -553,7 +553,7 @@ function rangeBandHtml(def, d) {
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const aria = esc(def.name) + 'の価格レンジは第1四分位' + fmt(d.q25) + '円/㎡から第3四分位' + fmt(d.q75) + '円/㎡、中央値は' + fmt(d.median) + '円/㎡です';
   return '<section class="data-chart" id="price-range" aria-label="価格の幅のグラフ">' +
-    '<p class="data-chart-title">価格の幅（真ん中50%の取引）</p>' +
+    '<h2 class="data-chart-title">価格の幅（真ん中50%の取引）</h2>' +
     '<svg viewBox="0 0 360 86" role="img" aria-label="' + aria + '">' +
     '<line x1="8" y1="38" x2="352" y2="38" stroke="#D8D2C4" stroke-width="2"/>' +
     '<rect x="' + x(d.q25) + '" y="28" width="' + Math.max(6, x(d.q75) - x(d.q25)) + '" height="20" rx="10" fill="#7FA6D9"/>' +
@@ -627,7 +627,7 @@ function landPriceHtml(def) {
   const cards = lp.points.map((p) => {
     const last = lpLatest(p);
     return '<div style="flex:1 1 240px;border:1px solid #E0DDD5;border-radius:8px;padding:14px 16px;background:#fff;box-sizing:border-box">' +
-      '<p style="font-weight:700;font-size:15px;margin:0 0 2px">' + esc(p.kind) + '（' + esc(p.use) + '）</p>' +
+      '<h3 style="font-weight:700;font-size:15px;margin:0 0 2px">' + esc(p.kind) + '（' + esc(p.use) + '）</h3>' +
       '<p style="font-size:26px;font-weight:700;line-height:1.3;margin:0">' + fmt(last[1]) + '<small style="font-size:15px">円/㎡</small></p>' +
       '<p style="font-size:14.5px;margin:2px 0 0">参考換算 ' + lpManTsubo(last[1]) + '</p>' +
       '<p style="font-size:13.5px;color:#5a5a6a;line-height:1.8;margin:6px 0 0">' + esc(p.place) + 'の地点（' + esc(p.code) + '）<br>' + esc(p.date) + '時点・前年比 ' + lpRate(last[2]) + '</p>' +
@@ -747,7 +747,7 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
 
   // CTA
   out.push(AREA_NOTE);
-  out.push('<div class="cms-cta"><p class="data-cta-t">' + esc(def.name) + 'のご自宅の価格を知りたい方へ</p>' +
+  out.push('<div class="cms-cta"><h3 class="data-cta-t">' + esc(def.name) + 'のご自宅の価格を知りたい方へ</h3>' +
     '<p class="data-cta-p">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p>' +
     '<a href="' + formUrl(cityName, def.name) + '">無料AI査定をする</a><a href="/area/' + def.city + '/" class="alt">' + esc(cityName) + 'のエリアページを見る</a></div>');
   out.push(worryGuideHtml('district'));
@@ -793,16 +793,16 @@ function ctaHtml(slug, c) {
   const label = cityLabel(c);
   const fUrl = slug ? formUrl(c.city) : '/form/';
   if (tier === 1) {
-    return '<div class="cms-cta"><p class="data-cta-t">' + esc(c.city) + 'のご自宅の価格を知りたい方へ</p>' +
+    return '<div class="cms-cta"><h3 class="data-cta-t">' + esc(c.city) + 'のご自宅の価格を知りたい方へ</h3>' +
       '<p class="data-cta-p">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p>' +
       '<a href="' + fUrl + '">無料AI査定をする</a><a href="/area/' + slug + '/" class="alt">' + esc(c.city) + 'のエリアページを見る</a></div>';
   }
   if (tier === 2) {
-    return '<div class="cms-cta"><p class="data-cta-t">' + esc(label) + 'のご自宅の価格を知りたい方へ</p>' +
+    return '<div class="cms-cta"><h3 class="data-cta-t">' + esc(label) + 'のご自宅の価格を知りたい方へ</h3>' +
       '<p class="data-cta-p">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。当社の拠点は兵庫県川西市で、対応は兵庫・大阪・京都を中心に行っています。' + esc(c.city) + 'の物件もまずはご相談ください。</p>' +
       '<a href="' + fUrl + '">無料AI査定をする</a><a href="/area/" class="alt">対応エリアを見る</a></div>';
   }
-  return '<div class="cms-cta"><p class="data-cta-t">' + esc(label) + 'の物件について相談したい方へ</p>' +
+  return '<div class="cms-cta"><h3 class="data-cta-t">' + esc(label) + 'の物件について相談したい方へ</h3>' +
     '<p class="data-cta-p">このページは、国土交通省の公表データを集計した相場データの公開ページです。当社の拠点は兵庫県川西市で、対応は兵庫・大阪・京都を中心としています。' + esc(c.pref) + 'の物件については、所在地と状況を伺ったうえで、対応できるかどうかをご案内します。価格の目安は無料AI査定でもご確認いただけます（無料・登録不要）。</p>' +
     '<a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="data-city-line">LINEで対応できるか相談する</a><a href="' + fUrl + '" class="alt">無料AI査定をする</a></div>';
 }
