@@ -928,3 +928,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - verify-site第31節追加で**1786/1786パス**。commit `13c072a2` push済み（git add -u・research除外）。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○質問→選択肢→結果へ現在地が移る ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文不触。
 - 残り：第33〜43弾の本番反映再確認（diag.js focusFirst／版数l）。
+
+## 夜通し第44弾：体験査定のステップ移動フォーカス
+- 本番反映再確認（第33〜43弾）：未反映のまま（diag.js focusFirst 0件・track.js aria-modal 0件、トップ版数 diag j／track i／megamenu b／consent 無印、トップ200・Last-Modified 2026-12-25 22:59 UTC）。origin/mainと一致＝push済み、Vercelデプロイ遅れ継続。
+- 診断：体験査定は選択肢を押すたび再描画で押したボタンがDOMから消え、フォーカスがbodyへ落ちていた。つぎへ／もどる・やり直し・結果表示でも現在地が移らず、キーボード・読み上げで質問と結果が分からなかった（第36〜43弾で直した型の未波及）。
+- 実行：選択肢再描画後に同じ選択肢へフォーカス復帰、stepQにtabindex=-1＋ステップ移動・やり直し時に見出しへフォーカス、結果表示時にresultへフォーカス（takeoverが開けばCTAへ移る既存挙動は維持）。
+- インラインスクリプト構文チェックOK、verify-site第32節追加で**1844/1844パス**。commit `8d8e8321` push済み（git add -u・research除外）。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○選択→質問→結果へ現在地が移る ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 残り：第33〜44弾の本番反映再確認（taiken stepQ tabindex／diag.js版数l）。
