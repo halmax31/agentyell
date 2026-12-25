@@ -842,3 +842,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - B mainランドマーク新設: taiken（div#main→main#main）とlp-ad6本（hero〜finalをmain#mainで包み、footerは外）を生成器build-ad-lp.js同期で是正、verify-site第19節に「main1件・#mainがmain要素」回帰チェック追加で1204/1204、commit 336def7e push済み。テスト空間で本文/head/script同一・CSS要素セレクタ影響なしを確認、見た目・法務文言・title/meta・計測不変、/akiya/不触。
 - 本番実測: push後約25分時点で対象7URLとも200だが旧版（デプロイ遅れ、第29弾と同型）。次弾で `curl -s https://agentyell.jp/taiken/ | grep '<main'` 等で反映再確認。
 - 作るたび診断4項目: ①ちゃちさ○（note4同型・初稿の浮いた丸数字と窓を削除）②数字・図表○（家→書類＋物差し図解、サイトは既存維持）③感覚読み○（主文92px、320px可読。サイトはランドマークで本文へ直接移動可に）④CTA○（バッジ右下、サイト導線不変）。
+
+## 夜通し第32弾（07:54〜）
+- 本番反映再確認：第31弾mainランドマークは本番反映済みを実測（/taiken/ `<main class="wrap" id="main">`）。デプロイ遅れ約30分が常態化、build-cmsローカル86秒成功・ビルド失敗ではない。
+- 診断：aria-currentは分類色付けのみで、現在ページそのものは読み上げで分からなかった（静的HTMLでは6ページのみ）。
+- 実行：megamenu.jsでheader/#dw-drawer/footer内の現在URL一致リンクへ `aria-current="page"` 配線（drawer生成後に実行）、版数20261226a→bを255ファイルへ、verify第20節追加で1262/1262パス。commit d83d09aa push済み。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○読み上げで現在地判別可 ④CTA○導線・計測不変。法務文言/title/meta不変、/akiya/不触。
+- 残り：第32弾本番反映の再確認（megamenu.js内aria-current page grep）。
