@@ -438,6 +438,40 @@ for (const p of PAGES) {
   else pass(`${p}: site-polish.css版数 OK`);
 }
 
+// ---------- 17. ブログ・実績末尾CTAの体験査定導線（2026-12-26夜通し第28弾C） ----------
+// /taiken/リンクがトップ・空き家系等に偏在し、ブログ記事と実績ページに無かった。
+// 末尾CTA（cms-cta）に体験査定ボタンを置き、フォーム・電話と合わせて
+// data-trackで配置別に計測できる状態を維持する（生成器build-cms.jsと同期）。
+section('17. ブログ・実績末尾CTAの体験査定導線');
+{
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-cms.js'), 'utf8');
+  const problems = [];
+  for (const t of ['blog-end-form', 'blog-end-taiken', 'blog-end-tel', 'results-end-form', 'results-end-taiken', 'results-end-tel']) {
+    if (!gen.includes(`data-track="${t}"`)) problems.push(`生成器に${t}なし`);
+  }
+  if (problems.length === 0) pass('scripts/build-cms.js: 末尾CTA計測6件 OK');
+  else fail(`scripts/build-cms.js: ${problems.join(', ')}`);
+}
+for (const p of [
+  'blog/jusho-henko-touki-gimuka/index.html', 'blog/kaitori-chukai-1/index.html',
+  'blog/kaitori-chukai-2/index.html', 'blog/kanri-choice/index.html',
+  'blog/kanri-fuzen/index.html', 'blog/kanri-keiyaku/index.html',
+  'blog/kanri-kihon/index.html', 'blog/kanri-souba/index.html',
+  'blog/kanri-sozokumae/index.html', 'blog/kanri-tsugi/index.html',
+  'blog/kanri-matome/index.html', 'blog/souzoku-tochi-kokko-kizoku/index.html',
+  'blog/sozoku-tokurei/index.html', 'blog/zeikin-6bai/index.html',
+  'results/index.html',
+]) {
+  const text = readPage(p);
+  const kind = p.startsWith('blog/') ? 'blog' : 'results';
+  const problems = [];
+  if (!text.includes(`href="/taiken/" data-track="${kind}-end-taiken"`)) problems.push('体験査定リンクなし');
+  if (!text.includes(`href="/form/" data-track="${kind}-end-form"`)) problems.push('フォーム計測なし');
+  if (!text.includes(`data-track="${kind}-end-tel"`)) problems.push('電話計測なし');
+  if (problems.length === 0) pass(`${p}: 末尾CTA導線・計測 OK`);
+  else fail(`${p}: ${problems.join(', ')}`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

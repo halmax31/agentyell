@@ -907,8 +907,9 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   ${postTaxLink(p)}
   <div class="cms-cta">
     <p style="margin-bottom:8px;font-weight:700">不動産のご相談は、お気軽に</p>
-    <a href="/form/">無料でAI査定</a>
-    <a class="alt" href="tel:0727028043">072-702-8043</a>
+    <a href="/form/" data-track="blog-end-form">無料でAI査定</a>
+    <a class="alt" href="/taiken/" data-track="blog-end-taiken">体験査定をはじめる</a>
+    <a class="alt" href="tel:0727028043" data-track="blog-end-tel">072-702-8043</a>
   </div>
   ${seriesNavHtml(p, posts)}
   ${postEvidenceHtml(p, allResults, reviewsByCase, areas)}
@@ -1176,8 +1177,9 @@ ${list.length ? resultsStats(list) : ''}
   ${props && props.filter((x) => x.status !== '成約済').length ? `<h2 class="cms-h2">現在販売中の物件</h2><div class="cms-chips">${props.filter((x) => x.status !== '成約済').map((x) => `<a class="cms-chip" href="/sell/${encodeURIComponent(x.id)}/">${esc(x.name)}（${esc(x.priceText)}）</a>`).join('')}</div>` : ''}
   <div class="cms-cta">
     <p style="margin-bottom:8px;font-weight:700">あなたの家も、まずは無料で概算価格を</p>
-    <a href="/form/">無料でAI査定</a>
-    <a class="alt" href="tel:0727028043">072-702-8043</a>
+    <a href="/form/" data-track="results-end-form">無料でAI査定</a>
+    <a class="alt" href="/taiken/" data-track="results-end-taiken">体験査定をはじめる</a>
+    <a class="alt" href="tel:0727028043" data-track="results-end-tel">072-702-8043</a>
   </div>
   <div style="margin-top:28px;background:#f4f7fc;border:1.5px solid var(--border,#d9e1ef);border-radius:14px;padding:22px;text-align:center">
     <p style="font-weight:700;margin-bottom:8px">AGEnt-YeLLで売却・購入された方へ</p>
