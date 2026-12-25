@@ -273,7 +273,7 @@ refreshHandover();
 if(GAS_EP){var mf=document.getElementById('mailform');
   mf.addEventListener('submit',function(ev){ev.preventDefault();
     fetch(GAS_EP,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'lp_mail',email:document.getElementById('mailaddr').value,hp:document.getElementById('mailhp').value,lp_slug:'${d.slug}',count:checkedItems().length,items:checkedItems(),tax_kind:(document.getElementById('taxkind')||{}).value||'',tax_date:(document.getElementById('taxdate')||{}).value||''})})
-    .then(function(r){return r.json()}).then(function(j){document.getElementById('mailmsg').textContent=j.ok?'送ったよ！メールを見てね🦉':'送れなかった…アドレスを確認してね。';})
+    .then(function(r){return r.json()}).then(function(j){var mm=document.getElementById('mailmsg');if(j.ok){mm.innerHTML='送ったよ！メールを見てね <svg class="ae-ic" style="width:20px;height:20px;vertical-align:-.14em;flex:none;color:#C93366" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 5.2 5 2.8M17.8 5.2 19 2.8"/><path d="M12 3.5c4.1 0 7 3.2 7 8 0 5-3.1 9.5-7 9.5S5 16.5 5 11.5c0-4.8 2.9-8 7-8z"/><circle cx="9.2" cy="10.2" r="1.7"/><circle cx="14.8" cy="10.2" r="1.7"/><path d="m12 12.6-1.1 1.7h2.2z"/><path d="M5.8 13.5c.8 2.7 1.9 4.7 3.4 6.2M18.2 13.5c-.8 2.7-1.9 4.7-3.4 6.2"/></svg>';}else{mm.textContent='送れなかった…アドレスを確認してね。';}})
     .catch(function(){document.getElementById('mailmsg').textContent='送れなかった…LINEでも相談できるよ。';});
     gtag('event','lp_mail_submit',{lp_slug:'${measureSlug}'});});}
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){

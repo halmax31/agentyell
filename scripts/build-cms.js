@@ -480,6 +480,8 @@ function fixBodyHtml(html, fallbackTitle, resultCount) {
   // (sozoku-tokurei / zeikin-6bai)があったため、中身が空白だけのfigureは出さない。
   // img等の中身があるfigureには触れない。
   out = out.replace(/<figure[^>]*>\s*<\/figure>/gi, '');
+  // 装飾絵文字→単色SVG(2026-12-26第10弾B): CMS本文の📞は再生成でも戻らない形に。
+  out = out.split('📞').join('<svg class="ae-ic" style="width:1.05em;height:1.05em;vertical-align:-.14em;flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>');
   // 実記録と合わない実績表現の是正(2026-12-11 Taki指示): シート本文の「豊富な実績」は
   // 裏付けが弱いため、公開中の成約実績件数(自動計算)に置き換える。シート側が直れば不要。
   out = out.replace(/空き家売却・不動産売買の豊富な実績を積み重ねています。/g,
@@ -797,8 +799,8 @@ const eeruGuideHtml = (heading) =>
   `<div class="cms-guide cms-guide-sec"><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40" loading="lazy"><p>${esc(eeruGuideText(heading))}</p></div>`;
 // FV主役数字カード（2026-12-26夜通し第7弾）: 本文に既にある数字だけをヒーロー直下に大きく出す。
 // 新規の主張・法務文言は足さない。数字の意味は本文の表現のまま短く添える。
-// 対象外: kaitori-chukai-2（実績表記は2026-12-26に成約17件へ是正済み。主役数字カードは未追加）、kanri-keiyaku/kanri-kihon（主役数字が3段階のみ）、
-// kanri-matome（窓口一覧で主役数字なし）。本文の数字を直したらここも合わせて直すこと。
+// 第10弾A(2026-12-26)で残り4本（kaitori-chukai-2/kanri-keiyaku/kanri-kihon/kanri-matome）も追加し全14本設置。
+// 助成100万円は受付状況が築年数で異なるため「受付は要確認」を添える。本文の数字を直したらここも合わせて直すこと。
 const NUM_CARDS = {
   'jusho-henko-touki-gimuka': [['2年以内', '住所・氏名の変更日から申請期限'], ['2028年', '3月31日が期限（施行前の変更）'], ['5万円以下', '怠った場合の過料の対象']],
   'kaitori-chukai-1': [['最大約4.2倍', '勧告で土地部分の固定資産税'], ['2027年', '3月31日が相続登記の猶予期限（既存物件）'], ['3,000万円', '空き家売却の特別控除（最大・要件あり）']],
@@ -809,6 +811,10 @@ const NUM_CARDS = {
   'kanri-tsugi': [['40.6%', '「空き家のまま所有」の意向'], ['18.3%', '「売却」の意向'], ['7割超', '相続した空き家は1980年以前の建築']],
   'souzoku-tochi-kokko-kizoku': [['14,000円', '審査手数料（土地1筆あたり）'], ['20万円', '負担金（1筆ごとに基本）'], ['10年分', '負担金の算定（標準的な管理費用）']],
   'sozoku-tokurei': [['3,000万円', '譲渡所得から控除できる最大額'], ['2,000万円', '相続人が3人以上の場合の各人の控除額'], ['2027年', '12月31日までの売却が現行法の対象']],
+  'kaitori-chukai-2': [['17件', '成約実績（HP掲載分・2026年12月時点）'], ['4項目', '入口の整理（手取りを左右する）'], ['3,000万円', '特別控除（適用条件あり）']],
+  'kanri-keiyaku': [['3段階', '作業範囲（外観→敷地内→建物内）'], ['第7条', '鍵の管理方法（国交省契約書例）'], ['1週間以内', '作業報告の期限の例（翌日から）']],
+  'kanri-kihon': [['3段階', '作業範囲（外観→敷地内→建物内）'], ['月1回', '定期管理サービスの活用例'], ['100万円', 'リフォーム助成上限・受付は要確認']],
+  'kanri-matome': [['第1木曜', '川西市の無料相談会（毎月・1組30分）'], ['7団体', 'ひょうご空き家対策フォーラム'], ['100万円', 'リフォーム助成上限・受付は要確認']],
   'zeikin-6bai': [['最大約4.2倍', '土地部分の固定資産税'], ['最大約2.1倍', '土地部分の都市計画税'], ['翌年度', '勧告を受けた翌年度分から']],
 };
 function numCardsHtml(slug) {

@@ -836,13 +836,15 @@ window.addEventListener('load',function(){
     if(fAddr && !fAddr.value){ fAddr.value = district; }
     var db = document.createElement('div');
     db.style.cssText = 'background:#EEF2FB;border-radius:8px;padding:11px;font-size:13px;color:#1C3B8C;margin-bottom:10px;border-left:3px solid #C93366;';
-    db.textContent = '📍 ' + (dCity ? dCity + ' ' : '') + (district || '') + ' の相場ページから来ていただきました。' + (district ? '地区名を引き継いでいます。' : '') + '番地まで入れると精度が上がります。';
+    var pinIc = document.createElement('span'); pinIc.setAttribute('aria-hidden','true'); pinIc.innerHTML = '<svg class="ae-ic" style="width:16px;height:16px;vertical-align:-.14em;flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> ';
+    db.appendChild(pinIc);
+    db.appendChild(document.createTextNode((dCity ? dCity + ' ' : '') + (district || '') + ' の相場ページから来ていただきました。' + (district ? '地区名を引き継いでいます。' : '') + '番地まで入れると精度が上がります。'));
     document.getElementById('form-section').insertBefore(db, document.getElementById('form-section').firstChild);
   }
 
   // 参考査定額をバナーとして表示（任意）
   if(estimate && !isNaN(estimate)){
-    var estHTML = '📍 エリア計算から：<strong>¥' + Math.round(estimate/10000) + '万</strong>（参考値）';
+    var estHTML = '<svg class="ae-ic" style="width:16px;height:16px;vertical-align:-.14em;flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> エリア計算から：<strong>¥' + Math.round(estimate/10000) + '万</strong>（参考値）';
     var banner = document.createElement('div');
     banner.style.cssText = 'background:#EEF2FB;border-radius:8px;padding:11px;font-size:13px;color:#1C3B8C;margin-bottom:10px;border-left:3px solid #C93366;';
     banner.innerHTML = estHTML;
