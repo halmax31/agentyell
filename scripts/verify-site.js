@@ -419,6 +419,25 @@ for (const p of PAGES) {
   else pass(`${p}: megamenu.js版数 OK`);
 }
 
+// ---------- 16. 印刷CSS（2026-12-26夜通し第28弾A） ----------
+// @media print欠落だと紺地の白文字が紙で消え、固定CTA・動画が印刷面を汚す。
+// 共通CSS(site-polish.css)の印刷ブロックと版数bumpを維持する。
+section('16. 印刷CSS');
+{
+  const css = fs.readFileSync(path.join(ROOT, 'assets/site-polish.css'), 'utf8');
+  const problems = [];
+  if (!css.includes('@media print')) problems.push('@media printなし');
+  if (!css.includes('.m-cta,#float')) problems.push('固定CTA非表示なし');
+  if (!css.includes('break-inside:avoid')) problems.push('改ページ制御なし');
+  if (problems.length === 0) pass('assets/site-polish.css: 印刷CSS OK');
+  else fail(`assets/site-polish.css: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('site-polish.css?v=20261226i')) fail(`${p}: site-polish.css旧版数のまま`);
+  else pass(`${p}: site-polish.css版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

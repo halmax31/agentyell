@@ -77,3 +77,21 @@ footer{color:rgba(255,255,255,.78)!important}
 #ae-consent-setting{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
 .lang-card a,.cta-primary{display:inline-flex;align-items:center;min-height:44px}
 .lang-switcher a{display:inline-flex;align-items:center;min-height:44px;color:#666!important}
+/* 夜通し第28弾A: 印刷CSS（@media printが全ページ欠落だった）。
+   50〜60代が家族・銀行・士業へ紙で持っていく場面用。画面表示は不変。
+   背景色はブラウザ既定で印刷されないため、紺地・写真上の白文字が紙で消える問題を
+   白地・黒文字へ強制して防ぐ。固定CTA・メニュー・動画・同意バナーは紙に不要。 */
+@media print{
+  @page{margin:12mm}
+  *,*::before,*::after{background:#fff!important;color:#111!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  body{font-size:11pt;line-height:1.7}
+  .hnav,.mm-nav,.lang-pill,.m-cta,#float,.float,.ft-links,.ft-sns,.ft-legal-links,
+  #ae-consent-banner,#ae-consent-setting,video,iframe,.trust-video,.guide-other{display:none!important}
+  a{color:#111!important;text-decoration:underline}
+  img{max-width:100%!important;height:auto!important}
+  table{border-collapse:collapse;width:100%}
+  th,td{border:1px solid #999!important;padding:4px 6px}
+  h1,h2,h3,h4{break-after:avoid}
+  table,li,.faq-item,figure{break-inside:avoid}
+  footer{border-top:1px solid #999}
+}
