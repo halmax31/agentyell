@@ -23,8 +23,8 @@
 <meta name="theme-color" content="#1C3B8C">
     <script id="ae-internal-guard">/*内部除外: ?ae_internal=1 で自社端末を計測対象外に(解除は=0)*/try{var _q=new URLSearchParams(location.search);if(_q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(_q.get('ae_internal')==='0')localStorage.removeItem('ae_internal');if(localStorage.getItem('ae_internal')==='1'){window.__AE_INTERNAL=true;window['ga-disable-G-1JHXRYR3V4']=true;}}catch(e){}</script>
 <script src="/assets/consent.js?v=20261226"></script>
-    <link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
+    <link rel="preload" as="style" href="/assets/fonts/fonts.css?v=20261226" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="/assets/fonts/fonts.css?v=20261226" rel="stylesheet"></noscript>
 
     <style>
         :root {
@@ -501,12 +501,12 @@
   gtag('config', 'G-1JHXRYR3V4');
 </script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
-<link rel="stylesheet" href="/assets/impact.css?v=20261215b">
-<link rel="stylesheet" href="/assets/megamenu.css?v=20261215b">
+<link rel="stylesheet" href="/assets/impact.css?v=20261226f">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261226f">
 <script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261217b" defer></script>
-<link rel="stylesheet" href="/assets/diag.css?v=20261226g">
-<script src="/assets/diag.js?v=20261226g" defer></script>
+<!-- 診断シートは初期表示に不要なため load後のidle/スクロール/操作で遅延読込（2026-12-26性能P2。CSS→JS順で無地表示を防ぐ） -->
+<script data-diag-loader>(function(){var done=false;function load(){if(done)return;done=true;var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/diag.css?v=20261226j';var s=function(){if(document.querySelector('script[src*="diag.js"]'))return;var j=document.createElement('script');j.src='/assets/diag.js?v=20261226j';j.defer=true;document.head.appendChild(j)};l.onload=s;l.onerror=s;document.head.appendChild(l);setTimeout(s,1200)}function arm(){if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200)}['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});window.addEventListener('scroll',function(){if(window.scrollY>240)load()},{passive:true});if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true})})();</script>
 <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/sell-house-exterior-1080.webp 1080w, /assets/img/sell-house-exterior.webp 1400w" imagesizes="100vw" fetchpriority="high">
 
 <title>売れないと言われた家にも、理由がある。｜成約実績｜AGEnt-YeLL</title>
@@ -525,9 +525,9 @@
 <meta name="twitter:title" content="売れないと言われた家にも、理由がある。｜成約実績｜AGEnt-YeLL">
 <meta name="twitter:description" content="「売れないと言われた家にも、理由がある。」AGEnt-YeLLの成約実績一覧です。川西市を拠点に兵庫・大阪・京都を中心に対応し、同意が得られた戸建て・土地・マンションの実績だけを掲載。再建築不可・相続・空き家など売りにくい条件の事例も含みます。">
 <meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
-<link rel="stylesheet" href="/assets/cms.css?v=20261226c">
+<link rel="stylesheet" href="/assets/cms.css?v=20261226f">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGEnt-YeLL","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"成約実績","item":"https://agentyell.jp/results/"}]}</script>
-<link rel="stylesheet" href="/assets/site-polish.css?v=20261226d">
+<link rel="stylesheet" href="/assets/site-polish.css?v=20261226f">
 </head>
 <body>
 <header>

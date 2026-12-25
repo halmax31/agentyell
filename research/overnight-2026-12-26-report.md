@@ -38,11 +38,11 @@ research/screenshots-2026-12-26/ 全93枚（390px中心）。第5波分aa-*4枚�
 
 ### 残り・要確認
 1. 要確認（ハルマ判断）: 実機での見た目最終確認（ちゃちさ）/ results価格ヒストグラム可否（景表法論点は本文担当C節）/ フォント残り約1.17MBの削減（900→700・Serif削減は見た目変更を伴う）。
-2. diag FAB円本体（62px）の初期表示でのリード文左端への重なりは導線維持とのトレードオフで残置（吹き出し被りは担当Yで解消済み）。
+2. ~~diag FAB円本体の初期重なり~~ → 夜通し続き（担当AG）で初期52pxコンパクト化し緩和（下記）。
 3. results事例写真ゼロのまま（実写必須・生成代替不可。条件図解で代替済み、写真入手が前提）。
 4. LD住所表記ゆれ（「火打1丁目20-10-1105」と「火打1-20-10-1105」併存、GBP表記確認後に統一）。
-5. area系site-polish未読込（focus-visible等の共通指定が波及しない。旧色は直接AA化済みで表示は問題なし）。
-6. data生成器（bake-data.js）はrepoのdata202ファイルより先行（性能P2のクラス集約が未反映）。次回再生成時にまとめて反映されるが、その際、地区ページ成約カード題名が「川西市 清和台西一丁目のマンション」→「川西市 清和台西一丁目」と短くなるドリフトがある（担当AF実測）。再生成時は題名の型を先に直すこと。
+5. ~~area系site-polish未読込~~ → 担当AGで12ページ読込＋生成器同期済み（下記）。
+6. data生成器（bake-data.js）はrepoのdata202ファイルより先行（性能P2のクラス集約が未反映）。次回再生成時にまとめて反映されるが、その際、地区ページ成約カード題名が「川西市 清和台西一丁目のマンション」→「川西市 清和台西一丁目」と短くなるドリフトがある（担当AF実測）。再生成時は題名の型を先に直すこと。→ 担当AGでcardTitle()を両生成器へ実装済み（下記）。
 7. 他担当の無関係な未commit変更12ファイル（HANDOFF.md・research各資料・results/index.html等）は本commitに含めていない。results本番の「リフォームあり8件」はビルド生成側のデータ漂移で、リポジトリ側7件とは次回再生成で同期。
 ---
 
@@ -515,7 +515,7 @@ inline旧色1,264件物理置換、本番旧色0件、verify322/322。範囲外1
 - ④CTA: 合格 — 主CTA/LINEの位置・文言・計測属性不変、色はAA。広告LPは色修正のみで課金・配信開始なし。
 - 併用: verify-site.js 322/322パス。残存旧色: サイト追跡ファイル0件（research内の履歴記述22件は対象外）。rgba(232,64,128)等の淡色影・地色は全サイト共通の装飾として従来どおり残置（文字色ではない）。
 - 結論: 公開可。
-- 公開完了（担当AD）: commit 9a88a353 push済み。本番実測: blog記事/blog一覧/lp-ad2本/form/akiya下層2本/buyer/voice/links/progress/line-admin/about/assets diag・trackとも200・旧色0件（AA色は置換件数どおり）、formでdiag.js?v=20261226i反映。Vercel build-cms再生成後のblogも旧色0を確認。
+- 公開完了（担当AD）: commit 9a88a353 push済み。本番実測: blog記事/blog一覧/lp-ad2本/form/akiya下層2本/buyer/voice/links/progress/line-admin/about/assets diag・trackとも200・旧色0件（AA色は置換件数どおり）、formでdiag.js?v=20261226j反映。Vercel build-cms再生成後のblogも旧色0を確認。
 
 ## 担当AD完了 9a88a353
 残存旧色125件全除去、サイト追跡ファイル旧色0、verify322/322、本番16URL旧色0。
@@ -532,3 +532,12 @@ inline旧色1,264件物理置換、本番旧色0件、verify322/322。範囲外1
 
 ## 担当AF完了 4d92615c
 LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322。本番最終実測（02:27 JST）: 対象22URL全200・旧色0・og寸法/locale全件有・h3は全22URLで1件以上（norikae6/kaitori13/sozoku7/satei5、data3/data川西2/清和台西5、lp.css v20261226g反映確認）。
+
+## 夜通し続き（担当AG・判断不要分のみ、ハルマ判断分は不触）
+診断は各項目「作るたびに診断」4項目で実施。verify-site 322/322、法務文言/title/meta不変。
+
+1. **area polish未読込の解消**: area12ページ（index＋11市町）へ site-polish.css?v=20261226f 読込追加、bake-area-p0.js に冪等挿入を同期。サンドボックス再生成で差分はlink1行のみを機械確認（背景画像ドリフトはassets/img不在時のみで実ツリーでは発生しない）。①ちゃちさ合格（390px前後スクショ ag-area-kawanishi-before/after-390.png、hero-badgeは紺地用ピンクで可読）②既存数字・図表維持 ③focus-visible・reduced-motionが波及し感覚読み改善 ④CTA色は既にAAで不変。
+2. **data生成器ドリフト（題名の型）**: bake-data.js/build-cms.js 両生成器に cardTitle() 実装。API titleが所在地のみ（例「川西市 清和台西一丁目」）でも「の{種別}」を補い「…のマンション」の型を維持。カスタム題名・既に種別含む題名は不変。単体4ケースOK。次回再生成で題名が短くならない。
+3. **diag FAB重なり改善**: 最上部（scrollY<240）ではFABを52pxコンパクト（タップ44px超維持・ラベル「相談する」維持）、スクロールで62pxへ復帰。吹き出しの初期非表示（担当Y）と併せ、初期表示のリード文被りを緩和しつつ導線は常時表示。diag.css/js版数を20261226jへ統一（results含む）。DOM実測で初期 compact クラス適用を確認。reduced-motionでは遷移なし。
+4. **フォント削減の安全な範囲**: 実測の結論は「見た目を変えずに削れる面は無い」。fonts.cssはSans400/700/900・Serif600/700・DM Serifで、ブラウザは使用面のみ取得（未使用面は初期転送0）。Sans900→700・Serif600/700削減は見た目変更を伴いハルマ判断のため不触。subset再生成はコーパス増で縮小見込みなし。font-display:swap済み。残り約1.17MBの削減可否は朝報告の要確認のまま。
+5. **他担当未commit12ファイルの整理（捨てていない）**: 分類＝記録系（HANDOFF・case-discussion-log・father-mail-pending・cross-media-checklist・consent-provision-record・caremanagerカードmd/html・newsletter-kit）、運用データ（app/media/data.json SNS強化3反映）、テスト追加（test-mail-command.js 個人宛てAY-CMD不発火、ALL PASS確認）、.gitignore（hidden_files/）、results/index.html（版数整合 fonts/impact/megamenu/cms/polish f＋diag遅延loader、diagはjへ揃えた）。いずれも正当な更新のため、記録系として別commitで保全する。results「リフォームあり8件」のデータ漂移は次回再生成で同期（本整理では数値を触っていない）。

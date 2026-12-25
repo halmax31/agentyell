@@ -140,6 +140,8 @@
       function hide() { fabBubble.classList.remove('show'); if (timer) { clearTimeout(timer); timer = null; } }
       function check() {
         var y = window.scrollY || 0;
+        /* 最上部ではFABをコンパクトにしてリード文への重なりを減らす（2026-12-26 夜通し続き） */
+        fabWrap.classList.toggle('compact', y < 240);
         var past = Math.max(560, Math.round(window.innerHeight * 0.75));
         if (!shown && y > past) {
           shown = true;

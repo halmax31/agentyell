@@ -912,6 +912,15 @@ const resultDistrictHtml = (r) => {
   return hit ? `<p style="font-size:14px;line-height:1.8;margin:10px 0 0">この地区の相場は、<a href="${hit[1]}" data-track="results-to-district">${esc(hit[2])}</a>で国土交通省の実取引データから確認できます。</p>` : '';
 };
 
+/* 成約カード題名の型: 「所在地の種別」（例: 川西市 清和台西一丁目のマンション）。
+   APIのtitleが所在地のみで返る場合に種別が落ちるドリフトを防ぐ（2026-12-26 夜通し続き）。 */
+function cardTitle(r, place) {
+  const t = String(r.title || '').trim();
+  const type = String(r.type || '').trim();
+  if (!t) return type ? place + 'の' + type : place;
+  if (type && !t.includes(type) && t.startsWith(place)) return t + 'の' + type;
+  return t;
+}
 function resultCard(r, reviewsByCase, h) {
   const H = h || 'h3';
   const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
@@ -960,7 +969,7 @@ function resultCard(r, reviewsByCase, h) {
   <div class="cms-card-body">
     <div class="rs-badges"><span class="cms-badge sold">成約済</span>${r.type ? `<span class="rs-badge">${esc(r.type)}</span>` : ''}${ymText ? `<span class="rs-badge">${ymText}成約</span>` : ''}</div>
     ${tagsHtml}
-    <${H}>${esc(r.title || place)}</${H}>
+    <${H}>${esc(cardTitle(r, place))}</${H}>
     ${hitokoto}
     <div class="rs-price"><span class="rs-price-label">成約価格</span>${priceHtml}</div>
     <ul class="cms-specs">${specs}</ul>

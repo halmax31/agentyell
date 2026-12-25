@@ -130,3 +130,12 @@
 .diag-genres button{min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid #007A00;background:#fff;color:#0F2660;font-size:15px;font-weight:800;cursor:pointer}
 .diag-genres button:active{background:#e6f9ee}
 @media(max-width:380px){.diag-genres{margin-left:0}}
+
+/* 2026-12-26 夜通し続き: FAB円本体の初期重なり緩和。
+   最上部（リード文が画面内）では52pxコンパクト（タップ44px超は維持）、
+   スクロール240px超で通常62pxへ戻る（diag.jsが.compactを付け外し）。導線は常時表示のまま。 */
+.diag-fab{transition:width .3s ease,height .3s ease,opacity .3s ease}
+.diag-fab-wrap.compact .diag-fab{width:52px;height:52px;opacity:.94}
+.diag-fab-wrap.compact .diag-fab img{width:31px;height:31px}
+.diag-fab-wrap.compact .diag-fab-label{font-size:9.5px}
+@media(prefers-reduced-motion:reduce){.diag-fab{transition:none}}

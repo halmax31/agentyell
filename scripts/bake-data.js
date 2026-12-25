@@ -224,6 +224,15 @@ const { tagLabels } = require('./result-tags');
 const RESULT_CHIPS = ['再建築不可', '相続', '空き家', 'リフォームあり', '私道負担', '狭小地', '借地', '事故物件', '遠方在住'];
 const resultTags = (r) => { const ls = tagLabels(r); return RESULT_CHIPS.filter((k) => ls.includes(k)); };
 
+/* 成約カード題名の型: 「所在地の種別」（例: 川西市 清和台西一丁目のマンション）。
+   APIのtitleが所在地のみで返る場合に種別が落ちるドリフトを防ぐ（2026-12-26 夜通し続き）。 */
+function cardTitle(r, place) {
+  const t = String(r.title || '').trim();
+  const type = String(r.type || '').trim();
+  if (!t) return type ? place + 'の' + type : place;
+  if (type && !t.includes(type) && t.startsWith(place)) return t + 'の' + type;
+  return t;
+}
 function resultCard(r, reviewsByCase) {
   const ym = String(r.date || '').match(/^(\d{4})-(\d{2})/);
   const ymText = ym ? `${ym[1]}年${parseInt(ym[2], 10)}月` : '';
@@ -244,7 +253,7 @@ function resultCard(r, reviewsByCase) {
   <div class="cms-card-body">
     <div class="rs-badges"><span class="cms-badge sold">成約済</span>${r.type ? `<span class="rs-badge">${esc(r.type)}</span>` : ''}${ymText ? `<span class="rs-badge">${ymText}成約</span>` : ''}</div>
     ${tagsHtml}
-    <h3>${esc(r.title || place)}</h3>
+    <h3>${esc(cardTitle(r, place))}</h3>
     ${hitokoto}
     <div class="rs-price"><span class="rs-price-label">成約価格</span>${priceHtml}</div>
     <ul class="cms-specs">${specs}</ul>
