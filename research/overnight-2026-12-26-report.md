@@ -877,3 +877,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行：assess-err に role="alert"、zip-msg に role="status" aria-live="polite"、assessError で該当欄へ aria-invalid＋aria-describedby="assess-err" を付け、clearAssessError／次のエラー時に解除。verify-site第24節追加で1437/1437。最小DOMテストで設定・解除を確認。commit 0c6ff11d push済み（form＋verifyのみ、他作業のresearch変更は含めず）。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○エラー理由が読み上げで分かる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番実測：push直後時点で未反映見込み（デプロイ遅れ約30分が常態化）。次弾で `curl -s https://agentyell.jp/form/ | grep 'role="alert"'` と第33〜35弾分を合わせて再確認。
+
+## 夜通し第37弾（08:05〜、動的表示の読み上げ）
+- 本番反映再確認：第33〜36弾は未反映のまま（form role=alert 0件・track.js aria-modal/form-link 0件・版数i、トップ200、Last-Modified 22:59 UTC）。デプロイ遅れ継続。
+- 診断：追跡HTML282件走査でラベル欠落候補44件のうち大半はlabel内包・ハニーポットで問題なし。実害は動的表示3か所：管理相談フォーム（/akiya/kanri/）エラー箱にroleなし・完了表示が読み上げられない、口コミチャット（/voice/）自由入力textareaがplaceholderのみ、体験査定（/taiken/）全画面ダイアログにTab循環・閉じた後のフォーカス復帰なし（離脱アンケートで直した型の未波及）。
+- 実行：kanri m-errorにrole=alert＋該当欄aria-invalid/aria-describedby（解消時解除）、m-doneにrole=status・tabindex=-1で完了時フォーカス。voice textareaにaria-label（質問文）。taiken結果sectionにtabindex=-1、ダイアログTab循環＋閉じたら結果へフォーカス復帰。verify第25節追加で1438/1438パス。commit 2509f49c push済み（対象4ファイルのみ、他作業のresearch変更は含めず）。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○エラー理由・完了・入力欄の目的が読み上げで分かる、キーボードでダイアログ外へ迷わない ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文不触（kanriは属性のみ）。
+- 本番実測：push直後時点で未反映見込み（デプロイ遅れ）。次弾で第33〜37弾分を合わせて再確認（kanri role=alert／voice aria-label／taiken Tab循環）。
