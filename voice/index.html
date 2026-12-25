@@ -236,6 +236,11 @@ footer a{color:rgba(255,255,255,.5)}
 <script src="/assets/track.js?v=20261226i" defer></script>
 <!-- 診断シートは初期表示に不要なため load後のidle/スクロール/操作で遅延読込（2026-12-26性能P2。CSS→JS順で無地表示を防ぐ） -->
 <script data-diag-loader>(function(){var done=false;function load(){if(done)return;done=true;var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/diag.css?v=20261226j';var s=function(){if(document.querySelector('script[src*="diag.js"]'))return;var j=document.createElement('script');j.src='/assets/diag.js?v=20261226j';j.defer=true;document.head.appendChild(j)};l.onload=s;l.onerror=s;document.head.appendChild(l);setTimeout(s,1200)}function arm(){if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200)}['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});window.addEventListener('scroll',function(){if(window.scrollY>240)load()},{passive:true});if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true})})();</script>
+<link rel="stylesheet" href="/assets/site-polish.css?v=20261226f">
+<style>/* r5a 2026-12-26 ちゃちさ再診断 */
+.vc::before{opacity:.35}
+@media(max-width:640px){.hero h1{text-wrap:balance}.vc-text,.vc-reply{font-size:16px;line-height:1.85}}
+</style>
 </head>
 <body>
 
@@ -572,7 +577,9 @@ document.getElementById('gmap-post-btn').addEventListener('click',()=>{
     if(fill)fill.style.width=(n/5*100)+'%';
     if(label)label.textContent=n+' / 5';
   }
+  let interacted=false;
   function reveal(el){
+    if(!interacted)return;
     const r=el.getBoundingClientRect();
     if(r.bottom>window.innerHeight-72)el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
   }
@@ -584,7 +591,7 @@ document.getElementById('gmap-post-btn').addEventListener('click',()=>{
   function opts(list,fn){
     const box=document.createElement('div');box.className='rvc-opts';
     list.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='rvc-opt';b.textContent=o;
-      b.onclick=()=>{if(box.dataset.done)return;box.dataset.done='1';b.classList.add('sel');
+      b.onclick=()=>{interacted=true;if(box.dataset.done)return;box.dataset.done='1';b.classList.add('sel');
         setTimeout(()=>{box.remove();bub(o,true);fn(o);},reduced?0:180);};box.appendChild(b);});
     log.appendChild(box);reveal(box);
   }
@@ -594,8 +601,8 @@ document.getElementById('gmap-post-btn').addEventListener('click',()=>{
     log.appendChild(box);reveal(box);
     const ta=box.querySelector('textarea');
     if(window.matchMedia&&matchMedia('(pointer: fine)').matches)ta.focus();
-    box.querySelector('.rvc-next').onclick=()=>{const v=ta.value.trim();if(!v){ta.focus();return;}box.remove();bub(v,true);fn(v);};
-    const sk=box.querySelector('.rvc-skip');if(sk)sk.onclick=()=>{box.remove();bub('（スキップ）',true);fn('');};
+    box.querySelector('.rvc-next').onclick=()=>{interacted=true;const v=ta.value.trim();if(!v){ta.focus();return;}box.remove();bub(v,true);fn(v);};
+    const sk=box.querySelector('.rvc-skip');if(sk)sk.onclick=()=>{interacted=true;box.remove();bub('（スキップ）',true);fn('');};
   }
   // 本人の文をそのまま並べるだけ。句点が無ければ付ける以外の加工はしない
   const sent=t=>{t=t.trim();return t?(/[。！？!?]$/.test(t)?t:t+'。'):'';};
