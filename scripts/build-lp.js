@@ -771,6 +771,100 @@ function lpUrenai(D) {
 ${casesLedger(R.filter((r) => r.note || r.hitokoto).slice(0, 10))}`;
   const marketPick = [];
   Object.keys(D.casesMap || {}).forEach((s) => (D.casesMap[s] || []).forEach((x) => { if ((x.tags || []).some((t) => t === '接道難' || t === '狭小')) marketPick.push(Object.assign({ city: ((D.areas || []).find((a) => a.slug === s) || {}).city }, x)); }));
+  // 2026-12-26 担当I2: 条件別横棒+診断連動結果パネル+FV CTA初回表示内（lp/urenai/index.htmlと同期）
+  const urStyle = `<style id="urenai-i2">
+/* 2026-12-26 担当I2: 条件別横棒+診断連動CTA+FV CTA初回表示内（build-lp.js lpUrenaiと同期） */
+/* 本番lp.css旧版ではFV文字が写真の下に隠れるため、このページで重なり順を固定 */
+body[data-lp="urenai"] .lp-hero-photo .lp-in{position:static}
+body[data-lp="urenai"] .lp-hero-photo .lp-in>*{position:relative;z-index:2}
+body[data-lp="urenai"] .lp-hero-photo .lp-in>.lp-fig-hero{position:absolute;inset:0;z-index:0;margin:0}
+body[data-lp="urenai"] .lp-fv{padding:30px 0 30px}
+body[data-lp="urenai"] .lp-fv .lp-h1{margin-bottom:14px}
+body[data-lp="urenai"] .lp-stats{margin:14px 0 12px}
+body[data-lp="urenai"] .lp-stat-l{font-size:12.5px}
+body[data-lp="urenai"] .lp-lead{line-height:1.75;margin-bottom:16px}
+body[data-lp="urenai"] .lp-cta-fv{margin:0 0 16px}
+body[data-lp="urenai"] .lp-offer{margin-top:0}
+body[data-lp="urenai"] .lp-next{margin-top:22px}
+/* 診断チェック */
+body[data-lp="urenai"] .lp2-check{min-height:56px;font-size:16.5px}
+body[data-lp="urenai"] .lp2-guide video{width:64px;height:64px;object-fit:contain;flex:none}
+.ur-result{display:none;margin-top:16px;background:#fff;border:2px solid #1C3B8C;border-radius:14px;padding:16px 18px;line-height:1.7}
+.ur-result.is-on{display:block}
+.ur-result-h{margin:0 0 6px;font-weight:800;color:#0F2660;font-size:17px}
+.ur-result-h b{color:#C93366;font-size:24px;font-variant-numeric:tabular-nums}
+.ur-result p{margin:0}
+.ur-result ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.ur-result li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;color:#0F2660}
+.ur-result li a{font-size:14px;white-space:nowrap}
+.ur-result li span b{color:#C93366;font-size:19px;font-variant-numeric:tabular-nums}
+/* 条件別 横棒グラフ（軸0起点・長さは件数に比例・最大12件=100%） */
+.ur-bars{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
+.ur-bar{display:grid;grid-template-columns:8.2em 1fr 3.4em;align-items:center;gap:10px;min-height:46px;padding:3px 2px;border-radius:8px;text-decoration:none}
+a.ur-bar:hover,a.ur-bar:focus-visible{background:#fff}
+.ur-bar-l{font-size:14.5px;font-weight:700;color:#0F2660;line-height:1.35}
+.ur-bar-track{display:block;height:20px;background:#E7EBF5;border-radius:999px;overflow:hidden}
+.ur-bar-fill{display:block;height:100%;width:var(--w);background:#1C3B8C;border-radius:999px}
+.ur-bars.pre .ur-bar-fill{width:0}
+.ur-bars.pre.is-in .ur-bar-fill{width:var(--w);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.ur-bar-n{font-size:15px;font-weight:700;color:#0F2660;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ur-bar-n b{font-size:22px;color:#C93366;margin-right:1px}
+body[data-lp="urenai"] a:focus-visible,body[data-lp="urenai"] .lp2-check-in:focus-visible+.lp2-box{outline:3px solid #0F2660;outline-offset:2px;box-shadow:0 0 0 6px #FFD94D}
+@media (max-width:430px){
+ body[data-lp="urenai"] .lp-fv{padding:24px 0 26px}
+ body[data-lp="urenai"] .lp-fv .lp-h1{font-size:33px;line-height:1.38}
+ .ur-bar{grid-template-columns:7.4em 1fr 3.2em;gap:8px}
+ .ur-bar-l{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+ .ur-bars.pre .ur-bar-fill{width:var(--w)}
+ .ur-bars.pre.is-in .ur-bar-fill{transition:none}
+}
+</style>`;
+  const urScript = `<script>
+(function(){
+ var boxes=[].slice.call(document.querySelectorAll('.lp2-check-in[data-name]'));
+ var panel=document.getElementById('ur-result');
+ function render(){
+  var sel=boxes.filter(function(b){return b.checked;});
+  if(!sel.length){panel.className='ur-result';panel.innerHTML='';return;}
+  var items=sel.map(function(b){
+   return '<li><span>'+b.dataset.name+' <b>'+b.dataset.n+'</b>件</span><a href="'+b.dataset.href+'">成約例を見る</a></li>';
+  }).join('');
+  panel.innerHTML='<p class="ur-result-h">当てはまる条件 <b>'+sel.length+'</b>つ。当社で成約した例があります</p>'
+   +'<ul>'+items+'</ul>'
+   +'<p style="margin-top:10px">件数は成約実績17件の内訳で、1件に複数の条件が重なる場合はそれぞれに数えています。下のLINEで、そのまま相談できます。</p>';
+  panel.className='ur-result is-on';
+ }
+ boxes.forEach(function(b){b.addEventListener('change',render);});
+ var bars=document.querySelector('.ur-bars');
+ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(bars&&!reduce&&'IntersectionObserver' in window){
+  bars.classList.add('pre');
+  new IntersectionObserver(function(es,io){es.forEach(function(e){
+   if(e.isIntersecting){bars.classList.add('is-in');io.disconnect();}
+  });},{threshold:.25}).observe(bars);
+ }
+ var v=document.querySelector('.lp2-guide video');
+ if(v&&!reduce&&'IntersectionObserver' in window){
+  new IntersectionObserver(function(es){es.forEach(function(e){
+   if(e.isIntersecting){v.play().catch(function(){});}else{v.pause();}
+  });},{threshold:.3}).observe(v);
+ }
+})();
+</script>`;
+  const checkSec = sec('check', 'lp-sec-warm', `<div class="lp2-guide"><video src="/taiken/eeru-loop.mp4" poster="/taiken/eeru-loop-poster.webp" width="64" height="64" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><p>まず、当てはまるか見てみよう。</p></div>
+<h2 class="lp-h2">当てはまる？チェック</h2>
+<ul class="lp2-checks">${types.map((t) => { const n = R.filter((r) => tagsOf(r).some((x) => t[1].includes(x.id))).length; const anchor = t[1].find((id) => groups.some((g) => g.id === id)); return `<li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="${esc(t[0])}" data-n="${n}" data-href="${anchor ? '#tag-' + anchor : '#ev'}"><span class="lp2-box" aria-hidden="true"></span><span>${esc(t[0])}</span></label></li>`; }).join('')}</ul>
+<p class="lp2-check-hint">当てはまるものにチェックしてみてください。</p>
+<div class="ur-result" id="ur-result" aria-live="polite"></div>
+<p class="lp2-ok"><b>1つでも当てはまれば、そのままで相談OKです。</b>断られた理由の診断だけでも大丈夫です。</p>
+${ctaBlock('check', '', [ctaLink('line', 'check', { primary: true })])}
+${next('なぜ「売れない」と言われるのか', 'why')}`);
+  const barMax = Math.max(...tc.map((t) => t.count), 1);
+  const barsHtml = `<ul class="ur-bars" aria-label="条件別の成約件数（成約実績${R.length}件の内訳・重複あり）">
+${tc.slice().sort((a, b) => b.count - a.count).map((t) => { const inner = `<span class="ur-bar-l">${esc(t.label)}</span><span class="ur-bar-track" aria-hidden="true"><span class="ur-bar-fill" style="--w:${(t.count / barMax * 100).toFixed(1)}%"></span></span><span class="ur-bar-n"><b>${t.count}</b>件</span>`; return groups.some((g) => g.id === t.id) ? `<li><a class="ur-bar" href="#tag-${t.id}" aria-label="${esc(t.label)} 当社の成約${t.count}件、成約例を見る">${inner}</a></li>` : `<li><span class="ur-bar" aria-label="${esc(t.label)} 当社の成約${t.count}件">${inner}</span></li>`; }).join('\n')}
+</ul>`;
   const main = `
 ${sec('fv', 'lp-fv lp-fv-urenai lp-hero lp-hero-photo', `${kicker('他社で断られた方・長く売れていない方へ')}
 <h1 class="lp-h1"><em>“売れません”</em>と<br>言われた家こそ、<br>見せてください</h1>
@@ -778,9 +872,10 @@ ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: wake, unit
 <p class="lp-lead">最後にたどり着く相談先でありたい。当社の成約実績<b>${R.length}件</b>のうち<b>${wake}件</b>は、再建築不可・私道負担・相続した空き家など、売りにくい条件を抱えた家と土地でした（条件別の内訳は下の「証拠」で全件分を紹介しています）。</p>
 ${lpFig('/assets/img/area-residential-street-1080.webp', '住宅が並ぶ街並み', true)}
 ${ctaBlock('fv', '', [ctaLink('phone', 'fv', { primary: true, label: '断られた家のことを電話で相談する' })])}
+${lpOffer('urenai')}
 ${next('当てはまるか、チェックしてみる', 'check')}`)}
 
-${lpCheckSec({ items: types.map((t) => t[0]), ok: '断られた理由の診断だけでも大丈夫です。', nextText: 'なぜ「売れない」と言われるのか', nextId: 'why' })}
+${checkSec}
 
 ${sec('why', '', `${kicker('売れない理由の類型')}
 <h2 class="lp-h2">売れない家には、理由がある。<br>理由が分かれば、買い手の探し方が変わる</h2>
@@ -792,11 +887,7 @@ ${next('実際に成約した、訳あり条件の家', 'ev')}`)}
 
 ${sec('ev', 'lp-sec-warm', `${kicker('証拠')}
 <h2 class="lp-h2">訳あり条件の、成約実績</h2>
-<nav class="lp-badges" aria-label="条件別の件数">
-${tc.map((t) => groups.some((g) => g.id === t.id)
-    ? `<a href="#tag-${t.id}" class="lp-badge"><span>${esc(t.label)}</span><b>${t.count}</b>件</a>`
-    : `<span class="lp-badge is-plain"><span>${esc(t.label)}</span><b>${t.count}</b>件</span>`).join('\n')}
-</nav>
+${barsHtml}
 <p class="lp-note">※ 件数は成約実績${R.length}件の「個別の事情」の記録と建築年（1985年以前を築古）から集計しています。1件に複数の条件が重なる場合はそれぞれに数えています。</p>
 ${groupHtml}
 ${RESULTS_NOTE}
@@ -823,6 +914,8 @@ ${next('お電話でも、LINEでも', 'end')}`)}
 ${sec('end', 'lp-sec-navy', `<h2 class="lp-h2">断られた家のことを、<br>そのまま話してください</h2>
 ${ctaBlock('end', '相談したからといって依頼義務はありません。', [ctaLink('phone', 'end', { primary: true }), ctaLink('line', 'end')])}
 <p class="lp-links">あわせて見る：<a href="/lp/norikae/">既に他社で販売中の方はこちら（売れない原因の診断）</a>／<a href="/results/">成約実績</a>／<a href="/voice/">お客様の声</a>／<a href="/form/" data-lp-cta="links" data-kind="assess">無料AI査定</a></p>`)}
+${urStyle}
+${urScript}
 `;
   return page({ lp: 'urenai', crumb: '売れない家・断られた家の相談',
     title: '売れない家・他社で断られた家の売却相談｜再建築不可・無道路地・狭小地の成約実績 AGEnt-YeLL',
