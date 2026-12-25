@@ -321,6 +321,24 @@ section('10. 関西全域 地区別相場データ（183市区町村・府県ペ
 }
 
 
+// ---------- 11. HTML重複属性チェック（2026-12-26: lp/urenai・voiceで発見、再発防止） ----------
+// 重複属性は後ろがブラウザに無視されるため、aria/data属性の意図と実挙動がずれる。
+section('11. HTML重複属性がないこと');
+for (const p of PAGES) {
+  const text = readPage(p).replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
+  const dupes = [];
+  for (const tag of text.matchAll(/<([a-zA-Z][\w-]*)\b((?:[^>"']|"[^"]*"|'[^']*')*)>/g)) {
+    const attrsOnly = tag[2].replace(/="[^"]*"/g, '=""').replace(/='[^']*'/g, "=''");
+    const names = [...attrsOnly.matchAll(/(?:^|\s)([a-zA-Z_:][\w:.-]*)(?=\s*(?:=|\s|$))/g)]
+      .map((m) => m[1].toLowerCase());
+    for (const n of new Set(names)) {
+      if (names.filter((x) => x === n).length > 1) dupes.push(`${tag[1]}[${n}]`);
+    }
+  }
+  if (dupes.length === 0) pass(`${p}: 重複属性なし`);
+  else fail(`${p}: 重複属性 ${[...new Set(dupes)].join(', ')}`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
