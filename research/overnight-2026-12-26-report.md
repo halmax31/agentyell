@@ -1120,3 +1120,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証: verify-site第54節追加（vercel.jsonのPermissions-Policy整合＋PAGES全件でgeo-area読込と現在地ボックスの対応）で **3120/3120パス**。commit `afd18ac5`（3ファイル、他作業research除外）push済み。本番はpush後約20秒時点で未反映（Permissions-Policy旧値geolocation=()・トップgeo-area参照2件・字幕VTT404・トップ200維持、デプロイ遅れ）。
 - 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持、現在地から地区相場が出る前提が回復 ③感覚読み○許可すれば現在地の相場が見られ、許可しない場合は従来どおり一覧・検索案内 ④CTA○導線・計測・文言不変（位置情報は国土地理院API変換のみ・保存なしの既存注記どおり）。法務文言/title/meta不変、/akiya/不触。
 - 残り: 第64〜66弾の本番反映再確認（Permissions-Policy geolocation=(self)・字幕VTT/動画200・トップgeo-area参照0件、research/等404維持）。従来の判断要は不変: 実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+## 第67弾（verify対象PAGESの漏れ是正）
+- 診断：verify-siteのPAGESから results・lp-ad6本・tools/tax-check・sitemap・404 の10ページが漏れ、各種チェックを素通りしていた（第59弾results旧版数取り残しの根本原因）。追加して実測すると15件失敗：lp-ad6本の内部除外ガードが旧型（?ae_internal=0で解除できない・__AE_INTERNAL無し）、404に免許番号フッター無し、090掲載範囲・canonical/og判定の例外未明記。
+- 修正：PAGESへ10ページ追加、lp-adガードを標準型へ（生成器build-ad-lp.js同期）、404に会社名＋宅建業免許番号フッター追加、090掲載なし群（lp-ad・404）と404のcanonical/og例外を明記。verify第55節で「追跡HTMLのうち内部・生成詳細以外は全てPAGESに含まれる」ことを機械確認し再発防止。
+- 作るたび診断：①ちゃちさ○見た目不変（404フッター1行のみ）②数字・図表○既存維持 ③感覚読み○404でも会社・免許が分かる ④CTA○導線・計測不変（内部除外の解除がlp-adでも効く）。法務文言/title/meta不変、/akiya/不触。
+- 検証：テスト空間（git worktree）先行→本番ツリー適用、verify 3561/3561、commit e6cf19ab push済み。本番はデプロイ遅れで未反映（第64〜67弾まとめて再確認要：字幕VTT・動画200、Permissions-Policy geolocation=(self)、トップgeo-area参照0、lp-ad ae-internal-guard、404免許番号）。
