@@ -639,3 +639,52 @@ document.addEventListener('ae-consent-granted', __aeClarityTags);
     }).observe(document.documentElement, { childList: true, subtree: true });
   }
 })();
+
+/* 表の名前付け（2026-12-26 夜通し第51弾）
+ * caption も aria-label も無い <table> が全ページに86件あり、読み上げで
+ * 表へ飛んでも何の表か分からなかった。直前の見出し文から
+ * 「<見出し>の表」と aria-label だけを付ける（見た目は不変）。
+ * caption・既存ラベルがある表には触らない。あとから生成される表にも
+ * MutationObserver で追随する。同じ見出しの下に複数ある場合は連番を付ける。 */
+(function () {
+  var labeling = false;
+  function labelTables() {
+    if (labeling || !document.querySelectorAll) return;
+    labeling = true;
+    try {
+      var nodes = document.querySelectorAll('h1,h2,h3,h4,h5,h6,table');
+      var heading = '';
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (el.tagName !== 'TABLE') {
+          var text = (el.textContent || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+          if (text) heading = text;
+          continue;
+        }
+        if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')) continue;
+        if (el.querySelector && el.querySelector('caption')) continue;
+        if (!heading) continue;
+        var base = heading + 'の表';
+        var count = 1;
+        var tables = document.querySelectorAll('table');
+        for (var j = 0; j < tables.length; j++) {
+          var existing = tables[j].getAttribute('aria-label') || '';
+          if (existing === base || existing.indexOf(base + '（その') === 0) count++;
+        }
+        el.setAttribute('aria-label', count > 1 ? base + '（その' + count + '）' : base);
+      }
+    } catch (e) {}
+    labeling = false;
+  }
+  function run() { labelTables(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  if (typeof MutationObserver === 'function' && document.documentElement) {
+    var queued = false;
+    new MutationObserver(function () {
+      if (labeling || queued) return;
+      queued = true;
+      setTimeout(function () { queued = false; run(); }, 0);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();

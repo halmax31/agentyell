@@ -895,6 +895,23 @@ for (const p of PAGES) {
   else pass(`${p}: asideラベル OK`);
 }
 
+section('39. 表の名前付け');
+{
+  const track = fs.readFileSync(path.join(ROOT, 'assets/track.js'), 'utf8');
+  const problems = [];
+  if (!track.includes("var base = heading + 'の表'")) problems.push('見出し由来の表ラベルなし');
+  if (!track.includes("el.querySelector('caption')")) problems.push('caption付き表の保護なし');
+  if (!track.includes("el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')")) problems.push('既存ラベル保護なし');
+  if (!track.includes("base + '（その' + count + '）'")) problems.push('同見出し複数表の連番なし');
+  if (problems.length === 0) pass('表の名前付けの配線 OK');
+  else fail(`表の名前付け: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('track.js?v=20261226o')) fail(`${p}: track.js旧版数のまま`);
+  else pass(`${p}: track.js版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
