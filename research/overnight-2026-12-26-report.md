@@ -806,3 +806,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 作るたび診断4項目: ①ちゃちさ=画面表示不変（print限定）のため悪化なし ②動画・数字・図表・動き=紙では動画/アニメーションを止め表に罫線、数字が読める形に ③感覚読み=11pt・行間1.7・白地黒文字で紙でも読める ④CTA=紙では固定CTAを消し、ヘッダー/フッターの電話番号は残す（紙から電話できる導線維持）。
 - 検証: verify第16節追加、637→695/695全パス。commit 1d4d4001（git add -u限定、282ファイル）、push済み。本番実測: site-polish.cssに@media print反映・/akiya/が版数j参照・トップ200（デプロイ反映に約2分）。
 - 残件: 閉じたFAQ（details）の本文は印刷に出ない（CSSでは開けない）。印刷需要が見えたらJSのbeforeprintで開く改修が次候補。skip link欠落も次候補として残置。
+
+## 夜通し第29弾（エリア・地区データ・links・voiceへ体験査定導線）
+- 診断: 第28弾C残り。/taiken/入口0件だったエリア12・地区データ202・links・voiceへ、既存文言「体験査定をはじめる」のみで追加（新規主張・数字なし、法務文言/title/meta不変、/akiya/不触）。
+- 実行（commit 84b322b8 push済み、216ページ＋生成器2本＋verify）: エリア11市は相場直後のarea-next-stepにLINEと並べてbtn追加（data-track=area-next-taiken、生成器bake-district同期）、エリア一覧は末尾CTAにcta-button追加（areaidx-taiken）、地区データ202はcms-cta末尾にaltボタン追加（data-end-taiken、生成器bake-data 5テンプレ同期）、linksは電話カード直後にカード追加（links-taiken、約1分・無料／売却の義務はありません＝トップ既存文言）、voiceは実績ボックスに白ボタン追加（voice-to-taiken）。
+- 作るたび診断4項目: ①ちゃちさ○ 既存ボタン/カード様式の複製のみ、装飾追加なし ②動画・数字・図表○ 既存維持、新規数字なし ③感覚読み○ ボタン文言9字、flex-wrap/inline-blockで360pxでも折返し可 ④CTA○ 体験査定入口が216ページ増え、配置別data-trackで12/29判定時に切り分け可能。
+- 検証: verify-site第18節追加で928/928パス（対象216ページ＋生成器同期を機械確認）。
+- 本番実測: push後約10分時点で未反映（links/data/areaとも200・旧版）。デプロイ遅れとして要再確認。生成器同期済みのためbuild-cms再生成でも消えない設計。
