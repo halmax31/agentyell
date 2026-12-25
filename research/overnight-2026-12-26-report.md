@@ -581,3 +581,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - for-agent: 残り絵文字18箇所（バッジ2・メール3・welcome6・honest1・can6）を単色currentColor SVG化し絵文字0件に（第3弾申告19件との差は実測18箇所が正）。ボタン内SVG18px寸法も追加（LINE巨大化の同型防止）、hero-target文字を紺地可読色#FFB9D2へ、スマホでヘッダーバッジ非表示（電話帯との被り解消）。
 - 診断4項目: ①ちゃちさ合格（電話縦折れ・巨大アイコン・FAB重なり解消、装飾追加なし）②動画/数字/図表/動き既存維持（表示例・精度メーターは位置のみ移動）③感覚読み合格（必須が初期表示、法務注記は左寄せ12.5pxで可読維持）④CTA合格（追従CTA常時表示・本体と重複時は自動非表示・計測接続）。法務文言/title/meta不変。verify322/322。
 - スクショ: research/screenshots-2026-12-26/overnight4-{before,after}-{form,for-agent}-390.png、after-form-{360,430}.png
+
+## 夜通し第5弾（2026-12-26 02:57〜03:11）
+- 担当A voice/links/about/buyer/form commit 09cc41fc: voice来訪時強制スクロール（ヒーロー不可視）修正、全5ページsite-polish読込、about h1孤立・紺地ピンクAA化、links白四角/空白解消、buyer余白圧縮、form絵文字→SVG。verify322/322、360/390/430横はみ出し0、本番200実測。スクショr5a-*27枚。
+- 担当B blog/area commit ecf1131b+61a0b689: テンプレnav漏れでblog目次・エリアnavがスマホ非表示だった重大残りを復旧、固定バー40pxずれ修正、area絵文字141件→SVG、パンくず91→32px、本文16.5px、生成器同期。verify322/322、本番実測。スクショr5b-*8枚。
+- 担当C SNS準備 commit 4558a2eb（投稿/予約変更なし）: note#3(12/28)原稿全文+診断、YouTube#18固定コメント案（要法務）、IG D14-D19棚卸し+グリッドシミュレーション崩れなし。成果物 research/sns-r5-prep-2026-12-26.md。
+- 残り: about共通ヘッダー、ストック写真実写差替、form法務文details可否、blog記事FV主役数字（判断要）、note#3法務→画像→12/28公開、IG D14-D19制作（年内着手推奨）。
