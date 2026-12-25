@@ -1126,3 +1126,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 修正：PAGESへ10ページ追加、lp-adガードを標準型へ（生成器build-ad-lp.js同期）、404に会社名＋宅建業免許番号フッター追加、090掲載なし群（lp-ad・404）と404のcanonical/og例外を明記。verify第55節で「追跡HTMLのうち内部・生成詳細以外は全てPAGESに含まれる」ことを機械確認し再発防止。
 - 作るたび診断：①ちゃちさ○見た目不変（404フッター1行のみ）②数字・図表○既存維持 ③感覚読み○404でも会社・免許が分かる ④CTA○導線・計測不変（内部除外の解除がlp-adでも効く）。法務文言/title/meta不変、/akiya/不触。
 - 検証：テスト空間（git worktree）先行→本番ツリー適用、verify 3561/3561、commit e6cf19ab push済み。本番はデプロイ遅れで未反映（第64〜67弾まとめて再確認要：字幕VTT・動画200、Permissions-Policy geolocation=(self)、トップgeo-area参照0、lp-ad ae-internal-guard、404免許番号）。
+
+## 第68弾（Noto指定ページのフォント未読込是正）
+- 本番反映再確認（第64〜67弾）：未反映のまま。字幕VTT・紹介動画（版数付き）404、Permissions-Policy geolocation=()旧値、トップにgeo-area参照2件、404免許番号0件、トップ200・Last-Modified 2026-12-25 23:49 UTC、research/ 404維持。デプロイ遅れ継続。
+- 診断：公開7ページ（akiya/kanri・kyoyu-meigi・saikenchiku-fuka・shien-hojin・sozoku-touki-miryo・zanchibutsu・links）が font-family で Noto Sans JP／Noto Serif JP を指定しながら fonts.css を読んでおらず、見出し明朝・本文が代替フォントで表示され他267ページと見た目が食い違っていた（taikenはGoogle Fonts読込のため正常）。あわせて /akiya/ 紹介動画だけ playsinline 無し（iOSで全画面に奪われる）。
+- 修正：7ページへ既存と同型の非同期読込（preload as=style＋noscript stylesheet、版数20261226）を最初のstylesheet前に追加。/akiya/動画にplaysinline。verify第56節（Noto指定ページのフォント読込＋動画playsinline全件）追加。
+- 作るたび診断：①ちゃちさ○悩みページの見出しが本来の明朝・本文がNotoになり他ページと統一 ②数字・図表○既存維持 ③感覚読み○文字の形が全ページで揃う ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文はplaysinline属性のみ。
+- 検証：テスト空間（git worktree）先行→本番ツリー適用、verify 3629/3629、commit 7b1e3af3 push済み。本番はデプロイ遅れで未反映（kyoyu-meigi fonts.css 0件・字幕VTT404、トップ200維持）。
