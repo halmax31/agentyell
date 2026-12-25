@@ -119,3 +119,5 @@
 - **第32弾**: 現在ページリンクへaria-current=page配線（megamenu.js＋版数20261226b、verify1262/1262、commit d83d09aa、本番反映実測済み）。
 - **第33弾**: 印刷時に閉じたdetails（FAQ等29ページ）をbeforeprintで展開・afterprintで復元（track.js、フォーム等除外・faq_open誤計測抑止、版数j、verify1320/1320、commit 77f6da58 push済み）。本番はデプロイ遅れで未反映、再確認待ち。
 - **第34弾**: 未計測CTA補完。data-track無しフォームリンク455件（GA4未計測）と電話placement=none 828件をtrack.jsで補完（form-link/taiken-link、placementは置き場所から、追跡付きは従来どおり二重なし）。版数k、verify1378/1378、commit d10883a0 push済み。本番反映再確認待ち（第33弾分と合わせデプロイ遅れ）。
+- **第35〜37弾**: 離脱アンケートのダイアログ操作性（aria-modal/Esc/Tab循環/フォーカス復帰）、査定フォーム・管理相談のエラー読み上げ（role=alert/aria-invalid）、口コミ入力ラベル、体験査定ダイアログTab循環。verify1438/1438、push済み。本番はデプロイ遅れで未反映、再確認待ち。
+- **第38弾**: 診断シートTab循環＋同意バナー開き直しのフォーカス移行・復帰（初回は奪わない、Esc閉じは入れず）。版数diag k／consent 20261226a、verify1496/1496、commit 451428dc push済み。本番反映再確認待ち（第33〜38弾まとめて）。

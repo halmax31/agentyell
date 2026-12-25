@@ -884,3 +884,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行：kanri m-errorにrole=alert＋該当欄aria-invalid/aria-describedby（解消時解除）、m-doneにrole=status・tabindex=-1で完了時フォーカス。voice textareaにaria-label（質問文）。taiken結果sectionにtabindex=-1、ダイアログTab循環＋閉じたら結果へフォーカス復帰。verify第25節追加で1438/1438パス。commit 2509f49c push済み（対象4ファイルのみ、他作業のresearch変更は含めず）。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○エラー理由・完了・入力欄の目的が読み上げで分かる、キーボードでダイアログ外へ迷わない ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文不触（kanriは属性のみ）。
 - 本番実測：push直後時点で未反映見込み（デプロイ遅れ）。次弾で第33〜37弾分を合わせて再確認（kanri role=alert／voice aria-label／taiken Tab循環）。
+
+## 夜通し第38弾（08:06〜、診断シートTab循環・同意バナー開き直しのフォーカス）
+- 本番反映再確認：第33〜37弾は未反映のまま（track.js aria-modal/form-link/beforeprint 0件・版数i、トップ200）。デプロイ遅れ継続。
+- 診断：aria-modalの診断シート（diag.js）にTab循環が無く、キーボードで背後のページへ迷い込めた（第35・37弾で直した型の未波及）。同意バナーはフッター「広告の計測の設定」から開き直してもフォーカスが移らず、閉じても元のリンクへ戻らなかった。説明文とdialogの関連付け（aria-describedby）も無し。
+- 実行：diag.jsにTab循環（表示中の操作要素のみ、先頭/末尾で折返し、シート外なら先頭へ引き戻し）。consent.jsは開き直し時のみバナーへフォーカス（初回表示では奪わない）、閉じたら元のリンクへ復帰、aria-describedbyで説明文を関連付け。Escで同意なしに閉じる挙動は入れていない（同意の意思表示を曖昧にしないため）。版数 diag.js?v=20261226j→k（260ファイル）、consent.js?v=20261226→20261226a（275ファイル＋生成器4本同期）。HTML差分は版数行のみ。verify第26節追加で1496/1496パス。commit 451428dc push済み（git add -u限定・research除外、282ファイル）。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○キーボードで診断シート外へ迷わず、同意設定の開き直しでも現在地が分かる ④CTA○導線・計測・同意ロジック・文言不変。法務文言/title/meta不変、/akiya/本文不触。
+- 本番実測：push直後時点で未反映（diag focusables 0件・consent returnFocus 0件・版数j/無印、トップ200）。第33〜38弾まとめて反映見込み、次弾で再確認。
