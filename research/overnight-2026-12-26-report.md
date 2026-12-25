@@ -799,3 +799,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 本番実測: デプロイ反映後（約2分）/blog/kanri-souba/ にblog-end-taiken、/results/ にresults-end-form/taiken/tel各1件、blog/results/taikenとも200。
 - 作るたび診断4項目: ①ちゃちさ○ 既存cms-cta様式のまま・装飾追加なし、ボタンはinline-blockで折返し可（nowrapなし） ②動画・数字・図表・動き○ 既存維持、新規の数字・主張なし（文言はトップ/akiya既存の流用） ③感覚読み○ ボタン文言9字・タップ高さ既存約48px維持、記事末尾のみで本文の読みを妨げない ④CTA○ 体験査定への入口が15ページ増え、フォーム/体験/電話を配置別計測で比較可能に。
 - 残り（判断要・次弾候補）: エリア12・地区データ202・links・voiceへの体験査定導線（地区データはbake-data 4テンプレ＋202ページの機械変更で可能だが、12/29判定前に一斉追加すると配置別計測で切り分けは可能。実施可否は判定方針次第）。data-trackなしの/form/リンクは残り約49件（エリア・地区データ・LP等、電話/LINEはphone_tap/line_tapでplacement=noneとして計測自体は有り）。kanri本文中・sitemapの/taiken/リンク2件もdata-trackなし。
+
+## 第28弾A: 印刷CSS（2026-12-26 07:00〜）
+- 診断: `@media print` が全ページ欠落（assets/*.css 0件）。背景色はブラウザ既定で印刷されないため、紺地・写真上の白文字が紙で消え、固定CTA（.m-cta/#float）・メニュー・動画・同意バナーが印刷面を汚す状態だった。50〜60代が家族・銀行・士業へ紙で持っていく場面（相続・空き家相談）で実害あり。候補比較: skip linkは全ページ欠落だが282ページ＋生成器改修で重く、prefers-reduced-motion/パンくずLD/fetchpriorityは導入済みのため印刷CSSを採用。
+- 実装: 共通CSS `assets/site-polish.css`（275ページ読込）に `@media print` ブロック追加（白地・黒文字強制、固定CTA/ナビ/動画/同意バナー非表示、表罫線、改ページ制御、`@page`余白12mm、本文11pt）。版数 20261226i→j を追跡HTML275件＋生成器5本（bake-area-p0/bake-data/build-ad-lp/build-cms/build-lp）へ反映。HTML差分は版数行のみ（title/meta・法務文言・/akiya/判定窓不変をdiffで確認）。
+- 作るたび診断4項目: ①ちゃちさ=画面表示不変（print限定）のため悪化なし ②動画・数字・図表・動き=紙では動画/アニメーションを止め表に罫線、数字が読める形に ③感覚読み=11pt・行間1.7・白地黒文字で紙でも読める ④CTA=紙では固定CTAを消し、ヘッダー/フッターの電話番号は残す（紙から電話できる導線維持）。
+- 検証: verify第16節追加、637→695/695全パス。commit 1d4d4001（git add -u限定、282ファイル）、push済み。本番実測: site-polish.cssに@media print反映・/akiya/が版数j参照・トップ200（デプロイ反映に約2分）。
+- 残件: 閉じたFAQ（details）の本文は印刷に出ない（CSSでは開けない）。印刷需要が見えたらJSのbeforeprintで開く改修が次候補。skip link欠落も次候補として残置。

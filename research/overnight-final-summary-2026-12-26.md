@@ -111,3 +111,4 @@
 - **第25弾**: 数値入力15件・電話1件にinputmode（decimal/numeric/tel）、地区検索11件をtype=search化、内部button4件にtype=button。verify第13節追加で512/512、commit a3af6370、本番反映実測済み。
 - **第26弾**: 表th scope明示1,313件（223ページ、thead=col/行=row）＋liff/progress aria-label 4件、生成器4本同期、verify第14節で579/579、本番反映実測。commit時の未追跡HTML巻き込み120件は即amend＋force pushで是正し本番404確認（addはgit add -u限定が教訓）。
 - **第27弾**: メガメニュー開閉ボタン996件（249ページ）にaria-controls配線（megamenu.js 1ファイル＋版数20261226aを255ファイルへ、ドロワーも同様）。verify第15節で637/637、commit 972a2437、本番反映実測済み。
+- **第28弾A**: 印刷CSS新設（@media print全ページ欠落を解消。site-polish.css 1ファイル＋版数jを275ページ・生成器5本へ、画面表示不変）。verify第16節で695/695、commit 1d4d4001、本番反映実測済み。閉じたFAQ本文の印刷とskip linkは次候補。
