@@ -202,3 +202,4 @@ akiya文字の壁対策（動画/数字カード2帯/中間CTA/h3 19件/details2
 - 版数: 読込220ページ＋生成器3本（build-lp/build-cms/bake-data）をv20261226dへ統一。partnersは担当N編集中のため未更新（v20261226b残り、Nのcommit時にdへ）。
 - 実測: verify-site 322/322。390pxスクショ research/screenshots-2026-12-26/m-{akiya-flow,worry-header-360/390/430,results-badges,top-header}-390.png等。法務文言・数字・計測不変。
 - 結論: 公開可。
+- 公開完了（担当O）: commit 676f3666 push済み。本番実測: kaitori/norikae/zeikinとも200・lp.css v20261226d・consent.js v20261226・順序（見出し>数字>主CTA>リード、kaitoriは法務明記>主CTA）反映、assets/lp.cssはローカルと完全一致（24svh指定あり）。Vercelビルド（build-cms）が全LPを再生成するため、urenai/baikyaku-zeikin/kawanishi/sozoku/sateiも本番では順序・版数・consent反映済み（リポジトリ内の個別ファイルは次回再ビルド時に同期）。partnersのみconsent旧版（担当N編集中）。390pxスクショは本番HTML/CSS一致確認後、同一コードのローカル描画（Chromeから本番への接続遮断のため）。
