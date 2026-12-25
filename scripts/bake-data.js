@@ -283,7 +283,7 @@ const PAGE_CSS = `<style>
 .data-table th,.data-table td{border:1px solid #E0DDD5;padding:7px 10px;text-align:left;vertical-align:top}
 .data-table th{background:#F8F5F0;white-space:nowrap}
 .data-table td.num,.data-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.data-ref{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid #E84080;color:#E84080;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.data-ref{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid #C93366;color:#C93366;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
 .data-city-lead{font-size:15px;line-height:1.9;color:#333;margin:4px 0 4px}
 .data-note{font-size:13.5px;color:#5a5a6a;line-height:1.8;margin:8px 0 24px}
 /* 2026-12-26 性能P2: 生成器の繰り返しインラインstyleを集約（宣言は従来と同一・見た目不変） */
@@ -308,7 +308,7 @@ const PAGE_CSS = `<style>
 .data-mini-unit{display:inline-flex;border:1.5px solid #1C3B8C;border-radius:99px;overflow:hidden}
 .data-mini-unit button{padding:10px 14px;font-size:15px;font-weight:700;color:#1C3B8C;background:#fff;border:0;cursor:pointer;min-height:44px;min-width:52px}
 .data-mini-unit button.is-on{background:#1C3B8C;color:#fff}
-.data-mini-row>button{padding:11px 18px;font-size:16px;font-weight:700;color:#fff;background:#E84080;border:0;border-radius:99px;cursor:pointer;min-height:44px}
+.data-mini-row>button{padding:11px 18px;font-size:16px;font-weight:700;color:#fff;background:#C93366;border:0;border-radius:99px;cursor:pointer;min-height:44px}
 .data-mini-result{font-size:17px;line-height:1.7;margin:12px 0 0;min-height:1.7em}
 .data-mini-note{font-size:13.5px;color:#555;line-height:1.8;margin:8px 0 0}
 .data-mini-next{margin:12px 0 0}

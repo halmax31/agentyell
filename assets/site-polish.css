@@ -12,8 +12,7 @@
 .btn-hdr,.btn-lg,.btn-pk,.float-pk,.hero-direct .hd-form,.quiz-cta,.quiz-chip.on,.quiz-step,.flow-card .flow-step,.cb-form button,
 .buyer-button,.float-btn-inquiry,.hd-row button,.hd-go,.form-submit
 {background:var(--pink-aa)!important;border-color:var(--pink-aa)!important;color:#fff!important}
-/* inline style属性に旧ピンクが残るボタン用（属性セレクタの旧色は意図的に維持） */
-a.btn-gw[style*="#E84080"]{background:var(--pink-aa)!important;border-color:var(--pink-aa)!important}
+/* btn-gw属性セレクタは2026-12-26除去（inline旧色の物理除去完了・一致要素なし） */
 .lp-sec-warm .lp-kicker{background:var(--navy,#1C3B8C)!important;border-color:var(--navy,#1C3B8C)!important}
 .btn-lg:hover,.btn-pk:hover,.float-pk:hover,.cb-form button:hover,.buyer-button:hover,.float-btn-inquiry:hover,.ssw-btn-ai:hover,.hero-direct .hd-form:hover,.tc-submit:hover,.quiz-cta.ready:hover
 {background:var(--pink-aa-hover)!important;border-color:var(--pink-aa-hover)!important;opacity:1}

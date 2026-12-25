@@ -457,3 +457,14 @@ diag吹き出し初期非表示→スクロール後表示→7秒消去、area�
 - ④CTA: 合格 — focus-visibleが琥珀3px→紺#0F2660 3px（polish共通、bg比12.73:1・amber上7.17:1）に強化。CTA高さ・色不変、タップ領域44px以上維持。
 - 併用: verify-site.js 322/322パス。390pxスクショ research/screenshots-2026-12-26/taiken.png 更新（同意済み状態・ローカル描画）。
 - 結論: 公開可。
+
+## 公開前診断 2026-12-26 担当AA inline旧色物理除去（生成器・テンプレ範囲）
+- 変更: ページinline <style>の旧色をAA色へ物理置換（#E84080→#C93366、#00B900/#06C755→#007A00）。トップ4・akiya2・LP11本各3・results3・partners1・data202本各6、計1,264件（220ファイル）。生成元も同期: sell/index.htmlテンプレ（LP/results/dataの枠）3件、scripts/bake-data.js（.data-ref/.data-mini-row>button）3件。data再生成を/tmpで実行し生成190ページの旧色0件を確認（本番ビルド再生成でも戻らない）。LP/resultsはAPI取得を伴うため生成器（sellテンプレ）修正＋生成済みページへの同一置換で同期。
+- site-polish: a.btn-gw[style*="#E84080"]属性セレクタは一致要素が全HTMLで0件のため除去（旧色の最後の意図的残存も解消）。版数はf維持（死セレクタ除去のみで表示影響なし）。
+- computed実測（360/390/430px×トップ/akiya/LP kaitori/results/partners/data川西/sell、変更前後）: --pinkは全ページ#C93366で不変、ピンクCTA rgb(201,51,102)・LINE rgb(0,122,0)は前後同一。差分は意図したAA改善のみ2種: data-ref文字/枠 rgb(232,64,128)→rgb(201,51,102)（3.83→5.06:1）、sellのLINEボタン rgb(0,185,0)→rgb(0,122,0)（2.26→5.55:1、site-polish未読込で旧緑表示だった分）。横はみ出しは全21通り0。
+- ①ちゃちさ: 合格 — 390px前後スクショ並列（aa-before/after-data-kawanishi-390、aa-after-top/lp-kaitori-390）で見た目同一（data-refバッジのみ濃化）。装飾追加なし。
+- ②動画・数字・図表・動き: 既存維持（色のみ）。
+- ③感覚読み: 合格 — 文字サイズ・レイアウト不変、コントラストは全てAA以上（#C93366/白5.06、#007A00/白5.55）。
+- ④CTA: 合格 — 主CTA/LINEの位置・文言・計測属性不変、色はAA維持。
+- 併用: verify-site.js 322/322パス。法務文言・title/meta・data-track不変（差分は色コードのみを機械照合）。残存旧色: 対象範囲内0件。範囲外に126件（blog57・lp-ad18・form12・akiya下層4・assets diag/track2・scripts bake-town/build-ad-lp4等、別担当/次回範囲）。
+- 結論: 公開可。
