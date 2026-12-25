@@ -43,7 +43,7 @@
   --navy:#1C3B8C;
   --navy-d:#0F2660;
   --navy-deep:#071d4d;
-  --pink:#E84080;
+  --pink:#C93366;
   --pink-l:#F0558A;
   --warm:#FFFCF8;
   --cream:#F8F5F0;
@@ -202,7 +202,7 @@ td strong{color:var(--navy-d);font-weight:700}
 .float{position:fixed;bottom:24px;right:24px;z-index:499;display:flex;flex-direction:column;gap:8px;opacity:0;transition:opacity .3s;pointer-events:none}
 .float.show{opacity:1;pointer-events:auto}
 .float-btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:56px;min-width:56px;border-radius:12px;font-weight:700;font-size:13.5px;cursor:pointer;transition:all .22s;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.2);flex-direction:column;padding:8px 12px}
-.float-ln{background:#00b900;color:#fff;position:relative;overflow:hidden}.float-ln::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.1);animation:pulse-shine 2s infinite;border-radius:12px}
+.float-ln{background:#007A00;color:#fff;position:relative;overflow:hidden}.float-ln::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.1);animation:pulse-shine 2s infinite;border-radius:12px}
 .float-ln:hover{transform:scale(1.12);box-shadow:0 8px 24px rgba(0,185,0,.4)}
 .float-pk{background:var(--pink);color:#fff;animation:pulse-btn 2s infinite}.float-pk:hover{transform:scale(1.12);box-shadow:0 8px 24px rgba(232,64,128,.4)}
 @keyframes pulse-shine{0%,100%{opacity:.3}50%{opacity:0}}
@@ -250,7 +250,7 @@ td strong{color:var(--navy-d);font-weight:700}
 <script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261217b" defer></script>
 <!-- 診断シートは初期表示に不要なため load後のidle/スクロール/操作で遅延読込（2026-12-26性能P2。CSS→JS順で無地表示を防ぐ） -->
-<script data-diag-loader>(function(){var done=false;function load(){if(done)return;done=true;var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/diag.css?v=20261226f';var s=function(){if(document.querySelector('script[src*="diag.js"]'))return;var j=document.createElement('script');j.src='/assets/diag.js?v=20261213a';j.defer=true;document.head.appendChild(j)};l.onload=s;l.onerror=s;document.head.appendChild(l);setTimeout(s,1200)}function arm(){if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200)}['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});window.addEventListener('scroll',function(){if(window.scrollY>240)load()},{passive:true});if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true})})();</script>
+<script data-diag-loader>(function(){var done=false;function load(){if(done)return;done=true;var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/diag.css?v=20261226g';var s=function(){if(document.querySelector('script[src*="diag.js"]'))return;var j=document.createElement('script');j.src='/assets/diag.js?v=20261226g';j.defer=true;document.head.appendChild(j)};l.onload=s;l.onerror=s;document.head.appendChild(l);setTimeout(s,1200)}function arm(){if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200)}['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});window.addEventListener('scroll',function(){if(window.scrollY>240)load()},{passive:true});if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true})})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "神戸市で売りにくい土地でも査定してもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。形状不利・接道条件が悪い物件も対応しています。\n当社では、多くの方が「売れない」と諦めている物件を査定対象としています。国土交通省「不動産情報ライブラリ」に収録されている実取引データの中には、以下のようなケースも含まれています：\n• 旗竿地・変形地などの形状不利\n• 道路に接していない・接道幅が狭い物件\n• 空き家化した古家\n• 相続物件や遺産分割対象物件"}}, {"@type": "Question", "name": "神戸市で相談だけでも受け付けてもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。相談だけでも大歓迎です。\nご相談いただく方の中には、「まだ売ると決めたわけではないけれど、まず話を聞いてみたい」という段階の方も多くいらっしゃいます。査定義務や売却予定の申告は不要。「どうしようか悩んでいる」という段階からのご相談をお待ちしています。"}}, {"@type": "Question", "name": "相続対応・古家買取はできますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。古家買取・売却のご相談に対応し、相続登記は司法書士をご紹介できます。\n相続が発生した土地・建物の売却では、登記上の手続きが複雑になることがあります。相続登記は司法書士へつなぎ、売却計画は当社の宅建士がサポートします。古家は現況のまま買取できる場合もあり、解体・リフォームの不安も相談ください。税金のことは税理士・税務署へご相談ください。"}}, {"@type": "Question", "name": "他社と媒介契約中ですが、相談できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。法律の範囲内でご相談をお受けしています。\n現在の媒介契約に不満がある、他社と比較したいという段階でも遠慮なくご連絡ください。今後の進め方は、契約内容を確認しながら一緒に整理します。"}}, {"@type": "Question", "name": "神戸市の地区相場は、区によってどのくらい違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "区ごとの差が大きいため、区・地区単位で見ることが大切です。\nこのページの集計（取引5件以上の297地区）では、地区中央値の真ん中は158,828円/㎡です。区別に見ると、東灘区は地区中央値の真ん中が484,359円/㎡、中央区は424,257円/㎡である一方、北区は74,178円/㎡、西区は91,206円/㎡と、住宅地の性格によって水準が大きく異なります。お住まいの区・地区の数字でご確認ください。"}}, {"@type": "Question", "name": "坂や階段の多い山手の家でも査定してもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。地形条件を確認したうえで査定します。\n坂・階段の多さや前面道路の幅員、駐車の可否は、買主層と価格に影響します。地区の相場に加えて、現地の条件と役所での確認をふまえて個別に査定します。売りにくいと感じている物件こそ、まずはご相談ください。"}}]}</script>
 <link rel="preload" as="image" href="/assets/img/area-kobe.webp" fetchpriority="high">
 </head>
@@ -353,7 +353,7 @@ td strong{color:var(--navy-d);font-weight:700}
 .p0-person p{margin:0;font-size:14.5px;line-height:1.75}
 .p0-cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
 .p0-cta a{flex:1 1 150px;text-align:center;padding:14px 10px;border-radius:12px;font-weight:800;text-decoration:none;font-size:15px}
-.p0-cta .a1{background:#E84080;color:#fff}.p0-cta .a2{background:#06C755;color:#fff}.p0-cta .a3{background:#fff;color:#1C3B8C;border:2px solid #1C3B8C}
+.p0-cta .a1{background:#C93366;color:#fff}.p0-cta .a2{background:#007A00;color:#fff}.p0-cta .a3{background:#fff;color:#1C3B8C;border:2px solid #1C3B8C}
 .p0-check{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
 .p0-check div{border:1px solid #e3e6ee;border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.65;background:#fff}
 .p0-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
@@ -371,12 +371,12 @@ td strong{color:var(--navy-d);font-weight:700}
 .p0-steps li::before{counter-increment:p0s;content:counter(p0s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#1C3B8C;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
 .p0-needs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
 .p0-need{display:block;border:1px solid #e3e6ee;border-top:4px solid #1C3B8C;border-radius:14px;padding:16px 14px;background:#fff;text-decoration:none;color:#1F2430}
-.p0-need:nth-child(2){border-top-color:#E84080}.p0-need:nth-child(3){border-top-color:#06C755}
+.p0-need:nth-child(2){border-top-color:#C93366}.p0-need:nth-child(3){border-top-color:#007A00}
 .p0-need small{display:block;font-size:12px;font-weight:800;color:#888;letter-spacing:.08em}
 .p0-need b{display:block;font-size:16.5px;margin:4px 0 8px;color:#0F2660}
 .p0-need .ans{display:block;font-size:14px;line-height:1.75;color:#444}
 .p0-need .ans strong{color:#1C3B8C;font-size:17px}
-.p0-need .go{display:block;margin-top:10px;font-size:13.5px;font-weight:800;color:#E84080}
+.p0-need .go{display:block;margin-top:10px;font-size:13.5px;font-weight:800;color:#C93366}
 @media(max-width:640px){.p0-check{grid-template-columns:1fr}.p0-cards{grid-template-columns:1fr}.p0-nums{grid-template-columns:repeat(3,1fr);gap:8px}.p0-needs{grid-template-columns:1fr}}
 .p0-nav{padding:10px 0 4px}.p0-nav .wrap{max-width:880px;margin:0 auto;padding:0 20px}
 .p0-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -387,29 +387,29 @@ td strong{color:var(--navy-d);font-weight:700}
 .p0-eeru img{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:contain;flex:none}
 
 .p0-hook{font-size:clamp(24px,5.2vw,36px);line-height:1.35;margin:0 0 10px;color:#0F2660}
-.p0-hook em{font-style:normal;color:#E84080}
+.p0-hook em{font-style:normal;color:#C93366}
 .p0-bars{margin:20px 0 6px;display:grid;gap:12px}
 .p0-bar{display:grid;grid-template-columns:7.5em 1fr auto;align-items:center;gap:10px;font-size:13.5px}
 .p0-bar .nm{font-weight:700;color:#0F2660;line-height:1.35}
 .p0-bar .nm small{display:block;font-weight:400;color:#888;font-size:11.5px}
 .p0-bar .track{height:20px;background:#eef1f8;border-radius:999px;overflow:hidden}
 .p0-bar .fill{display:block;height:100%;width:var(--w);border-radius:999px;background:linear-gradient(90deg,#1C3B8C,#3b6fe0);transition:width 1.1s cubic-bezier(.22,1,.36,1)}
-.p0-bar.mid .fill{background:linear-gradient(90deg,#E84080,#ff7aa8)}
+.p0-bar.mid .fill{background:linear-gradient(90deg,#C93366,#ff7aa8)}
 .p0-bar.lo .fill{background:linear-gradient(90deg,#9db4e4,#c3d2f2)}
 .p0-bar .val{font-weight:800;color:#1C3B8C;white-space:nowrap;font-size:14.5px}
 .p0-anim .p0-bar .fill{width:0}
 .p0-anim .in .p0-bar .fill,.p0-anim .p0-bars.in .fill{width:var(--w)}
 .p0-rank{display:grid;gap:10px;margin:16px 0}
 .p0-rank .p0-bar{grid-template-columns:2em 7.5em 1fr auto}
-.p0-rank .rk{font-weight:900;color:#E84080;font-size:17px;text-align:center}
+.p0-rank .rk{font-weight:900;color:#C93366;font-size:17px;text-align:center}
 .p0-insights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
 .p0-insight{border:1px solid #e3e6ee;border-radius:14px;padding:16px 14px;background:#fff}
-.p0-insight b{display:block;font-size:clamp(22px,4.6vw,32px);color:#E84080;line-height:1.15}
+.p0-insight b{display:block;font-size:clamp(22px,4.6vw,32px);color:#C93366;line-height:1.15}
 .p0-insight span{font-size:13.5px;line-height:1.7;color:#444;display:block;margin-top:6px}
 .p0-reveal{transition:opacity .7s ease,transform .7s ease}
 .p0-anim .p0-reveal{opacity:0;transform:translateY(22px)}
 .p0-anim .p0-reveal.in{opacity:1;transform:none}
-.p0-progress{position:fixed;top:0;left:0;height:3px;width:0;background:#E84080;z-index:999;pointer-events:none}
+.p0-progress{position:fixed;top:0;left:0;height:3px;width:0;background:#C93366;z-index:999;pointer-events:none}
 @media(max-width:640px){.p0-insights{grid-template-columns:1fr}.p0-bar{grid-template-columns:6em 1fr auto}.p0-rank .p0-bar{grid-template-columns:1.6em 6em 1fr auto}}
 @media(prefers-reduced-motion:reduce){.p0-reveal,.p0-bar .fill{transition:none}.p0-anim .p0-reveal{opacity:1;transform:none}.p0-anim .p0-bar .fill{width:var(--w)}}
 

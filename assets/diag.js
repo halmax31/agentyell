@@ -128,8 +128,30 @@
     fab.appendChild(fabImg);
     fab.appendChild(el('span', 'diag-fab-label', '相談する'));
     fabWrap.appendChild(fab);
-    fabWrap.appendChild(el('span', 'diag-fab-bubble', '困ったら押してね'));
+    var fabBubble = el('span', 'diag-fab-bubble', '困ったら押してね');
+    fabBubble.setAttribute('aria-hidden', 'true');
+    fabWrap.appendChild(fabBubble);
     document.body.appendChild(fabWrap);
+    /* 吹き出しはヒーローのリード文に被るため初期表示では出さない（2026-12-26 担当Y）。
+       ヒーローを過ぎるまでスクロールしたら一度だけ出し、7秒で消す。最上部へ戻れば即消す。
+       FAB本体は常時表示なので診断導線は変わらない。 */
+    (function () {
+      var shown = false, timer = null;
+      function hide() { fabBubble.classList.remove('show'); if (timer) { clearTimeout(timer); timer = null; } }
+      function check() {
+        var y = window.scrollY || 0;
+        var past = Math.max(560, Math.round(window.innerHeight * 0.75));
+        if (!shown && y > past) {
+          shown = true;
+          fabBubble.classList.add('show');
+          timer = setTimeout(hide, 7000);
+        } else if (y < 240 && fabBubble.classList.contains('show')) {
+          hide();
+        }
+      }
+      window.addEventListener('scroll', check, { passive: true });
+      check();
+    })();
     entryBtn = fab;
     if (!isTop) {
       var needs2 = document.getElementById('needs');

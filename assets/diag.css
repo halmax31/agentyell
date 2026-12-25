@@ -116,7 +116,12 @@
 /* 2026-12-13 吹き出し＋ゆらゆら＋ジャンル選択 */
 .diag-fab-wrap{position:fixed;left:14px;bottom:24px;z-index:460;display:flex;align-items:center;gap:6px}
 .diag-fab-wrap .diag-fab{position:static}
-.diag-fab-bubble{background:#fff;border:2px solid #C93366;color:#0F2660;font-size:12.5px;font-weight:800;border-radius:999px;padding:7px 11px;box-shadow:0 4px 14px rgba(15,38,96,.18);white-space:nowrap;pointer-events:none}
+/* 2026-12-26 担当Y: 吹き出しは初期表示でヒーローリード文に被るため、ヒーローを過ぎて
+   スクロールした時だけ一度出す（diag.jsが.showを付け、7秒で自動で消える）。
+   FAB本体（相談する）は常時表示で診断導線は維持。 */
+.diag-fab-bubble{background:#fff;border:2px solid #C93366;color:#0F2660;font-size:12px;font-weight:800;border-radius:999px;padding:6px 10px;box-shadow:0 4px 14px rgba(15,38,96,.18);white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transform:translateX(-6px);transition:opacity .35s ease,transform .35s ease,visibility .35s}
+.diag-fab-bubble.show{opacity:1;visibility:visible;transform:none}
+@media(prefers-reduced-motion:reduce){.diag-fab-bubble{transition:none;transform:none}}
 @keyframes diagWiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-2px)}}
 .diag-fab{animation:diagWiggle 2.6s ease-in-out infinite}
 @media(max-width:820px){.diag-fab-wrap{bottom:96px}}

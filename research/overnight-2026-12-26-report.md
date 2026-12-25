@@ -390,3 +390,14 @@ consent/lp.css/cms.css版数統一、トップ動画5.7MB→1.3MB、法務注記
 - 公開完了（担当X）: commit 4891a3f0 push済み。本番実測: トップ/LP urenai/area川西とも変更CSS版数20261226f反映、本番assets 10 CSSの旧色はsite-polishのbtn-gw属性セレクタ1件のみ（他9ファイル0件）。
 ## 担当X完了 4891a3f0 旧色二重管理解消
 assets旧色126件→AA色、--pink再定義、site-polish上書きはinline分のみ、版数20261226f統一、computed前後同一（装飾・area改善除く）、verify322/322、本番確認。残存旧色1件（意図的セレクタ）。
+
+## 公開前診断 2026-12-26 担当Y diag FAB吹き出し被り＋area旧色AA化
+- 変更①（全ページ共通・assets/diag.css/diag.js）: FAB吹き出し「困ったら押してね」は初期表示でヒーローリード文に被っていた（390px実測: akiyaリードy666〜819に対し吹き出しx82・y696・幅126pxが2〜3行目を覆う）。吹き出しを初期非表示（opacity0/visibility:hidden）にし、ヒーローを過ぎるスクロール（max(560px, 画面高の75%)）で一度だけ表示→7秒で自動消去、最上部へ戻れば即消去に変更。吹き出し自体も12.5→12px・余白詰めで小型化。FAB本体（エールくん＋「相談する」）は常時表示で診断導線・data-track=diag-openは不変（クリックでシートが開くことを実測）。prefers-reduced-motion時は遷移なし。
+- 変更②（area系12ファイル＋生成器scripts/bake-area-p0.js）: site-polish読込ではなくinline旧色の直接AA化を選択（polishは.p0-ctaを上書き対象に含まず、読込だけではFVのLINEボタンが旧緑のまま残るため。読込によるarea全体の見た目変化も避けた）。#E84080→#C93366（102件）、#06C755/#00B900/#00b900→#007A00（34件）を全置換し、area内の旧色は0件。白文字コントラスト: ピンク3.83→5.06:1、LINE緑2.26→5.55:1（いずれもAA合格）。
+- 版数: diag.css/diag.jsの読込参照を全て?v=20261226gへ統一（追跡HTML260ファイル。sell/index.htmlテンプレ含むため生成ページにも波及）。法務文言・title/meta・計測属性は不変（HTML差分は版数とarea色のみであることを機械照合、他担当の未コミット差分2ファイルを除く）。
+- ①ちゃちさ: 合格 — 390px変更前後スクショ並列（y-before-akiya-390/y-after-akiya-390）でリード文が読める状態に復旧。装飾追加なし、吹き出しはスクロール後に一度だけ出て消える。
+- ②動画・数字・図表・動き: 既存維持 — 動きは吹き出しのフェードのみ（reduced-motion配慮）。areaの数字・図表は色の濃化のみ。
+- ③感覚読み: 合格 — 360/390/430pxでakiya/area川西ともscrollWidth=innerWidth（横はみ出し0）。初期表示の吹き出しopacity0・visibility:hiddenを実測。
+- ④CTA: 合格 — FAB常時表示・シート開閉実測、area川西float-ln/p0 LINEボタンcomputed rgb(0,122,0)、area一覧float-btn-line rgb(0,122,0)、p0リンク文字rgb(201,51,102)。
+- 併用: verify-site.js 322/322パス。残り: FAB円本体（62px）は初期表示でリード文左端に重なる（浮遊ボタンの性質上、導線維持とのトレードオフとして残置。吹き出し分の被りは解消済み）。
+- 結論: 公開可。
