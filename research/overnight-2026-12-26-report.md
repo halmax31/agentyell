@@ -767,3 +767,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行: 生成器scripts/build-ad-lp.jsを修正してlp-ad6本再生成（ドリフトなし、差分は対象2点のみ）、form/taiken/liff/line-admin/progressを直接修正。verify-site.jsに第12節「theme-color・email/tel入力のautocomplete」を追加（PAGES＋lp-ad6＋内部3ページ）。commit 72565414 push済み、verify 445/445（第12節で66件追加）、法務文言/title/meta不変、/akiya/不触。
 - 作るたび診断: ①ちゃちさ○（見た目変更なし、ブラウザUI色がブランド色に統一）②動画・数字・図表○（既存維持）③感覚読み○（50〜60代のメール入力が自動入力で1タップ化）④CTA○（導線・計測不変、入力完了率に効く）。
 - 本番実測: デプロイ反映後（約3分）、/form/・/taiken/・/lp-ad/urenai-ie/ とも200、theme-color #1C3B8Cとautocomplete="email"をgrep確認。
+
+## 夜通し第25弾（入力キーボード最適化）
+- 診断: 追跡HTML282件走査で数値入力15件（akiya1・area11・form3）にinputmode欠落、form電話1件も欠落。地区検索11件はtype=text、内部3ページのbutton4件はtype未明示。
+- 実行: 数値はdecimal（築年数のみnumeric）、電話はtel、地区検索はtype=search+autocomplete=off、内部buttonはtype=button。verify-site第13節追加で512/512。commit a3af6370 push済み。
+- 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○スマホで数字キーボード直行 ④CTA○導線・計測不変。法務文言/title/meta不変、/akiya/ title/meta不触。
+- 本番実測: デプロイ遅れ約2分後、/area/kawanishi/ type=search反映、/form/ inputmode=decimal 2件反映、全200。

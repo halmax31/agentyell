@@ -108,3 +108,4 @@
 - **第22弾（最終）**: robots.txtで内部ページ（progress/app/line-admin/liff/scripts）を許可bot5群全てでDisallow（commit d85fbbf2、verify322/322）。追跡トップレベルの露出点検完了（vercel.json等404確認）。本番反映実測済み（5群分Disallow確認）。
 - **第23弾**: HTML重複属性2件（lp/urenai video・voice data-section）を生成器含め除去、verify-siteに重複属性チェック追加（379/379、commit a6ce188e、本番200・重複0実測）。
 - **第24弾**: email入力autocomplete欠落9件（form・lp-ad6・liff・progress）とtheme-color欠落10件（lp-ad6・taiken・内部3）を補完、生成器build-ad-lp同期、verify第12節追加で445/445（commit 72565414、本番200・反映grep実測）。物件住所は誤入力防止のためautocomplete対象外。
+- **第25弾**: 数値入力15件・電話1件にinputmode（decimal/numeric/tel）、地区検索11件をtype=search化、内部button4件にtype=button。verify第13節追加で512/512、commit a3af6370、本番反映実測済み。
