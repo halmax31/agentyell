@@ -232,6 +232,89 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
 .ak-fee-note{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
 .ak-legal-note{margin:14px 0 0;font-size:13.5px;line-height:1.9;color:var(--muted)}
 @media(max-width:430px){.ak-sum{gap:7px}.ak-sum-c{padding:12px 3px}.ak-sum-l{font-size:13px}}
+/* akiya 本文図解化・CTA初出是正 (2026-12-26 担当V) */
+.ak-hero-brand{color:#FF8FB5}
+.ak-hero-main{background:#C93366;border-color:#C93366;color:#fff;font-weight:800}
+.ak-hero-main:hover{background:#A81E52}
+.ak-note-r{max-width:1080px;margin:10px auto 0;padding:0 5%;font-size:13px;color:#666;text-align:right}
+.ak-sec-a{padding:56px 0 8px}.ak-sec-b{padding:34px 0 6px}.ak-sec-c{padding:6px 0 40px}
+.ak-warm{background:var(--warm)}.ak-consult-sec{background:var(--warm);padding:56px 0}
+.ak-lead{font-size:15.5px;color:var(--muted);line-height:2;margin-top:10px}
+.ak-lead22{margin-top:22px}.ak-mb0{margin-bottom:0}.ak-mt0{margin-top:0}.ak-mt10{margin-top:10px}.ak-mt16{margin-top:16px}.ak-mt18{margin-top:18px}.ak-ml8{margin-left:8px}
+.ak-link{color:var(--navy);text-decoration:underline}
+.ak-link-b{color:var(--navy);text-decoration:underline;font-weight:700}
+.ak-ib{display:inline-block}
+.ak-fit{display:block;margin-top:12px;background:#fff7fa;border:1.5px solid #f6c3d8;border-radius:10px;padding:10px 12px;color:var(--navy-d)}
+.ak-fit strong{color:#C93366}
+.ak-compare{background:var(--cream);border-left:4px solid var(--navy);border-radius:10px;padding:14px 16px}
+.ak-trouble-link{font-size:15px;margin-top:8px}
+.ak-bars{margin-top:16px;display:grid;gap:12px}
+.ak-bar-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:baseline}
+.ak-bar-lbl{font-size:13.5px;font-weight:700;color:var(--navy-d)}
+.ak-bar-val{font-size:17px;font-weight:800;color:#C93366;font-variant-numeric:tabular-nums}
+.ak-bar-track{grid-column:1/-1;height:14px;background:#e8ecf5;border-radius:7px;overflow:hidden}
+.ak-bar-fill{display:block;height:100%;border-radius:7px;background:#C93366}
+.ak-fill{transform-origin:left;transition:transform .9s var(--ease)}
+.rv:not(.on) .ak-fill{transform:scaleX(0)}
+.f100{width:100%}.f50{width:50%}
+.ak-tl{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:6px;margin-top:16px;text-align:center}
+.ak-tl-node{background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:10px 4px;font-size:13px;font-weight:700;color:var(--navy-d);line-height:1.5;display:flex;flex-direction:column;justify-content:center;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.ak-tl-node b{font-size:16px;color:#C93366}
+.ak-tl-arrow{align-self:center;color:var(--navy);font-weight:800}
+.rv:not(.on) .ak-tl-node{opacity:0;transform:translateY(8px)}
+.ak-tl-node:nth-child(3){transition-delay:.15s}.ak-tl-node:nth-child(5){transition-delay:.3s}
+.ak-check{background:var(--cream);border:1.5px solid var(--border);border-left:4px solid var(--pink);border-radius:12px;padding:22px 24px}
+.ak-check-t{font-size:17px;font-weight:800;color:var(--navy-d);margin-bottom:6px}
+.ak-check-b{font-size:14.5px;line-height:1.8;color:var(--muted);margin-bottom:14px}
+.ak-form-spacer{font-size:13px;color:transparent;display:block;margin-bottom:5px}
+.ak-rail{display:grid;grid-template-columns:repeat(5,1fr);max-width:640px;margin:32px 0 4px;position:relative;text-align:center}
+.ak-rail::before{content:'';position:absolute;left:10%;right:10%;top:17px;height:3px;background:#e3d5dc;border-radius:2px}
+.ak-rail-line{position:absolute;left:10%;right:10%;top:17px;height:3px;background:#C93366;border-radius:2px;transform-origin:left;transition:transform 1s var(--ease)}
+.ak-rail.rv:not(.on) .ak-rail-line{transform:scaleX(0)}
+.ak-rail-i{position:relative}
+.ak-rail-n{width:36px;height:36px;margin:0 auto;border-radius:50%;background:#fff;border:2.5px solid #C93366;color:#C93366;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.ak-rail-l{font-size:12.5px;font-weight:700;color:var(--navy-d);margin-top:6px;line-height:1.45}
+.ak-flow-steps{margin-top:32px;max-width:640px}
+.flow-step .step-num{transition:transform .45s var(--ease)}
+.flow-step.rv:not(.on) .step-num{transform:scale(.6)}
+.ak-chip{display:inline-block;background:#fff;border:1.5px solid #f0b9cf;color:#C93366;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.ak-cost-lead{font-size:15.5px;color:var(--muted);line-height:1.95;margin-top:14px;max-width:720px}
+.ak-cost-card .ak-h3{display:flex;align-items:center;gap:8px}
+.ak-cost-free{border-top:4px solid #007A00}.ak-cost-extra{border-top:4px solid var(--navy)}
+.ak-cost-free .ak-h3::before,.ak-cost-extra .ak-h3::before{width:24px;height:24px;border-radius:50%;color:#fff;font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ak-cost-free .ak-h3::before{content:'\2713';background:#007A00}
+.ak-cost-extra .ak-h3::before{content:'\FF0B';background:var(--navy)}
+.ak-fee-bar{height:10px;background:#e3e6ee;border-radius:5px;margin-top:10px;overflow:hidden;text-align:left}
+.ak-fee-fill{display:block;height:100%;background:var(--navy);border-radius:5px}
+.w32{width:32%}.w55{width:55%}
+.ak-legal-box{margin-top:12px;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.9;color:var(--muted)}
+.ak-legal-toku{background:#fff7fa;border:1.5px solid #f6c3d8}
+.ak-legal-kaitori{background:var(--cream);border:1.5px solid var(--border)}
+.ak-case-lead{font-size:15px;line-height:1.95;margin-top:14px}
+.ak-center24{text-align:center;margin-top:24px}.ak-center14{text-align:center;margin-top:14px}
+@media(max-width:600px){
+.hero.hero-photo-sm{padding:18px 0 26px;min-height:0}
+.hero.hero-photo-sm .hero-badge{margin-bottom:10px;padding:5px 11px;border-radius:14px}
+.hero.hero-photo-sm .hero-badge span{font-size:12px;letter-spacing:.04em;line-height:1.55;color:#FF8FB5}
+.hero.hero-photo-sm h1{font-size:24.5px;line-height:1.42;margin-bottom:10px}
+.hero.hero-photo-sm .hero-lead{font-size:15px;line-height:1.7;margin-bottom:14px}
+.hero.hero-photo-sm .hero-btns{gap:9px}
+.hero.hero-photo-sm .hero-btns .btn{justify-content:center;min-height:58px;font-size:16.5px;padding:13px 18px}
+.hero.hero-photo-sm .btn-gw{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.65);color:#fff}
+.hero.hero-photo-sm .hero-note{margin-top:9px;line-height:1.7;order:4}
+.hero.hero-photo-sm .hero-in{display:flex;flex-direction:column;align-items:stretch}
+.hero.hero-photo-sm .hero-badge{order:1;align-self:flex-start}
+.hero.hero-photo-sm h1{order:2}
+.hero.hero-photo-sm .hero-btns{order:3}
+.hero.hero-photo-sm .hero-lead{order:5;margin:16px 0 0}
+.ak-rail-l{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+.ak-fill,.ak-rail-line,.ak-tl-node,.flow-step .step-num{transition:none!important}
+.rv:not(.on) .ak-fill,.ak-rail.rv:not(.on) .ak-rail-line{transform:none}
+.rv:not(.on) .ak-tl-node{opacity:1;transform:none}
+.flow-step.rv:not(.on) .step-num{transform:none}
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
@@ -324,11 +407,11 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
   <div class="hero-deco" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-badge"><span class="hero-badge-dot"></span><span>川西市拠点｜兵庫・大阪・京都を中心に空き家売却・相続不動産に対応</span></div>
-    <h1><span class="under">川西市・兵庫の空き家売却</span>・<br>相続不動産の売却なら<br><span style="color:var(--pink)">AGEnt-YeLL エージェントエール</span></h1>
+    <h1><span class="under">川西市・兵庫の空き家売却</span>・<br>相続不動産の売却なら<br><span class="ak-hero-brand">AGEnt-YeLL エージェントエール</span></h1>
     <p class="hero-lead">空き家・相続した実家はもちろん、まだ住んでいる実家の先の相談も。<br>まず相談してから決めてください。売却するかどうかは査定を見てから。<br>宅建士が正直に価格をお伝えし、売りにくい物件にも最善を尽くします。</p>
     <div class="hero-btns">
+      <a href="/taiken/" class="btn ak-hero-main" data-track="hero-taiken-akiya">AI査定で目安を見る（無料）</a>
       <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="btn btn-gw" target="_blank" rel="noopener" data-track="hero-line-akiya">LINEで相談する</a>
-      <a href="/taiken/" class="btn btn-gw" data-track="hero-taiken-akiya" style="background:#E84080;border-color:#E84080;color:#fff;font-weight:800">AI査定で目安を見る（無料）</a>
     </div>
     <p class="hero-note">査定は無料・売却義務なし・他社比較も大歓迎です | 072-702-8043（平日・土 10:00〜19:00）</p>
   </div>
@@ -344,7 +427,7 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
   </div>
 </div>
 
-<p style="max-width:1080px;margin:10px auto 0;padding:0 5%;font-size:13px;color:#666;text-align:right">※取引データは国土交通省「不動産情報ライブラリ」の実取引情報を集計（2026年11月時点）</p>
+<p class="ak-note-r">※取引データは国土交通省「不動産情報ライブラリ」の実取引情報を集計（2026年11月時点）</p>
 <div class="intro-video rv">
   <figure>
     <video controls preload="none" poster="/assets/video/about-top60-web-poster.jpg" width="854" height="480" aria-label="エージェントエールの紹介動画（約60秒）">
@@ -355,40 +438,40 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
 </div>
 
 <!-- 売り方の結論：3つの選択肢 -->
-<section style="padding:56px 0 8px">
+<section class="ak-sec-a">
   <div class="wrap">
     <div class="lbl rv">売り方の結論</div>
     <!--EERU-INTENT--><div style="display:flex;align-items:center;gap:12px;margin:18px 0;text-align:left"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy" style="width:56px;height:56px;object-fit:contain;flex:none"><p style="margin:0;background:#fff7fa;border:1.5px solid #f6c3d8;border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.6;color:#0F2660">ぼく、エールくん。売るか、管理するか、まだ決めてなくて大丈夫。持つ費用と選択肢を一緒に比べよう。</p></div><!--/EERU-INTENT-->
     <h2 class="h2 rv">空き家を売る選択肢は、<span class="pk">大きく3つ</span>です</h2>
-    <p style="font-size:15.5px;color:var(--muted);margin-top:10px;line-height:2" class="rv">結論から言うと、空き家の売り方は「仲介」「買取」「解体して更地」の3つに分かれます。どれが向くかは、物件の状態と地区の相場、そして急ぎ具合で変わります。</p>
+    <p class="ak-lead rv">結論から言うと、空き家の売り方は「仲介」「買取」「解体して更地」の3つに分かれます。どれが向くかは、物件の状態と地区の相場、そして急ぎ具合で変わります。</p>
     <div class="risk-grid">
       <div class="risk-card rv">
         <h3 class="risk-title">① 仲介で売る</h3>
-        <div class="risk-body">不動産会社が一般の買主を探して売る方法です。相場に近い価格を狙える一方、買主が見つかるまで時間がかかる場合があります。<br><strong>向くケース：</strong>立地や状態が比較的よい／売却を急いでいない</div>
+        <div class="risk-body">不動産会社が一般の買主を探して売る方法です。相場に近い価格を狙える一方、買主が見つかるまで時間がかかる場合があります。<span class="ak-fit"><strong>向くケース：</strong>立地や状態が比較的よい／売却を急いでいない</span></div>
       </div>
       <div class="risk-card rv" data-d="1">
         <h3 class="risk-title">② 買取で売る</h3>
-        <div class="risk-body">不動産会社が直接買い取る方法です。買主探しが不要で、現金化までの見通しを立てやすいのが特徴です。現況のまま、残置物がある状態でも進められる場合があります。<br><strong>向くケース：</strong>早く手放したい／遠方で通えない／家の状態に不安がある<br><a href="/lp/kaitori/" style="color:var(--navy);text-decoration:underline;font-weight:700" data-track="akiya-to-lp-kaitori">買取と仲介を「手残り」で比べる →</a></div>
+        <div class="risk-body">不動産会社が直接買い取る方法です。買主探しが不要で、現金化までの見通しを立てやすいのが特徴です。現況のまま、残置物がある状態でも進められる場合があります。<span class="ak-fit"><strong>向くケース：</strong>早く手放したい／遠方で通えない／家の状態に不安がある</span><a href="/lp/kaitori/" class="ak-link-b ak-mt10 ak-ib" data-track="akiya-to-lp-kaitori">買取と仲介を「手残り」で比べる →</a></div>
       </div>
       <div class="risk-card rv" data-d="2">
         <h3 class="risk-title">③ 解体して更地で売る</h3>
-        <div class="risk-body">建物を解体し、土地として売る方法です。買主の選択肢が広がる場合がありますが、解体費用がかかります。<br><strong>向くケース：</strong>建物の傷みが激しい／土地としての需要が見込める地区</div>
+        <div class="risk-body">建物を解体し、土地として売る方法です。買主の選択肢が広がる場合がありますが、解体費用がかかります。<span class="ak-fit"><strong>向くケース：</strong>建物の傷みが激しい／土地としての需要が見込める地区</span></div>
       </div>
     </div>
-    <p style="font-size:15.5px;color:var(--muted);margin-top:22px;line-height:2" class="rv">迷ったら、まず査定で地区相場と物件の状態を確認し、3つの方法で手残りと期間を比べてから決めるのが確実です。詳しくはコラム「<a href="/blog/kaitori-chukai-1/" style="color:var(--navy);text-decoration:underline">空き家売却は買取vs仲介どっちが得？【前編】</a>」もご覧ください。</p>
-    <div style="margin-top:16px" class="rv">
-      <a href="/results/" class="btn btn-nv" style="margin-left:8px" data-track="akiya-options-results">成約実績を見る →</a>
+    <p class="ak-lead ak-lead22 ak-compare rv">迷ったら、まず査定で地区相場と物件の状態を確認し、3つの方法で手残りと期間を比べてから決めるのが確実です。詳しくはコラム「<a href="/blog/kaitori-chukai-1/" class="ak-link">空き家売却は買取vs仲介どっちが得？【前編】</a>」もご覧ください。</p>
+    <div class="ak-mt16 rv">
+      <a href="/results/" class="btn btn-nv ak-ml8" data-track="akiya-options-results">成約実績を見る →</a>
     </div>
   </div>
 </section>
 <!-- 空き家を放置するリスク -->
 
 
-<section style="padding:34px 0 6px">
+<section class="ak-sec-b">
   <div class="wrap">
     <span class="sec-tag rv">こんな家でも</span>
-    <h2 class="h2 rv" style="margin-top:10px">状態に不安があっても、<span class="pk">まず相談できます。</span></h2>
-    <p class="rv" style="font-size:15px;margin-top:8px"><a href="/lp/urenai/" style="color:var(--navy);text-decoration:underline;font-weight:700" data-track="akiya-to-lp-urenai-2">他社で断られた家の成約実績を見る →</a></p>
+    <h2 class="h2 rv ak-mt10">状態に不安があっても、<span class="pk">まず相談できます。</span></h2>
+    <p class="rv ak-trouble-link"><a href="/lp/urenai/" class="ak-link-b" data-track="akiya-to-lp-urenai-2">他社で断られた家の成約実績を見る →</a></p>
     <div class="trouble-grid">
       <figure class="trouble-item rv">
         <div class="t-photo"><img src="/assets/img/akiya-old-wooden-house-1080.webp" alt="古い日本家屋の外観イメージ" width="1080" height="1620" loading="lazy"></div>
@@ -414,7 +497,7 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
   <div class="wrap">
     <div class="lbl rv">放置するリスク</div>
     <h2 class="h2 rv">空き家を放置すると、<br><span class="pk">どうなるのか。</span></h2>
-    <p style="font-size:15.5px;color:var(--muted);margin-top:10px;margin-bottom:0" class="rv">知っていると行動が変わります。制度や物件の状態によって影響が変わるため、条件とあわせて確認してください。</p>
+    <p class="ak-lead ak-mb0 rv">知っていると行動が変わります。制度や物件の状態によって影響が変わるため、条件とあわせて確認してください。</p>
     <div class="ak-sum rv" aria-label="放置リスクの数字まとめ">
       <div class="ak-sum-c"><div class="ak-sum-n"><span class="ak-sum-pre">最大約</span><span class="pk">4.2倍</span></div><div class="ak-sum-l">土地の固定資産税<br>（勧告を受けた場合）</div></div>
       <div class="ak-sum-c"><div class="ak-sum-n"><span class="pk">3年</span>以内</div><div class="ak-sum-l">相続登記<br>（知った日から）</div></div>
@@ -425,12 +508,21 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
         <div class="risk-icon" aria-hidden="true">💰</div>
         <h3 class="risk-title">土地の固定資産税が<strong>最大約4.2倍</strong>になる場合も</h3>
         <div class="risk-body">住宅が建っている土地は「住宅用地特例」で固定資産税の課税標準が最大1/6に軽減されています。しかし<strong>「特定空家等」や「管理不全空家等」として自治体から必要な措置の勧告を受けると、この特例の対象から外れることがあり</strong>、土地部分の固定資産税が最大約4.2倍（都市計画税は最大約2.1倍）になる場合があります（地方税法349条の3の2など）。<details class="ak-more"><summary>条件の詳しい説明を見る</summary>建物分は変わらないため、家全体の上がり方は土地と建物の割合によって変わります。該当しただけで直ちに外れるわけではなく、勧告の有無や時期、自治体の判断で扱いが変わります。</details></div>
+        <div class="ak-bars" role="img" aria-label="勧告を受けた場合、土地の固定資産税は最大約4.2倍、都市計画税は最大約2.1倍になる場合があります">
+          <div class="ak-bar-row"><span class="ak-bar-lbl">土地の固定資産税</span><span class="ak-bar-val">最大約4.2倍</span><span class="ak-bar-track"><span class="ak-bar-fill ak-fill f100"></span></span></div>
+          <div class="ak-bar-row"><span class="ak-bar-lbl">都市計画税</span><span class="ak-bar-val">最大約2.1倍</span><span class="ak-bar-track"><span class="ak-bar-fill ak-fill f50"></span></span></div>
+        </div>
         <div class="risk-ref">出典：<a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000035.html" target="_blank" rel="noopener">国土交通省 空き家対策</a></div>
       </div>
       <div class="risk-card rv" data-d="1">
         <div class="risk-icon" aria-hidden="true">📋</div>
         <h3 class="risk-title">相続登記が<strong>義務化</strong>（2024年4月〜）</h3>
         <div class="risk-body">2024年4月1日から相続登記が義務化されました。相続を知った日から<strong>3年以内に登記しないと10万円以下の過料</strong>の対象になります（不動産登記法76条の2）。過去の相続も遡及適用されます。</div>
+        <div class="ak-tl" role="img" aria-label="相続を知った日から3年以内に登記しないと、10万円以下の過料の対象になります">
+          <div class="ak-tl-node">相続を<b>知った日</b></div><span class="ak-tl-arrow" aria-hidden="true">→</span>
+          <div class="ak-tl-node"><b>3年以内</b>に登記</div><span class="ak-tl-arrow" aria-hidden="true">→</span>
+          <div class="ak-tl-node">怠ると<b>10万円</b>以下<br>の過料の対象</div>
+        </div>
         <div class="risk-ref">出典：<a href="https://www.moj.go.jp/MINJI/minji05_00343.html" target="_blank" rel="noopener">法務省 相続登記の義務化</a></div>
       </div>
       <div class="risk-card rv" data-d="2">
@@ -444,11 +536,11 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
 </section>
 
 <!-- リスク簡易チェックへの導線 -->
-<section style="padding:6px 0 40px">
+<section class="ak-sec-c">
   <div class="wrap">
-    <div class="rv" style="background:var(--cream);border:1.5px solid var(--border);border-left:4px solid var(--pink);border-radius:12px;padding:22px 24px">
-      <p style="font-size:17px;font-weight:800;color:var(--navy-d);margin-bottom:6px">あなたの空き家は、固定資産税の特例が外れる対象になりそうですか？</p>
-      <p style="font-size:14.5px;line-height:1.8;color:var(--muted);margin-bottom:14px">5つの質問に答えるだけの簡易チェックで、「特定空家等」・「管理不全空家等」として勧告を受ける可能性の目安が分かります。個人情報の入力は不要です。</p>
+    <div class="rv ak-check">
+      <p class="ak-check-t">あなたの空き家は、固定資産税の特例が外れる対象になりそうですか？</p>
+      <p class="ak-check-b">5つの質問に答えるだけの簡易チェックで、「特定空家等」・「管理不全空家等」として勧告を受ける可能性の目安が分かります。個人情報の入力は不要です。</p>
       <a href="/tools/tax-check/" class="btn btn-pk" data-track="akiya-to-taxcheck">空き家リスクを簡易チェック →</a>
     </div>
   </div>
@@ -471,7 +563,7 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
             <input type="number" name="area" class="form-input" placeholder="例：150" min="1">
           </div>
           <div>
-            <label style="font-size:13px;color:transparent;display:block;margin-bottom:5px">　</label>
+            <label class="ak-form-spacer">　</label>
             <button type="submit" class="form-submit" data-track="inline-form-akiya">AI査定を試す →</button>
           </div>
         </div>
@@ -521,18 +613,25 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
   <div class="wrap">
     <div class="lbl rv">売却の流れ</div>
     <h2 class="h2 rv">空き家売却の<br><span class="pk">5つのステップ</span></h2>
-    <div class="flow-steps" style="margin-top:44px;max-width:640px">
+    <div class="ak-rail rv" aria-hidden="true"><span class="ak-rail-line"></span>
+      <div class="ak-rail-i"><div class="ak-rail-n">01</div><div class="ak-rail-l">AI査定</div></div>
+      <div class="ak-rail-i"><div class="ak-rail-n">02</div><div class="ak-rail-l">現地調査・正式査定</div></div>
+      <div class="ak-rail-i"><div class="ak-rail-n">03</div><div class="ak-rail-l">媒介契約・売出し</div></div>
+      <div class="ak-rail-i"><div class="ak-rail-n">04</div><div class="ak-rail-l">内覧・交渉・契約</div></div>
+      <div class="ak-rail-i"><div class="ak-rail-n">05</div><div class="ak-rail-l">決済・引き渡し</div></div>
+    </div>
+    <div class="flow-steps ak-flow-steps">
       <div class="flow-step rv">
         <div class="step-num">01</div>
         <div class="step-body">
-          <h3 class="step-title">まずAI査定で相場を確認（60秒・無料）</h3>
+          <h3 class="step-title">まずAI査定で相場を確認<span class="ak-chip">60秒・無料</span></h3>
           <p class="step-text">市区町村・面積を入力するだけで、国土交通省の実取引データから参考価格帯を即時算出。「売れるかどうか」を知ってから次のステップへ。</p>
         </div>
       </div>
       <div class="flow-step rv">
         <div class="step-num">02</div>
         <div class="step-body">
-          <h3 class="step-title">宅建士による現地調査・正式査定（1〜2週間）</h3>
+          <h3 class="step-title">宅建士による現地調査・正式査定<span class="ak-chip">1〜2週間</span></h3>
           <p class="step-text">現地確認・役所調査・接道確認・都市計画調査などを経て正式な査定価格を提示します。根拠を丁寧に説明します。</p>
         </div>
       </div>
@@ -562,11 +661,11 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
 </section>
 
 <!-- お金と段取り（他社事例#44） -->
-<section class="sec" id="cost" data-section="cost" style="background:var(--warm)">
+<section class="sec ak-warm" id="cost" data-section="cost">
   <div class="wrap">
     <div class="lbl rv">お金と段取り</div>
     <h2 class="h2 rv">相談から売却まで、<br><span class="pk">お金と段取り</span>を先に。</h2>
-    <p class="rv" style="font-size:15.5px;color:var(--muted);line-height:1.95;margin-top:14px;max-width:720px">「後からいくらかかるのか分からない」が、いちばんの不安だと思います。無料の範囲、仲介手数料の上限、別にかかる費用を、相談の前にここでお伝えします。</p>
+    <p class="rv ak-cost-lead">「後からいくらかかるのか分からない」が、いちばんの不安だと思います。無料の範囲、仲介手数料の上限、別にかかる費用を、相談の前にここでお伝えします。</p>
     <div class="ak-sum rv" aria-label="お金の数字まとめ">
       <div class="ak-sum-c"><div class="ak-sum-n"><span class="pk">0円</span></div><div class="ak-sum-l">相談・AI査定<br>正式査定</div></div>
       <div class="ak-sum-c"><div class="ak-sum-n"><span class="pk">成約時</span><span class="ak-sum-pre">のみ</span></div><div class="ak-sum-l">仲介手数料が<br>発生するタイミング</div></div>
@@ -574,11 +673,11 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
     </div>
 
     <div class="rv ak-cost-grid">
-      <div class="ak-cost-card">
+      <div class="ak-cost-card ak-cost-free">
         <h3 class="ak-h3">無料の範囲</h3>
         <p class="ak-cost-body">相談・AI査定・正式査定（現地調査を含みます）は無料で、交通費などもいただきません。査定を受けたからといって、売らなければならない義務はありません。「価格だけ知りたい」「売るかどうか迷っている」段階のご相談も歓迎しています。</p>
       </div>
-      <div class="ak-cost-card">
+      <div class="ak-cost-card ak-cost-extra">
         <h3 class="ak-h3">別にかかる費用</h3>
         <p class="ak-cost-body">残置物の処分・解体・リフォームは、仲介手数料とは別のお見積りです。登記費用・印紙代・測量費・税金などが別にかかる場合もあります。いずれも、進める前に内容と金額をご説明し、ご了承いただいてから進めます。</p>
       </div>
@@ -595,20 +694,25 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
         <div class="ak-fee-c">
           <p class="ak-fee-l">売却価格 500万円</p>
           <p class="ak-fee-n">上限 23.1万円</p>
+          <div class="ak-fee-bar" aria-hidden="true"><span class="ak-fee-fill ak-fill w32"></span></div>
           <p class="ak-fee-note">（税込・特例を適用しない場合）</p>
         </div>
         <div class="ak-fee-c">
           <p class="ak-fee-l">売却価格 1,000万円</p>
           <p class="ak-fee-n">上限 39.6万円</p>
+          <div class="ak-fee-bar" aria-hidden="true"><span class="ak-fee-fill ak-fill w55"></span></div>
           <p class="ak-fee-note">（税込）</p>
         </div>
         <div class="ak-fee-c">
           <p class="ak-fee-l">売却価格 2,000万円</p>
           <p class="ak-fee-n">上限 72.6万円</p>
+          <div class="ak-fee-bar" aria-hidden="true"><span class="ak-fee-fill ak-fill f100"></span></div>
           <p class="ak-fee-note">（税込）</p>
         </div>
       </div>
-      <p class="ak-legal-note">※上記は法定上限の計算例で、実際の手数料額は媒介契約の前にご説明し、合意のうえで決めます。売却価格800万円以下の宅地・建物（空き家に限りません）は、媒介契約の前にご説明して合意した場合に限り、現地調査等の費用を含めて、上限が33万円（税込）となる特例があります。当社が買主となって買い取る場合（買取）は、仲介手数料はかかりません。ただし、買取価格は、仲介で売り出す場合の価格の目安より低くなるのが一般的です。</p>
+      <p class="ak-legal-note">※上記は法定上限の計算例で、実際の手数料額は媒介契約の前にご説明し、合意のうえで決めます。</p>
+      <p class="ak-legal-box ak-legal-toku">売却価格800万円以下の宅地・建物（空き家に限りません）は、媒介契約の前にご説明して合意した場合に限り、現地調査等の費用を含めて、上限が33万円（税込）となる特例があります。</p>
+      <p class="ak-legal-box ak-legal-kaitori">当社が買主となって買い取る場合（買取）は、仲介手数料はかかりません。ただし、買取価格は、仲介で売り出す場合の価格の目安より低くなるのが一般的です。</p>
     </div>
   </div>
 </section>
@@ -617,25 +721,25 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
   <div class="wrap">
     <div class="lbl rv">成約実績</div>
     <h2 class="h2 rv">空き家・相続の<span class="pk">成約実績</span></h2>
-    <p class="rv" style="font-size:15px;line-height:1.95;margin-top:14px">掲載の同意をいただいた成約実績を、価格とあわせて一覧で公開しています。まずは実績をご覧ください。</p>
+    <p class="rv ak-case-lead">掲載の同意をいただいた成約実績を、価格とあわせて一覧で公開しています。まずは実績をご覧ください。</p>
     <!--CMS:AKIYARESULTS-->
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0;text-align:left"><div style="border:1.5px solid var(--border,#e3e6ee);border-radius:14px;padding:16px;background:#fff"><p style="margin:0 0 6px;font-weight:800;color:var(--navy-d,#0F2660)">川西市 西多田二丁目<span style="margin-left:8px;font-size:12px;font-weight:700;color:#666">土地</span></p><p style="margin:0;font-size:14px">成約価格 <strong style="font-size:20px;color:var(--navy-d,#0F2660)">1,900万円</strong></p><p style="margin:6px 0 0;font-size:13px;color:#666">2026年9月成約</p></div><div style="border:1.5px solid var(--border,#e3e6ee);border-radius:14px;padding:16px;background:#fff"><p style="margin:0 0 6px;font-weight:800;color:var(--navy-d,#0F2660)">川西市 南花屋敷二丁目<span style="margin-left:8px;font-size:12px;font-weight:700;color:#666">土地</span></p><p style="margin:0;font-size:14px">成約価格 <strong style="font-size:20px;color:var(--navy-d,#0F2660)">345万円</strong></p><p style="margin:6px 0 0;font-size:13px;color:#666">2026年1月成約</p></div><div style="border:1.5px solid var(--border,#e3e6ee);border-radius:14px;padding:16px;background:#fff"><p style="margin:0 0 6px;font-weight:800;color:var(--navy-d,#0F2660)">門真市 宮野町<span style="margin-left:8px;font-size:12px;font-weight:700;color:#666">戸建</span></p><p style="margin:0;font-size:14px">成約価格 <strong style="font-size:20px;color:var(--navy-d,#0F2660)">388万円</strong></p><p style="margin:6px 0 0;font-size:13px;color:#666">2025年5月成約</p></div></div>
 <!--/CMS:AKIYARESULTS-->
-    <div style="text-align:center;margin-top:24px"></div>
-    <div style="text-align:center;margin-top:14px"><a href="/voice/" class="btn btn-nv" data-track="case-voice-akiya">お客様の声を見る →</a> <a href="/results/" class="btn btn-nv" data-track="case-results-akiya">成約実績の一覧を見る →</a></div>
+    <div class="ak-center24"></div>
+    <div class="ak-center14"><a href="/voice/" class="btn btn-nv" data-track="case-voice-akiya">お客様の声を見る →</a> <a href="/results/" class="btn btn-nv" data-track="case-results-akiya">成約実績の一覧を見る →</a></div>
   </div>
 </section>
 
 
 <!-- 相談チャネル -->
-<section class="sec" style="background:var(--warm);padding:56px 0">
+<section class="sec ak-consult-sec">
   <div class="wrap">
     <div class="lbl rv">相談方法</div>
     <h2 class="h2 rv">まず<span class="pk">どこから連絡</span>してもOKです</h2>
-    <p style="font-size:15.5px;color:var(--muted);margin-top:10px;margin-bottom:0" class="rv">他社と媒介契約中でも、売るかどうか迷っている段階でも、法律の範囲内で相談に乗ります。</p>
+    <p class="ak-lead ak-mb0 rv">他社と媒介契約中でも、売るかどうか迷っている段階でも、法律の範囲内で相談に乗ります。</p>
     <div class="consult-box rv">
       <div class="consult-box-title">相談だけ大歓迎です</div>
-      <p style="font-size:15.5px;color:var(--muted);line-height:2">「まだ売るか決めていない」「価格だけ知りたい」「他社で断られた」「相続登記が終わっていない」、こういった段階からでも全て対応しています。しつこい営業は一切しません。</p>
+      <p class="ak-lead ak-mt0">「まだ売るか決めていない」「価格だけ知りたい」「他社で断られた」「相続登記が終わっていない」、こういった段階からでも全て対応しています。しつこい営業は一切しません。</p>
       <div class="consult-channels">
         <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="ch-item" target="_blank" rel="noopener" data-track="consult-line">
           <div class="ch-icon" aria-hidden="true">💬</div>
@@ -658,7 +762,7 @@ h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
           <div class="ch-note">60秒で相場確認</div>
         </a>
       </div>
-      <p style="font-size:15.5px;color:var(--muted);line-height:2;margin-top:18px">売らずに管理を続ける場合や、自治体の制度を確認したい場合は、<a href="/akiya/kanri/" style="color:var(--navy);font-weight:700;text-decoration:underline">空き家管理サービスと料金目安</a>、制度については<a href="/akiya/shien-hojin/" style="color:var(--navy);font-weight:700;text-decoration:underline">空家等管理活用支援法人の制度・指定状況</a>をご覧ください。</p>
+      <p class="ak-lead ak-mt18">売らずに管理を続ける場合や、自治体の制度を確認したい場合は、<a href="/akiya/kanri/" class="ak-link-b">空き家管理サービスと料金目安</a>、制度については<a href="/akiya/shien-hojin/" class="ak-link-b">空家等管理活用支援法人の制度・指定状況</a>をご覧ください。</p>
     </div>
   </div>
 </section>
