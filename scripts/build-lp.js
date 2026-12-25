@@ -593,7 +593,7 @@ ${sec('diff', '', `${kicker('違いを並べる')}
 <div class="lp2-vs-row"><h3 class="lp2-vs-label">向いているケース</h3><div class="lp2-vs-cells"><p class="lp2-vs-cell is-b" aria-label="買取">急ぐ／再建築不可や深刻な老朽化など一般市場で売りにくい</p><p class="lp2-vs-cell is-a" aria-label="仲介">少しでも高く／立地や条件を活かして手取りを最大化したい</p></div></div>
 </div>
 ${meikiBox}
-<p class="lp-note">※ 目安は、買取業者が実際に提示する金額ではありません。業者の提示額は現地確認などで変わり、当社が保証するものではありません。目安は一般的な傾向で、物件・地域・時期によって変わります。詳しい解説はコラム<a href="/blog/kaitori-chukai-1/">【前編】空き家売却は買取vs仲介どっちが得？</a>と<a href="/blog/kaitori-chukai-2/">【後編】空き家売却は入口が9割！</a>で。</p>
+<p class="lp-note">※ 目安は、買取業者が実際に提示する金額ではありません。業者の提示額は現地確認などで変わり、当社が保証するものではありません。目安は一般的な傾向で、物件・地域・時期によって変わります。詳しい解説はコラム<a href="/blog/kaitori-chukai-1/">【前編】空き家売却は買取vs仲介どっちが得？</a>と<a href="/blog/kaitori-chukai-2/">【後編】空き家売却は「入口の整理」から！</a>で。</p>
 <p class="lp-body">ポイントは、<strong>価格だけを比べないこと</strong>。仲介で高く売れても、片付け費用や売れるまでの固定資産税・管理の手間がかかれば、手残りの差は縮みます。逆に、条件の良い家を買取に出すと、本来受け取れたはずの差額を手放すことになります。</p>
 ${next('では、買取が向くのはどんな家か', 'fit')}`)}
 
@@ -1655,9 +1655,9 @@ IX_COPY.en = (S) => ({
   lead: 'About <b>9 million homes</b> in Japan stand empty — 13.8% of all housing (Ministry of Internal Affairs and Communications, 2023 survey). In the suburbs of Osaka, Kobe and Kyoto, solid houses are passed over by local buyers because they are old, oddly shaped, or hard to finance. Selling exactly those houses is our specialty — and everything is disclosed up front, in English.',
   stats: [
     { n: '9,000,000', t: 'empty homes (akiya) across Japan — 13.8% of all housing (MIC, 2023)' },
-    { n: String(S.total), t: 'properties sold by AGEnt-YeLL so far — houses and land' },
+    { n: String(S.total), t: 'properties sold by AGEnt-YeLL (listed on our website, as of Dec 2026) — houses and land' },
     { n: jpy(S.minHouse), t: `the lowest price a detached house has sold for through us (${fxRef(S.minHouse, 'en')}*)` },
-    { n: String(S.wake), t: 'of our sales carried “difficult” conditions — and closed anyway' },
+    { n: String(S.wake), t: 'of those listed sales carried “difficult” conditions — and closed anyway' },
   ],
   fxNote: '* Reference conversion at approximate December 2025 rates (US$1 ≈ ¥150). All prices are in Japanese yen.',
   mailMain: 'Email us — free, no obligation', mailSub: 'hello@agentyell.jp — we reply in English',
@@ -1723,12 +1723,12 @@ IX_COPY.zh = (S) => ({
   imgNote: '示意图片',
   kicker: '面向海外买家 · 大阪—神户—京都都市圈',
   h1: '被日本本地买家跳过的房子，<em>正是价格洼地</em>。',
-  lead: '2025年上半年，海外投资者在日本购买房地产的金额<b>超过1万亿日元</b>，创下历史新高。原因很直接：日元便宜、利率低，而且日本对外国买家几乎没有限制。而真正有价格空间的，是本地买家不愿接手的房子——空置多年的老房、无法重建的地块、继承后无人居住的住宅。这正是我们的专长。',
+  lead: '海外投资者在日本购买房地产的关注度在上升。原因很直接：日元便宜、利率低，而且日本对外国买家几乎没有限制。而真正有价格空间的，是本地买家不愿接手的房子——空置多年的老房、无法重建的地块、继承后无人居住的住宅。这正是我们的专长。',
   stats: [
-    { n: '超1万亿日元', t: '2025年上半年海外投资者在日本的购房金额（历史新高）' },
-    { n: S.total + '件', t: '本公司已成交房产（住宅与土地）' },
+    { n: '上升中', t: '海外投资者对日本房地产的关注' },
+    { n: S.total + '件', t: '本公司已成交房产（官网掲載分・2026年12月時点）' },
     { n: jpy(S.minHouse), t: `本公司成交独栋住宅的最低价（${fxRef(S.minHouse, 'zh')}*）` },
-    { n: S.wake + '件', t: '带有“难题”（不可重建、继承、长期空置等）的成交' },
+    { n: S.wake + '件', t: '其中带有“难题”（不可重建、继承、长期空置等）的成交' },
   ],
   fxNote: '* 参考换算：按2025年12月的大致汇率（1元人民币 ≈ 21.5日元）。所有价格均以日元为准。',
   mailMain: '发邮件咨询（免费）', mailSub: 'hello@agentyell.jp — 我们用中文回复',

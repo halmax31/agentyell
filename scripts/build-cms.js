@@ -554,6 +554,21 @@ function fixBodyHtml(html, fallbackTitle, resultCount) {
     ['（掲載分17件）', '（成約17件・当社ホームページ掲載分・2026年12月時点）'],
   ];
   for (const [a, b] of KAITORI2_FIX) out = out.split(a).join(b);
+  // 数字・主張の根拠監査(2026-12-26第9弾): 根拠未確認の割合・最上級・引用残骸を除去。シート側も要修正。
+  const CLAIM_FIX = [
+    ['が9割を占めると考えています', 'が大切だと考えています'],
+    ['賃貸・売却・活用へ移るタイミングと「入口が9割」の理由', '賃貸・売却・活用へ移るタイミングと「入口の整理」が大切な理由'],
+    ['<strong>「入口のコンサルティング」が9割</strong>だと考えています', '<strong>「入口のコンサルティング」</strong>が大切だと考えています'],
+    ['[cite: 1]', ''],
+    ['<strong>買取価格は相場の6〜7割程度</strong>に抑えられます', '<strong>買取価格は仲介で売る場合より低くなりやすい</strong>傾向があります'],
+    ['相場の<strong>60〜75%前後</strong>になりやすい', '仲介で売る場合より低くなりやすい'],
+    ['相場の<strong>95〜100%前後</strong>を目指せる場合がある', '相場に近い価格を目指せる場合がある'],
+    ['最短数週間〜1ヶ月程度で早い', '買主探しが不要な分、早くなりやすい'],
+    ['通常3ヶ月〜6ヶ月程度かかる', '買主が見つかるまで時間がかかる場合がある'],
+    ['神崎郡市 川町', '神崎郡市川町'],
+  ];
+  for (const [a, b] of CLAIM_FIX) out = out.split(a).join(b);
+  out = out.replace(/>(\s*)##\s+/g, '>$1');
   // 税制改正大綱(2026-12-20法務チェック条件付き可): シート本文が旧文言の間は置換する(シート側も要修正)。
   const TAX_OUTLINE_FIX = [
     ['この特例の現行期限は<strong>2027年12月31日</strong>までです。',
@@ -1036,7 +1051,7 @@ function resultCard(r, reviewsByCase, h) {
   const tags = resultTags(r);
   const tagsHtml = tags.length ? `<div class="rs-tags">${tags.map((t) => `<span class="rs-tag">${esc(t)}</span>`).join('')}</div>` : '';
   const hitokoto = r.hitokoto ? `<p class="rs-hitokoto">「${esc(r.hitokoto)}」</p>` : '';
-  return `<article class="cms-card rs-card" data-city="${esc(r.city || '')}" data-type="${esc(r.type || '')}" data-tags="${esc(tagLabels(r).join('|'))}">
+  return `<article class="cms-card rs-card" data-city="${esc((r.city || '').replace('神崎郡市','神崎郡市川町'))}" data-type="${esc(r.type || '')}" data-tags="${esc(tagLabels(r).join('|'))}">
   ${r.photo ? `<div class="cms-card-img"><img src="${esc(r.photo)}" alt="${esc(place)}の成約事例の写真" loading="lazy"></div>` : ''}
   <div class="cms-card-body">
     <div class="rs-badges"><span class="cms-badge sold">成約済</span>${r.type ? `<span class="rs-badge">${esc(r.type)}</span>` : ''}${ymText ? `<span class="rs-badge">${ymText}成約</span>` : ''}</div>
