@@ -129,7 +129,10 @@ function loadTemplate() {
     .replace(/<link rel="canonical"[^>]*>/, '')
     .replace(/<meta property="og:[^>]*>/g, '')
     .replace(/<meta name="twitter:[^>]*>/g, '')
-    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
+    // sell/index.html のヒーロー画像preloadは生成ページでは未使用（2026-12-26第11弾A実測:
+    // blog/data/results等223ページが未表示画像94KBを高優先度で取得していた）ため枠から除去。
+    .replace(/<link rel="preload" as="image"[^>]*sell-house-exterior[^>]*>\n?/, '');
   const header = (src.match(/<header>[\s\S]*?<\/header>/) || [''])[0];
   // フッターロゴ（非ヒーロー）は遅延読込。ヘッダーロゴはeager維持（2026-12-26速度P1）。
   // テンプレ元 sell/index.html 側も同形に揃えてあるが、戻っても再生成で崩れないようここでも保証する。

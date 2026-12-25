@@ -636,3 +636,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 診断4項目: ①ちゃちさ合格（既存ボタン様式のみ・装飾追加なし、390pxスクショ目視）②動画/数字/図表/動きは既存維持（欠落なしを確認）③感覚読み合格（ボタン52〜60px、360/390/430px全5頁scrollWidth≤innerWidthで横はみ出し0）④CTA合格（390px最大空白 partners5,192→2,671px・kanri5,348→3,436px・shien4,952→3,047px・staff初出5,090→824px）。
 - verify-site.js 322/322パス（内部リンク264件全存在含む）。
 - 残り: worry4本・LP・akiya本文CTA空白1万px超は固定バー常設＋中間CTA既設（akiya）のため今回は不触。voice本文CTAは末尾集約（レビュー導線優先と判断）。blog一覧・results・area一覧はカード自体が導線のため対象外。sell初出1,797pxは買主向け一覧の性質上、物件カード優先で残置。
+
+## 夜通し第11弾A 性能・資産診断と実装（画像・動画・フォント・CSS/JS棚卸し）
+- 棚卸し（追跡ファイル実測）: 画像391件146MB・動画19件136MBの大半は制作素材（sample/sample2/post-01は.vercelignore済み）。サイト実使用はassets/img参照93点7.7MB・assets/video参照分約20MB。CSSは主要5本gzip計約18.5KB/ページ、JSはdiag42KB（遅延済み）/track20KB/consent7.6KB（同意ゲートのため同期維持が正）。動画26本中24本preload=none＋poster有り、残り2本はループ用metadataで適正。img1,016件中寸法有り988・loading有り699（無しはロゴ266・ヒーロー等のeager適正が主）。
+- 最大の無駄を発見・是正: sell/index.html枠を流用する生成ページ223件（data202・blog19・results・sell/K-001）が、表示しないヒーロー画像sell-house-exterior（モバイル取得94KB）をfetchpriority=highでpreloadしていた。生成器build-cms/bake-dataの枠取得時に当該preloadを除去し、生成済み223ページからも除去（sell/トップは実使用のため維持）。1ページあたり初期転送-94KB・LCP競合解消。
+- 寸法・lazy是正: lp-ad6本の寸法なしimg/video（hero-bg/ailekun/koji-rep/video）に実寸width/height＋below-fold分lazy/decoding追加（生成器build-ad-lp同期）。app/liffの寸法なし2件も実寸追加。img寸法欠落は残り0件。
+- 画像圧縮（見た目不変・PSNR確認）: logo.png 1000x287/67KB→570x164/40KB（表示最大190pxの3倍解像度維持、全ページ共通-27KB）、og.png無劣化最適化46→31KB、悩みposter2点178/180→145/149KB（PSNR38超）、sell-house-exterior-1080 91→72KB（PSNR38.6）、koji-rep 67→60KB（PSNR41）。blog-drive大画像2点（352/282KB）は再圧縮PSNR34で劣化懸念のため見送り。
+- フォント（提案のみ・未実施）: fonts.cssはSans400/700/900・Serif600/700・DM Serifで使用面のみ取得、swap済み。500面3ファイル（jp/sc/kr計584KB）は@font-face無く転送0・デプロイ容量のみ。削減（900→700・Serif統合）は見た目変更のためハルマ判断のまま。未使用資産: assets/video/about-v2-97f07a9a/ 17.9MB（60/90秒は現行とハッシュ同一の重複、15/30秒はweb版へ差替済み）は外部参照不明のため削除せず、.vercelignore追加可否を提案として残す。line-stamps8点はLINE外部参照のため維持が正。research68MBもデプロイ対象だが公開URL有無の確認が先のため未触。
+- 診断4項目: ①ちゃちさ合格（見た目変更なし、ロゴは3倍解像度で鮮明さ維持）②動画・数字・図表・動き既存維持（poster圧縮のみ）③感覚読み合格（360/390/430px×代表7ページ実測で横はみ出し0、19/21通りscrollWidth=innerWidth・残り2通りは測定タイムアウトで同型ページ360/390合格）④CTA位置・文言・計測不変。法務文言/title/meta不変、/akiya/不触。verify-site 322/322。

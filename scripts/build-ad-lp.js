@@ -194,7 +194,7 @@ footer .brand{color:var(--ink);font-size:17px}
 }${front?`/* trust-front (integrated) */.fronttrust{background:#fff;border-bottom:1px solid var(--line)}.fronttrust-in{max-width:720px;margin:0 auto;padding:26px 22px;display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}.fronttrust img{width:84px;height:84px;object-fit:cover;object-position:center 18%;border-radius:50%}.fronttrust .who2{font-size:14px;color:var(--mut);line-height:1.7}.fronttrust .who2 b{color:var(--ink);font-size:17px}.fronttrust .perm{font-family:'Noto Serif JP',serif;font-size:clamp(19px,5vw,23px);line-height:1.65;color:var(--ink);margin-top:4px}.front-perms{max-width:720px;margin:0 auto;padding:0 22px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.front-perms p{background:#FBEAF1;padding:14px 12px;font-size:14px;font-weight:700;line-height:1.65;text-align:center;color:var(--ink)}.sendex{background:#FBF7F0;border:1px solid var(--line);padding:16px 18px;margin-top:18px;font-size:15px;line-height:1.8}.sendex b{display:block;color:var(--ink)}.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.flow3 p{border-top:3px solid var(--pink);padding-top:10px;font-size:14px;line-height:1.65}.flow3 b{display:block;color:var(--ink)}@media(max-width:430px){.fronttrust-in{grid-template-columns:68px 1fr;padding:22px 20px;gap:14px}.fronttrust img{width:68px;height:68px}.front-perms{grid-template-columns:1fr;padding:0 20px 20px}.front-perms p{text-align:left}.flow3{grid-template-columns:1fr}}`:''}
 </style></head><body>
 <header class="hero">
-  <img class="hero-bg" src="/assets/img/akiya-old-wooden-house-1080.webp" alt="" fetchpriority="high">
+  <img class="hero-bg" src="/assets/img/akiya-old-wooden-house-1080.webp" alt="" width="1080" height="1620" fetchpriority="high">
   <div class="hero-top">
     <div class="brand">AGEnt-YeLL</div>
     <span class="hero-badge">${esc(d.badge)}</span>
@@ -212,11 +212,11 @@ footer .brand{color:var(--ink);font-size:17px}
   <div class="stat"><b>1<i>人</i></b><span>代表が一貫担当</span></div>
   <div class="stat"><b>0<i>円</i></b><span>相談・査定</span></div>
 </div>
-${front?`<section class="fronttrust" aria-label="相談相手と安心材料"><div class="fronttrust-in"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治"><div><p class="who2"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">川西拠点・相談から成約まで一貫担当</span><span class="nb">｜兵庫県知事免許（1）第300618号</span></p><p class="perm">${sent(d.trustFront.permission)}</p></div></div><div class="front-perms"><p>売らなくてもいい</p><p>電話は希望したときだけ</p><p>${brk(d.trustFront.unfinished)}</p></div></section>`:''}<div class="wrap">
+${front?`<section class="fronttrust" aria-label="相談相手と安心材料"><div class="fronttrust-in"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" width="504" height="672" loading="lazy" decoding="async"><div><p class="who2"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">川西拠点・相談から成約まで一貫担当</span><span class="nb">｜兵庫県知事免許（1）第300618号</span></p><p class="perm">${sent(d.trustFront.permission)}</p></div></div><div class="front-perms"><p>売らなくてもいい</p><p>電話は希望したときだけ</p><p>${brk(d.trustFront.unfinished)}</p></div></section>`:''}<div class="wrap">
 ${sec('01', '当てはまるものだけで大丈夫だよ', '当てはまりますか？', `${checks}
   <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">当てはまるものに印を付けてね。次にやること1つだけ整理するよ。相談の義務はないよ。</p></div>
   <div class="exitbox" id="exitbox" aria-live="polite">
-    <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
+    <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" width="264" height="264" loading="lazy" decoding="async">
     <p class="exit-bubble" id="exitmsg">当てはまったね。次にやること1つから始めよう。チェックリストはLINEがおすすめだよ。</p></div>
 ${front?`<div class="sendex"><b>LINEで送るのは、これだけで大丈夫です</b>${sent(d.trustFront.sendExample)}<div class="flow3"><p><b>1. LINEで送る</b>市区町村と希望だけ</p><p><b>2. 順番を返す</b>次にやること1つを整理</p><p><b>3. 家族で判断</b>売る・売らないは後で</p></div></div>`:''}${d.taxDate?`<div class="taxdate"><p>税金の期限や、取得した時期が分かれば教えてね（任意）<small>分かれば期限に合わせて案内するよ。分からなければ空欄のままでOK。</small></p><div class="row"><select id="taxkind" aria-label="日付の種類"><option value="deadline">いつまで（期限）</option><option value="acquired">いつ取ったか（取得時期）</option></select><input type="date" id="taxdate" aria-label="税金の期限または取得時期"></div></div>`:''}
         <a class="btn line" data-cta="line-check" href="${LINE}"><span>確認してLINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
@@ -232,9 +232,9 @@ ${front?`<div class="sendex"><b>LINEで送るのは、これだけで大丈夫�
   </div>`)}
 ${sec('02', d.timelineTitle + 'を見よう', esc(d.timelineTitle), timeline)}
 ${sec('03', '売り方、比べてみよう', '売り方を比べると', compare)}
-${sec('04', '迷っていても大丈夫だよ', 'まだ迷っていても大丈夫です', `<div class="reassure"><video controls preload="none" poster="/assets/video/about-top60-web-poster.jpg" playsinline src="/assets/video/about-top60-web.mp4" aria-label="代表紹介動画（約60秒）"></video><div class="reassure-points"><p><b>売る・売らないは後でいい</b><span>まずは期限と選択肢を整理します。</span></p><p><b>相談だけでも歓迎</b><span>話を聞いてから決めてください。</span></p><p><b>しつこい営業はしません</b><span>代表が1件ずつ向き合います。</span></p></div></div>`)}
+${sec('04', '迷っていても大丈夫だよ', 'まだ迷っていても大丈夫です', `<div class="reassure"><video controls preload="none" poster="/assets/video/about-top60-web-poster.jpg" playsinline src="/assets/video/about-top60-web.mp4" width="854" height="480" aria-label="代表紹介動画（約60秒）"></video><div class="reassure-points"><p><b>売る・売らないは後でいい</b><span>まずは期限と選択肢を整理します。</span></p><p><b>相談だけでも歓迎</b><span>話を聞いてから決めてください。</span></p><p><b>しつこい営業はしません</b><span>代表が1件ずつ向き合います。</span></p></div></div>`)}
 ${sec('05', '相談相手を紹介するね', '相談相手について', `<div class="trust">
-  <div class="trust-ph"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" loading="lazy"></div>
+  <div class="trust-ph"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" width="504" height="672" loading="lazy" decoding="async"></div>
   <div><blockquote>「分からないことは、<br>一緒に考えていきましょう」</blockquote>
   <p class="who"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">兵庫県知事免許（1）第300618号</span><br>知識はAI、成約数は大手、経験は老舗に敵いません。<br class="br-pc">だからこそ、1件ずつ丁寧に向き合います。</p></div></div>`)}
 ${sec('06', '気になる質問に答えるね', 'よくある質問', faq)}
@@ -243,7 +243,7 @@ ${sec('06', '気になる質問に答えるね', 'よくある質問', faq)}
   <span class="eyebrow">ご相談</span>
   <h2>少し安心できましたか？</h2>
   <p>よければ、相談だけでもどうぞ。<br class="br-pc">売る・売らないは、話を聞いてからで大丈夫です。</p>
-  <img class="eeru" src="/assets/img/ailekun.webp" alt="エールくん" loading="lazy">
+  <img class="eeru" src="/assets/img/ailekun.webp" alt="エールくん" width="264" height="264" loading="lazy" decoding="async">
   <a class="btn line" id="final-line" data-cta="line-final" href="${LINE}"><span>LINEで相談する</span><span class="arr" aria-hidden="true">→</span></a>
   <a class="btn mail" href="#check"><span>当てはまるものを確認する</span><span class="arr" aria-hidden="true">↑</span></a>
   <p class="final-tel">電話でもどうぞ <a href="tel:0727028043">072-702-8043</a><span>受付 月〜土 10:00〜19:00（日曜・祝日休み）</span></p>
