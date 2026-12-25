@@ -298,7 +298,7 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
   ].filter(Boolean).join('\n');
   return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')
     // 同意バナー圧縮（2026-12-26）反映のため consent.js の版を上げる（文言・同意ロジック不変、担当O）
-    .replace('/assets/consent.js?v=20261217', '/assets/consent.js?v=20261226a')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n<a class="skip-link" href="#main">本文へスキップ</a>\n${v2 ? '' : LP_HEAD + '\n'}<main class="lp" id="main" tabindex="-1">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${v2 ? '<script src="/assets/satei-switch.js?v=20261213a" defer></script>\n' : ''}<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
+    .replace('/assets/consent.js?v=20261217', '/assets/consent.js?v=20261226a')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n<a class="skip-link" href="#main">本文へスキップ</a>\n${v2 ? '' : LP_HEAD + '\n'}<main class="lp" id="main" tabindex="-1">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${v2 ? '<script src="/assets/satei-switch.js?v=20261213a" defer></script>\n' : ''}<script src="/assets/lp.js?v=20261226a" defer></script>\n</body>\n</html>\n`;
 }
 
 // ---------- CTA ----------
@@ -1570,7 +1570,7 @@ function pageIntl(lang, L, main) {
 <a class="ix-bar-mail" href="${ixMailHref(L)}" data-lp-cta="bar" data-kind="mail">${L.barMail}</a>
 <a class="ix-bar-form" href="/form/" data-lp-cta="bar" data-kind="assess">${L.barForm}</a>
 </nav>`;
-  return `${head}\n${meta}\n</head>\n<body data-lp="buy-japan-${lang}">\n<a class="skip-link" href="#main">${{ en: 'Skip to main content', zh: '跳至主要内容', ko: '본문으로 건너뛰기' }[lang] || '本文へスキップ'}</a>\n${header}\n<main class="ix" id="main" tabindex="-1">\n${main}\n</main>\n${footer}\n${bar}\n<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
+  return `${head}\n${meta}\n</head>\n<body data-lp="buy-japan-${lang}">\n<a class="skip-link" href="#main">${{ en: 'Skip to main content', zh: '跳至主要内容', ko: '본문으로 건너뛰기' }[lang] || '本文へスキップ'}</a>\n${header}\n<main class="ix" id="main" tabindex="-1">\n${main}\n</main>\n${footer}\n${bar}\n<script src="/assets/lp.js?v=20261226a" defer></script>\n</body>\n</html>\n`;
 }
 
 // ---------- 外国人LPのセクション部品 ----------

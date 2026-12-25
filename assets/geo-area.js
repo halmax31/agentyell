@@ -91,6 +91,9 @@
     var result = box.querySelector('[data-geo-result]');
     if (!btn || !result) return;
 
+    result.setAttribute('role', 'status');
+    result.setAttribute('aria-live', 'polite');
+    result.setAttribute('aria-atomic', 'true');
     function show(html) {
       result.innerHTML = html;
       result.hidden = false;

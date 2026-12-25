@@ -707,6 +707,23 @@ for (const p of PAGES) {
   else pass(`${p}: district/revamp版数 OK`);
 }
 
+section('29. 現在地相場・LP折り返し結果の読み上げ');
+{
+  const geo = fs.readFileSync(path.join(ROOT, 'assets/geo-area.js'), 'utf8');
+  const lp = fs.readFileSync(path.join(ROOT, 'assets/lp.js'), 'utf8');
+  const problems = [];
+  if (!geo.includes("result.setAttribute('aria-live', 'polite')")) problems.push('現在地相場結果のaria-liveなし');
+  if (!lp.includes("done.setAttribute('role', 'status')")) problems.push('折り返し完了のrole=statusなし');
+  if (!lp.includes("note.setAttribute('role', 'alert')")) problems.push('折り返し失敗のrole=alertなし');
+  if (problems.length === 0) pass('現在地相場・LP折り返しの読み上げ配線 OK');
+  else fail(`現在地相場・LP折り返し: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('geo-area.js?v=20261211c') || text.includes('src="/assets/lp.js"')) fail(`${p}: geo-area/lp旧版数のまま`);
+  else pass(`${p}: geo-area/lp版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

@@ -116,14 +116,14 @@
         body: JSON.stringify({ type: 'callback', phone: tel, page: 'lp-' + LP, website: hp ? hp.value : '', elapsed: Date.now() - loaded }) })
         .then(function () {
           form.style.display = 'none';
-          var done = box && box.querySelector('.lp-cb-done'); if (done) done.hidden = false;
+          var done = box && box.querySelector('.lp-cb-done'); if (done) { done.setAttribute('role', 'status'); done.hidden = false; done.setAttribute('tabindex', '-1'); done.focus({ preventScroll: true }); }
           if (typeof gtag === 'function') gtag('event', 'callback_submit', { page: location.pathname });
           if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'callback', content_category: 'lp-' + LP });
         })
         .catch(function () {
           btn.disabled = false; btn.textContent = '折り返しを依頼する';
           var note = box && box.querySelector('.lp-cb-note');
-          if (note) note.textContent = '送信できませんでした。お手数ですが、お電話（072-702-8043）でご連絡ください。';
+          if (note) { note.setAttribute('role', 'alert'); note.textContent = '送信できませんでした。お手数ですが、お電話（072-702-8043）でご連絡ください。'; }
         });
     });
   });
