@@ -732,3 +732,8 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - LINE「再建築不可」: 解体・工事前確認1行追加、クイックリプライ「査定したい」→「相場を調べる」。テスト702件パス→テストpush→本番push（リモート差分LineTalkのみ・SS_ID分離確認）、version261・両デプロイ@261。実機確認のみ残り。
 - scripts案1: vercel.json redirects `/scripts/:path*`→/404.html（307）。プレビュー用ブランチpush後、preview URLを特定できず（gh未認証）、verify322/322確認のうえmainへff-merge（8781d6a7）。本番実測: /scripts/build-cms.js・verify-site.js とも307、トップ/akiya/results/blog/taiken 200維持。案2（dist分離）は中期残件。
 - 診断4項目: ちゃちさ○（型維持）/数字・図表○（2m・43条・2025年4月は根拠あり）/感覚読み○/CTA○（投稿とLINE応答一致、AIラベルは投稿時オン）。
+
+## 夜通し第19弾（06:26〜）
+- 診断: 内部ページ（progress/app/line-admin/liff）はmeta noindexのみで、progressはトークン付きURL（?t=）なのにCache-Control/Referrer-Policyが通常ページと同じだった。ちゃちさ/数字図表/感覚読み/CTAは見た目変更なしで既存維持。
+- 実行: vercel.json headersに内部4パス個別指定で X-Robots-Tag noindex,nofollow / Cache-Control no-store / Referrer-Policy no-referrer を追加（980fc34d→グループ表記が効かず0abb33ffで個別指定に修正）。verify322/322。
+- 本番実測: /progress/ 200＋no-store＋no-referrer＋X-Robots-Tag反映、トップ200・通常ヘッダー維持。
