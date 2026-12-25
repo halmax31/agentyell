@@ -112,3 +112,5 @@
 - **第26弾**: 表th scope明示1,313件（223ページ、thead=col/行=row）＋liff/progress aria-label 4件、生成器4本同期、verify第14節で579/579、本番反映実測。commit時の未追跡HTML巻き込み120件は即amend＋force pushで是正し本番404確認（addはgit add -u限定が教訓）。
 - **第27弾**: メガメニュー開閉ボタン996件（249ページ）にaria-controls配線（megamenu.js 1ファイル＋版数20261226aを255ファイルへ、ドロワーも同様）。verify第15節で637/637、commit 972a2437、本番反映実測済み。
 - **第28弾A**: 印刷CSS新設（@media print全ページ欠落を解消。site-polish.css 1ファイル＋版数jを275ページ・生成器5本へ、画面表示不変）。verify第16節で695/695、commit 1d4d4001、本番反映実測済み。閉じたFAQ本文の印刷とskip linkは次候補。
+- **第29弾（再確認）**: エリア12・地区データ202・links・voiceへの体験査定導線（commit 84b322b8）。push直後は未反映だったが、第30弾A時点で本番反映を実測（links-taiken/voice-to-taiken/area-next-taiken/areaidx-taiken/data-end-taiken全種200）。
+- **第30弾A**: skip link全ページ欠落を是正（公開275ページbody先頭＋飛び先id="main"、共通CSS site-polish版数k、生成器4本＋bake-area-p0同期、通常時見た目不変）。verify第19節で1204/1204、commit bba7d044、本番18URL全て200・skip link反映実測。法務文言/title/meta不変、/akiya/本文・title・meta不触。残件はtaiken・lp-adのmainランドマーク新設。

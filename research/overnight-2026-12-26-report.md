@@ -813,3 +813,12 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 作るたび診断4項目: ①ちゃちさ○ 既存ボタン/カード様式の複製のみ、装飾追加なし ②動画・数字・図表○ 既存維持、新規数字なし ③感覚読み○ ボタン文言9字、flex-wrap/inline-blockで360pxでも折返し可 ④CTA○ 体験査定入口が216ページ増え、配置別data-trackで12/29判定時に切り分け可能。
 - 検証: verify-site第18節追加で928/928パス（対象216ページ＋生成器同期を機械確認）。
 - 本番実測: push後約10分時点で未反映（links/data/areaとも200・旧版）。デプロイ遅れとして要再確認。生成器同期済みのためbuild-cms再生成でも消えない設計。
+
+## 夜通し第30弾A skip link全ページ是正＋第29弾本番再確認
+- 診断: skip link（キーボードでヘッダー・メニューを飛ばして本文へ行く入口）が公開275ページ全てで欠落。追跡HTML282件中、共通CSS（site-polish.css）を読む公開275件を対象とし、内部5件（app/liff/line-admin/progress等）とresearch2件は共通CSSなし・noindex/404のため対象外とした。飛び先のid="main"もトップ以外ほぼ無く、main要素自体が無いページが7件（taiken・lp-ad6本）あった。
+- 実行（commit bba7d044 push済み、282ファイル＝HTML275＋共通CSS＋生成器5本＋verify）: 共通CSSに.skip-link追加（通常は画面外、フォーカス時のみ左上に紺地白文字・高さ44px以上で表示、印刷時は非表示、#main:focusの全面アウトライン抑止）。各ページbody先頭に「本文へスキップ」（buy-japanはen/zh/ko各言語文言）、飛び先へid="main" tabindex="-1"（main無し7件はtaikenのwrap／lp-adのheroへ付与。mainランドマーク自体の新設は見た目・構造変更のため次候補）。版数20261226j→kを275ページ＋生成器5本（build-cms/bake-data/build-lp/build-ad-lp/bake-area-p0）へ、テンプレート生成器4本へskip linkと飛び先を同期（再生成・デプロイ時build-cmsでも消えない）。git add -u限定（research除外のpathspec付き）で未追跡巻き込みなし。
+- 作るたび診断4項目: ①ちゃちさ○ 通常時は画面外で見た目・レイアウト不変、フォーカス時のみブランド紺で表示 ②動画・数字・図表・動き○ 既存維持、新規の数字・主張なし ③感覚読み○ キーボード・スイッチ操作でメニューを飛ばして本文へ1回で移動、50〜60代のキーボード利用でも迷わない文言 ④CTA○ 導線・計測・固定CTA不変、skip linkはz-index最上位で同意バナー等に隠れない。法務文言/title/meta不変（HTML差分は版数・skip link・id/tabindex属性のみを機械確認）、/akiya/は判定窓に触れる本文・title・meta不変で機械的a11y属性のみ。
+- 検証: verify-site第19節追加（共通CSS・生成器4本＋公開275ページ全数のbody先頭リンク・id一意・tabindex・版数）で928→1204/1204全パス。
+- 本番実測: push後約90秒で反映。代表18URL（トップ/akiya/悩み/results/blog/area2/data2/links/voice/taiken/form/lp3/lp-ad/404）全て200・skip link1件・id="main"1件・版数k、共通CSSに.skip-link定義反映を確認。
+- 第29弾再確認: 前回push後約10分時点で未反映だった体験査定導線は、本番で全種反映を確認（links-taiken／voice-to-taiken／area-next-taiken／areaidx-taiken／data-end-taiken、いずれも200）。第30弾Aのデプロイで第29弾分も含め最新版になった。
+- 残件: taiken・lp-ad6本のmainランドマーク新設（構造変更のため別途）、内部ページのskip link（noindex・共通CSSなしのため見送り）。
