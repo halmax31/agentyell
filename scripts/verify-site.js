@@ -948,6 +948,24 @@ for (const p of PAGES) {
   else pass(`${p}: track.js版数 OK`);
 }
 
+section('42. forced-colors（ハイコントラスト）対応');
+{
+  const css = fs.readFileSync(path.join(ROOT, 'assets/site-polish.css'), 'utf8');
+  const problems = [];
+  if (!css.includes('@media(forced-colors:active)')) problems.push('forced-colorsブロックなし');
+  if (!css.includes('outline:3px solid Highlight')) problems.push('フォーカスのHighlightなし');
+  if (!css.includes('color:LinkText')) problems.push('リンクのLinkTextなし');
+  if (!css.includes('border:1px solid ButtonText')) problems.push('操作要素のButtonText輪郭なし');
+  if (!css.includes('forced-color-adjust:none')) problems.push('写真・動画の色保持なし');
+  if (problems.length === 0) pass('forced-colors対応 OK');
+  else fail(`forced-colors: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('site-polish.css?v=20261226k')) fail(`${p}: site-polish.css旧版数のまま`);
+  else pass(`${p}: site-polish.css版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

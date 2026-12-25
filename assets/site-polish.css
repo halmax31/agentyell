@@ -101,3 +101,14 @@ footer{color:rgba(255,255,255,.78)!important}
   table,li,.faq-item,figure{break-inside:avoid}
   footer{border-top:1px solid #999}
 }
+/* 夜通し第54弾: forced-colors（Windowsハイコントラスト）対応。全ページ欠落だった。
+   背景色が強制置換される環境では、色だけで示すCTA・選択状態・フォーカスリングが消えるため、
+   システムカラー（Highlight/LinkText/ButtonText）で輪郭と状態を残す。通常表示は不変。 */
+@media(forced-colors:active){
+  :focus-visible{outline:3px solid Highlight!important;box-shadow:none!important}
+  a{color:LinkText!important}
+  button,input,select,textarea{border:1px solid ButtonText}
+  a[class*="btn"],a[class*="cta"],.skip-link{border:1px solid ButtonText}
+  [aria-selected="true"],.quiz-chip.on{outline:2px solid Highlight;outline-offset:-2px}
+  img,video{forced-color-adjust:none}
+}
