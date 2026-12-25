@@ -1168,6 +1168,25 @@ for (const p of PAGES) {
   else pass(`${p}: smoothスクロール配線 OK`);
 }
 
+
+section('51. 体験査定の初期表示・JavaScript無効時案内・自動再生整理');
+{
+  const problems = [];
+  const taiken = fs.readFileSync(path.join(ROOT, 'taiken/index.html'), 'utf8');
+  if (!taiken.includes('<h2 class="q" id="stepQ" tabindex="-1">どんな空き家？ どこらへん？</h2>')) problems.push('stepQ初期文なし');
+  if (!taiken.includes('<noscript><section class="panel" aria-label="JavaScriptが無効な場合のご案内">')) problems.push('noscript案内なし');
+  if (!taiken.includes('href="https://agentyell.jp/form/"') || !taiken.includes('href="tel:0727028043"')) problems.push('noscript導線なし');
+  if (/<video[^>]*\bautoplay\b/.test(taiken)) problems.push('eeruLoopにautoplay残存');
+  if (!taiken.includes('pr0=v.play()')) problems.push('IntersectionObserver非対応時の再生なし');
+  if (problems.length === 0) pass('体験査定は初期文・noscript導線あり、動画は画面内でのみ再生 OK');
+  else fail(`体験査定初期表示: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (/<h[1-6][^>]*>\s*<\/h[1-6]>/.test(text)) fail(`${p}: 空の見出しあり`);
+  else pass(`${p}: 空見出しなし OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
