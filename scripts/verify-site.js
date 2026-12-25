@@ -1082,6 +1082,48 @@ for (const p of PAGES) {
   else pass(`${p}: track.js版数 OK`);
 }
 
+
+section('48. 資産版数の統一（同一JS/CSSの版数は全ページ同一）');
+{
+  // 第59弾でresultsだけtrack.js旧版数が取り残されていた同型事故の再発防止。
+  // 追跡HTML全体で /assets/*.js|css?v= の版数が資産ごとに1種類であることを機械確認する。
+  const problems = [];
+  let htmlFiles = [];
+  try {
+    htmlFiles = require('child_process').execSync("git ls-files '*.html'", { cwd: ROOT, encoding: 'utf8' })
+      .split('\n').filter(Boolean);
+  } catch (e) { htmlFiles = PAGES.slice(); }
+  const versions = {};
+  for (const f of htmlFiles) {
+    let text = '';
+    try { text = fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { continue; }
+    for (const m of text.matchAll(/(?:src|href)="([^"?]+\.(?:js|css))\?v=([^"]*)"/g)) {
+      (versions[m[1]] = versions[m[1]] || {})[m[2]] = (versions[m[1]][m[2]] || 0) + 1;
+    }
+  }
+  for (const [asset, vs] of Object.entries(versions)) {
+    const keys = Object.keys(vs);
+    if (keys.length > 1) problems.push(`${asset}: 版数混在 ${keys.map(k => `${k}(${vs[k]}件)`).join(' / ')}`);
+  }
+  if (problems.length === 0) pass(`資産版数は全${htmlFiles.length}ページで統一 OK`);
+  else fail(`資産版数不統一: ${problems.join(', ')}`);
+  globalThis.__aeAssetVersions = versions;
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = [];
+  for (const m of text.matchAll(/(?:src|href)="([^"?]+\.(?:js|css))\?v=([^"]*)"/g)) {
+    const vs = (globalThis.__aeAssetVersions || {})[m[1]] || {};
+    const keys = Object.keys(vs);
+    if (keys.length > 1) {
+      const majority = keys.sort((a, b) => vs[b] - vs[a])[0];
+      if (m[2] !== majority) bad.push(`${m[1]}?v=${m[2]}`);
+    }
+  }
+  if (bad.length) fail(`${p}: 資産版数が少数派 ${bad.join(', ')}`);
+  else pass(`${p}: 資産版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
