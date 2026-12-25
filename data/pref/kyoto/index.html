@@ -560,6 +560,26 @@
 .data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
 .data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
 .data-district-wrap thead th{position:sticky;top:0;z-index:2}
+.data-ic{width:1em;height:1em;vertical-align:-.12em}
+.data-search label .data-ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#1C3B8C}
+.data-stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.data-stars svg{width:15px;height:15px;display:block}
+.data-chart{max-width:760px;margin:18px 0 4px}
+.data-chart-title{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.data-chart svg{display:block;width:100%;height:auto}
+.data-bars{max-width:760px;margin:10px 0 4px}
+.data-bar-row{display:grid;grid-template-columns:minmax(76px,112px) 1fr minmax(96px,auto);align-items:center;gap:10px;padding:5px 0}
+.data-bar-name{font-size:14.5px;font-weight:700;line-height:1.45}
+.data-bar-name a{display:inline-block;padding:6px 0}
+.data-bar-name small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-bar-track{background:#EDE9E1;border-radius:99px;height:18px;overflow:hidden}
+.data-bar-fill{display:block;height:18px;background:#7FA6D9;border-radius:99px;min-width:6px}
+.data-bar-row.is-self .data-bar-fill{background:#1C3B8C}
+.data-bar-val{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-bar-val small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
+.data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
+.data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"京都府","item":"https://agentyell.jp/data/pref/kyoto/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"京都府の地区別 坪単価・相場データ（全1,016地区）","description":"京都府の24市区町村、全1,016地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引6,504件をまとめました（2026年12月14日時点）。","url":"https://agentyell.jp/data/pref/kyoto/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -621,32 +641,32 @@
 <p class="data-summary">京都府の地区別 取引価格のデータです。24市区町村・全1,016地区・取引6,504件を集計しました（2026年12月14日時点）。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計した公表データです。</p>
 <p style="font-size:15.5px;line-height:1.95;max-width:760px">市区町村名を選ぶと、その市区町村の全地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめた表が見られます。</p>
 <div class="data-table-wrap"><table class="data-table"><thead><tr><th>市区町村</th><th class="num">地区数</th><th class="num">取引件数</th><th class="num">地区中央値の範囲（円/㎡）</th><th>中央値が最も高い地区</th></tr></thead><tbody>
-<tr><td><a href="/data/kyoto/">京都市</a></td><td class="num">689地区</td><td class="num">3,935件</td><td class="num">7,576〜2,634,809</td><td>中京区 立誠学区（2,634,809円/㎡）</td></tr>
-<tr><td><a href="/data/fukuchiyama/">福知山市</a></td><td class="num">27地区</td><td class="num">215件</td><td class="num">4,054〜227,027</td><td>字新庄（227,027円/㎡）</td></tr>
-<tr><td><a href="/data/maizuru/">舞鶴市</a></td><td class="num">35地区</td><td class="num">195件</td><td class="num">5,128〜115,635</td><td>矢之助町（115,635円/㎡）</td></tr>
-<tr><td><a href="/data/ayabe/">綾部市</a></td><td class="num">18地区</td><td class="num">85件</td><td class="num">2,604〜61,290</td><td>井倉町（61,290円/㎡）</td></tr>
-<tr><td><a href="/data/uji/">宇治市</a></td><td class="num">20地区</td><td class="num">271件</td><td class="num">92,308〜200,000</td><td>六地蔵（200,000円/㎡）</td></tr>
-<tr><td><a href="/data/miyazu/">宮津市</a></td><td class="num">17地区</td><td class="num">90件</td><td class="num">3,737〜34,483</td><td>字日置（34,483円/㎡）</td></tr>
-<tr><td><a href="/data/kameoka/">亀岡市</a></td><td class="num">37地区</td><td class="num">251件</td><td class="num">2,000〜194,877</td><td>千代川町明晴（194,877円/㎡）</td></tr>
-<tr><td><a href="/data/joyo/">城陽市</a></td><td class="num">8地区</td><td class="num">177件</td><td class="num">66,667〜150,000</td><td>平川（150,000円/㎡）</td></tr>
-<tr><td><a href="/data/muko/">向日市</a></td><td class="num">5地区</td><td class="num">78件</td><td class="num">175,058〜284,615</td><td>寺戸町（284,615円/㎡）</td></tr>
-<tr><td><a href="/data/nagaokakyo/">長岡京市</a></td><td class="num">28地区</td><td class="num">253件</td><td class="num">122,581〜383,641</td><td>天神（383,641円/㎡）</td></tr>
-<tr><td><a href="/data/yawata/">八幡市</a></td><td class="num">7地区</td><td class="num">100件</td><td class="num">51,515〜151,724</td><td>美濃山（151,724円/㎡）</td></tr>
-<tr><td><a href="/data/kyotanabe/">京田辺市</a></td><td class="num">30地区</td><td class="num">173件</td><td class="num">75,676〜461,419</td><td>田辺南田（461,419円/㎡）</td></tr>
-<tr><td><a href="/data/kyotango/">京丹後市</a></td><td class="num">17地区</td><td class="num">128件</td><td class="num">3,095〜31,304</td><td>峰山町新町（31,304円/㎡）</td></tr>
-<tr><td><a href="/data/nantan/">南丹市</a></td><td class="num">14地区</td><td class="num">88件</td><td class="num">8,889〜117,849</td><td>八木町南広瀬（117,849円/㎡）</td></tr>
-<tr><td><a href="/data/kizugawa/">木津川市</a></td><td class="num">18地区</td><td class="num">170件</td><td class="num">608〜173,913</td><td>兜台（173,913円/㎡）</td></tr>
-<tr><td><a href="/data/oyamazaki/">大山崎町</a></td><td class="num">3地区</td><td class="num">35件</td><td class="num">171,429〜211,765</td><td>字下植野（211,765円/㎡）</td></tr>
-<tr><td><a href="/data/kumiyama/">久御山町</a></td><td class="num">6地区</td><td class="num">34件</td><td class="num">41,053〜166,667</td><td>栄（166,667円/㎡）</td></tr>
-<tr><td><a href="/data/ide/">井手町</a></td><td class="num">2地区</td><td class="num">18件</td><td class="num">12,500〜28,889</td><td>大字井手（28,889円/㎡）</td></tr>
-<tr><td><a href="/data/ujitawara/">宇治田原町</a></td><td class="num">4地区</td><td class="num">25件</td><td class="num">13,333〜56,000</td><td>大字南（56,000円/㎡）</td></tr>
-<tr><td><a href="/data/wazuka/">和束町</a></td><td class="num">2地区</td><td class="num">7件</td><td class="num">12,941〜13,043</td><td>大字白栖（13,043円/㎡）</td></tr>
-<tr><td><a href="/data/seika/">精華町</a></td><td class="num">10地区</td><td class="num">78件</td><td class="num">37,097〜166,165</td><td>精華台（166,165円/㎡）</td></tr>
-<tr><td><a href="/data/minamiyamashiro/">南山城村</a></td><td class="num">1地区</td><td class="num">4件</td><td class="num">15,714〜15,714</td><td>大字北大河原（15,714円/㎡）</td></tr>
-<tr><td><a href="/data/kyotamba/">京丹波町</a></td><td class="num">12地区</td><td class="num">61件</td><td class="num">2,381〜11,429</td><td>須知（11,429円/㎡）</td></tr>
-<tr><td><a href="/data/yosano/">与謝野町</a></td><td class="num">6地区</td><td class="num">33件</td><td class="num">7,181〜27,778</td><td>字算所（27,778円/㎡）</td></tr>
+<tr><td><a href="/data/kyoto/">京都市</a></td><td class="num">689地区</td><td class="num">3,935件</td><td class="num">7,576〜2,634,809<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:99.7%"></i></span></td><td>中京区 立誠学区（2,634,809円/㎡）</td></tr>
+<tr><td><a href="/data/fukuchiyama/">福知山市</a></td><td class="num">27地区</td><td class="num">215件</td><td class="num">4,054〜227,027<span class="data-band" aria-hidden="true"><i style="left:0.2%;width:8.5%"></i></span></td><td>字新庄（227,027円/㎡）</td></tr>
+<tr><td><a href="/data/maizuru/">舞鶴市</a></td><td class="num">35地区</td><td class="num">195件</td><td class="num">5,128〜115,635<span class="data-band" aria-hidden="true"><i style="left:0.2%;width:4.2%"></i></span></td><td>矢之助町（115,635円/㎡）</td></tr>
+<tr><td><a href="/data/ayabe/">綾部市</a></td><td class="num">18地区</td><td class="num">85件</td><td class="num">2,604〜61,290<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:2.2%"></i></span></td><td>井倉町（61,290円/㎡）</td></tr>
+<tr><td><a href="/data/uji/">宇治市</a></td><td class="num">20地区</td><td class="num">271件</td><td class="num">92,308〜200,000<span class="data-band" aria-hidden="true"><i style="left:3.5%;width:4.1%"></i></span></td><td>六地蔵（200,000円/㎡）</td></tr>
+<tr><td><a href="/data/miyazu/">宮津市</a></td><td class="num">17地区</td><td class="num">90件</td><td class="num">3,737〜34,483<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>字日置（34,483円/㎡）</td></tr>
+<tr><td><a href="/data/kameoka/">亀岡市</a></td><td class="num">37地区</td><td class="num">251件</td><td class="num">2,000〜194,877<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:7.3%"></i></span></td><td>千代川町明晴（194,877円/㎡）</td></tr>
+<tr><td><a href="/data/joyo/">城陽市</a></td><td class="num">8地区</td><td class="num">177件</td><td class="num">66,667〜150,000<span class="data-band" aria-hidden="true"><i style="left:2.5%;width:3.2%"></i></span></td><td>平川（150,000円/㎡）</td></tr>
+<tr><td><a href="/data/muko/">向日市</a></td><td class="num">5地区</td><td class="num">78件</td><td class="num">175,058〜284,615<span class="data-band" aria-hidden="true"><i style="left:6.6%;width:4.2%"></i></span></td><td>寺戸町（284,615円/㎡）</td></tr>
+<tr><td><a href="/data/nagaokakyo/">長岡京市</a></td><td class="num">28地区</td><td class="num">253件</td><td class="num">122,581〜383,641<span class="data-band" aria-hidden="true"><i style="left:4.7%;width:9.9%"></i></span></td><td>天神（383,641円/㎡）</td></tr>
+<tr><td><a href="/data/yawata/">八幡市</a></td><td class="num">7地区</td><td class="num">100件</td><td class="num">51,515〜151,724<span class="data-band" aria-hidden="true"><i style="left:2.0%;width:3.8%"></i></span></td><td>美濃山（151,724円/㎡）</td></tr>
+<tr><td><a href="/data/kyotanabe/">京田辺市</a></td><td class="num">30地区</td><td class="num">173件</td><td class="num">75,676〜461,419<span class="data-band" aria-hidden="true"><i style="left:2.9%;width:14.6%"></i></span></td><td>田辺南田（461,419円/㎡）</td></tr>
+<tr><td><a href="/data/kyotango/">京丹後市</a></td><td class="num">17地区</td><td class="num">128件</td><td class="num">3,095〜31,304<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>峰山町新町（31,304円/㎡）</td></tr>
+<tr><td><a href="/data/nantan/">南丹市</a></td><td class="num">14地区</td><td class="num">88件</td><td class="num">8,889〜117,849<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:4.1%"></i></span></td><td>八木町南広瀬（117,849円/㎡）</td></tr>
+<tr><td><a href="/data/kizugawa/">木津川市</a></td><td class="num">18地区</td><td class="num">170件</td><td class="num">608〜173,913<span class="data-band" aria-hidden="true"><i style="left:0.0%;width:6.6%"></i></span></td><td>兜台（173,913円/㎡）</td></tr>
+<tr><td><a href="/data/oyamazaki/">大山崎町</a></td><td class="num">3地区</td><td class="num">35件</td><td class="num">171,429〜211,765<span class="data-band" aria-hidden="true"><i style="left:6.5%;width:1.5%"></i></span></td><td>字下植野（211,765円/㎡）</td></tr>
+<tr><td><a href="/data/kumiyama/">久御山町</a></td><td class="num">6地区</td><td class="num">34件</td><td class="num">41,053〜166,667<span class="data-band" aria-hidden="true"><i style="left:1.6%;width:4.8%"></i></span></td><td>栄（166,667円/㎡）</td></tr>
+<tr><td><a href="/data/ide/">井手町</a></td><td class="num">2地区</td><td class="num">18件</td><td class="num">12,500〜28,889<span class="data-band" aria-hidden="true"><i style="left:0.5%;width:1.5%"></i></span></td><td>大字井手（28,889円/㎡）</td></tr>
+<tr><td><a href="/data/ujitawara/">宇治田原町</a></td><td class="num">4地区</td><td class="num">25件</td><td class="num">13,333〜56,000<span class="data-band" aria-hidden="true"><i style="left:0.5%;width:1.6%"></i></span></td><td>大字南（56,000円/㎡）</td></tr>
+<tr><td><a href="/data/wazuka/">和束町</a></td><td class="num">2地区</td><td class="num">7件</td><td class="num">12,941〜13,043<span class="data-band" aria-hidden="true"><i style="left:0.5%;width:1.5%"></i></span></td><td>大字白栖（13,043円/㎡）</td></tr>
+<tr><td><a href="/data/seika/">精華町</a></td><td class="num">10地区</td><td class="num">78件</td><td class="num">37,097〜166,165<span class="data-band" aria-hidden="true"><i style="left:1.4%;width:4.9%"></i></span></td><td>精華台（166,165円/㎡）</td></tr>
+<tr><td><a href="/data/minamiyamashiro/">南山城村</a></td><td class="num">1地区</td><td class="num">4件</td><td class="num">15,714〜15,714<span class="data-band" aria-hidden="true"><i style="left:0.6%;width:1.5%"></i></span></td><td>大字北大河原（15,714円/㎡）</td></tr>
+<tr><td><a href="/data/kyotamba/">京丹波町</a></td><td class="num">12地区</td><td class="num">61件</td><td class="num">2,381〜11,429<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>須知（11,429円/㎡）</td></tr>
+<tr><td><a href="/data/yosano/">与謝野町</a></td><td class="num">6地区</td><td class="num">33件</td><td class="num">7,181〜27,778<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:1.5%"></i></span></td><td>字算所（27,778円/㎡）</td></tr>
 </tbody></table></div>
-<p class="data-note">「地区中央値の範囲」は、その市区町村の各地区の中央値（㎡単価）のうち最小のものから最大のものまでの幅です。掲載は取引事例が3件以上ある地区を持つ市区町村分で、京都府の全ての自治体を網羅するものではありません。</p>
+<p class="data-note">「地区中央値の範囲」は、その市区町村の各地区の中央値（㎡単価）のうち最小のものから最大のものまでの幅で、下の帯はその位置を示しています。掲載は取引事例が3件以上ある地区を持つ市区町村分で、京都府の全ての自治体を網羅するものではありません。</p>
 <h2 class="cms-h2">他の府県の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/pref/hyogo/">兵庫県</a><a class="cms-chip" href="/data/pref/osaka/">大阪府</a><a class="cms-chip" href="/data/pref/nara/">奈良県</a><a class="cms-chip" href="/data/pref/shiga/">滋賀県</a><a class="cms-chip" href="/data/pref/wakayama/">和歌山県</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>
 <h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener" style="word-break:break-all">https://www.reinfolib.mlit.go.jp/</a>）をもとに、当社が集計・作成したものです</dd><dt>集計時点</dt><dd>2026年12月14日時点の公表データをもとに集計（公表済みの最新は2026年第2四半期までの取引。国土交通省の公表は四半期ごとです）</dd><dt>中央値</dt><dd>地区内の取引の㎡単価を安い順に並べたときの真ん中の値です。新しい取引ほど重く反映しています（1年古くなるごとに重みを下げます）。土地のみの取引が少ない地区は、土地付き建物の取引から建物の価値を推定で差し引いた単価も含みます。極端に小さい・大きい面積の取引は除外しています。</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です。取引件数が5件未満の地区では表示していません</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>

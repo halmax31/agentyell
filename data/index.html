@@ -560,6 +560,26 @@
 .data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
 .data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
 .data-district-wrap thead th{position:sticky;top:0;z-index:2}
+.data-ic{width:1em;height:1em;vertical-align:-.12em}
+.data-search label .data-ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#1C3B8C}
+.data-stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.data-stars svg{width:15px;height:15px;display:block}
+.data-chart{max-width:760px;margin:18px 0 4px}
+.data-chart-title{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.data-chart svg{display:block;width:100%;height:auto}
+.data-bars{max-width:760px;margin:10px 0 4px}
+.data-bar-row{display:grid;grid-template-columns:minmax(76px,112px) 1fr minmax(96px,auto);align-items:center;gap:10px;padding:5px 0}
+.data-bar-name{font-size:14.5px;font-weight:700;line-height:1.45}
+.data-bar-name a{display:inline-block;padding:6px 0}
+.data-bar-name small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-bar-track{background:#EDE9E1;border-radius:99px;height:18px;overflow:hidden}
+.data-bar-fill{display:block;height:18px;background:#7FA6D9;border-radius:99px;min-width:6px}
+.data-bar-row.is-self .data-bar-fill{background:#1C3B8C}
+.data-bar-val{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-bar-val small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
+.data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
+.data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"地区別 坪単価・相場データ（全6,361地区）","description":"兵庫・大阪・京都・奈良・滋賀・和歌山の183市区町村、全6,361地区の地区別 坪単価・相場データ。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、地区ごとの坪単価・㎡単価中央値・取引件数・価格レンジを公開しています（2026年12月14日時点）。","url":"https://agentyell.jp/data/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -631,222 +651,222 @@
 <h2 class="cms-h2">兵庫県の地区別 坪単価・取引価格のデータ</h2>
 <p class="data-city-lead">兵庫県の40市区町村・全1,620地区分です。市区町村名を選ぶと、その市区町村の全地区の相場表が見られます。<a href="/data/pref/hyogo/">兵庫県のページ</a>にも同じ一覧をまとめています。</p>
 <div class="data-table-wrap"><table class="data-table"><thead><tr><th>市区町村</th><th class="num">地区数</th><th class="num">取引件数</th><th class="num">地区中央値の範囲（円/㎡）</th><th>中央値が最も高い地区</th></tr></thead><tbody>
-<tr><td><a href="/data/kobe/">神戸市</a></td><td class="num">420地区</td><td class="num">3,479件</td><td class="num">3,704〜2,727,273</td><td>中央区 三宮町（2,727,273円/㎡）</td></tr>
-<tr><td><a href="/data/himeji/">姫路市</a></td><td class="num">172地区</td><td class="num">1,391件</td><td class="num">1,370〜446,034</td><td>安田（446,034円/㎡）</td></tr>
-<tr><td><a href="/data/amagasaki/">尼崎市</a></td><td class="num">93地区</td><td class="num">1,065件</td><td class="num">40,213〜387,734</td><td>猪名寺（387,734円/㎡）</td></tr>
-<tr><td><a href="/data/akashi/">明石市</a></td><td class="num">67地区</td><td class="num">830件</td><td class="num">59,091〜415,371</td><td>荷山町（415,371円/㎡）</td></tr>
-<tr><td><a href="/data/nishinomiya/">西宮市</a></td><td class="num">167地区</td><td class="num">1,077件</td><td class="num">11,818〜961,419</td><td>高木西町（961,419円/㎡）</td></tr>
-<tr><td><a href="/data/sumoto/">洲本市</a></td><td class="num">21地区</td><td class="num">151件</td><td class="num">3,562〜61,379</td><td>塩屋（61,379円/㎡）</td></tr>
-<tr><td><a href="/data/ashiya/">芦屋市</a></td><td class="num">28地区</td><td class="num">173件</td><td class="num">61,194〜1,387,330</td><td>大原町（1,387,330円/㎡）</td></tr>
-<tr><td><a href="/data/itami/">伊丹市</a></td><td class="num">60地区</td><td class="num">514件</td><td class="num">51,852〜537,037</td><td>伊丹（537,037円/㎡）</td></tr>
-<tr><td><a href="/data/aioi/">相生市</a></td><td class="num">11地区</td><td class="num">60件</td><td class="num">8,000〜81,081</td><td>栄町（81,081円/㎡）</td></tr>
-<tr><td><a href="/data/toyooka/">豊岡市</a></td><td class="num">37地区</td><td class="num">183件</td><td class="num">1,113〜235,294</td><td>城崎町湯島（235,294円/㎡）</td></tr>
-<tr><td><a href="/data/kakogawa/">加古川市</a></td><td class="num">24地区</td><td class="num">504件</td><td class="num">10,811〜146,667</td><td>野口町坂元北（146,667円/㎡）</td></tr>
-<tr><td><a href="/data/ako/">赤穂市</a></td><td class="num">21地区</td><td class="num">113件</td><td class="num">1,282〜64,454</td><td>黒崎町（64,454円/㎡）</td></tr>
-<tr><td><a href="/data/nishiwaki/">西脇市</a></td><td class="num">14地区</td><td class="num">79件</td><td class="num">2,564〜44,828</td><td>野村町（44,828円/㎡）</td></tr>
-<tr><td><a href="/data/takarazuka/">宝塚市</a></td><td class="num">82地区</td><td class="num">694件</td><td class="num">3,636〜482,213</td><td>長尾町（482,213円/㎡）</td></tr>
-<tr><td><a href="/data/miki/">三木市</a></td><td class="num">27地区</td><td class="num">265件</td><td class="num">4,800〜90,323</td><td>末広（90,323円/㎡）</td></tr>
-<tr><td><a href="/data/takasago/">高砂市</a></td><td class="num">27地区</td><td class="num">217件</td><td class="num">21,127〜123,810</td><td>神爪（123,810円/㎡）</td></tr>
-<tr><td><a href="/data/kawanishi/">川西市</a></td><td class="num">52地区</td><td class="num">523件</td><td class="num">18,462〜300,000</td><td>火打（300,000円/㎡）</td></tr>
-<tr><td><a href="/data/ono/">小野市</a></td><td class="num">18地区</td><td class="num">123件</td><td class="num">3,690〜86,337</td><td>黒川町（86,337円/㎡）</td></tr>
-<tr><td><a href="/data/sanda/">三田市</a></td><td class="num">25地区</td><td class="num">224件</td><td class="num">2,727〜167,742</td><td>屋敷町（167,742円/㎡）</td></tr>
-<tr><td><a href="/data/kasai/">加西市</a></td><td class="num">10地区</td><td class="num">66件</td><td class="num">2,458〜39,200</td><td>北条町古坂（39,200円/㎡）</td></tr>
-<tr><td><a href="/data/tambasasayama/">丹波篠山市</a></td><td class="num">19地区</td><td class="num">94件</td><td class="num">4,528〜60,000</td><td>大沢（60,000円/㎡）</td></tr>
-<tr><td><a href="/data/yabu/">養父市</a></td><td class="num">5地区</td><td class="num">26件</td><td class="num">7,857〜21,852</td><td>十二所（21,852円/㎡）</td></tr>
-<tr><td><a href="/data/tamba/">丹波市</a></td><td class="num">21地区</td><td class="num">104件</td><td class="num">1,613〜41,994</td><td>氷上町横田（41,994円/㎡）</td></tr>
-<tr><td><a href="/data/minamiawaji/">南あわじ市</a></td><td class="num">16地区</td><td class="num">83件</td><td class="num">2,658〜80,397</td><td>神代地頭方（80,397円/㎡）</td></tr>
-<tr><td><a href="/data/asago/">朝来市</a></td><td class="num">15地区</td><td class="num">71件</td><td class="num">2,833〜43,030</td><td>和田山町枚田（43,030円/㎡）</td></tr>
-<tr><td><a href="/data/awaji/">淡路市</a></td><td class="num">30地区</td><td class="num">168件</td><td class="num">3,000〜83,333</td><td>浦（83,333円/㎡）</td></tr>
-<tr><td><a href="/data/shiso/">宍粟市</a></td><td class="num">14地区</td><td class="num">59件</td><td class="num">12,258〜50,000</td><td>山崎町山田（50,000円/㎡）</td></tr>
-<tr><td><a href="/data/kato/">加東市</a></td><td class="num">21地区</td><td class="num">133件</td><td class="num">1,667〜83,218</td><td>家原（83,218円/㎡）</td></tr>
-<tr><td><a href="/data/tatsuno/">たつの市</a></td><td class="num">27地区</td><td class="num">173件</td><td class="num">6,897〜72,727</td><td>龍野町中村（72,727円/㎡）</td></tr>
-<tr><td><a href="/data/inagawa/">猪名川町</a></td><td class="num">11地区</td><td class="num">69件</td><td class="num">842〜66,667</td><td>若葉（66,667円/㎡）</td></tr>
-<tr><td><a href="/data/taka/">多可町</a></td><td class="num">2地区</td><td class="num">8件</td><td class="num">1,500〜10,006</td><td>中区安坂（10,006円/㎡）</td></tr>
-<tr><td><a href="/data/inami/">稲美町</a></td><td class="num">8地区</td><td class="num">67件</td><td class="num">22,222〜80,000</td><td>国岡（80,000円/㎡）</td></tr>
-<tr><td><a href="/data/harima/">播磨町</a></td><td class="num">17地区</td><td class="num">128件</td><td class="num">36,000〜155,172</td><td>野添（155,172円/㎡）</td></tr>
-<tr><td><a href="/data/fukusaki/">福崎町</a></td><td class="num">6地区</td><td class="num">47件</td><td class="num">13,571〜47,273</td><td>福崎新（47,273円/㎡）</td></tr>
-<tr><td><a href="/data/kamikawa/">神河町</a></td><td class="num">1地区</td><td class="num">3件</td><td class="num">1,243〜1,243</td><td>鍛治（1,243円/㎡）</td></tr>
-<tr><td><a href="/data/taishi-hyogo/">太子町</a></td><td class="num">15地区</td><td class="num">120件</td><td class="num">3,651〜84,848</td><td>糸井（84,848円/㎡）</td></tr>
-<tr><td><a href="/data/kamigori/">上郡町</a></td><td class="num">8地区</td><td class="num">51件</td><td class="num">1,807〜27,826</td><td>高田台（27,826円/㎡）</td></tr>
-<tr><td><a href="/data/sayo/">佐用町</a></td><td class="num">3地区</td><td class="num">10件</td><td class="num">3,448〜16,000</td><td>上月（16,000円/㎡）</td></tr>
-<tr><td><a href="/data/kami/">香美町</a></td><td class="num">4地区</td><td class="num">22件</td><td class="num">10,465〜32,381</td><td>香住区香住（32,381円/㎡）</td></tr>
-<tr><td><a href="/data/shinonsen/">新温泉町</a></td><td class="num">1地区</td><td class="num">12件</td><td class="num">30,000〜30,000</td><td>浜坂（30,000円/㎡）</td></tr>
+<tr><td><a href="/data/kobe/">神戸市</a></td><td class="num">420地区</td><td class="num">3,479件</td><td class="num">3,704〜2,727,273<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:99.9%"></i></span></td><td>中央区 三宮町（2,727,273円/㎡）</td></tr>
+<tr><td><a href="/data/himeji/">姫路市</a></td><td class="num">172地区</td><td class="num">1,391件</td><td class="num">1,370〜446,034<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:16.3%"></i></span></td><td>安田（446,034円/㎡）</td></tr>
+<tr><td><a href="/data/amagasaki/">尼崎市</a></td><td class="num">93地区</td><td class="num">1,065件</td><td class="num">40,213〜387,734<span class="data-band" aria-hidden="true"><i style="left:1.5%;width:12.7%"></i></span></td><td>猪名寺（387,734円/㎡）</td></tr>
+<tr><td><a href="/data/akashi/">明石市</a></td><td class="num">67地区</td><td class="num">830件</td><td class="num">59,091〜415,371<span class="data-band" aria-hidden="true"><i style="left:2.2%;width:13.1%"></i></span></td><td>荷山町（415,371円/㎡）</td></tr>
+<tr><td><a href="/data/nishinomiya/">西宮市</a></td><td class="num">167地区</td><td class="num">1,077件</td><td class="num">11,818〜961,419<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:34.8%"></i></span></td><td>高木西町（961,419円/㎡）</td></tr>
+<tr><td><a href="/data/sumoto/">洲本市</a></td><td class="num">21地区</td><td class="num">151件</td><td class="num">3,562〜61,379<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:2.1%"></i></span></td><td>塩屋（61,379円/㎡）</td></tr>
+<tr><td><a href="/data/ashiya/">芦屋市</a></td><td class="num">28地区</td><td class="num">173件</td><td class="num">61,194〜1,387,330<span class="data-band" aria-hidden="true"><i style="left:2.2%;width:48.6%"></i></span></td><td>大原町（1,387,330円/㎡）</td></tr>
+<tr><td><a href="/data/itami/">伊丹市</a></td><td class="num">60地区</td><td class="num">514件</td><td class="num">51,852〜537,037<span class="data-band" aria-hidden="true"><i style="left:1.9%;width:17.8%"></i></span></td><td>伊丹（537,037円/㎡）</td></tr>
+<tr><td><a href="/data/aioi/">相生市</a></td><td class="num">11地区</td><td class="num">60件</td><td class="num">8,000〜81,081<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:2.7%"></i></span></td><td>栄町（81,081円/㎡）</td></tr>
+<tr><td><a href="/data/toyooka/">豊岡市</a></td><td class="num">37地区</td><td class="num">183件</td><td class="num">1,113〜235,294<span class="data-band" aria-hidden="true"><i style="left:0.0%;width:8.6%"></i></span></td><td>城崎町湯島（235,294円/㎡）</td></tr>
+<tr><td><a href="/data/kakogawa/">加古川市</a></td><td class="num">24地区</td><td class="num">504件</td><td class="num">10,811〜146,667<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:5%"></i></span></td><td>野口町坂元北（146,667円/㎡）</td></tr>
+<tr><td><a href="/data/ako/">赤穂市</a></td><td class="num">21地区</td><td class="num">113件</td><td class="num">1,282〜64,454<span class="data-band" aria-hidden="true"><i style="left:0.0%;width:2.3%"></i></span></td><td>黒崎町（64,454円/㎡）</td></tr>
+<tr><td><a href="/data/nishiwaki/">西脇市</a></td><td class="num">14地区</td><td class="num">79件</td><td class="num">2,564〜44,828<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>野村町（44,828円/㎡）</td></tr>
+<tr><td><a href="/data/takarazuka/">宝塚市</a></td><td class="num">82地区</td><td class="num">694件</td><td class="num">3,636〜482,213<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:17.5%"></i></span></td><td>長尾町（482,213円/㎡）</td></tr>
+<tr><td><a href="/data/miki/">三木市</a></td><td class="num">27地区</td><td class="num">265件</td><td class="num">4,800〜90,323<span class="data-band" aria-hidden="true"><i style="left:0.2%;width:3.1%"></i></span></td><td>末広（90,323円/㎡）</td></tr>
+<tr><td><a href="/data/takasago/">高砂市</a></td><td class="num">27地区</td><td class="num">217件</td><td class="num">21,127〜123,810<span class="data-band" aria-hidden="true"><i style="left:0.8%;width:3.8%"></i></span></td><td>神爪（123,810円/㎡）</td></tr>
+<tr><td><a href="/data/kawanishi/">川西市</a></td><td class="num">52地区</td><td class="num">523件</td><td class="num">18,462〜300,000<span class="data-band" aria-hidden="true"><i style="left:0.7%;width:10.3%"></i></span></td><td>火打（300,000円/㎡）</td></tr>
+<tr><td><a href="/data/ono/">小野市</a></td><td class="num">18地区</td><td class="num">123件</td><td class="num">3,690〜86,337<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:3%"></i></span></td><td>黒川町（86,337円/㎡）</td></tr>
+<tr><td><a href="/data/sanda/">三田市</a></td><td class="num">25地区</td><td class="num">224件</td><td class="num">2,727〜167,742<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:6.1%"></i></span></td><td>屋敷町（167,742円/㎡）</td></tr>
+<tr><td><a href="/data/kasai/">加西市</a></td><td class="num">10地区</td><td class="num">66件</td><td class="num">2,458〜39,200<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>北条町古坂（39,200円/㎡）</td></tr>
+<tr><td><a href="/data/tambasasayama/">丹波篠山市</a></td><td class="num">19地区</td><td class="num">94件</td><td class="num">4,528〜60,000<span class="data-band" aria-hidden="true"><i style="left:0.2%;width:2%"></i></span></td><td>大沢（60,000円/㎡）</td></tr>
+<tr><td><a href="/data/yabu/">養父市</a></td><td class="num">5地区</td><td class="num">26件</td><td class="num">7,857〜21,852<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:1.5%"></i></span></td><td>十二所（21,852円/㎡）</td></tr>
+<tr><td><a href="/data/tamba/">丹波市</a></td><td class="num">21地区</td><td class="num">104件</td><td class="num">1,613〜41,994<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>氷上町横田（41,994円/㎡）</td></tr>
+<tr><td><a href="/data/minamiawaji/">南あわじ市</a></td><td class="num">16地区</td><td class="num">83件</td><td class="num">2,658〜80,397<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:2.9%"></i></span></td><td>神代地頭方（80,397円/㎡）</td></tr>
+<tr><td><a href="/data/asago/">朝来市</a></td><td class="num">15地区</td><td class="num">71件</td><td class="num">2,833〜43,030<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>和田山町枚田（43,030円/㎡）</td></tr>
+<tr><td><a href="/data/awaji/">淡路市</a></td><td class="num">30地区</td><td class="num">168件</td><td class="num">3,000〜83,333<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:2.9%"></i></span></td><td>浦（83,333円/㎡）</td></tr>
+<tr><td><a href="/data/shiso/">宍粟市</a></td><td class="num">14地区</td><td class="num">59件</td><td class="num">12,258〜50,000<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:1.5%"></i></span></td><td>山崎町山田（50,000円/㎡）</td></tr>
+<tr><td><a href="/data/kato/">加東市</a></td><td class="num">21地区</td><td class="num">133件</td><td class="num">1,667〜83,218<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:3%"></i></span></td><td>家原（83,218円/㎡）</td></tr>
+<tr><td><a href="/data/tatsuno/">たつの市</a></td><td class="num">27地区</td><td class="num">173件</td><td class="num">6,897〜72,727<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:2.4%"></i></span></td><td>龍野町中村（72,727円/㎡）</td></tr>
+<tr><td><a href="/data/inagawa/">猪名川町</a></td><td class="num">11地区</td><td class="num">69件</td><td class="num">842〜66,667<span class="data-band" aria-hidden="true"><i style="left:0.0%;width:2.4%"></i></span></td><td>若葉（66,667円/㎡）</td></tr>
+<tr><td><a href="/data/taka/">多可町</a></td><td class="num">2地区</td><td class="num">8件</td><td class="num">1,500〜10,006<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>中区安坂（10,006円/㎡）</td></tr>
+<tr><td><a href="/data/inami/">稲美町</a></td><td class="num">8地区</td><td class="num">67件</td><td class="num">22,222〜80,000<span class="data-band" aria-hidden="true"><i style="left:0.8%;width:2.1%"></i></span></td><td>国岡（80,000円/㎡）</td></tr>
+<tr><td><a href="/data/harima/">播磨町</a></td><td class="num">17地区</td><td class="num">128件</td><td class="num">36,000〜155,172<span class="data-band" aria-hidden="true"><i style="left:1.3%;width:4.4%"></i></span></td><td>野添（155,172円/㎡）</td></tr>
+<tr><td><a href="/data/fukusaki/">福崎町</a></td><td class="num">6地区</td><td class="num">47件</td><td class="num">13,571〜47,273<span class="data-band" aria-hidden="true"><i style="left:0.5%;width:1.5%"></i></span></td><td>福崎新（47,273円/㎡）</td></tr>
+<tr><td><a href="/data/kamikawa/">神河町</a></td><td class="num">1地区</td><td class="num">3件</td><td class="num">1,243〜1,243<span class="data-band" aria-hidden="true"><i style="left:0.0%;width:1.5%"></i></span></td><td>鍛治（1,243円/㎡）</td></tr>
+<tr><td><a href="/data/taishi-hyogo/">太子町</a></td><td class="num">15地区</td><td class="num">120件</td><td class="num">3,651〜84,848<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:3%"></i></span></td><td>糸井（84,848円/㎡）</td></tr>
+<tr><td><a href="/data/kamigori/">上郡町</a></td><td class="num">8地区</td><td class="num">51件</td><td class="num">1,807〜27,826<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>高田台（27,826円/㎡）</td></tr>
+<tr><td><a href="/data/sayo/">佐用町</a></td><td class="num">3地区</td><td class="num">10件</td><td class="num">3,448〜16,000<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>上月（16,000円/㎡）</td></tr>
+<tr><td><a href="/data/kami/">香美町</a></td><td class="num">4地区</td><td class="num">22件</td><td class="num">10,465〜32,381<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:1.5%"></i></span></td><td>香住区香住（32,381円/㎡）</td></tr>
+<tr><td><a href="/data/shinonsen/">新温泉町</a></td><td class="num">1地区</td><td class="num">12件</td><td class="num">30,000〜30,000<span class="data-band" aria-hidden="true"><i style="left:1.1%;width:1.5%"></i></span></td><td>浜坂（30,000円/㎡）</td></tr>
 </tbody></table></div>
 </section>
 <section class="data-sec" id="pref-osaka">
 <h2 class="cms-h2">大阪府の地区別 坪単価・取引価格のデータ</h2>
 <p class="data-city-lead">大阪府の43市区町村・全2,259地区分です。市区町村名を選ぶと、その市区町村の全地区の相場表が見られます。<a href="/data/pref/osaka/">大阪府のページ</a>にも同じ一覧をまとめています。</p>
 <div class="data-table-wrap"><table class="data-table"><thead><tr><th>市区町村</th><th class="num">地区数</th><th class="num">取引件数</th><th class="num">地区中央値の範囲（円/㎡）</th><th>中央値が最も高い地区</th></tr></thead><tbody>
-<tr><td><a href="/data/osaka/">大阪市</a></td><td class="num">438地区</td><td class="num">5,690件</td><td class="num">114,706〜3,863,636</td><td>中央区 南本町（3,863,636円/㎡）</td></tr>
-<tr><td><a href="/data/sakai/">堺市</a></td><td class="num">224地区</td><td class="num">2,072件</td><td class="num">13,000〜1,969,590</td><td>堺区 甲斐町東（1,969,590円/㎡）</td></tr>
-<tr><td><a href="/data/kishiwada/">岸和田市</a></td><td class="num">60地区</td><td class="num">527件</td><td class="num">3,143〜333,333</td><td>春木若松町（333,333円/㎡）</td></tr>
-<tr><td><a href="/data/toyonaka/">豊中市</a></td><td class="num">85地区</td><td class="num">868件</td><td class="num">77,213〜673,193</td><td>岡上の町（673,193円/㎡）</td></tr>
-<tr><td><a href="/data/ikeda/">池田市</a></td><td class="num">29地区</td><td class="num">250件</td><td class="num">61,538〜484,948</td><td>満寿美町（484,948円/㎡）</td></tr>
-<tr><td><a href="/data/suita/">吹田市</a></td><td class="num">67地区</td><td class="num">611件</td><td class="num">100,000〜2,031,250</td><td>江の木町（2,031,250円/㎡）</td></tr>
-<tr><td><a href="/data/izumiotsu/">泉大津市</a></td><td class="num">31地区</td><td class="num">246件</td><td class="num">57,143〜245,145</td><td>末広町（245,145円/㎡）</td></tr>
-<tr><td><a href="/data/takatsuki/">高槻市</a></td><td class="num">118地区</td><td class="num">987件</td><td class="num">57,143〜888,889</td><td>上田辺町（888,889円/㎡）</td></tr>
-<tr><td><a href="/data/kaizuka/">貝塚市</a></td><td class="num">26地区</td><td class="num">238件</td><td class="num">25,000〜116,667</td><td>地藏堂（116,667円/㎡）</td></tr>
-<tr><td><a href="/data/moriguchi/">守口市</a></td><td class="num">37地区</td><td class="num">366件</td><td class="num">116,667〜558,824</td><td>馬場町（558,824円/㎡）</td></tr>
-<tr><td><a href="/data/hirakata/">枚方市</a></td><td class="num">141地区</td><td class="num">1,145件</td><td class="num">30,000〜510,596</td><td>新町（510,596円/㎡）</td></tr>
-<tr><td><a href="/data/ibaraki/">茨木市</a></td><td class="num">81地区</td><td class="num">633件</td><td class="num">14,286〜538,846</td><td>東中条町（538,846円/㎡）</td></tr>
-<tr><td><a href="/data/yao/">八尾市</a></td><td class="num">97地区</td><td class="num">817件</td><td class="num">22,222〜1,195,122</td><td>光町（1,195,122円/㎡）</td></tr>
-<tr><td><a href="/data/izumisano/">泉佐野市</a></td><td class="num">41地区</td><td class="num">372件</td><td class="num">6,628〜232,213</td><td>高松西（232,213円/㎡）</td></tr>
-<tr><td><a href="/data/tondabayashi/">富田林市</a></td><td class="num">39地区</td><td class="num">285件</td><td class="num">15,143〜178,571</td><td>若松町東（178,571円/㎡）</td></tr>
-<tr><td><a href="/data/neyagawa/">寝屋川市</a></td><td class="num">103地区</td><td class="num">762件</td><td class="num">35,294〜466,667</td><td>香里新町（466,667円/㎡）</td></tr>
-<tr><td><a href="/data/kawachinagano/">河内長野市</a></td><td class="num">47地区</td><td class="num">321件</td><td class="num">10,000〜182,688</td><td>昭栄町（182,688円/㎡）</td></tr>
-<tr><td><a href="/data/matsubara/">松原市</a></td><td class="num">28地区</td><td class="num">453件</td><td class="num">34,545〜218,387</td><td>上田（218,387円/㎡）</td></tr>
-<tr><td><a href="/data/daito/">大東市</a></td><td class="num">32地区</td><td class="num">346件</td><td class="num">77,273〜489,990</td><td>三住町（489,990円/㎡）</td></tr>
-<tr><td><a href="/data/izumi/">和泉市</a></td><td class="num">43地区</td><td class="num">414件</td><td class="num">4,545〜179,205</td><td>葛の葉町（179,205円/㎡）</td></tr>
-<tr><td><a href="/data/minoh/">箕面市</a></td><td class="num">31地区</td><td class="num">331件</td><td class="num">123,765〜545,455</td><td>船場東（545,455円/㎡）</td></tr>
-<tr><td><a href="/data/kashiwara/">柏原市</a></td><td class="num">22地区</td><td class="num">245件</td><td class="num">24,615〜194,752</td><td>大正（194,752円/㎡）</td></tr>
-<tr><td><a href="/data/habikino/">羽曳野市</a></td><td class="num">28地区</td><td class="num">316件</td><td class="num">16,078〜208,333</td><td>白鳥（208,333円/㎡）</td></tr>
-<tr><td><a href="/data/kadoma/">門真市</a></td><td class="num">44地区</td><td class="num">346件</td><td class="num">28,571〜407,407</td><td>小路町（407,407円/㎡）</td></tr>
-<tr><td><a href="/data/settsu/">摂津市</a></td><td class="num">24地区</td><td class="num">277件</td><td class="num">100,000〜336,842</td><td>東正雀（336,842円/㎡）</td></tr>
-<tr><td><a href="/data/takaishi/">高石市</a></td><td class="num">8地区</td><td class="num">133件</td><td class="num">100,000〜188,889</td><td>東羽衣（188,889円/㎡）</td></tr>
-<tr><td><a href="/data/fujiidera/">藤井寺市</a></td><td class="num">24地区</td><td class="num">226件</td><td class="num">28,571〜242,807</td><td>岡（242,807円/㎡）</td></tr>
-<tr><td><a href="/data/higashiosaka/">東大阪市</a></td><td class="num">159地区</td><td class="num">1,622件</td><td class="num">14,286〜703,704</td><td>長田東（703,704円/㎡）</td></tr>
-<tr><td><a href="/data/sennan/">泉南市</a></td><td class="num">12地区</td><td class="num">128件</td><td class="num">21,053〜57,143</td><td>信達牧野（57,143円/㎡）</td></tr>
-<tr><td><a href="/data/shijonawate/">四條畷市</a></td><td class="num">22地区</td><td class="num">189件</td><td class="num">21,538〜234,783</td><td>美田町（234,783円/㎡）</td></tr>
-<tr><td><a href="/data/katano/">交野市</a></td><td class="num">23地区</td><td class="num">246件</td><td class="num">45,000〜257,715</td><td>私部南（257,715円/㎡）</td></tr>
-<tr><td><a href="/data/osakasayama/">大阪狭山市</a></td><td class="num">16地区</td><td class="num">155件</td><td class="num">26,471〜166,667</td><td>東茱萸木（166,667円/㎡）</td></tr>
-<tr><td><a href="/data/hannan/">阪南市</a></td><td class="num">17地区</td><td class="num">193件</td><td class="num">7,857〜76,923</td><td>桃の木台（76,923円/㎡）</td></tr>
-<tr><td><a href="/data/shimamoto/">島本町</a></td><td class="num">8地区</td><td class="num">113件</td><td class="num">116,129〜335,368</td><td>桜井（335,368円/㎡）</td></tr>
-<tr><td><a href="/data/toyono/">豊能町</a></td><td class="num">5地区</td><td class="num">89件</td><td class="num">30,000〜52,381</td><td>東ときわ台（52,381円/㎡）</td></tr>
-<tr><td><a href="/data/nose/">能勢町</a></td><td class="num">6地区</td><td class="num">38件</td><td class="num">2,174〜22,727</td><td>山辺（22,727円/㎡）</td></tr>
-<tr><td><a href="/data/tadaoka/">忠岡町</a></td><td class="num">7地区</td><td class="num">42件</td><td class="num">48,077〜107,143</td><td>忠岡北（107,143円/㎡）</td></tr>
-<tr><td><a href="/data/kumatori/">熊取町</a></td><td class="num">22地区</td><td class="num">131件</td><td class="num">11,111〜91,118</td><td>大久保北（91,118円/㎡）</td></tr>
-<tr><td><a href="/data/tajiri/">田尻町</a></td><td class="num">2地区</td><td class="num">21件</td><td class="num">45,946〜54,286</td><td>嘉祥寺（54,286円/㎡）</td></tr>
-<tr><td><a href="/data/misaki/">岬町</a></td><td class="num">4地区</td><td class="num">45件</td><td class="num">3,045〜37,919</td><td>望海坂（37,919円/㎡）</td></tr>
-<tr><td><a href="/data/taishi-osaka/">太子町</a></td><td class="num">4地区</td><td class="num">52件</td><td class="num">39,333〜54,286</td><td>聖和台（54,286円/㎡）</td></tr>
-<tr><td><a href="/data/kanan/">河南町</a></td><td class="num">3地区</td><td class="num">27件</td><td class="num">6,364〜57,080</td><td>さくら坂（57,080円/㎡）</td></tr>
-<tr><td><a href="/data/chihayaakasaka/">千早赤阪村</a></td><td class="num">1地区</td><td class="num">5件</td><td class="num">22,800〜22,800</td><td>大字小吹（22,800円/㎡）</td></tr>
+<tr><td><a href="/data/osaka/">大阪市</a></td><td class="num">438地区</td><td class="num">5,690件</td><td class="num">114,706〜3,863,636<span class="data-band" aria-hidden="true"><i style="left:3.0%;width:97%"></i></span></td><td>中央区 南本町（3,863,636円/㎡）</td></tr>
+<tr><td><a href="/data/sakai/">堺市</a></td><td class="num">224地区</td><td class="num">2,072件</td><td class="num">13,000〜1,969,590<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:50.6%"></i></span></td><td>堺区 甲斐町東（1,969,590円/㎡）</td></tr>
+<tr><td><a href="/data/kishiwada/">岸和田市</a></td><td class="num">60地区</td><td class="num">527件</td><td class="num">3,143〜333,333<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:8.5%"></i></span></td><td>春木若松町（333,333円/㎡）</td></tr>
+<tr><td><a href="/data/toyonaka/">豊中市</a></td><td class="num">85地区</td><td class="num">868件</td><td class="num">77,213〜673,193<span class="data-band" aria-hidden="true"><i style="left:2.0%;width:15.4%"></i></span></td><td>岡上の町（673,193円/㎡）</td></tr>
+<tr><td><a href="/data/ikeda/">池田市</a></td><td class="num">29地区</td><td class="num">250件</td><td class="num">61,538〜484,948<span class="data-band" aria-hidden="true"><i style="left:1.6%;width:11%"></i></span></td><td>満寿美町（484,948円/㎡）</td></tr>
+<tr><td><a href="/data/suita/">吹田市</a></td><td class="num">67地区</td><td class="num">611件</td><td class="num">100,000〜2,031,250<span class="data-band" aria-hidden="true"><i style="left:2.6%;width:50%"></i></span></td><td>江の木町（2,031,250円/㎡）</td></tr>
+<tr><td><a href="/data/izumiotsu/">泉大津市</a></td><td class="num">31地区</td><td class="num">246件</td><td class="num">57,143〜245,145<span class="data-band" aria-hidden="true"><i style="left:1.5%;width:4.9%"></i></span></td><td>末広町（245,145円/㎡）</td></tr>
+<tr><td><a href="/data/takatsuki/">高槻市</a></td><td class="num">118地区</td><td class="num">987件</td><td class="num">57,143〜888,889<span class="data-band" aria-hidden="true"><i style="left:1.5%;width:21.5%"></i></span></td><td>上田辺町（888,889円/㎡）</td></tr>
+<tr><td><a href="/data/kaizuka/">貝塚市</a></td><td class="num">26地区</td><td class="num">238件</td><td class="num">25,000〜116,667<span class="data-band" aria-hidden="true"><i style="left:0.6%;width:2.4%"></i></span></td><td>地藏堂（116,667円/㎡）</td></tr>
+<tr><td><a href="/data/moriguchi/">守口市</a></td><td class="num">37地区</td><td class="num">366件</td><td class="num">116,667〜558,824<span class="data-band" aria-hidden="true"><i style="left:3.0%;width:11.4%"></i></span></td><td>馬場町（558,824円/㎡）</td></tr>
+<tr><td><a href="/data/hirakata/">枚方市</a></td><td class="num">141地区</td><td class="num">1,145件</td><td class="num">30,000〜510,596<span class="data-band" aria-hidden="true"><i style="left:0.8%;width:12.4%"></i></span></td><td>新町（510,596円/㎡）</td></tr>
+<tr><td><a href="/data/ibaraki/">茨木市</a></td><td class="num">81地区</td><td class="num">633件</td><td class="num">14,286〜538,846<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:13.6%"></i></span></td><td>東中条町（538,846円/㎡）</td></tr>
+<tr><td><a href="/data/yao/">八尾市</a></td><td class="num">97地区</td><td class="num">817件</td><td class="num">22,222〜1,195,122<span class="data-band" aria-hidden="true"><i style="left:0.6%;width:30.4%"></i></span></td><td>光町（1,195,122円/㎡）</td></tr>
+<tr><td><a href="/data/izumisano/">泉佐野市</a></td><td class="num">41地区</td><td class="num">372件</td><td class="num">6,628〜232,213<span class="data-band" aria-hidden="true"><i style="left:0.2%;width:5.8%"></i></span></td><td>高松西（232,213円/㎡）</td></tr>
+<tr><td><a href="/data/tondabayashi/">富田林市</a></td><td class="num">39地区</td><td class="num">285件</td><td class="num">15,143〜178,571<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:4.2%"></i></span></td><td>若松町東（178,571円/㎡）</td></tr>
+<tr><td><a href="/data/neyagawa/">寝屋川市</a></td><td class="num">103地区</td><td class="num">762件</td><td class="num">35,294〜466,667<span class="data-band" aria-hidden="true"><i style="left:0.9%;width:11.2%"></i></span></td><td>香里新町（466,667円/㎡）</td></tr>
+<tr><td><a href="/data/kawachinagano/">河内長野市</a></td><td class="num">47地区</td><td class="num">321件</td><td class="num">10,000〜182,688<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:4.5%"></i></span></td><td>昭栄町（182,688円/㎡）</td></tr>
+<tr><td><a href="/data/matsubara/">松原市</a></td><td class="num">28地区</td><td class="num">453件</td><td class="num">34,545〜218,387<span class="data-band" aria-hidden="true"><i style="left:0.9%;width:4.8%"></i></span></td><td>上田（218,387円/㎡）</td></tr>
+<tr><td><a href="/data/daito/">大東市</a></td><td class="num">32地区</td><td class="num">346件</td><td class="num">77,273〜489,990<span class="data-band" aria-hidden="true"><i style="left:2.0%;width:10.7%"></i></span></td><td>三住町（489,990円/㎡）</td></tr>
+<tr><td><a href="/data/izumi/">和泉市</a></td><td class="num">43地区</td><td class="num">414件</td><td class="num">4,545〜179,205<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:4.5%"></i></span></td><td>葛の葉町（179,205円/㎡）</td></tr>
+<tr><td><a href="/data/minoh/">箕面市</a></td><td class="num">31地区</td><td class="num">331件</td><td class="num">123,765〜545,455<span class="data-band" aria-hidden="true"><i style="left:3.2%;width:10.9%"></i></span></td><td>船場東（545,455円/㎡）</td></tr>
+<tr><td><a href="/data/kashiwara/">柏原市</a></td><td class="num">22地区</td><td class="num">245件</td><td class="num">24,615〜194,752<span class="data-band" aria-hidden="true"><i style="left:0.6%;width:4.4%"></i></span></td><td>大正（194,752円/㎡）</td></tr>
+<tr><td><a href="/data/habikino/">羽曳野市</a></td><td class="num">28地区</td><td class="num">316件</td><td class="num">16,078〜208,333<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:5%"></i></span></td><td>白鳥（208,333円/㎡）</td></tr>
+<tr><td><a href="/data/kadoma/">門真市</a></td><td class="num">44地区</td><td class="num">346件</td><td class="num">28,571〜407,407<span class="data-band" aria-hidden="true"><i style="left:0.7%;width:9.8%"></i></span></td><td>小路町（407,407円/㎡）</td></tr>
+<tr><td><a href="/data/settsu/">摂津市</a></td><td class="num">24地区</td><td class="num">277件</td><td class="num">100,000〜336,842<span class="data-band" aria-hidden="true"><i style="left:2.6%;width:6.1%"></i></span></td><td>東正雀（336,842円/㎡）</td></tr>
+<tr><td><a href="/data/takaishi/">高石市</a></td><td class="num">8地区</td><td class="num">133件</td><td class="num">100,000〜188,889<span class="data-band" aria-hidden="true"><i style="left:2.6%;width:2.3%"></i></span></td><td>東羽衣（188,889円/㎡）</td></tr>
+<tr><td><a href="/data/fujiidera/">藤井寺市</a></td><td class="num">24地区</td><td class="num">226件</td><td class="num">28,571〜242,807<span class="data-band" aria-hidden="true"><i style="left:0.7%;width:5.5%"></i></span></td><td>岡（242,807円/㎡）</td></tr>
+<tr><td><a href="/data/higashiosaka/">東大阪市</a></td><td class="num">159地区</td><td class="num">1,622件</td><td class="num">14,286〜703,704<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:17.8%"></i></span></td><td>長田東（703,704円/㎡）</td></tr>
+<tr><td><a href="/data/sennan/">泉南市</a></td><td class="num">12地区</td><td class="num">128件</td><td class="num">21,053〜57,143<span class="data-band" aria-hidden="true"><i style="left:0.5%;width:1.5%"></i></span></td><td>信達牧野（57,143円/㎡）</td></tr>
+<tr><td><a href="/data/shijonawate/">四條畷市</a></td><td class="num">22地区</td><td class="num">189件</td><td class="num">21,538〜234,783<span class="data-band" aria-hidden="true"><i style="left:0.6%;width:5.5%"></i></span></td><td>美田町（234,783円/㎡）</td></tr>
+<tr><td><a href="/data/katano/">交野市</a></td><td class="num">23地区</td><td class="num">246件</td><td class="num">45,000〜257,715<span class="data-band" aria-hidden="true"><i style="left:1.2%;width:5.5%"></i></span></td><td>私部南（257,715円/㎡）</td></tr>
+<tr><td><a href="/data/osakasayama/">大阪狭山市</a></td><td class="num">16地区</td><td class="num">155件</td><td class="num">26,471〜166,667<span class="data-band" aria-hidden="true"><i style="left:0.7%;width:3.6%"></i></span></td><td>東茱萸木（166,667円/㎡）</td></tr>
+<tr><td><a href="/data/hannan/">阪南市</a></td><td class="num">17地区</td><td class="num">193件</td><td class="num">7,857〜76,923<span class="data-band" aria-hidden="true"><i style="left:0.2%;width:1.8%"></i></span></td><td>桃の木台（76,923円/㎡）</td></tr>
+<tr><td><a href="/data/shimamoto/">島本町</a></td><td class="num">8地区</td><td class="num">113件</td><td class="num">116,129〜335,368<span class="data-band" aria-hidden="true"><i style="left:3.0%;width:5.7%"></i></span></td><td>桜井（335,368円/㎡）</td></tr>
+<tr><td><a href="/data/toyono/">豊能町</a></td><td class="num">5地区</td><td class="num">89件</td><td class="num">30,000〜52,381<span class="data-band" aria-hidden="true"><i style="left:0.8%;width:1.5%"></i></span></td><td>東ときわ台（52,381円/㎡）</td></tr>
+<tr><td><a href="/data/nose/">能勢町</a></td><td class="num">6地区</td><td class="num">38件</td><td class="num">2,174〜22,727<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>山辺（22,727円/㎡）</td></tr>
+<tr><td><a href="/data/tadaoka/">忠岡町</a></td><td class="num">7地区</td><td class="num">42件</td><td class="num">48,077〜107,143<span class="data-band" aria-hidden="true"><i style="left:1.2%;width:1.5%"></i></span></td><td>忠岡北（107,143円/㎡）</td></tr>
+<tr><td><a href="/data/kumatori/">熊取町</a></td><td class="num">22地区</td><td class="num">131件</td><td class="num">11,111〜91,118<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:2.1%"></i></span></td><td>大久保北（91,118円/㎡）</td></tr>
+<tr><td><a href="/data/tajiri/">田尻町</a></td><td class="num">2地区</td><td class="num">21件</td><td class="num">45,946〜54,286<span class="data-band" aria-hidden="true"><i style="left:1.2%;width:1.5%"></i></span></td><td>嘉祥寺（54,286円/㎡）</td></tr>
+<tr><td><a href="/data/misaki/">岬町</a></td><td class="num">4地区</td><td class="num">45件</td><td class="num">3,045〜37,919<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>望海坂（37,919円/㎡）</td></tr>
+<tr><td><a href="/data/taishi-osaka/">太子町</a></td><td class="num">4地区</td><td class="num">52件</td><td class="num">39,333〜54,286<span class="data-band" aria-hidden="true"><i style="left:1.0%;width:1.5%"></i></span></td><td>聖和台（54,286円/㎡）</td></tr>
+<tr><td><a href="/data/kanan/">河南町</a></td><td class="num">3地区</td><td class="num">27件</td><td class="num">6,364〜57,080<span class="data-band" aria-hidden="true"><i style="left:0.2%;width:1.5%"></i></span></td><td>さくら坂（57,080円/㎡）</td></tr>
+<tr><td><a href="/data/chihayaakasaka/">千早赤阪村</a></td><td class="num">1地区</td><td class="num">5件</td><td class="num">22,800〜22,800<span class="data-band" aria-hidden="true"><i style="left:0.6%;width:1.5%"></i></span></td><td>大字小吹（22,800円/㎡）</td></tr>
 </tbody></table></div>
 </section>
 <section class="data-sec" id="pref-kyoto">
 <h2 class="cms-h2">京都府の地区別 坪単価・取引価格のデータ</h2>
 <p class="data-city-lead">京都府の24市区町村・全1,016地区分です。市区町村名を選ぶと、その市区町村の全地区の相場表が見られます。<a href="/data/pref/kyoto/">京都府のページ</a>にも同じ一覧をまとめています。</p>
 <div class="data-table-wrap"><table class="data-table"><thead><tr><th>市区町村</th><th class="num">地区数</th><th class="num">取引件数</th><th class="num">地区中央値の範囲（円/㎡）</th><th>中央値が最も高い地区</th></tr></thead><tbody>
-<tr><td><a href="/data/kyoto/">京都市</a></td><td class="num">689地区</td><td class="num">3,935件</td><td class="num">7,576〜2,634,809</td><td>中京区 立誠学区（2,634,809円/㎡）</td></tr>
-<tr><td><a href="/data/fukuchiyama/">福知山市</a></td><td class="num">27地区</td><td class="num">215件</td><td class="num">4,054〜227,027</td><td>字新庄（227,027円/㎡）</td></tr>
-<tr><td><a href="/data/maizuru/">舞鶴市</a></td><td class="num">35地区</td><td class="num">195件</td><td class="num">5,128〜115,635</td><td>矢之助町（115,635円/㎡）</td></tr>
-<tr><td><a href="/data/ayabe/">綾部市</a></td><td class="num">18地区</td><td class="num">85件</td><td class="num">2,604〜61,290</td><td>井倉町（61,290円/㎡）</td></tr>
-<tr><td><a href="/data/uji/">宇治市</a></td><td class="num">20地区</td><td class="num">271件</td><td class="num">92,308〜200,000</td><td>六地蔵（200,000円/㎡）</td></tr>
-<tr><td><a href="/data/miyazu/">宮津市</a></td><td class="num">17地区</td><td class="num">90件</td><td class="num">3,737〜34,483</td><td>字日置（34,483円/㎡）</td></tr>
-<tr><td><a href="/data/kameoka/">亀岡市</a></td><td class="num">37地区</td><td class="num">251件</td><td class="num">2,000〜194,877</td><td>千代川町明晴（194,877円/㎡）</td></tr>
-<tr><td><a href="/data/joyo/">城陽市</a></td><td class="num">8地区</td><td class="num">177件</td><td class="num">66,667〜150,000</td><td>平川（150,000円/㎡）</td></tr>
-<tr><td><a href="/data/muko/">向日市</a></td><td class="num">5地区</td><td class="num">78件</td><td class="num">175,058〜284,615</td><td>寺戸町（284,615円/㎡）</td></tr>
-<tr><td><a href="/data/nagaokakyo/">長岡京市</a></td><td class="num">28地区</td><td class="num">253件</td><td class="num">122,581〜383,641</td><td>天神（383,641円/㎡）</td></tr>
-<tr><td><a href="/data/yawata/">八幡市</a></td><td class="num">7地区</td><td class="num">100件</td><td class="num">51,515〜151,724</td><td>美濃山（151,724円/㎡）</td></tr>
-<tr><td><a href="/data/kyotanabe/">京田辺市</a></td><td class="num">30地区</td><td class="num">173件</td><td class="num">75,676〜461,419</td><td>田辺南田（461,419円/㎡）</td></tr>
-<tr><td><a href="/data/kyotango/">京丹後市</a></td><td class="num">17地区</td><td class="num">128件</td><td class="num">3,095〜31,304</td><td>峰山町新町（31,304円/㎡）</td></tr>
-<tr><td><a href="/data/nantan/">南丹市</a></td><td class="num">14地区</td><td class="num">88件</td><td class="num">8,889〜117,849</td><td>八木町南広瀬（117,849円/㎡）</td></tr>
-<tr><td><a href="/data/kizugawa/">木津川市</a></td><td class="num">18地区</td><td class="num">170件</td><td class="num">608〜173,913</td><td>兜台（173,913円/㎡）</td></tr>
-<tr><td><a href="/data/oyamazaki/">大山崎町</a></td><td class="num">3地区</td><td class="num">35件</td><td class="num">171,429〜211,765</td><td>字下植野（211,765円/㎡）</td></tr>
-<tr><td><a href="/data/kumiyama/">久御山町</a></td><td class="num">6地区</td><td class="num">34件</td><td class="num">41,053〜166,667</td><td>栄（166,667円/㎡）</td></tr>
-<tr><td><a href="/data/ide/">井手町</a></td><td class="num">2地区</td><td class="num">18件</td><td class="num">12,500〜28,889</td><td>大字井手（28,889円/㎡）</td></tr>
-<tr><td><a href="/data/ujitawara/">宇治田原町</a></td><td class="num">4地区</td><td class="num">25件</td><td class="num">13,333〜56,000</td><td>大字南（56,000円/㎡）</td></tr>
-<tr><td><a href="/data/wazuka/">和束町</a></td><td class="num">2地区</td><td class="num">7件</td><td class="num">12,941〜13,043</td><td>大字白栖（13,043円/㎡）</td></tr>
-<tr><td><a href="/data/seika/">精華町</a></td><td class="num">10地区</td><td class="num">78件</td><td class="num">37,097〜166,165</td><td>精華台（166,165円/㎡）</td></tr>
-<tr><td><a href="/data/minamiyamashiro/">南山城村</a></td><td class="num">1地区</td><td class="num">4件</td><td class="num">15,714〜15,714</td><td>大字北大河原（15,714円/㎡）</td></tr>
-<tr><td><a href="/data/kyotamba/">京丹波町</a></td><td class="num">12地区</td><td class="num">61件</td><td class="num">2,381〜11,429</td><td>須知（11,429円/㎡）</td></tr>
-<tr><td><a href="/data/yosano/">与謝野町</a></td><td class="num">6地区</td><td class="num">33件</td><td class="num">7,181〜27,778</td><td>字算所（27,778円/㎡）</td></tr>
+<tr><td><a href="/data/kyoto/">京都市</a></td><td class="num">689地区</td><td class="num">3,935件</td><td class="num">7,576〜2,634,809<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:99.7%"></i></span></td><td>中京区 立誠学区（2,634,809円/㎡）</td></tr>
+<tr><td><a href="/data/fukuchiyama/">福知山市</a></td><td class="num">27地区</td><td class="num">215件</td><td class="num">4,054〜227,027<span class="data-band" aria-hidden="true"><i style="left:0.2%;width:8.5%"></i></span></td><td>字新庄（227,027円/㎡）</td></tr>
+<tr><td><a href="/data/maizuru/">舞鶴市</a></td><td class="num">35地区</td><td class="num">195件</td><td class="num">5,128〜115,635<span class="data-band" aria-hidden="true"><i style="left:0.2%;width:4.2%"></i></span></td><td>矢之助町（115,635円/㎡）</td></tr>
+<tr><td><a href="/data/ayabe/">綾部市</a></td><td class="num">18地区</td><td class="num">85件</td><td class="num">2,604〜61,290<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:2.2%"></i></span></td><td>井倉町（61,290円/㎡）</td></tr>
+<tr><td><a href="/data/uji/">宇治市</a></td><td class="num">20地区</td><td class="num">271件</td><td class="num">92,308〜200,000<span class="data-band" aria-hidden="true"><i style="left:3.5%;width:4.1%"></i></span></td><td>六地蔵（200,000円/㎡）</td></tr>
+<tr><td><a href="/data/miyazu/">宮津市</a></td><td class="num">17地区</td><td class="num">90件</td><td class="num">3,737〜34,483<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>字日置（34,483円/㎡）</td></tr>
+<tr><td><a href="/data/kameoka/">亀岡市</a></td><td class="num">37地区</td><td class="num">251件</td><td class="num">2,000〜194,877<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:7.3%"></i></span></td><td>千代川町明晴（194,877円/㎡）</td></tr>
+<tr><td><a href="/data/joyo/">城陽市</a></td><td class="num">8地区</td><td class="num">177件</td><td class="num">66,667〜150,000<span class="data-band" aria-hidden="true"><i style="left:2.5%;width:3.2%"></i></span></td><td>平川（150,000円/㎡）</td></tr>
+<tr><td><a href="/data/muko/">向日市</a></td><td class="num">5地区</td><td class="num">78件</td><td class="num">175,058〜284,615<span class="data-band" aria-hidden="true"><i style="left:6.6%;width:4.2%"></i></span></td><td>寺戸町（284,615円/㎡）</td></tr>
+<tr><td><a href="/data/nagaokakyo/">長岡京市</a></td><td class="num">28地区</td><td class="num">253件</td><td class="num">122,581〜383,641<span class="data-band" aria-hidden="true"><i style="left:4.7%;width:9.9%"></i></span></td><td>天神（383,641円/㎡）</td></tr>
+<tr><td><a href="/data/yawata/">八幡市</a></td><td class="num">7地区</td><td class="num">100件</td><td class="num">51,515〜151,724<span class="data-band" aria-hidden="true"><i style="left:2.0%;width:3.8%"></i></span></td><td>美濃山（151,724円/㎡）</td></tr>
+<tr><td><a href="/data/kyotanabe/">京田辺市</a></td><td class="num">30地区</td><td class="num">173件</td><td class="num">75,676〜461,419<span class="data-band" aria-hidden="true"><i style="left:2.9%;width:14.6%"></i></span></td><td>田辺南田（461,419円/㎡）</td></tr>
+<tr><td><a href="/data/kyotango/">京丹後市</a></td><td class="num">17地区</td><td class="num">128件</td><td class="num">3,095〜31,304<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>峰山町新町（31,304円/㎡）</td></tr>
+<tr><td><a href="/data/nantan/">南丹市</a></td><td class="num">14地区</td><td class="num">88件</td><td class="num">8,889〜117,849<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:4.1%"></i></span></td><td>八木町南広瀬（117,849円/㎡）</td></tr>
+<tr><td><a href="/data/kizugawa/">木津川市</a></td><td class="num">18地区</td><td class="num">170件</td><td class="num">608〜173,913<span class="data-band" aria-hidden="true"><i style="left:0.0%;width:6.6%"></i></span></td><td>兜台（173,913円/㎡）</td></tr>
+<tr><td><a href="/data/oyamazaki/">大山崎町</a></td><td class="num">3地区</td><td class="num">35件</td><td class="num">171,429〜211,765<span class="data-band" aria-hidden="true"><i style="left:6.5%;width:1.5%"></i></span></td><td>字下植野（211,765円/㎡）</td></tr>
+<tr><td><a href="/data/kumiyama/">久御山町</a></td><td class="num">6地区</td><td class="num">34件</td><td class="num">41,053〜166,667<span class="data-band" aria-hidden="true"><i style="left:1.6%;width:4.8%"></i></span></td><td>栄（166,667円/㎡）</td></tr>
+<tr><td><a href="/data/ide/">井手町</a></td><td class="num">2地区</td><td class="num">18件</td><td class="num">12,500〜28,889<span class="data-band" aria-hidden="true"><i style="left:0.5%;width:1.5%"></i></span></td><td>大字井手（28,889円/㎡）</td></tr>
+<tr><td><a href="/data/ujitawara/">宇治田原町</a></td><td class="num">4地区</td><td class="num">25件</td><td class="num">13,333〜56,000<span class="data-band" aria-hidden="true"><i style="left:0.5%;width:1.6%"></i></span></td><td>大字南（56,000円/㎡）</td></tr>
+<tr><td><a href="/data/wazuka/">和束町</a></td><td class="num">2地区</td><td class="num">7件</td><td class="num">12,941〜13,043<span class="data-band" aria-hidden="true"><i style="left:0.5%;width:1.5%"></i></span></td><td>大字白栖（13,043円/㎡）</td></tr>
+<tr><td><a href="/data/seika/">精華町</a></td><td class="num">10地区</td><td class="num">78件</td><td class="num">37,097〜166,165<span class="data-band" aria-hidden="true"><i style="left:1.4%;width:4.9%"></i></span></td><td>精華台（166,165円/㎡）</td></tr>
+<tr><td><a href="/data/minamiyamashiro/">南山城村</a></td><td class="num">1地区</td><td class="num">4件</td><td class="num">15,714〜15,714<span class="data-band" aria-hidden="true"><i style="left:0.6%;width:1.5%"></i></span></td><td>大字北大河原（15,714円/㎡）</td></tr>
+<tr><td><a href="/data/kyotamba/">京丹波町</a></td><td class="num">12地区</td><td class="num">61件</td><td class="num">2,381〜11,429<span class="data-band" aria-hidden="true"><i style="left:0.1%;width:1.5%"></i></span></td><td>須知（11,429円/㎡）</td></tr>
+<tr><td><a href="/data/yosano/">与謝野町</a></td><td class="num">6地区</td><td class="num">33件</td><td class="num">7,181〜27,778<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:1.5%"></i></span></td><td>字算所（27,778円/㎡）</td></tr>
 </tbody></table></div>
 </section>
 <section class="data-sec" id="pref-nara">
 <h2 class="cms-h2">奈良県の地区別 坪単価・取引価格のデータ</h2>
 <p class="data-city-lead">奈良県の30市区町村・全510地区分です。市区町村名を選ぶと、その市区町村の全地区の相場表が見られます。<a href="/data/pref/nara/">奈良県のページ</a>にも同じ一覧をまとめています。</p>
 <div class="data-table-wrap"><table class="data-table"><thead><tr><th>市区町村</th><th class="num">地区数</th><th class="num">取引件数</th><th class="num">地区中央値の範囲（円/㎡）</th><th>中央値が最も高い地区</th></tr></thead><tbody>
-<tr><td><a href="/data/nara/">奈良市</a></td><td class="num">119地区</td><td class="num">890件</td><td class="num">1,833〜570,000</td><td>西大寺栄町（570,000円/㎡）</td></tr>
-<tr><td><a href="/data/yamatotakada/">大和高田市</a></td><td class="num">32地区</td><td class="num">210件</td><td class="num">12,889〜140,574</td><td>大中南町（140,574円/㎡）</td></tr>
-<tr><td><a href="/data/yamatokoriyama/">大和郡山市</a></td><td class="num">33地区</td><td class="num">229件</td><td class="num">12,500〜190,443</td><td>魚町（190,443円/㎡）</td></tr>
-<tr><td><a href="/data/tenri/">天理市</a></td><td class="num">28地区</td><td class="num">147件</td><td class="num">5,435〜191,182</td><td>岩室町（191,182円/㎡）</td></tr>
-<tr><td><a href="/data/kashihara/">橿原市</a></td><td class="num">47地区</td><td class="num">339件</td><td class="num">24,706〜158,451</td><td>小槻町（158,451円/㎡）</td></tr>
-<tr><td><a href="/data/sakurai/">桜井市</a></td><td class="num">24地区</td><td class="num">158件</td><td class="num">7,600〜103,226</td><td>大字上之庄（103,226円/㎡）</td></tr>
-<tr><td><a href="/data/gojo/">五條市</a></td><td class="num">7地区</td><td class="num">32件</td><td class="num">5,532〜33,333</td><td>田園（33,333円/㎡）</td></tr>
-<tr><td><a href="/data/gose/">御所市</a></td><td class="num">8地区</td><td class="num">50件</td><td class="num">6,000〜34,375</td><td>大字東松本（34,375円/㎡）</td></tr>
-<tr><td><a href="/data/ikoma/">生駒市</a></td><td class="num">47地区</td><td class="num">398件</td><td class="num">4,800〜250,148</td><td>生駒台南（250,148円/㎡）</td></tr>
-<tr><td><a href="/data/kashiba/">香芝市</a></td><td class="num">25地区</td><td class="num">259件</td><td class="num">9,545〜197,945</td><td>すみれ野（197,945円/㎡）</td></tr>
-<tr><td><a href="/data/katsuragi/">葛城市</a></td><td class="num">21地区</td><td class="num">138件</td><td class="num">20,000〜113,333</td><td>八川（113,333円/㎡）</td></tr>
-<tr><td><a href="/data/uda/">宇陀市</a></td><td class="num">5地区</td><td class="num">33件</td><td class="num">13,793〜21,333</td><td>榛原萩原（21,333円/㎡）</td></tr>
-<tr><td><a href="/data/heguri/">平群町</a></td><td class="num">13地区</td><td class="num">80件</td><td class="num">9,231〜99,236</td><td>菊美台（99,236円/㎡）</td></tr>
-<tr><td><a href="/data/sango/">三郷町</a></td><td class="num">11地区</td><td class="num">77件</td><td class="num">30,303〜90,909</td><td>勢野西（90,909円/㎡）</td></tr>
-<tr><td><a href="/data/ikaruga/">斑鳩町</a></td><td class="num">14地区</td><td class="num">117件</td><td class="num">33,929〜178,086</td><td>法隆寺南（178,086円/㎡）</td></tr>
-<tr><td><a href="/data/ando/">安堵町</a></td><td class="num">3地区</td><td class="num">20件</td><td class="num">7,818〜50,000</td><td>大字東安堵（50,000円/㎡）</td></tr>
-<tr><td><a href="/data/kawanishi-nara/">川西町</a></td><td class="num">1地区</td><td class="num">19件</td><td class="num">88,889〜88,889</td><td>大字結崎（88,889円/㎡）</td></tr>
-<tr><td><a href="/data/miyake/">三宅町</a></td><td class="num">4地区</td><td class="num">26件</td><td class="num">18,750〜66,667</td><td>大字伴堂（66,667円/㎡）</td></tr>
-<tr><td><a href="/data/tawaramoto/">田原本町</a></td><td class="num">15地区</td><td class="num">106件</td><td class="num">18,235〜129,247</td><td>大字十六面（129,247円/㎡）</td></tr>
-<tr><td><a href="/data/mitsue/">御杖村</a></td><td class="num">1地区</td><td class="num">7件</td><td class="num">15,954〜15,954</td><td>大字神末（15,954円/㎡）</td></tr>
-<tr><td><a href="/data/takatori/">高取町</a></td><td class="num">2地区</td><td class="num">14件</td><td class="num">22,500〜26,364</td><td>大字観覚寺（26,364円/㎡）</td></tr>
-<tr><td><a href="/data/asuka/">明日香村</a></td><td class="num">2地区</td><td class="num">8件</td><td class="num">11,448〜53,846</td><td>大字檜前（53,846円/㎡）</td></tr>
-<tr><td><a href="/data/kanmaki/">上牧町</a></td><td class="num">10地区</td><td class="num">68件</td><td class="num">29,333〜74,469</td><td>下牧（74,469円/㎡）</td></tr>
-<tr><td><a href="/data/oji/">王寺町</a></td><td class="num">8地区</td><td class="num">55件</td><td class="num">60,526〜179,310</td><td>久度（179,310円/㎡）</td></tr>
-<tr><td><a href="/data/koryo/">広陵町</a></td><td class="num">14地区</td><td class="num">102件</td><td class="num">20,625〜156,436</td><td>馬見中（156,436円/㎡）</td></tr>
-<tr><td><a href="/data/kawai/">河合町</a></td><td class="num">6地区</td><td class="num">43件</td><td class="num">9,730〜94,118</td><td>星和台（94,118円/㎡）</td></tr>
-<tr><td><a href="/data/oyodo/">大淀町</a></td><td class="num">4地区</td><td class="num">44件</td><td class="num">10,000〜15,789</td><td>大字土田（15,789円/㎡）</td></tr>
-<tr><td><a href="/data/shimoichi/">下市町</a></td><td class="num">3地区</td><td class="num">16件</td><td class="num">2,529〜14,000</td><td>大字新住（14,000円/㎡）</td></tr>
-<tr><td><a href="/data/tenkawa/">天川村</a></td><td class="num">1地区</td><td class="num">6件</td><td class="num">7,458〜7,458</td><td>大字洞川（7,458円/㎡）</td></tr>
-<tr><td><a href="/data/higashiyoshino/">東吉野村</a></td><td class="num">2地区</td><td class="num">9件</td><td class="num">2,308〜27,273</td><td>大字平野（27,273円/㎡）</td></tr>
+<tr><td><a href="/data/nara/">奈良市</a></td><td class="num">119地区</td><td class="num">890件</td><td class="num">1,833〜570,000<span class="data-band" aria-hidden="true"><i style="left:0.3%;width:99.7%"></i></span></td><td>西大寺栄町（570,000円/㎡）</td></tr>
+<tr><td><a href="/data/yamatotakada/">大和高田市</a></td><td class="num">32地区</td><td class="num">210件</td><td class="num">12,889〜140,574<span class="data-band" aria-hidden="true"><i style="left:2.3%;width:22.4%"></i></span></td><td>大中南町（140,574円/㎡）</td></tr>
+<tr><td><a href="/data/yamatokoriyama/">大和郡山市</a></td><td class="num">33地区</td><td class="num">229件</td><td class="num">12,500〜190,443<span class="data-band" aria-hidden="true"><i style="left:2.2%;width:31.2%"></i></span></td><td>魚町（190,443円/㎡）</td></tr>
+<tr><td><a href="/data/tenri/">天理市</a></td><td class="num">28地区</td><td class="num">147件</td><td class="num">5,435〜191,182<span class="data-band" aria-hidden="true"><i style="left:1.0%;width:32.6%"></i></span></td><td>岩室町（191,182円/㎡）</td></tr>
+<tr><td><a href="/data/kashihara/">橿原市</a></td><td class="num">47地区</td><td class="num">339件</td><td class="num">24,706〜158,451<span class="data-band" aria-hidden="true"><i style="left:4.3%;width:23.5%"></i></span></td><td>小槻町（158,451円/㎡）</td></tr>
+<tr><td><a href="/data/sakurai/">桜井市</a></td><td class="num">24地区</td><td class="num">158件</td><td class="num">7,600〜103,226<span class="data-band" aria-hidden="true"><i style="left:1.3%;width:16.8%"></i></span></td><td>大字上之庄（103,226円/㎡）</td></tr>
+<tr><td><a href="/data/gojo/">五條市</a></td><td class="num">7地区</td><td class="num">32件</td><td class="num">5,532〜33,333<span class="data-band" aria-hidden="true"><i style="left:1.0%;width:4.9%"></i></span></td><td>田園（33,333円/㎡）</td></tr>
+<tr><td><a href="/data/gose/">御所市</a></td><td class="num">8地区</td><td class="num">50件</td><td class="num">6,000〜34,375<span class="data-band" aria-hidden="true"><i style="left:1.1%;width:5%"></i></span></td><td>大字東松本（34,375円/㎡）</td></tr>
+<tr><td><a href="/data/ikoma/">生駒市</a></td><td class="num">47地区</td><td class="num">398件</td><td class="num">4,800〜250,148<span class="data-band" aria-hidden="true"><i style="left:0.8%;width:43%"></i></span></td><td>生駒台南（250,148円/㎡）</td></tr>
+<tr><td><a href="/data/kashiba/">香芝市</a></td><td class="num">25地区</td><td class="num">259件</td><td class="num">9,545〜197,945<span class="data-band" aria-hidden="true"><i style="left:1.7%;width:33.1%"></i></span></td><td>すみれ野（197,945円/㎡）</td></tr>
+<tr><td><a href="/data/katsuragi/">葛城市</a></td><td class="num">21地区</td><td class="num">138件</td><td class="num">20,000〜113,333<span class="data-band" aria-hidden="true"><i style="left:3.5%;width:16.4%"></i></span></td><td>八川（113,333円/㎡）</td></tr>
+<tr><td><a href="/data/uda/">宇陀市</a></td><td class="num">5地区</td><td class="num">33件</td><td class="num">13,793〜21,333<span class="data-band" aria-hidden="true"><i style="left:2.4%;width:1.5%"></i></span></td><td>榛原萩原（21,333円/㎡）</td></tr>
+<tr><td><a href="/data/heguri/">平群町</a></td><td class="num">13地区</td><td class="num">80件</td><td class="num">9,231〜99,236<span class="data-band" aria-hidden="true"><i style="left:1.6%;width:15.8%"></i></span></td><td>菊美台（99,236円/㎡）</td></tr>
+<tr><td><a href="/data/sango/">三郷町</a></td><td class="num">11地区</td><td class="num">77件</td><td class="num">30,303〜90,909<span class="data-band" aria-hidden="true"><i style="left:5.3%;width:10.6%"></i></span></td><td>勢野西（90,909円/㎡）</td></tr>
+<tr><td><a href="/data/ikaruga/">斑鳩町</a></td><td class="num">14地区</td><td class="num">117件</td><td class="num">33,929〜178,086<span class="data-band" aria-hidden="true"><i style="left:6.0%;width:25.3%"></i></span></td><td>法隆寺南（178,086円/㎡）</td></tr>
+<tr><td><a href="/data/ando/">安堵町</a></td><td class="num">3地区</td><td class="num">20件</td><td class="num">7,818〜50,000<span class="data-band" aria-hidden="true"><i style="left:1.4%;width:7.4%"></i></span></td><td>大字東安堵（50,000円/㎡）</td></tr>
+<tr><td><a href="/data/kawanishi-nara/">川西町</a></td><td class="num">1地区</td><td class="num">19件</td><td class="num">88,889〜88,889<span class="data-band" aria-hidden="true"><i style="left:15.6%;width:1.5%"></i></span></td><td>大字結崎（88,889円/㎡）</td></tr>
+<tr><td><a href="/data/miyake/">三宅町</a></td><td class="num">4地区</td><td class="num">26件</td><td class="num">18,750〜66,667<span class="data-band" aria-hidden="true"><i style="left:3.3%;width:8.4%"></i></span></td><td>大字伴堂（66,667円/㎡）</td></tr>
+<tr><td><a href="/data/tawaramoto/">田原本町</a></td><td class="num">15地区</td><td class="num">106件</td><td class="num">18,235〜129,247<span class="data-band" aria-hidden="true"><i style="left:3.2%;width:19.5%"></i></span></td><td>大字十六面（129,247円/㎡）</td></tr>
+<tr><td><a href="/data/mitsue/">御杖村</a></td><td class="num">1地区</td><td class="num">7件</td><td class="num">15,954〜15,954<span class="data-band" aria-hidden="true"><i style="left:2.8%;width:1.5%"></i></span></td><td>大字神末（15,954円/㎡）</td></tr>
+<tr><td><a href="/data/takatori/">高取町</a></td><td class="num">2地区</td><td class="num">14件</td><td class="num">22,500〜26,364<span class="data-band" aria-hidden="true"><i style="left:3.9%;width:1.5%"></i></span></td><td>大字観覚寺（26,364円/㎡）</td></tr>
+<tr><td><a href="/data/asuka/">明日香村</a></td><td class="num">2地区</td><td class="num">8件</td><td class="num">11,448〜53,846<span class="data-band" aria-hidden="true"><i style="left:2.0%;width:7.4%"></i></span></td><td>大字檜前（53,846円/㎡）</td></tr>
+<tr><td><a href="/data/kanmaki/">上牧町</a></td><td class="num">10地区</td><td class="num">68件</td><td class="num">29,333〜74,469<span class="data-band" aria-hidden="true"><i style="left:5.1%;width:7.9%"></i></span></td><td>下牧（74,469円/㎡）</td></tr>
+<tr><td><a href="/data/oji/">王寺町</a></td><td class="num">8地区</td><td class="num">55件</td><td class="num">60,526〜179,310<span class="data-band" aria-hidden="true"><i style="left:10.6%;width:20.8%"></i></span></td><td>久度（179,310円/㎡）</td></tr>
+<tr><td><a href="/data/koryo/">広陵町</a></td><td class="num">14地区</td><td class="num">102件</td><td class="num">20,625〜156,436<span class="data-band" aria-hidden="true"><i style="left:3.6%;width:23.8%"></i></span></td><td>馬見中（156,436円/㎡）</td></tr>
+<tr><td><a href="/data/kawai/">河合町</a></td><td class="num">6地区</td><td class="num">43件</td><td class="num">9,730〜94,118<span class="data-band" aria-hidden="true"><i style="left:1.7%;width:14.8%"></i></span></td><td>星和台（94,118円/㎡）</td></tr>
+<tr><td><a href="/data/oyodo/">大淀町</a></td><td class="num">4地区</td><td class="num">44件</td><td class="num">10,000〜15,789<span class="data-band" aria-hidden="true"><i style="left:1.8%;width:1.5%"></i></span></td><td>大字土田（15,789円/㎡）</td></tr>
+<tr><td><a href="/data/shimoichi/">下市町</a></td><td class="num">3地区</td><td class="num">16件</td><td class="num">2,529〜14,000<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:2%"></i></span></td><td>大字新住（14,000円/㎡）</td></tr>
+<tr><td><a href="/data/tenkawa/">天川村</a></td><td class="num">1地区</td><td class="num">6件</td><td class="num">7,458〜7,458<span class="data-band" aria-hidden="true"><i style="left:1.3%;width:1.5%"></i></span></td><td>大字洞川（7,458円/㎡）</td></tr>
+<tr><td><a href="/data/higashiyoshino/">東吉野村</a></td><td class="num">2地区</td><td class="num">9件</td><td class="num">2,308〜27,273<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:4.4%"></i></span></td><td>大字平野（27,273円/㎡）</td></tr>
 </tbody></table></div>
 </section>
 <section class="data-sec" id="pref-shiga">
 <h2 class="cms-h2">滋賀県の地区別 坪単価・取引価格のデータ</h2>
 <p class="data-city-lead">滋賀県の18市区町村・全572地区分です。市区町村名を選ぶと、その市区町村の全地区の相場表が見られます。<a href="/data/pref/shiga/">滋賀県のページ</a>にも同じ一覧をまとめています。</p>
 <div class="data-table-wrap"><table class="data-table"><thead><tr><th>市区町村</th><th class="num">地区数</th><th class="num">取引件数</th><th class="num">地区中央値の範囲（円/㎡）</th><th>中央値が最も高い地区</th></tr></thead><tbody>
-<tr><td><a href="/data/otsu/">大津市</a></td><td class="num">119地区</td><td class="num">1,125件</td><td class="num">4,262〜272,000</td><td>晴嵐（272,000円/㎡）</td></tr>
-<tr><td><a href="/data/hikone/">彦根市</a></td><td class="num">44地区</td><td class="num">334件</td><td class="num">8,421〜148,923</td><td>外町（148,923円/㎡）</td></tr>
-<tr><td><a href="/data/nagahama/">長浜市</a></td><td class="num">39地区</td><td class="num">236件</td><td class="num">3,636〜111,156</td><td>大戌亥町（111,156円/㎡）</td></tr>
-<tr><td><a href="/data/omihachiman/">近江八幡市</a></td><td class="num">46地区</td><td class="num">311件</td><td class="num">2,500〜154,278</td><td>金剛寺町（154,278円/㎡）</td></tr>
-<tr><td><a href="/data/kusatsu/">草津市</a></td><td class="num">46地区</td><td class="num">466件</td><td class="num">7,586〜328,571</td><td>若竹町（328,571円/㎡）</td></tr>
-<tr><td><a href="/data/moriyama/">守山市</a></td><td class="num">30地区</td><td class="num">270件</td><td class="num">40,000〜242,434</td><td>立入町（242,434円/㎡）</td></tr>
-<tr><td><a href="/data/ritto/">栗東市</a></td><td class="num">26地区</td><td class="num">233件</td><td class="num">6,024〜183,481</td><td>北中小路（183,481円/㎡）</td></tr>
-<tr><td><a href="/data/koka/">甲賀市</a></td><td class="num">41地区</td><td class="num">237件</td><td class="num">3,750〜113,146</td><td>水口町八光（113,146円/㎡）</td></tr>
-<tr><td><a href="/data/yasu/">野洲市</a></td><td class="num">23地区</td><td class="num">136件</td><td class="num">25,000〜155,450</td><td>行畑（155,450円/㎡）</td></tr>
-<tr><td><a href="/data/konan/">湖南市</a></td><td class="num">28地区</td><td class="num">215件</td><td class="num">8,846〜73,526</td><td>菩提寺東（73,526円/㎡）</td></tr>
-<tr><td><a href="/data/takashima/">高島市</a></td><td class="num">42地区</td><td class="num">318件</td><td class="num">2,727〜58,590</td><td>マキノ町海津（58,590円/㎡）</td></tr>
-<tr><td><a href="/data/higashiomi/">東近江市</a></td><td class="num">52地区</td><td class="num">306件</td><td class="num">2,429〜103,098</td><td>八日市上之町（103,098円/㎡）</td></tr>
-<tr><td><a href="/data/maibara/">米原市</a></td><td class="num">10地区</td><td class="num">53件</td><td class="num">2,286〜86,486</td><td>下多良（86,486円/㎡）</td></tr>
-<tr><td><a href="/data/hino/">日野町</a></td><td class="num">9地区</td><td class="num">63件</td><td class="num">3,107〜37,727</td><td>大字内池（37,727円/㎡）</td></tr>
-<tr><td><a href="/data/ryuo/">竜王町</a></td><td class="num">4地区</td><td class="num">23件</td><td class="num">6,250〜42,729</td><td>大字山面（42,729円/㎡）</td></tr>
-<tr><td><a href="/data/aisho/">愛荘町</a></td><td class="num">6地区</td><td class="num">34件</td><td class="num">10,000〜47,222</td><td>豊満（47,222円/㎡）</td></tr>
-<tr><td><a href="/data/toyosato/">豊郷町</a></td><td class="num">5地区</td><td class="num">23件</td><td class="num">4,143〜104,233</td><td>大字安食南（104,233円/㎡）</td></tr>
-<tr><td><a href="/data/taga/">多賀町</a></td><td class="num">2地区</td><td class="num">12件</td><td class="num">48,571〜49,000</td><td>大字久徳（49,000円/㎡）</td></tr>
+<tr><td><a href="/data/otsu/">大津市</a></td><td class="num">119地区</td><td class="num">1,125件</td><td class="num">4,262〜272,000<span class="data-band" aria-hidden="true"><i style="left:1.3%;width:81.5%"></i></span></td><td>晴嵐（272,000円/㎡）</td></tr>
+<tr><td><a href="/data/hikone/">彦根市</a></td><td class="num">44地区</td><td class="num">334件</td><td class="num">8,421〜148,923<span class="data-band" aria-hidden="true"><i style="left:2.6%;width:42.8%"></i></span></td><td>外町（148,923円/㎡）</td></tr>
+<tr><td><a href="/data/nagahama/">長浜市</a></td><td class="num">39地区</td><td class="num">236件</td><td class="num">3,636〜111,156<span class="data-band" aria-hidden="true"><i style="left:1.1%;width:32.7%"></i></span></td><td>大戌亥町（111,156円/㎡）</td></tr>
+<tr><td><a href="/data/omihachiman/">近江八幡市</a></td><td class="num">46地区</td><td class="num">311件</td><td class="num">2,500〜154,278<span class="data-band" aria-hidden="true"><i style="left:0.8%;width:46.2%"></i></span></td><td>金剛寺町（154,278円/㎡）</td></tr>
+<tr><td><a href="/data/kusatsu/">草津市</a></td><td class="num">46地区</td><td class="num">466件</td><td class="num">7,586〜328,571<span class="data-band" aria-hidden="true"><i style="left:2.3%;width:97.7%"></i></span></td><td>若竹町（328,571円/㎡）</td></tr>
+<tr><td><a href="/data/moriyama/">守山市</a></td><td class="num">30地区</td><td class="num">270件</td><td class="num">40,000〜242,434<span class="data-band" aria-hidden="true"><i style="left:12.2%;width:61.6%"></i></span></td><td>立入町（242,434円/㎡）</td></tr>
+<tr><td><a href="/data/ritto/">栗東市</a></td><td class="num">26地区</td><td class="num">233件</td><td class="num">6,024〜183,481<span class="data-band" aria-hidden="true"><i style="left:1.8%;width:54%"></i></span></td><td>北中小路（183,481円/㎡）</td></tr>
+<tr><td><a href="/data/koka/">甲賀市</a></td><td class="num">41地区</td><td class="num">237件</td><td class="num">3,750〜113,146<span class="data-band" aria-hidden="true"><i style="left:1.1%;width:33.3%"></i></span></td><td>水口町八光（113,146円/㎡）</td></tr>
+<tr><td><a href="/data/yasu/">野洲市</a></td><td class="num">23地区</td><td class="num">136件</td><td class="num">25,000〜155,450<span class="data-band" aria-hidden="true"><i style="left:7.6%;width:39.7%"></i></span></td><td>行畑（155,450円/㎡）</td></tr>
+<tr><td><a href="/data/konan/">湖南市</a></td><td class="num">28地区</td><td class="num">215件</td><td class="num">8,846〜73,526<span class="data-band" aria-hidden="true"><i style="left:2.7%;width:19.7%"></i></span></td><td>菩提寺東（73,526円/㎡）</td></tr>
+<tr><td><a href="/data/takashima/">高島市</a></td><td class="num">42地区</td><td class="num">318件</td><td class="num">2,727〜58,590<span class="data-band" aria-hidden="true"><i style="left:0.8%;width:17%"></i></span></td><td>マキノ町海津（58,590円/㎡）</td></tr>
+<tr><td><a href="/data/higashiomi/">東近江市</a></td><td class="num">52地区</td><td class="num">306件</td><td class="num">2,429〜103,098<span class="data-band" aria-hidden="true"><i style="left:0.7%;width:30.6%"></i></span></td><td>八日市上之町（103,098円/㎡）</td></tr>
+<tr><td><a href="/data/maibara/">米原市</a></td><td class="num">10地区</td><td class="num">53件</td><td class="num">2,286〜86,486<span class="data-band" aria-hidden="true"><i style="left:0.7%;width:25.6%"></i></span></td><td>下多良（86,486円/㎡）</td></tr>
+<tr><td><a href="/data/hino/">日野町</a></td><td class="num">9地区</td><td class="num">63件</td><td class="num">3,107〜37,727<span class="data-band" aria-hidden="true"><i style="left:0.9%;width:10.5%"></i></span></td><td>大字内池（37,727円/㎡）</td></tr>
+<tr><td><a href="/data/ryuo/">竜王町</a></td><td class="num">4地区</td><td class="num">23件</td><td class="num">6,250〜42,729<span class="data-band" aria-hidden="true"><i style="left:1.9%;width:11.1%"></i></span></td><td>大字山面（42,729円/㎡）</td></tr>
+<tr><td><a href="/data/aisho/">愛荘町</a></td><td class="num">6地区</td><td class="num">34件</td><td class="num">10,000〜47,222<span class="data-band" aria-hidden="true"><i style="left:3.0%;width:11.3%"></i></span></td><td>豊満（47,222円/㎡）</td></tr>
+<tr><td><a href="/data/toyosato/">豊郷町</a></td><td class="num">5地区</td><td class="num">23件</td><td class="num">4,143〜104,233<span class="data-band" aria-hidden="true"><i style="left:1.3%;width:30.5%"></i></span></td><td>大字安食南（104,233円/㎡）</td></tr>
+<tr><td><a href="/data/taga/">多賀町</a></td><td class="num">2地区</td><td class="num">12件</td><td class="num">48,571〜49,000<span class="data-band" aria-hidden="true"><i style="left:14.8%;width:1.5%"></i></span></td><td>大字久徳（49,000円/㎡）</td></tr>
 </tbody></table></div>
 </section>
 <section class="data-sec" id="pref-wakayama">
 <h2 class="cms-h2">和歌山県の地区別 坪単価・取引価格のデータ</h2>
 <p class="data-city-lead">和歌山県の28市区町村・全384地区分です。市区町村名を選ぶと、その市区町村の全地区の相場表が見られます。<a href="/data/pref/wakayama/">和歌山県のページ</a>にも同じ一覧をまとめています。</p>
 <div class="data-table-wrap"><table class="data-table"><thead><tr><th>市区町村</th><th class="num">地区数</th><th class="num">取引件数</th><th class="num">地区中央値の範囲（円/㎡）</th><th>中央値が最も高い地区</th></tr></thead><tbody>
-<tr><td><a href="/data/wakayama/">和歌山市</a></td><td class="num">125地区</td><td class="num">1,054件</td><td class="num">3,083〜261,905</td><td>友田町（261,905円/㎡）</td></tr>
-<tr><td><a href="/data/kainan/">海南市</a></td><td class="num">22地区</td><td class="num">153件</td><td class="num">8,000〜82,353</td><td>重根西（82,353円/㎡）</td></tr>
-<tr><td><a href="/data/hashimoto/">橋本市</a></td><td class="num">25地区</td><td class="num">174件</td><td class="num">2,308〜100,000</td><td>橋谷（100,000円/㎡）</td></tr>
-<tr><td><a href="/data/arida/">有田市</a></td><td class="num">8地区</td><td class="num">58件</td><td class="num">5,056〜28,571</td><td>新堂（28,571円/㎡）</td></tr>
-<tr><td><a href="/data/gobo/">御坊市</a></td><td class="num">7地区</td><td class="num">51件</td><td class="num">5,556〜25,926</td><td>藤田町（25,926円/㎡）</td></tr>
-<tr><td><a href="/data/tanabe/">田辺市</a></td><td class="num">29地区</td><td class="num">168件</td><td class="num">3,846〜95,000</td><td>朝日ヶ丘（95,000円/㎡）</td></tr>
-<tr><td><a href="/data/shingu/">新宮市</a></td><td class="num">18地区</td><td class="num">100件</td><td class="num">1,163〜60,000</td><td>橋本（60,000円/㎡）</td></tr>
-<tr><td><a href="/data/kinokawa/">紀の川市</a></td><td class="num">34地区</td><td class="num">170件</td><td class="num">4,286〜128,698</td><td>貴志川町上野山（128,698円/㎡）</td></tr>
-<tr><td><a href="/data/iwade/">岩出市</a></td><td class="num">29地区</td><td class="num">179件</td><td class="num">8,000〜61,981</td><td>高瀬（61,981円/㎡）</td></tr>
-<tr><td><a href="/data/kimino/">紀美野町</a></td><td class="num">1地区</td><td class="num">4件</td><td class="num">5,714〜5,714</td><td>小畑（5,714円/㎡）</td></tr>
-<tr><td><a href="/data/katsuragi-wakayama/">かつらぎ町</a></td><td class="num">6地区</td><td class="num">36件</td><td class="num">13,333〜30,233</td><td>大字笠田中（30,233円/㎡）</td></tr>
-<tr><td><a href="/data/kudoyama/">九度山町</a></td><td class="num">1地区</td><td class="num">7件</td><td class="num">9,375〜9,375</td><td>大字九度山（9,375円/㎡）</td></tr>
-<tr><td><a href="/data/yuasa/">湯浅町</a></td><td class="num">3地区</td><td class="num">20件</td><td class="num">8,000〜21,293</td><td>大字青木（21,293円/㎡）</td></tr>
-<tr><td><a href="/data/hirogawa/">広川町</a></td><td class="num">6地区</td><td class="num">29件</td><td class="num">8,571〜46,190</td><td>大字上中野（46,190円/㎡）</td></tr>
-<tr><td><a href="/data/aridagawa/">有田川町</a></td><td class="num">11地区</td><td class="num">64件</td><td class="num">3,226〜62,069</td><td>大字天満（62,069円/㎡）</td></tr>
-<tr><td><a href="/data/mihama/">美浜町</a></td><td class="num">3地区</td><td class="num">26件</td><td class="num">10,500〜26,667</td><td>大字和田（26,667円/㎡）</td></tr>
-<tr><td><a href="/data/hidaka/">日高町</a></td><td class="num">5地区</td><td class="num">34件</td><td class="num">10,392〜21,316</td><td>大字萩原（21,316円/㎡）</td></tr>
-<tr><td><a href="/data/yura/">由良町</a></td><td class="num">2地区</td><td class="num">7件</td><td class="num">10,000〜85,284</td><td>大字大引（85,284円/㎡）</td></tr>
-<tr><td><a href="/data/innami/">印南町</a></td><td class="num">2地区</td><td class="num">12件</td><td class="num">9,007〜24,615</td><td>大字印南（24,615円/㎡）</td></tr>
-<tr><td><a href="/data/minabe/">みなべ町</a></td><td class="num">6地区</td><td class="num">21件</td><td class="num">7,843〜28,485</td><td>埴田（28,485円/㎡）</td></tr>
-<tr><td><a href="/data/hidakagawa/">日高川町</a></td><td class="num">3地区</td><td class="num">14件</td><td class="num">4,412〜23,636</td><td>大字千津川（23,636円/㎡）</td></tr>
-<tr><td><a href="/data/shirahama/">白浜町</a></td><td class="num">9地区</td><td class="num">78件</td><td class="num">1,515〜21,389</td><td>（大字なし）（21,389円/㎡）</td></tr>
-<tr><td><a href="/data/kamitonda/">上富田町</a></td><td class="num">6地区</td><td class="num">63件</td><td class="num">25,714〜52,621</td><td>岡（52,621円/㎡）</td></tr>
-<tr><td><a href="/data/susami/">すさみ町</a></td><td class="num">2地区</td><td class="num">12件</td><td class="num">3,030〜7,200</td><td>周参見（7,200円/㎡）</td></tr>
-<tr><td><a href="/data/nachikatsuura/">那智勝浦町</a></td><td class="num">9地区</td><td class="num">54件</td><td class="num">5,909〜17,647</td><td>大字勝浦（17,647円/㎡）</td></tr>
-<tr><td><a href="/data/taiji/">太地町</a></td><td class="num">1地区</td><td class="num">10件</td><td class="num">15,708〜15,708</td><td>大字太地（15,708円/㎡）</td></tr>
-<tr><td><a href="/data/kozagawa/">古座川町</a></td><td class="num">3地区</td><td class="num">14件</td><td class="num">2,917〜5,333</td><td>高池（5,333円/㎡）</td></tr>
-<tr><td><a href="/data/kushimoto/">串本町</a></td><td class="num">8地区</td><td class="num">61件</td><td class="num">3,019〜15,885</td><td>串本（15,885円/㎡）</td></tr>
+<tr><td><a href="/data/wakayama/">和歌山市</a></td><td class="num">125地区</td><td class="num">1,054件</td><td class="num">3,083〜261,905<span class="data-band" aria-hidden="true"><i style="left:1.2%;width:98.8%"></i></span></td><td>友田町（261,905円/㎡）</td></tr>
+<tr><td><a href="/data/kainan/">海南市</a></td><td class="num">22地区</td><td class="num">153件</td><td class="num">8,000〜82,353<span class="data-band" aria-hidden="true"><i style="left:3.1%;width:28.4%"></i></span></td><td>重根西（82,353円/㎡）</td></tr>
+<tr><td><a href="/data/hashimoto/">橋本市</a></td><td class="num">25地区</td><td class="num">174件</td><td class="num">2,308〜100,000<span class="data-band" aria-hidden="true"><i style="left:0.9%;width:37.3%"></i></span></td><td>橋谷（100,000円/㎡）</td></tr>
+<tr><td><a href="/data/arida/">有田市</a></td><td class="num">8地区</td><td class="num">58件</td><td class="num">5,056〜28,571<span class="data-band" aria-hidden="true"><i style="left:1.9%;width:9%"></i></span></td><td>新堂（28,571円/㎡）</td></tr>
+<tr><td><a href="/data/gobo/">御坊市</a></td><td class="num">7地区</td><td class="num">51件</td><td class="num">5,556〜25,926<span class="data-band" aria-hidden="true"><i style="left:2.1%;width:7.8%"></i></span></td><td>藤田町（25,926円/㎡）</td></tr>
+<tr><td><a href="/data/tanabe/">田辺市</a></td><td class="num">29地区</td><td class="num">168件</td><td class="num">3,846〜95,000<span class="data-band" aria-hidden="true"><i style="left:1.5%;width:34.8%"></i></span></td><td>朝日ヶ丘（95,000円/㎡）</td></tr>
+<tr><td><a href="/data/shingu/">新宮市</a></td><td class="num">18地区</td><td class="num">100件</td><td class="num">1,163〜60,000<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:22.5%"></i></span></td><td>橋本（60,000円/㎡）</td></tr>
+<tr><td><a href="/data/kinokawa/">紀の川市</a></td><td class="num">34地区</td><td class="num">170件</td><td class="num">4,286〜128,698<span class="data-band" aria-hidden="true"><i style="left:1.6%;width:47.5%"></i></span></td><td>貴志川町上野山（128,698円/㎡）</td></tr>
+<tr><td><a href="/data/iwade/">岩出市</a></td><td class="num">29地区</td><td class="num">179件</td><td class="num">8,000〜61,981<span class="data-band" aria-hidden="true"><i style="left:3.1%;width:20.6%"></i></span></td><td>高瀬（61,981円/㎡）</td></tr>
+<tr><td><a href="/data/kimino/">紀美野町</a></td><td class="num">1地区</td><td class="num">4件</td><td class="num">5,714〜5,714<span class="data-band" aria-hidden="true"><i style="left:2.2%;width:1.5%"></i></span></td><td>小畑（5,714円/㎡）</td></tr>
+<tr><td><a href="/data/katsuragi-wakayama/">かつらぎ町</a></td><td class="num">6地区</td><td class="num">36件</td><td class="num">13,333〜30,233<span class="data-band" aria-hidden="true"><i style="left:5.1%;width:6.5%"></i></span></td><td>大字笠田中（30,233円/㎡）</td></tr>
+<tr><td><a href="/data/kudoyama/">九度山町</a></td><td class="num">1地区</td><td class="num">7件</td><td class="num">9,375〜9,375<span class="data-band" aria-hidden="true"><i style="left:3.6%;width:1.5%"></i></span></td><td>大字九度山（9,375円/㎡）</td></tr>
+<tr><td><a href="/data/yuasa/">湯浅町</a></td><td class="num">3地区</td><td class="num">20件</td><td class="num">8,000〜21,293<span class="data-band" aria-hidden="true"><i style="left:3.1%;width:5.1%"></i></span></td><td>大字青木（21,293円/㎡）</td></tr>
+<tr><td><a href="/data/hirogawa/">広川町</a></td><td class="num">6地区</td><td class="num">29件</td><td class="num">8,571〜46,190<span class="data-band" aria-hidden="true"><i style="left:3.3%;width:14.4%"></i></span></td><td>大字上中野（46,190円/㎡）</td></tr>
+<tr><td><a href="/data/aridagawa/">有田川町</a></td><td class="num">11地区</td><td class="num">64件</td><td class="num">3,226〜62,069<span class="data-band" aria-hidden="true"><i style="left:1.2%;width:22.5%"></i></span></td><td>大字天満（62,069円/㎡）</td></tr>
+<tr><td><a href="/data/mihama/">美浜町</a></td><td class="num">3地区</td><td class="num">26件</td><td class="num">10,500〜26,667<span class="data-band" aria-hidden="true"><i style="left:4.0%;width:6.2%"></i></span></td><td>大字和田（26,667円/㎡）</td></tr>
+<tr><td><a href="/data/hidaka/">日高町</a></td><td class="num">5地区</td><td class="num">34件</td><td class="num">10,392〜21,316<span class="data-band" aria-hidden="true"><i style="left:4.0%;width:4.2%"></i></span></td><td>大字萩原（21,316円/㎡）</td></tr>
+<tr><td><a href="/data/yura/">由良町</a></td><td class="num">2地区</td><td class="num">7件</td><td class="num">10,000〜85,284<span class="data-band" aria-hidden="true"><i style="left:3.8%;width:28.7%"></i></span></td><td>大字大引（85,284円/㎡）</td></tr>
+<tr><td><a href="/data/innami/">印南町</a></td><td class="num">2地区</td><td class="num">12件</td><td class="num">9,007〜24,615<span class="data-band" aria-hidden="true"><i style="left:3.4%;width:6%"></i></span></td><td>大字印南（24,615円/㎡）</td></tr>
+<tr><td><a href="/data/minabe/">みなべ町</a></td><td class="num">6地区</td><td class="num">21件</td><td class="num">7,843〜28,485<span class="data-band" aria-hidden="true"><i style="left:3.0%;width:7.9%"></i></span></td><td>埴田（28,485円/㎡）</td></tr>
+<tr><td><a href="/data/hidakagawa/">日高川町</a></td><td class="num">3地区</td><td class="num">14件</td><td class="num">4,412〜23,636<span class="data-band" aria-hidden="true"><i style="left:1.7%;width:7.3%"></i></span></td><td>大字千津川（23,636円/㎡）</td></tr>
+<tr><td><a href="/data/shirahama/">白浜町</a></td><td class="num">9地区</td><td class="num">78件</td><td class="num">1,515〜21,389<span class="data-band" aria-hidden="true"><i style="left:0.6%;width:7.6%"></i></span></td><td>（大字なし）（21,389円/㎡）</td></tr>
+<tr><td><a href="/data/kamitonda/">上富田町</a></td><td class="num">6地区</td><td class="num">63件</td><td class="num">25,714〜52,621<span class="data-band" aria-hidden="true"><i style="left:9.8%;width:10.3%"></i></span></td><td>岡（52,621円/㎡）</td></tr>
+<tr><td><a href="/data/susami/">すさみ町</a></td><td class="num">2地区</td><td class="num">12件</td><td class="num">3,030〜7,200<span class="data-band" aria-hidden="true"><i style="left:1.2%;width:1.6%"></i></span></td><td>周参見（7,200円/㎡）</td></tr>
+<tr><td><a href="/data/nachikatsuura/">那智勝浦町</a></td><td class="num">9地区</td><td class="num">54件</td><td class="num">5,909〜17,647<span class="data-band" aria-hidden="true"><i style="left:2.3%;width:4.5%"></i></span></td><td>大字勝浦（17,647円/㎡）</td></tr>
+<tr><td><a href="/data/taiji/">太地町</a></td><td class="num">1地区</td><td class="num">10件</td><td class="num">15,708〜15,708<span class="data-band" aria-hidden="true"><i style="left:6.0%;width:1.5%"></i></span></td><td>大字太地（15,708円/㎡）</td></tr>
+<tr><td><a href="/data/kozagawa/">古座川町</a></td><td class="num">3地区</td><td class="num">14件</td><td class="num">2,917〜5,333<span class="data-band" aria-hidden="true"><i style="left:1.1%;width:1.5%"></i></span></td><td>高池（5,333円/㎡）</td></tr>
+<tr><td><a href="/data/kushimoto/">串本町</a></td><td class="num">8地区</td><td class="num">61件</td><td class="num">3,019〜15,885<span class="data-band" aria-hidden="true"><i style="left:1.2%;width:4.9%"></i></span></td><td>串本（15,885円/㎡）</td></tr>
 </tbody></table></div>
 </section>
-<p class="data-note">「地区中央値の範囲」は、その市区町村の各地区の中央値（㎡単価）のうち最小のものから最大のものまでの幅です。各地区の詳しい数字は市区町村ページの地区別表をご覧ください。</p>
+<p class="data-note">「地区中央値の範囲」は、その市区町村の各地区の中央値（㎡単価）のうち最小のものから最大のものまでの幅で、下の帯はその位置を示しています（目盛りは府県ごとに合わせています）。各地区の詳しい数字は市区町村ページの地区別表をご覧ください。</p>
 <h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener" style="word-break:break-all">https://www.reinfolib.mlit.go.jp/</a>）をもとに、当社が集計・作成したものです</dd><dt>集計時点</dt><dd>2026年12月14日時点の公表データをもとに集計（公表済みの最新は2026年第2四半期までの取引。国土交通省の公表は四半期ごとです）</dd><dt>中央値</dt><dd>地区内の取引の㎡単価を安い順に並べたときの真ん中の値です。新しい取引ほど重く反映しています（1年古くなるごとに重みを下げます）。土地のみの取引が少ない地区は、土地付き建物の取引から建物の価値を推定で差し引いた単価も含みます。極端に小さい・大きい面積の取引は除外しています。</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です。取引件数が5件未満の地区では表示していません</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>
 <p style="font-size:15px;line-height:1.95;max-width:760px">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="/form/">無料AI査定</a>や現地確認のうえでご案内しています。</p>
 <div class="cms-callout box"><p class="cms-callout-title">このデータの引用について</p><p>本ページのデータは、出典として「AGEnt-YeLL 地区別 取引価格のデータ」と明記のうえ、ご自由に引用いただけます。引用の際は、このページ（https://agentyell.jp/data/）へのリンクをお願いします。数字を加工・集計し直した場合も、出典は元の公表データ（国土交通省「不動産情報ライブラリ」不動産取引価格情報）と本ページを併記してください。</p></div>

@@ -560,6 +560,26 @@
 .data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
 .data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
 .data-district-wrap thead th{position:sticky;top:0;z-index:2}
+.data-ic{width:1em;height:1em;vertical-align:-.12em}
+.data-search label .data-ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#1C3B8C}
+.data-stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.data-stars svg{width:15px;height:15px;display:block}
+.data-chart{max-width:760px;margin:18px 0 4px}
+.data-chart-title{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.data-chart svg{display:block;width:100%;height:auto}
+.data-bars{max-width:760px;margin:10px 0 4px}
+.data-bar-row{display:grid;grid-template-columns:minmax(76px,112px) 1fr minmax(96px,auto);align-items:center;gap:10px;padding:5px 0}
+.data-bar-name{font-size:14.5px;font-weight:700;line-height:1.45}
+.data-bar-name a{display:inline-block;padding:6px 0}
+.data-bar-name small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-bar-track{background:#EDE9E1;border-radius:99px;height:18px;overflow:hidden}
+.data-bar-fill{display:block;height:18px;background:#7FA6D9;border-radius:99px;min-width:6px}
+.data-bar-row.is-self .data-bar-fill{background:#1C3B8C}
+.data-bar-val{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-bar-val small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
+.data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
+.data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"奈良県","item":"https://agentyell.jp/data/pref/nara/"},{"@type":"ListItem","position":4,"name":"桜井市","item":"https://agentyell.jp/data/sakurai/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"奈良県桜井市の地区別 坪単価・相場データ（全24地区）","description":"奈良県桜井市の全24地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引158件をまとめました（2026年12月14日時点）。桜井市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/sakurai/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -627,35 +647,35 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">7,600〜103,226</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：大字上之庄）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全24地区</p></div>
+<div class="data-search"><label for="district-search"><svg class="data-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：大字上之庄）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全24地区</p></div>
 <div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">奈良県桜井市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
-<tr data-name="大字上之庄"><td>大字上之庄</td><td class="num">103,226</td><td class="num">341,243</td><td class="num">8件</td><td class="num">70,000〜103,448</td></tr>
-<tr data-name="大字粟殿"><td>大字粟殿</td><td class="num">84,211</td><td class="num">278,383</td><td class="num">9件</td><td class="num">54,545〜88,235</td></tr>
-<tr data-name="大字金屋"><td>大字金屋</td><td class="num">81,831</td><td class="num">270,516</td><td class="num">9件</td><td class="num">66,740〜96,552</td></tr>
-<tr data-name="大字戒重"><td>大字戒重<span class="data-ref">参考値</span></td><td class="num">66,667</td><td class="num">220,387</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="大字阿部"><td>大字阿部</td><td class="num">64,706</td><td class="num">213,904</td><td class="num">12件</td><td class="num">41,111〜74,781</td></tr>
-<tr data-name="大字三輪"><td>大字三輪</td><td class="num">55,789</td><td class="num">184,426</td><td class="num">14件</td><td class="num">47,695〜100,000</td></tr>
-<tr data-name="大字桜井"><td>大字桜井</td><td class="num">55,172</td><td class="num">182,387</td><td class="num">8件</td><td class="num">34,815〜80,952</td></tr>
-<tr data-name="大字辻"><td>大字辻<span class="data-ref">参考値</span></td><td class="num">55,000</td><td class="num">181,818</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="大字外山"><td>大字外山</td><td class="num">53,333</td><td class="num">176,307</td><td class="num">6件</td><td class="num">40,000〜71,429</td></tr>
-<tr data-name="大字河西"><td>大字河西</td><td class="num">48,571</td><td class="num">160,565</td><td class="num">6件</td><td class="num">46,087〜77,657</td></tr>
-<tr data-name="大字大福"><td>大字大福</td><td class="num">47,983</td><td class="num">158,621</td><td class="num">13件</td><td class="num">37,533〜61,000</td></tr>
-<tr data-name="朝倉台東"><td>朝倉台東<span class="data-ref">参考値</span></td><td class="num">46,667</td><td class="num">154,271</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="大字慈恩寺"><td>大字慈恩寺</td><td class="num">42,609</td><td class="num">140,856</td><td class="num">9件</td><td class="num">26,234〜68,571</td></tr>
-<tr data-name="大字西之宮"><td>大字西之宮</td><td class="num">34,375</td><td class="num">113,636</td><td class="num">8件</td><td class="num">22,222〜41,667</td></tr>
-<tr data-name="朝倉台西"><td>朝倉台西</td><td class="num">31,667</td><td class="num">104,684</td><td class="num">7件</td><td class="num">28,261〜52,000</td></tr>
-<tr data-name="大字東新堂"><td>大字東新堂</td><td class="num">27,000</td><td class="num">89,256</td><td class="num">5件</td><td class="num">9,000〜83,566</td></tr>
-<tr data-name="大字吉備"><td>大字吉備</td><td class="num">25,652</td><td class="num">84,800</td><td class="num">5件</td><td class="num">15,277〜63,723</td></tr>
-<tr data-name="大字谷"><td>大字谷</td><td class="num">25,000</td><td class="num">82,645</td><td class="num">7件</td><td class="num">12,000〜38,750</td></tr>
-<tr data-name="大字芝"><td>大字芝<span class="data-ref">参考値</span></td><td class="num">23,000</td><td class="num">76,033</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="大字大泉"><td>大字大泉<span class="data-ref">参考値</span></td><td class="num">17,667</td><td class="num">58,403</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="大字初瀬"><td>大字初瀬</td><td class="num">16,667</td><td class="num">55,098</td><td class="num">6件</td><td class="num">14,242〜36,923</td></tr>
-<tr data-name="大字大豆越"><td>大字大豆越<span class="data-ref">参考値</span></td><td class="num">10,870</td><td class="num">35,934</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="大字池之内"><td>大字池之内<span class="data-ref">参考値</span></td><td class="num">7,895</td><td class="num">26,099</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="大字大西"><td>大字大西<span class="data-ref">参考値</span></td><td class="num">7,600</td><td class="num">25,124</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="大字上之庄"><td>大字上之庄</td><td class="num">103,226<span class="data-band" aria-hidden="true"><i style="left:67.7%;width:32.3%"></i><b style="left:99.8%"></b></span></td><td class="num">341,243</td><td class="num">8件</td><td class="num">70,000〜103,448</td></tr>
+<tr data-name="大字粟殿"><td>大字粟殿</td><td class="num">84,211<span class="data-band" aria-hidden="true"><i style="left:52.7%;width:32.6%"></i><b style="left:81.4%"></b></span></td><td class="num">278,383</td><td class="num">9件</td><td class="num">54,545〜88,235</td></tr>
+<tr data-name="大字金屋"><td>大字金屋</td><td class="num">81,831<span class="data-band" aria-hidden="true"><i style="left:64.5%;width:28.8%"></i><b style="left:79.1%"></b></span></td><td class="num">270,516</td><td class="num">9件</td><td class="num">66,740〜96,552</td></tr>
+<tr data-name="大字戒重"><td>大字戒重<span class="data-ref">参考値</span></td><td class="num">66,667<span class="data-band" aria-hidden="true"><b style="left:64.4%"></b></span></td><td class="num">220,387</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="大字阿部"><td>大字阿部</td><td class="num">64,706<span class="data-band" aria-hidden="true"><i style="left:39.7%;width:32.5%"></i><b style="left:62.5%"></b></span></td><td class="num">213,904</td><td class="num">12件</td><td class="num">41,111〜74,781</td></tr>
+<tr data-name="大字三輪"><td>大字三輪</td><td class="num">55,789<span class="data-band" aria-hidden="true"><i style="left:46.1%;width:50.6%"></i><b style="left:53.9%"></b></span></td><td class="num">184,426</td><td class="num">14件</td><td class="num">47,695〜100,000</td></tr>
+<tr data-name="大字桜井"><td>大字桜井</td><td class="num">55,172<span class="data-band" aria-hidden="true"><i style="left:33.7%;width:44.6%"></i><b style="left:53.3%"></b></span></td><td class="num">182,387</td><td class="num">8件</td><td class="num">34,815〜80,952</td></tr>
+<tr data-name="大字辻"><td>大字辻<span class="data-ref">参考値</span></td><td class="num">55,000<span class="data-band" aria-hidden="true"><b style="left:53.2%"></b></span></td><td class="num">181,818</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="大字外山"><td>大字外山</td><td class="num">53,333<span class="data-band" aria-hidden="true"><i style="left:38.7%;width:30.4%"></i><b style="left:51.6%"></b></span></td><td class="num">176,307</td><td class="num">6件</td><td class="num">40,000〜71,429</td></tr>
+<tr data-name="大字河西"><td>大字河西</td><td class="num">48,571<span class="data-band" aria-hidden="true"><i style="left:44.6%;width:30.5%"></i><b style="left:47.0%"></b></span></td><td class="num">160,565</td><td class="num">6件</td><td class="num">46,087〜77,657</td></tr>
+<tr data-name="大字大福"><td>大字大福</td><td class="num">47,983<span class="data-band" aria-hidden="true"><i style="left:36.3%;width:22.7%"></i><b style="left:46.4%"></b></span></td><td class="num">158,621</td><td class="num">13件</td><td class="num">37,533〜61,000</td></tr>
+<tr data-name="朝倉台東"><td>朝倉台東<span class="data-ref">参考値</span></td><td class="num">46,667<span class="data-band" aria-hidden="true"><b style="left:45.1%"></b></span></td><td class="num">154,271</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="大字慈恩寺"><td>大字慈恩寺</td><td class="num">42,609<span class="data-band" aria-hidden="true"><i style="left:25.4%;width:40.9%"></i><b style="left:41.2%"></b></span></td><td class="num">140,856</td><td class="num">9件</td><td class="num">26,234〜68,571</td></tr>
+<tr data-name="大字西之宮"><td>大字西之宮</td><td class="num">34,375<span class="data-band" aria-hidden="true"><i style="left:21.5%;width:18.8%"></i><b style="left:33.2%"></b></span></td><td class="num">113,636</td><td class="num">8件</td><td class="num">22,222〜41,667</td></tr>
+<tr data-name="朝倉台西"><td>朝倉台西</td><td class="num">31,667<span class="data-band" aria-hidden="true"><i style="left:27.3%;width:22.9%"></i><b style="left:30.6%"></b></span></td><td class="num">104,684</td><td class="num">7件</td><td class="num">28,261〜52,000</td></tr>
+<tr data-name="大字東新堂"><td>大字東新堂</td><td class="num">27,000<span class="data-band" aria-hidden="true"><i style="left:8.7%;width:72.1%"></i><b style="left:26.1%"></b></span></td><td class="num">89,256</td><td class="num">5件</td><td class="num">9,000〜83,566</td></tr>
+<tr data-name="大字吉備"><td>大字吉備</td><td class="num">25,652<span class="data-band" aria-hidden="true"><i style="left:14.8%;width:46.8%"></i><b style="left:24.8%"></b></span></td><td class="num">84,800</td><td class="num">5件</td><td class="num">15,277〜63,723</td></tr>
+<tr data-name="大字谷"><td>大字谷</td><td class="num">25,000<span class="data-band" aria-hidden="true"><i style="left:11.6%;width:25.9%"></i><b style="left:24.2%"></b></span></td><td class="num">82,645</td><td class="num">7件</td><td class="num">12,000〜38,750</td></tr>
+<tr data-name="大字芝"><td>大字芝<span class="data-ref">参考値</span></td><td class="num">23,000<span class="data-band" aria-hidden="true"><b style="left:22.2%"></b></span></td><td class="num">76,033</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="大字大泉"><td>大字大泉<span class="data-ref">参考値</span></td><td class="num">17,667<span class="data-band" aria-hidden="true"><b style="left:17.1%"></b></span></td><td class="num">58,403</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="大字初瀬"><td>大字初瀬</td><td class="num">16,667<span class="data-band" aria-hidden="true"><i style="left:13.8%;width:21.9%"></i><b style="left:16.1%"></b></span></td><td class="num">55,098</td><td class="num">6件</td><td class="num">14,242〜36,923</td></tr>
+<tr data-name="大字大豆越"><td>大字大豆越<span class="data-ref">参考値</span></td><td class="num">10,870<span class="data-band" aria-hidden="true"><b style="left:10.5%"></b></span></td><td class="num">35,934</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="大字池之内"><td>大字池之内<span class="data-ref">参考値</span></td><td class="num">7,895<span class="data-band" aria-hidden="true"><b style="left:7.6%"></b></span></td><td class="num">26,099</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="大字大西"><td>大字大西<span class="data-ref">参考値</span></td><td class="num">7,600<span class="data-band" aria-hidden="true"><b style="left:7.3%"></b></span></td><td class="num">25,124</td><td class="num">3件</td><td class="num">—</td></tr>
 </tbody></table></div>
 <script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
-<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
+<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/yamatotakada/">大和高田市<small>32地区</small></a><a class="cms-chip" href="/data/yamatokoriyama/">大和郡山市<small>33地区</small></a><a class="cms-chip" href="/data/tenri/">天理市<small>28地区</small></a><a class="cms-chip" href="/data/kashihara/">橿原市<small>47地区</small></a><a class="cms-chip" href="/data/gojo/">五條市<small>7地区</small></a><a class="cms-chip" href="/data/gose/">御所市<small>8地区</small></a><a class="cms-chip" href="/data/ikoma/">生駒市<small>47地区</small></a><a class="cms-chip" href="/data/kashiba/">香芝市<small>25地区</small></a><a class="cms-chip" href="/data/pref/nara/">奈良県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>
 <h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener" style="word-break:break-all">https://www.reinfolib.mlit.go.jp/</a>）をもとに、当社が集計・作成したものです</dd><dt>集計時点</dt><dd>2026年12月14日時点の公表データをもとに集計（公表済みの最新は2026年第2四半期までの取引。国土交通省の公表は四半期ごとです）</dd><dt>中央値</dt><dd>地区内の取引の㎡単価を安い順に並べたときの真ん中の値です。新しい取引ほど重く反映しています（1年古くなるごとに重みを下げます）。土地のみの取引が少ない地区は、土地付き建物の取引から建物の価値を推定で差し引いた単価も含みます。極端に小さい・大きい面積の取引は除外しています。</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です。取引件数が5件未満の地区では表示していません</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>

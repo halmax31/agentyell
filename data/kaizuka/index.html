@@ -560,6 +560,26 @@
 .data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
 .data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
 .data-district-wrap thead th{position:sticky;top:0;z-index:2}
+.data-ic{width:1em;height:1em;vertical-align:-.12em}
+.data-search label .data-ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#1C3B8C}
+.data-stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.data-stars svg{width:15px;height:15px;display:block}
+.data-chart{max-width:760px;margin:18px 0 4px}
+.data-chart-title{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.data-chart svg{display:block;width:100%;height:auto}
+.data-bars{max-width:760px;margin:10px 0 4px}
+.data-bar-row{display:grid;grid-template-columns:minmax(76px,112px) 1fr minmax(96px,auto);align-items:center;gap:10px;padding:5px 0}
+.data-bar-name{font-size:14.5px;font-weight:700;line-height:1.45}
+.data-bar-name a{display:inline-block;padding:6px 0}
+.data-bar-name small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-bar-track{background:#EDE9E1;border-radius:99px;height:18px;overflow:hidden}
+.data-bar-fill{display:block;height:18px;background:#7FA6D9;border-radius:99px;min-width:6px}
+.data-bar-row.is-self .data-bar-fill{background:#1C3B8C}
+.data-bar-val{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-bar-val small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
+.data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
+.data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"大阪府","item":"https://agentyell.jp/data/pref/osaka/"},{"@type":"ListItem","position":4,"name":"貝塚市","item":"https://agentyell.jp/data/kaizuka/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"大阪府貝塚市の地区別 坪単価・相場データ（全26地区）","description":"大阪府貝塚市の全26地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引238件をまとめました（2026年12月14日時点）。貝塚市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/kaizuka/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -626,37 +646,37 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">25,000〜116,667</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：地藏堂）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全26地区</p></div>
+<div class="data-search"><label for="district-search"><svg class="data-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：地藏堂）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全26地区</p></div>
 <div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">大阪府貝塚市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
-<tr data-name="地藏堂"><td>地藏堂</td><td class="num">116,667</td><td class="num">385,676</td><td class="num">13件</td><td class="num">90,909〜191,467</td></tr>
-<tr data-name="海塚"><td>海塚</td><td class="num">102,913</td><td class="num">340,208</td><td class="num">14件</td><td class="num">77,273〜193,822</td></tr>
-<tr data-name="加神"><td>加神</td><td class="num">102,326</td><td class="num">338,268</td><td class="num">8件</td><td class="num">86,000〜103,226</td></tr>
-<tr data-name="小瀬"><td>小瀬</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">6件</td><td class="num">62,280〜195,692</td></tr>
-<tr data-name="麻生中"><td>麻生中</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">11件</td><td class="num">62,500〜144,516</td></tr>
-<tr data-name="新町"><td>新町<span class="data-ref">参考値</span></td><td class="num">97,063</td><td class="num">320,869</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="王子"><td>王子</td><td class="num">92,157</td><td class="num">304,651</td><td class="num">19件</td><td class="num">56,774〜131,034</td></tr>
-<tr data-name="鳥羽"><td>鳥羽<span class="data-ref">参考値</span></td><td class="num">87,273</td><td class="num">288,506</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="久保"><td>久保</td><td class="num">80,000</td><td class="num">264,463</td><td class="num">14件</td><td class="num">38,571〜90,323</td></tr>
-<tr data-name="東山"><td>東山</td><td class="num">80,000</td><td class="num">264,463</td><td class="num">8件</td><td class="num">76,923〜82,609</td></tr>
-<tr data-name="畠中"><td>畠中</td><td class="num">79,070</td><td class="num">261,388</td><td class="num">7件</td><td class="num">72,973〜138,011</td></tr>
-<tr data-name="半田"><td>半田</td><td class="num">76,090</td><td class="num">251,537</td><td class="num">9件</td><td class="num">52,857〜138,078</td></tr>
-<tr data-name="二色"><td>二色</td><td class="num">72,222</td><td class="num">238,750</td><td class="num">7件</td><td class="num">33,460〜77,778</td></tr>
-<tr data-name="石才"><td>石才</td><td class="num">64,706</td><td class="num">213,904</td><td class="num">5件</td><td class="num">58,947〜70,370</td></tr>
-<tr data-name="澤"><td>澤</td><td class="num">64,516</td><td class="num">213,276</td><td class="num">21件</td><td class="num">33,750〜110,000</td></tr>
-<tr data-name="永吉"><td>永吉</td><td class="num">60,000</td><td class="num">198,347</td><td class="num">5件</td><td class="num">53,333〜93,356</td></tr>
-<tr data-name="北町"><td>北町</td><td class="num">55,000</td><td class="num">181,818</td><td class="num">7件</td><td class="num">25,882〜81,789</td></tr>
-<tr data-name="名越"><td>名越</td><td class="num">53,333</td><td class="num">176,307</td><td class="num">12件</td><td class="num">50,833〜54,000</td></tr>
-<tr data-name="堀"><td>堀</td><td class="num">52,727</td><td class="num">174,304</td><td class="num">6件</td><td class="num">28,571〜86,364</td></tr>
-<tr data-name="清児"><td>清児</td><td class="num">52,632</td><td class="num">173,990</td><td class="num">17件</td><td class="num">35,152〜54,000</td></tr>
-<tr data-name="脇浜"><td>脇浜</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">9件</td><td class="num">47,059〜111,328</td></tr>
-<tr data-name="三ツ松"><td>三ツ松</td><td class="num">42,857</td><td class="num">141,676</td><td class="num">8件</td><td class="num">18,889〜70,909</td></tr>
-<tr data-name="森"><td>森<span class="data-ref">参考値</span></td><td class="num">38,462</td><td class="num">127,147</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="窪田"><td>窪田</td><td class="num">27,273</td><td class="num">90,159</td><td class="num">8件</td><td class="num">12,727〜92,718</td></tr>
-<tr data-name="津田南町"><td>津田南町<span class="data-ref">参考値</span></td><td class="num">25,714</td><td class="num">85,005</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="橋本"><td>橋本</td><td class="num">25,000</td><td class="num">82,645</td><td class="num">10件</td><td class="num">7,692〜62,500</td></tr>
+<tr data-name="地藏堂"><td>地藏堂</td><td class="num">116,667<span class="data-band" aria-hidden="true"><i style="left:46.5%;width:51.4%"></i><b style="left:59.6%"></b></span></td><td class="num">385,676</td><td class="num">13件</td><td class="num">90,909〜191,467</td></tr>
+<tr data-name="海塚"><td>海塚</td><td class="num">102,913<span class="data-band" aria-hidden="true"><i style="left:39.5%;width:59.6%"></i><b style="left:52.6%"></b></span></td><td class="num">340,208</td><td class="num">14件</td><td class="num">77,273〜193,822</td></tr>
+<tr data-name="加神"><td>加神</td><td class="num">102,326<span class="data-band" aria-hidden="true"><i style="left:43.9%;width:8.8%"></i><b style="left:52.3%"></b></span></td><td class="num">338,268</td><td class="num">8件</td><td class="num">86,000〜103,226</td></tr>
+<tr data-name="小瀬"><td>小瀬</td><td class="num">100,000<span class="data-band" aria-hidden="true"><i style="left:31.8%;width:68.2%"></i><b style="left:51.1%"></b></span></td><td class="num">330,579</td><td class="num">6件</td><td class="num">62,280〜195,692</td></tr>
+<tr data-name="麻生中"><td>麻生中</td><td class="num">100,000<span class="data-band" aria-hidden="true"><i style="left:31.9%;width:41.9%"></i><b style="left:51.1%"></b></span></td><td class="num">330,579</td><td class="num">11件</td><td class="num">62,500〜144,516</td></tr>
+<tr data-name="新町"><td>新町<span class="data-ref">参考値</span></td><td class="num">97,063<span class="data-band" aria-hidden="true"><b style="left:49.6%"></b></span></td><td class="num">320,869</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="王子"><td>王子</td><td class="num">92,157<span class="data-band" aria-hidden="true"><i style="left:29.0%;width:37.9%"></i><b style="left:47.1%"></b></span></td><td class="num">304,651</td><td class="num">19件</td><td class="num">56,774〜131,034</td></tr>
+<tr data-name="鳥羽"><td>鳥羽<span class="data-ref">参考値</span></td><td class="num">87,273<span class="data-band" aria-hidden="true"><b style="left:44.6%"></b></span></td><td class="num">288,506</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="久保"><td>久保</td><td class="num">80,000<span class="data-band" aria-hidden="true"><i style="left:19.7%;width:26.4%"></i><b style="left:40.9%"></b></span></td><td class="num">264,463</td><td class="num">14件</td><td class="num">38,571〜90,323</td></tr>
+<tr data-name="東山"><td>東山</td><td class="num">80,000<span class="data-band" aria-hidden="true"><i style="left:39.3%;width:2.9%"></i><b style="left:40.9%"></b></span></td><td class="num">264,463</td><td class="num">8件</td><td class="num">76,923〜82,609</td></tr>
+<tr data-name="畠中"><td>畠中</td><td class="num">79,070<span class="data-band" aria-hidden="true"><i style="left:37.3%;width:33.2%"></i><b style="left:40.4%"></b></span></td><td class="num">261,388</td><td class="num">7件</td><td class="num">72,973〜138,011</td></tr>
+<tr data-name="半田"><td>半田</td><td class="num">76,090<span class="data-band" aria-hidden="true"><i style="left:27.0%;width:43.5%"></i><b style="left:38.9%"></b></span></td><td class="num">251,537</td><td class="num">9件</td><td class="num">52,857〜138,078</td></tr>
+<tr data-name="二色"><td>二色</td><td class="num">72,222<span class="data-band" aria-hidden="true"><i style="left:17.1%;width:22.6%"></i><b style="left:36.9%"></b></span></td><td class="num">238,750</td><td class="num">7件</td><td class="num">33,460〜77,778</td></tr>
+<tr data-name="石才"><td>石才</td><td class="num">64,706<span class="data-band" aria-hidden="true"><i style="left:30.1%;width:5.8%"></i><b style="left:33.1%"></b></span></td><td class="num">213,904</td><td class="num">5件</td><td class="num">58,947〜70,370</td></tr>
+<tr data-name="澤"><td>澤</td><td class="num">64,516<span class="data-band" aria-hidden="true"><i style="left:17.2%;width:39%"></i><b style="left:33.0%"></b></span></td><td class="num">213,276</td><td class="num">21件</td><td class="num">33,750〜110,000</td></tr>
+<tr data-name="永吉"><td>永吉</td><td class="num">60,000<span class="data-band" aria-hidden="true"><i style="left:27.3%;width:20.5%"></i><b style="left:30.7%"></b></span></td><td class="num">198,347</td><td class="num">5件</td><td class="num">53,333〜93,356</td></tr>
+<tr data-name="北町"><td>北町</td><td class="num">55,000<span class="data-band" aria-hidden="true"><i style="left:13.2%;width:28.6%"></i><b style="left:28.1%"></b></span></td><td class="num">181,818</td><td class="num">7件</td><td class="num">25,882〜81,789</td></tr>
+<tr data-name="名越"><td>名越</td><td class="num">53,333<span class="data-band" aria-hidden="true"><i style="left:26.0%;width:1.6%"></i><b style="left:27.3%"></b></span></td><td class="num">176,307</td><td class="num">12件</td><td class="num">50,833〜54,000</td></tr>
+<tr data-name="堀"><td>堀</td><td class="num">52,727<span class="data-band" aria-hidden="true"><i style="left:14.6%;width:29.5%"></i><b style="left:26.9%"></b></span></td><td class="num">174,304</td><td class="num">6件</td><td class="num">28,571〜86,364</td></tr>
+<tr data-name="清児"><td>清児</td><td class="num">52,632<span class="data-band" aria-hidden="true"><i style="left:18.0%;width:9.6%"></i><b style="left:26.9%"></b></span></td><td class="num">173,990</td><td class="num">17件</td><td class="num">35,152〜54,000</td></tr>
+<tr data-name="脇浜"><td>脇浜</td><td class="num">50,000<span class="data-band" aria-hidden="true"><i style="left:24.0%;width:32.8%"></i><b style="left:25.6%"></b></span></td><td class="num">165,289</td><td class="num">9件</td><td class="num">47,059〜111,328</td></tr>
+<tr data-name="三ツ松"><td>三ツ松</td><td class="num">42,857<span class="data-band" aria-hidden="true"><i style="left:9.7%;width:26.6%"></i><b style="left:21.9%"></b></span></td><td class="num">141,676</td><td class="num">8件</td><td class="num">18,889〜70,909</td></tr>
+<tr data-name="森"><td>森<span class="data-ref">参考値</span></td><td class="num">38,462<span class="data-band" aria-hidden="true"><b style="left:19.7%"></b></span></td><td class="num">127,147</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="窪田"><td>窪田</td><td class="num">27,273<span class="data-band" aria-hidden="true"><i style="left:6.5%;width:40.9%"></i><b style="left:13.9%"></b></span></td><td class="num">90,159</td><td class="num">8件</td><td class="num">12,727〜92,718</td></tr>
+<tr data-name="津田南町"><td>津田南町<span class="data-ref">参考値</span></td><td class="num">25,714<span class="data-band" aria-hidden="true"><b style="left:13.1%"></b></span></td><td class="num">85,005</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="橋本"><td>橋本</td><td class="num">25,000<span class="data-band" aria-hidden="true"><i style="left:3.9%;width:28%"></i><b style="left:12.8%"></b></span></td><td class="num">82,645</td><td class="num">10件</td><td class="num">7,692〜62,500</td></tr>
 </tbody></table></div>
 <script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
-<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
+<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/ikeda/">池田市<small>29地区</small></a><a class="cms-chip" href="/data/suita/">吹田市<small>67地区</small></a><a class="cms-chip" href="/data/izumiotsu/">泉大津市<small>31地区</small></a><a class="cms-chip" href="/data/takatsuki/">高槻市<small>118地区</small></a><a class="cms-chip" href="/data/moriguchi/">守口市<small>37地区</small></a><a class="cms-chip" href="/data/hirakata/">枚方市<small>141地区</small></a><a class="cms-chip" href="/data/ibaraki/">茨木市<small>81地区</small></a><a class="cms-chip" href="/data/yao/">八尾市<small>97地区</small></a><a class="cms-chip" href="/data/pref/osaka/">大阪府の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>
 <h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener" style="word-break:break-all">https://www.reinfolib.mlit.go.jp/</a>）をもとに、当社が集計・作成したものです</dd><dt>集計時点</dt><dd>2026年12月14日時点の公表データをもとに集計（公表済みの最新は2026年第2四半期までの取引。国土交通省の公表は四半期ごとです）</dd><dt>中央値</dt><dd>地区内の取引の㎡単価を安い順に並べたときの真ん中の値です。新しい取引ほど重く反映しています（1年古くなるごとに重みを下げます）。土地のみの取引が少ない地区は、土地付き建物の取引から建物の価値を推定で差し引いた単価も含みます。極端に小さい・大きい面積の取引は除外しています。</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です。取引件数が5件未満の地区では表示していません</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>

@@ -561,6 +561,26 @@
 .data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
 .data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
 .data-district-wrap thead th{position:sticky;top:0;z-index:2}
+.data-ic{width:1em;height:1em;vertical-align:-.12em}
+.data-search label .data-ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#1C3B8C}
+.data-stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.data-stars svg{width:15px;height:15px;display:block}
+.data-chart{max-width:760px;margin:18px 0 4px}
+.data-chart-title{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.data-chart svg{display:block;width:100%;height:auto}
+.data-bars{max-width:760px;margin:10px 0 4px}
+.data-bar-row{display:grid;grid-template-columns:minmax(76px,112px) 1fr minmax(96px,auto);align-items:center;gap:10px;padding:5px 0}
+.data-bar-name{font-size:14.5px;font-weight:700;line-height:1.45}
+.data-bar-name a{display:inline-block;padding:6px 0}
+.data-bar-name small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-bar-track{background:#EDE9E1;border-radius:99px;height:18px;overflow:hidden}
+.data-bar-fill{display:block;height:18px;background:#7FA6D9;border-radius:99px;min-width:6px}
+.data-bar-row.is-self .data-bar-fill{background:#1C3B8C}
+.data-bar-val{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-bar-val small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
+.data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
+.data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"滋賀県","item":"https://agentyell.jp/data/pref/shiga/"},{"@type":"ListItem","position":4,"name":"竜王町","item":"https://agentyell.jp/data/ryuo/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"滋賀県竜王町の地区別 坪単価・相場データ（全4地区）","description":"滋賀県竜王町の全4地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引23件をまとめました（2026年12月14日時点）。竜王町で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/ryuo/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -629,12 +649,12 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
 <div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">滋賀県竜王町の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
-<tr data-name="大字山面"><td>大字山面<span class="data-ref">参考値</span></td><td class="num">42,729</td><td class="num">141,253</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="大字薬師"><td>大字薬師</td><td class="num">28,261</td><td class="num">93,425</td><td class="num">5件</td><td class="num">21,739〜73,913</td></tr>
-<tr data-name="大字小口"><td>大字小口</td><td class="num">14,286</td><td class="num">47,226</td><td class="num">9件</td><td class="num">6,214〜21,000</td></tr>
-<tr data-name="大字山之上"><td>大字山之上</td><td class="num">6,250</td><td class="num">20,661</td><td class="num">5件</td><td class="num">2,963〜8,000</td></tr>
+<tr data-name="大字山面"><td>大字山面<span class="data-ref">参考値</span></td><td class="num">42,729<span class="data-band" aria-hidden="true"><b style="left:57.8%"></b></span></td><td class="num">141,253</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="大字薬師"><td>大字薬師</td><td class="num">28,261<span class="data-band" aria-hidden="true"><i style="left:29.4%;width:70.6%"></i><b style="left:38.2%"></b></span></td><td class="num">93,425</td><td class="num">5件</td><td class="num">21,739〜73,913</td></tr>
+<tr data-name="大字小口"><td>大字小口</td><td class="num">14,286<span class="data-band" aria-hidden="true"><i style="left:8.4%;width:20%"></i><b style="left:19.3%"></b></span></td><td class="num">47,226</td><td class="num">9件</td><td class="num">6,214〜21,000</td></tr>
+<tr data-name="大字山之上"><td>大字山之上</td><td class="num">6,250<span class="data-band" aria-hidden="true"><i style="left:4.0%;width:6.8%"></i><b style="left:8.5%"></b></span></td><td class="num">20,661</td><td class="num">5件</td><td class="num">2,963〜8,000</td></tr>
 </tbody></table></div>
-<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
+<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/takashima/">高島市<small>42地区</small></a><a class="cms-chip" href="/data/higashiomi/">東近江市<small>52地区</small></a><a class="cms-chip" href="/data/maibara/">米原市<small>10地区</small></a><a class="cms-chip" href="/data/hino/">日野町<small>9地区</small></a><a class="cms-chip" href="/data/aisho/">愛荘町<small>6地区</small></a><a class="cms-chip" href="/data/toyosato/">豊郷町<small>5地区</small></a><a class="cms-chip" href="/data/taga/">多賀町<small>2地区</small></a><a class="cms-chip" href="/data/pref/shiga/">滋賀県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>
 <h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener" style="word-break:break-all">https://www.reinfolib.mlit.go.jp/</a>）をもとに、当社が集計・作成したものです</dd><dt>集計時点</dt><dd>2026年12月14日時点の公表データをもとに集計（公表済みの最新は2026年第2四半期までの取引。国土交通省の公表は四半期ごとです）</dd><dt>中央値</dt><dd>地区内の取引の㎡単価を安い順に並べたときの真ん中の値です。新しい取引ほど重く反映しています（1年古くなるごとに重みを下げます）。土地のみの取引が少ない地区は、土地付き建物の取引から建物の価値を推定で差し引いた単価も含みます。極端に小さい・大きい面積の取引は除外しています。</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です。取引件数が5件未満の地区では表示していません</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>

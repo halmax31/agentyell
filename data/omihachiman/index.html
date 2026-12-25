@@ -560,6 +560,26 @@
 .data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
 .data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
 .data-district-wrap thead th{position:sticky;top:0;z-index:2}
+.data-ic{width:1em;height:1em;vertical-align:-.12em}
+.data-search label .data-ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#1C3B8C}
+.data-stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.data-stars svg{width:15px;height:15px;display:block}
+.data-chart{max-width:760px;margin:18px 0 4px}
+.data-chart-title{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.data-chart svg{display:block;width:100%;height:auto}
+.data-bars{max-width:760px;margin:10px 0 4px}
+.data-bar-row{display:grid;grid-template-columns:minmax(76px,112px) 1fr minmax(96px,auto);align-items:center;gap:10px;padding:5px 0}
+.data-bar-name{font-size:14.5px;font-weight:700;line-height:1.45}
+.data-bar-name a{display:inline-block;padding:6px 0}
+.data-bar-name small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-bar-track{background:#EDE9E1;border-radius:99px;height:18px;overflow:hidden}
+.data-bar-fill{display:block;height:18px;background:#7FA6D9;border-radius:99px;min-width:6px}
+.data-bar-row.is-self .data-bar-fill{background:#1C3B8C}
+.data-bar-val{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-bar-val small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
+.data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
+.data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"滋賀県","item":"https://agentyell.jp/data/pref/shiga/"},{"@type":"ListItem","position":4,"name":"近江八幡市","item":"https://agentyell.jp/data/omihachiman/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"滋賀県近江八幡市の地区別 坪単価・相場データ（全46地区）","description":"滋賀県近江八幡市の全46地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引311件をまとめました（2026年12月14日時点）。近江八幡市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/omihachiman/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -627,57 +647,57 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2,500〜154,278</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：金剛寺町）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全46地区</p></div>
+<div class="data-search"><label for="district-search"><svg class="data-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：金剛寺町）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全46地区</p></div>
 <div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">滋賀県近江八幡市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
-<tr data-name="金剛寺町"><td>金剛寺町<span class="data-ref">参考値</span></td><td class="num">154,278</td><td class="num">510,010</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="土田町"><td>土田町</td><td class="num">141,935</td><td class="num">469,207</td><td class="num">13件</td><td class="num">87,280〜159,319</td></tr>
-<tr data-name="鷹飼町北"><td>鷹飼町北</td><td class="num">124,000</td><td class="num">409,917</td><td class="num">6件</td><td class="num">102,567〜150,000</td></tr>
-<tr data-name="堀上町"><td>堀上町</td><td class="num">114,195</td><td class="num">377,504</td><td class="num">15件</td><td class="num">55,556〜169,697</td></tr>
-<tr data-name="西本郷町東"><td>西本郷町東<span class="data-ref">参考値</span></td><td class="num">110,738</td><td class="num">366,076</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="鷹飼町"><td>鷹飼町</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">15件</td><td class="num">90,000〜120,000</td></tr>
-<tr data-name="桜宮町"><td>桜宮町<span class="data-ref">参考値</span></td><td class="num">94,809</td><td class="num">313,418</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="中村町"><td>中村町</td><td class="num">90,323</td><td class="num">298,588</td><td class="num">7件</td><td class="num">63,690〜105,405</td></tr>
-<tr data-name="中小森町"><td>中小森町</td><td class="num">89,474</td><td class="num">295,782</td><td class="num">8件</td><td class="num">65,000〜96,970</td></tr>
-<tr data-name="日吉野町"><td>日吉野町<span class="data-ref">参考値</span></td><td class="num">86,364</td><td class="num">285,501</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="川原町"><td>川原町<span class="data-ref">参考値</span></td><td class="num">86,197</td><td class="num">284,949</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="出町"><td>出町</td><td class="num">84,848</td><td class="num">280,489</td><td class="num">8件</td><td class="num">47,826〜125,714</td></tr>
-<tr data-name="丸の内町"><td>丸の内町</td><td class="num">83,871</td><td class="num">277,260</td><td class="num">5件</td><td class="num">62,000〜133,333</td></tr>
-<tr data-name="池田本町"><td>池田本町</td><td class="num">81,481</td><td class="num">269,359</td><td class="num">7件</td><td class="num">59,091〜109,360</td></tr>
-<tr data-name="白鳥町"><td>白鳥町<span class="data-ref">参考値</span></td><td class="num">81,359</td><td class="num">268,955</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="北之庄町"><td>北之庄町</td><td class="num">80,000</td><td class="num">264,463</td><td class="num">6件</td><td class="num">18,333〜87,284</td></tr>
-<tr data-name="上田町"><td>上田町</td><td class="num">75,000</td><td class="num">247,934</td><td class="num">10件</td><td class="num">37,500〜90,000</td></tr>
-<tr data-name="西本郷町"><td>西本郷町<span class="data-ref">参考値</span></td><td class="num">72,727</td><td class="num">240,420</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="安土町上豊浦"><td>安土町上豊浦</td><td class="num">70,140</td><td class="num">231,868</td><td class="num">6件</td><td class="num">38,333〜71,141</td></tr>
-<tr data-name="若宮町"><td>若宮町</td><td class="num">70,000</td><td class="num">231,405</td><td class="num">12件</td><td class="num">60,000〜80,000</td></tr>
-<tr data-name="多賀町"><td>多賀町<span class="data-ref">参考値</span></td><td class="num">68,182</td><td class="num">225,395</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="江頭町"><td>江頭町</td><td class="num">66,667</td><td class="num">220,387</td><td class="num">9件</td><td class="num">46,071〜75,896</td></tr>
-<tr data-name="十王町"><td>十王町</td><td class="num">65,000</td><td class="num">214,876</td><td class="num">17件</td><td class="num">59,091〜66,667</td></tr>
-<tr data-name="若葉町"><td>若葉町<span class="data-ref">参考値</span></td><td class="num">64,762</td><td class="num">214,089</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="篠原町"><td>篠原町</td><td class="num">64,706</td><td class="num">213,904</td><td class="num">5件</td><td class="num">29,412〜75,837</td></tr>
-<tr data-name="安土町下豊浦"><td>安土町下豊浦</td><td class="num">63,636</td><td class="num">210,367</td><td class="num">11件</td><td class="num">31,852〜73,684</td></tr>
-<tr data-name="杉森町"><td>杉森町<span class="data-ref">参考値</span></td><td class="num">59,375</td><td class="num">196,281</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="古川町"><td>古川町</td><td class="num">56,410</td><td class="num">186,479</td><td class="num">8件</td><td class="num">23,684〜182,684</td></tr>
-<tr data-name="安土町小中"><td>安土町小中<span class="data-ref">参考値</span></td><td class="num">53,226</td><td class="num">175,954</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="安土町常楽寺"><td>安土町常楽寺</td><td class="num">46,875</td><td class="num">154,959</td><td class="num">13件</td><td class="num">31,429〜76,471</td></tr>
-<tr data-name="安土町西老蘇"><td>安土町西老蘇</td><td class="num">44,444</td><td class="num">146,922</td><td class="num">10件</td><td class="num">14,074〜52,912</td></tr>
-<tr data-name="小船木町"><td>小船木町<span class="data-ref">参考値</span></td><td class="num">42,424</td><td class="num">140,245</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="安土町桑実寺"><td>安土町桑実寺<span class="data-ref">参考値</span></td><td class="num">39,278</td><td class="num">129,845</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="武佐町"><td>武佐町</td><td class="num">36,232</td><td class="num">119,775</td><td class="num">8件</td><td class="num">35,714〜38,462</td></tr>
-<tr data-name="安土町石寺"><td>安土町石寺<span class="data-ref">参考値</span></td><td class="num">32,468</td><td class="num">107,332</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="緑町"><td>緑町<span class="data-ref">参考値</span></td><td class="num">30,909</td><td class="num">102,179</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="上野町"><td>上野町</td><td class="num">30,000</td><td class="num">99,174</td><td class="num">6件</td><td class="num">20,690〜64,545</td></tr>
-<tr data-name="西庄町"><td>西庄町</td><td class="num">28,889</td><td class="num">95,501</td><td class="num">5件</td><td class="num">12,941〜60,494</td></tr>
-<tr data-name="柳町"><td>柳町<span class="data-ref">参考値</span></td><td class="num">26,471</td><td class="num">87,507</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="西生来町"><td>西生来町<span class="data-ref">参考値</span></td><td class="num">26,087</td><td class="num">86,238</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="船木町"><td>船木町<span class="data-ref">参考値</span></td><td class="num">25,000</td><td class="num">82,645</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="加茂町"><td>加茂町</td><td class="num">23,438</td><td class="num">77,481</td><td class="num">9件</td><td class="num">3,800〜28,814</td></tr>
-<tr data-name="友定町"><td>友定町<span class="data-ref">参考値</span></td><td class="num">22,684</td><td class="num">74,988</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="長光寺町"><td>長光寺町</td><td class="num">7,833</td><td class="num">25,894</td><td class="num">8件</td><td class="num">2,952〜49,000</td></tr>
-<tr data-name="東横関町"><td>東横関町</td><td class="num">3,793</td><td class="num">12,539</td><td class="num">11件</td><td class="num">3,611〜8,767</td></tr>
-<tr data-name="野村町"><td>野村町</td><td class="num">2,500</td><td class="num">8,264</td><td class="num">8件</td><td class="num">1,750〜19,231</td></tr>
+<tr data-name="金剛寺町"><td>金剛寺町<span class="data-ref">参考値</span></td><td class="num">154,278<span class="data-band" aria-hidden="true"><b style="left:84.5%"></b></span></td><td class="num">510,010</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="土田町"><td>土田町</td><td class="num">141,935<span class="data-band" aria-hidden="true"><i style="left:47.8%;width:39.4%"></i><b style="left:77.7%"></b></span></td><td class="num">469,207</td><td class="num">13件</td><td class="num">87,280〜159,319</td></tr>
+<tr data-name="鷹飼町北"><td>鷹飼町北</td><td class="num">124,000<span class="data-band" aria-hidden="true"><i style="left:56.1%;width:26%"></i><b style="left:67.9%"></b></span></td><td class="num">409,917</td><td class="num">6件</td><td class="num">102,567〜150,000</td></tr>
+<tr data-name="堀上町"><td>堀上町</td><td class="num">114,195<span class="data-band" aria-hidden="true"><i style="left:30.4%;width:62.5%"></i><b style="left:62.5%"></b></span></td><td class="num">377,504</td><td class="num">15件</td><td class="num">55,556〜169,697</td></tr>
+<tr data-name="西本郷町東"><td>西本郷町東<span class="data-ref">参考値</span></td><td class="num">110,738<span class="data-band" aria-hidden="true"><b style="left:60.6%"></b></span></td><td class="num">366,076</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="鷹飼町"><td>鷹飼町</td><td class="num">100,000<span class="data-band" aria-hidden="true"><i style="left:49.3%;width:16.4%"></i><b style="left:54.7%"></b></span></td><td class="num">330,579</td><td class="num">15件</td><td class="num">90,000〜120,000</td></tr>
+<tr data-name="桜宮町"><td>桜宮町<span class="data-ref">参考値</span></td><td class="num">94,809<span class="data-band" aria-hidden="true"><b style="left:51.9%"></b></span></td><td class="num">313,418</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="中村町"><td>中村町</td><td class="num">90,323<span class="data-band" aria-hidden="true"><i style="left:34.9%;width:22.8%"></i><b style="left:49.4%"></b></span></td><td class="num">298,588</td><td class="num">7件</td><td class="num">63,690〜105,405</td></tr>
+<tr data-name="中小森町"><td>中小森町</td><td class="num">89,474<span class="data-band" aria-hidden="true"><i style="left:35.6%;width:17.5%"></i><b style="left:49.0%"></b></span></td><td class="num">295,782</td><td class="num">8件</td><td class="num">65,000〜96,970</td></tr>
+<tr data-name="日吉野町"><td>日吉野町<span class="data-ref">参考値</span></td><td class="num">86,364<span class="data-band" aria-hidden="true"><b style="left:47.3%"></b></span></td><td class="num">285,501</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="川原町"><td>川原町<span class="data-ref">参考値</span></td><td class="num">86,197<span class="data-band" aria-hidden="true"><b style="left:47.2%"></b></span></td><td class="num">284,949</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="出町"><td>出町</td><td class="num">84,848<span class="data-band" aria-hidden="true"><i style="left:26.2%;width:42.6%"></i><b style="left:46.4%"></b></span></td><td class="num">280,489</td><td class="num">8件</td><td class="num">47,826〜125,714</td></tr>
+<tr data-name="丸の内町"><td>丸の内町</td><td class="num">83,871<span class="data-band" aria-hidden="true"><i style="left:33.9%;width:39%"></i><b style="left:45.9%"></b></span></td><td class="num">277,260</td><td class="num">5件</td><td class="num">62,000〜133,333</td></tr>
+<tr data-name="池田本町"><td>池田本町</td><td class="num">81,481<span class="data-band" aria-hidden="true"><i style="left:32.3%;width:27.5%"></i><b style="left:44.6%"></b></span></td><td class="num">269,359</td><td class="num">7件</td><td class="num">59,091〜109,360</td></tr>
+<tr data-name="白鳥町"><td>白鳥町<span class="data-ref">参考値</span></td><td class="num">81,359<span class="data-band" aria-hidden="true"><b style="left:44.5%"></b></span></td><td class="num">268,955</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="北之庄町"><td>北之庄町</td><td class="num">80,000<span class="data-band" aria-hidden="true"><i style="left:10.0%;width:37.7%"></i><b style="left:43.8%"></b></span></td><td class="num">264,463</td><td class="num">6件</td><td class="num">18,333〜87,284</td></tr>
+<tr data-name="上田町"><td>上田町</td><td class="num">75,000<span class="data-band" aria-hidden="true"><i style="left:20.5%;width:28.7%"></i><b style="left:41.1%"></b></span></td><td class="num">247,934</td><td class="num">10件</td><td class="num">37,500〜90,000</td></tr>
+<tr data-name="西本郷町"><td>西本郷町<span class="data-ref">参考値</span></td><td class="num">72,727<span class="data-band" aria-hidden="true"><b style="left:39.8%"></b></span></td><td class="num">240,420</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="安土町上豊浦"><td>安土町上豊浦</td><td class="num">70,140<span class="data-band" aria-hidden="true"><i style="left:21.0%;width:18%"></i><b style="left:38.4%"></b></span></td><td class="num">231,868</td><td class="num">6件</td><td class="num">38,333〜71,141</td></tr>
+<tr data-name="若宮町"><td>若宮町</td><td class="num">70,000<span class="data-band" aria-hidden="true"><i style="left:32.8%;width:10.9%"></i><b style="left:38.3%"></b></span></td><td class="num">231,405</td><td class="num">12件</td><td class="num">60,000〜80,000</td></tr>
+<tr data-name="多賀町"><td>多賀町<span class="data-ref">参考値</span></td><td class="num">68,182<span class="data-band" aria-hidden="true"><b style="left:37.3%"></b></span></td><td class="num">225,395</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="江頭町"><td>江頭町</td><td class="num">66,667<span class="data-band" aria-hidden="true"><i style="left:25.2%;width:16.3%"></i><b style="left:36.5%"></b></span></td><td class="num">220,387</td><td class="num">9件</td><td class="num">46,071〜75,896</td></tr>
+<tr data-name="十王町"><td>十王町</td><td class="num">65,000<span class="data-band" aria-hidden="true"><i style="left:32.3%;width:4.1%"></i><b style="left:35.6%"></b></span></td><td class="num">214,876</td><td class="num">17件</td><td class="num">59,091〜66,667</td></tr>
+<tr data-name="若葉町"><td>若葉町<span class="data-ref">参考値</span></td><td class="num">64,762<span class="data-band" aria-hidden="true"><b style="left:35.5%"></b></span></td><td class="num">214,089</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="篠原町"><td>篠原町</td><td class="num">64,706<span class="data-band" aria-hidden="true"><i style="left:16.1%;width:25.4%"></i><b style="left:35.4%"></b></span></td><td class="num">213,904</td><td class="num">5件</td><td class="num">29,412〜75,837</td></tr>
+<tr data-name="安土町下豊浦"><td>安土町下豊浦</td><td class="num">63,636<span class="data-band" aria-hidden="true"><i style="left:17.4%;width:22.9%"></i><b style="left:34.8%"></b></span></td><td class="num">210,367</td><td class="num">11件</td><td class="num">31,852〜73,684</td></tr>
+<tr data-name="杉森町"><td>杉森町<span class="data-ref">参考値</span></td><td class="num">59,375<span class="data-band" aria-hidden="true"><b style="left:32.5%"></b></span></td><td class="num">196,281</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="古川町"><td>古川町</td><td class="num">56,410<span class="data-band" aria-hidden="true"><i style="left:13.0%;width:87%"></i><b style="left:30.9%"></b></span></td><td class="num">186,479</td><td class="num">8件</td><td class="num">23,684〜182,684</td></tr>
+<tr data-name="安土町小中"><td>安土町小中<span class="data-ref">参考値</span></td><td class="num">53,226<span class="data-band" aria-hidden="true"><b style="left:29.1%"></b></span></td><td class="num">175,954</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="安土町常楽寺"><td>安土町常楽寺</td><td class="num">46,875<span class="data-band" aria-hidden="true"><i style="left:17.2%;width:24.7%"></i><b style="left:25.7%"></b></span></td><td class="num">154,959</td><td class="num">13件</td><td class="num">31,429〜76,471</td></tr>
+<tr data-name="安土町西老蘇"><td>安土町西老蘇</td><td class="num">44,444<span class="data-band" aria-hidden="true"><i style="left:7.7%;width:21.3%"></i><b style="left:24.3%"></b></span></td><td class="num">146,922</td><td class="num">10件</td><td class="num">14,074〜52,912</td></tr>
+<tr data-name="小船木町"><td>小船木町<span class="data-ref">参考値</span></td><td class="num">42,424<span class="data-band" aria-hidden="true"><b style="left:23.2%"></b></span></td><td class="num">140,245</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="安土町桑実寺"><td>安土町桑実寺<span class="data-ref">参考値</span></td><td class="num">39,278<span class="data-band" aria-hidden="true"><b style="left:21.5%"></b></span></td><td class="num">129,845</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="武佐町"><td>武佐町</td><td class="num">36,232<span class="data-band" aria-hidden="true"><i style="left:19.5%;width:1.5%"></i><b style="left:19.8%"></b></span></td><td class="num">119,775</td><td class="num">8件</td><td class="num">35,714〜38,462</td></tr>
+<tr data-name="安土町石寺"><td>安土町石寺<span class="data-ref">参考値</span></td><td class="num">32,468<span class="data-band" aria-hidden="true"><b style="left:17.8%"></b></span></td><td class="num">107,332</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="緑町"><td>緑町<span class="data-ref">参考値</span></td><td class="num">30,909<span class="data-band" aria-hidden="true"><b style="left:16.9%"></b></span></td><td class="num">102,179</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="上野町"><td>上野町</td><td class="num">30,000<span class="data-band" aria-hidden="true"><i style="left:11.3%;width:24%"></i><b style="left:16.4%"></b></span></td><td class="num">99,174</td><td class="num">6件</td><td class="num">20,690〜64,545</td></tr>
+<tr data-name="西庄町"><td>西庄町</td><td class="num">28,889<span class="data-band" aria-hidden="true"><i style="left:7.1%;width:26%"></i><b style="left:15.8%"></b></span></td><td class="num">95,501</td><td class="num">5件</td><td class="num">12,941〜60,494</td></tr>
+<tr data-name="柳町"><td>柳町<span class="data-ref">参考値</span></td><td class="num">26,471<span class="data-band" aria-hidden="true"><b style="left:14.5%"></b></span></td><td class="num">87,507</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="西生来町"><td>西生来町<span class="data-ref">参考値</span></td><td class="num">26,087<span class="data-band" aria-hidden="true"><b style="left:14.3%"></b></span></td><td class="num">86,238</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="船木町"><td>船木町<span class="data-ref">参考値</span></td><td class="num">25,000<span class="data-band" aria-hidden="true"><b style="left:13.7%"></b></span></td><td class="num">82,645</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="加茂町"><td>加茂町</td><td class="num">23,438<span class="data-band" aria-hidden="true"><i style="left:2.1%;width:13.7%"></i><b style="left:12.8%"></b></span></td><td class="num">77,481</td><td class="num">9件</td><td class="num">3,800〜28,814</td></tr>
+<tr data-name="友定町"><td>友定町<span class="data-ref">参考値</span></td><td class="num">22,684<span class="data-band" aria-hidden="true"><b style="left:12.4%"></b></span></td><td class="num">74,988</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="長光寺町"><td>長光寺町</td><td class="num">7,833<span class="data-band" aria-hidden="true"><i style="left:1.6%;width:25.2%"></i><b style="left:4.3%"></b></span></td><td class="num">25,894</td><td class="num">8件</td><td class="num">2,952〜49,000</td></tr>
+<tr data-name="東横関町"><td>東横関町</td><td class="num">3,793<span class="data-band" aria-hidden="true"><i style="left:2.0%;width:2.8%"></i><b style="left:2.1%"></b></span></td><td class="num">12,539</td><td class="num">11件</td><td class="num">3,611〜8,767</td></tr>
+<tr data-name="野村町"><td>野村町</td><td class="num">2,500<span class="data-band" aria-hidden="true"><i style="left:1.0%;width:9.6%"></i><b style="left:1.4%"></b></span></td><td class="num">8,264</td><td class="num">8件</td><td class="num">1,750〜19,231</td></tr>
 </tbody></table></div>
 <script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
-<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
+<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/otsu/">大津市<small>119地区</small></a><a class="cms-chip" href="/data/hikone/">彦根市<small>44地区</small></a><a class="cms-chip" href="/data/nagahama/">長浜市<small>39地区</small></a><a class="cms-chip" href="/data/kusatsu/">草津市<small>46地区</small></a><a class="cms-chip" href="/data/moriyama/">守山市<small>30地区</small></a><a class="cms-chip" href="/data/ritto/">栗東市<small>26地区</small></a><a class="cms-chip" href="/data/koka/">甲賀市<small>41地区</small></a><a class="cms-chip" href="/data/pref/shiga/">滋賀県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>
 <h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener" style="word-break:break-all">https://www.reinfolib.mlit.go.jp/</a>）をもとに、当社が集計・作成したものです</dd><dt>集計時点</dt><dd>2026年12月14日時点の公表データをもとに集計（公表済みの最新は2026年第2四半期までの取引。国土交通省の公表は四半期ごとです）</dd><dt>中央値</dt><dd>地区内の取引の㎡単価を安い順に並べたときの真ん中の値です。新しい取引ほど重く反映しています（1年古くなるごとに重みを下げます）。土地のみの取引が少ない地区は、土地付き建物の取引から建物の価値を推定で差し引いた単価も含みます。極端に小さい・大きい面積の取引は除外しています。</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です。取引件数が5件未満の地区では表示していません</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>

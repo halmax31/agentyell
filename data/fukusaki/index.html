@@ -560,6 +560,26 @@
 .data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
 .data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
 .data-district-wrap thead th{position:sticky;top:0;z-index:2}
+.data-ic{width:1em;height:1em;vertical-align:-.12em}
+.data-search label .data-ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#1C3B8C}
+.data-stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.data-stars svg{width:15px;height:15px;display:block}
+.data-chart{max-width:760px;margin:18px 0 4px}
+.data-chart-title{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.data-chart svg{display:block;width:100%;height:auto}
+.data-bars{max-width:760px;margin:10px 0 4px}
+.data-bar-row{display:grid;grid-template-columns:minmax(76px,112px) 1fr minmax(96px,auto);align-items:center;gap:10px;padding:5px 0}
+.data-bar-name{font-size:14.5px;font-weight:700;line-height:1.45}
+.data-bar-name a{display:inline-block;padding:6px 0}
+.data-bar-name small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-bar-track{background:#EDE9E1;border-radius:99px;height:18px;overflow:hidden}
+.data-bar-fill{display:block;height:18px;background:#7FA6D9;border-radius:99px;min-width:6px}
+.data-bar-row.is-self .data-bar-fill{background:#1C3B8C}
+.data-bar-val{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-bar-val small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
+.data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
+.data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"兵庫県","item":"https://agentyell.jp/data/pref/hyogo/"},{"@type":"ListItem","position":4,"name":"福崎町","item":"https://agentyell.jp/data/fukusaki/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"兵庫県福崎町の地区別 坪単価・相場データ（全6地区）","description":"兵庫県福崎町の全6地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引47件をまとめました（2026年12月14日時点）。福崎町で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/fukusaki/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -627,14 +647,14 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
 <div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">兵庫県福崎町の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
-<tr data-name="福崎新"><td>福崎新</td><td class="num">47,273</td><td class="num">156,274</td><td class="num">9件</td><td class="num">46,000〜50,000</td></tr>
-<tr data-name="西田原"><td>西田原</td><td class="num">44,444</td><td class="num">146,922</td><td class="num">8件</td><td class="num">12,500〜60,606</td></tr>
-<tr data-name="南田原"><td>南田原</td><td class="num">24,096</td><td class="num">79,656</td><td class="num">10件</td><td class="num">7,190〜66,667</td></tr>
-<tr data-name="馬田"><td>馬田</td><td class="num">22,727</td><td class="num">75,131</td><td class="num">8件</td><td class="num">22,667〜36,364</td></tr>
-<tr data-name="福田"><td>福田</td><td class="num">17,879</td><td class="num">59,104</td><td class="num">6件</td><td class="num">7,407〜60,645</td></tr>
-<tr data-name="山崎"><td>山崎</td><td class="num">13,571</td><td class="num">44,863</td><td class="num">6件</td><td class="num">9,130〜14,474</td></tr>
+<tr data-name="福崎新"><td>福崎新</td><td class="num">47,273<span class="data-band" aria-hidden="true"><i style="left:69.0%;width:6%"></i><b style="left:70.9%"></b></span></td><td class="num">156,274</td><td class="num">9件</td><td class="num">46,000〜50,000</td></tr>
+<tr data-name="西田原"><td>西田原</td><td class="num">44,444<span class="data-band" aria-hidden="true"><i style="left:18.7%;width:72.2%"></i><b style="left:66.7%"></b></span></td><td class="num">146,922</td><td class="num">8件</td><td class="num">12,500〜60,606</td></tr>
+<tr data-name="南田原"><td>南田原</td><td class="num">24,096<span class="data-band" aria-hidden="true"><i style="left:10.8%;width:89.2%"></i><b style="left:36.1%"></b></span></td><td class="num">79,656</td><td class="num">10件</td><td class="num">7,190〜66,667</td></tr>
+<tr data-name="馬田"><td>馬田</td><td class="num">22,727<span class="data-band" aria-hidden="true"><i style="left:34.0%;width:20.5%"></i><b style="left:34.1%"></b></span></td><td class="num">75,131</td><td class="num">8件</td><td class="num">22,667〜36,364</td></tr>
+<tr data-name="福田"><td>福田</td><td class="num">17,879<span class="data-band" aria-hidden="true"><i style="left:11.1%;width:79.9%"></i><b style="left:26.8%"></b></span></td><td class="num">59,104</td><td class="num">6件</td><td class="num">7,407〜60,645</td></tr>
+<tr data-name="山崎"><td>山崎</td><td class="num">13,571<span class="data-band" aria-hidden="true"><i style="left:13.7%;width:8%"></i><b style="left:20.4%"></b></span></td><td class="num">44,863</td><td class="num">6件</td><td class="num">9,130〜14,474</td></tr>
 </tbody></table></div>
-<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
+<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/inagawa/">猪名川町<small>11地区</small></a><a class="cms-chip" href="/data/taka/">多可町<small>2地区</small></a><a class="cms-chip" href="/data/inami/">稲美町<small>8地区</small></a><a class="cms-chip" href="/data/harima/">播磨町<small>17地区</small></a><a class="cms-chip" href="/data/kamikawa/">神河町<small>1地区</small></a><a class="cms-chip" href="/data/taishi-hyogo/">太子町<small>15地区</small></a><a class="cms-chip" href="/data/kamigori/">上郡町<small>8地区</small></a><a class="cms-chip" href="/data/sayo/">佐用町<small>3地区</small></a><a class="cms-chip" href="/data/pref/hyogo/">兵庫県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>
 <h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener" style="word-break:break-all">https://www.reinfolib.mlit.go.jp/</a>）をもとに、当社が集計・作成したものです</dd><dt>集計時点</dt><dd>2026年12月14日時点の公表データをもとに集計（公表済みの最新は2026年第2四半期までの取引。国土交通省の公表は四半期ごとです）</dd><dt>中央値</dt><dd>地区内の取引の㎡単価を安い順に並べたときの真ん中の値です。新しい取引ほど重く反映しています（1年古くなるごとに重みを下げます）。土地のみの取引が少ない地区は、土地付き建物の取引から建物の価値を推定で差し引いた単価も含みます。極端に小さい・大きい面積の取引は除外しています。</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です。取引件数が5件未満の地区では表示していません</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>

@@ -54,11 +54,25 @@ const fmt = (n) => Math.round(n).toLocaleString('ja-JP');
 // 冒頭の結論表示用: 坪単価を万円（小数第1位）で感覚読みできる形にする。
 // 正確値は title / description / JSON-LD / 表・注記に残す（2026-12-15 human-likable audit P0）。
 const manTsuboOf = (tsubo) => '約' + (Math.round(tsubo / 1000) / 10).toLocaleString('ja-JP', { maximumFractionDigits: 1 }) + '万円';
+// 万円表示（小数第1位）。正確な円表示は表・注記・aria-labelに残す
+const manOf = (yen) => '約' + (Math.round(yen / 1000) / 10).toLocaleString('ja-JP', { maximumFractionDigits: 1 }) + '万円';
+const pctOf = (v, max) => Math.max(0, Math.min(100, max ? v / max * 100 : 0)).toFixed(1);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ymdJ = (s) => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[1]}年${Number(m[2])}月${Number(m[3])}日` : String(s || ''); };
 // build-cms.js の num と同じ(面積などの小数表示用)
 const num = (n) => (n == null || n === '') ? '' : Number(n).toLocaleString('ja-JP');
-const stars = (n) => n >= 1 && n <= 5 ? '★'.repeat(n) + '☆'.repeat(5 - n) : '';
+// 絵文字・記号文字は使わずSVGアイコンに統一する（2026-12-26 P1。data範囲）
+const STAR_PATH = 'M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z';
+const starsSvg = (n) => {
+  if (!(n >= 1 && n <= 5)) return '';
+  let s = '';
+  for (let i = 1; i <= 5; i++) {
+    s += '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + STAR_PATH + '" fill="' + (i <= n ? '#E8A020' : 'none') + '" stroke="#E8A020" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  }
+  return '<span class="data-stars" role="img" aria-label="5段階中' + n + '">' + s + '</span>';
+};
+const ARROW_SVG = '<svg class="data-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15M13 5l7 7-7 7"/></svg>';
+const SEARCH_SVG = '<svg class="data-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>';
 
 // AI引用・検索から相場だけ見て離脱する人向けの悩み別案内（2026-12-14）。
 // 相場の次の一手を「相続／空き家／売れない」の3択で示し、HP悩みページへ誘導する。
@@ -222,7 +236,7 @@ function resultCard(r, reviewsByCase) {
   const priceHtml = pm ? `<span class="rs-price-num">${esc(pm[1])}</span><span class="rs-price-unit">${esc(pm[2])}</span>` : esc(r.priceText);
   const rv = r.caseNo && reviewsByCase ? reviewsByCase[r.caseNo] : null;
   const v = rv ? { rating: rv.rating, text: rv.text, label: rv.label } : r.voice;
-  const voice = v ? `<div class="rs-voice">お客様の声（${esc(stars(v.rating))}）：「${esc(String(v.text || '').slice(0, 90))}」<span> ― ${esc(v.label || '')}</span><br><a href="/voice/">お客様の声を見る →</a></div>` : '';
+  const voice = v ? `<div class="rs-voice">お客様の声${starsSvg(v.rating) ? '（' + starsSvg(v.rating) + '）' : ''}：「${esc(String(v.text || '').slice(0, 90))}」<span> ― ${esc(v.label || '')}</span><br><a href="/voice/">お客様の声を見る ${ARROW_SVG}</a></div>` : '';
   const tags = resultTags(r);
   const tagsHtml = tags.length ? `<div class="rs-tags">${tags.map((t) => `<span class="rs-tag">${esc(t)}</span>`).join('')}</div>` : '';
   const hitokoto = r.hitokoto ? `<p class="rs-hitokoto">「${esc(r.hitokoto)}」</p>` : '';
@@ -300,6 +314,26 @@ const PAGE_CSS = `<style>
 .data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
 .data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
 .data-district-wrap thead th{position:sticky;top:0;z-index:2}
+.data-ic{width:1em;height:1em;vertical-align:-.12em}
+.data-search label .data-ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#1C3B8C}
+.data-stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.data-stars svg{width:15px;height:15px;display:block}
+.data-chart{max-width:760px;margin:18px 0 4px}
+.data-chart-title{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.data-chart svg{display:block;width:100%;height:auto}
+.data-bars{max-width:760px;margin:10px 0 4px}
+.data-bar-row{display:grid;grid-template-columns:minmax(76px,112px) 1fr minmax(96px,auto);align-items:center;gap:10px;padding:5px 0}
+.data-bar-name{font-size:14.5px;font-weight:700;line-height:1.45}
+.data-bar-name a{display:inline-block;padding:6px 0}
+.data-bar-name small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-bar-track{background:#EDE9E1;border-radius:99px;height:18px;overflow:hidden}
+.data-bar-fill{display:block;height:18px;background:#7FA6D9;border-radius:99px;min-width:6px}
+.data-bar-row.is-self .data-bar-fill{background:#1C3B8C}
+.data-bar-val{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-bar-val small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
+.data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
+.data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
 </style>`;
 
 // ページの枠(head+meta+header/footer)を組み立てる共通処理
@@ -326,7 +360,7 @@ function frame(tpl, o) {
   return `${tpl.head}\n${meta}\n</head>\n<body>\n${tpl.header}\n<main>\n${o.main}\n</main>\n${tpl.footer}\n${MCTA_HTML}\n${tpl.script}\n</body>\n</html>\n`;
 }
 
-function districtRow(d, citySlug, soldCount) {
+function districtRow(d, citySlug, soldCount, scaleMax) {
   const def = pageDefOf(citySlug, d.name);
   const badge = d.n < 5 ? '<span class="data-ref">参考値</span>' : '';
   const sold = soldCount > 0 ? '<span class="data-sold">成約実績あり</span>' : '';
@@ -334,8 +368,15 @@ function districtRow(d, citySlug, soldCount) {
     ? '<a href="/data/' + citySlug + '/' + def.d + '/">' + esc(d.name) + '</a>' + badge + sold
     : esc(d.name) + badge + sold;
   const trAttr = (def ? ' id="d-' + def.d + '"' : '') + ' data-name="' + esc(d.name) + '"';
+  // 価格帯バー（2026-12-26 P1）: 帯=価格レンジ（真ん中50%）、縦線=中央値。
+  // 5件未満はレンジ非表示の既存ルールどおり帯を出さず、表示済みの中央値の縦線だけにする。
+  const band = scaleMax
+    ? '<span class="data-band" aria-hidden="true">' +
+      (d.n < 5 ? '' : '<i style="left:' + pctOf(d.q25, scaleMax) + '%;width:' + Math.max(1.5, pctOf(d.q75 - d.q25, scaleMax)) + '%"></i>') +
+      '<b style="left:' + pctOf(d.median, scaleMax) + '%"></b></span>'
+    : '';
   return '<tr' + trAttr + '><td>' + nameHtml + '</td>' +
-    '<td class="num">' + fmt(d.median) + '</td>' +
+    '<td class="num">' + fmt(d.median) + band + '</td>' +
     '<td class="num">' + fmt(d.tsubo) + '</td>' +
     '<td class="num">' + d.n + '件</td>' +
     '<td class="num">' + (d.n < 5 ? '—' : fmt(d.q25) + '〜' + fmt(d.q75)) + '</td></tr>';
@@ -359,11 +400,15 @@ function citySummaryTable(rows) {
   const out = ['<div class="data-table-wrap"><table class="data-table"><thead><tr>' +
     '<th>市区町村</th><th class="num">地区数</th><th class="num">取引件数</th>' +
     '<th class="num">地区中央値の範囲（円/㎡）</th><th>中央値が最も高い地区</th></tr></thead><tbody>'];
+  const scaleMax = Math.max(...rows.map((r) => r.maxMedian), 0);
   for (const r of rows) {
+    const band = scaleMax
+      ? '<span class="data-band" aria-hidden="true"><i style="left:' + pctOf(r.minMedian, scaleMax) + '%;width:' + Math.max(1.5, pctOf(r.maxMedian - r.minMedian, scaleMax)) + '%"></i></span>'
+      : '';
     out.push('<tr><td><a href="/data/' + r.slug + '/">' + esc(r.city) + '</a></td>' +
       '<td class="num">' + r.districts.length + '地区</td>' +
       '<td class="num">' + fmt(r.totalN) + '件</td>' +
-      '<td class="num">' + fmt(r.minMedian) + '〜' + fmt(r.maxMedian) + '</td>' +
+      '<td class="num">' + fmt(r.minMedian) + '〜' + fmt(r.maxMedian) + band + '</td>' +
       '<td>' + (r.top ? esc(r.top.name) + '（' + fmt(r.top.median) + '円/㎡）' : '—') + '</td></tr>');
   }
   out.push('</tbody></table></div>');
@@ -406,7 +451,7 @@ function buildMain(data, results) {
     out.push(citySummaryTable(prRows));
     out.push('</section>');
   }
-  out.push('<p class="data-note">「地区中央値の範囲」は、その市区町村の各地区の中央値（㎡単価）のうち最小のものから最大のものまでの幅です。各地区の詳しい数字は市区町村ページの地区別表をご覧ください。</p>');
+  out.push('<p class="data-note">「地区中央値の範囲」は、その市区町村の各地区の中央値（㎡単価）のうち最小のものから最大のものまでの幅で、下の帯はその位置を示しています（目盛りは府県ごとに合わせています）。各地区の詳しい数字は市区町村ページの地区別表をご覧ください。</p>');
 
   out.push(methodHtml(data, updatedJ));
   out.push('<p style="font-size:15px;line-height:1.95;max-width:760px">このデータは公表された取引事例の統計値です。個別の不動産の価格は、立地・接道・土地の形・建物の状態などによって異なります。具体的な売却価格の目安は、<a href="/form/">無料AI査定</a>や現地確認のうえでご案内しています。</p>');
@@ -463,6 +508,62 @@ function districtByName(data, def, name) {
   const c = (data.cities || {})[def.city];
   return c ? (c.districts || []).find((x) => x.name === name) : null;
 }
+// 価格レンジ帯グラフ（2026-12-26 P0）。軸は0起点（差を大きく見せない）。
+// 取引5件未満の地区は価格レンジ非表示の既存ルールどおり帯も出さない。
+function rangeBandHtml(def, d) {
+  if (d.n < 5) return '';
+  const max = d.q75 * 1.15;
+  const x = (v) => Math.round((8 + 344 * Math.min(v, max) / max) * 10) / 10;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const aria = esc(def.name) + 'の価格レンジは第1四分位' + fmt(d.q25) + '円/㎡から第3四分位' + fmt(d.q75) + '円/㎡、中央値は' + fmt(d.median) + '円/㎡です';
+  return '<section class="data-chart" id="price-range" aria-label="価格の幅のグラフ">' +
+    '<p class="data-chart-title">価格の幅（真ん中50%の取引）</p>' +
+    '<svg viewBox="0 0 360 86" role="img" aria-label="' + aria + '">' +
+    '<line x1="8" y1="38" x2="352" y2="38" stroke="#D8D2C4" stroke-width="2"/>' +
+    '<rect x="' + x(d.q25) + '" y="28" width="' + Math.max(6, x(d.q75) - x(d.q25)) + '" height="20" rx="10" fill="#7FA6D9"/>' +
+    '<line x1="' + x(d.median) + '" y1="22" x2="' + x(d.median) + '" y2="54" stroke="#1C3B8C" stroke-width="3.5" stroke-linecap="round"/>' +
+    '<text x="' + clamp(x(d.median), 78, 282) + '" y="15" text-anchor="middle" font-size="15" font-weight="700" fill="#1C3B8C">中央値 ' + manOf(d.median) + '/㎡</text>' +
+    '<text x="8" y="70" font-size="13" fill="#5a5a6a">0</text>' +
+    '<text x="' + clamp(x(d.q25), 52, 308) + '" y="70" text-anchor="middle" font-size="14" fill="#333">' + manOf(d.q25) + '</text>' +
+    '<text x="' + clamp(x(d.q75), 52, 316) + '" y="70" text-anchor="middle" font-size="14" fill="#333">' + manOf(d.q75) + '</text>' +
+    '</svg></section>';
+}
+
+// 近隣（compare定義がある地区）／同じ市区町村で中央値が近い地区の横棒グラフ。
+// 地理的な近さがデータに無い地区を「近隣」とは呼ばず、選定基準をそのまま見出しと注記に書く。
+function neighborBarsHtml(data, def, d, cityName) {
+  const cityObj = (data.cities || {})[def.city];
+  if (!cityObj) return '';
+  let rows, title, basis;
+  if (def.compare) {
+    rows = def.compare.map((name) => districtByName(data, def, name)).filter(Boolean);
+    title = '近隣地区との坪単価比較';
+    basis = '';
+  } else {
+    const near = (cityObj.districts || [])
+      .filter((x) => x.name !== def.name && x.n >= 5 && x.median > 0)
+      .sort((a, b) => Math.abs(Math.log(a.median / d.median)) - Math.abs(Math.log(b.median / d.median)))
+      .slice(0, 4);
+    if (near.length < 2) return '';
+    rows = near.concat([d]);
+    title = '同じ' + cityName + 'で坪単価が近い地区';
+    basis = '同じ市区町村の地区（取引5件以上）から、中央値が近い4地区を選んでいます。';
+  }
+  rows = rows.slice().sort((a, b) => b.tsubo - a.tsubo);
+  const max = Math.max(...rows.map((r) => r.tsubo));
+  const bars = rows.map((r) => {
+    const page = DISTRICT_PAGES.find((x) => x.city === def.city && x.name === r.name);
+    const isSelf = r.name === def.name;
+    const nameHtml = page && !isSelf ? '<a href="/data/' + page.city + '/' + page.d + '/">' + esc(r.name) + '</a>' : esc(r.name);
+    return '<div class="data-bar-row' + (isSelf ? ' is-self' : '') + '">' +
+      '<span class="data-bar-name">' + nameHtml + (isSelf ? '<small>このページ</small>' : '') + (r.n < 5 ? '<small>参考値</small>' : '') + '</span>' +
+      '<span class="data-bar-track" aria-hidden="true"><span class="data-bar-fill" style="width:' + pctOf(r.tsubo, max) + '%"></span></span>' +
+      '<span class="data-bar-val">' + manOf(r.tsubo) + '/坪<small>取引' + r.n + '件・' + fmt(r.tsubo) + '円/坪</small></span></div>';
+  }).join('');
+  return '<h2 class="cms-h2" id="neighbor-compare">' + esc(title) + '</h2>' +
+    '<div class="data-bars">' + bars + '</div>' +
+    '<p class="data-note">棒の長さは坪単価（中央値）です。' + basis + '地区ごとに取引件数が違うため、中央値だけで優劣を断定せず、価格レンジと件数もあわせてご覧ください。</p>';
+}
 function compareTableHtml(data, def) {
   if (!def.compare) return '';
   const rows = def.compare.map((name) => {
@@ -472,7 +573,7 @@ function compareTableHtml(data, def) {
     const strong = name === def.name ? ' style="font-weight:700"' : '';
     return '<tr' + strong + '><td>' + label + (name === def.name ? '（このページ）' : '') + '</td><td class="num">' + fmt(d.tsubo) + '</td><td class="num">' + fmt(d.median) + '</td><td class="num">' + (d.n < 5 ? '—' : fmt(d.q25) + '〜' + fmt(d.q75)) + '</td><td class="num">' + d.n + '</td></tr>';
   }).join('');
-  return '<h2 class="cms-h2">近隣地区との坪単価比較</h2><div class="data-table-wrap"><table class="data-table data-compare"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(def.name) + 'と近隣地区の相場比較（中央値・表は横にスクロールできます）</caption><thead><tr><th>地区名</th><th class="num">坪単価（円/坪）</th><th class="num">㎡単価（円/㎡）</th><th class="num">価格レンジ（円/㎡）</th><th class="num">取引件数</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="data-note">価格レンジは第1四分位〜第3四分位です。地区ごとに取引件数が違うため、中央値だけで優劣を断定せず、レンジと件数もあわせてご覧ください。</p>';
+  return '<div class="data-table-wrap"><table class="data-table data-compare"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(def.name) + 'と近隣地区の相場比較（中央値・表は横にスクロールできます）</caption><thead><tr><th>地区名</th><th class="num">坪単価（円/坪）</th><th class="num">㎡単価（円/㎡）</th><th class="num">価格レンジ（円/㎡）</th><th class="num">取引件数</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="data-note">価格レンジは第1四分位〜第3四分位です。地区ごとに取引件数が違うため、中央値だけで優劣を断定せず、レンジと件数もあわせてご覧ください。</p>';
 }
 // 公的地価ブロック(landPrice を持つ地区のみ。他地区は空文字=無影響)。
 // 法務反映(2026-12-21 Claude確認・条件付き可): 用途・地点を数字の直近に明記、
@@ -571,6 +672,9 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
   out.push('<div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">' + (d.n < 5 ? '—' : fmt(d.q25) + '〜' + fmt(d.q75)) + '</div><div class="rs-stat-label">価格レンジ（円/㎡）' + (d.n < 5 ? ' ※件数不足のため非表示' : '') + '</div></div>');
   out.push('<div class="rs-stat"><div class="rs-stat-num">' + d.n + '<small>件</small></div><div class="rs-stat-label">集計した取引件数</div></div>');
   out.push('</div>');
+  // 価格レンジ帯グラフは数字の帯の直下（5件未満は非表示の既存ルール維持）
+  const bandHtml = rangeBandHtml(def, d);
+  if (bandHtml) out.push(bandHtml);
   // ミニ査定は冒頭ボックス直下（2026-12-15 audit P0）。エールくん一言は miniAssessHtml 内の既存解釈行を使う
   out.push(miniAssessHtml(def, d, cityName));
   if (d.n < 5) out.push('<p class="data-note">※この地区は取引件数が5件未満のため、数字は参考値としてご覧ください（件数が少ないと1件ごとの価格の影響を受けやすくなります）。</p>');
@@ -586,7 +690,8 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
     out.push('<p class="data-note">掲載は売主様・買主様の同意をいただいたもののみ。所在地は町名までとし、番地は掲載していません。全ての実績は<a href="/results/">成約実績の一覧</a>でご覧いただけます。</p>');
   }
 
-  // 近隣地区・関連ページ
+  // 近隣地区・関連ページ（横棒グラフ＋既存の比較表。見出しはグラフ側が持つ）
+  out.push(neighborBarsHtml(data, def, d, cityName));
   out.push(compareTableHtml(data, def));
   const lpHtml = landPriceHtml(def); // 公的地価(対象地区のみ。他地区は差分なし)
   if (lpHtml) out.push(lpHtml);
@@ -710,14 +815,15 @@ function buildCityMain(data, slug, results) {
   // （クローラー・索引への影響なし）。地区数が少ない市区町村では検索欄を出さない。
   const showSearch = ds.length >= 10;
   if (showSearch) {
-    out.push('<div class="data-search"><label for="district-search">地区名で探す</label>' +
+    out.push('<div class="data-search"><label for="district-search">' + SEARCH_SVG + '地区名で探す</label>' +
       '<input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：' + esc(top ? top.name : '') + '）" aria-describedby="district-search-count">' +
       '<p id="district-search-count" class="data-search-count" aria-live="polite">全' + ds.length + '地区</p></div>');
   }
   out.push('<div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">' + esc(cityLabel(c)) + 'の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr>' +
     '<th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th>' +
     '<th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">');
-  out.push(sorted.map((d) => districtRow(d, slug, soldCountOf(d.name))).join('\n'));
+  const bandScale = Math.max(0, ...ds.map((d) => d.n < 5 ? d.median : Math.max(d.q75, d.median)));
+  out.push(sorted.map((d) => districtRow(d, slug, soldCountOf(d.name), bandScale)).join('\n'));
   out.push('</tbody></table></div>');
   if (showSearch) {
     out.push('<script>(function(){var i=document.getElementById("district-search");if(!i)return;' +
@@ -727,7 +833,7 @@ function buildCityMain(data, slug, results) {
       'rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});' +
       'cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>');
   }
-  out.push('<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>');
+  out.push('<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>');
 
   // 同じ府県の市区町村（自治体コード順で前後4件＋府県ページへの導線。羅列しない）
   const samePref = Object.keys(data.cities || {}).filter((s) => data.cities[s].pref === c.pref);
@@ -794,7 +900,7 @@ function buildPrefPage(root, data, pref) {
     out.push('<p class="data-note">当社の拠点は兵庫県川西市で、売却相談の対応は兵庫・大阪・京都を中心に行っています。' + esc(pref) + 'の物件については、所在地と状況を伺ったうえで対応できるかどうかをご案内します。</p>');
   }
   out.push(citySummaryTable(rows));
-  out.push('<p class="data-note">「地区中央値の範囲」は、その市区町村の各地区の中央値（㎡単価）のうち最小のものから最大のものまでの幅です。掲載は取引事例が3件以上ある地区を持つ市区町村分で、' + esc(pref) + 'の全ての自治体を網羅するものではありません。</p>');
+  out.push('<p class="data-note">「地区中央値の範囲」は、その市区町村の各地区の中央値（㎡単価）のうち最小のものから最大のものまでの幅で、下の帯はその位置を示しています。掲載は取引事例が3件以上ある地区を持つ市区町村分で、' + esc(pref) + 'の全ての自治体を網羅するものではありません。</p>');
   out.push('<h2 class="cms-h2">他の府県の地区別データ</h2>');
   out.push('<div class="cms-chips">' + PREF_ORDER.filter((pr) => pr !== pref && cityRows(data).some((r) => r.pref === pr)).map((pr) =>
     '<a class="cms-chip" href="/data/pref/' + PREF_SLUGS[pr] + '/">' + esc(pr) + '</a>').join('') +
@@ -928,4 +1034,4 @@ if (require.main === module) {
   console.log('[bake-data] ' + (log.join(' / ') || '変更なし'));
 }
 
-module.exports = { bakeAll, buildPage, buildMain, buildCityPage, buildPrefPage, buildDistrictPage, DISTRICT_PAGES, matchResults, isIndexableCity, tierOf, preserveSoldBadges };
+module.exports = { bakeAll, buildPage, buildMain, buildCityPage, buildPrefPage, buildDistrictPage, DISTRICT_PAGES, matchResults, isIndexableCity, tierOf, preserveSoldBadges, rangeBandHtml, neighborBarsHtml };

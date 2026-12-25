@@ -560,6 +560,26 @@
 .data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
 .data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
 .data-district-wrap thead th{position:sticky;top:0;z-index:2}
+.data-ic{width:1em;height:1em;vertical-align:-.12em}
+.data-search label .data-ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#1C3B8C}
+.data-stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.data-stars svg{width:15px;height:15px;display:block}
+.data-chart{max-width:760px;margin:18px 0 4px}
+.data-chart-title{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.data-chart svg{display:block;width:100%;height:auto}
+.data-bars{max-width:760px;margin:10px 0 4px}
+.data-bar-row{display:grid;grid-template-columns:minmax(76px,112px) 1fr minmax(96px,auto);align-items:center;gap:10px;padding:5px 0}
+.data-bar-name{font-size:14.5px;font-weight:700;line-height:1.45}
+.data-bar-name a{display:inline-block;padding:6px 0}
+.data-bar-name small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-bar-track{background:#EDE9E1;border-radius:99px;height:18px;overflow:hidden}
+.data-bar-fill{display:block;height:18px;background:#7FA6D9;border-radius:99px;min-width:6px}
+.data-bar-row.is-self .data-bar-fill{background:#1C3B8C}
+.data-bar-val{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-bar-val small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
+.data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
+.data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"奈良県","item":"https://agentyell.jp/data/pref/nara/"},{"@type":"ListItem","position":4,"name":"橿原市","item":"https://agentyell.jp/data/kashihara/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"奈良県橿原市の地区別 坪単価・相場データ（全47地区）","description":"奈良県橿原市の全47地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引339件をまとめました（2026年12月14日時点）。橿原市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/kashihara/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -627,58 +647,58 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">24,706〜158,451</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：小槻町）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全47地区</p></div>
+<div class="data-search"><label for="district-search"><svg class="data-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：小槻町）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全47地区</p></div>
 <div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">奈良県橿原市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
-<tr data-name="小槻町"><td>小槻町</td><td class="num">158,451</td><td class="num">523,805</td><td class="num">10件</td><td class="num">104,762〜169,892</td></tr>
-<tr data-name="上品寺町"><td>上品寺町</td><td class="num">146,667</td><td class="num">484,850</td><td class="num">13件</td><td class="num">125,000〜226,087</td></tr>
-<tr data-name="久米町"><td>久米町</td><td class="num">138,889</td><td class="num">459,137</td><td class="num">5件</td><td class="num">120,356〜141,176</td></tr>
-<tr data-name="八木町"><td>八木町</td><td class="num">131,250</td><td class="num">433,884</td><td class="num">7件</td><td class="num">127,191〜200,000</td></tr>
-<tr data-name="小綱町"><td>小綱町</td><td class="num">131,034</td><td class="num">433,170</td><td class="num">7件</td><td class="num">90,909〜435,672</td></tr>
-<tr data-name="地黄町"><td>地黄町</td><td class="num">130,303</td><td class="num">430,754</td><td class="num">11件</td><td class="num">97,561〜251,581</td></tr>
-<tr data-name="内膳町"><td>内膳町<span class="data-ref">参考値</span></td><td class="num">118,841</td><td class="num">392,863</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="南八木町"><td>南八木町<span class="data-ref">参考値</span></td><td class="num">115,000</td><td class="num">380,165</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="光陽町"><td>光陽町<span class="data-ref">参考値</span></td><td class="num">108,571</td><td class="num">358,912</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="常盤町"><td>常盤町<span class="data-ref">参考値</span></td><td class="num">103,704</td><td class="num">342,823</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="豊田町"><td>豊田町</td><td class="num">103,448</td><td class="num">341,977</td><td class="num">7件</td><td class="num">94,326〜198,156</td></tr>
-<tr data-name="新口町"><td>新口町</td><td class="num">100,000</td><td class="num">330,579</td><td class="num">9件</td><td class="num">95,652〜111,111</td></tr>
-<tr data-name="石川町"><td>石川町<span class="data-ref">参考値</span></td><td class="num">100,000</td><td class="num">330,579</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="縄手町"><td>縄手町</td><td class="num">96,552</td><td class="num">319,180</td><td class="num">6件</td><td class="num">40,000〜133,414</td></tr>
-<tr data-name="四条町"><td>四条町</td><td class="num">93,333</td><td class="num">308,539</td><td class="num">13件</td><td class="num">60,606〜106,667</td></tr>
-<tr data-name="高殿町"><td>高殿町<span class="data-ref">参考値</span></td><td class="num">92,574</td><td class="num">306,030</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="法花寺町"><td>法花寺町<span class="data-ref">参考値</span></td><td class="num">90,909</td><td class="num">300,526</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="菖蒲町"><td>菖蒲町</td><td class="num">90,909</td><td class="num">300,526</td><td class="num">14件</td><td class="num">60,606〜104,545</td></tr>
-<tr data-name="五井町"><td>五井町</td><td class="num">88,000</td><td class="num">290,909</td><td class="num">5件</td><td class="num">84,906〜99,477</td></tr>
-<tr data-name="城殿町"><td>城殿町</td><td class="num">87,760</td><td class="num">290,116</td><td class="num">7件</td><td class="num">18,000〜138,462</td></tr>
-<tr data-name="醍醐町"><td>醍醐町</td><td class="num">84,848</td><td class="num">280,489</td><td class="num">7件</td><td class="num">55,357〜113,043</td></tr>
-<tr data-name="五条野町"><td>五条野町</td><td class="num">84,653</td><td class="num">279,845</td><td class="num">6件</td><td class="num">83,330〜117,656</td></tr>
-<tr data-name="古川町"><td>古川町<span class="data-ref">参考値</span></td><td class="num">84,444</td><td class="num">279,154</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="大久保町"><td>大久保町</td><td class="num">82,051</td><td class="num">271,243</td><td class="num">6件</td><td class="num">50,435〜96,296</td></tr>
-<tr data-name="木原町"><td>木原町</td><td class="num">80,107</td><td class="num">264,817</td><td class="num">5件</td><td class="num">60,606〜82,927</td></tr>
-<tr data-name="石原田町"><td>石原田町</td><td class="num">79,192</td><td class="num">261,792</td><td class="num">6件</td><td class="num">70,833〜93,333</td></tr>
-<tr data-name="北妙法寺町"><td>北妙法寺町</td><td class="num">79,147</td><td class="num">261,643</td><td class="num">10件</td><td class="num">32,099〜112,806</td></tr>
-<tr data-name="葛本町"><td>葛本町</td><td class="num">77,778</td><td class="num">257,117</td><td class="num">10件</td><td class="num">54,000〜102,564</td></tr>
-<tr data-name="曲川町"><td>曲川町</td><td class="num">76,923</td><td class="num">254,291</td><td class="num">8件</td><td class="num">36,364〜100,000</td></tr>
-<tr data-name="今井町"><td>今井町</td><td class="num">74,286</td><td class="num">245,574</td><td class="num">8件</td><td class="num">61,538〜121,212</td></tr>
-<tr data-name="中曽司町"><td>中曽司町</td><td class="num">73,913</td><td class="num">244,340</td><td class="num">22件</td><td class="num">58,824〜96,296</td></tr>
-<tr data-name="白橿町"><td>白橿町</td><td class="num">73,077</td><td class="num">241,577</td><td class="num">14件</td><td class="num">50,000〜117,449</td></tr>
-<tr data-name="東坊城町"><td>東坊城町</td><td class="num">68,421</td><td class="num">226,185</td><td class="num">8件</td><td class="num">36,364〜86,667</td></tr>
-<tr data-name="土橋町"><td>土橋町</td><td class="num">66,667</td><td class="num">220,387</td><td class="num">8件</td><td class="num">58,333〜80,000</td></tr>
-<tr data-name="西池尻町"><td>西池尻町</td><td class="num">65,648</td><td class="num">217,018</td><td class="num">8件</td><td class="num">51,351〜77,756</td></tr>
-<tr data-name="山之坊町"><td>山之坊町</td><td class="num">61,538</td><td class="num">203,431</td><td class="num">8件</td><td class="num">44,444〜77,778</td></tr>
-<tr data-name="小房町"><td>小房町<span class="data-ref">参考値</span></td><td class="num">58,197</td><td class="num">192,387</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="出合町"><td>出合町</td><td class="num">55,000</td><td class="num">181,818</td><td class="num">6件</td><td class="num">50,000〜60,870</td></tr>
-<tr data-name="見瀬町"><td>見瀬町</td><td class="num">50,000</td><td class="num">165,289</td><td class="num">9件</td><td class="num">35,714〜64,617</td></tr>
-<tr data-name="雲梯町"><td>雲梯町<span class="data-ref">参考値</span></td><td class="num">49,091</td><td class="num">162,284</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="膳夫町"><td>膳夫町<span class="data-ref">参考値</span></td><td class="num">46,373</td><td class="num">153,299</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="曽我町"><td>曽我町</td><td class="num">46,154</td><td class="num">152,575</td><td class="num">11件</td><td class="num">15,000〜100,000</td></tr>
-<tr data-name="出垣内町"><td>出垣内町<span class="data-ref">参考値</span></td><td class="num">44,444</td><td class="num">146,922</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="川西町"><td>川西町</td><td class="num">42,500</td><td class="num">140,496</td><td class="num">7件</td><td class="num">30,909〜47,059</td></tr>
-<tr data-name="十市町"><td>十市町</td><td class="num">38,889</td><td class="num">128,559</td><td class="num">9件</td><td class="num">30,667〜80,952</td></tr>
-<tr data-name="田中町"><td>田中町</td><td class="num">36,869</td><td class="num">121,881</td><td class="num">6件</td><td class="num">19,378〜41,270</td></tr>
-<tr data-name="中町"><td>中町<span class="data-ref">参考値</span></td><td class="num">24,706</td><td class="num">81,673</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="小槻町"><td>小槻町</td><td class="num">158,451<span class="data-band" aria-hidden="true"><i style="left:24.0%;width:14.9%"></i><b style="left:36.4%"></b></span></td><td class="num">523,805</td><td class="num">10件</td><td class="num">104,762〜169,892</td></tr>
+<tr data-name="上品寺町"><td>上品寺町</td><td class="num">146,667<span class="data-band" aria-hidden="true"><i style="left:28.7%;width:23.2%"></i><b style="left:33.7%"></b></span></td><td class="num">484,850</td><td class="num">13件</td><td class="num">125,000〜226,087</td></tr>
+<tr data-name="久米町"><td>久米町</td><td class="num">138,889<span class="data-band" aria-hidden="true"><i style="left:27.6%;width:4.8%"></i><b style="left:31.9%"></b></span></td><td class="num">459,137</td><td class="num">5件</td><td class="num">120,356〜141,176</td></tr>
+<tr data-name="八木町"><td>八木町</td><td class="num">131,250<span class="data-band" aria-hidden="true"><i style="left:29.2%;width:16.7%"></i><b style="left:30.1%"></b></span></td><td class="num">433,884</td><td class="num">7件</td><td class="num">127,191〜200,000</td></tr>
+<tr data-name="小綱町"><td>小綱町</td><td class="num">131,034<span class="data-band" aria-hidden="true"><i style="left:20.9%;width:79.1%"></i><b style="left:30.1%"></b></span></td><td class="num">433,170</td><td class="num">7件</td><td class="num">90,909〜435,672</td></tr>
+<tr data-name="地黄町"><td>地黄町</td><td class="num">130,303<span class="data-band" aria-hidden="true"><i style="left:22.4%;width:35.4%"></i><b style="left:29.9%"></b></span></td><td class="num">430,754</td><td class="num">11件</td><td class="num">97,561〜251,581</td></tr>
+<tr data-name="内膳町"><td>内膳町<span class="data-ref">参考値</span></td><td class="num">118,841<span class="data-band" aria-hidden="true"><b style="left:27.3%"></b></span></td><td class="num">392,863</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="南八木町"><td>南八木町<span class="data-ref">参考値</span></td><td class="num">115,000<span class="data-band" aria-hidden="true"><b style="left:26.4%"></b></span></td><td class="num">380,165</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="光陽町"><td>光陽町<span class="data-ref">参考値</span></td><td class="num">108,571<span class="data-band" aria-hidden="true"><b style="left:24.9%"></b></span></td><td class="num">358,912</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="常盤町"><td>常盤町<span class="data-ref">参考値</span></td><td class="num">103,704<span class="data-band" aria-hidden="true"><b style="left:23.8%"></b></span></td><td class="num">342,823</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="豊田町"><td>豊田町</td><td class="num">103,448<span class="data-band" aria-hidden="true"><i style="left:21.7%;width:23.8%"></i><b style="left:23.7%"></b></span></td><td class="num">341,977</td><td class="num">7件</td><td class="num">94,326〜198,156</td></tr>
+<tr data-name="新口町"><td>新口町</td><td class="num">100,000<span class="data-band" aria-hidden="true"><i style="left:22.0%;width:3.5%"></i><b style="left:23.0%"></b></span></td><td class="num">330,579</td><td class="num">9件</td><td class="num">95,652〜111,111</td></tr>
+<tr data-name="石川町"><td>石川町<span class="data-ref">参考値</span></td><td class="num">100,000<span class="data-band" aria-hidden="true"><b style="left:23.0%"></b></span></td><td class="num">330,579</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="縄手町"><td>縄手町</td><td class="num">96,552<span class="data-band" aria-hidden="true"><i style="left:9.2%;width:21.4%"></i><b style="left:22.2%"></b></span></td><td class="num">319,180</td><td class="num">6件</td><td class="num">40,000〜133,414</td></tr>
+<tr data-name="四条町"><td>四条町</td><td class="num">93,333<span class="data-band" aria-hidden="true"><i style="left:13.9%;width:10.6%"></i><b style="left:21.4%"></b></span></td><td class="num">308,539</td><td class="num">13件</td><td class="num">60,606〜106,667</td></tr>
+<tr data-name="高殿町"><td>高殿町<span class="data-ref">参考値</span></td><td class="num">92,574<span class="data-band" aria-hidden="true"><b style="left:21.2%"></b></span></td><td class="num">306,030</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="法花寺町"><td>法花寺町<span class="data-ref">参考値</span></td><td class="num">90,909<span class="data-band" aria-hidden="true"><b style="left:20.9%"></b></span></td><td class="num">300,526</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="菖蒲町"><td>菖蒲町</td><td class="num">90,909<span class="data-band" aria-hidden="true"><i style="left:13.9%;width:10.1%"></i><b style="left:20.9%"></b></span></td><td class="num">300,526</td><td class="num">14件</td><td class="num">60,606〜104,545</td></tr>
+<tr data-name="五井町"><td>五井町</td><td class="num">88,000<span class="data-band" aria-hidden="true"><i style="left:19.5%;width:3.3%"></i><b style="left:20.2%"></b></span></td><td class="num">290,909</td><td class="num">5件</td><td class="num">84,906〜99,477</td></tr>
+<tr data-name="城殿町"><td>城殿町</td><td class="num">87,760<span class="data-band" aria-hidden="true"><i style="left:4.1%;width:27.6%"></i><b style="left:20.1%"></b></span></td><td class="num">290,116</td><td class="num">7件</td><td class="num">18,000〜138,462</td></tr>
+<tr data-name="醍醐町"><td>醍醐町</td><td class="num">84,848<span class="data-band" aria-hidden="true"><i style="left:12.7%;width:13.2%"></i><b style="left:19.5%"></b></span></td><td class="num">280,489</td><td class="num">7件</td><td class="num">55,357〜113,043</td></tr>
+<tr data-name="五条野町"><td>五条野町</td><td class="num">84,653<span class="data-band" aria-hidden="true"><i style="left:19.1%;width:7.9%"></i><b style="left:19.4%"></b></span></td><td class="num">279,845</td><td class="num">6件</td><td class="num">83,330〜117,656</td></tr>
+<tr data-name="古川町"><td>古川町<span class="data-ref">参考値</span></td><td class="num">84,444<span class="data-band" aria-hidden="true"><b style="left:19.4%"></b></span></td><td class="num">279,154</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="大久保町"><td>大久保町</td><td class="num">82,051<span class="data-band" aria-hidden="true"><i style="left:11.6%;width:10.5%"></i><b style="left:18.8%"></b></span></td><td class="num">271,243</td><td class="num">6件</td><td class="num">50,435〜96,296</td></tr>
+<tr data-name="木原町"><td>木原町</td><td class="num">80,107<span class="data-band" aria-hidden="true"><i style="left:13.9%;width:5.1%"></i><b style="left:18.4%"></b></span></td><td class="num">264,817</td><td class="num">5件</td><td class="num">60,606〜82,927</td></tr>
+<tr data-name="石原田町"><td>石原田町</td><td class="num">79,192<span class="data-band" aria-hidden="true"><i style="left:16.3%;width:5.2%"></i><b style="left:18.2%"></b></span></td><td class="num">261,792</td><td class="num">6件</td><td class="num">70,833〜93,333</td></tr>
+<tr data-name="北妙法寺町"><td>北妙法寺町</td><td class="num">79,147<span class="data-band" aria-hidden="true"><i style="left:7.4%;width:18.5%"></i><b style="left:18.2%"></b></span></td><td class="num">261,643</td><td class="num">10件</td><td class="num">32,099〜112,806</td></tr>
+<tr data-name="葛本町"><td>葛本町</td><td class="num">77,778<span class="data-band" aria-hidden="true"><i style="left:12.4%;width:11.1%"></i><b style="left:17.9%"></b></span></td><td class="num">257,117</td><td class="num">10件</td><td class="num">54,000〜102,564</td></tr>
+<tr data-name="曲川町"><td>曲川町</td><td class="num">76,923<span class="data-band" aria-hidden="true"><i style="left:8.3%;width:14.6%"></i><b style="left:17.7%"></b></span></td><td class="num">254,291</td><td class="num">8件</td><td class="num">36,364〜100,000</td></tr>
+<tr data-name="今井町"><td>今井町</td><td class="num">74,286<span class="data-band" aria-hidden="true"><i style="left:14.1%;width:13.7%"></i><b style="left:17.1%"></b></span></td><td class="num">245,574</td><td class="num">8件</td><td class="num">61,538〜121,212</td></tr>
+<tr data-name="中曽司町"><td>中曽司町</td><td class="num">73,913<span class="data-band" aria-hidden="true"><i style="left:13.5%;width:8.6%"></i><b style="left:17.0%"></b></span></td><td class="num">244,340</td><td class="num">22件</td><td class="num">58,824〜96,296</td></tr>
+<tr data-name="白橿町"><td>白橿町</td><td class="num">73,077<span class="data-band" aria-hidden="true"><i style="left:11.5%;width:15.5%"></i><b style="left:16.8%"></b></span></td><td class="num">241,577</td><td class="num">14件</td><td class="num">50,000〜117,449</td></tr>
+<tr data-name="東坊城町"><td>東坊城町</td><td class="num">68,421<span class="data-band" aria-hidden="true"><i style="left:8.3%;width:11.5%"></i><b style="left:15.7%"></b></span></td><td class="num">226,185</td><td class="num">8件</td><td class="num">36,364〜86,667</td></tr>
+<tr data-name="土橋町"><td>土橋町</td><td class="num">66,667<span class="data-band" aria-hidden="true"><i style="left:13.4%;width:5%"></i><b style="left:15.3%"></b></span></td><td class="num">220,387</td><td class="num">8件</td><td class="num">58,333〜80,000</td></tr>
+<tr data-name="西池尻町"><td>西池尻町</td><td class="num">65,648<span class="data-band" aria-hidden="true"><i style="left:11.8%;width:6.1%"></i><b style="left:15.1%"></b></span></td><td class="num">217,018</td><td class="num">8件</td><td class="num">51,351〜77,756</td></tr>
+<tr data-name="山之坊町"><td>山之坊町</td><td class="num">61,538<span class="data-band" aria-hidden="true"><i style="left:10.2%;width:7.7%"></i><b style="left:14.1%"></b></span></td><td class="num">203,431</td><td class="num">8件</td><td class="num">44,444〜77,778</td></tr>
+<tr data-name="小房町"><td>小房町<span class="data-ref">参考値</span></td><td class="num">58,197<span class="data-band" aria-hidden="true"><b style="left:13.4%"></b></span></td><td class="num">192,387</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="出合町"><td>出合町</td><td class="num">55,000<span class="data-band" aria-hidden="true"><i style="left:11.5%;width:2.5%"></i><b style="left:12.6%"></b></span></td><td class="num">181,818</td><td class="num">6件</td><td class="num">50,000〜60,870</td></tr>
+<tr data-name="見瀬町"><td>見瀬町</td><td class="num">50,000<span class="data-band" aria-hidden="true"><i style="left:8.2%;width:6.6%"></i><b style="left:11.5%"></b></span></td><td class="num">165,289</td><td class="num">9件</td><td class="num">35,714〜64,617</td></tr>
+<tr data-name="雲梯町"><td>雲梯町<span class="data-ref">参考値</span></td><td class="num">49,091<span class="data-band" aria-hidden="true"><b style="left:11.3%"></b></span></td><td class="num">162,284</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="膳夫町"><td>膳夫町<span class="data-ref">参考値</span></td><td class="num">46,373<span class="data-band" aria-hidden="true"><b style="left:10.6%"></b></span></td><td class="num">153,299</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="曽我町"><td>曽我町</td><td class="num">46,154<span class="data-band" aria-hidden="true"><i style="left:3.4%;width:19.5%"></i><b style="left:10.6%"></b></span></td><td class="num">152,575</td><td class="num">11件</td><td class="num">15,000〜100,000</td></tr>
+<tr data-name="出垣内町"><td>出垣内町<span class="data-ref">参考値</span></td><td class="num">44,444<span class="data-band" aria-hidden="true"><b style="left:10.2%"></b></span></td><td class="num">146,922</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="川西町"><td>川西町</td><td class="num">42,500<span class="data-band" aria-hidden="true"><i style="left:7.1%;width:3.7%"></i><b style="left:9.8%"></b></span></td><td class="num">140,496</td><td class="num">7件</td><td class="num">30,909〜47,059</td></tr>
+<tr data-name="十市町"><td>十市町</td><td class="num">38,889<span class="data-band" aria-hidden="true"><i style="left:7.0%;width:11.5%"></i><b style="left:8.9%"></b></span></td><td class="num">128,559</td><td class="num">9件</td><td class="num">30,667〜80,952</td></tr>
+<tr data-name="田中町"><td>田中町</td><td class="num">36,869<span class="data-band" aria-hidden="true"><i style="left:4.4%;width:5%"></i><b style="left:8.5%"></b></span></td><td class="num">121,881</td><td class="num">6件</td><td class="num">19,378〜41,270</td></tr>
+<tr data-name="中町"><td>中町<span class="data-ref">参考値</span></td><td class="num">24,706<span class="data-band" aria-hidden="true"><b style="left:5.7%"></b></span></td><td class="num">81,673</td><td class="num">3件</td><td class="num">—</td></tr>
 </tbody></table></div>
 <script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
-<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
+<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/nara/">奈良市<small>119地区</small></a><a class="cms-chip" href="/data/yamatotakada/">大和高田市<small>32地区</small></a><a class="cms-chip" href="/data/yamatokoriyama/">大和郡山市<small>33地区</small></a><a class="cms-chip" href="/data/tenri/">天理市<small>28地区</small></a><a class="cms-chip" href="/data/sakurai/">桜井市<small>24地区</small></a><a class="cms-chip" href="/data/gojo/">五條市<small>7地区</small></a><a class="cms-chip" href="/data/gose/">御所市<small>8地区</small></a><a class="cms-chip" href="/data/ikoma/">生駒市<small>47地区</small></a><a class="cms-chip" href="/data/pref/nara/">奈良県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>
 <h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener" style="word-break:break-all">https://www.reinfolib.mlit.go.jp/</a>）をもとに、当社が集計・作成したものです</dd><dt>集計時点</dt><dd>2026年12月14日時点の公表データをもとに集計（公表済みの最新は2026年第2四半期までの取引。国土交通省の公表は四半期ごとです）</dd><dt>中央値</dt><dd>地区内の取引の㎡単価を安い順に並べたときの真ん中の値です。新しい取引ほど重く反映しています（1年古くなるごとに重みを下げます）。土地のみの取引が少ない地区は、土地付き建物の取引から建物の価値を推定で差し引いた単価も含みます。極端に小さい・大きい面積の取引は除外しています。</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です。取引件数が5件未満の地区では表示していません</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>

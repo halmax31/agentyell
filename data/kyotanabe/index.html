@@ -560,6 +560,26 @@
 .data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
 .data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
 .data-district-wrap thead th{position:sticky;top:0;z-index:2}
+.data-ic{width:1em;height:1em;vertical-align:-.12em}
+.data-search label .data-ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#1C3B8C}
+.data-stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.data-stars svg{width:15px;height:15px;display:block}
+.data-chart{max-width:760px;margin:18px 0 4px}
+.data-chart-title{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.data-chart svg{display:block;width:100%;height:auto}
+.data-bars{max-width:760px;margin:10px 0 4px}
+.data-bar-row{display:grid;grid-template-columns:minmax(76px,112px) 1fr minmax(96px,auto);align-items:center;gap:10px;padding:5px 0}
+.data-bar-name{font-size:14.5px;font-weight:700;line-height:1.45}
+.data-bar-name a{display:inline-block;padding:6px 0}
+.data-bar-name small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-bar-track{background:#EDE9E1;border-radius:99px;height:18px;overflow:hidden}
+.data-bar-fill{display:block;height:18px;background:#7FA6D9;border-radius:99px;min-width:6px}
+.data-bar-row.is-self .data-bar-fill{background:#1C3B8C}
+.data-bar-val{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-bar-val small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
+.data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
+.data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"京都府","item":"https://agentyell.jp/data/pref/kyoto/"},{"@type":"ListItem","position":4,"name":"京田辺市","item":"https://agentyell.jp/data/kyotanabe/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"京都府京田辺市の地区別 坪単価・相場データ（全30地区）","description":"京都府京田辺市の全30地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引173件をまとめました（2026年12月14日時点）。京田辺市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/kyotanabe/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -626,41 +646,41 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">75,676〜461,419</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：田辺南田）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全30地区</p></div>
+<div class="data-search"><label for="district-search"><svg class="data-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：田辺南田）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全30地区</p></div>
 <div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">京都府京田辺市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
-<tr data-name="田辺南田"><td>田辺南田<span class="data-ref">参考値</span></td><td class="num">461,419</td><td class="num">1,525,352</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="田辺中央"><td>田辺中央<span class="data-ref">参考値</span></td><td class="num">335,658</td><td class="num">1,109,613</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="河原食田"><td>河原食田<span class="data-ref">参考値</span></td><td class="num">300,000</td><td class="num">991,736</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="山手南"><td>山手南</td><td class="num">261,290</td><td class="num">863,769</td><td class="num">6件</td><td class="num">242,175〜261,905</td></tr>
-<tr data-name="山手西"><td>山手西</td><td class="num">254,383</td><td class="num">840,936</td><td class="num">11件</td><td class="num">240,741〜262,271</td></tr>
-<tr data-name="興戸地蔵谷"><td>興戸地蔵谷</td><td class="num">252,213</td><td class="num">833,762</td><td class="num">6件</td><td class="num">180,952〜412,213</td></tr>
-<tr data-name="松井ケ丘"><td>松井ケ丘</td><td class="num">234,783</td><td class="num">776,142</td><td class="num">14件</td><td class="num">166,933〜242,424</td></tr>
-<tr data-name="田辺勇田"><td>田辺勇田<span class="data-ref">参考値</span></td><td class="num">232,847</td><td class="num">769,742</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="山手東"><td>山手東<span class="data-ref">参考値</span></td><td class="num">231,250</td><td class="num">764,463</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="大住責谷"><td>大住責谷</td><td class="num">216,197</td><td class="num">714,701</td><td class="num">6件</td><td class="num">173,984〜412,213</td></tr>
-<tr data-name="薪山垣外"><td>薪山垣外</td><td class="num">211,419</td><td class="num">698,906</td><td class="num">7件</td><td class="num">160,000〜231,419</td></tr>
-<tr data-name="花住坂"><td>花住坂</td><td class="num">183,784</td><td class="num">607,550</td><td class="num">6件</td><td class="num">155,556〜200,000</td></tr>
-<tr data-name="興戸南鉾立"><td>興戸南鉾立</td><td class="num">166,181</td><td class="num">549,359</td><td class="num">6件</td><td class="num">137,778〜204,410</td></tr>
-<tr data-name="大住ケ丘"><td>大住ケ丘</td><td class="num">150,000</td><td class="num">495,868</td><td class="num">8件</td><td class="num">141,935〜158,824</td></tr>
-<tr data-name="東古森"><td>東古森</td><td class="num">144,444</td><td class="num">477,501</td><td class="num">9件</td><td class="num">96,154〜156,888</td></tr>
-<tr data-name="薪西山"><td>薪西山<span class="data-ref">参考値</span></td><td class="num">142,857</td><td class="num">472,255</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="薪天神堂"><td>薪天神堂<span class="data-ref">参考値</span></td><td class="num">142,602</td><td class="num">471,412</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="草内八田"><td>草内八田</td><td class="num">140,000</td><td class="num">462,810</td><td class="num">6件</td><td class="num">130,000〜142,857</td></tr>
-<tr data-name="東鍵田"><td>東鍵田<span class="data-ref">参考値</span></td><td class="num">136,842</td><td class="num">452,370</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="薪堀切谷"><td>薪堀切谷<span class="data-ref">参考値</span></td><td class="num">136,000</td><td class="num">449,587</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="同志社山手"><td>同志社山手</td><td class="num">135,529</td><td class="num">448,030</td><td class="num">15件</td><td class="num">123,748〜158,241</td></tr>
-<tr data-name="東西神屋"><td>東西神屋</td><td class="num">118,182</td><td class="num">390,684</td><td class="num">6件</td><td class="num">80,000〜221,753</td></tr>
-<tr data-name="三山木中央"><td>三山木中央</td><td class="num">116,667</td><td class="num">385,676</td><td class="num">5件</td><td class="num">111,111〜223,659</td></tr>
-<tr data-name="田辺狐川"><td>田辺狐川</td><td class="num">114,197</td><td class="num">377,511</td><td class="num">5件</td><td class="num">110,526〜141,667</td></tr>
-<tr data-name="薪岸ノ下"><td>薪岸ノ下<span class="data-ref">参考値</span></td><td class="num">107,864</td><td class="num">356,575</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="三山木南山"><td>三山木南山<span class="data-ref">参考値</span></td><td class="num">104,695</td><td class="num">346,099</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="草内山科"><td>草内山科</td><td class="num">103,704</td><td class="num">342,823</td><td class="num">7件</td><td class="num">88,235〜125,000</td></tr>
-<tr data-name="大住大坪"><td>大住大坪<span class="data-ref">参考値</span></td><td class="num">100,000</td><td class="num">330,579</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="三山木野神"><td>三山木野神</td><td class="num">97,059</td><td class="num">320,856</td><td class="num">5件</td><td class="num">89,286〜145,455</td></tr>
-<tr data-name="草内穴口"><td>草内穴口<span class="data-ref">参考値</span></td><td class="num">75,676</td><td class="num">250,169</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="田辺南田"><td>田辺南田<span class="data-ref">参考値</span></td><td class="num">461,419<span class="data-band" aria-hidden="true"><b style="left:100.0%"></b></span></td><td class="num">1,525,352</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="田辺中央"><td>田辺中央<span class="data-ref">参考値</span></td><td class="num">335,658<span class="data-band" aria-hidden="true"><b style="left:72.7%"></b></span></td><td class="num">1,109,613</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="河原食田"><td>河原食田<span class="data-ref">参考値</span></td><td class="num">300,000<span class="data-band" aria-hidden="true"><b style="left:65.0%"></b></span></td><td class="num">991,736</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="山手南"><td>山手南</td><td class="num">261,290<span class="data-band" aria-hidden="true"><i style="left:52.5%;width:4.3%"></i><b style="left:56.6%"></b></span></td><td class="num">863,769</td><td class="num">6件</td><td class="num">242,175〜261,905</td></tr>
+<tr data-name="山手西"><td>山手西</td><td class="num">254,383<span class="data-band" aria-hidden="true"><i style="left:52.2%;width:4.7%"></i><b style="left:55.1%"></b></span></td><td class="num">840,936</td><td class="num">11件</td><td class="num">240,741〜262,271</td></tr>
+<tr data-name="興戸地蔵谷"><td>興戸地蔵谷</td><td class="num">252,213<span class="data-band" aria-hidden="true"><i style="left:39.2%;width:50.1%"></i><b style="left:54.7%"></b></span></td><td class="num">833,762</td><td class="num">6件</td><td class="num">180,952〜412,213</td></tr>
+<tr data-name="松井ケ丘"><td>松井ケ丘</td><td class="num">234,783<span class="data-band" aria-hidden="true"><i style="left:36.2%;width:16.4%"></i><b style="left:50.9%"></b></span></td><td class="num">776,142</td><td class="num">14件</td><td class="num">166,933〜242,424</td></tr>
+<tr data-name="田辺勇田"><td>田辺勇田<span class="data-ref">参考値</span></td><td class="num">232,847<span class="data-band" aria-hidden="true"><b style="left:50.5%"></b></span></td><td class="num">769,742</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="山手東"><td>山手東<span class="data-ref">参考値</span></td><td class="num">231,250<span class="data-band" aria-hidden="true"><b style="left:50.1%"></b></span></td><td class="num">764,463</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="大住責谷"><td>大住責谷</td><td class="num">216,197<span class="data-band" aria-hidden="true"><i style="left:37.7%;width:51.6%"></i><b style="left:46.9%"></b></span></td><td class="num">714,701</td><td class="num">6件</td><td class="num">173,984〜412,213</td></tr>
+<tr data-name="薪山垣外"><td>薪山垣外</td><td class="num">211,419<span class="data-band" aria-hidden="true"><i style="left:34.7%;width:15.5%"></i><b style="left:45.8%"></b></span></td><td class="num">698,906</td><td class="num">7件</td><td class="num">160,000〜231,419</td></tr>
+<tr data-name="花住坂"><td>花住坂</td><td class="num">183,784<span class="data-band" aria-hidden="true"><i style="left:33.7%;width:9.6%"></i><b style="left:39.8%"></b></span></td><td class="num">607,550</td><td class="num">6件</td><td class="num">155,556〜200,000</td></tr>
+<tr data-name="興戸南鉾立"><td>興戸南鉾立</td><td class="num">166,181<span class="data-band" aria-hidden="true"><i style="left:29.9%;width:14.4%"></i><b style="left:36.0%"></b></span></td><td class="num">549,359</td><td class="num">6件</td><td class="num">137,778〜204,410</td></tr>
+<tr data-name="大住ケ丘"><td>大住ケ丘</td><td class="num">150,000<span class="data-band" aria-hidden="true"><i style="left:30.8%;width:3.7%"></i><b style="left:32.5%"></b></span></td><td class="num">495,868</td><td class="num">8件</td><td class="num">141,935〜158,824</td></tr>
+<tr data-name="東古森"><td>東古森</td><td class="num">144,444<span class="data-band" aria-hidden="true"><i style="left:20.8%;width:13.2%"></i><b style="left:31.3%"></b></span></td><td class="num">477,501</td><td class="num">9件</td><td class="num">96,154〜156,888</td></tr>
+<tr data-name="薪西山"><td>薪西山<span class="data-ref">参考値</span></td><td class="num">142,857<span class="data-band" aria-hidden="true"><b style="left:31.0%"></b></span></td><td class="num">472,255</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="薪天神堂"><td>薪天神堂<span class="data-ref">参考値</span></td><td class="num">142,602<span class="data-band" aria-hidden="true"><b style="left:30.9%"></b></span></td><td class="num">471,412</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="草内八田"><td>草内八田</td><td class="num">140,000<span class="data-band" aria-hidden="true"><i style="left:28.2%;width:2.8%"></i><b style="left:30.3%"></b></span></td><td class="num">462,810</td><td class="num">6件</td><td class="num">130,000〜142,857</td></tr>
+<tr data-name="東鍵田"><td>東鍵田<span class="data-ref">参考値</span></td><td class="num">136,842<span class="data-band" aria-hidden="true"><b style="left:29.7%"></b></span></td><td class="num">452,370</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="薪堀切谷"><td>薪堀切谷<span class="data-ref">参考値</span></td><td class="num">136,000<span class="data-band" aria-hidden="true"><b style="left:29.5%"></b></span></td><td class="num">449,587</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="同志社山手"><td>同志社山手</td><td class="num">135,529<span class="data-band" aria-hidden="true"><i style="left:26.8%;width:7.5%"></i><b style="left:29.4%"></b></span></td><td class="num">448,030</td><td class="num">15件</td><td class="num">123,748〜158,241</td></tr>
+<tr data-name="東西神屋"><td>東西神屋</td><td class="num">118,182<span class="data-band" aria-hidden="true"><i style="left:17.3%;width:30.7%"></i><b style="left:25.6%"></b></span></td><td class="num">390,684</td><td class="num">6件</td><td class="num">80,000〜221,753</td></tr>
+<tr data-name="三山木中央"><td>三山木中央</td><td class="num">116,667<span class="data-band" aria-hidden="true"><i style="left:24.1%;width:24.4%"></i><b style="left:25.3%"></b></span></td><td class="num">385,676</td><td class="num">5件</td><td class="num">111,111〜223,659</td></tr>
+<tr data-name="田辺狐川"><td>田辺狐川</td><td class="num">114,197<span class="data-band" aria-hidden="true"><i style="left:24.0%;width:6.7%"></i><b style="left:24.7%"></b></span></td><td class="num">377,511</td><td class="num">5件</td><td class="num">110,526〜141,667</td></tr>
+<tr data-name="薪岸ノ下"><td>薪岸ノ下<span class="data-ref">参考値</span></td><td class="num">107,864<span class="data-band" aria-hidden="true"><b style="left:23.4%"></b></span></td><td class="num">356,575</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="三山木南山"><td>三山木南山<span class="data-ref">参考値</span></td><td class="num">104,695<span class="data-band" aria-hidden="true"><b style="left:22.7%"></b></span></td><td class="num">346,099</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="草内山科"><td>草内山科</td><td class="num">103,704<span class="data-band" aria-hidden="true"><i style="left:19.1%;width:8%"></i><b style="left:22.5%"></b></span></td><td class="num">342,823</td><td class="num">7件</td><td class="num">88,235〜125,000</td></tr>
+<tr data-name="大住大坪"><td>大住大坪<span class="data-ref">参考値</span></td><td class="num">100,000<span class="data-band" aria-hidden="true"><b style="left:21.7%"></b></span></td><td class="num">330,579</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="三山木野神"><td>三山木野神</td><td class="num">97,059<span class="data-band" aria-hidden="true"><i style="left:19.4%;width:12.2%"></i><b style="left:21.0%"></b></span></td><td class="num">320,856</td><td class="num">5件</td><td class="num">89,286〜145,455</td></tr>
+<tr data-name="草内穴口"><td>草内穴口<span class="data-ref">参考値</span></td><td class="num">75,676<span class="data-band" aria-hidden="true"><b style="left:16.4%"></b></span></td><td class="num">250,169</td><td class="num">4件</td><td class="num">—</td></tr>
 </tbody></table></div>
 <script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
-<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
+<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/joyo/">城陽市<small>8地区</small></a><a class="cms-chip" href="/data/muko/">向日市<small>5地区</small></a><a class="cms-chip" href="/data/nagaokakyo/">長岡京市<small>28地区</small></a><a class="cms-chip" href="/data/yawata/">八幡市<small>7地区</small></a><a class="cms-chip" href="/data/kyotango/">京丹後市<small>17地区</small></a><a class="cms-chip" href="/data/nantan/">南丹市<small>14地区</small></a><a class="cms-chip" href="/data/kizugawa/">木津川市<small>18地区</small></a><a class="cms-chip" href="/data/oyamazaki/">大山崎町<small>3地区</small></a><a class="cms-chip" href="/data/pref/kyoto/">京都府の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>
 <h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener" style="word-break:break-all">https://www.reinfolib.mlit.go.jp/</a>）をもとに、当社が集計・作成したものです</dd><dt>集計時点</dt><dd>2026年12月14日時点の公表データをもとに集計（公表済みの最新は2026年第2四半期までの取引。国土交通省の公表は四半期ごとです）</dd><dt>中央値</dt><dd>地区内の取引の㎡単価を安い順に並べたときの真ん中の値です。新しい取引ほど重く反映しています（1年古くなるごとに重みを下げます）。土地のみの取引が少ない地区は、土地付き建物の取引から建物の価値を推定で差し引いた単価も含みます。極端に小さい・大きい面積の取引は除外しています。</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です。取引件数が5件未満の地区では表示していません</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>

@@ -560,6 +560,26 @@
 .data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
 .data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
 .data-district-wrap thead th{position:sticky;top:0;z-index:2}
+.data-ic{width:1em;height:1em;vertical-align:-.12em}
+.data-search label .data-ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#1C3B8C}
+.data-stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.data-stars svg{width:15px;height:15px;display:block}
+.data-chart{max-width:760px;margin:18px 0 4px}
+.data-chart-title{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.data-chart svg{display:block;width:100%;height:auto}
+.data-bars{max-width:760px;margin:10px 0 4px}
+.data-bar-row{display:grid;grid-template-columns:minmax(76px,112px) 1fr minmax(96px,auto);align-items:center;gap:10px;padding:5px 0}
+.data-bar-name{font-size:14.5px;font-weight:700;line-height:1.45}
+.data-bar-name a{display:inline-block;padding:6px 0}
+.data-bar-name small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-bar-track{background:#EDE9E1;border-radius:99px;height:18px;overflow:hidden}
+.data-bar-fill{display:block;height:18px;background:#7FA6D9;border-radius:99px;min-width:6px}
+.data-bar-row.is-self .data-bar-fill{background:#1C3B8C}
+.data-bar-val{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-bar-val small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
+.data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
+.data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"滋賀県","item":"https://agentyell.jp/data/pref/shiga/"},{"@type":"ListItem","position":4,"name":"高島市","item":"https://agentyell.jp/data/takashima/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"滋賀県高島市の地区別 坪単価・相場データ（全42地区）","description":"滋賀県高島市の全42地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引318件をまとめました（2026年12月14日時点）。高島市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/takashima/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -627,53 +647,53 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2,727〜58,590</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：マキノ町海津）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全42地区</p></div>
+<div class="data-search"><label for="district-search"><svg class="data-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：マキノ町海津）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全42地区</p></div>
 <div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">滋賀県高島市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
-<tr data-name="マキノ町海津"><td>マキノ町海津</td><td class="num">58,590</td><td class="num">193,686</td><td class="num">5件</td><td class="num">3,125〜117,949</td></tr>
-<tr data-name="新旭町針江"><td>新旭町針江</td><td class="num">46,500</td><td class="num">153,719</td><td class="num">33件</td><td class="num">39,500〜56,000</td></tr>
-<tr data-name="マキノ町大沼"><td>マキノ町大沼</td><td class="num">44,716</td><td class="num">147,821</td><td class="num">5件</td><td class="num">44,571〜55,766</td></tr>
-<tr data-name="新旭町深溝"><td>新旭町深溝</td><td class="num">44,211</td><td class="num">146,152</td><td class="num">12件</td><td class="num">36,986〜50,323</td></tr>
-<tr data-name="今津町舟橋"><td>今津町舟橋<span class="data-ref">参考値</span></td><td class="num">32,432</td><td class="num">107,213</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="今津町桂"><td>今津町桂<span class="data-ref">参考値</span></td><td class="num">32,353</td><td class="num">106,952</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="今津町南新保"><td>今津町南新保</td><td class="num">32,222</td><td class="num">106,519</td><td class="num">5件</td><td class="num">18,871〜82,372</td></tr>
-<tr data-name="今津町酒波"><td>今津町酒波</td><td class="num">31,429</td><td class="num">103,898</td><td class="num">6件</td><td class="num">30,000〜36,970</td></tr>
-<tr data-name="新旭町熊野本"><td>新旭町熊野本</td><td class="num">30,952</td><td class="num">102,321</td><td class="num">7件</td><td class="num">14,167〜103,964</td></tr>
-<tr data-name="今津町日置前"><td>今津町日置前</td><td class="num">30,909</td><td class="num">102,179</td><td class="num">14件</td><td class="num">25,455〜33,000</td></tr>
-<tr data-name="安曇川町中央"><td>安曇川町中央</td><td class="num">30,435</td><td class="num">100,612</td><td class="num">9件</td><td class="num">20,000〜37,692</td></tr>
-<tr data-name="新旭町北畑"><td>新旭町北畑</td><td class="num">29,268</td><td class="num">96,754</td><td class="num">6件</td><td class="num">16,854〜30,000</td></tr>
-<tr data-name="安曇川町末広"><td>安曇川町末広</td><td class="num">26,882</td><td class="num">88,866</td><td class="num">8件</td><td class="num">22,105〜47,059</td></tr>
-<tr data-name="今津町松陽台"><td>今津町松陽台</td><td class="num">25,133</td><td class="num">83,084</td><td class="num">5件</td><td class="num">7,879〜34,500</td></tr>
-<tr data-name="今津町弘川"><td>今津町弘川</td><td class="num">21,875</td><td class="num">72,314</td><td class="num">6件</td><td class="num">12,500〜24,231</td></tr>
-<tr data-name="今津町今津"><td>今津町今津</td><td class="num">21,818</td><td class="num">72,126</td><td class="num">9件</td><td class="num">11,538〜30,323</td></tr>
-<tr data-name="新旭町太田"><td>新旭町太田</td><td class="num">21,290</td><td class="num">70,380</td><td class="num">5件</td><td class="num">15,385〜40,527</td></tr>
-<tr data-name="マキノ町新保"><td>マキノ町新保</td><td class="num">18,571</td><td class="num">61,392</td><td class="num">8件</td><td class="num">17,308〜36,145</td></tr>
-<tr data-name="今津町住吉"><td>今津町住吉</td><td class="num">17,273</td><td class="num">57,101</td><td class="num">7件</td><td class="num">15,091〜30,455</td></tr>
-<tr data-name="新旭町旭"><td>新旭町旭</td><td class="num">17,204</td><td class="num">56,873</td><td class="num">7件</td><td class="num">5,263〜26,154</td></tr>
-<tr data-name="新旭町新庄"><td>新旭町新庄</td><td class="num">16,923</td><td class="num">55,944</td><td class="num">5件</td><td class="num">8,219〜18,919</td></tr>
-<tr data-name="鴨"><td>鴨</td><td class="num">15,625</td><td class="num">51,653</td><td class="num">7件</td><td class="num">4,286〜37,438</td></tr>
-<tr data-name="城山台"><td>城山台</td><td class="num">15,000</td><td class="num">49,587</td><td class="num">5件</td><td class="num">9,231〜15,000</td></tr>
-<tr data-name="新旭町饗庭"><td>新旭町饗庭</td><td class="num">14,865</td><td class="num">49,140</td><td class="num">5件</td><td class="num">13,793〜76,154</td></tr>
-<tr data-name="安曇川町中野"><td>安曇川町中野</td><td class="num">14,583</td><td class="num">48,208</td><td class="num">5件</td><td class="num">11,111〜25,641</td></tr>
-<tr data-name="安曇川町西万木"><td>安曇川町西万木</td><td class="num">14,118</td><td class="num">46,671</td><td class="num">9件</td><td class="num">10,909〜20,000</td></tr>
-<tr data-name="永田"><td>永田</td><td class="num">13,714</td><td class="num">45,336</td><td class="num">5件</td><td class="num">10,303〜14,531</td></tr>
-<tr data-name="マキノ町高木浜"><td>マキノ町高木浜</td><td class="num">13,636</td><td class="num">45,078</td><td class="num">6件</td><td class="num">3,500〜41,094</td></tr>
-<tr data-name="勝野"><td>勝野</td><td class="num">12,727</td><td class="num">42,073</td><td class="num">9件</td><td class="num">9,545〜15,094</td></tr>
-<tr data-name="今津町浜分"><td>今津町浜分</td><td class="num">12,188</td><td class="num">40,291</td><td class="num">10件</td><td class="num">4,667〜17,143</td></tr>
-<tr data-name="マキノ町中庄"><td>マキノ町中庄</td><td class="num">12,174</td><td class="num">40,245</td><td class="num">9件</td><td class="num">7,742〜19,394</td></tr>
-<tr data-name="今津町梅原"><td>今津町梅原</td><td class="num">10,526</td><td class="num">34,797</td><td class="num">5件</td><td class="num">9,200〜30,000</td></tr>
-<tr data-name="今津町大供"><td>今津町大供<span class="data-ref">参考値</span></td><td class="num">10,303</td><td class="num">34,060</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="マキノ町西浜"><td>マキノ町西浜</td><td class="num">10,000</td><td class="num">33,058</td><td class="num">6件</td><td class="num">3,889〜17,576</td></tr>
-<tr data-name="安曇川町下小川"><td>安曇川町下小川</td><td class="num">9,091</td><td class="num">30,053</td><td class="num">8件</td><td class="num">5,614〜10,101</td></tr>
-<tr data-name="安曇川町田中"><td>安曇川町田中</td><td class="num">8,571</td><td class="num">28,334</td><td class="num">9件</td><td class="num">5,143〜20,000</td></tr>
-<tr data-name="新旭町藁園"><td>新旭町藁園</td><td class="num">8,333</td><td class="num">27,547</td><td class="num">8件</td><td class="num">6,448〜30,707</td></tr>
-<tr data-name="安曇川町常磐木"><td>安曇川町常磐木</td><td class="num">8,276</td><td class="num">27,359</td><td class="num">17件</td><td class="num">6,061〜8,750</td></tr>
-<tr data-name="今津町北仰"><td>今津町北仰</td><td class="num">5,128</td><td class="num">16,952</td><td class="num">8件</td><td class="num">1,389〜8,140</td></tr>
-<tr data-name="安曇川町長尾"><td>安曇川町長尾<span class="data-ref">参考値</span></td><td class="num">4,909</td><td class="num">16,228</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="安曇川町青柳"><td>安曇川町青柳</td><td class="num">3,000</td><td class="num">9,917</td><td class="num">9件</td><td class="num">769〜18,750</td></tr>
-<tr data-name="マキノ町牧野"><td>マキノ町牧野<span class="data-ref">参考値</span></td><td class="num">2,727</td><td class="num">9,015</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="マキノ町海津"><td>マキノ町海津</td><td class="num">58,590<span class="data-band" aria-hidden="true"><i style="left:2.6%;width:97.4%"></i><b style="left:49.7%"></b></span></td><td class="num">193,686</td><td class="num">5件</td><td class="num">3,125〜117,949</td></tr>
+<tr data-name="新旭町針江"><td>新旭町針江</td><td class="num">46,500<span class="data-band" aria-hidden="true"><i style="left:33.5%;width:14%"></i><b style="left:39.4%"></b></span></td><td class="num">153,719</td><td class="num">33件</td><td class="num">39,500〜56,000</td></tr>
+<tr data-name="マキノ町大沼"><td>マキノ町大沼</td><td class="num">44,716<span class="data-band" aria-hidden="true"><i style="left:37.8%;width:9.5%"></i><b style="left:37.9%"></b></span></td><td class="num">147,821</td><td class="num">5件</td><td class="num">44,571〜55,766</td></tr>
+<tr data-name="新旭町深溝"><td>新旭町深溝</td><td class="num">44,211<span class="data-band" aria-hidden="true"><i style="left:31.4%;width:11.3%"></i><b style="left:37.5%"></b></span></td><td class="num">146,152</td><td class="num">12件</td><td class="num">36,986〜50,323</td></tr>
+<tr data-name="今津町舟橋"><td>今津町舟橋<span class="data-ref">参考値</span></td><td class="num">32,432<span class="data-band" aria-hidden="true"><b style="left:27.5%"></b></span></td><td class="num">107,213</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="今津町桂"><td>今津町桂<span class="data-ref">参考値</span></td><td class="num">32,353<span class="data-band" aria-hidden="true"><b style="left:27.4%"></b></span></td><td class="num">106,952</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="今津町南新保"><td>今津町南新保</td><td class="num">32,222<span class="data-band" aria-hidden="true"><i style="left:16.0%;width:53.8%"></i><b style="left:27.3%"></b></span></td><td class="num">106,519</td><td class="num">5件</td><td class="num">18,871〜82,372</td></tr>
+<tr data-name="今津町酒波"><td>今津町酒波</td><td class="num">31,429<span class="data-band" aria-hidden="true"><i style="left:25.4%;width:5.9%"></i><b style="left:26.6%"></b></span></td><td class="num">103,898</td><td class="num">6件</td><td class="num">30,000〜36,970</td></tr>
+<tr data-name="新旭町熊野本"><td>新旭町熊野本</td><td class="num">30,952<span class="data-band" aria-hidden="true"><i style="left:12.0%;width:76.1%"></i><b style="left:26.2%"></b></span></td><td class="num">102,321</td><td class="num">7件</td><td class="num">14,167〜103,964</td></tr>
+<tr data-name="今津町日置前"><td>今津町日置前</td><td class="num">30,909<span class="data-band" aria-hidden="true"><i style="left:21.6%;width:6.4%"></i><b style="left:26.2%"></b></span></td><td class="num">102,179</td><td class="num">14件</td><td class="num">25,455〜33,000</td></tr>
+<tr data-name="安曇川町中央"><td>安曇川町中央</td><td class="num">30,435<span class="data-band" aria-hidden="true"><i style="left:17.0%;width:15%"></i><b style="left:25.8%"></b></span></td><td class="num">100,612</td><td class="num">9件</td><td class="num">20,000〜37,692</td></tr>
+<tr data-name="新旭町北畑"><td>新旭町北畑</td><td class="num">29,268<span class="data-band" aria-hidden="true"><i style="left:14.3%;width:11.1%"></i><b style="left:24.8%"></b></span></td><td class="num">96,754</td><td class="num">6件</td><td class="num">16,854〜30,000</td></tr>
+<tr data-name="安曇川町末広"><td>安曇川町末広</td><td class="num">26,882<span class="data-band" aria-hidden="true"><i style="left:18.7%;width:21.2%"></i><b style="left:22.8%"></b></span></td><td class="num">88,866</td><td class="num">8件</td><td class="num">22,105〜47,059</td></tr>
+<tr data-name="今津町松陽台"><td>今津町松陽台</td><td class="num">25,133<span class="data-band" aria-hidden="true"><i style="left:6.7%;width:22.6%"></i><b style="left:21.3%"></b></span></td><td class="num">83,084</td><td class="num">5件</td><td class="num">7,879〜34,500</td></tr>
+<tr data-name="今津町弘川"><td>今津町弘川</td><td class="num">21,875<span class="data-band" aria-hidden="true"><i style="left:10.6%;width:9.9%"></i><b style="left:18.5%"></b></span></td><td class="num">72,314</td><td class="num">6件</td><td class="num">12,500〜24,231</td></tr>
+<tr data-name="今津町今津"><td>今津町今津</td><td class="num">21,818<span class="data-band" aria-hidden="true"><i style="left:9.8%;width:15.9%"></i><b style="left:18.5%"></b></span></td><td class="num">72,126</td><td class="num">9件</td><td class="num">11,538〜30,323</td></tr>
+<tr data-name="新旭町太田"><td>新旭町太田</td><td class="num">21,290<span class="data-band" aria-hidden="true"><i style="left:13.0%;width:21.3%"></i><b style="left:18.1%"></b></span></td><td class="num">70,380</td><td class="num">5件</td><td class="num">15,385〜40,527</td></tr>
+<tr data-name="マキノ町新保"><td>マキノ町新保</td><td class="num">18,571<span class="data-band" aria-hidden="true"><i style="left:14.7%;width:16%"></i><b style="left:15.7%"></b></span></td><td class="num">61,392</td><td class="num">8件</td><td class="num">17,308〜36,145</td></tr>
+<tr data-name="今津町住吉"><td>今津町住吉</td><td class="num">17,273<span class="data-band" aria-hidden="true"><i style="left:12.8%;width:13%"></i><b style="left:14.6%"></b></span></td><td class="num">57,101</td><td class="num">7件</td><td class="num">15,091〜30,455</td></tr>
+<tr data-name="新旭町旭"><td>新旭町旭</td><td class="num">17,204<span class="data-band" aria-hidden="true"><i style="left:4.5%;width:17.7%"></i><b style="left:14.6%"></b></span></td><td class="num">56,873</td><td class="num">7件</td><td class="num">5,263〜26,154</td></tr>
+<tr data-name="新旭町新庄"><td>新旭町新庄</td><td class="num">16,923<span class="data-band" aria-hidden="true"><i style="left:7.0%;width:9.1%"></i><b style="left:14.3%"></b></span></td><td class="num">55,944</td><td class="num">5件</td><td class="num">8,219〜18,919</td></tr>
+<tr data-name="鴨"><td>鴨</td><td class="num">15,625<span class="data-band" aria-hidden="true"><i style="left:3.6%;width:28.1%"></i><b style="left:13.2%"></b></span></td><td class="num">51,653</td><td class="num">7件</td><td class="num">4,286〜37,438</td></tr>
+<tr data-name="城山台"><td>城山台</td><td class="num">15,000<span class="data-band" aria-hidden="true"><i style="left:7.8%;width:4.9%"></i><b style="left:12.7%"></b></span></td><td class="num">49,587</td><td class="num">5件</td><td class="num">9,231〜15,000</td></tr>
+<tr data-name="新旭町饗庭"><td>新旭町饗庭</td><td class="num">14,865<span class="data-band" aria-hidden="true"><i style="left:11.7%;width:52.9%"></i><b style="left:12.6%"></b></span></td><td class="num">49,140</td><td class="num">5件</td><td class="num">13,793〜76,154</td></tr>
+<tr data-name="安曇川町中野"><td>安曇川町中野</td><td class="num">14,583<span class="data-band" aria-hidden="true"><i style="left:9.4%;width:12.3%"></i><b style="left:12.4%"></b></span></td><td class="num">48,208</td><td class="num">5件</td><td class="num">11,111〜25,641</td></tr>
+<tr data-name="安曇川町西万木"><td>安曇川町西万木</td><td class="num">14,118<span class="data-band" aria-hidden="true"><i style="left:9.2%;width:7.7%"></i><b style="left:12.0%"></b></span></td><td class="num">46,671</td><td class="num">9件</td><td class="num">10,909〜20,000</td></tr>
+<tr data-name="永田"><td>永田</td><td class="num">13,714<span class="data-band" aria-hidden="true"><i style="left:8.7%;width:3.6%"></i><b style="left:11.6%"></b></span></td><td class="num">45,336</td><td class="num">5件</td><td class="num">10,303〜14,531</td></tr>
+<tr data-name="マキノ町高木浜"><td>マキノ町高木浜</td><td class="num">13,636<span class="data-band" aria-hidden="true"><i style="left:3.0%;width:31.9%"></i><b style="left:11.6%"></b></span></td><td class="num">45,078</td><td class="num">6件</td><td class="num">3,500〜41,094</td></tr>
+<tr data-name="勝野"><td>勝野</td><td class="num">12,727<span class="data-band" aria-hidden="true"><i style="left:8.1%;width:4.7%"></i><b style="left:10.8%"></b></span></td><td class="num">42,073</td><td class="num">9件</td><td class="num">9,545〜15,094</td></tr>
+<tr data-name="今津町浜分"><td>今津町浜分</td><td class="num">12,188<span class="data-band" aria-hidden="true"><i style="left:4.0%;width:10.6%"></i><b style="left:10.3%"></b></span></td><td class="num">40,291</td><td class="num">10件</td><td class="num">4,667〜17,143</td></tr>
+<tr data-name="マキノ町中庄"><td>マキノ町中庄</td><td class="num">12,174<span class="data-band" aria-hidden="true"><i style="left:6.6%;width:9.9%"></i><b style="left:10.3%"></b></span></td><td class="num">40,245</td><td class="num">9件</td><td class="num">7,742〜19,394</td></tr>
+<tr data-name="今津町梅原"><td>今津町梅原</td><td class="num">10,526<span class="data-band" aria-hidden="true"><i style="left:7.8%;width:17.6%"></i><b style="left:8.9%"></b></span></td><td class="num">34,797</td><td class="num">5件</td><td class="num">9,200〜30,000</td></tr>
+<tr data-name="今津町大供"><td>今津町大供<span class="data-ref">参考値</span></td><td class="num">10,303<span class="data-band" aria-hidden="true"><b style="left:8.7%"></b></span></td><td class="num">34,060</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="マキノ町西浜"><td>マキノ町西浜</td><td class="num">10,000<span class="data-band" aria-hidden="true"><i style="left:3.3%;width:11.6%"></i><b style="left:8.5%"></b></span></td><td class="num">33,058</td><td class="num">6件</td><td class="num">3,889〜17,576</td></tr>
+<tr data-name="安曇川町下小川"><td>安曇川町下小川</td><td class="num">9,091<span class="data-band" aria-hidden="true"><i style="left:4.8%;width:3.8%"></i><b style="left:7.7%"></b></span></td><td class="num">30,053</td><td class="num">8件</td><td class="num">5,614〜10,101</td></tr>
+<tr data-name="安曇川町田中"><td>安曇川町田中</td><td class="num">8,571<span class="data-band" aria-hidden="true"><i style="left:4.4%;width:12.6%"></i><b style="left:7.3%"></b></span></td><td class="num">28,334</td><td class="num">9件</td><td class="num">5,143〜20,000</td></tr>
+<tr data-name="新旭町藁園"><td>新旭町藁園</td><td class="num">8,333<span class="data-band" aria-hidden="true"><i style="left:5.5%;width:20.6%"></i><b style="left:7.1%"></b></span></td><td class="num">27,547</td><td class="num">8件</td><td class="num">6,448〜30,707</td></tr>
+<tr data-name="安曇川町常磐木"><td>安曇川町常磐木</td><td class="num">8,276<span class="data-band" aria-hidden="true"><i style="left:5.1%;width:2.3%"></i><b style="left:7.0%"></b></span></td><td class="num">27,359</td><td class="num">17件</td><td class="num">6,061〜8,750</td></tr>
+<tr data-name="今津町北仰"><td>今津町北仰</td><td class="num">5,128<span class="data-band" aria-hidden="true"><i style="left:1.2%;width:5.7%"></i><b style="left:4.3%"></b></span></td><td class="num">16,952</td><td class="num">8件</td><td class="num">1,389〜8,140</td></tr>
+<tr data-name="安曇川町長尾"><td>安曇川町長尾<span class="data-ref">参考値</span></td><td class="num">4,909<span class="data-band" aria-hidden="true"><b style="left:4.2%"></b></span></td><td class="num">16,228</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="安曇川町青柳"><td>安曇川町青柳</td><td class="num">3,000<span class="data-band" aria-hidden="true"><i style="left:0.7%;width:15.2%"></i><b style="left:2.5%"></b></span></td><td class="num">9,917</td><td class="num">9件</td><td class="num">769〜18,750</td></tr>
+<tr data-name="マキノ町牧野"><td>マキノ町牧野<span class="data-ref">参考値</span></td><td class="num">2,727<span class="data-band" aria-hidden="true"><b style="left:2.3%"></b></span></td><td class="num">9,015</td><td class="num">4件</td><td class="num">—</td></tr>
 </tbody></table></div>
 <script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
-<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
+<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/ritto/">栗東市<small>26地区</small></a><a class="cms-chip" href="/data/koka/">甲賀市<small>41地区</small></a><a class="cms-chip" href="/data/yasu/">野洲市<small>23地区</small></a><a class="cms-chip" href="/data/konan/">湖南市<small>28地区</small></a><a class="cms-chip" href="/data/higashiomi/">東近江市<small>52地区</small></a><a class="cms-chip" href="/data/maibara/">米原市<small>10地区</small></a><a class="cms-chip" href="/data/hino/">日野町<small>9地区</small></a><a class="cms-chip" href="/data/ryuo/">竜王町<small>4地区</small></a><a class="cms-chip" href="/data/pref/shiga/">滋賀県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>
 <h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener" style="word-break:break-all">https://www.reinfolib.mlit.go.jp/</a>）をもとに、当社が集計・作成したものです</dd><dt>集計時点</dt><dd>2026年12月14日時点の公表データをもとに集計（公表済みの最新は2026年第2四半期までの取引。国土交通省の公表は四半期ごとです）</dd><dt>中央値</dt><dd>地区内の取引の㎡単価を安い順に並べたときの真ん中の値です。新しい取引ほど重く反映しています（1年古くなるごとに重みを下げます）。土地のみの取引が少ない地区は、土地付き建物の取引から建物の価値を推定で差し引いた単価も含みます。極端に小さい・大きい面積の取引は除外しています。</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です。取引件数が5件未満の地区では表示していません</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>

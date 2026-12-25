@@ -560,6 +560,26 @@
 .data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
 .data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
 .data-district-wrap thead th{position:sticky;top:0;z-index:2}
+.data-ic{width:1em;height:1em;vertical-align:-.12em}
+.data-search label .data-ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#1C3B8C}
+.data-stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.data-stars svg{width:15px;height:15px;display:block}
+.data-chart{max-width:760px;margin:18px 0 4px}
+.data-chart-title{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.data-chart svg{display:block;width:100%;height:auto}
+.data-bars{max-width:760px;margin:10px 0 4px}
+.data-bar-row{display:grid;grid-template-columns:minmax(76px,112px) 1fr minmax(96px,auto);align-items:center;gap:10px;padding:5px 0}
+.data-bar-name{font-size:14.5px;font-weight:700;line-height:1.45}
+.data-bar-name a{display:inline-block;padding:6px 0}
+.data-bar-name small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-bar-track{background:#EDE9E1;border-radius:99px;height:18px;overflow:hidden}
+.data-bar-fill{display:block;height:18px;background:#7FA6D9;border-radius:99px;min-width:6px}
+.data-bar-row.is-self .data-bar-fill{background:#1C3B8C}
+.data-bar-val{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-bar-val small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
+.data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
+.data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"和歌山県","item":"https://agentyell.jp/data/pref/wakayama/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"和歌山県の地区別 坪単価・相場データ（全384地区）","description":"和歌山県の28市区町村、全384地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引2,673件をまとめました（2026年12月14日時点）。","url":"https://agentyell.jp/data/pref/wakayama/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -622,36 +642,36 @@
 <p style="font-size:15.5px;line-height:1.95;max-width:760px">市区町村名を選ぶと、その市区町村の全地区について、取引価格の坪単価・㎡単価（中央値）・取引件数・価格レンジを地区ごとにまとめた表が見られます。</p>
 <p class="data-note">当社の拠点は兵庫県川西市で、売却相談の対応は兵庫・大阪・京都を中心に行っています。和歌山県の物件については、所在地と状況を伺ったうえで対応できるかどうかをご案内します。</p>
 <div class="data-table-wrap"><table class="data-table"><thead><tr><th>市区町村</th><th class="num">地区数</th><th class="num">取引件数</th><th class="num">地区中央値の範囲（円/㎡）</th><th>中央値が最も高い地区</th></tr></thead><tbody>
-<tr><td><a href="/data/wakayama/">和歌山市</a></td><td class="num">125地区</td><td class="num">1,054件</td><td class="num">3,083〜261,905</td><td>友田町（261,905円/㎡）</td></tr>
-<tr><td><a href="/data/kainan/">海南市</a></td><td class="num">22地区</td><td class="num">153件</td><td class="num">8,000〜82,353</td><td>重根西（82,353円/㎡）</td></tr>
-<tr><td><a href="/data/hashimoto/">橋本市</a></td><td class="num">25地区</td><td class="num">174件</td><td class="num">2,308〜100,000</td><td>橋谷（100,000円/㎡）</td></tr>
-<tr><td><a href="/data/arida/">有田市</a></td><td class="num">8地区</td><td class="num">58件</td><td class="num">5,056〜28,571</td><td>新堂（28,571円/㎡）</td></tr>
-<tr><td><a href="/data/gobo/">御坊市</a></td><td class="num">7地区</td><td class="num">51件</td><td class="num">5,556〜25,926</td><td>藤田町（25,926円/㎡）</td></tr>
-<tr><td><a href="/data/tanabe/">田辺市</a></td><td class="num">29地区</td><td class="num">168件</td><td class="num">3,846〜95,000</td><td>朝日ヶ丘（95,000円/㎡）</td></tr>
-<tr><td><a href="/data/shingu/">新宮市</a></td><td class="num">18地区</td><td class="num">100件</td><td class="num">1,163〜60,000</td><td>橋本（60,000円/㎡）</td></tr>
-<tr><td><a href="/data/kinokawa/">紀の川市</a></td><td class="num">34地区</td><td class="num">170件</td><td class="num">4,286〜128,698</td><td>貴志川町上野山（128,698円/㎡）</td></tr>
-<tr><td><a href="/data/iwade/">岩出市</a></td><td class="num">29地区</td><td class="num">179件</td><td class="num">8,000〜61,981</td><td>高瀬（61,981円/㎡）</td></tr>
-<tr><td><a href="/data/kimino/">紀美野町</a></td><td class="num">1地区</td><td class="num">4件</td><td class="num">5,714〜5,714</td><td>小畑（5,714円/㎡）</td></tr>
-<tr><td><a href="/data/katsuragi-wakayama/">かつらぎ町</a></td><td class="num">6地区</td><td class="num">36件</td><td class="num">13,333〜30,233</td><td>大字笠田中（30,233円/㎡）</td></tr>
-<tr><td><a href="/data/kudoyama/">九度山町</a></td><td class="num">1地区</td><td class="num">7件</td><td class="num">9,375〜9,375</td><td>大字九度山（9,375円/㎡）</td></tr>
-<tr><td><a href="/data/yuasa/">湯浅町</a></td><td class="num">3地区</td><td class="num">20件</td><td class="num">8,000〜21,293</td><td>大字青木（21,293円/㎡）</td></tr>
-<tr><td><a href="/data/hirogawa/">広川町</a></td><td class="num">6地区</td><td class="num">29件</td><td class="num">8,571〜46,190</td><td>大字上中野（46,190円/㎡）</td></tr>
-<tr><td><a href="/data/aridagawa/">有田川町</a></td><td class="num">11地区</td><td class="num">64件</td><td class="num">3,226〜62,069</td><td>大字天満（62,069円/㎡）</td></tr>
-<tr><td><a href="/data/mihama/">美浜町</a></td><td class="num">3地区</td><td class="num">26件</td><td class="num">10,500〜26,667</td><td>大字和田（26,667円/㎡）</td></tr>
-<tr><td><a href="/data/hidaka/">日高町</a></td><td class="num">5地区</td><td class="num">34件</td><td class="num">10,392〜21,316</td><td>大字萩原（21,316円/㎡）</td></tr>
-<tr><td><a href="/data/yura/">由良町</a></td><td class="num">2地区</td><td class="num">7件</td><td class="num">10,000〜85,284</td><td>大字大引（85,284円/㎡）</td></tr>
-<tr><td><a href="/data/innami/">印南町</a></td><td class="num">2地区</td><td class="num">12件</td><td class="num">9,007〜24,615</td><td>大字印南（24,615円/㎡）</td></tr>
-<tr><td><a href="/data/minabe/">みなべ町</a></td><td class="num">6地区</td><td class="num">21件</td><td class="num">7,843〜28,485</td><td>埴田（28,485円/㎡）</td></tr>
-<tr><td><a href="/data/hidakagawa/">日高川町</a></td><td class="num">3地区</td><td class="num">14件</td><td class="num">4,412〜23,636</td><td>大字千津川（23,636円/㎡）</td></tr>
-<tr><td><a href="/data/shirahama/">白浜町</a></td><td class="num">9地区</td><td class="num">78件</td><td class="num">1,515〜21,389</td><td>（大字なし）（21,389円/㎡）</td></tr>
-<tr><td><a href="/data/kamitonda/">上富田町</a></td><td class="num">6地区</td><td class="num">63件</td><td class="num">25,714〜52,621</td><td>岡（52,621円/㎡）</td></tr>
-<tr><td><a href="/data/susami/">すさみ町</a></td><td class="num">2地区</td><td class="num">12件</td><td class="num">3,030〜7,200</td><td>周参見（7,200円/㎡）</td></tr>
-<tr><td><a href="/data/nachikatsuura/">那智勝浦町</a></td><td class="num">9地区</td><td class="num">54件</td><td class="num">5,909〜17,647</td><td>大字勝浦（17,647円/㎡）</td></tr>
-<tr><td><a href="/data/taiji/">太地町</a></td><td class="num">1地区</td><td class="num">10件</td><td class="num">15,708〜15,708</td><td>大字太地（15,708円/㎡）</td></tr>
-<tr><td><a href="/data/kozagawa/">古座川町</a></td><td class="num">3地区</td><td class="num">14件</td><td class="num">2,917〜5,333</td><td>高池（5,333円/㎡）</td></tr>
-<tr><td><a href="/data/kushimoto/">串本町</a></td><td class="num">8地区</td><td class="num">61件</td><td class="num">3,019〜15,885</td><td>串本（15,885円/㎡）</td></tr>
+<tr><td><a href="/data/wakayama/">和歌山市</a></td><td class="num">125地区</td><td class="num">1,054件</td><td class="num">3,083〜261,905<span class="data-band" aria-hidden="true"><i style="left:1.2%;width:98.8%"></i></span></td><td>友田町（261,905円/㎡）</td></tr>
+<tr><td><a href="/data/kainan/">海南市</a></td><td class="num">22地区</td><td class="num">153件</td><td class="num">8,000〜82,353<span class="data-band" aria-hidden="true"><i style="left:3.1%;width:28.4%"></i></span></td><td>重根西（82,353円/㎡）</td></tr>
+<tr><td><a href="/data/hashimoto/">橋本市</a></td><td class="num">25地区</td><td class="num">174件</td><td class="num">2,308〜100,000<span class="data-band" aria-hidden="true"><i style="left:0.9%;width:37.3%"></i></span></td><td>橋谷（100,000円/㎡）</td></tr>
+<tr><td><a href="/data/arida/">有田市</a></td><td class="num">8地区</td><td class="num">58件</td><td class="num">5,056〜28,571<span class="data-band" aria-hidden="true"><i style="left:1.9%;width:9%"></i></span></td><td>新堂（28,571円/㎡）</td></tr>
+<tr><td><a href="/data/gobo/">御坊市</a></td><td class="num">7地区</td><td class="num">51件</td><td class="num">5,556〜25,926<span class="data-band" aria-hidden="true"><i style="left:2.1%;width:7.8%"></i></span></td><td>藤田町（25,926円/㎡）</td></tr>
+<tr><td><a href="/data/tanabe/">田辺市</a></td><td class="num">29地区</td><td class="num">168件</td><td class="num">3,846〜95,000<span class="data-band" aria-hidden="true"><i style="left:1.5%;width:34.8%"></i></span></td><td>朝日ヶ丘（95,000円/㎡）</td></tr>
+<tr><td><a href="/data/shingu/">新宮市</a></td><td class="num">18地区</td><td class="num">100件</td><td class="num">1,163〜60,000<span class="data-band" aria-hidden="true"><i style="left:0.4%;width:22.5%"></i></span></td><td>橋本（60,000円/㎡）</td></tr>
+<tr><td><a href="/data/kinokawa/">紀の川市</a></td><td class="num">34地区</td><td class="num">170件</td><td class="num">4,286〜128,698<span class="data-band" aria-hidden="true"><i style="left:1.6%;width:47.5%"></i></span></td><td>貴志川町上野山（128,698円/㎡）</td></tr>
+<tr><td><a href="/data/iwade/">岩出市</a></td><td class="num">29地区</td><td class="num">179件</td><td class="num">8,000〜61,981<span class="data-band" aria-hidden="true"><i style="left:3.1%;width:20.6%"></i></span></td><td>高瀬（61,981円/㎡）</td></tr>
+<tr><td><a href="/data/kimino/">紀美野町</a></td><td class="num">1地区</td><td class="num">4件</td><td class="num">5,714〜5,714<span class="data-band" aria-hidden="true"><i style="left:2.2%;width:1.5%"></i></span></td><td>小畑（5,714円/㎡）</td></tr>
+<tr><td><a href="/data/katsuragi-wakayama/">かつらぎ町</a></td><td class="num">6地区</td><td class="num">36件</td><td class="num">13,333〜30,233<span class="data-band" aria-hidden="true"><i style="left:5.1%;width:6.5%"></i></span></td><td>大字笠田中（30,233円/㎡）</td></tr>
+<tr><td><a href="/data/kudoyama/">九度山町</a></td><td class="num">1地区</td><td class="num">7件</td><td class="num">9,375〜9,375<span class="data-band" aria-hidden="true"><i style="left:3.6%;width:1.5%"></i></span></td><td>大字九度山（9,375円/㎡）</td></tr>
+<tr><td><a href="/data/yuasa/">湯浅町</a></td><td class="num">3地区</td><td class="num">20件</td><td class="num">8,000〜21,293<span class="data-band" aria-hidden="true"><i style="left:3.1%;width:5.1%"></i></span></td><td>大字青木（21,293円/㎡）</td></tr>
+<tr><td><a href="/data/hirogawa/">広川町</a></td><td class="num">6地区</td><td class="num">29件</td><td class="num">8,571〜46,190<span class="data-band" aria-hidden="true"><i style="left:3.3%;width:14.4%"></i></span></td><td>大字上中野（46,190円/㎡）</td></tr>
+<tr><td><a href="/data/aridagawa/">有田川町</a></td><td class="num">11地区</td><td class="num">64件</td><td class="num">3,226〜62,069<span class="data-band" aria-hidden="true"><i style="left:1.2%;width:22.5%"></i></span></td><td>大字天満（62,069円/㎡）</td></tr>
+<tr><td><a href="/data/mihama/">美浜町</a></td><td class="num">3地区</td><td class="num">26件</td><td class="num">10,500〜26,667<span class="data-band" aria-hidden="true"><i style="left:4.0%;width:6.2%"></i></span></td><td>大字和田（26,667円/㎡）</td></tr>
+<tr><td><a href="/data/hidaka/">日高町</a></td><td class="num">5地区</td><td class="num">34件</td><td class="num">10,392〜21,316<span class="data-band" aria-hidden="true"><i style="left:4.0%;width:4.2%"></i></span></td><td>大字萩原（21,316円/㎡）</td></tr>
+<tr><td><a href="/data/yura/">由良町</a></td><td class="num">2地区</td><td class="num">7件</td><td class="num">10,000〜85,284<span class="data-band" aria-hidden="true"><i style="left:3.8%;width:28.7%"></i></span></td><td>大字大引（85,284円/㎡）</td></tr>
+<tr><td><a href="/data/innami/">印南町</a></td><td class="num">2地区</td><td class="num">12件</td><td class="num">9,007〜24,615<span class="data-band" aria-hidden="true"><i style="left:3.4%;width:6%"></i></span></td><td>大字印南（24,615円/㎡）</td></tr>
+<tr><td><a href="/data/minabe/">みなべ町</a></td><td class="num">6地区</td><td class="num">21件</td><td class="num">7,843〜28,485<span class="data-band" aria-hidden="true"><i style="left:3.0%;width:7.9%"></i></span></td><td>埴田（28,485円/㎡）</td></tr>
+<tr><td><a href="/data/hidakagawa/">日高川町</a></td><td class="num">3地区</td><td class="num">14件</td><td class="num">4,412〜23,636<span class="data-band" aria-hidden="true"><i style="left:1.7%;width:7.3%"></i></span></td><td>大字千津川（23,636円/㎡）</td></tr>
+<tr><td><a href="/data/shirahama/">白浜町</a></td><td class="num">9地区</td><td class="num">78件</td><td class="num">1,515〜21,389<span class="data-band" aria-hidden="true"><i style="left:0.6%;width:7.6%"></i></span></td><td>（大字なし）（21,389円/㎡）</td></tr>
+<tr><td><a href="/data/kamitonda/">上富田町</a></td><td class="num">6地区</td><td class="num">63件</td><td class="num">25,714〜52,621<span class="data-band" aria-hidden="true"><i style="left:9.8%;width:10.3%"></i></span></td><td>岡（52,621円/㎡）</td></tr>
+<tr><td><a href="/data/susami/">すさみ町</a></td><td class="num">2地区</td><td class="num">12件</td><td class="num">3,030〜7,200<span class="data-band" aria-hidden="true"><i style="left:1.2%;width:1.6%"></i></span></td><td>周参見（7,200円/㎡）</td></tr>
+<tr><td><a href="/data/nachikatsuura/">那智勝浦町</a></td><td class="num">9地区</td><td class="num">54件</td><td class="num">5,909〜17,647<span class="data-band" aria-hidden="true"><i style="left:2.3%;width:4.5%"></i></span></td><td>大字勝浦（17,647円/㎡）</td></tr>
+<tr><td><a href="/data/taiji/">太地町</a></td><td class="num">1地区</td><td class="num">10件</td><td class="num">15,708〜15,708<span class="data-band" aria-hidden="true"><i style="left:6.0%;width:1.5%"></i></span></td><td>大字太地（15,708円/㎡）</td></tr>
+<tr><td><a href="/data/kozagawa/">古座川町</a></td><td class="num">3地区</td><td class="num">14件</td><td class="num">2,917〜5,333<span class="data-band" aria-hidden="true"><i style="left:1.1%;width:1.5%"></i></span></td><td>高池（5,333円/㎡）</td></tr>
+<tr><td><a href="/data/kushimoto/">串本町</a></td><td class="num">8地区</td><td class="num">61件</td><td class="num">3,019〜15,885<span class="data-band" aria-hidden="true"><i style="left:1.2%;width:4.9%"></i></span></td><td>串本（15,885円/㎡）</td></tr>
 </tbody></table></div>
-<p class="data-note">「地区中央値の範囲」は、その市区町村の各地区の中央値（㎡単価）のうち最小のものから最大のものまでの幅です。掲載は取引事例が3件以上ある地区を持つ市区町村分で、和歌山県の全ての自治体を網羅するものではありません。</p>
+<p class="data-note">「地区中央値の範囲」は、その市区町村の各地区の中央値（㎡単価）のうち最小のものから最大のものまでの幅で、下の帯はその位置を示しています。掲載は取引事例が3件以上ある地区を持つ市区町村分で、和歌山県の全ての自治体を網羅するものではありません。</p>
 <h2 class="cms-h2">他の府県の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/pref/hyogo/">兵庫県</a><a class="cms-chip" href="/data/pref/osaka/">大阪府</a><a class="cms-chip" href="/data/pref/kyoto/">京都府</a><a class="cms-chip" href="/data/pref/nara/">奈良県</a><a class="cms-chip" href="/data/pref/shiga/">滋賀県</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>
 <h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener" style="word-break:break-all">https://www.reinfolib.mlit.go.jp/</a>）をもとに、当社が集計・作成したものです</dd><dt>集計時点</dt><dd>2026年12月14日時点の公表データをもとに集計（公表済みの最新は2026年第2四半期までの取引。国土交通省の公表は四半期ごとです）</dd><dt>中央値</dt><dd>地区内の取引の㎡単価を安い順に並べたときの真ん中の値です。新しい取引ほど重く反映しています（1年古くなるごとに重みを下げます）。土地のみの取引が少ない地区は、土地付き建物の取引から建物の価値を推定で差し引いた単価も含みます。極端に小さい・大きい面積の取引は除外しています。</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です。取引件数が5件未満の地区では表示していません</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>

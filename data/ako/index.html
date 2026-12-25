@@ -560,6 +560,26 @@
 .data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
 .data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
 .data-district-wrap thead th{position:sticky;top:0;z-index:2}
+.data-ic{width:1em;height:1em;vertical-align:-.12em}
+.data-search label .data-ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#1C3B8C}
+.data-stars{display:inline-flex;gap:1px;vertical-align:-2px}
+.data-stars svg{width:15px;height:15px;display:block}
+.data-chart{max-width:760px;margin:18px 0 4px}
+.data-chart-title{font-weight:700;font-size:16.5px;margin:0 0 4px}
+.data-chart svg{display:block;width:100%;height:auto}
+.data-bars{max-width:760px;margin:10px 0 4px}
+.data-bar-row{display:grid;grid-template-columns:minmax(76px,112px) 1fr minmax(96px,auto);align-items:center;gap:10px;padding:5px 0}
+.data-bar-name{font-size:14.5px;font-weight:700;line-height:1.45}
+.data-bar-name a{display:inline-block;padding:6px 0}
+.data-bar-name small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-bar-track{background:#EDE9E1;border-radius:99px;height:18px;overflow:hidden}
+.data-bar-fill{display:block;height:18px;background:#7FA6D9;border-radius:99px;min-width:6px}
+.data-bar-row.is-self .data-bar-fill{background:#1C3B8C}
+.data-bar-val{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.data-bar-val small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
+.data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
+.data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
+.data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://agentyell.jp/"},{"@type":"ListItem","position":2,"name":"地区別 坪単価・相場データ","item":"https://agentyell.jp/data/"},{"@type":"ListItem","position":3,"name":"兵庫県","item":"https://agentyell.jp/data/pref/hyogo/"},{"@type":"ListItem","position":4,"name":"赤穂市","item":"https://agentyell.jp/data/ako/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"兵庫県赤穂市の地区別 坪単価・相場データ（全21地区）","description":"兵庫県赤穂市の全21地区の坪単価・㎡単価中央値・取引件数・価格レンジを公開。国土交通省「不動産情報ライブラリ」不動産取引価格情報をもとに当社が集計し、取引113件をまとめました（2026年12月14日時点）。赤穂市で売却を考えるときの相場の目安としてご覧いただけます。","url":"https://agentyell.jp/data/ako/","dateModified":"2026-12-14","creator":{"@type":"Organization","@id":"https://agentyell.jp/#business","name":"AGEnt-YeLL エージェントエール","url":"https://agentyell.jp/"},"isBasedOn":{"@type":"Dataset","name":"不動産取引価格情報","url":"https://www.reinfolib.mlit.go.jp/"}}</script>
@@ -626,32 +646,32 @@
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">1,282〜64,454</div><div class="rs-stat-label">地区中央値の範囲（円/㎡）</div></div>
 <div class="rs-stat"><div class="rs-stat-num" style="font-size:22px;padding-top:8px">2026年12月14日</div><div class="rs-stat-label">データ集計時点</div></div>
 </div>
-<div class="data-search"><label for="district-search">地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：黒崎町）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全21地区</p></div>
+<div class="data-search"><label for="district-search"><svg class="data-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>地区名で探す</label><input id="district-search" type="search" autocomplete="off" placeholder="地区名を入力（例：黒崎町）" aria-describedby="district-search-count"><p id="district-search-count" class="data-search-count" aria-live="polite">全21地区</p></div>
 <div class="data-table-wrap data-district-wrap"><table class="data-table"><caption style="text-align:left;font-weight:700;padding:6px 2px">兵庫県赤穂市の地区別 坪単価・㎡単価（中央値）一覧</caption><thead><tr><th>地区名</th><th class="num">中央値（円/㎡）</th><th class="num">坪単価（円/坪）</th><th class="num">取引件数</th><th class="num">価格レンジ（円/㎡）</th></tr></thead><tbody id="district-tbody">
-<tr data-name="黒崎町"><td>黒崎町<span class="data-ref">参考値</span></td><td class="num">64,454</td><td class="num">213,071</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="若草町"><td>若草町<span class="data-ref">参考値</span></td><td class="num">56,667</td><td class="num">187,329</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="加里屋"><td>加里屋</td><td class="num">48,000</td><td class="num">158,678</td><td class="num">11件</td><td class="num">35,855〜79,167</td></tr>
-<tr data-name="中広"><td>中広</td><td class="num">45,714</td><td class="num">151,121</td><td class="num">8件</td><td class="num">12,328〜50,000</td></tr>
-<tr data-name="山手町"><td>山手町<span class="data-ref">参考値</span></td><td class="num">42,857</td><td class="num">141,676</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="砂子"><td>砂子</td><td class="num">34,783</td><td class="num">114,985</td><td class="num">6件</td><td class="num">28,846〜37,280</td></tr>
-<tr data-name="さつき町"><td>さつき町<span class="data-ref">参考値</span></td><td class="num">34,444</td><td class="num">113,864</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="上仮屋北"><td>上仮屋北<span class="data-ref">参考値</span></td><td class="num">30,277</td><td class="num">100,089</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="朝日町"><td>朝日町<span class="data-ref">参考値</span></td><td class="num">30,000</td><td class="num">99,174</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="上仮屋南"><td>上仮屋南<span class="data-ref">参考値</span></td><td class="num">28,261</td><td class="num">93,425</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="北野中"><td>北野中<span class="data-ref">参考値</span></td><td class="num">27,273</td><td class="num">90,159</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="折方"><td>折方<span class="data-ref">参考値</span></td><td class="num">26,364</td><td class="num">87,154</td><td class="num">4件</td><td class="num">—</td></tr>
-<tr data-name="塩屋"><td>塩屋</td><td class="num">25,000</td><td class="num">82,645</td><td class="num">11件</td><td class="num">23,478〜42,051</td></tr>
-<tr data-name="南野中"><td>南野中</td><td class="num">24,138</td><td class="num">79,795</td><td class="num">7件</td><td class="num">21,707〜46,410</td></tr>
-<tr data-name="松原町"><td>松原町</td><td class="num">24,138</td><td class="num">79,795</td><td class="num">5件</td><td class="num">15,200〜27,586</td></tr>
-<tr data-name="尾崎"><td>尾崎</td><td class="num">20,741</td><td class="num">68,565</td><td class="num">10件</td><td class="num">10,790〜50,811</td></tr>
-<tr data-name="浜市"><td>浜市</td><td class="num">18,065</td><td class="num">59,719</td><td class="num">8件</td><td class="num">12,500〜27,660</td></tr>
-<tr data-name="鷏和"><td>鷏和</td><td class="num">11,875</td><td class="num">39,256</td><td class="num">7件</td><td class="num">1,500〜13,478</td></tr>
-<tr data-name="大津"><td>大津<span class="data-ref">参考値</span></td><td class="num">2,703</td><td class="num">8,936</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="木津"><td>木津<span class="data-ref">参考値</span></td><td class="num">2,083</td><td class="num">6,886</td><td class="num">3件</td><td class="num">—</td></tr>
-<tr data-name="坂越"><td>坂越<span class="data-ref">参考値</span></td><td class="num">1,282</td><td class="num">4,238</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="黒崎町"><td>黒崎町<span class="data-ref">参考値</span></td><td class="num">64,454<span class="data-band" aria-hidden="true"><b style="left:81.4%"></b></span></td><td class="num">213,071</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="若草町"><td>若草町<span class="data-ref">参考値</span></td><td class="num">56,667<span class="data-band" aria-hidden="true"><b style="left:71.6%"></b></span></td><td class="num">187,329</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="加里屋"><td>加里屋</td><td class="num">48,000<span class="data-band" aria-hidden="true"><i style="left:45.3%;width:54.7%"></i><b style="left:60.6%"></b></span></td><td class="num">158,678</td><td class="num">11件</td><td class="num">35,855〜79,167</td></tr>
+<tr data-name="中広"><td>中広</td><td class="num">45,714<span class="data-band" aria-hidden="true"><i style="left:15.6%;width:47.6%"></i><b style="left:57.7%"></b></span></td><td class="num">151,121</td><td class="num">8件</td><td class="num">12,328〜50,000</td></tr>
+<tr data-name="山手町"><td>山手町<span class="data-ref">参考値</span></td><td class="num">42,857<span class="data-band" aria-hidden="true"><b style="left:54.1%"></b></span></td><td class="num">141,676</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="砂子"><td>砂子</td><td class="num">34,783<span class="data-band" aria-hidden="true"><i style="left:36.4%;width:10.7%"></i><b style="left:43.9%"></b></span></td><td class="num">114,985</td><td class="num">6件</td><td class="num">28,846〜37,280</td></tr>
+<tr data-name="さつき町"><td>さつき町<span class="data-ref">参考値</span></td><td class="num">34,444<span class="data-band" aria-hidden="true"><b style="left:43.5%"></b></span></td><td class="num">113,864</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="上仮屋北"><td>上仮屋北<span class="data-ref">参考値</span></td><td class="num">30,277<span class="data-band" aria-hidden="true"><b style="left:38.2%"></b></span></td><td class="num">100,089</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="朝日町"><td>朝日町<span class="data-ref">参考値</span></td><td class="num">30,000<span class="data-band" aria-hidden="true"><b style="left:37.9%"></b></span></td><td class="num">99,174</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="上仮屋南"><td>上仮屋南<span class="data-ref">参考値</span></td><td class="num">28,261<span class="data-band" aria-hidden="true"><b style="left:35.7%"></b></span></td><td class="num">93,425</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="北野中"><td>北野中<span class="data-ref">参考値</span></td><td class="num">27,273<span class="data-band" aria-hidden="true"><b style="left:34.4%"></b></span></td><td class="num">90,159</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="折方"><td>折方<span class="data-ref">参考値</span></td><td class="num">26,364<span class="data-band" aria-hidden="true"><b style="left:33.3%"></b></span></td><td class="num">87,154</td><td class="num">4件</td><td class="num">—</td></tr>
+<tr data-name="塩屋"><td>塩屋</td><td class="num">25,000<span class="data-band" aria-hidden="true"><i style="left:29.7%;width:23.5%"></i><b style="left:31.6%"></b></span></td><td class="num">82,645</td><td class="num">11件</td><td class="num">23,478〜42,051</td></tr>
+<tr data-name="南野中"><td>南野中</td><td class="num">24,138<span class="data-band" aria-hidden="true"><i style="left:27.4%;width:31.2%"></i><b style="left:30.5%"></b></span></td><td class="num">79,795</td><td class="num">7件</td><td class="num">21,707〜46,410</td></tr>
+<tr data-name="松原町"><td>松原町</td><td class="num">24,138<span class="data-band" aria-hidden="true"><i style="left:19.2%;width:15.6%"></i><b style="left:30.5%"></b></span></td><td class="num">79,795</td><td class="num">5件</td><td class="num">15,200〜27,586</td></tr>
+<tr data-name="尾崎"><td>尾崎</td><td class="num">20,741<span class="data-band" aria-hidden="true"><i style="left:13.6%;width:50.6%"></i><b style="left:26.2%"></b></span></td><td class="num">68,565</td><td class="num">10件</td><td class="num">10,790〜50,811</td></tr>
+<tr data-name="浜市"><td>浜市</td><td class="num">18,065<span class="data-band" aria-hidden="true"><i style="left:15.8%;width:19.1%"></i><b style="left:22.8%"></b></span></td><td class="num">59,719</td><td class="num">8件</td><td class="num">12,500〜27,660</td></tr>
+<tr data-name="鷏和"><td>鷏和</td><td class="num">11,875<span class="data-band" aria-hidden="true"><i style="left:1.9%;width:15.1%"></i><b style="left:15.0%"></b></span></td><td class="num">39,256</td><td class="num">7件</td><td class="num">1,500〜13,478</td></tr>
+<tr data-name="大津"><td>大津<span class="data-ref">参考値</span></td><td class="num">2,703<span class="data-band" aria-hidden="true"><b style="left:3.4%"></b></span></td><td class="num">8,936</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="木津"><td>木津<span class="data-ref">参考値</span></td><td class="num">2,083<span class="data-band" aria-hidden="true"><b style="left:2.6%"></b></span></td><td class="num">6,886</td><td class="num">3件</td><td class="num">—</td></tr>
+<tr data-name="坂越"><td>坂越<span class="data-ref">参考値</span></td><td class="num">1,282<span class="data-band" aria-hidden="true"><b style="left:1.6%"></b></span></td><td class="num">4,238</td><td class="num">3件</td><td class="num">—</td></tr>
 </tbody></table></div>
 <script>(function(){var i=document.getElementById("district-search");if(!i)return;var rows=document.querySelectorAll("#district-tbody tr");var cnt=document.getElementById("district-search-count");var norm=function(s){return String(s||"").replace(/[\s\u3000]/g,"").toLowerCase();};i.addEventListener("input",function(){var q=norm(i.value);var hit=0;rows.forEach(function(r){var show=!q||norm(r.getAttribute("data-name")).indexOf(q)>=0;r.style.display=show?"":"none";if(show)hit++;});cnt.textContent=!q?"全"+rows.length+"地区":(hit?hit+"地区が見つかりました":"見つかりませんでした。地区名の一部でも探せます。");});})();</script>
-<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。取引件数が5件未満の地区は「参考値」と表示しています。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
+<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>
 <h2 class="cms-h2">同じ府県の市区町村の地区別データ</h2>
 <div class="cms-chips"><a class="cms-chip" href="/data/itami/">伊丹市<small>60地区</small></a><a class="cms-chip" href="/data/aioi/">相生市<small>11地区</small></a><a class="cms-chip" href="/data/toyooka/">豊岡市<small>37地区</small></a><a class="cms-chip" href="/data/kakogawa/">加古川市<small>24地区</small></a><a class="cms-chip" href="/data/nishiwaki/">西脇市<small>14地区</small></a><a class="cms-chip" href="/data/takarazuka/">宝塚市<small>82地区</small></a><a class="cms-chip" href="/data/miki/">三木市<small>27地区</small></a><a class="cms-chip" href="/data/takasago/">高砂市<small>27地区</small></a><a class="cms-chip" href="/data/pref/hyogo/">兵庫県の全市区町村</a><a class="cms-chip" href="/data/">関西2府4県の一覧</a></div>
 <h2 class="cms-h2">集計方法・出典・ご注意</h2><dl class="cms-dl"><dt>出典</dt><dd>国土交通省「不動産情報ライブラリ」不動産取引価格情報（<a href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noopener" style="word-break:break-all">https://www.reinfolib.mlit.go.jp/</a>）をもとに、当社が集計・作成したものです</dd><dt>集計時点</dt><dd>2026年12月14日時点の公表データをもとに集計（公表済みの最新は2026年第2四半期までの取引。国土交通省の公表は四半期ごとです）</dd><dt>中央値</dt><dd>地区内の取引の㎡単価を安い順に並べたときの真ん中の値です。新しい取引ほど重く反映しています（1年古くなるごとに重みを下げます）。土地のみの取引が少ない地区は、土地付き建物の取引から建物の価値を推定で差し引いた単価も含みます。極端に小さい・大きい面積の取引は除外しています。</dd><dt>坪単価</dt><dd>㎡単価の中央値を坪（約3.30579㎡）あたりに換算した値です</dd><dt>価格レンジ</dt><dd>第1四分位〜第3四分位（真ん中50%の取引が入る範囲）です。取引件数が5件未満の地区では表示していません</dd><dt>参考値</dt><dd>取引件数が5件未満の地区は、件数が少なく数字がぶれやすいため「参考値」と表示しています</dd></dl>
