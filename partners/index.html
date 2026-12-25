@@ -27,7 +27,7 @@
 {"@type":"ListItem","position":2,"name":"ご紹介いただく方へ","item":"https://agentyell.jp/partners/"}]}
 </script>
 <script id="ae-internal-guard">/*内部除外: ?ae_internal=1 で自社端末を計測対象外に(解除は=0)*/try{var _q=new URLSearchParams(location.search);if(_q.get('ae_internal')==='1')localStorage.setItem('ae_internal','1');if(_q.get('ae_internal')==='0')localStorage.removeItem('ae_internal');if(localStorage.getItem('ae_internal')==='1'){window.__AE_INTERNAL=true;window['ga-disable-G-1JHXRYR3V4']=true;}}catch(e){}</script>
-<script src="/assets/consent.js?v=20261217"></script>
+<script src="/assets/consent.js?v=20261226"></script>
 <link rel="preload" as="style" href="/assets/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="/assets/fonts/fonts.css" rel="stylesheet"></noscript>
 <style>
@@ -157,6 +157,72 @@ footer a{color:rgba(255,255,255,.5)}
 .flow-card p{font-size:14.5px;color:var(--muted);line-height:1.9}
 .note-box{background:var(--warm);border:1px solid var(--border);border-radius:12px;padding:22px;margin-top:28px;font-size:14.5px;color:var(--muted);line-height:1.95}
 @media(max-width:900px){.promise-grid,.flow-list{grid-template-columns:1fr}.line-table th{white-space:normal}}
+
+/* partners格上げ 2026-12-26 担当N: 数字カード/内訳横棒/流れ図/代表写真拡大/CTA (法務文言不変) */
+.sec-label{color:#C93366}
+.hero h1 span,.contact-h2 span{color:#FF8FB5!important}
+.hero-target span{color:#FF8FB5}
+.hero-lead{font-size:16px;color:rgba(255,255,255,.86)}
+.contact-lead{color:rgba(255,255,255,.86)}
+.promise-card p,.flow-card p,.note-box{font-size:15.5px}
+.line-table th,.line-table td{font-size:15.5px}
+.hero-btns .btn-pk,.hero-btns .btn-gw,.contact-btns .btn-pk,.contact-btns .btn-gw{min-height:60px;font-size:16.5px;justify-content:center}
+.hero-btns .btn-pk,.contact-btns .btn-pk{box-shadow:0 10px 24px rgba(201,51,102,.45)}
+.hero-btns .btn-pk::after,.contact-btns .btn-pk::after{content:'\2192';font-weight:700}
+.btn-pk:active,.btn-gw:active{transform:scale(.97)}
+.pn-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;max-width:720px}
+.pn-num{background:#fff;border-radius:14px;border-top:5px solid #C93366;padding:16px 10px 13px;text-align:center}
+.pn-num b{display:block;font-size:clamp(26px,6.4vw,38px);white-space:nowrap;letter-spacing:-.02em;line-height:1.1;color:#0F2660;font-variant-numeric:tabular-nums}
+.pn-num b small{font-size:15px;color:#C93366;margin-left:2px}
+.pn-num span{display:block;margin-top:6px;font-size:13.5px;font-weight:700;color:#44445a;line-height:1.5}
+.pn-video-sec{background:var(--white);padding:40px 0 8px}
+.pn-video-in{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;align-items:center}
+.pn-video-sec h2{font-family:var(--serif);font-size:clamp(20px,2.8vw,26px);color:var(--navy-d);line-height:1.5}
+.pn-video-sec p{font-size:15.5px;color:var(--muted);margin-top:8px;line-height:1.9}
+.pn-video{width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:16px;background:#071d4d;box-shadow:0 14px 34px rgba(15,38,96,.22)}
+.pn-flow{position:relative}
+.pn-flow::before,.pn-flow::after{content:'';position:absolute;background:#E4DECF;border-radius:3px}
+.pn-flow::after{background:#C93366;transition:transform 1.2s var(--ease)}
+.pn-flow .flow-card{position:relative;z-index:1}
+.pn-flow .flow-num{background:#C93366;position:relative;z-index:1}
+.pn-flow .flow-card:not(:last-child)::after{content:'';position:absolute;width:14px;height:14px;border-top:4px solid #C93366;border-right:4px solid #C93366;border-radius:2px;z-index:2}
+@media(min-width:901px){
+ .pn-flow::before,.pn-flow::after{top:38px;left:17%;right:17%;height:4px}
+ .pn-flow::after{transform:scaleX(0);transform-origin:left}
+ .pn-flow.on::after{transform:scaleX(1)}
+ .pn-flow .flow-card:not(:last-child)::after{right:-17px;top:32px;transform:rotate(45deg)}
+}
+@media(max-width:900px){
+ .pn-video-in{grid-template-columns:1fr;gap:14px}
+ .pn-flow{padding-left:46px}
+ .pn-flow::before,.pn-flow::after{left:14px;top:26px;bottom:26px;width:4px}
+ .pn-flow::after{transform:scaleY(0);transform-origin:top}
+ .pn-flow.on::after{transform:scaleY(1)}
+ .pn-flow .flow-num{position:absolute;left:-47px;top:22px;margin:0}
+ .pn-flow .flow-card:not(:last-child)::after{left:50%;bottom:-17px;transform:translateX(-50%) rotate(135deg)}
+}
+@media(max-width:640px){.hero{padding:44px 0 40px}.hero-btns{display:grid;grid-template-columns:1.12fr 1fr;gap:8px}.hero-btns .btn-pk,.hero-btns .btn-gw{padding:14px 4px;font-size:15.5px;white-space:nowrap}}
+@media(max-width:430px){.pn-nums{gap:8px}.pn-num{padding:13px 4px 11px}.pn-num span{font-size:12.5px}}
+.partners-rep{display:flex;gap:22px;align-items:stretch;justify-content:center;flex-wrap:wrap;margin:24px 0}
+.partners-rep figure{margin:0}
+.partners-rep img{width:240px;height:320px;object-fit:cover;border-radius:16px;border:3px solid rgba(255,255,255,.85)}
+.partners-rep figcaption{margin-top:8px;font-size:14px;font-weight:700;color:rgba(255,255,255,.9)}
+.pn-chart{background:#fff;border-radius:16px;padding:22px 22px 16px;text-align:left;width:min(420px,100%);align-self:center}
+.pn-chart h3{font-size:16.5px;color:#0F2660;margin-bottom:4px}
+.pn-chart .pn-chart-sub{font-size:13.5px;color:#5a5a6a;margin-bottom:14px}
+.pn-bar-row{display:grid;grid-template-columns:78px 1fr 52px;align-items:center;gap:10px;margin:10px 0}
+.pn-bar-lbl{font-size:14px;white-space:nowrap;font-weight:700;color:#1a1a2e}
+.pn-bar-track{height:22px;background:#F0EBDD;border-radius:6px;overflow:hidden}
+.pn-bar-fill{height:100%;background:#1C3B8C;border-radius:6px;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
+.pn-bar-row:first-of-type .pn-bar-fill{background:#C93366}
+.pn-chart.on .pn-bar-fill{transform:scaleX(1)}
+.pn-bar-val{font-size:17px;font-weight:700;color:#0F2660;font-variant-numeric:tabular-nums}
+.pn-chart a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:#C93366;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){
+ .pn-flow::after,.pn-chart .pn-bar-fill{transition:none}
+ .pn-flow::after{transform:none}
+ .pn-chart .pn-bar-fill{transform:scaleX(1)}
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
@@ -173,7 +239,8 @@ footer a{color:rgba(255,255,255,.5)}
 <script src="/assets/track.js?v=20261217b" defer></script>
 <link rel="stylesheet" href="/assets/diag.css?v=20261213a">
 <script src="/assets/diag.js?v=20261213a" defer></script>
-<link rel="stylesheet" href="/assets/site-polish.css?v=20261226">
+<link rel="stylesheet" href="/assets/site-polish.css?v=20261226d">
+<noscript><style>.rv{opacity:1;transform:none}.pn-flow::after,.pn-chart .pn-bar-fill{transform:none}</style></noscript>
 </head>
 <body>
 
@@ -232,6 +299,16 @@ footer a{color:rgba(255,255,255,.5)}
 <h1>ご紹介いただいた方を、<br><span style="color:var(--pink)">取り合いません。</span></h1>
 <p class="hero-lead">相続した実家や空き家のことで困っている方をご紹介いただく際の、当社の約束をまとめました。紹介料の授受はいたしません。売却以外のご相談は紹介元へお戻しし、進捗はご希望の範囲でご報告します。</p>
 <div class="hero-btns"><a href="mailto:hello@agentyell.jp" class="btn-pk" data-track="partners-hero-mail">メールで連絡する</a><a href="tel:0727028043" class="btn-gw" data-track="partners-hero-tel">072-702-8043</a></div>
+<div class="pn-nums" id="pn-nums">
+<div class="pn-num" aria-label="成約実績17件、ホームページ掲載分"><span aria-hidden="true"><b><i data-count="17" style="font-style:normal">17</i><small>件</small></b><span>成約実績<br>（HP掲載分）</span></span></div>
+<div class="pn-num" aria-label="成約エリア13市町"><span aria-hidden="true"><b><i data-count="13" style="font-style:normal">13</i><small>市町</small></b><span>成約エリア</span></span></div>
+<div class="pn-num" aria-label="相場データ6,361地区、関西183市区町村"><span aria-hidden="true"><b><i data-count="6361" style="font-style:normal">6,361</i><small>地区</small></b><span>相場データ<br>関西183市区町村</span></span></div>
+</div>
+</div></section>
+
+<section class="pn-video-sec"><div class="wrap pn-video-in">
+<div><p class="sec-label">15秒で見る</p><h2>代表と会社を、<br>先に知ってください</h2><p>ご紹介先の方にも、そのまま見せていただける会社紹介です。</p></div>
+<video class="pn-video" controls preload="none" playsinline poster="/assets/video/about-15s-web-poster.jpg" width="1280" height="720" aria-label="会社紹介動画（15秒）"><source src="/assets/video/about-15s-web.mp4" type="video/mp4"></video>
 </div></section>
 
 <section class="welcome-sec"><div class="wrap">
@@ -253,10 +330,10 @@ footer a{color:rgba(255,255,255,.5)}
 
 <section class="welcome-sec"><div class="wrap">
 <p class="sec-label rv">ご紹介の流れ</p><h2 class="sec-title rv">3ステップで、<span style="color:var(--pink)">手離れよく</span></h2>
-<div class="flow-list">
+<div class="flow-list pn-flow" id="pn-flow">
 <div class="flow-card rv"><div class="flow-num">1</div><h3>ご本人から連絡</h3><p>LINE・電話・メールで直接ご連絡いただく形が基本です。ご本人の同意があれば、紹介元から当社へつないでいただいても構いません。</p></div>
-<div class="flow-card rv"><div class="flow-num">2</div><h3>当社から一次報告</h3><p>相談を受けたことと、次にやることを、ご希望の範囲で紹介元へご報告します。</p></div>
-<div class="flow-card rv"><div class="flow-num">3</div><h3>結果のご報告</h3><p>売却に進んだ場合も、進まなかった場合も、結果をご報告します。売却以外の相談が出てきたら紹介元へお戻しします。</p></div>
+<div class="flow-card rv" data-d="1"><div class="flow-num">2</div><h3>当社から一次報告</h3><p>相談を受けたことと、次にやることを、ご希望の範囲で紹介元へご報告します。</p></div>
+<div class="flow-card rv" data-d="2"><div class="flow-num">3</div><h3>結果のご報告</h3><p>売却に進んだ場合も、進まなかった場合も、結果をご報告します。売却以外の相談が出てきたら紹介元へお戻しします。</p></div>
 </div>
 <div class="note-box rv"><strong>あると助かる資料（なくても大丈夫です）</strong><br>物件の所在地が分かるもの／相続人の人数や名義の状況／施設入居・空き家化の時期。分かる範囲で十分です。資料がそろっていなくても、まずはご相談ください。</div>
 <div class="note-box rv"><strong>急ぎの目安</strong><br>相続放棄や税金の特例など、期限のある手続きが絡む場合は、早めに専門家へつなぐことが大切です。期限が近いと感じたら、売却の話より先にその旨をお知らせください。</div>
@@ -264,7 +341,17 @@ footer a{color:rgba(255,255,255,.5)}
 
 <section class="contact-sec"><div class="contact-in">
 <h2 class="contact-h2">まずは名刺交換から<span style="color:var(--pink)">でも大丈夫です</span></h2>
-<div class="partners-rep" style="display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;margin:20px 0"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" width="120" height="150" loading="lazy" style="width:120px;height:150px;object-fit:cover;border-radius:16px"><div style="display:flex;gap:12px"><div style="background:#fff;border-top:4px solid var(--pink);border-radius:14px;padding:14px 18px;text-align:center"><b style="font-size:32px;color:#0F2660">17<small style="font-size:15px">件</small></b><br><span style="font-size:13px;font-weight:700;color:#5a5a6a">成約実績（HP掲載分）</span></div><div style="background:#fff;border-top:4px solid var(--pink);border-radius:14px;padding:14px 18px;text-align:center"><b style="font-size:32px;color:#0F2660">13<small style="font-size:15px">市町</small></b><br><span style="font-size:13px;font-weight:700;color:#5a5a6a">成約エリア</span></div></div></div>
+<div class="partners-rep">
+<figure><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" width="504" height="672" loading="lazy"><figcaption>代表 瀧幸治（宅地建物取引士）</figcaption></figure>
+<div class="pn-chart" id="pn-chart">
+<h3>成約実績17件の内訳</h3>
+<p class="pn-chart-sub">ホームページ掲載分・物件の種類別（合計17件、成約エリア13市町）</p>
+<div class="pn-bar-row" role="img" aria-label="戸建12件"><span class="pn-bar-lbl">戸建</span><span class="pn-bar-track"><span class="pn-bar-fill" style="display:block;width:100%"></span></span><span class="pn-bar-val">12件</span></div>
+<div class="pn-bar-row" role="img" aria-label="土地4件"><span class="pn-bar-lbl">土地</span><span class="pn-bar-track"><span class="pn-bar-fill" style="display:block;width:33.3%"></span></span><span class="pn-bar-val">4件</span></div>
+<div class="pn-bar-row" role="img" aria-label="マンション1件"><span class="pn-bar-lbl">マンション</span><span class="pn-bar-track"><span class="pn-bar-fill" style="display:block;width:8.3%"></span></span><span class="pn-bar-val">1件</span></div>
+<a href="/results/">成約実績の一覧を見る →</a>
+</div>
+</div>
 <p class="contact-lead">合同会社エージェントエール　代表 瀧幸治（宅地建物取引士）<br>兵庫県川西市火打1丁目20-10-1105／成約実績17件（2023年の設立以来、当社が関わった取引のうち、ホームページに掲載の同意をいただいた分。関西各地）</p>
 <div class="contact-btns"><a href="mailto:hello@agentyell.jp" class="btn-pk" data-track="partners-cta-mail">メール（hello@agentyell.jp）</a><a href="https://lin.ee/lTGIkc2" class="btn-gw" target="_blank" rel="noopener" data-track="partners-cta-line">公式LINE</a></div>
 <p class="contact-note">072-702-8043（月〜土 10:00〜19:00、日曜・祝日定休）<br>宅地建物取引業 兵庫県知事免許（1）第300618号</p>
@@ -305,6 +392,11 @@ footer a{color:rgba(255,255,255,.5)}
 <script>
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const pnReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pnIo=new IntersectionObserver(e=>e.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('on');pnIo.unobserve(x.target);
+ if(x.target.id==='pn-nums'&&!pnReduce)x.target.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,t0=performance.now();
+  const f=t=>{const p=Math.min((t-t0)/900,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('ja-JP');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});}),{threshold:.05,rootMargin:'0px 0px 140px 0px'});
+['pn-nums','pn-flow','pn-chart'].forEach(id=>{const el=document.getElementById(id);if(el)pnIo.observe(el)});
 window.addEventListener('scroll',()=>{document.getElementById('float').classList.toggle('show',scrollY>400);},{passive:true});
 // data-track 計測は assets/track.js の委譲リスナーに一本化（2026-12-11）
 </script>
