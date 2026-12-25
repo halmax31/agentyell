@@ -268,7 +268,46 @@ select{
 .cb-note{ font-size:13px; color:var(--light); margin-top:10px; line-height:1.8; }
 .cb-done{ background:#e8f5e9; border-radius:8px; padding:13px; font-size:14.5px; font-weight:700; color:#2e7d32; }
 @media(max-width:640px){ .cb-form{ flex-direction:column; } .cb-form button{ width:100%; } }
-.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}</style>
+.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
+/* 夜通し第4弾 form見た目修正: LINEアイコン寸法・ヘッダー電話帯・上部圧縮・追従CTA・FAB重なり */
+.escape-btn svg{width:20px;height:20px;flex:none}
+.diag-fab-wrap{display:none!important}
+.sticky-submit{display:none}
+@media(max-width:860px){
+  main{margin-top:0!important}
+  body{padding-bottom:0!important}
+  .hdr{height:56px;padding:0 14px;margin-bottom:42px}
+  .hdr .logo-img{height:30px!important}
+  .hdr-right .hdr-sales,.hdr-right .htel{position:absolute;top:100%;width:50%;height:42px;margin:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;background:#FFFCF8;border-top:1px solid #E0DDD5;text-decoration:none;line-height:1.2;white-space:nowrap}
+  .hdr-right .hdr-sales{right:0;border-left:1px solid #E0DDD5}
+  .hdr-right .htel{left:0;font-size:15px;font-weight:800}
+  .hdr-right .htel::before{content:"ご相談・ご依頼";font-size:13.5px;font-weight:700;color:var(--pink)}
+  .bc{display:none}
+  .wrap{padding:16px 14px 110px}
+  .page-head{margin-bottom:14px}
+  .page-title{font-size:26px;margin-bottom:4px}
+  .page-sub{font-size:14px;line-height:1.55}
+  .eeru-row{margin:10px auto!important;gap:10px!important}
+  .eeru-row img{width:44px!important;height:44px!important}
+  .eeru-row p{font-size:14px!important;padding:8px 12px!important}
+  .tags{margin-top:8px}
+  .page-legal{font-size:12.5px!important;line-height:1.6!important;margin-top:10px!important;text-align:left}
+  .aud-in{padding:9px 14px;gap:8px}
+  .aud-bar .aud-links{display:none!important}
+  .example-box{padding:12px 14px!important;margin-bottom:10px!important}
+  .prec-box{padding:10px 14px}
+  .prec-items{display:none}
+  .card{padding:16px 14px}
+  .m-cta{display:none!important}
+  .sticky-submit{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:450;gap:10px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--border);box-shadow:0 -6px 18px rgba(15,38,96,.12);transition:transform .25s var(--ease)}
+  .sticky-submit.ss-hide{transform:translateY(110%)}
+  .sticky-submit .ss-note{font-size:12px;line-height:1.4;color:var(--muted);flex:0 0 104px;white-space:nowrap}
+  .sticky-submit button{flex:1;min-height:52px;border:none;border-radius:8px;background:var(--pink);color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+  .tags{display:none}
+  .diag-fab-wrap{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){ .sticky-submit{transition:none} }
+</style>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
@@ -346,47 +385,20 @@ select{
   <div class="page-head">
     <h1 class="page-title">AI不動産査定</h1>
     <p class="page-sub">拠点は川西市。対応は兵庫・大阪・京都を中心に、メイン11市・町ほか関西の物件もご相談ください<br>入力は約1分・無料査定</p>
-    <div style="display:flex;align-items:center;gap:12px;margin:18px auto;max-width:760px;text-align:left"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy" style="width:56px;height:56px;object-fit:contain;flex:none"><p style="margin:0;background:#fff7fa;border:1.5px solid #f6c3d8;border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.6;color:#0F2660">ぼく、エールくん。入力は約1分。価格だけ知りたい、でも大丈夫だよ。</p></div>
+    <div class="eeru-row" style="display:flex;align-items:center;gap:12px;margin:18px auto;max-width:760px;text-align:left"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy" style="width:56px;height:56px;object-fit:contain;flex:none"><p style="margin:0;background:#fff7fa;border:1.5px solid #f6c3d8;border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.6;color:#0F2660">ぼく、エールくん。入力は約1分。価格だけ知りたい、でも大丈夫だよ。</p></div>
     <div class="tags">
       <span class="tag">完全無料</span>
       <span class="tag">売却義務なし</span>
       <span class="tag">即時診断</span>
     </div>
-    <p style="font-size:13.5px;color:var(--muted,#666);margin-top:14px;line-height:1.8">
+    <p class="page-legal" style="font-size:13.5px;color:var(--muted,#666);margin-top:14px;line-height:1.8">
       ご入力いただいた情報は、AI査定結果の作成・ご連絡、および個人を特定できない形での統計分析（サービス改善）のために利用します。
       詳しくは<a href="/privacy/" style="color:inherit;text-decoration:underline">プライバシーポリシー</a>をご確認ください。<br>
       ※AI査定は、国土交通省「不動産情報ライブラリ」の実取引データをもとにした机上査定（現地を確認しない査定）の概算値です。不動産鑑定士による不動産鑑定評価書ではなく、実際の成約価格を保証するものではありません。
     </p>
   </div>
 
-  <div class="aud-bar seg-sell"><div class="aud-in"><span class="aud-badge">売りたい方へ</span><span class="aud-text">このページは「家・土地を売りたい方」向けの無料AI査定です</span><span class="aud-links"><a href="/akiya/">空き家・相続の売却</a><a href="/area/kawanishi/">地区別の相場</a></span></div></div>
-<!-- 結果の表示例（架空の数値。実在物件の査定結果ではない） -->
-  <div style="background:#fff;border:1.5px dashed #b9c4e4;border-radius:12px;padding:16px 18px;margin-bottom:14px" aria-label="査定結果の表示例">
-    <p style="margin:0 0 8px"><span style="background:#1C3B8C;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px">表示例</span>
-    <span style="font-size:13px;color:var(--muted)">架空の例です。実在の物件の結果ではありません</span></p>
-    <p style="margin:0;font-size:14px;line-height:1.8">入力すると、こんな形で出ます。<br>
-    査定額（中央値）<b style="font-size:22px;color:var(--navy)">850万円</b>　目安の範囲 <b>620万円 〜 1,080万円</b><br>
-    手残りの目安（仲介手数料の上限だけ差し引いた場合）<b style="color:#C93366">約593万円 〜 約1,038万円</b></p>
-    <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7">※解体・登記・税金などは別途かかります。あなたの物件の金額は、入力後に表示されます。</p>
-  </div>
 <div id="form-section">
-
-    <!-- 精度メーター -->
-    <div class="prec-box">
-      <div class="prec-label">
-        <span>入力の充実度</span>
-        <span id="prec-pct">0%</span>
-      </div>
-      <div class="prec-track">
-        <div class="prec-fill" id="prec-fill" style="width:0%"></div>
-      </div>
-      <div class="prec-items">
-        <div class="pi" id="pi-addr">住所</div>
-        <div class="pi" id="pi-land">土地</div>
-        <div class="pi" id="pi-bldg">建物</div>
-        <div class="pi" id="pi-age">築年</div>
-      </div>
-    </div>
 
     <div class="req-lead">必須は<b>3つだけ</b>（物件種別・郵便番号・メールアドレス）です。メールで受け取らない場合は2つです。そのほかは、すべて任意です。</div>
 
@@ -445,6 +457,34 @@ select{
         </div>
       </div>
     </div>
+
+    <!-- 精度メーター -->
+    <div class="prec-box">
+      <div class="prec-label">
+        <span>入力の充実度</span>
+        <span id="prec-pct">0%</span>
+      </div>
+      <div class="prec-track">
+        <div class="prec-fill" id="prec-fill" style="width:0%"></div>
+      </div>
+      <div class="prec-items">
+        <div class="pi" id="pi-addr">住所</div>
+        <div class="pi" id="pi-land">土地</div>
+        <div class="pi" id="pi-bldg">建物</div>
+        <div class="pi" id="pi-age">築年</div>
+      </div>
+    </div>
+
+  <div class="aud-bar seg-sell"><div class="aud-in"><span class="aud-badge">売りたい方へ</span><span class="aud-text">このページは「家・土地を売りたい方」向けの無料AI査定です</span><span class="aud-links"><a href="/akiya/">空き家・相続の売却</a><a href="/area/kawanishi/">地区別の相場</a></span></div></div>
+<!-- 結果の表示例（架空の数値。実在物件の査定結果ではない） -->
+  <div class="example-box" style="background:#fff;border:1.5px dashed #b9c4e4;border-radius:12px;padding:16px 18px;margin-bottom:14px" aria-label="査定結果の表示例">
+    <p style="margin:0 0 8px"><span style="background:#1C3B8C;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px">表示例</span>
+    <span style="font-size:13px;color:var(--muted)">架空の例です。実在の物件の結果ではありません</span></p>
+    <p style="margin:0;font-size:14px;line-height:1.8">入力すると、こんな形で出ます。<br>
+    査定額（中央値）<b style="font-size:22px;color:var(--navy)">850万円</b>　目安の範囲 <b>620万円 〜 1,080万円</b><br>
+    手残りの目安（仲介手数料の上限だけ差し引いた場合）<b style="color:#C93366">約593万円 〜 約1,038万円</b></p>
+    <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7">※解体・登記・税金などは別途かかります。あなたの物件の金額は、入力後に表示されます。</p>
+  </div>
 
     <!-- 任意項目（未入力でも査定できます） -->
     <div class="card card-opt">
@@ -565,6 +605,10 @@ select{
     <div class="submit-note">※土地面積を入れると概算額が表示されます<br>金額が出せない場合は、メールで受け取る設定のときに限り、担当者が個別にご連絡します</div>
     <div class="submit-note">※業者さまからの営業・勧誘は、ヘッダーの営業用番号へお願いします。査定フォームからの営業連絡には対応いたしかねます。</div>
 
+    <div class="sticky-submit" id="sticky-submit">
+      <span class="ss-note">無料・売却義務なし<br>必須は3つだけ</span>
+      <button type="button" data-track="form-sticky-submit" onclick="doAssess()">査定結果を表示</button>
+    </div>
   </div>
 
   <!-- ローディング -->
@@ -1466,5 +1510,9 @@ function sendViaLine(){
   <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="line" target="_blank" rel="noopener" data-track="bar-line"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>LINEで相談</a>
   <a href="/#needs" class="primary" data-track="bar-guide"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h17"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg></span>案内図</a>
 </nav>
+<script>
+/* 追従CTAは本体ボタンが見えたら隠す（重複表示とFAB重なり防止） */
+(function(){var bar=document.getElementById('sticky-submit'),btn=document.getElementById('assess-submit-btn');if(!bar||!btn||!('IntersectionObserver'in window))return;new IntersectionObserver(function(es){bar.classList.toggle('ss-hide',es[0].isIntersecting)},{threshold:.4}).observe(btn);})();
+</script>
 </body>
 </html>

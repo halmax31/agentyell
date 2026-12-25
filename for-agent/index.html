@@ -145,6 +145,22 @@ footer a{color:rgba(255,255,255,.5)}
 
 .logo,.hlogo{display:inline-flex;align-items:center;gap:10px}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
 .logo-mark{width:36px;height:36px;border-radius:8px;display:block;flex:none}
+/* 夜通し第4弾: 残り絵文字を単色SVG化（currentColor）＋ボタン内SVG寸法 */
+.agent-badge{display:inline-flex;align-items:center;gap:6px}
+.agent-badge svg{width:15px;height:15px;flex:none}
+.hero-target-in{display:inline-flex;align-items:center;gap:7px}
+.hero-target-in svg{width:17px;height:17px;flex:none}
+.btn-pk svg,.btn-gw svg,.float-btn svg{width:18px;height:18px;flex:none}
+.welcome-icon{color:var(--navy);line-height:0}
+.welcome-icon svg{width:34px;height:34px}
+.honest-from-img{color:var(--navy)}
+.honest-from-img svg{width:26px;height:26px}
+.can-icon{line-height:0}
+.can-icon svg{width:30px;height:30px}
+.can-ok{color:#7FD08C}
+.can-ng{color:#FF9DBE}
+.hero-target span{color:#FFB9D2}
+@media(max-width:900px){.agent-badge{display:none}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
@@ -208,7 +224,7 @@ footer a{color:rgba(255,255,255,.5)}
       </div>
     </nav>
   <a href="tel:0727028043" class="htel">072-702-8043</a>
-  <span class="agent-badge">🏢 不動産会社・士業向け</span>
+  <span class="agent-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 9h2a2 2 0 0 1 2 2v10"/><path d="M3 21h18"/><path d="M8.5 7h2M8.5 11h2M8.5 15h2"/></svg>不動産会社・士業向け</span>
   <a href="tel:09081616489" class="hdr-sales" data-track="header-sales"><span>営業電話はコチラ</span><b>090-8161-6489</b></a>
 </header>
 <main>
@@ -223,12 +239,12 @@ footer a{color:rgba(255,255,255,.5)}
   <picture class="hero-bg" aria-hidden="true"><source srcset="/assets/img/form-documents.webp" type="image/webp"><img src="/assets/img/form-documents.webp" alt="" role="presentation" aria-hidden="true" width="1080" height="810"></picture>
   <div class="wrap hero-in">
     <div class="hero-target">
-      <span>🏢 不動産会社・士業の方へ — この業界で生きている皆さんへ</span>
+      <span class="hero-target-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 9h2a2 2 0 0 1 2 2v10"/><path d="M3 21h18"/><path d="M8.5 7h2M8.5 11h2M8.5 15h2"/></svg>不動産会社・士業の方へ — この業界で生きている皆さんへ</span>
     </div>
     <h1>このページを見てくださった、<br>それだけで嬉しいです。<br><span style="color:var(--pink)">まず名刺交換でも。</span></h1>
     <p class="hero-lead">AGEnt-YeLLは川西市の小さな宅建士事務所です。大きくなることより、お互いが得意なことをうまく補い合えれば、お客様にとっても我々にとっても良いと思っています。<br>業界歴1年でも30年でも、新設会社でも老舗でも、同じエリアでも、等しく話したいと思っています。</p>
     <div class="hero-btns">
-      <a href="mailto:hello@agentyell.jp" class="btn-pk" data-track="agent-hero-mail">✉️ メールで連絡する</a>
+      <a href="mailto:hello@agentyell.jp" class="btn-pk" data-track="agent-hero-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>メールで連絡する</a>
       <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="btn-gw" target="_blank" rel="noopener" data-track="agent-hero-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg> LINEで連絡する</a>
     </div>
   </div>
@@ -242,34 +258,34 @@ footer a{color:rgba(255,255,255,.5)}
     <h2 class="sec-title rv">業界内のどなたでも<br><span style="color:var(--pink)">歓迎します</span></h2>
     <div class="welcome-grid">
       <div class="welcome-card rv">
-        <div class="welcome-icon" aria-hidden="true">🌱</div>
+        <div class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-5.5-7-5.5 0 4.2 2 7 7 5.5z"/><path d="M12 11c0-3.5 2.8-5.5 7-5.5 0 4.2-2 7-7 5.5z"/></svg></div>
         <div class="welcome-title">新しく会社を立てられた方</div>
         <div class="welcome-text">設立したばかりで案件の流通が少ない、売主・買主の紹介先を増やしたい、という方。お互いの得意なところを話し合えたら嬉しいです。</div>
       </div>
       <div class="welcome-card rv" data-d="1">
-        <div class="welcome-icon" aria-hidden="true">🏛</div>
+        <div class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-9M9.5 21v-9M14.5 21v-9M19 21v-9"/><path d="m12 3 9 5H3z"/></svg></div>
         <div class="welcome-title">長く業界にいる方・老舗の会社</div>
         <div class="welcome-text">地元で長く活動されてきた方には、地域の情報や過去の成約事例を教えていただけると非常にありがたいです。こちらからも提供できることがあれば共有します。</div>
       </div>
       <div class="welcome-card rv" data-d="2">
-        <div class="welcome-icon" aria-hidden="true">⚖️</div>
+        <div class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8"/><path d="M12 6H5m7 0h7"/><path d="m5 6-2.5 5a3.2 3.2 0 0 0 5 0zM19 6l-2.5 5a3.2 3.2 0 0 0 5 0z"/></svg></div>
         <div class="welcome-title">士業（弁護士・税理士・司法書士）の方</div>
         <div class="welcome-text">相続・登記・税務の専門家の方との連携を重視しています。不動産売却とセットで必要になることが多く、お互いに紹介し合えればと考えています。</div>
       </div>
     </div>
     <div class="welcome-grid" style="margin-top:18px">
       <div class="welcome-card rv">
-        <div class="welcome-icon" aria-hidden="true">🌐</div>
+        <div class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
         <div class="welcome-title">外国語対応が必要な案件がある方</div>
         <div class="welcome-text">英語・中国語・韓国語での対応が必要な売主・買主を抱えている方。AGEnt-YeLLは3言語対応が可能なため、連携でお役に立てます。</div>
       </div>
       <div class="welcome-card rv" data-d="1">
-        <div class="welcome-icon" aria-hidden="true">🤔</div>
+        <div class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14"/><path d="M12 17.2h.01"/></svg></div>
         <div class="welcome-title">売れなかった案件・断った案件がある</div>
         <div class="welcome-text">「条件が難しくて受けられなかった」「売主に断りを入れた」そういう案件の紹介を歓迎します。断った後でも、AGEnt-YeLLで対応できる案件があります。</div>
       </div>
       <div class="welcome-card rv" data-d="2">
-        <div class="welcome-icon" aria-hidden="true">📊</div>
+        <div class="welcome-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg></div>
         <div class="welcome-title">AIツール・データに興味がある</div>
         <div class="welcome-text">国土交通省「不動産情報ライブラリ」の実取引データを活用したAI査定を運用しています。「こういうデータが欲しい」「AI査定を活用したい」という方もぜひ。</div>
       </div>
@@ -287,7 +303,7 @@ footer a{color:rgba(255,255,255,.5)}
     <h2 class="sec-title rv" style="text-align:center">なぜ業者間ネットワークを<br><span style="color:var(--pink)">募集しているのか</span></h2>
     <div class="honest-card rv">
       <div class="honest-from">
-        <div class="honest-from-img" aria-hidden="true">🏠</div>
+        <div class="honest-from-img" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.2h4.4V20"/></svg></div>
         <div>
           <div class="honest-from-name">瀧 幸治</div>
           <div class="honest-from-role">代表・宅地建物取引士</div>
@@ -313,32 +329,32 @@ footer a{color:rgba(255,255,255,.5)}
     <h2 class="sec-title rv" style="color:#fff">具体的に<br><span style="color:var(--pink)">できること・できないこと</span></h2>
     <div class="can-grid">
       <div class="can-card rv">
-        <div class="can-icon" aria-hidden="true">✅</div>
+        <div class="can-icon can-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></div>
         <div class="can-title">売主の紹介（共同仲介）</div>
         <div class="can-text">他社が受けられなかった売主様の紹介を歓迎します。条件・報酬分配は事前に明確に取り決めます。</div>
       </div>
       <div class="can-card rv" data-d="1">
-        <div class="can-icon" aria-hidden="true">✅</div>
+        <div class="can-icon can-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></div>
         <div class="can-title">買主の紹介</div>
         <div class="can-text">物件を探している買主様の紹介も対応します。外国人・海外在住・法人買主にも対応しています。</div>
       </div>
       <div class="can-card rv" data-d="2">
-        <div class="can-icon" aria-hidden="true">✅</div>
+        <div class="can-icon can-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></div>
         <div class="can-title">エリア別市況・情報交換</div>
         <div class="can-text">川西市・猪名川町・宝塚市・伊丹市エリアの地区別単価・成約動向の情報交換を歓迎します。</div>
       </div>
       <div class="can-card rv" data-d="3">
-        <div class="can-icon" aria-hidden="true">✅</div>
+        <div class="can-icon can-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></div>
         <div class="can-title">AI査定ツールの活用・共有</div>
         <div class="can-text">国土交通省の実取引データを使ったAI査定ツールで、価格算出をご提供できます。詳細はご相談ください。</div>
       </div>
       <div class="can-card rv">
-        <div class="can-icon" aria-hidden="true">❌</div>
+        <div class="can-icon can-ng" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></div>
         <div class="can-title">紹介した売主様への直接営業</div>
         <div class="can-text">紹介いただいた売主様への横取り・直接営業は一切しません。これは絶対に守ります。</div>
       </div>
       <div class="can-card rv" data-d="1">
-        <div class="can-icon" aria-hidden="true">❌</div>
+        <div class="can-icon can-ng" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></div>
         <div class="can-title">宅建業法に抵触する連携</div>
         <div class="can-text">媒介契約・重要事項説明など法律で定められた業務の範囲を守った連携のみ行います。</div>
       </div>
@@ -420,7 +436,7 @@ footer a{color:rgba(255,255,255,.5)}
     <h2 class="contact-h2">まずは気軽に<span style="color:var(--pink)">ご連絡ください</span></h2>
     <p class="contact-lead">司法書士・税理士・ケアマネジャーなど、ご紹介いただく方への約束は<a href="/partners/" style="text-decoration:underline">ご紹介いただく方へ</a>にまとめています。<br>案件の話じゃなくても全然OK。同じエリアで働いているなら、それだけで話せることがあると思います。<br>名刺交換ぐらいの気軽さで連絡いただければ嬉しいです。</p>
     <div class="contact-btns">
-      <a href="mailto:hello@agentyell.jp" class="btn-pk" data-track="agent-cta-mail">✉️ メール（hello@agentyell.jp）</a>
+      <a href="mailto:hello@agentyell.jp" class="btn-pk" data-track="agent-cta-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>メール（hello@agentyell.jp）</a>
       <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="btn-gw" target="_blank" rel="noopener" data-track="agent-cta-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg> LINE</a>
     </div>
     <p class="contact-note">
@@ -461,7 +477,7 @@ footer a{color:rgba(255,255,255,.5)}
 
 <div class="float" id="float">
   <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="float-btn float-pk" target="_blank" rel="noopener" data-track="float-line-agent">LINE</a>
-  <a href="mailto:hello@agentyell.jp" class="float-btn float-ml" data-track="float-mail-agent">✉️ メール</a>
+  <a href="mailto:hello@agentyell.jp" class="float-btn float-ml" data-track="float-mail-agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>メール</a>
 </div>
 
 <script>
