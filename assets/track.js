@@ -261,7 +261,7 @@ css.textContent = '.ae-exit{position:fixed;inset:0;background:rgba(2,8,32,.55);z
 + '.ae-exit-opt{background:#fff;border:2px solid #1c3b8c;color:#1c3b8c;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;cursor:pointer;font-family:inherit}'
 + '.ae-exit-opt:hover{background:#1c3b8c;color:#fff}'
 + '.ae-exit textarea{width:100%;box-sizing:border-box;border:1.5px solid #e5ddd0;border-radius:12px;padding:12px;font-size:16px;font-family:inherit;margin-top:14px}'
-+ '.ae-exit-send{margin-top:12px;background:#e84080;color:#fff;border:none;padding:12px 28px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}'
++ '.ae-exit-send{margin-top:12px;background:#C93366;color:#fff;border:none;padding:12px 28px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}'
 + '.ae-exit-close{margin:12px 0 0;background:none;border:none;color:#777;font-size:14px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:8px 2px}';
 document.head.appendChild(css);
 var wrap = document.createElement('div');

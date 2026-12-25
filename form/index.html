@@ -57,7 +57,7 @@
 <style>
 :root{
   --navy:#1C3B8C; --navy-d:#0F2660; --navy-deep:#071d4d; --navy-l:#2d4aa8; --navy-pale:#EEF2FB;
-  --pink:#E84080; --pink-l:#F0558A;
+  --pink:#C93366; --pink-l:#F0558A;
   --white:#fff; --off:#F8F6F2; --warm:#E8E4DF;
   --text:#1a1a1a; --muted:#555; --light:#888; --border:#DDD8D0;
   --green:#0a6e1a; --amber:#854F0B;
@@ -164,7 +164,7 @@ select{
 .zip-msg.err{ color:#c0392b; }
 .zip-manual{ margin-top:6px; }
 .zip-manual-btn{ background:none; border:none; color:var(--navy); font-size:13px; text-decoration:underline; cursor:pointer; padding:0; font-family:inherit; }
-.assess-err{ background:#FFF4F7; border:1.5px solid #E84080; border-radius:8px; padding:11px 13px; font-size:13.5px; color:#333; margin:0 0 12px; line-height:1.6; }
+.assess-err{ background:#FFF4F7; border:1.5px solid #C93366; border-radius:8px; padding:11px 13px; font-size:13.5px; color:#333; margin:0 0 12px; line-height:1.6; }
 
 /* EMAIL TOGGLE - 任意選択式 */
 .email-toggle{ background:#EEF2FB; border-radius:8px; padding:11px 14px; cursor:pointer; display:flex; align-items:center; gap:10px; border:1.5px solid #DDD8D0; transition:all .15s; user-select:none; }
@@ -185,7 +185,7 @@ select{
 .escape-options{ display:flex; flex-direction:column; gap:8px; }
 .escape-btn{ display:flex; align-items:center; justify-content:center; gap:8px; padding:11px; border:1.5px solid var(--border); border-radius:8px; background:var(--white); cursor:pointer; font-size:13.5px; font-weight:600; color:var(--navy); transition:all .15s; }
 .escape-btn:hover{ border-color:var(--navy); background:#f8f9fb; }
-.escape-btn.line{ color:#00b900; border-color:#00b900; }
+.escape-btn.line{ color:#007A00; border-color:#007A00; }
 .escape-btn.line:hover{ background:#f0fff0; }
 
 /* SUBMIT */
@@ -267,9 +267,9 @@ select{
 <link rel="stylesheet" href="/assets/impact.css?v=20261226f">
 <link rel="stylesheet" href="/assets/megamenu.css?v=20261226f">
 <script src="/assets/megamenu.js?v=20261215b" defer></script>
-<script src="/assets/track.js?v=20261217b" defer></script>
+<script src="/assets/track.js?v=20261226i" defer></script>
 <!-- 診断シートは初期表示に不要なため load後のidle/スクロール/操作で遅延読込（2026-12-26性能P2。CSS→JS順で無地表示を防ぐ） -->
-<script data-diag-loader>(function(){var done=false;function load(){if(done)return;done=true;var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/diag.css?v=20261226g';var s=function(){if(document.querySelector('script[src*="diag.js"]'))return;var j=document.createElement('script');j.src='/assets/diag.js?v=20261226g';j.defer=true;document.head.appendChild(j)};l.onload=s;l.onerror=s;document.head.appendChild(l);setTimeout(s,1200)}function arm(){if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200)}['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});window.addEventListener('scroll',function(){if(window.scrollY>240)load()},{passive:true});if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true})})();</script>
+<script data-diag-loader>(function(){var done=false;function load(){if(done)return;done=true;var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/diag.css?v=20261226g';var s=function(){if(document.querySelector('script[src*="diag.js"]'))return;var j=document.createElement('script');j.src='/assets/diag.js?v=20261226i';j.defer=true;document.head.appendChild(j)};l.onload=s;l.onerror=s;document.head.appendChild(l);setTimeout(s,1200)}function arm(){if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200)}['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});window.addEventListener('scroll',function(){if(window.scrollY>240)load()},{passive:true});if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true})})();</script>
 </head>
 <body>
 <main>
@@ -351,7 +351,7 @@ select{
     <span style="font-size:13px;color:var(--muted)">架空の例です。実在の物件の結果ではありません</span></p>
     <p style="margin:0;font-size:14px;line-height:1.8">入力すると、こんな形で出ます。<br>
     査定額（中央値）<b style="font-size:22px;color:var(--navy)">850万円</b>　目安の範囲 <b>620万円 〜 1,080万円</b><br>
-    手残りの目安（仲介手数料の上限だけ差し引いた場合）<b style="color:#E84080">約593万円 〜 約1,038万円</b></p>
+    手残りの目安（仲介手数料の上限だけ差し引いた場合）<b style="color:#C93366">約593万円 〜 約1,038万円</b></p>
     <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7">※解体・登記・税金などは別途かかります。あなたの物件の金額は、入力後に表示されます。</p>
   </div>
 <div id="form-section">
@@ -581,7 +581,7 @@ select{
 
       <div class="r-meta" id="r-meta"></div>
       <div id="r-net" style="display:none;margin-top:12px;background:#fff7fa;border:1.5px solid #f6c3d8;border-radius:10px;padding:13px 15px;line-height:1.8">
-        <div style="font-size:13px;font-weight:800;color:#E84080">手残りの目安（仲介手数料の上限だけ差し引いた場合）</div>
+        <div style="font-size:13px;font-weight:800;color:#C93366">手残りの目安（仲介手数料の上限だけ差し引いた場合）</div>
         <div id="r-net-value" style="font-size:20px;font-weight:800;color:var(--navy)">-</div>
         <p style="margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7">上の目安の範囲から、仲介手数料の法定上限（消費税込）だけを差し引いた概算です。解体・登記・測量・税金などは別途かかります。売却価格800万円以下の物件は、事前に説明して合意した場合に限り上限が33万円（税込）まで認められる特例があり、その場合は手残りがこれより少なくなることがあります。実際の手数料は媒介契約の前にご説明して合意のうえで決めます。</p>
       </div>
@@ -763,7 +763,7 @@ window.addEventListener('load',function(){
     var fAddr = document.getElementById('f-addr');
     if(fAddr && !fAddr.value){ fAddr.value = district; }
     var db = document.createElement('div');
-    db.style.cssText = 'background:#EEF2FB;border-radius:8px;padding:11px;font-size:13px;color:#1C3B8C;margin-bottom:10px;border-left:3px solid #E84080;';
+    db.style.cssText = 'background:#EEF2FB;border-radius:8px;padding:11px;font-size:13px;color:#1C3B8C;margin-bottom:10px;border-left:3px solid #C93366;';
     db.textContent = '📍 ' + (dCity ? dCity + ' ' : '') + (district || '') + ' の相場ページから来ていただきました。' + (district ? '地区名を引き継いでいます。' : '') + '番地まで入れると精度が上がります。';
     document.getElementById('form-section').insertBefore(db, document.getElementById('form-section').firstChild);
   }
@@ -772,7 +772,7 @@ window.addEventListener('load',function(){
   if(estimate && !isNaN(estimate)){
     var estHTML = '📍 エリア計算から：<strong>¥' + Math.round(estimate/10000) + '万</strong>（参考値）';
     var banner = document.createElement('div');
-    banner.style.cssText = 'background:#EEF2FB;border-radius:8px;padding:11px;font-size:13px;color:#1C3B8C;margin-bottom:10px;border-left:3px solid #E84080;';
+    banner.style.cssText = 'background:#EEF2FB;border-radius:8px;padding:11px;font-size:13px;color:#1C3B8C;margin-bottom:10px;border-left:3px solid #C93366;';
     banner.innerHTML = estHTML;
     document.getElementById('form-section').insertBefore(banner, document.getElementById('form-section').firstChild);
   }
@@ -807,7 +807,7 @@ window.addEventListener('load',function(){
     if(!document.getElementById('f-age-era').value){ document.getElementById('f-age-era').classList.add('miss'); miss.push({el:document.getElementById('f-age-era'),label:'築年数'}); }
     checkM('f-email','メールアドレス');
     var rb=document.createElement('div');
-    rb.style.cssText='background:#FFF4F7;border:1.5px solid #E84080;border-radius:8px;padding:12px 14px;font-size:13.5px;color:#333;margin-bottom:12px;line-height:1.7';
+    rb.style.cssText='background:#FFF4F7;border:1.5px solid #C93366;border-radius:8px;padding:12px 14px;font-size:13.5px;color:#333;margin-bottom:12px;line-height:1.7';
     rb.innerHTML='前回の入力を引き継いでいます。'+(miss.length?('あとは <b>'+miss.map(function(m){return m.label;}).join('・')+'</b> を入力してください。ピンクの枠が不足分です。'):'不足分はすべて入力済みです。そのまま送信してください。');
     var fsec=document.getElementById('form-section');
     fsec.insertBefore(rb, fsec.firstChild);
@@ -826,7 +826,7 @@ window.addEventListener('load',function(){
     if(qMatch){
       ft.value=qType;
       var qb=document.createElement('div');
-      qb.style.cssText='background:#EEF2FB;border-radius:8px;padding:11px;font-size:13px;color:#1C3B8C;margin-bottom:10px;border-left:3px solid #E84080;';
+      qb.style.cssText='background:#EEF2FB;border-radius:8px;padding:11px;font-size:13px;color:#1C3B8C;margin-bottom:10px;border-left:3px solid #C93366;';
       qb.textContent='✓ トップページの質問で選んだ「物件の種類：'+qType+'」を引き継ぎました。あとは住所や面積を入れると、より正確な査定になります。';
       var qsec=document.getElementById('form-section');
       qsec.insertBefore(qb, qsec.firstChild);
@@ -861,7 +861,7 @@ window.addEventListener('load',function(){
       var condMap={2:'要修繕',1:'普通',0:'良好'};
       if(condEl&&!condEl.value&&condMap[tcAns[0]]) condEl.value=condMap[tcAns[0]];
       var tb=document.createElement('div');
-      tb.style.cssText='background:#FFF4F7;border:1.5px solid #E84080;border-radius:8px;padding:12px 14px;font-size:13.5px;color:#333;margin-bottom:12px;line-height:1.7';
+      tb.style.cssText='background:#FFF4F7;border:1.5px solid #C93366;border-radius:8px;padding:12px 14px;font-size:13.5px;color:#333;margin-bottom:12px;line-height:1.7';
       tb.textContent='✓ 固定資産税チェッカーの結果（リスク：'+(tcRiskLabel||'―')+'）を引き継ぎました。回答内容は下の「備考・ご相談内容」に自動で入っています。あとは住所などを入れると査定できます。';
       var tsec=document.getElementById('form-section');
       tsec.insertBefore(tb, tsec.firstChild);
@@ -879,7 +879,7 @@ var dgNote='【エールくん診断】'+dgQ1+(dgQ2?'／'+dgQ2:'')+(dgQ3?'／'+d
 var dgEl=document.getElementById('f-note');
 if(dgEl&&!dgEl.value) dgEl.value=dgNote;
 var dgb=document.createElement('div');
-dgb.style.cssText='background:#FFF4F7;border:1.5px solid #E84080;border-radius:8px;padding:12px 14px;font-size:13.5px;color:#333;margin-bottom:12px;line-height:1.7';
+dgb.style.cssText='background:#FFF4F7;border:1.5px solid #C93366;border-radius:8px;padding:12px 14px;font-size:13.5px;color:#333;margin-bottom:12px;line-height:1.7';
 dgb.textContent='✓ エールくん診断の回答を引き継ぎました。内容は下の「備考・ご相談内容」に入っています（送信するまでは当社に届きません）。';
 var dgsec=document.getElementById('form-section');
 dgsec.insertBefore(dgb, dgsec.firstChild);

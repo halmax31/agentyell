@@ -503,3 +503,15 @@ inline旧色1,264件物理置換、本番旧色0件、verify322/322。範囲外1
 
 ## 第6波担当AE完了（最終再監査・朝報告更新）
 対象22URL全件本番200・旧色0・og寸法/locale全件有・verify322/322再実行、最終診断4項目を冒頭サマリーに表化（△はLP/dataのh3=0・results写真ゼロ・area polish未読込のみ）、スクショ全80枚追跡済み・未commit0枚を確認、残り・要確認8件に棚卸し更新。ページ変更なし、レポート集約のみ。
+
+## 公開前診断 2026-12-26 第6波担当AD 残存旧色全除去（サイト全体）
+- 変更: 追跡ファイル全体（research除く）で旧色125件をAA色へ物理置換（#E84080→#C93366 64件、#00B900→#007A00 41件、#06C755→#007A00 20件。担当AA申告126件との差1件は実測125件が正）。内訳: blog57（19本×3）・lp-ad18（6本×3）・form12・akiya下層4（kanri/shien-hojin各2）・assets diag/track各1・scripts bake-town1/build-ad-lp3、その他404/about/app2/buyer2/for-agent/liff/line-admin5/links2/privacy/progress6/sitemap/staff/terms/tools/voice2。lp-adのLINEボタン影rgba(6,199,85,.28)もrgba(0,122,0,.28)へ同期（生成器＋生成6本、計7件）。法務文言・title/meta・data-track不変（差分は色コードと下記版数のみであることを機械照合、他担当未commit4ファイル除く）。
+- 生成元同期: build-ad-lp.js修正＋サンドボックス再生成で旧色0・生成6本中5本は現行と完全一致（sozoku-jikkaは既存のbr差1箇所のみで色無関係、触らず）。blogは生成器build-cmsがsell/index.htmlテンプレ（担当AAでAA化済み）から枠を取るため再生成で戻らない。bake-townの管理相談ボタンもAA化（焼込済みarea池田/京都は既に#C93366）。form等静的ページはファイル自体が正。未追跡のblog/c/sell・blog/nini-baikyaku（他担当新規）も旧色各3件を色のみ修正（commitは担当側）。
+- 版数: diag.js/track.jsの色変更に伴い読込参照を?v=20261226iへ統一（267ファイル。diag g→i、track 20261217b→i）。results/index.htmlは他担当未commit差分があるため版数据置き（ファイル自体は更新されるため表示は新色、キャッシュ残りのみ）。
+- computed実測（360/390/430px×blog記事/lp-ad urenai/form/akiya-kanri/buyer、変更前後）: blog/form/buyerはsite-polish再定義で既にAA表示だったため前後同一（--pink #C93366・LINE rgb(0,122,0)）。lp-ad/kanriはpolish未読込で旧色表示だった分が改善（--pink #E84080→#C93366、LINE rgb(6,199,85)→rgb(0,122,0)、kanri --green #06C755→#007A00）。lp-ad紺地eyebrowは既存#FFB9D2指定のため濃化なし。横はみ出し全15通り0（lp-ad 360pxはinnerWidth=scrollWidth=364の前後同一）。ページ高は390/430px全ページ前後同一。
+- ①ちゃちさ: 合格 — 390px前後スクショ並列（ad-before/after-{blog,lp-ad,form}-390.png）で見た目同一〜CTA濃化のみ。装飾追加なし。
+- ②動画・数字・図表・動き: 既存維持（色のみ）。lp-ad主役数字17件/1人/0円の単位色もAAピンク化。
+- ③感覚読み: 合格 — 文字サイズ・レイアウト不変。コントラスト: #C93366/白5.06:1、#007A00/白5.55:1でAA合格（旧3.83/2.26:1から改善）。
+- ④CTA: 合格 — 主CTA/LINEの位置・文言・計測属性不変、色はAA。広告LPは色修正のみで課金・配信開始なし。
+- 併用: verify-site.js 322/322パス。残存旧色: サイト追跡ファイル0件（research内の履歴記述22件は対象外）。rgba(232,64,128)等の淡色影・地色は全サイト共通の装飾として従来どおり残置（文字色ではない）。
+- 結論: 公開可。

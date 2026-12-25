@@ -647,7 +647,7 @@
     x.fillText(s[0] + '／' + s[1], 48, 205);
     x.font = '32px sans-serif'; x.fillStyle = '#5b6b8c';
     x.fillText('知りたいこと：' + s[2], 48, 262);
-    x.fillStyle = '#E84080'; x.font = 'bold 34px sans-serif';
+    x.fillStyle = '#C93366'; x.font = 'bold 34px sans-serif';
     x.fillText('まず確認すること', 48, 350);
     x.fillStyle = '#1c2b4a'; x.font = '34px sans-serif';
     (bo ? bo.check : []).forEach(function (t, i) { x.fillText('✓ ' + t, 48, 425 + i * 62); });
