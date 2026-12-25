@@ -82,7 +82,7 @@
     { id: 'learn', short: '税金・手順を知りたい', label: '税金や手順を、先に知りたい', img: '/assets/img/diag/learn.webp' }
   ];
   var LEARN = {
-    sozoku: { href: '/lp/sozoku/?from=shindan1', from: 'shindan1', title: '相続した実家を売るなら', desc: '期限や手順、遠方でも進める方法をまとめてあるよ。' },
+    sozoku: { href: '/akiya/?from=shindan1', from: 'shindan1', title: '相続した実家を売るなら', desc: '期限や手順、遠方でも進める方法をまとめてあるよ。' },
     akiya: { href: '/lp/zeikin/?from=shindan2', from: 'shindan2', title: '空き家を持ち続けるコスト', desc: '税金や管理のこと、売り方の考え方をまとめてあるよ。' },
     urenai: { href: '/lp/urenai/?from=shindan3', from: 'shindan3', title: '売れるか分からない家', desc: '断られた家でも進められた例と考え方をまとめてあるよ。' },
     zeikin: { href: '/lp/baikyaku-zeikin/?from=shindan4', from: 'shindan4', title: '売ったときの税金のこと', desc: '税金がかかる仕組みと特例の概要をまとめてあるよ。' }

@@ -66,7 +66,7 @@ const stars = (n) => n >= 1 && n <= 5 ? '★'.repeat(n) + '☆'.repeat(5 - n) : 
 const AREA_NOTE = '<p class="data-note">拠点は兵庫県川西市です。対応できる地域・内容は、ご相談時に確認します。関西でも対応できない地域があります。</p>';
 function worryGuideHtml(source) {
   const items = [
-    ['相続した実家をどうするか迷っている', '/lp/sozoku/', 'sozoku'],
+    ['相続した実家をどうするか迷っている', '/akiya/', 'sozoku'],
     ['空き家を置いたままになっている', '/akiya/', 'akiya'],
     ['売れない・他社で断られた家がある', '/lp/urenai/', 'urenai'],
   ];

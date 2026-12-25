@@ -685,7 +685,7 @@ ${next('相談の入口', 'end')}`)}
 ${sec('end', 'lp-sec-navy', `<h2 class="lp-h2">税金の不安は、<br>数字が見えると小さくなります</h2>
 ${ctaBlock('end', '', [ctaLink('assess', 'end', { primary: true }), ctaLink('line', 'end'), ctaLink('phone', 'end')])}
 <p class="lp-note">税金の判断・計算は当社では行いません。まずは相場の確認からどうぞ。相談だけでも大歓迎です。</p>
-<p class="lp-links">あわせて見る：<a href="/lp/sozoku/">相続した実家の売却</a>／<a href="/lp/zeikin/">固定資産税と持ち続けるコスト</a>／<a href="/results/">成約実績</a></p>
+<p class="lp-links">あわせて見る：<a href="/akiya/">相続した実家の売却</a>／<a href="/lp/zeikin/">固定資産税と持ち続けるコスト</a>／<a href="/results/">成約実績</a></p>
 <p class="lp-note">このページは一般的な制度の概要です。個別の税額や特例の適用可否は、税理士・税務署にご確認ください。</p>`)}
 `;
   return page({ lp: 'baikyaku-zeikin', crumb: '売却時の税金の仕組み',

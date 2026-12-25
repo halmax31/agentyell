@@ -829,7 +829,7 @@ function reviewHtml(r, dealByCase, dealByResult) {
 
 // ---------- 記事 → 集客用LP への本文リンク（導線マップの穴「ブログ記事→LPへの本文リンクなし」の解消） ----------
 const POST_LP = {
-  'sozoku-akiya-tokurei': ['/lp/sozoku/', '相続した実家、置いたままのほうが高くつくことも', '特例の期限・相続人が遠方の場合の進め方・相続した家の成約事例をまとめています。'],
+  'sozoku-akiya-tokurei': ['/akiya/', '相続した実家、置いたままのほうが高くつくことも', '特例の期限・相続人が遠方の場合の進め方・相続した家の成約事例をまとめています。'],
   'akiya-kaitori-vs-chukai-01': ['/lp/kaitori/', '空き家の買取、仲介との違いは“手残り”で比べる', '買取が向く条件と、当社が成約させてきた訳あり物件の実績を見る。'],
   'akiya-kaitori-vs-chukai-02': ['/lp/kaitori/', '空き家の買取、仲介との違いは“手残り”で比べる', '買取が向く条件と、当社が成約させてきた訳あり物件の実績を見る。'],
   'akiya-koteishisanzei-6bai': ['/lp/zeikin/', '土地の固定資産税が“最大約6倍”になるのは、どんな家か', 'リスクチェック・持ち続けるコスト・地区相場・成約実績で、判断材料をまとめています。'],
@@ -1216,7 +1216,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
     wr('blog/index.html', blogIndex(posts, cats, areas));
     // カテゴリページの本文（薄さ対策）: テーマ内訳と関連ページへの導線を、実データ（記事数・中分類）から生成する
     const CAT_RELATED = {
-      akiya: [['空き家売却のご相談ページ', '/akiya/'], ['相続した実家の売却', '/lp/sozoku/'], ['成約実績の一覧', '/results/']],
+      akiya: [['空き家売却のご相談ページ', '/akiya/'], ['相続した実家の売却', '/akiya/'], ['成約実績の一覧', '/results/']],
       tax: [['固定資産税のリスクチェック', '/tools/tax-check/'], ['空き家の固定資産税が上がるリスク（土地部分は最大約6倍）', '/lp/zeikin/'], ['成約実績の一覧', '/results/']],
     };
     cats.filter((c) => c.count > 0).forEach((c) => {
@@ -1238,7 +1238,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
       if (fs.existsSync(path.join(ROOT, 'area', a.slug, 'index.html'))) areaLinks.push([`${a.city}の不動産売却・空き家査定と相場`, `/area/${a.slug}/`]);
       if (fs.existsSync(path.join(ROOT, 'data', a.slug, 'index.html'))) areaLinks.push([`${a.city}の地区別 坪単価・相場データ`, `/data/${a.slug}/`]);
       // AI引用・検索から来た人を悩み別ページへ案内する（2026-12-14）。広告専用LPにはリンクしない。
-      const worryLinks = [['相続した実家をどうするか迷っている', '/lp/sozoku/', 'sozoku'], ['空き家を置いたままになっている', '/akiya/', 'akiya'], ['売れない・他社で断られた家がある', '/lp/urenai/', 'urenai']];
+      const worryLinks = [['相続した実家をどうするか迷っている', '/akiya/', 'sozoku'], ['空き家を置いたままになっている', '/akiya/', 'akiya'], ['売れない・他社で断られた家がある', '/lp/urenai/', 'urenai']];
       const intro = areaLinks.length ? `<section>
   <h2 class="cms-h2">${esc(a.city)}で売却を考えている方へ</h2>
   <p style="font-size:15px;line-height:1.95">${esc(a.city)}の相場の目安や売却の進め方は、エリアページにまとめています。コラムとあわせてご覧ください。${a.slug === 'kawanishi' ? '清和台（清和台西・清和台東）の坪単価と近隣地区との比較は、<a href="/data/kawanishi/seiwadai-nishi/" data-track="blog-area-to-seiwadai">清和台の坪単価・土地相場</a>で国土交通省の実取引データから確認できます。' : ''}</p>
