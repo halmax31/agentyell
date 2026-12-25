@@ -629,3 +629,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - A blog残り4本（kaitori-chukai-2/kanri-keiyaku/kanri-kihon/kanri-matome）に本文既存数字のみ3枚カード、生成器NUM_CARDS同期でblog全14本設置完了（nini-baikyakuは他担当）。助成100万円は「受付は要確認」、控除は「適用条件あり」、実績はHP掲載分・時点明記。
 - B 装飾絵文字39件を単色currentColor SVG化（akiya/index/voice/form/staff-koji/lp-ad6本/blog📞、生成器build-ad-lp/build-cms同期、aria-hidden・寸法指定）。
 - 診断4項目: ①ちゃちさ合格（同一様式・絵文字全廃対象範囲）②数字カード追加・既存動画図表維持 ③感覚読み合格（大数字20-23px・説明13.5px、360/390/430px横はみ出し0実測）④CTA位置・文言・計測不変。法務文言/title/meta不変、verify322/322。
+
+## 夜通し第11弾C 導線・ちゃちさ残件（ページ単位のみ、assets/生成器不触）
+- 診断: 全追跡HTMLの被リンク集計＋390px実測（固定バー除く本文CTA間隔）。孤立: /partners/被リンク1件（for-agentのみ）でサイトマップ頁にも欠落。サイトマップ頁の欠落は計13件（taiken/悩み4本/kanri/shien/partners/index対象LP5本/blog/c/soudan）＋/sell/ラベル誤り（「不動産を売りたい方へ」だが実ページは買主向け一覧）。本文CTA空白区間（390px）: partners 5,192px・kanri 5,348px・shien 4,952px・staff/koji 初出5,090px。FV主役数字/動画は対象5頁とも既存（partners数字3枚+15秒動画、staff実写、kanri月額目安、shien指定法人数）で欠落なし。
+- 変更（既存文言・既存部品の再利用のみ、新規主張・数字なし、法務文言/title/meta不変）: ①sitemap頁へ欠落13リンク追加（ラベルは各頁タイトルの短縮形）＋sellラベルを「売物件・買取物件一覧」へ是正。②partners「線引き」直後にヒーローCTA複製（メール/電話、data-track=partners-mid-*）。③staff/kojiヒーロー説明直下に末尾CTA複製（無料AI査定を試す/電話、staff-hero-*）。④kanri月額セクション直後にLINE/体験査定CTA（kanri-mid-*、初配置はフォーム後で効かず実測して移設）。⑤shien FAQ直前に管理相談/無料AI査定CTA（shien-mid-*）。
+- 診断4項目: ①ちゃちさ合格（既存ボタン様式のみ・装飾追加なし、390pxスクショ目視）②動画/数字/図表/動きは既存維持（欠落なしを確認）③感覚読み合格（ボタン52〜60px、360/390/430px全5頁scrollWidth≤innerWidthで横はみ出し0）④CTA合格（390px最大空白 partners5,192→2,671px・kanri5,348→3,436px・shien4,952→3,047px・staff初出5,090→824px）。
+- verify-site.js 322/322パス（内部リンク264件全存在含む）。
+- 残り: worry4本・LP・akiya本文CTA空白1万px超は固定バー常設＋中間CTA既設（akiya）のため今回は不触。voice本文CTAは末尾集約（レビュー導線優先と判断）。blog一覧・results・area一覧はカード自体が導線のため対象外。sell初出1,797pxは買主向け一覧の性質上、物件カード優先で残置。
