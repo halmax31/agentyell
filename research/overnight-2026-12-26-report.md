@@ -321,3 +321,7 @@ LPヒーロー24svh、主CTAリード前、consent版上げ263件、verify322/32
 - 競合・残り: 担当P（性能・build-cms/results/テンプレ）・Q（SEO）・R（results図解）と範囲分離。kaitori/norikae/zeikin・buy-japanのcms.css版数は生成器統一済みのため本番ビルド再生成で20261226cになる（リポジトリ個別ファイルは次回再ビルド時同期）。data202件のcms.css版数はbake-data生成器統一済み・次回bake時反映。
 - 結論: 公開可。
 - 公開後実測（担当T）: commit f7bb1cc3 push済み（担当P 806b1a28含む）。本番5LPとも200・consent.js v20261226/lp.css v20261226d/cms.css v20261226c・注記色color:#3f3f4d反映、HTMLがリポジトリと完全一致（diff 0）。kaitori/norikae/zeikinも本番ビルド再生成でcms.css v20261226c＋注記色反映済み（リポジトリ個別ファイルは次回同期）。トップはabout-top60-web.mp4（1,326,036B・200）＋poster35,108B・preload=none。旧版consent.js v20261217はリポジトリ全HTMLで0件、lp.css版数はv20261226dのみ。
+
+## 担当T完了 f7bb1cc3
+consent/lp.css/cms.css版数統一、トップ動画5.7MB→1.3MB、法務注記白文字バグ修正、verify322/322、本番一致。
+- 公開完了（担当P）: commit 806b1a28 push済み。本番実測: norikaeにdata-diag-loader・fonts.css?v=20261226・860w srcset反映、860画像200（77,576B）、fonts.cssに500面なし。トップは軽量動画・860w・ローダー反映、地区ページはdata-h1/data-leadクラス化＋ローダー反映（本番ビルド生成）、buy-japanはdiag文字列0・860w反映。
