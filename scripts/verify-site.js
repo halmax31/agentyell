@@ -537,6 +537,9 @@ section('19. skip link');
     if ((text.match(/class="skip-link"/g) || []).length !== 1) problems.push('skip linkが1件でない');
     if ((text.match(/id="main"/g) || []).length !== 1) problems.push('id="main"が1件でない');
     if (!/id="main" tabindex="-1"/.test(text)) problems.push('#mainにtabindex=-1なし');
+    // 第31弾B: 飛び先はmainランドマークであること（taiken/lp-adがdiv/headerだった残件）
+    if ((text.match(/<main[\s>]/g) || []).length !== 1) problems.push('main要素が1件でない');
+    if (!/<main[^>]*id="main"[^>]*tabindex="-1"/.test(text)) problems.push('#mainがmain要素でない');
     if (text.includes('site-polish.css?v=20261226j')) problems.push('site-polish.css旧版数のまま');
     if (problems.length === 0) pass(`${p}: skip link OK`);
     else fail(`${p}: ${problems.join(', ')}`);
