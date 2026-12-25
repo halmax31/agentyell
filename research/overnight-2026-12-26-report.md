@@ -515,3 +515,4 @@ inline旧色1,264件物理置換、本番旧色0件、verify322/322。範囲外1
 - ④CTA: 合格 — 主CTA/LINEの位置・文言・計測属性不変、色はAA。広告LPは色修正のみで課金・配信開始なし。
 - 併用: verify-site.js 322/322パス。残存旧色: サイト追跡ファイル0件（research内の履歴記述22件は対象外）。rgba(232,64,128)等の淡色影・地色は全サイト共通の装飾として従来どおり残置（文字色ではない）。
 - 結論: 公開可。
+- 公開完了（担当AD）: commit 9a88a353 push済み。本番実測: blog記事/blog一覧/lp-ad2本/form/akiya下層2本/buyer/voice/links/progress/line-admin/about/assets diag・trackとも200・旧色0件（AA色は置換件数どおり）、formでdiag.js?v=20261226i反映。Vercel build-cms再生成後のblogも旧色0を確認。
