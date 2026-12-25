@@ -260,11 +260,13 @@ img {
   font-weight: 400;
 }
 
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 28px;padding:0}
+.hero-chips li{font-size:14.5px;font-weight:700;color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:5px 14px;background:rgba(255,255,255,.12)}
 .hero-lead {
   font-size: clamp(14px, 2vw, 16px);
   line-height: 1.8;
   max-width: 620px;
-  margin-bottom: 32px;
+  margin-bottom: 16px;
   opacity: 0.95;
 }
 
@@ -289,6 +291,8 @@ img {
   cursor: pointer;
   text-decoration: none;
 }
+
+.btn svg { width: 20px; height: 20px; flex: none; }
 
 .btn-pink {
   background: var(--pink);
@@ -348,6 +352,17 @@ img {
   line-height: 1.85;
 }
 
+
+/* NUMBER CARDS (2026-12-26 overnight3) */
+.num-strip{padding:36px 5% 8px}
+.num-strip-in{max-width:960px;margin:0 auto}
+.num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.num-card{background:var(--white);border:1px solid var(--border);border-top:4px solid var(--pink);border-radius:10px;padding:20px 14px;text-align:center}
+.num-big{font-size:clamp(24px,4.5vw,34px);font-weight:800;color:var(--navy);line-height:1.25}
+.num-big small{font-size:.55em;font-weight:800}
+.num-cap{font-size:14.5px;color:var(--muted);line-height:1.7;margin-top:6px}
+@media(max-width:640px){.num-grid{grid-template-columns:1fr 1fr}}
+
 /* Cards Grid */
 .cards {
   display: grid;
@@ -372,10 +387,11 @@ img {
 }
 
 .card-icon {
-  font-size: 40px;
   margin-bottom: 16px;
   display: block;
+  color: var(--pink);
 }
+.card-icon svg { width: 40px; height: 40px; display: block; margin: 0 auto; }
 
 .card h3 {
   font-size: 17px;
@@ -412,7 +428,14 @@ img {
 }
 
 .lang-card-flag {
-  font-size: 32px;
+  display: inline-block;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--pink);
+  border: 2px solid var(--pink);
+  border-radius: 999px;
+  padding: 3px 16px;
   margin-bottom: 12px;
 }
 
@@ -841,15 +864,29 @@ footer {
   <picture class="hero-bg" aria-hidden="true"><source srcset="/assets/img/buyer-house-bright.webp" type="image/webp"><img src="/assets/img/buyer-house-bright.webp" alt="" role="presentation" aria-hidden="true" width="1080" height="718"></picture>
   <div class="hero-inner">
     <h1>川西市・兵庫の不動産を<br>買いたい方・投資家の方へ</h1>
-    <p class="hero-lead">川西市・猪名川町・阪神北エリアで土地・戸建・投資物件をお探しの方。外国籍の方・海外在住者も歓迎。英語・中国語・韓国語対応。ポータルに出ていないオフマーケット物件・レインズ検索代行・利回り計算まで対応します。相談無料。</p>
+    <p class="hero-lead">川西市・猪名川町・阪神北エリアで土地・戸建・投資物件をお探しの方へ。外国籍の方・海外在住者も歓迎します。</p>
+<ul class="hero-chips"><li>英語・中国語・韓国語対応</li><li>オフマーケット物件</li><li>レインズ検索代行</li><li>利回り計算まで対応</li><li>相談無料</li></ul>
     <div class="hero-cta-group">
       <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="btn btn-pink" target="_blank" rel="noopener" data-track="hero-line-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg> LINEで物件を問い合わせる</a>
-      <a href="tel:0727028043" class="btn btn-navy" data-track="hero-tel-cta">📞 無料相談する (072-702-8043)</a>
+      <a href="tel:0727028043" class="btn btn-navy" data-track="hero-tel-cta"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> 無料相談する (072-702-8043)</a>
     </div>
   </div>
 </section>
 <div class="aud-bar seg-buy"><div class="aud-in"><span class="aud-badge">買いたい方へ</span><span class="aud-text">このページは「川西市・阪神北エリアで家・土地を買いたい方」向けです</span><span class="aud-links"><a href="/sell/">売物件一覧</a><a href="/form/">売りたい方はこちら</a></span></div></div>
 
+
+
+<!-- Number cards: figures already stated on this page -->
+<section class="num-strip" aria-label="費用・期間・対応言語">
+  <div class="num-strip-in">
+    <div class="num-grid">
+      <div class="num-card"><div class="num-big">無料</div><p class="num-cap">相談・検索代行は完全無料。購入を決めるまで完全無料です</p></div>
+      <div class="num-card"><div class="num-big">3<small>言語</small></div><p class="num-cap">英語・中国語（簡体字）・韓国語対応。追加料金なし</p></div>
+      <div class="num-card"><div class="num-big">3〜4<small>ヶ月</small></div><p class="num-cap">物件の決定から引き渡しまでの通常の期間</p></div>
+      <div class="num-card"><div class="num-big">3%＋6<small>万円</small></div><p class="num-cap">仲介手数料の標準額（＋消費税）。報酬額の交渉も応じます</p></div>
+    </div>
+  </div>
+</section>
 
 <!-- Services Section -->
 <section class="section alt" id="services" data-section="services">
@@ -860,32 +897,32 @@ footer {
     
     <div class="cards">
       <div class="card" data-track="card-residential">
-        <span class="card-icon" aria-hidden="true">🏠</span>
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M9.8 20v-5.2h4.4V20"/></svg></span>
         <h3>居住用物件の購入</h3>
         <p>戸建・マンション・土地。買付から引き渡しまで、弁護士と連携しながらサポートします。</p>
       </div>
       <div class="card" data-track="card-investment">
-        <span class="card-icon" aria-hidden="true">📊</span>
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M6.5 20.5v-6M11 20.5V7M15.5 20.5v-9M20 20.5V10"/></svg></span>
         <h3>投資用物件</h3>
         <p>利回り計算・キャッシュフロー分析・収支シミュレーション。ポータルに出ていない物件もお探しします。</p>
       </div>
       <div class="card" data-track="card-foreign">
-        <span class="card-icon" aria-hidden="true">🌍</span>
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5S14.4 18.2 12 20.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></svg></span>
         <h3>外国人・海外在住者向け</h3>
         <p>英語・中国語・韓国語対応。必要書類・税務・銀行手続きまで対応。オンライン内覧可能。</p>
       </div>
       <div class="card" data-track="card-corporate">
-        <span class="card-icon" aria-hidden="true">🏢</span>
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M10.5 21v-3.5h3V21"/></svg></span>
         <h3>法人による物件取得</h3>
         <p>会社設立から物件購入まで一括サポート。節税スキーム相談も。</p>
       </div>
       <div class="card" data-track="card-online">
-        <span class="card-icon" aria-hidden="true">💻</span>
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="5" width="15" height="10.5" rx="1.5"/><path d="M2.5 19h19l-1.8-3.5H4.3z"/></svg></span>
         <h3>オンライン対応</h3>
         <p>遠方・海外からもZoom内覧・リモート相談可能。書類は郵送・電子契約で対応。</p>
       </div>
       <div class="card" data-track="card-free">
-        <span class="card-icon" aria-hidden="true">✨</span>
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
         <h3>相談・検索代行は無料</h3>
         <p>購入を決めるまで完全無料。仲介手数料は宅建法標準額（交渉応じます）。</p>
       </div>
@@ -902,19 +939,19 @@ footer {
     
     <div class="langs">
       <div class="lang-card" data-track="lang-english">
-        <div class="lang-card-flag">🇬🇧</div>
+        <div class="lang-card-flag" aria-hidden="true">英語</div>
         <h3>English</h3>
         <p>Feel free to contact us in English. We support purchase for foreign residents.</p>
         <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener">LINE</a>
       </div>
       <div class="lang-card" data-track="lang-chinese">
-        <div class="lang-card-flag">🇨🇳</div>
+        <div class="lang-card-flag" aria-hidden="true">中国語（簡体字）</div>
         <h3>中文 (簡体字)</h3>
         <p>欢迎用中文咨询。我们支持外国籍购房者。</p>
         <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener">LINE</a>
       </div>
       <div class="lang-card" data-track="lang-korean">
-        <div class="lang-card-flag">🇰🇷</div>
+        <div class="lang-card-flag" aria-hidden="true">韓国語</div>
         <h3>한국어</h3>
         <p>한국어로 편하게 상담해주세요. 외국인 구매를 지원합니다.</p>
         <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener">LINE</a>
@@ -999,7 +1036,7 @@ footer {
       <p>条件をお聞きして、あなたに合った物件をお探しします。<br>相談・検索代行は完全無料です。</p>
       <div class="cta-group">
         <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="btn btn-white" target="_blank" rel="noopener" data-track="final-line-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg> LINEで相談</a>
-        <a href="tel:0727028043" class="btn btn-white" data-track="final-tel-cta">📞 072-702-8043</a>
+        <a href="tel:0727028043" class="btn btn-white" data-track="final-tel-cta"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> 072-702-8043</a>
       </div>
     </div>
   </div>
@@ -1011,7 +1048,7 @@ footer {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg> LINE
   </a>
   <a href="tel:0727028043" class="float-btn float-btn-tel" aria-label="電話する" data-track="float-tel">
-    📞 072-702-8043
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> 072-702-8043
   </a>
 </div>
 

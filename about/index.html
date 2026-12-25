@@ -112,7 +112,7 @@ a{color:inherit;text-decoration:none}
 
 .rv[data-d="2"]{transition-delay:.2s}
 
-.lbl{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.2em;font-weight:700;color:var(--pink);text-transform:uppercase;margin-bottom:14px}
+.lbl{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;letter-spacing:.2em;font-weight:700;color:var(--pink);text-transform:uppercase;margin-bottom:14px}
 
 .lbl::before{content:'';display:block;width:18px;height:1px;background:var(--pink)}
 
@@ -154,7 +154,7 @@ a{color:inherit;text-decoration:none}
 
 .hlang{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;}
 
-.hlang a{color:rgba(255,255,255,.5);padding:2px 6px;border-radius:3px;transition:background .15s;}
+.hlang a{color:rgba(255,255,255,.75);padding:2px 6px;border-radius:3px;transition:background .15s;}
 
 .hlang a.active{background:var(--pink);color:#fff;}
 
@@ -180,11 +180,11 @@ a{color:inherit;text-decoration:none}
 
 .bc ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px;max-width:1080px;margin:0 auto}
 
-.bc li{font-size:13.5px;color:rgba(255,255,255,.35)}
+.bc li{font-size:14.5px;color:rgba(255,255,255,.75)}
 
 .bc li+li::before{content:'/';color:rgba(255,255,255,.15);margin:0 6px}
 
-.bc a{color:rgba(255,255,255,.5);transition:color .2s}
+.bc a{color:rgba(255,255,255,.75);transition:color .2s}
 
 .bc a:hover{color:#fff}
 
@@ -198,11 +198,11 @@ a{color:inherit;text-decoration:none}
 
 .page-hero-inner{max-width:1080px;margin:0 auto;position:relative;z-index:1}
 
-.page-hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(232,64,128,.1);border:1px solid rgba(232,64,128,.3);color:var(--pink);font-size:13px;font-weight:700;letter-spacing:.15em;padding:4px 12px;border-radius:20px;margin-bottom:18px}
+.page-hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(232,64,128,.1);border:1px solid rgba(232,64,128,.3);color:var(--pink);font-size:14.5px;font-weight:700;letter-spacing:.15em;padding:4px 12px;border-radius:20px;margin-bottom:18px}
 
 .page-h1{font-family:var(--serif);font-size:clamp(24px,3vw,40px);font-weight:700;color:#fff;line-height:1.45;margin-bottom:12px}
 
-.page-lead{font-size:15px;color:rgba(255,255,255,.55);line-height:1.9;max-width:600px}
+.page-lead{font-size:15px;color:rgba(255,255,255,.75);line-height:1.9;max-width:600px}
 
 
 
@@ -220,7 +220,7 @@ a{color:inherit;text-decoration:none}
 
 .info-table tr:hover{background:rgba(28,59,140,.2)}
 
-.info-table th{padding:14px 18px;font-size:13.5px;font-weight:700;color:rgba(255,255,255,.4);background:rgba(255,255,255,.04);width:130px;text-align:left;vertical-align:top;white-space:nowrap;border-right:1px solid rgba(255,255,255,.06)}
+.info-table th{padding:14px 18px;font-size:14.5px;font-weight:700;color:rgba(255,255,255,.75);background:rgba(255,255,255,.04);width:130px;text-align:left;vertical-align:top;white-space:nowrap;border-right:1px solid rgba(255,255,255,.06)}
 
 .info-table td{padding:14px 18px;font-size:14.5px;color:rgba(255,255,255,.75);line-height:1.7;vertical-align:top}
 
@@ -238,15 +238,15 @@ a{color:inherit;text-decoration:none}
 
 .staff-name{font-family:var(--serif);font-size:22px;font-weight:700;color:#fff;text-align:center;margin-bottom:4px}
 
-.staff-role{font-size:13.5px;color:rgba(255,255,255,.4);text-align:center;letter-spacing:.08em;margin-bottom:20px}
+.staff-role{font-size:14.5px;color:rgba(255,255,255,.75);text-align:center;letter-spacing:.08em;margin-bottom:20px}
 
 .staff-creds{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
 
-.cred-item{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:rgba(255,255,255,.55);line-height:1.6}
+.cred-item{display:flex;align-items:flex-start;gap:8px;font-size:14.5px;color:rgba(255,255,255,.75);line-height:1.6}
 
 .cred-item::before{content:'✓';color:var(--pink);font-weight:700;flex-shrink:0}
 
-.staff-bio{font-size:14.5px;color:rgba(255,255,255,.5);line-height:2;border-top:1px solid rgba(255,255,255,.07);padding-top:16px}
+.staff-bio{font-size:14.5px;color:rgba(255,255,255,.75);line-height:2;border-top:1px solid rgba(255,255,255,.07);padding-top:16px}
 
 
 
@@ -262,11 +262,12 @@ a{color:inherit;text-decoration:none}
 
 .license-card:hover{background:rgba(255,255,255,.08);border-color:rgba(232,64,128,.3);transform:translateY(-3px)}
 
-.license-icon{font-size:28px;margin-bottom:14px}
+.license-icon{margin-bottom:14px;color:var(--pink-l)}
+.license-icon svg,.area-icon svg{width:32px;height:32px;display:block}
 
 .license-title{font-size:15px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.4}
 
-.license-num{font-size:13.5px;color:rgba(255,255,255,.45);line-height:1.8}
+.license-num{font-size:14.5px;color:rgba(255,255,255,.75);line-height:1.8}
 
 .license-num strong{color:var(--pink)}
 
@@ -282,11 +283,12 @@ a{color:inherit;text-decoration:none}
 
 .area-card:hover{background:rgba(232,64,128,.08);border-color:rgba(232,64,128,.3);transform:translateY(-3px)}
 
-.area-icon{font-size:28px;margin-bottom:12px}
+.area-icon{margin-bottom:12px;color:var(--pink-l)}
+.area-icon svg{margin:0 auto}
 
 .area-name{font-size:16px;font-weight:700;color:#fff;margin-bottom:6px}
 
-.area-cities{font-size:13.5px;color:rgba(255,255,255,.4);line-height:1.9}
+.area-cities{font-size:14.5px;color:rgba(255,255,255,.75);line-height:1.9}
 
 
 
@@ -300,17 +302,24 @@ a{color:inherit;text-decoration:none}
 
 .cta-h2{font-family:var(--serif);font-size:clamp(20px,2.8vw,32px);font-weight:700;color:#fff;line-height:1.65;margin-bottom:12px}
 
-.cta-sub{font-size:15.5px;color:rgba(255,255,255,.5);margin-bottom:28px;line-height:2}
+.cta-sub{font-size:15.5px;color:rgba(255,255,255,.75);margin-bottom:28px;line-height:2}
 
 .cta-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:11px}
 
-.cta-note{font-size:13px;color:rgba(255,255,255,.62);margin-top:14px}
+.cta-note{font-size:14.5px;color:rgba(255,255,255,.75);margin-top:14px}
 
 
+
+
+/* MID CTA (2026-12-26 overnight3) */
+.mid-cta{background:rgba(232,64,128,.08);border-top:1px solid rgba(232,64,128,.25);border-bottom:1px solid rgba(232,64,128,.25);padding:20px 5%}
+.mid-cta-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 18px}
+.mid-cta p{font-size:16px;font-weight:700;color:#fff}
+.mid-cta .btn{padding:12px 22px;font-size:15px}
 
 /* FOOTER */
 
-.footer{background:#020810;color:rgba(255,255,255,.5);padding:40px 5% 24px;text-align:center}
+.footer{background:#020810;color:rgba(255,255,255,.75);padding:40px 5% 24px;text-align:center}
 
 .footer-logo{font-family:var(--disp);font-size:16px;color:#fff;margin-bottom:8px}
 
@@ -354,7 +363,7 @@ a{color:inherit;text-decoration:none}
 
 
 /* Breadcrumb (added 2026-12-05) */
-.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size:13.5px; color: var(--muted, #777); }
+.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size:14.5px; color: var(--muted, #777); }
 .breadcrumb-inner { max-width: 1080px; margin: 0 auto; }
 .breadcrumb a { color: inherit; text-decoration: underline; }
 
@@ -481,6 +490,8 @@ a{color:inherit;text-decoration:none}
   </div>
 
 </section>
+
+<div class="mid-cta"><div class="mid-cta-in"><p>査定は無料・売却義務なし。</p><a href="/taiken/" class="btn btn-pk-lg" data-track="about-hero-taiken">体験査定をはじめる</a><a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="btn btn-gw" target="_blank" rel="noopener noreferrer" data-track="about-hero-line">LINEで相談する</a></div></div>
 <figure class="photo-band"><picture><source srcset="/assets/img/about-meeting.webp" type="image/webp"><img src="/assets/img/about-meeting.webp" alt="打ち合わせ・相談のイメージ写真" width="1080" height="720" loading="lazy"></picture></figure>
 
 
@@ -510,6 +521,9 @@ a{color:inherit;text-decoration:none}
 
 
 
+
+<div class="mid-cta"><div class="mid-cta-in"><p>査定は無料・売却義務なし。</p><a href="/taiken/" class="btn btn-pk-lg" data-track="about-video-taiken">体験査定をはじめる</a><a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="btn btn-gw" target="_blank" rel="noopener noreferrer" data-track="about-video-line">LINEで相談する</a></div></div>
+
 <!-- COMPANY INFO -->
 
 <section class="info-sec" aria-labelledby="info-h2" data-section="company-info">
@@ -524,17 +538,17 @@ a{color:inherit;text-decoration:none}
 
       <table class="info-table rv" itemscope itemtype="https://schema.org/RealEstateAgent" data-section="company-details">
 
-        <tr><th>会社名</th><td itemprop="name">合同会社エージェントエール<br><span style="font-size:13.5px;color:rgba(255,255,255,.4)">（英名：AGEnt-YeLL）</span></td></tr>
+        <tr><th>会社名</th><td itemprop="name">合同会社エージェントエール<br><span style="font-size:14.5px;color:rgba(255,255,255,.75)">（英名：AGEnt-YeLL）</span></td></tr>
 
         <tr><th>所在地</th><td itemprop="address">〒666-0017<br>兵庫県川西市火打1丁目20-10-1105</td></tr>
 
         <tr><th>電話番号</th><td><a href="tel:0727028043" itemprop="telephone">072-702-8043</a></td></tr>
 
-        <tr><th>営業電話はコチラ<br><span style="font-size:13px;color:rgba(255,255,255,.4)">（業者様向け）</span></th><td><a href="tel:09081616489">090-8161-6489</a></td></tr>
+        <tr><th>営業電話はコチラ<br><span style="font-size:14.5px;color:rgba(255,255,255,.75)">（業者様向け）</span></th><td><a href="tel:09081616489">090-8161-6489</a></td></tr>
 
         <tr><th>メール</th><td><a href="mailto:hello@agentyell.jp" itemprop="email">hello@agentyell.jp</a></td></tr>
 
-        <tr><th>営業時間</th><td>平日・土　10:00〜19:00<br><span style="font-size:13px;color:rgba(255,255,255,.35)">日曜・祝日定休</span></td></tr>
+        <tr><th>営業時間</th><td>平日・土　10:00〜19:00<br><span style="font-size:14.5px;color:rgba(255,255,255,.75)">日曜・祝日定休</span></td></tr>
 
         <tr><th>設立</th><td>2023年2月</td></tr>
 
@@ -549,10 +563,10 @@ a{color:inherit;text-decoration:none}
           <a href="https://note.com/agentyell" target="_blank" rel="noopener">note（空き家・相続の売却）</a><br>
           <a href="https://www.tiktok.com/@agentyell" target="_blank" rel="noopener">TikTok（@agentyell）</a><br>
           <a href="https://www.youtube.com/@agentyell" target="_blank" rel="noopener">YouTube（@agentyell）</a><br>
-          <span style="font-size:13px;color:rgba(255,255,255,.35)">DM・メッセージでそのままご相談いただけます（月〜土 10:00〜19:00）</span>
+          <span style="font-size:14.5px;color:rgba(255,255,255,.75)">DM・メッセージでそのままご相談いただけます（月〜土 10:00〜19:00）</span>
         </td></tr>
 
-        <tr><th>対応エリア</th><td>兵庫・大阪・京都を中心に、奈良・滋賀・和歌山など関西の物件もまずはご相談ください<br><span style="font-size:13px;color:rgba(255,255,255,.35)">地区相場データを公開するメインエリアは11市・町です</span></td></tr>
+        <tr><th>対応エリア</th><td>兵庫・大阪・京都を中心に、奈良・滋賀・和歌山など関西の物件もまずはご相談ください<br><span style="font-size:14.5px;color:rgba(255,255,255,.75)">地区相場データを公開するメインエリアは11市・町です</span></td></tr>
 
       </table>
 
@@ -606,7 +620,7 @@ a{color:inherit;text-decoration:none}
 
       <div class="license-card rv">
 
-        <div class="license-icon" aria-hidden="true">📋</div>
+        <div class="license-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="1.5"/><path d="M9.5 4.5V3h5v1.5"/><path d="M9.5 10h5M9.5 13.5h5M9.5 17h3"/></svg></div>
 
         <div class="license-title">宅地建物取引業免許</div>
 
@@ -622,7 +636,7 @@ a{color:inherit;text-decoration:none}
 
       <div class="license-card rv" data-d="1">
 
-        <div class="license-icon" aria-hidden="true">🏛</div>
+        <div class="license-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17"/><path d="M5 20.5v-9M9.7 20.5v-9M14.3 20.5v-9M19 20.5v-9"/><path d="M3 11.5L12 4l9 7.5z"/></svg></div>
 
         <div class="license-title">（一社）兵庫県宅地建物取引業協会 会員<br>（公社）近畿地区不動産公正取引協議会 加盟</div>
 
@@ -636,7 +650,7 @@ a{color:inherit;text-decoration:none}
 
       <div class="license-card rv" data-d="2">
 
-        <div class="license-icon" aria-hidden="true">🎓</div>
+        <div class="license-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5"/><path d="M21.5 9.5V15"/></svg></div>
 
         <div class="license-title">宅地建物取引士</div>
 
@@ -672,15 +686,15 @@ a{color:inherit;text-decoration:none}
 
     <h2 class="h2 rv" id="area-h2">拠点は川西市、対応は<span class="pk">兵庫・大阪・京都を中心に</span></h2>
 
-    <p style="font-size:15.5px;color:rgba(255,255,255,.5);margin-top:12px;margin-bottom:0" class="rv">奈良・滋賀・和歌山など関西の他地域の物件も、まずはご相談ください。メイン11市・町は国土交通省の実取引データをもとに、AIによる価格算出が可能です。</p>
+    <p style="font-size:15.5px;color:rgba(255,255,255,.75);margin-top:12px;margin-bottom:0" class="rv">奈良・滋賀・和歌山など関西の他地域の物件も、まずはご相談ください。メイン11市・町は国土交通省の実取引データをもとに、AIによる価格算出が可能です。</p>
 
     <div class="area-grid">
 
       <div class="area-card rv">
 
-        <div class="area-icon" aria-hidden="true">🏯</div>
+        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21h14"/><path d="M7 21v-5h10v5"/><path d="M4.5 16.5L12 12l7.5 4.5"/><path d="M8.5 12.8V9h7v3.8"/><path d="M6 9.5L12 5l6 4.5"/><path d="M12 5V3"/></svg></div>
 
-        <div class="area-name">兵庫県<br><span style="color:var(--pink);font-size:13.5px">最注力エリア</span></div>
+        <div class="area-name">兵庫県<br><span style="color:var(--pink);font-size:14.5px">最注力エリア</span></div>
 
         <div class="area-cities">川西市・猪名川町・宝塚市<br>伊丹市・尼崎市・神戸市<br>西宮市・芦屋市ほか</div>
 
@@ -688,7 +702,7 @@ a{color:inherit;text-decoration:none}
 
       <div class="area-card rv" data-d="1">
 
-        <div class="area-icon" aria-hidden="true">🌆</div>
+        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 21h17"/><path d="M5 21V10h5v11M10 21V5h6v16M16 21v-8h3.5v8"/><path d="M12.5 8.5h1M12.5 12h1M12.5 15.5h1M7 13.5h.8M7 17h.8"/></svg></div>
 
         <div class="area-name">大阪府</div>
 
@@ -698,7 +712,7 @@ a{color:inherit;text-decoration:none}
 
       <div class="area-card rv" data-d="2">
 
-        <div class="area-icon" aria-hidden="true">🦌</div>
+        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c.5 2.5 1.8 4 3.5 4.8M17 3c-.5 2.5-1.8 4-3.5 4.8"/><path d="M7.5 6.5L5 5M16.5 6.5L19 5"/><path d="M8.5 8.5C7 10 6.5 12 7.2 14l2.3 5c.5 1.2 2.5 1.2 3 0l2.3-5c.7-2 .2-4-1.3-5.5"/><circle cx="10" cy="13" r=".4" fill="currentColor"/><circle cx="14" cy="13" r=".4" fill="currentColor"/></svg></div>
 
         <div class="area-name">奈良県</div>
 
@@ -708,7 +722,7 @@ a{color:inherit;text-decoration:none}
 
       <div class="area-card rv" data-d="3">
 
-        <div class="area-icon" aria-hidden="true">⛩</div>
+        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3 1 15 1 18 0"/><path d="M5 9h14"/><path d="M7 5.8V21M17 5.8V21"/><path d="M12 6.2V9"/></svg></div>
 
         <div class="area-name">京都府</div>
 
@@ -718,7 +732,7 @@ a{color:inherit;text-decoration:none}
 
     </div>
 
-    <p style="font-size:13.5px;color:rgba(255,255,255,.62);margin-top:20px;text-align:center" class="rv">上記以外のエリアもご相談ください。担当者が現地確認に向かえます。</p>
+    <p style="font-size:14.5px;color:rgba(255,255,255,.75);margin-top:20px;text-align:center" class="rv">上記以外のエリアもご相談ください。担当者が現地確認に向かえます。</p>
 
   </div>
 
@@ -732,12 +746,12 @@ a{color:inherit;text-decoration:none}
 .phil-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
 .phil-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:30px 28px}
 .phil-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:12px}
-.phil-body{font-size:15.5px;color:rgba(255,255,255,.62);line-height:2.1}
+.phil-body{font-size:15.5px;color:rgba(255,255,255,.75);line-height:2.1}
 @media(max-width:980px){.phil-grid{grid-template-columns:1fr}}
 </style>
 <section class="phil-sec band-navy" id="philosophy" data-section="philosophy">
   <div class="wrap">
-    <p class="lead white rv" style="color:rgba(255,255,255,.55);font-weight:700;margin:0">AGEnt-YeLLの価値観</p>
+    <p class="lead white rv" style="color:rgba(255,255,255,.75);font-weight:700;margin:0">AGEnt-YeLLの価値観</p>
     <h2 class="h2 white rv">誠実に動いて、<br><span style="color:var(--pink);">信頼して使っていただく。</span></h2>
     <div class="phil-grid">
       <div class="phil-card rv">

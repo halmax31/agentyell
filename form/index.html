@@ -113,7 +113,7 @@ a{ color:inherit; text-decoration:none; }
 /* FORM */
 .field{ margin-bottom:13px; }
 .field:last-child{ margin-bottom:0; }
-label{ display:flex; align-items:center; gap:5px; font-size:13px; font-weight:500; color:var(--muted); margin-bottom:4px; }
+label{ display:flex; align-items:center; gap:5px; font-size:14.5px; font-weight:500; color:var(--muted); margin-bottom:4px; }
 .req{ background:var(--pink); color:#fff; font-size:13px; font-weight:700; padding:1px 6px; border-radius:3px; line-height:1.5; }
 .opt{ font-size:13px; background:#e9edf6; color:var(--muted); padding:1px 6px; border-radius:3px; line-height:1.5; }
 /* 必須ブロックと任意ブロックを分ける */
@@ -123,11 +123,26 @@ label{ display:flex; align-items:center; gap:5px; font-size:13px; font-weight:50
 .sec-badge.req{ background:var(--pink); color:#fff; }
 .sec-badge.opt{ background:#e9edf6; color:var(--muted); }
 .req-lead{ font-size:13.5px; color:var(--navy-d); background:#fff; border:1px solid var(--border); border-left:3px solid var(--pink); border-radius:8px; padding:9px 12px; margin-bottom:10px; line-height:1.7; }
-.opt-lead{ font-size:13px; color:var(--muted); margin:-4px 0 12px; line-height:1.6; }
+.opt-lead{ font-size:14.5px; color:var(--muted); margin:-4px 0 12px; line-height:1.6; }
 .contact-opt.hide{ display:none; }
+/* 任意項目の折りたたみ（2026-12-26 夜通し第3弾）: details標準動作なのでJS無効でも開閉できる */
+.opt-details>summary{ list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.opt-details>summary::-webkit-details-marker{ display:none; }
+.opt-summary{ display:block; border-radius:8px; }
+.opt-summary:focus-visible{ outline:2px solid var(--navy); outline-offset:3px; }
+.opt-summary .sec-title{ margin-bottom:6px; }
+.opt-summary .opt-lead{ display:block; margin:0 0 10px; }
+.opt-toggle-hint{ display:flex; align-items:center; justify-content:center; gap:9px; min-height:48px; padding:10px 14px; border:1.5px solid var(--navy); border-radius:8px; background:#fff; color:var(--navy); font-size:15px; font-weight:700; line-height:1.4; text-align:center; }
+.opt-chevron{ width:9px; height:9px; flex:none; margin-top:-4px; border-right:2.5px solid var(--navy); border-bottom:2.5px solid var(--navy); transform:rotate(45deg); transition:transform .2s var(--ease); }
+.opt-details[open] .opt-chevron{ transform:rotate(225deg); margin-top:4px; }
+.opt-details .opt-hint-close{ display:none; }
+.opt-details[open] .opt-hint-open{ display:none; }
+.opt-details[open] .opt-hint-close{ display:inline; }
+.opt-body{ padding-top:16px; }
+@media (prefers-reduced-motion:reduce){ .opt-chevron{ transition:none; } }
 .consent-note{ text-align:center; font-size:13px; color:var(--muted); margin-top:14px; line-height:1.6; }
 .consent-note a{ color:var(--navy); text-decoration:underline; }
-.hint{ font-size:13px; color:var(--light); margin-top:3px; line-height:1.4; }
+.hint{ font-size:14.5px; color:var(--light); margin-top:3px; line-height:1.5; }
 
 input, select{ 
   width:100%; border:1px solid var(--border); border-radius:8px; padding:10px 12px; 
@@ -433,8 +448,13 @@ select{
 
     <!-- 任意項目（未入力でも査定できます） -->
     <div class="card card-opt">
-      <div class="sec-title">任意項目<span class="sec-badge opt">未入力でもOK</span></div>
-      <div class="opt-lead">入れるほど、結果の精度が上がります。<b>土地面積を入れると、概算額がその場で表示されます。</b></div>
+      <details class="opt-details" id="opt-details">
+      <summary class="opt-summary" data-track="form-optional-toggle">
+        <span class="sec-title">任意項目<span class="sec-badge opt">未入力でもOK</span></span>
+        <span class="opt-lead">入れるほど、結果の精度が上がります。<b>土地面積を入れると、概算額がその場で表示されます。</b></span>
+        <span class="opt-toggle-hint"><span class="opt-hint-open">タップして入力する（任意）</span><span class="opt-hint-close">閉じる</span><span class="opt-chevron" aria-hidden="true"></span></span>
+      </summary>
+      <div class="opt-body">
 
       <div class="field">
         <label for="f-land"><span class="opt">任意</span> 土地面積</label>
@@ -517,6 +537,8 @@ select{
           <div class="hint">お名前・電話番号は、メールで受け取る場合のご連絡先として使います</div>
         </div>
       </div>
+      </div>
+      </details>
     </div>
 
     <!-- エスケープハッチ -->
@@ -887,6 +909,14 @@ if(typeof gtag==='function') gtag('event','diag_form_view',{diag_q1:params.get('
 }
 }
 
+  // 任意項目に引き継ぎ入力済み（refill/税チェッカー/診断/面積など）や不足強調がある場合は折りたたみを開く
+  var optDet=document.getElementById('opt-details');
+  if(optDet&&!optDet.open){
+    var optIds=['f-land','f-bldg','f-age-era','f-struct','f-cond','f-note','f-name','f-tel'];
+    var optFilled=optIds.some(function(id){var el=document.getElementById(id);return el&&String(el.value||'').trim()!=='';});
+    if(optFilled||optDet.querySelector('.miss')) optDet.open=true;
+  }
+
   updatePrec();
 });
 
@@ -1036,6 +1066,8 @@ function assessError(msg,el){
   if(box){box.textContent=msg;box.hidden=false;}
   document.querySelectorAll('#form-section .miss').forEach(function(n){n.classList.remove('miss');});
   if(el){
+    var det=el.closest?el.closest('details'):null;
+    if(det&&!det.open) det.open=true;
     el.classList.add('miss');
     try{ el.focus({preventScroll:true}); }catch(e){}
     el.scrollIntoView({block:'center',behavior:'smooth'});

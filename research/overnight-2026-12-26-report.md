@@ -564,3 +564,13 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 5. 絵文字→SVG統一（buyer/about/for-agent）、about CTA・opacity、buyer数字カード化、form折りたたみ（計測とセット）
 6. LD住所表記ゆれ統一（GBP表記確認後）、for-agent「8,626地区」現行値確認、lp-ad description補完（共有想定次第）
 7. 実機での見た目最終確認
+
+## 夜通し第3弾（判断不要分のみ、terms・ヒストグラム・フォント見た目変更は不触）
+- 絵文字→SVG統一: about7個・buyerカード6枚＋電話3箇所＋国旗3→言語名ピル・for-agentルール4個（単色currentColor/aria-hidden）。for-agent残り絵文字19件（welcome/can等カラー絵文字）は印象変化のため要判断で残置。
+- about: CTAストリップ2箇所新設（ヒーロー直下・動画直後、track=about-hero-*/about-video-*）、本文opacity .35〜.62→.75（24箇所）、13px台→14.5px。
+- buyer: 数字カード4枚新設（無料/3言語/3〜4ヶ月/3%＋6万円、いずれも本文既存数字のみ）、ヒーローリード短文＋チップ5個化、LINEボタン内SVG巨大表示の既存不具合修正。
+- form: 任意項目をdetails折りたたみ（初期クローズ、summaryにdata-track=form-optional-toggleで既存計測に接続、引き継ぎ入力時は自動オープン、JS無効でも開閉可）、ラベル/ヒント13→14.5px。CTA到達距離1022px短縮。data-section重複は調査の結果なし。
+- blog空figure: 全棚卸しで2件のみ（sozoku-tokurei/zeikin-6bai各1件）除去、生成器build-cms fixBodyHtmlに空figure除去ガード同期（他記事波及なし機械確認）。
+- for-agent数字是正: 8,626地区→6,361地区、4府県→2府4県（data hub/トップの現行値183市区町村・6,361地区・52,824件で裏取り）。
+- 診断4項目: ちゃちさ合格（絵文字全廃対象範囲・数字カード・CTA帯）、動画/数字/図表/動き既存＋追加、感覚読み合格（opacity/14.5px、360/390/430px横はみ出し0実測）、CTA合格（about3点・form短縮・計測接続）。verify322/322。
+- 残件: for-agent残絵文字19件のSVG化可否、form初期表示に必須/CTAが入らない上部説明圧縮、form既存見た目問題（ヘッダー電話折れ・LINEアイコン巨大・FAB重なり）。

@@ -473,6 +473,10 @@ function fixBodyHtml(html, fallbackTitle, resultCount) {
   let out = String(html || '')
     .replace(/(^|\n)[ \t]*###[ \t]+([^\n]+)/g, '$1<h3>$2</h3>')
     .replace(/(^|\n)[ \t]*##[ \t]+([^\n]+)/g, '$1<h2>$2</h2>');
+  // 空figure除去(2026-12-26): シート本文に画像なしの <figure></figure> が残る記事
+  // (sozoku-tokurei / zeikin-6bai)があったため、中身が空白だけのfigureは出さない。
+  // img等の中身があるfigureには触れない。
+  out = out.replace(/<figure[^>]*>\s*<\/figure>/gi, '');
   // 実記録と合わない実績表現の是正(2026-12-11 Taki指示): シート本文の「豊富な実績」は
   // 裏付けが弱いため、公開中の成約実績件数(自動計算)に置き換える。シート側が直れば不要。
   out = out.replace(/空き家売却・不動産売買の豊富な実績を積み重ねています。/g,
