@@ -891,3 +891,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行：diag.jsにTab循環（表示中の操作要素のみ、先頭/末尾で折返し、シート外なら先頭へ引き戻し）。consent.jsは開き直し時のみバナーへフォーカス（初回表示では奪わない）、閉じたら元のリンクへ復帰、aria-describedbyで説明文を関連付け。Escで同意なしに閉じる挙動は入れていない（同意の意思表示を曖昧にしないため）。版数 diag.js?v=20261226j→k（260ファイル）、consent.js?v=20261226→20261226a（275ファイル＋生成器4本同期）。HTML差分は版数行のみ。verify第26節追加で1496/1496パス。commit 451428dc push済み（git add -u限定・research除外、282ファイル）。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○キーボードで診断シート外へ迷わず、同意設定の開き直しでも現在地が分かる ④CTA○導線・計測・同意ロジック・文言不変。法務文言/title/meta不変、/akiya/本文不触。
 - 本番実測：push直後時点で未反映（diag focusables 0件・consent returnFocus 0件・版数j/無印、トップ200）。第33〜38弾まとめて反映見込み、次弾で再確認。
+
+## 夜通し第39弾（08:08〜、ドロワーの閉時inert・Tab循環）
+- 本番反映再確認：第33〜38弾は未反映のまま（track.js aria-modal/form-link/beforeprint 0件・版数i、diag/consent旧版数、form role=alert 0件、トップ200）。push済み（origin/mainと一致）のためVercelデプロイ遅れ継続。
+- 診断：スマホ用ドロワーは閉時 transform で画面外へ出るだけで visibility/inert が無く、キーボードTabで見えないドロワー内のリンク・ボタンへ入れた（aria-hidden="true" 内にフォーカス可能要素が残る状態）。開いている間もTab循環が無く背後へ迷い込めた（第35・37・38弾で直した型の未波及）。
+- 実行：megamenu.jsで閉時 inert 付与（開時解除、閉時はハンバーガーへフォーカスを戻してから付与）、開時はTabをドロワー内の表示中要素で循環（先頭/末尾折返し・外なら先頭へ引き戻し）。megamenu.cssは閉時 visibility:hidden（閉じアニメーション後に隠す transition 遅延付き）・開時 visible。版数 megamenu.js?v=20261226b→c／megamenu.css?v=20261226g→h（追跡255ファイル、HTML差分は版数行のみ機械確認）。verify第27節追加で1554/1554パス。commit c796c7f5 push済み（git add -u限定・research除外、258ファイル）。
+- 作るたび診断：①ちゃちさ○見た目・開閉アニメーション不変 ②数字・図表○既存維持 ③感覚読み○見えないメニューへTabで迷い込まない、開いている間も現在地が分かる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文不触（版数行のみ）。
+- 本番実測：push直後時点で未反映見込み（デプロイ遅れ）。次弾で第33〜39弾まとめて再確認（megamenu.js inert／版数c・h）。

@@ -121,3 +121,4 @@
 - **第34弾**: 未計測CTA補完。data-track無しフォームリンク455件（GA4未計測）と電話placement=none 828件をtrack.jsで補完（form-link/taiken-link、placementは置き場所から、追跡付きは従来どおり二重なし）。版数k、verify1378/1378、commit d10883a0 push済み。本番反映再確認待ち（第33弾分と合わせデプロイ遅れ）。
 - **第35〜37弾**: 離脱アンケートのダイアログ操作性（aria-modal/Esc/Tab循環/フォーカス復帰）、査定フォーム・管理相談のエラー読み上げ（role=alert/aria-invalid）、口コミ入力ラベル、体験査定ダイアログTab循環。verify1438/1438、push済み。本番はデプロイ遅れで未反映、再確認待ち。
 - **第38弾**: 診断シートTab循環＋同意バナー開き直しのフォーカス移行・復帰（初回は奪わない、Esc閉じは入れず）。版数diag k／consent 20261226a、verify1496/1496、commit 451428dc push済み。本番反映再確認待ち（第33〜38弾まとめて）。
+- **第39弾**: 閉じたドロワーがTabで入れる状態（transformのみ・aria-hidden内にフォーカス可能要素）を是正。閉時inert＋visibility:hidden、開時Tab循環。版数megamenu js c／css h、verify1554/1554、commit c796c7f5 push済み。本番反映再確認待ち（第33〜39弾まとめて、デプロイ遅れ継続）。
