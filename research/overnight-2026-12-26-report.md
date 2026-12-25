@@ -1045,3 +1045,12 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持、当てはまった件数が読み上げでも分かる ③感覚読み○チェック群の見出しと星の数が読み上げで分かる ④CTA○導線・計測・送信内容・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番実測：push直後時点で未反映（voice radiogroup 0件・lp-ad check-title 0件、トップ200）。第54〜57弾まとめて反映再確認待ち。
 - 残り：第54〜57弾の本番反映再確認（site-polish.css版数l・forced-colors／form role=checkbox／字幕VTT／voice radiogroup・lp-ad check-title）。従来の判断要は不変：実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+## 夜通し第58弾：買取vs仲介 前編・後編の押せない相互リンク是正
+- 本番反映再確認（第54〜57弾）：未反映のまま。トップ・form・voice・lp-ad・aboutとも200、site-polish.css版数20261226k・forced-colors 0件、form role=checkbox 0件、voice radiogroup 0件、lp-ad check-title 0件、字幕VTT 404。デプロイ遅れ継続。
+- 診断：追跡HTML282件を走査し、href無し<a>が2件だけ実在。blog/kaitori-chukai-1の「▶ 後編の記事を読む」とkaitori-chukai-2の「【前編】…」で、見た目はリンク文言なのに押せない導線の穴だった。あわせて前編の後編紹介文に「売却実績12件」の旧表記が残存（第8弾の17件統一の取りこぼし）。
+- 実行：相互リンクへhref付与、実績表記を「成約17件（当社ホームページ掲載分・2026年12月時点）の実績」に統一。生成器build-cms.jsにDEAD_LINK_FIX同期（シート側も要修正）。テスト用コピーでhref無し0件・旧表記0件・リンク先実在を確認後に本番ファイルへ適用。
+- 検証：verify-site第46節追加（相互リンク・生成器同期＋PAGES全件のhref無しリンク検出）で **2656/2656パス**。commit `026feabf` push済み（4ファイル、他作業research除外）。
+- 作るたび診断：①ちゃちさ○見た目不変（リンク文言そのまま、押せるようになるだけ）②数字・図表○既存維持、数字は根拠ある17件表記に統一 ③感覚読み○前編↔後編を1タップで行き来できる ④CTA○導線が実際に機能、計測・文言（法務）不変。title/meta不変、/akiya/不触。
+- 本番実測：push直後時点で未反映（前編・後編とも200、相互リンク0件・前編に12件残存、Last-Modified 2026-12-25 23:34 UTC）。第54〜58弾まとめて反映再確認待ち。
+- 残り：第54〜58弾の本番反映再確認（site-polish.css版数l・forced-colors／form role=checkbox／字幕VTT／voice radiogroup・lp-ad check-title／kaitori相互リンク）。従来の判断要は不変：実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。

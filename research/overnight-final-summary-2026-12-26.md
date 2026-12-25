@@ -140,3 +140,4 @@
 - 第55弾：査定フォームのメール受取トグル（div onclickのみでキーボード・読み上げ不可）をrole=checkbox化（Space/Enter・aria-checked同期）、必須3欄にaria-required、充実度メーターにprogressbar配線。commit 6aaee628、verify 2482/2482、本番反映待ち（第45〜53弾は反映済み実測、第54弾forced-colorsも未反映でデプロイ遅れ、トップ200維持）。
 - 第56弾：紹介動画60秒（22キュー）・90秒（33キュー）に台本逐語の日本語字幕WebVTTを追加（トップ・/akiya/・lp-ad6本・/about/計9ページ、生成器build-ad-lp同期）。commit 1090f7ca、verify 2540/2540、本番反映待ち（第54・55弾も未反映でデプロイ遅れ、トップ200維持）。15秒動画は短縮台詞未記録のため字幕残件。
 - 第57弾：lp-ad6本チェック群にrole=group＋aria-labelledby（見出し関連付け）とhintのaria-live、口コミ星評価にradiogroup＋各星aria-label（titleのみで読み上げ不可だった）。生成器build-ad-lp同期、commit a0b86539、verify 2598/2598、本番反映待ち（第54〜56弾も未反映でデプロイ遅れ、トップ200維持）。
+- 第58弾：買取vs仲介 前編・後編のhref無し相互リンク2件（押せない導線）を是正、前編の後編紹介文「売却実績12件」→成約17件（HP掲載分・2026年12月時点）に統一。生成器build-cms同期、commit 026feabf、verify 2656/2656、本番反映待ち（第54〜57弾も未反映でデプロイ遅れ、トップ200維持）。
