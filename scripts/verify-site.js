@@ -835,6 +835,27 @@ for (const p of PAGES) {
   else pass(`${p}: track.js版数 OK`);
 }
 
+
+section('36. 新しいタブで開くリンクの予告');
+{
+  const track = fs.readFileSync(path.join(ROOT, 'assets/track.js'), 'utf8');
+  const notFound = fs.readFileSync(path.join(ROOT, '404.html'), 'utf8');
+  const problems = [];
+  if (!track.includes("var NOTE = '（新しいタブで開きます）'")) problems.push('新しいタブ注記文言なし');
+  if (!track.includes('a[target="_blank"]')) problems.push('target=_blank走査なし');
+  if (!track.includes("a.setAttribute('data-ae-newtab', '1')")) problems.push('二重注記防止なし');
+  if (!track.includes("span.className = 'ae-newtab-note'")) problems.push('読み上げ用spanなし');
+  if (!track.includes('MutationObserver')) problems.push('後生成リンクへの追随なし');
+  if (!notFound.includes('aria-label="LINEで相談（新しいタブで開きます）"')) problems.push('404のLINE注記なし');
+  if (problems.length === 0) pass('新しいタブ予告の配線 OK');
+  else fail(`新しいタブ予告: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('track.js?v=20261226m')) fail(`${p}: track.js旧版数のまま`);
+  else pass(`${p}: track.js版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

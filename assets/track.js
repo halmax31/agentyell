@@ -543,3 +543,50 @@ function __aeClarityTags() {
 }
 __aeClarityTags();
 document.addEventListener('ae-consent-granted', __aeClarityTags);
+
+/* 新しいタブで開くリンクの予告（2026-12-26 夜通し第48弾）
+ * target="_blank" が全ページで2,274件あるのに「新しいタブで開きます」の
+ * 注記が無く、読み上げではタブが増えることが事前に分からなかった
+ * （WCAG G201）。見た目は変えず、読み上げ用の注記だけを付ける。
+ * aria-label があるリンクはラベル末尾へ追記（内容はラベルに上書きされるため）、
+ * 無いリンクは視覚的に隠した span を末尾に追加する。
+ * ドロワー等あとから生成されるリンクにも MutationObserver で追随する。 */
+(function () {
+  var NOTE = '（新しいタブで開きます）';
+  var annotating = false;
+  function annotate(root) {
+    if (annotating || !root || !root.querySelectorAll) return;
+    annotating = true;
+    try {
+      var links = root.querySelectorAll('a[target="_blank"]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        if (a.getAttribute('data-ae-newtab')) continue;
+        a.setAttribute('data-ae-newtab', '1');
+        var label = a.getAttribute('aria-label');
+        if (label) {
+          if (label.indexOf('新しいタブ') === -1) a.setAttribute('aria-label', label + NOTE);
+          continue;
+        }
+        if ((a.textContent || '').indexOf('新しいタブ') > -1) continue;
+        var span = document.createElement('span');
+        span.className = 'ae-newtab-note';
+        span.setAttribute('style', 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0');
+        span.textContent = NOTE;
+        a.appendChild(span);
+      }
+    } catch (e) {}
+    annotating = false;
+  }
+  function run() { annotate(document); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  if (typeof MutationObserver === 'function' && document.documentElement) {
+    var queued = false;
+    new MutationObserver(function () {
+      if (annotating || queued) return;
+      queued = true;
+      setTimeout(function () { queued = false; run(); }, 0);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
