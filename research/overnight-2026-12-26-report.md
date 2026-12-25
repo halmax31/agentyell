@@ -320,3 +320,4 @@ LPヒーロー24svh、主CTAリード前、consent版上げ263件、verify322/32
 - 併用: verify-site.js 322/322パス。390pxスクショ research/screenshots-2026-12-26/t-{top,baikyaku-zeikin,kawanishi,satei,sozoku,urenai}-390.png（同意済み状態・ローカル描画、本番HTMLは別途実測）。
 - 競合・残り: 担当P（性能・build-cms/results/テンプレ）・Q（SEO）・R（results図解）と範囲分離。kaitori/norikae/zeikin・buy-japanのcms.css版数は生成器統一済みのため本番ビルド再生成で20261226cになる（リポジトリ個別ファイルは次回再ビルド時同期）。data202件のcms.css版数はbake-data生成器統一済み・次回bake時反映。
 - 結論: 公開可。
+- 公開後実測（担当T）: commit f7bb1cc3 push済み（担当P 806b1a28含む）。本番5LPとも200・consent.js v20261226/lp.css v20261226d/cms.css v20261226c・注記色color:#3f3f4d反映、HTMLがリポジトリと完全一致（diff 0）。kaitori/norikae/zeikinも本番ビルド再生成でcms.css v20261226c＋注記色反映済み（リポジトリ個別ファイルは次回同期）。トップはabout-top60-web.mp4（1,326,036B・200）＋poster35,108B・preload=none。旧版consent.js v20261217はリポジトリ全HTMLで0件、lp.css版数はv20261226dのみ。
