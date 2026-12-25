@@ -134,7 +134,7 @@ function loadTemplate() {
   TPL = { head, header, footer, script, bodyTag };
 }
 
-function page({ title, desc, path: p, image, ld, main, noindex, type }) {
+function page({ title, desc, path: p, image, ld, main, noindex, type, polish }) {
   const url = SITE + p, img = image || SITE + '/assets/og.png';
   const meta = [
     `<title>${esc(title)}</title>`,
@@ -151,7 +151,8 @@ function page({ title, desc, path: p, image, ld, main, noindex, type }) {
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${esc(img)}">`,
-    '<link rel="stylesheet" href="/assets/cms.css?v=20261215b">',
+    '<link rel="stylesheet" href="/assets/cms.css?v=20261226c">',
+    polish ? '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226c">' : '',
     (ld || []).map(jld).join('\n'),
   ].filter(Boolean).join('\n');
   return `${TPL.head}\n${meta}\n</head>\n${TPL.bodyTag}\n${TPL.header}\n<main>\n${main}\n</main>\n${TPL.footer}\n${MCTA_HTML}\n${TPL.script}\n</body>\n</html>\n`;
@@ -862,7 +863,7 @@ function postTaxLink(p) {
 // ---------- 成約実績一覧 ----------
 // タグチップ・訳あり集計は scripts/result-tags.js に集約（/results/・トップ・LP で同じ判定を使い、件数をずらさない）
 // ただし /results/ のカードチップは従来の表示（キーワード9種・従来順）を維持する。LP 側の広い条件タグはここには出さない
-const { tagLabels, isWakeari } = require('./result-tags');
+const { tagLabels, isWakeari, countTags } = require('./result-tags');
 const RESULT_CHIPS = ['再建築不可', '相続', '空き家', 'リフォームあり', '私道負担', '狭小地', '借地', '事故物件', '遠方在住'];
 const resultTags = (r) => { const ls = tagLabels(r); return RESULT_CHIPS.filter((k) => ls.includes(k)); };
 // 成約地区の地区別データページへの文脈リンク(agentyell-seo-rank: 実績ページから地区データへ)。
@@ -922,7 +923,7 @@ function resultCard(r, reviewsByCase, h) {
   const tags = resultTags(r);
   const tagsHtml = tags.length ? `<div class="rs-tags">${tags.map((t) => `<span class="rs-tag">${esc(t)}</span>`).join('')}</div>` : '';
   const hitokoto = r.hitokoto ? `<p class="rs-hitokoto">「${esc(r.hitokoto)}」</p>` : '';
-  return `<article class="cms-card rs-card">
+  return `<article class="cms-card rs-card" data-city="${esc(r.city || '')}" data-type="${esc(r.type || '')}" data-tags="${esc(tagLabels(r).join('|'))}">
   ${r.photo ? `<div class="cms-card-img"><img src="${esc(r.photo)}" alt="${esc(place)}の成約事例の写真" loading="lazy"></div>` : ''}
   <div class="cms-card-body">
     <div class="rs-badges"><span class="cms-badge sold">成約済</span>${r.type ? `<span class="rs-badge">${esc(r.type)}</span>` : ''}${ymText ? `<span class="rs-badge">${ymText}成約</span>` : ''}</div>
@@ -954,19 +955,45 @@ function resultsStats(list) {
   return `<div class="rs-stats">${items.map((x) => `<div class="rs-stat"><div class="rs-stat-num">${x[1]}</div><div class="rs-stat-label">${x[0]}</div></div>`).join('')}</div>`;
 }
 
+// 種別内訳バー＋エリア/種別/条件の絞り込み。件数はすべて実績データから計算し、価格分布は出さない（景表法チェック前）。
+function resultsPanel(list) {
+  const countBy = (key) => { const m = new Map(); list.forEach((r) => { const v = r[key]; if (v) m.set(v, (m.get(v) || 0) + 1); }); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
+  const types = countBy('type'), cities = countBy('city');
+  const conds = countTags(list).slice().sort((a, b) => b.count - a.count);
+  const barClass = { '戸建': 'rs-bar-kodate', '土地': 'rs-bar-tochi', 'マンション': 'rs-bar-mansion' };
+  const opts = (rows) => rows.map(([v, n]) => `<option value="${esc(v)}">${esc(v)}（${n}件）</option>`).join('');
+  return `<section class="rs-panel" aria-label="成約実績の内訳と絞り込み">
+    <h2 class="rs-panel-title">成約${list.length}件（当社ホームページ掲載分・2026年12月時点）の内訳</h2>
+    <div class="rs-bars" role="img" aria-label="種別内訳：${types.map(([v, n]) => `${esc(v)}${n}件`).join('、')}">
+      ${types.map(([v, n]) => `<div class="rs-bar-row"><span class="rs-bar-label">${esc(v)}</span><span class="rs-bar-track"><span class="rs-bar ${barClass[v] || 'rs-bar-kodate'}" style="width:${Math.max(4, Math.round(n / list.length * 100))}%"></span></span><b>${n}件</b></div>`).join('\n      ')}
+    </div>
+    <form class="rs-filter" id="rs-filter">
+      <label>エリア（市・町）<select id="rs-city" data-track="results-filter-city"><option value="">すべて（${list.length}件）</option>${opts(cities)}</select></label>
+      <label>種別<select id="rs-type" data-track="results-filter-type"><option value="">すべて（${list.length}件）</option>${opts(types)}</select></label>
+      <label>条件<select id="rs-tag" data-track="results-filter-tag"><option value="">すべて（${list.length}件）</option>${conds.map((t) => `<option value="${esc(t.label)}">${esc(t.label)}（${t.count}件）</option>`).join('')}</select></label>
+      <button type="button" id="rs-reset">絞り込みを戻す</button>
+    </form>
+    <p class="rs-filter-count" id="rs-count" role="status" aria-live="polite">${list.length}件を表示しています</p>
+    <p class="rs-filter-empty" id="rs-empty" hidden>この組み合わせの掲載実績はありません。絞り込みを戻してご覧ください。</p>
+  </section>`;
+}
+
 function resultsPage(list, reviewsByCase, props) {
   const main = `<section class="rs-hero">
   <div class="rs-hero-in">
     <p class="rs-hero-label">Track Record</p>
     <h1>売れないと言われた家にも、<br>理由がある。</h1>
     <p class="rs-hero-sub">理由が分かれば、売り方は変えられます。<br>AGEnt-YeLLがお手伝いした成約実績の一部をご紹介します。</p>
-    <p class="rs-hero-note">※掲載は売主様・買主様の同意をいただいたもののみ。所在地は町名までとし、番地は掲載していません。トップの写真はイメージです。</p>
+    <p class="rs-hero-rep"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" width="504" height="672"><span>代表　瀧幸治（宅地建物取引士）</span></p>
+    <p class="rs-hero-note">※掲載は売主様・買主様の同意をいただいたもののみ。所在地は町名までとし、番地は掲載していません。</p>
   </div>
 </section>
 ${list.length ? resultsStats(list) : ''}
 <div class="cms-wrap">
   <p class="cms-crumb"><a href="/">トップ</a> ＞ 成約実績</p>
-  ${list.length ? `<div class="cms-grid">${list.map((r) => resultCard(r, reviewsByCase, 'h2')).join('\n')}</div>` : '<div class="cms-empty">成約実績は準備中です。</div>'}
+  ${list.length ? `${resultsPanel(list)}<div class="cms-grid" id="rs-grid">${list.map((r) => resultCard(r, reviewsByCase, 'h2')).join('\n')}</div><script>
+(function(){var cards=[].slice.call(document.querySelectorAll('.rs-card'));var city=document.getElementById('rs-city'),type=document.getElementById('rs-type'),tag=document.getElementById('rs-tag'),count=document.getElementById('rs-count'),empty=document.getElementById('rs-empty');if(!cards.length||!city)return;function apply(){var n=0;cards.forEach(function(c){var ok=(!city.value||c.dataset.city===city.value)&&(!type.value||c.dataset.type===type.value)&&(!tag.value||(c.dataset.tags||'').split('|').indexOf(tag.value)>=0);c.hidden=!ok;if(ok)n++;});count.textContent=n+'件を表示しています';empty.hidden=n!==0;}[city,type,tag].forEach(function(el){el.addEventListener('change',apply);});document.getElementById('rs-reset').addEventListener('click',function(){city.value='';type.value='';tag.value='';apply();});apply();})();
+</script>` : '<div class="cms-empty">成約実績は準備中です。</div>'}
   ${props && props.filter((x) => x.status !== '成約済').length ? `<h2 class="cms-h2">現在販売中の物件</h2><div class="cms-chips">${props.filter((x) => x.status !== '成約済').map((x) => `<a class="cms-chip" href="/sell/${encodeURIComponent(x.id)}/">${esc(x.name)}（${esc(x.priceText)}）</a>`).join('')}</div>` : ''}
   <div class="cms-cta">
     <p style="margin-bottom:8px;font-weight:700">あなたの家も、まずは無料で概算価格を</p>
@@ -987,6 +1014,7 @@ ${list.length ? resultsStats(list) : ''}
     path: '/results/',
     ld: [crumbLd([['AGEnt-YeLL', '/'], ['成約実績', '/results/']])],
     main,
+    polish: true,
   });
 }
 
