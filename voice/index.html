@@ -439,12 +439,12 @@ footer a{color:rgba(255,255,255,.5)}
         </div>
         <div class="field">
           <label>評価 <span style="color:var(--muted);font-size:12px">（任意）</span></label>
-          <div class="star-input">
-            <input type="radio" name="stars" id="s5" value="5"><label for="s5" title="5星">★</label>
-            <input type="radio" name="stars" id="s4" value="4"><label for="s4" title="4星">★</label>
-            <input type="radio" name="stars" id="s3" value="3"><label for="s3" title="3星">★</label>
-            <input type="radio" name="stars" id="s2" value="2"><label for="s2" title="2星">★</label>
-            <input type="radio" name="stars" id="s1" value="1"><label for="s1" title="1星">★</label>
+          <div class="star-input" role="radiogroup" aria-label="評価（任意）">
+            <input type="radio" name="stars" id="s5" value="5" aria-label="5星"><label for="s5" title="5星">★</label>
+            <input type="radio" name="stars" id="s4" value="4" aria-label="4星"><label for="s4" title="4星">★</label>
+            <input type="radio" name="stars" id="s3" value="3" aria-label="3星"><label for="s3" title="3星">★</label>
+            <input type="radio" name="stars" id="s2" value="2" aria-label="2星"><label for="s2" title="2星">★</label>
+            <input type="radio" name="stars" id="s1" value="1" aria-label="1星"><label for="s1" title="1星">★</label>
           </div>
         </div>
         <div class="field">

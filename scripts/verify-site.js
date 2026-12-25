@@ -1019,6 +1019,29 @@ for (const p of PAGES) {
   else pass(`${p}: 紹介動画字幕 OK`);
 }
 
+
+section('45. 選択肢グループの名前付け（lp-adチェック・口コミ星評価）');
+{
+  const problems = [];
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-ad-lp.js'), 'utf8');
+  if (!gen.includes('id="check" role="group" aria-labelledby="check-title"')) problems.push('生成器build-ad-lpにチェック群のgroup配線なし');
+  if (!gen.includes('<p id="hint" role="status" aria-live="polite">')) problems.push('生成器build-ad-lpにhintのlive配線なし');
+  const voice = fs.readFileSync(path.join(ROOT, 'voice/index.html'), 'utf8');
+  if (!voice.includes('<div class="star-input" role="radiogroup" aria-label="評価（任意）">')) problems.push('voice星評価にradiogroupなし');
+  for (let n = 1; n <= 5; n++) {
+    if (!voice.includes(`id="s${n}" value="${n}" aria-label="${n}星"`)) problems.push(`voice星${n}にaria-labelなし`);
+  }
+  if (problems.length === 0) pass('選択肢グループの名前付け・生成器同期 OK');
+  else fail(`選択肢グループ: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const badLp = text.includes('class="chk"') && !text.includes('role="group" aria-labelledby="check-title"');
+  const badHint = text.includes('id="hint"') && !text.includes('id="hint" role="status" aria-live="polite"');
+  if (badLp || badHint) fail(`${p}: チェック群のgroup/hint live配線なし`);
+  else pass(`${p}: チェック群配線 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

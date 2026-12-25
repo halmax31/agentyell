@@ -197,10 +197,10 @@ footer .brand{color:var(--ink);font-size:17px}
   <div class="stat"><b>0<i>円</i></b><span>相談・査定</span></div>
 </div>
 <div class="wrap">
-<section class="sec reveal" id="check">
-    <div class="sec-head"><span class="sec-num">01</span><div><h2>当てはまりますか？</h2></div></div>
+<section class="sec reveal" id="check" role="group" aria-labelledby="check-title">
+    <div class="sec-head"><span class="sec-num">01</span><div><h2 id="check-title">当てはまりますか？</h2></div></div>
     <div class="sec-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="44" height="44" loading="lazy"><p>当てはまるものだけで大丈夫だよ</p></div><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">空き家のまま誰も住んでいない</span><span class="chk-n">01</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">草木や郵便物が心配になっている</span><span class="chk-n">02</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">荷物が残ったままになっている</span><span class="chk-n">03</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">近所に知られたくない</span><span class="chk-n">04</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">遠方で管理に行けない</span><span class="chk-n">05</span></label><label class="chk"><input type="checkbox"><span class="box" aria-hidden="true"></span><span class="chk-t">まだ住んでいる実家で、<wbr>荷物が多い</span><span class="chk-n">06</span></label>
-  <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">当てはまるものに印を付けてね。次にやること1つだけ整理するよ。相談の義務はないよ。</p></div>
+  <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint" role="status" aria-live="polite">当てはまるものに印を付けてね。次にやること1つだけ整理するよ。相談の義務はないよ。</p></div>
   <div class="exitbox" id="exitbox" aria-live="polite">
     <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" width="264" height="264" loading="lazy" decoding="async">
     <p class="exit-bubble" id="exitmsg">当てはまったね。次にやること1つから始めよう。チェックリストはLINEがおすすめだよ。</p></div>

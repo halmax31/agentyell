@@ -33,8 +33,8 @@ function page(d) {
     `<div class="cmp cmp-${i}"><h3>${head(c.name)}</h3><ul>${c.points.map(p => `<li>${brk(p)}</li>`).join('')}</ul></div>`).join('');
   const faq = d.faq.map(f =>
     `<details open><summary>${brk(f.q)}<span class="plus" aria-hidden="true">+</span></summary><p>${sent(f.a)}</p></details>`).join('');
-  const sec = (num, guide, title, body) => `<section class="sec reveal" ${num==='01'?'id="check"':''}>
-    <div class="sec-head"><span class="sec-num">${num}</span><div><h2>${head(title)}</h2></div></div>
+  const sec = (num, guide, title, body) => `<section class="sec reveal" ${num==='01'?'id="check" role="group" aria-labelledby="check-title"':''}>
+    <div class="sec-head"><span class="sec-num">${num}</span><div><h2${num==='01'?' id="check-title"':''}>${head(title)}</h2></div></div>
     <div class="sec-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="44" height="44" loading="lazy"><p>${esc(guide)}</p></div>${body}</section>`;
   return `<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -236,7 +236,7 @@ footer .brand{color:var(--ink);font-size:17px}
 </div>
 ${front?`<section class="fronttrust" aria-label="相談相手と安心材料"><div class="fronttrust-in"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" width="504" height="672" loading="lazy" decoding="async"><div><p class="who2"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">川西拠点・相談から成約まで一貫担当</span><span class="nb">｜兵庫県知事免許（1）第300618号</span></p><p class="perm">${sent(d.trustFront.permission)}</p></div></div><div class="front-perms"><p>売らなくてもいい</p><p>電話は希望したときだけ</p><p>${brk(d.trustFront.unfinished)}</p></div></section>`:''}<div class="wrap">
 ${sec('01', '当てはまるものだけで大丈夫だよ', '当てはまりますか？', `${checks}
-  <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint">当てはまるものに印を付けてね。次にやること1つだけ整理するよ。相談の義務はないよ。</p></div>
+  <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint" role="status" aria-live="polite">当てはまるものに印を付けてね。次にやること1つだけ整理するよ。相談の義務はないよ。</p></div>
   <div class="exitbox" id="exitbox" aria-live="polite">
     <div class="exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん" width="264" height="264" loading="lazy" decoding="async">
     <p class="exit-bubble" id="exitmsg">当てはまったね。次にやること1つから始めよう。チェックリストはLINEがおすすめだよ。</p></div>
