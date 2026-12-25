@@ -41,3 +41,9 @@ assets/fonts/README.md
 assets/fonts/noto-sans-jp-500.woff2
 assets/fonts/noto-sans-sc-500.woff2
 assets/fonts/noto-sans-kr-500.woff2
+
+# 内部GASソース・リポジトリ文書（第20弾で本番200を確認、サイト参照0）
+gas-analytics
+gas-analytics/**
+README.md
+LICENSE
