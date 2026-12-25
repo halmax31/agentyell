@@ -743,3 +743,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行: .vercelignoreへ gas-analytics・gas-analytics/**・README.md・LICENSE を追加（90b6927c）。verify322/322、法務文言/title/meta不変。
 - 本番実測: デプロイ反映後 /gas-analytics/Analytics.gs・/LICENSE/・/README.md とも404、トップ/akiya/taiken/results/tools/tax-check 200維持。
 - 診断4項目: ①ちゃちさ○ ②動画・数字・図表・動き○ ③感覚読み○ ④CTA○ — ページ・文言変更ゼロ、公開面の是正のみ。
+
+## 夜通し第21弾（06:33〜）
+- 診断: llms.txtが404で、AI検索（GEO）向けの会社・導線案内が無かった。あわせて .gitattributes が本番200で公開されていた。全HTML282件の重複ID・alt欠落は0件、セキュリティヘッダーは既存で十分を確認。
+- 実行: llms.txt新設（会社名・免許番号・代表瀧幸治、相談査定無料＋成約時仲介手数料＋当社以外費用、当社買取でない旨、対応11市町、相談/悩み4本/データ/実績/会社情報へのリンク15件、専門家振り分け）。文言は既存公開文言の範囲のみ、新規の数字・主張なし。リンク先15件の実ファイル存在を機械確認。.vercelignoreへ .gitattributes 追加。commit 2decd8be push済み、verify322/322。
+- 本番実測: デプロイ反映後 /llms.txt 200、/.gitattributes 404、トップ200維持。
+- 診断4項目: ①ちゃちさ○ ページ見た目変更なし ②数字・図表○ 既存維持、根拠なし数字なし ③感覚読み○ 結論先行・短文の案内 ④CTA○ 相談・体験査定・フォームを冒頭に配置。法務文言/title/meta不変、/akiya/不触。
