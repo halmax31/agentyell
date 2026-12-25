@@ -761,3 +761,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行: 両ページ＋生成器scripts/build-lp.jsを修正（計測値は現行のcontact-formを維持）。verify-site.jsに第11節「HTML重複属性チェック」を追加し、修正前に2件を検出できることを確認してから修正。commit a6ce188e push済み、verify 379/379（第11節で57件追加）、法務文言/title/meta不変。
 - 作るたび診断: ①ちゃちさ○（見た目変更なし）②動画・数字・図表○（既存維持）③感覚読み○（aria重複解消）④CTA○（導線・計測値不変）。
 - 本番実測: デプロイ反映後、/voice/・/lp/urenai/ とも200、重複属性0件をgrep確認。
+
+## 夜通し第24弾（06:44〜、入力autocomplete・theme-color欠落の補完＋再発防止）
+- 診断: 追跡HTML282件を全数走査。email入力のautocomplete欠落9件（form f-email・lp-ad6本 mailaddr・liff・progress。kanri/taiken/voice系は実装済み）、theme-color欠落10件（lp-ad6本・taiken・liff/line-admin/progress。他273件は#1C3B8Cで統一済み）。物件住所の郵便番号・番地は本人の住所と異なる場合があるためautocomplete対象外とした（誤入力防止）。
+- 実行: 生成器scripts/build-ad-lp.jsを修正してlp-ad6本再生成（ドリフトなし、差分は対象2点のみ）、form/taiken/liff/line-admin/progressを直接修正。verify-site.jsに第12節「theme-color・email/tel入力のautocomplete」を追加（PAGES＋lp-ad6＋内部3ページ）。commit 72565414 push済み、verify 445/445（第12節で66件追加）、法務文言/title/meta不変、/akiya/不触。
+- 作るたび診断: ①ちゃちさ○（見た目変更なし、ブラウザUI色がブランド色に統一）②動画・数字・図表○（既存維持）③感覚読み○（50〜60代のメール入力が自動入力で1タップ化）④CTA○（導線・計測不変、入力完了率に効く）。
+- 本番実測: デプロイ反映後（約3分）、/form/・/taiken/・/lp-ad/urenai-ie/ とも200、theme-color #1C3B8Cとautocomplete="email"をgrep確認。
