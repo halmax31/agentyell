@@ -542,3 +542,25 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 4. **フォント削減の安全な範囲**: 実測の結論は「見た目を変えずに削れる面は無い」。fonts.cssはSans400/700/900・Serif600/700・DM Serifで、ブラウザは使用面のみ取得（未使用面は初期転送0）。Sans900→700・Serif600/700削減は見た目変更を伴いハルマ判断のため不触。subset再生成はコーパス増で縮小見込みなし。font-display:swap済み。残り約1.17MBの削減可否は朝報告の要確認のまま。
 5. **他担当未commit12ファイルの整理（捨てていない）**: 分類＝記録系（HANDOFF・case-discussion-log・father-mail-pending・cross-media-checklist・consent-provision-record・caremanagerカードmd/html・newsletter-kit）、運用データ（app/media/data.json SNS強化3反映）、テスト追加（test-mail-command.js 個人宛てAY-CMD不発火、ALL PASS確認）、.gitignore（hidden_files/）、results/index.html（版数整合 fonts/impact/megamenu/cms/polish f＋diag遅延loader、diagはjへ揃えた）。いずれも正当な更新のため、記録系として別commitで保全する。results「リフォームあり8件」のデータ漂移は次回再生成で同期（本整理では数値を触っていない）。
 - 公開完了（担当AG）: commit 2d644508＋整理60fc2257 push済み。本番実測: /area/kawanishi/ 200・site-polish v20261226f読込・diag v20261226j。verify322/322。
+
+## 夜通し第2弾（02:32〜、全ページ再診断→安全修正公開）
+監査4本: research/overnight2-audit-{links-ld-ogp,speed-a11y,clarity-ga4,cheapness}-2026-12-26.md
+- Clarity/GA4: 詰まりはページ内の不満ではなく到達ゼロ（Clarity直近3日4セッション・レイジ/デッド0、/taiken/到達0は12/29判定）。ページ内微調整より流入（口コミ・CTR）が先。
+- リンク/LD/OGP: 内部リンク16,249本切れ0、JSON-LD 497ブロックパースエラー0、sitemap229件整合。孤立index可2件のみ。
+- 速度/a11y: lang/viewport/alt欠落/曖昧リンク/旧色すべて0、初期読込中央値226KB。残件はblog画像・ラベル・見出し飛び。
+- ちゃちさ: 主因は絵文字アイコン・法務文の壁・数字不在。terms「準備中」は法務確定が要る別枠。
+
+### 公開済み（各担当、診断4項目＋verify322/322＋本番実測）
+- E da976006: tax-check LD自己URL修正、taiken LD追加、research2件noindex、blog publisher統一（生成器同期）
+- F 17187794: 入力ラベル43件、悩み4本見出し階層是正＋動画寸法/aria、alt装飾5件
+- H 8c06581e: blog画像2点-61%（714→289KB・933→360KB）、blog img実寸107件、フッターロゴ248件lazy
+- G 256573c3: 404改修（エールくん・LINE/体験査定大ボタン・人気5リンク）、blog一覧末尾CTA帯、kanri/shienヘッダー10→12px。スクショovernight2-*24枚
+
+### ハルマ判断要（一覧のみ、未実施）
+1. terms正式化（「準備中」約200字、全ページフッターからリンク。法務確定が前提）
+2. results価格ヒストグラム可否（景表法）、results事例写真（実写必須）
+3. フォント削減（900→700・Serif削減は見た目変更）
+4. blog吹き出し定型文の差し替え（生成テンプレート、全記事波及のため前後比較必須）、空figure棚卸し
+5. 絵文字→SVG統一（buyer/about/for-agent）、about CTA・opacity、buyer数字カード化、form折りたたみ（計測とセット）
+6. LD住所表記ゆれ統一（GBP表記確認後）、for-agent「8,626地区」現行値確認、lp-ad description補完（共有想定次第）
+7. 実機での見た目最終確認
