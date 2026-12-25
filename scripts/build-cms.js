@@ -807,7 +807,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
       image: [p.image || SITE + '/assets/og.png'], ...(catOf(p) ? { articleSection: catOf(p) } : {}), ...((p.tags || []).length ? { keywords: p.tags.join(',') } : {}),
       author: { '@type': 'Person', name: AUTHOR_PERSON.name, jobTitle: AUTHOR_PERSON.jobTitle, url: AUTHOR_PERSON.url,
         worksFor: { '@type': 'Organization', '@id': SITE + '/#business', name: '合同会社エージェントエール', url: SITE + '/', identifier: AUTHOR_LICENSE } },
-      publisher: { '@type': 'Organization', '@id': SITE + '/#business', name: ORG, logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo.png' } } },
+      publisher: { '@type': 'Organization', '@id': SITE + '/#business', name: '合同会社エージェントエール', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/assets/img/logo.png' } } },
   ];
   // FAQのリッチリザルトは Google が2026年5月に廃止したため、FAQPage の自動付与は行わない(Q&A本文自体は読者向けに残る)。
   return page({ title: `${p.title}｜${ORG}`, desc: p.seoDescription, path: url, image: p.image, ld, main, type: 'article' });
