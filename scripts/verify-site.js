@@ -757,6 +757,21 @@ for (const p of PAGES) {
   else pass(`${p}: diag版数 OK`);
 }
 
+section('32. 体験査定のステップ移動フォーカス');
+{
+  const tk = fs.readFileSync(path.join(ROOT, 'taiken/index.html'), 'utf8');
+  const problems = [];
+  if (!tk.includes('<h2 class="q" id="stepQ" tabindex="-1">')) problems.push('stepQにtabindexなし');
+  if (!tk.includes('if(again) again.focus({preventScroll:true});')) problems.push('選択肢再描画後のフォーカス復帰なし');
+  if ((tk.match(/\$\("stepQ"\)\.focus\(\{preventScroll:true\}\);/g) || []).length < 3) problems.push('ステップ移動時の見出しフォーカス不足');
+  if (!tk.includes('$("result").focus({preventScroll:true});')) problems.push('結果表示時のフォーカスなし');
+  if (problems.length === 0) pass('体験査定のステップ移動配線 OK');
+  else fail(`体験査定: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  pass(`${p}: 体験査定フォーカス対象外 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

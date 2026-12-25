@@ -491,7 +491,7 @@ html{scroll-behavior:auto}
 <span class="no" id="stepNo">STEP 1 / 4</span>
 <span class="hint" id="stepHint">まずはメインを選んでね</span>
 </div>
-<h2 class="q" id="stepQ"></h2>
+<h2 class="q" id="stepQ" tabindex="-1"></h2>
 <div id="stepBody"></div>
 <div class="nav">
 <button class="btn ghost" id="backBtn" type="button">← もどる</button>
@@ -917,6 +917,9 @@ btns.forEach(function(b){
 b.addEventListener("click",function(){
 state[b.dataset.group]=b.dataset.key;
 renderStep(); refresh(true);
+/* 再描画で押したボタンが消えるため、同じ選択肢へフォーカスを戻す */
+var again=$("stepBody").querySelector('[data-group="'+b.dataset.group+'"][data-key="'+b.dataset.key+'"]');
+if(again) again.focus({preventScroll:true});
 });
 });
 var tops=$("stepBody").querySelectorAll("[data-top]");
@@ -980,10 +983,10 @@ return '<div class="row"><span class="k">'+r[0]+'</span><span class="v '+cls+'">
 
 /* ---------------- nav / result ---------------- */
 $("backBtn").addEventListener("click",function(){
-if(step>0){ step--; renderStep();}
+if(step>0){ step--; renderStep(); $("stepQ").focus({preventScroll:true});}
 });
 $("nextBtn").addEventListener("click",function(){
-if(step<3){ step++; renderStep(); window.scrollTo({top:0,behavior:"smooth"});}
+if(step<3){ step++; renderStep(); window.scrollTo({top:0,behavior:"smooth"}); $("stepQ").focus({preventScroll:true});}
 else analyze();
 });
 
@@ -1159,6 +1162,7 @@ $("stage").style.display="none";
 document.querySelector(".num-cards").style.display="none";
 $("result").classList.add("show");
 window.scrollTo({top:0,behavior:"smooth"});
+$("result").focus({preventScroll:true});
 if(tkTimer) clearTimeout(tkTimer);
 tkTimer=setTimeout(function(){
 if($("result").classList.contains("show")) openTakeover();
@@ -1178,6 +1182,7 @@ resetApplyResult();
 $("stage").style.display="";
 step=0; renderStep(); refresh(false);
 window.scrollTo({top:0,behavior:"smooth"});
+$("stepQ").focus({preventScroll:true});
 });
 $("copyBtn").addEventListener("click",function(){
 var c=calc(), btn=$("copyBtn");
