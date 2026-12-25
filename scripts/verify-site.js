@@ -1187,6 +1187,28 @@ for (const p of PAGES) {
   else pass(`${p}: 空見出しなし OK`);
 }
 
+
+section('52. .vercelignoreの全階層一致でサイト資産を除外していないか');
+{
+  const problems = [];
+  const pats = fs.readFileSync(path.join(ROOT, '.vercelignore'), 'utf8')
+    .split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+  for (const pat of pats) {
+    if (!pat.includes('/')) problems.push(`先頭/なしで全階層に一致するパターン: ${pat}`);
+  }
+  if (!pats.includes('/video') || !pats.includes('video/**')) problems.push('ルートvideoの除外指定が固定されていない');
+  if (pats.some(pat => pat === 'assets/video' || pat === 'assets/video/**')) problems.push('assets/video全体が除外されている');
+  if (problems.length === 0) pass('.vercelignoreはルート固定済みでassets/videoを除外しない OK');
+  else fail(`.vercelignore: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const refs = [...text.matchAll(/(?:src|poster)="(\/assets\/video\/[^"?]+)/g)].map(m => m[1].slice(1));
+  const missing = refs.filter(r => !fs.existsSync(path.join(ROOT, r)));
+  if (missing.length) fail(`${p}: 参照する動画資産が実在しない ${missing.join(', ')}`);
+  else pass(`${p}: 動画資産の参照先 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

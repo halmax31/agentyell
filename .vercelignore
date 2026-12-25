@@ -2,15 +2,17 @@
 # Vercel デプロイから除外する。リポジトリには残す（制作マスター）。
 # 除外前はデプロイ1回あたり約240MBだった（Deployment Storage 肥大の主因）。
 # パターンは「ディレクトリ名のみ」「配下すべて」の両形式で指定する。
-sample
+# 注意: 先頭/なしの名前は全階層に一致する（video が assets/video まで除外し
+# サイト動画が本番404になった実事故あり）。ルート直下は必ず / で固定する。
+/sample
 sample/**
-sample2
+/sample2
 sample2/**
-post-01
+/post-01
 post-01/**
-sample-reel-01.mp4
-sample-reel-02.mp4
-aelegance-opening-clip.mp3
+/sample-reel-01.mp4
+/sample-reel-02.mp4
+/aelegance-opening-clip.mp3
 
 # 未使用動画（参照0・現行web版と重複。リポジトリには制作マスターとして残す）
 assets/video/about-v2-97f07a9a
@@ -20,20 +22,20 @@ assets/video/about-top60.mp4
 # 内部資料（サイト表示に不使用・公開URLで200だったため除外。リポジトリには残す）
 # 確認済み(2026-12-26): サイトHTML/JS/CSSからresearch/等への参照はコメントのみ、
 # build-cms.jsはこれらを読まない（sell/index.html・assets/data/results.json・area/data存在確認のみ）
-research
+/research
 research/**
-HANDOFF.md
-CLAUDE.md
-DEPLOY.md
-docs
+/HANDOFF.md
+/CLAUDE.md
+/DEPLOY.md
+/docs
 docs/**
-instagram
+/instagram
 instagram/**
-gas-prod
+/gas-prod
 gas-prod/**
-gas-copy
+/gas-copy
 gas-copy/**
-video
+/video
 video/**
 assets/fonts/README.md
 
@@ -43,10 +45,10 @@ assets/fonts/noto-sans-sc-500.woff2
 assets/fonts/noto-sans-kr-500.woff2
 
 # 内部GASソース・リポジトリ文書（第20弾で本番200を確認、サイト参照0）
-gas-analytics
+/gas-analytics
 gas-analytics/**
-README.md
-LICENSE
+/README.md
+/LICENSE
 
 # リポジトリ設定ファイル（本番200だったため除外）
-.gitattributes
+/.gitattributes
