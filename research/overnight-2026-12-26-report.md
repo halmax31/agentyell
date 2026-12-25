@@ -1054,3 +1054,12 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 作るたび診断：①ちゃちさ○見た目不変（リンク文言そのまま、押せるようになるだけ）②数字・図表○既存維持、数字は根拠ある17件表記に統一 ③感覚読み○前編↔後編を1タップで行き来できる ④CTA○導線が実際に機能、計測・文言（法務）不変。title/meta不変、/akiya/不触。
 - 本番実測：push直後時点で未反映（前編・後編とも200、相互リンク0件・前編に12件残存、Last-Modified 2026-12-25 23:34 UTC）。第54〜58弾まとめて反映再確認待ち。
 - 残り：第54〜58弾の本番反映再確認（site-polish.css版数l・forced-colors／form role=checkbox／字幕VTT／voice radiogroup・lp-ad check-title／kaitori相互リンク）。従来の判断要は不変：実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+## 夜通し第59弾（電話番号・メールのタップ可能化）
+
+- 本番反映再確認（第54〜58弾）: 未反映のまま。トップ・form・voice・lp-ad・aboutとも200、site-polish.css版数`20261226k`・forced-colors 0件、form `role="checkbox"` 0件、voice radiogroup 0件、lp-ad check-title 0件、字幕VTT 404、前編に「売却実績12件」残存。Last-Modified 2026-12-25 23:28 UTC。デプロイ遅れ継続。
+- 診断: 電話番号・メールアドレスがプレーンテキストのままの箇所が多数（blog管理8本の会社情報「お電話：072-702-8043 ／ 070-8582-1364」「メール：hello@agentyell.jp」、LPフッターTEL、area11市のcta-note、privacy、tools/tax-check、buy-japanフッター+81表記等）。スマホでタップして発信・送信できず、50〜60代の導線の穴だった。あわせて results/index.html だけ track.js 版数が 20261217b のまま取り残されていた（verifyのPAGES対象外のため版数波及から漏れていた）。
+- 実行: track.jsにlinkify配線を新設。本文テキスト中の当社番号（072-702-8043／070-8582-1364／090-8161-6489／+81-72-702-8043）と hello@agentyell.jp だけを tel:/mailto: リンク化（color:inherit＋下線）。既存リンク・ボタン・script/style・入力欄・code/pre内は不触、FAX（070-702-8726）は対象外、後生成テキストはMutationObserver追随。計測（phone_tap/mail_tap・placement補完）とPCでのコピー案内は既存配線に自動で乗る。版数 track.js `20261226q→r` を267ページ＋results（旧版数是正）計268ページへ反映、HTML差分は版数行のみ機械確認。
+- 検証: テスト空間で最小DOMテスト（通常文の3件リンク化・FAX除外・既存リンク/ボタン内スキップ・+81変換）合格後に適用。verify-site第47節追加で **2714/2714パス**。commit `3f83516c`（270ファイル、他作業research除外）push済み。
+- 本番実測: push後時点で未反映（track.js版数q・ae-contact-link 0件、トップ200維持）。第54〜59弾まとめてデプロイ遅れ。
+- 作るたび診断: ①ちゃちさ○（下線のみ、色は継承）②数字・図表○（既存維持、番号表記不変）③感覚読み○（見えている番号をそのままタップで発信できる）④CTA○（電話・メール導線が実際に機能し、計測にも乗る）。法務文言/title/meta不変、/akiya/本文は版数行のみ。
