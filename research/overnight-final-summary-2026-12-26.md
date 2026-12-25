@@ -116,3 +116,6 @@
 - **第30弾A**: skip link全ページ欠落を是正（公開275ページbody先頭＋飛び先id="main"、共通CSS site-polish版数k、生成器4本＋bake-area-p0同期、通常時見た目不変）。verify第19節で1204/1204、commit bba7d044、本番18URL全て200・skip link反映実測。法務文言/title/meta不変、/akiya/本文・title・meta不触。残件はtaiken・lp-adのmainランドマーク新設。
 - **法務第5便反映（07:28〜）**: YouTubeサムネA案OK・B案補足行52→68pxで320px可読を目視確認、台本「4つ」と所在不明制度の説明を原文裏取り。note#5指摘4点（鑑定区別／34条の2共通ルール／路線価なし地域／当社以外費用）反映、父確認3件を台帳へ未送信追加。投稿・公開なし。
 - **第31弾**: note#5見出し画像1280×670制作・目視済み（320px可読、禁止語なし、残ゲートは父確認3件）。taiken・lp-ad6本にmainランドマーク新設（生成器同期、verify1204/1204、commit 336def7e push済み、見た目・法務文言不変）。本番はデプロイ遅れで旧版200、反映再確認が次弾。
+- **第32弾**: 現在ページリンクへaria-current=page配線（megamenu.js＋版数20261226b、verify1262/1262、commit d83d09aa、本番反映実測済み）。
+- **第33弾**: 印刷時に閉じたdetails（FAQ等29ページ）をbeforeprintで展開・afterprintで復元（track.js、フォーム等除外・faq_open誤計測抑止、版数j、verify1320/1320、commit 77f6da58 push済み）。本番はデプロイ遅れで未反映、再確認待ち。
+- **第34弾**: 未計測CTA補完。data-track無しフォームリンク455件（GA4未計測）と電話placement=none 828件をtrack.jsで補完（form-link/taiken-link、placementは置き場所から、追跡付きは従来どおり二重なし）。版数k、verify1378/1378、commit d10883a0 push済み。本番反映再確認待ち（第33弾分と合わせデプロイ遅れ）。

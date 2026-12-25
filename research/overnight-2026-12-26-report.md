@@ -856,3 +856,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行：共通track.jsにbeforeprintでdetails展開／afterprintで復元を追加（フォーム内・ヘッダー・ドロワーは除外、展開によるfaq_open誤計測はprintingフラグで抑止）。最小DOMテストで展開・除外・復元・誤計測なし・印刷後の通常計測再開を確認。版数track.js?v=20261226i→jを267ファイルへ（HTML差分は版数行のみ機械確認）、verify第21節追加で1320/1320。commit 77f6da58 push済み（git add -u限定）。
 - 作るたび診断：①ちゃちさ○画面表示不変 ②数字・図表○既存維持、紙でFAQ本文まで読める ③感覚読み○紙でも見出し＋本文が揃う ④CTA○導線・計測不変（faq_open誤発火なし）。法務文言/title/meta不変、/akiya/本文不触。
 - 本番実測：push後約4分時点で未反映（track.js beforeprint 0件・版数i、/akiya/ 200）。デプロイ遅れとして要再確認。
+
+## 夜通し第34弾（08:01〜、未計測CTAの補完）
+- 本番反映再確認：第33弾は未反映のまま（track.js beforeprint 0件・版数i、トップ200）。デプロイ遅れ継続。
+- 診断：追跡HTML282件走査で、/form/リンク513件中455件がdata-track無し＝GA4 cta_click未計測（Clarity assessment_startのみ）。/taiken/も2件。電話リンク828件はplacement=noneで導線の切り分け不可。12/29の体験査定到達判定・導線ゼロ判定で「押されたか」が見えない穴。
+- 実行：assets/track.jsで未追跡分だけ補完（フォーム=form-link／体験査定=taiken-linkをcta_click送信、追跡付きは二重送信なし。電話/LINE/mailのplacementはdrawer/header/footer/float-bar/bodyを置き場所から補完、追跡付きは従来値維持）。最小DOMテストで未追跡フォーム・追跡付きフォーム・header電話・追跡付き電話・未追跡体験査定の5ケース確認。版数track.js?v=20261226j→kを267ファイルへ（HTML差分は版数行のみ機械確認）、verify第22節追加で1378/1378。commit d10883a0 push済み（git add -u限定。作業ツリーに残っていたapp/media/data.jsonの媒体ダッシュボード更新も同commitに含まれた）。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持、計測の数字が取れるようになる ③感覚読み○表示・操作不変 ④CTA○導線そのものは不変、押下が配置別に見える。法務文言/title/meta不変、/akiya/本文不触、個人情報送信なし（固定ラベルのみ）。
+- 本番実測：push後約1分時点で未反映（form-link 0件・版数i）。デプロイ遅れとして次弾で再確認（第33弾分と合わせて反映見込み）。
