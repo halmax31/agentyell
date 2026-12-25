@@ -452,6 +452,8 @@ box-shadow:0 16px 34px rgba(242,169,59,.45);}
 .apply-result .next{margin-top:16px;background:color-mix(in srgb,var(--amber2) 20%,var(--card));border:1.5px solid var(--amber);
 border-radius:16px;padding:14px 16px;font-size:14.5px;font-weight:700;line-height:1.75;text-align:left}
 .apply-result .tel{display:inline-block;margin-top:14px;font-weight:900;color:var(--green2);font-size:17px}
+.apply-result .line-btn{display:block;max-width:420px;margin:18px auto 0;padding:14px 16px;border-radius:14px;background:#007A00;color:#fff;font-weight:900;font-size:16.5px;text-decoration:none;line-height:1.5}
+.apply-result .line-btn small{display:block;font-size:13px;font-weight:700}
 footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.8;text-align:center;padding:0 8px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion: reduce){
@@ -1366,6 +1368,10 @@ return '<div class="next">受け付けました。査定結果はメールにも
 }
 return '<div class="next">結果はこの画面でご確認ください。詳しく知りたい場合や、メールが届かない場合はお電話でご相談ください。</div>';
 }
+function resultCtaHTML(){
+return '<a class="line-btn" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="taiken-result-line">LINEで相談する<small>名前・電話番号は不要です</small></a>'
++'<br><a class="tel" href="tel:0727028043">☎ 072-702-8043</a>';
+}
 
 $("applyForm").addEventListener("submit",function(e){
 e.preventDefault();
@@ -1437,7 +1443,7 @@ renderApplyResult(
 '<div class="lab">詳しい査定</div>'
 +'<div class="amt" style="font-size:clamp(24px,6.5vw,34px)">送信しました</div>'
 +'<p class="meta">結果の表示に時間がかかっています。査定結果のメールが届いているかご確認ください。届かない場合は、下の補助リンクから査定フォームへ進むか、お電話でご相談ください。</p>'
-+'<a class="tel" href="tel:0727028043">☎ 072-702-8043</a>');
++resultCtaHTML());
 },30000);
 window[cbName]=function(data){
 if(settled||seq!==applySeq) return;
@@ -1456,7 +1462,7 @@ renderApplyResult(
 +'<div class="range">目安の範囲　'+fmtShort(data.aiLower/10000)+' 〜 '+fmtShort(data.aiUpper/10000)+'</div>'
 +'<p class="meta">'+meta+'</p>'
 +resultNextHTML(data)
-+'<a class="tel" href="tel:0727028043">☎ 072-702-8043</a>');
++resultCtaHTML());
 }else{
 if(typeof gtag==='function')gtag('event','taiken_no_amount');
 renderApplyResult(
@@ -1465,7 +1471,7 @@ renderApplyResult(
 +'<p class="meta">この条件では自動で金額を出せませんでした。担当の宅建士が個別に確認します。'
 +(data&&data.emailSent?"査定結果はメールでご連絡します。":"")+'</p>'
 +resultNextHTML(data)
-+'<a class="tel" href="tel:0727028043">☎ 072-702-8043</a>');
++resultCtaHTML());
 }
 };
 var qs=Object.keys(params).map(function(k){return k+"="+encodeURIComponent(params[k]);}).join("&");

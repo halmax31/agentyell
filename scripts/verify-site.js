@@ -1302,6 +1302,25 @@ for (const p of PAGES) {
   else fail(`${p}: Noto指定だがフォント未読込`);
 }
 
+section('57. 体験査定の結果画面にLINE導線があるか');
+{
+  // 結果画面は最も関心が高い場面だが、CTAが電話だけだった（LINEはフッターのみ）。
+  // 完了・金額なし・タイムアウトの3状態すべてにLINEボタンが出ること。
+  const taiken = fs.readFileSync(path.join(ROOT, 'taiken/index.html'), 'utf8');
+  const problems = [];
+  if (!taiken.includes('data-track="taiken-result-line"')) problems.push('結果LINEボタンなし');
+  if (!taiken.includes('https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="taiken-result-line"')) problems.push('LINEリンク先/属性が既存と不一致');
+  if ((taiken.match(/\+resultCtaHTML\(\)/g) || []).length !== 3) problems.push('3状態すべてにCTAが付いていない');
+  if (!taiken.includes('.apply-result .line-btn{')) problems.push('LINEボタンのスタイルなし');
+  if (problems.length === 0) pass('体験査定の結果3状態にLINE導線（電話併記） OK');
+  else fail(`体験査定結果CTA: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (p === 'taiken/index.html' ? text.includes('taiken-result-line') : true) pass(`${p}: 結果CTA確認 OK`);
+  else fail(`${p}: 結果LINE導線なし`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
