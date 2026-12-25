@@ -134,8 +134,37 @@ function loadTemplate() {
   TPL = { head, header, footer, script, bodyTag };
 }
 
+// og:image:width/height は実寸を出す（og.pngは1200x630、ブログ/物件写真は実寸が違うため
+// 一律1200x630と書くと嘘になる）。自サイト内のローカル画像だけヘッダから読む。読めなければ出さない。
+function ogImageSize(img) {
+  try {
+    if (!img || !img.startsWith(SITE + '/')) return null;
+    const buf = fs.readFileSync(path.join(ROOT, decodeURIComponent(img.slice(SITE.length + 1)).split('?')[0]));
+    if (buf.length > 24 && buf.toString('ascii', 1, 4) === 'PNG')
+      return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+    if (buf.length > 30 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') {
+      const fmt = buf.toString('ascii', 12, 16);
+      if (fmt === 'VP8X') return { w: 1 + buf.readUIntLE(24, 3), h: 1 + buf.readUIntLE(27, 3) };
+      if (fmt === 'VP8L') { const b = buf.readUInt32LE(21); return { w: 1 + (b & 0x3fff), h: 1 + ((b >> 14) & 0x3fff) }; }
+      if (fmt === 'VP8 ') return { w: buf.readUInt16LE(26) & 0x3fff, h: buf.readUInt16LE(28) & 0x3fff };
+    }
+    if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8) { // JPEG SOF
+      let i = 2;
+      while (i + 9 < buf.length) {
+        if (buf[i] !== 0xff) break;
+        const marker = buf[i + 1], len = buf.readUInt16BE(i + 2);
+        if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc)
+          return { h: buf.readUInt16BE(i + 5), w: buf.readUInt16BE(i + 7) };
+        i += 2 + len;
+      }
+    }
+  } catch (e) { /* 読めない画像は寸法を出さない */ }
+  return null;
+}
+
 function page({ title, desc, path: p, image, ld, main, noindex, type, polish }) {
   const url = SITE + p, img = image || SITE + '/assets/og.png';
+  const ogSize = ogImageSize(img);
   const meta = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(desc)}">`,
@@ -146,6 +175,9 @@ function page({ title, desc, path: p, image, ld, main, noindex, type, polish }) 
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(desc)}">`,
     `<meta property="og:image" content="${esc(img)}">`,
+    ogSize ? `<meta property="og:image:width" content="${ogSize.w}">` : '',
+    ogSize ? `<meta property="og:image:height" content="${ogSize.h}">` : '',
+    '<meta property="og:locale" content="ja_JP">',
     `<meta property="og:site_name" content="${ORG}">`,
     '<meta name="twitter:card" content="summary_large_image">',
     `<meta name="twitter:title" content="${esc(title)}">`,

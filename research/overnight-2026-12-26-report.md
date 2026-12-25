@@ -447,3 +447,13 @@ assets CSS旧色126件→AA色、版数f統一271ファイル、verify322/322、
 
 ## 担当Y完了 53259ffd
 diag吹き出し初期非表示→スクロール後表示→7秒消去、area旧色136件AA化、verify322/322、本番確認。
+
+## 公開前診断 2026-12-26 第5波担当AB og寸法/locale＋taiken polish
+- 変更①（生成器3本＋静的268ページ）: og:image直後にog:image:width/height＋og:localeを追加。og.png使用243ページは1200/630、ブログ・area写真25ページは実寸（例1080x720・640x427）をPIL実測で記載（一律1200x630は実寸と違うため不採用）。生成器はbuild-cms（画像ヘッダから実寸を読むogImageSize追加、全22種のog画像でPILと一致・外部/欠損は寸法省略）/bake-data/build-lp（og.png固定1200/630）。localeはja_JP、buy-japanのみen_US/zh_CN/ko_KR（生成器pageIntlも言語別）。og無し14件は全てnoindex/内部用で対象外。title/meta内容・法務文言は不変（HTML差分は追加3行のみ、他担当編集中のakiya悩み4件・resultsは自分のhunkのみcommit）。
+- 変更②（taiken）: site-polish.css?v=20261226f読込。ただしpolishのfooter白文字（紺地フッター用）が淡地taikenの法務注記を消すため、直後にfooter{color:var(--muted)!important}で戻した。クラス衝突は.reqのみで.hdr配下限定のため影響なしを実測確認。
+- ①ちゃちさ: 合格 — 360/390/430px変更前後並列比較、hero/カード/panelのtop・height・docHが全幅で完全一致、390px画素差0.15%（マスコットアニメ位相のみ）。見た目変更なし。
+- ②動画・数字・図表・動き: 既存維持 — 数字カード・家SVG・カウント表示そのまま（¥1,891万円表示実測）。reduced-motionはtaiken既存＋polish共通で二重に停止。
+- ③感覚読み: 合格 — 横はみ出し0（scrollWidth=innerWidth、360/390/430）。footer computed rgb(77,99,87)=#4d6357維持（白文字化回避を実測）、本文muted/bg 5.77:1・must白/coral 5.33:1・CTA文字/amber 7.34:1でAA。
+- ④CTA: 合格 — focus-visibleが琥珀3px→紺#0F2660 3px（polish共通、bg比12.73:1・amber上7.17:1）に強化。CTA高さ・色不変、タップ領域44px以上維持。
+- 併用: verify-site.js 322/322パス。390pxスクショ research/screenshots-2026-12-26/taiken.png 更新（同意済み状態・ローカル描画）。
+- 結論: 公開可。
