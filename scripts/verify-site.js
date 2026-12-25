@@ -936,6 +936,18 @@ for (const p of PAGES) {
   else pass(`${p}: カードボタン目的 OK`);
 }
 
+section('41. 装飾マスコットの読み上げ重複整理');
+{
+  const track = fs.readFileSync(path.join(ROOT, 'assets/track.js'), 'utf8');
+  if (track.includes('ailekun.webp') && track.includes("setAttribute('alt', '')")) pass('装飾マスコット整理配線 OK');
+  else fail('装飾マスコット整理配線なし');
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('track.js?v=20261226p')) fail(`${p}: track.js旧版数のまま`);
+  else pass(`${p}: track.js版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

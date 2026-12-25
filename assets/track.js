@@ -688,3 +688,32 @@ document.addEventListener('ae-consent-granted', __aeClarityTags);
     }).observe(document.documentElement, { childList: true, subtree: true });
   }
 })();
+
+/* 装飾マスコットの読み上げ重複整理（2026-12-26 夜通し第53弾）
+ * エールくん画像279件が全て alt="エールくん" で、吹き出し等の本文と
+ * 並ぶたび読み上げが重複していた。リンク・ボタンの唯一の内容でない
+ * ものだけ装飾扱い（alt=""）にする。見た目は不変。 */
+(function () {
+  function tidy() {
+    try {
+      var imgs = document.querySelectorAll('img[src$="/ailekun.webp"][alt="エールくん"]');
+      for (var i = 0; i < imgs.length; i++) {
+        var img = imgs[i];
+        var host = img.closest ? img.closest('a,button') : null;
+        if (host && !(host.textContent || '').replace(/\s+/g, '')) continue;
+        img.setAttribute('alt', '');
+        img.setAttribute('aria-hidden', 'true');
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidy);
+  else tidy();
+  if (typeof MutationObserver === 'function' && document.documentElement) {
+    var queued = false;
+    new MutationObserver(function () {
+      if (queued) return;
+      queued = true;
+      setTimeout(function () { queued = false; tidy(); }, 0);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
