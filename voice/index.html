@@ -450,6 +450,7 @@ footer a{color:rgba(255,255,255,.5)}
         <div class="field">
           <label for="r-comment">ご感想・コメント <span style="color:var(--pink)">*</span></label>
           <textarea name="comment" id="r-comment" placeholder="一言でも大丈夫です。良かった点も、気になった点も、自由にお書きください。" maxlength="1000" required></textarea>
+          <p class="form-note" id="r-err" role="alert" tabindex="-1" hidden style="text-align:left;color:#b91c1c"></p>
         </div>
         <div class="submit-area">
           <button type="submit" class="btn-submit" data-track="voice-submit">
@@ -458,7 +459,7 @@ footer a{color:rgba(255,255,255,.5)}
           <p class="form-note">投稿内容を確認し、掲載の許可が確認できたものを掲載します。個人が特定される情報は掲載しません。誹謗中傷や、事実でない内容は掲載できない場合があります。</p>
         </div>
       </form>
-      <div class="success-box" id="success-box">
+      <div class="success-box" id="success-box" role="status" tabindex="-1">
         <div class="success-icon" aria-hidden="true"><svg class="ae-ic" style="width:40px;height:40px;vertical-align:-.14em;flex:none;color:#15803d;display:block;margin:0 auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></div>
         <div class="success-title">ありがとうございます！</div>
         <p class="success-text">ご感想を受け付けました。確認後にホームページに掲載します。</p>
@@ -526,7 +527,9 @@ document.getElementById('review-form-el').addEventListener('submit',async(e)=>{
   const f=e.target,btn=f.querySelector('.btn-submit');
   const v=(id)=>(document.getElementById(id).value||'').trim();
   const stars=(f.querySelector('input[name=stars]:checked')||{}).value||'';
-  if(!v('r-comment')){alert('ご感想を入力してください。一言でも大丈夫です。');document.getElementById('r-comment').focus();return;}
+  const rerr=document.getElementById('r-err'),rta=document.getElementById('r-comment');
+  if(!v('r-comment')){rerr.textContent='ご感想を入力してください。一言でも大丈夫です。';rerr.hidden=false;rta.setAttribute('aria-invalid','true');rta.setAttribute('aria-describedby','r-err');rta.focus();return;}
+  rta.removeAttribute('aria-invalid');rta.removeAttribute('aria-describedby');rerr.hidden=true;
   btn.disabled=true;btn.innerHTML='送信中...';
   try{
     await fetch(REVIEW_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -534,10 +537,10 @@ document.getElementById('review-form-el').addEventListener('submit',async(e)=>{
         text:v('r-comment'),website:v('r-website'),elapsed:Date.now()-PAGE_LOADED,caseId:(new URLSearchParams(location.search).get('case')||'')})});
     submittedText=v('r-comment');
     f.style.display='none';
-    document.getElementById('success-box').classList.add('show');
+    const sb=document.getElementById('success-box');sb.classList.add('show');sb.focus({preventScroll:true});
     if(typeof window.clarity==='function')window.clarity('event','voice-submitted');
   }catch(err){
-    alert('送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。');
+    rerr.textContent='送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。';rerr.hidden=false;rerr.focus();
   }
   btn.disabled=false;btn.innerHTML='声を投稿する';
 });
@@ -595,6 +598,7 @@ document.getElementById('gmap-post-btn').addEventListener('click',()=>{
       b.onclick=()=>{interacted=true;if(box.dataset.done)return;box.dataset.done='1';b.classList.add('sel');
         setTimeout(()=>{box.remove();bub(o,true);fn(o);},reduced?0:180);};box.appendChild(b);});
     log.appendChild(box);reveal(box);
+    if(interacted){const fb=box.querySelector('button,a');if(fb)fb.focus({preventScroll:true});}
   }
   function textIn(ph,btnLabel,allowSkip,fn){
     const box=document.createElement('div');box.className='rvc-input';
@@ -602,7 +606,8 @@ document.getElementById('gmap-post-btn').addEventListener('click',()=>{
     log.appendChild(box);reveal(box);
     const ta=box.querySelector('textarea');
     if(window.matchMedia&&matchMedia('(pointer: fine)').matches)ta.focus();
-    box.querySelector('.rvc-next').onclick=()=>{interacted=true;const v=ta.value.trim();if(!v){ta.focus();return;}box.remove();bub(v,true);fn(v);};
+    box.querySelector('.rvc-next').onclick=()=>{interacted=true;const v=ta.value.trim();if(!v){ta.setAttribute('aria-invalid','true');ta.focus();return;}box.remove();bub(v,true);fn(v);};
+    ta.addEventListener('input',()=>ta.removeAttribute('aria-invalid'));
     const sk=box.querySelector('.rvc-skip');if(sk)sk.onclick=()=>{interacted=true;box.remove();bub('（スキップ）',true);fn('');};
   }
   // 本人の文をそのまま並べるだけ。句点が無ければ付ける以外の加工はしない
@@ -635,6 +640,7 @@ document.getElementById('gmap-post-btn').addEventListener('click',()=>{
       if(form.requestSubmit)form.requestSubmit();else form.dispatchEvent(new Event('submit',{cancelable:true}));
     };
     reveal(box);
+    if(interacted){if(window.matchMedia&&matchMedia('(pointer: fine)').matches)ta.focus({preventScroll:true});else agree.focus({preventScroll:true});}
   }
   function stepConcern(){
     progress(4);
@@ -673,10 +679,11 @@ document.getElementById('gmap-post-btn').addEventListener('click',()=>{
   chat.classList.add('on');form.style.display='none';stepWho();
   document.getElementById('rvc-to-form').onclick=()=>{
     chat.classList.remove('on');form.style.display='';
+    const ff=form.querySelector('select,input,textarea');if(ff)ff.focus({preventScroll:true});
     const t=document.createElement('p');t.className='rvc-toggle';
     t.innerHTML='<button type="button" id="rvc-to-chat">エールくんとチャットで書く</button>';
     form.parentNode.insertBefore(t,form);
-    document.getElementById('rvc-to-chat').onclick=()=>{t.remove();chat.classList.add('on');form.style.display='none';};
+    document.getElementById('rvc-to-chat').onclick=()=>{t.remove();chat.classList.add('on');form.style.display='none';const fb=log.querySelector('.rvc-opts button,.rvc-input textarea,.rvc-input button');if(fb)fb.focus({preventScroll:true});};
   };
 })();
 

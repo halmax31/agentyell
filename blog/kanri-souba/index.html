@@ -767,8 +767,8 @@
     <label>コメント<textarea id="cmtText" rows="4" maxlength="1000" required placeholder="この記事についての感想・質問"></textarea></label>
     <input type="text" id="cmtWebsite" name="website" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit" class="cms-comment-btn">コメントを送る</button>
-    <p class="cms-comment-done" id="cmtDone" hidden>ありがとうございます。コメントを受け付けました。確認後にこのページへ表示されます。</p>
-    <p class="cms-comment-err" id="cmtErr" hidden>送信できませんでした。少し時間をおいてもう一度お試しください。</p>
+    <p class="cms-comment-done" id="cmtDone" role="status" tabindex="-1" hidden>ありがとうございます。コメントを受け付けました。確認後にこのページへ表示されます。</p>
+    <p class="cms-comment-err" id="cmtErr" role="alert" tabindex="-1" hidden>送信できませんでした。少し時間をおいてもう一度お試しください。</p>
   </form>
   <script>
   (function(){var t0=Date.now();var f=document.getElementById('cmtForm');if(!f)return;
@@ -776,11 +776,12 @@
     var name=document.getElementById('cmtName').value.trim();
     var text=document.getElementById('cmtText').value.trim();
     var web=document.getElementById('cmtWebsite').value;
-    var err=document.getElementById('cmtErr');
-    if(!text){err.hidden=false;return;}
+    var err=document.getElementById('cmtErr'),ta=document.getElementById('cmtText'),done=document.getElementById('cmtDone');
+    if(!text){err.textContent='コメントを入力してください。';err.hidden=false;ta.setAttribute('aria-invalid','true');ta.setAttribute('aria-describedby','cmtErr');ta.focus();return;}
+    ta.removeAttribute('aria-invalid');ta.removeAttribute('aria-describedby');err.hidden=true;
     fetch('https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'comment',post:'akiya-kanri-souba-04',name:name,text:text,website:web,elapsed:Date.now()-t0})})
-    .then(function(){f.querySelectorAll('input,textarea,button').forEach(function(el){el.disabled=true;});document.getElementById('cmtDone').hidden=false;err.hidden=true;})
-    .catch(function(){err.hidden=false;});
+    .then(function(){f.querySelectorAll('input,textarea,button').forEach(function(el){el.disabled=true;});done.hidden=false;err.hidden=true;done.focus();})
+    .catch(function(){err.textContent='送信できませんでした。少し時間をおいてもう一度お試しください。';err.hidden=false;err.focus();});
   });})();
   </script>
 </section>

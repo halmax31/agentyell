@@ -772,6 +772,28 @@ for (const p of PAGES) {
   pass(`${p}: 体験査定フォーカス対象外 OK`);
 }
 
+section('33. 投稿フォームの結果・ステップフォーカス');
+{
+  const cms = fs.readFileSync(path.join(ROOT, 'scripts/build-cms.js'), 'utf8');
+  const voice = fs.readFileSync(path.join(ROOT, 'voice/index.html'), 'utf8');
+  const problems = [];
+  if (!cms.includes('id="cmtDone" role="status" tabindex="-1"')) problems.push('ブログ完了のrole=statusなし');
+  if (!cms.includes('id="cmtErr" role="alert" tabindex="-1"')) problems.push('ブログエラーのrole=alertなし');
+  if (!cms.includes("ta.setAttribute('aria-invalid','true')")) problems.push('ブログ空欄のaria-invalidなし');
+  if (!cms.includes('done.focus()')) problems.push('ブログ完了へのフォーカスなし');
+  if (!voice.includes('id="r-err" role="alert"')) problems.push('口コミエラーのrole=alertなし');
+  if (!voice.includes("sb.focus({preventScroll:true})")) problems.push('口コミ完了へのフォーカスなし');
+  if (!voice.includes("if(fb)fb.focus({preventScroll:true})")) problems.push('口コミチャット次ステップへのフォーカスなし');
+  if (voice.includes("alert('ご感想を入力してください")) problems.push('口コミ空欄alertが残存');
+  if (problems.length === 0) pass('投稿フォームの結果・ステップ配線 OK');
+  else fail(`投稿フォーム: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('id="cmtForm"') && !text.includes('id="cmtErr" role="alert"')) fail(`${p}: ブログコメントのエラー読み上げ未反映`);
+  else pass(`${p}: ブログコメント配線 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
