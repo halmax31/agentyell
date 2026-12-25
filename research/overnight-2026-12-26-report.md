@@ -737,3 +737,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 診断: 内部ページ（progress/app/line-admin/liff）はmeta noindexのみで、progressはトークン付きURL（?t=）なのにCache-Control/Referrer-Policyが通常ページと同じだった。ちゃちさ/数字図表/感覚読み/CTAは見た目変更なしで既存維持。
 - 実行: vercel.json headersに内部4パス個別指定で X-Robots-Tag noindex,nofollow / Cache-Control no-store / Referrer-Policy no-referrer を追加（980fc34d→グループ表記が効かず0abb33ffで個別指定に修正）。verify322/322。
 - 本番実測: /progress/ 200＋no-store＋no-referrer＋X-Robots-Tag反映、トップ200・通常ヘッダー維持。
+
+## 夜通し第20弾（06:29〜）
+- 診断: 第17弾の内部資料除外の漏れを追跡ファイル全数から再点検。gas-analytics/Analytics.gs（内部GASソース）とLICENSEが本番200、README.mdも公開対象だった。サイトHTML/JS/CSS・sitemap・robotsからの参照0を確認。tools/tax-check/・app/media/data.jsonは公開前提のため不触。
+- 実行: .vercelignoreへ gas-analytics・gas-analytics/**・README.md・LICENSE を追加（90b6927c）。verify322/322、法務文言/title/meta不変。
+- 本番実測: デプロイ反映後 /gas-analytics/Analytics.gs・/LICENSE/・/README.md とも404、トップ/akiya/taiken/results/tools/tax-check 200維持。
+- 診断4項目: ①ちゃちさ○ ②動画・数字・図表・動き○ ③感覚読み○ ④CTA○ — ページ・文言変更ゼロ、公開面の是正のみ。
