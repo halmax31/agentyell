@@ -575,6 +575,14 @@ function fixBodyHtml(html, fallbackTitle, resultCount) {
     ['神崎郡市 川町', '神崎郡市川町'],
   ];
   for (const [a, b] of CLAIM_FIX) out = out.split(a).join(b);
+  // 前編・後編の相互リンク是正(2026-12-26夜通し第58弾): シート本文のhref無し<a>で押せなかった。
+  // あわせて後編紹介文の実績12件を成約17件(HP掲載分・2026年12月時点)に統一。シート側も要修正。
+  const DEAD_LINK_FIX = [
+    ['<a>▶ 後編の記事を読む</a>', '<a href="/blog/kaitori-chukai-2/">▶ 後編の記事を読む</a>'],
+    ['<a>【前編】空き家売却は買取vs仲介どっちが得？</a>', '<a href="/blog/kaitori-chukai-1/">【前編】空き家売却は買取vs仲介どっちが得？</a>'],
+    ['川西市・北摂・京阪・東大阪の売却実績12件とFAQ', '川西市・北摂・京阪・東大阪の成約17件（当社ホームページ掲載分・2026年12月時点）の実績とFAQ'],
+  ];
+  for (const [a, b] of DEAD_LINK_FIX) out = out.split(a).join(b);
   // kaitori-chukai-1/-2当社買取誤認防止(2026-12-26法務第3便): シート本文に無い間は補う(シート側も要修正)。二重挿入しない。
   const KAITORI_NOTE = '※この記事の「買取」は、買取業者に売る場合の話です。当社は買取業者ではなく、仲介として、買取業者の提示額と仲介で売った場合の手残りを並べてご説明します。';
   if (!out.includes(KAITORI_NOTE)) {

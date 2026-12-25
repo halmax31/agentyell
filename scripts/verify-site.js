@@ -1042,6 +1042,26 @@ for (const p of PAGES) {
   else pass(`${p}: チェック群配線 OK`);
 }
 
+section('46. href無しリンク（押せないリンク）の検出');
+{
+  const problems = [];
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-cms.js'), 'utf8');
+  if (!gen.includes('DEAD_LINK_FIX')) problems.push('生成器build-cmsにDEAD_LINK_FIXなし');
+  const k1 = fs.readFileSync(path.join(ROOT, 'blog/kaitori-chukai-1/index.html'), 'utf8');
+  const k2 = fs.readFileSync(path.join(ROOT, 'blog/kaitori-chukai-2/index.html'), 'utf8');
+  if (!k1.includes('<a href="/blog/kaitori-chukai-2/">▶ 後編の記事を読む</a>')) problems.push('前編→後編リンクなし');
+  if (!k2.includes('<a href="/blog/kaitori-chukai-1/">【前編】')) problems.push('後編→前編リンクなし');
+  if (k1.includes('売却実績12件')) problems.push('前編に実績12件の旧表記が残存');
+  if (problems.length === 0) pass('前編・後編の相互リンク・生成器同期 OK');
+  else fail(`相互リンク: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const dead = [...text.matchAll(/<a(?=[\s>])[^>]*>/gi)].filter(m => !/\bhref=/.test(m[0]));
+  if (dead.length) fail(`${p}: href無しリンク ${dead.length}件`);
+  else pass(`${p}: href無しリンクなし OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
