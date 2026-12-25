@@ -3,7 +3,7 @@
  * 集客用LP（/lp/<slug>/）の生成 — LP作成指示書 2026-12-05 に基づく。
  *
  *   /lp/kaitori/    LP2 空き家買取
- *   /lp/zeikin/     LP5 固定資産税・6倍リスク
+ *   /lp/zeikin/     LP5 固定資産税・勧告で特例が外れる条件
  *   /lp/urenai/     LP3 売れない家・断られた家
  *   /lp/sozoku/     LP1 相続した実家
  *   /lp/satei/      LP6 地区相場→AI査定
@@ -49,8 +49,10 @@ const LP_CITIES = [
   { slug: 'kawanishi', cityName: '川西市', statsKey: 'kawanishi', areaCasesCity: '川西市' },
 ];
 // index化するLP（2026-12-25 ハルマ決定・監査 research/lp-index-audit-2026-12-25.md）
-// kaitori/zeikin は法務再チェック通過後に追加する（通過前にindex化しない）
-const INDEX_LPS = new Set(['urenai', 'norikae']);
+// kaitori/zeikin は法務修正反映（research/lp-kaitori-zeikin-legal-answer-2026-12-25.md）後に追加（2026-12-25）
+const INDEX_LPS = new Set(['urenai', 'norikae', 'kaitori', 'zeikin']);
+// LP本文の最終更新日（内容を変更したらここも更新する）
+const LP_UPDATED = '2026年12月25日';
 const LP_CITY_DEMO = [
   { slug: 'inagawa', cityName: '猪名川町', statsKey: 'inagawa', areaCasesCity: '猪名川町' },
 ];
@@ -114,6 +116,7 @@ const LP_FOOT = `<footer class="lp-foot"><div class="lp-in">
 <p>〒666-0017 兵庫県川西市火打1丁目20-10-1105／TEL ${TEL_DISP}（10:00〜19:00／日曜・祝日休み）</p>
 <p>宅地建物取引業者 兵庫県知事免許（1）第300618号｜(一社)兵庫県宅地建物取引業協会 会員／(公社)近畿地区不動産公正取引協議会 加盟</p>
 <p class="lp-foot-links"><a href="/about/">会社概要</a>／<a href="/privacy/">プライバシーポリシー</a>／<a href="/">トップページ</a></p>
+<p>最終更新：${LP_UPDATED}</p>
 </div></footer>`;
 // FVで「もらえるもの3点」を具体化（LPごとに調整。価格の幅＋選択肢整理が基本形）
 const LP_OFFER = {
@@ -121,9 +124,9 @@ const LP_OFFER = {
   urenai: ['断られた理由の診断（条件のどこが問題か）', '条件に合った売り方と買い手の探し方', '価格の幅と、買取も含めた手残りの比較'],
   satei: ['地区の相場（中央値と、中央の約半数が入る幅）', 'あなたの家のAI査定額（約60秒）', '査定額の根拠になった取引データ'],
   kawanishi: ['川西市の地区別相場（実取引データ）', 'あなたの家の価格の幅（AI査定）', '仲介と買取、両方の手残りの比較'],
-  zeikin: ['指定リスクの目安（5問チェック）', '持ち続けるコストの整理', '売る場合の価格の幅'],
+  zeikin: ['管理で気をつけたい点の目安（5問チェック）', '持ち続けるコストの整理', '売る場合の価格の幅'],
   'baikyaku-zeikin': ['税金の仕組みの整理（一般的な制度の概要）', '売る場合の価格の幅', '税理士へ相談する前の段取り'],
-  kaitori: ['買取価格と、その根拠（地域の取引データ）', '仲介で売った場合との手残りの比較', '残置物そのまま・現状渡しの可否'],
+  kaitori: ['買取業者へ売った場合の価格の目安と、その根拠（地域の取引データ）', '仲介で売った場合との手残りの比較', '買取業者へ売る場合に、残置物そのまま・現状渡しにできそうか'],
   norikae: ['売れない原因の診断（価格か、売り方か）', '地区の相場との答え合わせ', '今の契約の見直し方の整理'],
 };
 function lpOffer(lp) {
@@ -157,14 +160,14 @@ ${short
 }
 // お客様の声2件（/voice/ 掲載の原文のまま。スタッフ返信は載せない）＋代表写真
 const LP_VOICES = [
-  { kind: '不動産オーナー', name: 'L様', text: '私は関西を中心に大家業をしている者です。先日、売却することにした物件があるのですが売却を決めた日から迅速に動いていただきとても助かりました。初めてお会いした時から、電話やメールのやり取りもとても丁寧でとても助かっています。他の会社では預かってくれないような小さな物件でもとても親身になって相談してくださりました。また次回も、是非エージェントエールさんにお願いしたいと考えています。今後ともよろしくお願い申し上げます。' },
+  { kind: '不動産オーナー', name: 'L様', text: '私は関西を中心に大家業をしている者です。先日、売却することにした物件があるのですが売却を決めた日から迅速に動いていただきとても助かりました。初めてお会いした時から、電話やメールのやり取りもとても丁寧でとても助かっています。（中略）とても親身になって相談してくださりました。また次回も、是非エージェントエールさんにお願いしたいと考えています。今後ともよろしくお願い申し上げます。' },
   { kind: '売主', name: '門真市の西岡様', text: '依頼中もアフターフォローもすごく丁寧に対応していただきました。とても信頼、安心してお任せすることが出来ました。ありがとうございました。' },
 ];
 function lpTrustSec() {
   return sec('trust', 'lp-sec-warm', `${kicker('お客様の声と、代表のこと')}
 <h2 class="lp-h2">声の数より、<br>成約の事実で選んでください</h2>
 <div class="lp-voices">${LP_VOICES.map((v) => `<figure class="lp-voice"><div class="lp2-voice-who"><span class="lp2-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="8" fill="#F5B8D0"/><path d="M8 42c2-8 8-12 16-12s14 4 16 12" fill="#1C3B8C"/></svg></span><figcaption>${esc(v.kind)}　${esc(v.name)}</figcaption></div><blockquote>${esc(v.text)}</blockquote></figure>`).join('')}</div>
-<p class="lp-note">掲載の許可をいただいた声のうち2件を、原文のまま抜粋しています（全件は下のリンクから）。<a href="/voice/">すべてのお客様の声を見る →</a></p>
+<p class="lp-note">掲載の許可をいただいた声のうち2件を抜粋しています（一部（中略）。全件は下のリンクから）。<a href="/voice/">すべてのお客様の声を見る →</a></p>
 <div class="lp-rep"><img src="/assets/img/koji-rep.jpg" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
 <div><p class="lp-rep-name">代表　瀧幸治<span>宅地建物取引士（国家資格）</span></p>
 <p>正直に言います。知識はAI、成約数は大手、経験は老舗に敵いません。</p><p>それでも「分からない」を調べずに終わらせないこと、一人で急がず伴走することは、うちの約束です。</p><p>相談だけでも大歓迎です。</p></div></div>`);
@@ -173,20 +176,21 @@ const LP_FAQ = [
   ['査定や相談をしたら、営業の電話がたくさん来ますか？', '当社は一括査定サイトではないため、ご相談いただいた情報が自動で他社に送られることはありません。他社に物件や連絡先の情報をお渡しするのは、事前にご説明してご同意をいただいた場合だけです。「もう連絡しないで」と言っていただければ、そこで止めます。'],
   ['売るかどうか決まっていなくても相談できますか？', 'できます。むしろ決める前の方が、選択肢が多く残ります。価格の幅と選択肢を整理したうえで、売らないという結論でも構いません。'],
   ['遠方に住んでいても大丈夫ですか？', '大丈夫です。現地確認や役所の調査はこちらで行い、ご連絡は電話・LINE・郵送など、ご都合に合わせます。'],
-  ['相談や査定に費用はかかりますか？', 'かかりません。相談・AI査定は無料で、売却の義務もありません。実際に売却が成約した場合に、法定上限内の仲介手数料をいただきます。'],
+  ['相談や査定に費用はかかりますか？', 'かかりません。相談・AI査定は無料で、売却の義務もありません。実際に売却が成約した場合に、法定上限内の仲介手数料をいただきます。買主（買取業者）からも仲介手数料を受け取る場合は、事前にお伝えします。当社は、買取業者へ売るか一般の買主へ売るかを、手残りを並べてお客さまに選んでいただきます。'],
   ['連絡したら、返信はいつ来ますか？', '営業時間（10:00〜19:00／日曜・祝日除く）内に受け付けたものは、原則として翌営業日までにご連絡します。<br>年末年始などの休業期間や、営業時間外に受け付けたものは、その次の営業日以降のご連絡になります。<br>外観写真を送っていただけると、査定の目安も出しやすくなります。'],
 ];
-function lpFaqSec() {
+function lpFaqSec(faqFirst) {
   return sec('faq', '', `${kicker('よくある不安に、先にお答えします')}
 <h2 class="lp-h2">相談の前に、<br>気になること</h2>
-<div class="lp-faq">${LP_FAQ.map((f) => `<details open><summary>${esc(f[0])}</summary><p>${esc(f[1]).replace(/&lt;br&gt;/g, '<br>')}</p></details>`).join('')}</div>
+<div class="lp-faq">${faqFirst || ''}
+${LP_FAQ.map((f) => `<details open><summary>${esc(f[0])}</summary><p>${esc(f[1]).replace(/&lt;br&gt;/g, '<br>')}</p></details>`).join('')}</div>
 <div class="lp-after"><p class="lp-after-h">ボタンを押した後は、こうなります</p>
 <ol><li><b>LINE・電話・AI査定</b>のどれかで、状況をお聞かせください。外観写真があると、査定の目安も出しやすくなります。</li>
 <li><b>原則として翌営業日までに</b>、代表の瀧からご連絡します。しつこい営業はしません。</li>
 <li>価格の幅と選択肢を整理してお渡しします。<b>売るかどうかは、その後に決めてください。</b></li></ol></div>`);
 }
 
-function page({ lp, title, desc, crumb, main, variant }) {
+function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
   // variant='v2'：改修雛形（2026-12-12 相続LP）。白ヘッダー帯・FV成果物・声/FAQ自動差し込みを使わず、
   // main 側で完結させる。他LPは現行維持（雛形確認後に横展開）。
   const v2 = variant === 'v2';
@@ -203,7 +207,7 @@ function page({ lp, title, desc, crumb, main, variant }) {
     else main = main.replace(/<p class="lp-next">/, lpOffer(lp) + '\n<p class="lp-next">');
   }
   if (!v2 && !main.includes('id="trust"')) {
-    main = main.replace('<section id="end"', lpTrustSec() + '\n' + lpFaqSec() + '\n<section id="end"');
+    main = main.replace('<section id="end"', lpTrustSec() + '\n' + lpFaqSec(faqFirst) + '\n<section id="end"');
   }
   const p = `/lp/${lp}/`;
   const url = SITE + p, img = SITE + '/assets/og.png';
@@ -242,9 +246,9 @@ function ctaLink(kind, position, opt) {
   const attrs = `data-lp-cta="${position}" data-kind="${kind}"`;
   if (kind === 'phone') return `<a class="${cls}" href="tel:${TEL}" ${attrs}><span class="lp-btn-main">${esc(o.label || '電話で相談する')}</span><span class="lp-btn-sub">${TEL_DISP}（10:00〜19:00／日曜・祝日休み）</span></a>`;
   if (kind === 'line') return `<a class="${cls}" href="${LINE_URL}" target="_blank" rel="noopener" ${attrs}><span class="lp-btn-main">${esc(o.label || 'LINEで相談する')}</span><span class="lp-btn-sub">${esc(o.sub || '外観写真があると目安も出しやすく')}</span></a>`;
-  if (kind === 'checker') return `<a class="${cls}" href="/tools/tax-check/?from=lp-zeikin" ${attrs}><span class="lp-btn-main">${esc(o.label || '30秒でリスクをチェック')}</span><span class="lp-btn-sub">${esc(o.sub || '5つの質問・個人情報の入力なし')}</span></a>`;
+  if (kind === 'checker') return `<a class="${cls}" href="/tools/tax-check/?from=lp-zeikin" ${attrs}><span class="lp-btn-main">${esc(o.label || '30秒で、空き家の状態を振り返る')}</span><span class="lp-btn-sub">${esc(o.sub || '5つの質問・個人情報の入力なし')}</span></a>`;
   // assess
-  return `<a class="${cls}" href="${esc(o.href || '/form/')}" ${attrs}><span class="lp-btn-main">${esc(o.label || '無料でAI査定する')}</span><span class="lp-btn-sub">${esc(o.sub || '相談・査定は無料／売却の義務はありません')}</span></a>`;
+  return `<a class="${cls}" href="${esc(o.href || '/form/')}" ${attrs}><span class="lp-btn-main">${esc(o.label || '無料でAI査定する')}</span><span class="lp-btn-sub">${esc(o.sub || 'データによる目安で、鑑定評価ではありません')}</span></a>`;
 }
 function callbackForm(position) {
   const id = `cb-${position}`;
@@ -267,6 +271,7 @@ function ctaBlock(position, lead, items, extra) {
   return `<div class="lp-cta lp-cta-${position}">
   ${lead ? `<p class="lp-cta-lead">${lead}</p>` : ''}
   ${eeru}<div class="lp-cta-btns">${items.join('\n')}</div>
+  <p class="lp-note" style="background:rgba(255,255,255,.94);border-radius:8px;padding:6px 10px">相談・査定は無料／売却の義務はありません（売却が成立した場合は仲介手数料がかかります）</p>
   ${extra || ''}
 </div>`;
 }
@@ -319,8 +324,16 @@ function statBand(items) {
   if (!list.length) return '';
   return `<div class="lp-stats">${list.map((x) => `<div class="lp-stat"><b class="lp-stat-n"><span data-countup="${Number(x.n)}">${num(Number(x.n), 0)}</span><small>${esc(x.unit || '')}</small></b><span class="lp-stat-l">${esc(x.label)}</span></div>`).join('')}</div>`;
 }
-// 地区相場データの総地区数（全LP共通の実データ）
-const totalDistricts = (D) => Object.values(D.stats.cities).reduce((n, c) => n + c.districts.length, 0);
+// 地区相場データの総地区数（全LP共通の実データ）。関西全域版（183市区町村・6,361地区）が正。
+// D.stats（district-stats.json）は旧11市町・2,144地区のため使わない（2026-12-25法務・陳腐化修正）
+let _kansaiDistricts = null;
+const totalDistricts = () => {
+  if (_kansaiDistricts == null) {
+    const k = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/kansai-district-stats.json'), 'utf8'));
+    _kansaiDistricts = Object.values(k.cities).reduce((n, c) => n + c.districts.length, 0);
+  }
+  return _kansaiDistricts;
+};
 
 // ---------- 成約実績の表示 ----------
 // 「売れた理由」= ひとこと（hitokoto）があればそれ、無ければ個別の事情（note）をそのまま（/results/ と同じ分岐）
@@ -417,7 +430,7 @@ function districtWidget(D, opt) {
       ${o.position ? `<p class="lp-dist-go">${ctaLink('assess', o.position, { primary: true, label: 'この地区で無料AI査定へ', sub: '地区・面積を引き継いで入力できます' })}</p>` : ''}
     </div>
   </div>
-  <p class="lp-note">出典：${esc(st.source)}を集計（${esc(st.updated)}時点）。中央値は地区内の取引を安い順に並べたときの真ん中の値で、「この価格で売れる」という意味ではありません。</p>
+  <p class="lp-note">出典：${esc(st.source)}をもとに当社が集計・作成（${esc(st.updated)}時点）。中央値は、新しい取引ほど重く反映した加重中央値で、一部、土地付き建物の取引から建物分を推定で差し引いた単価を含みます。「この価格で売れる」という意味ではありません。</p>
 </div>`;
 }
 
@@ -426,7 +439,7 @@ function casesData(D) {
   const out = {};
   (D.areas || []).forEach((a) => {
     const items = (D.casesMap[a.slug] || []).slice(0, 12).map((x) => ({
-      district: x.district, kind: x.kind, priceMan: x.priceMan, area: x.area, builtYear: x.builtYear, structure: x.structure, period: x.period, tags: x.tags || [] }));
+      district: x.district, kind: x.kind, priceMan: x.priceMan, area: x.area, builtYear: x.builtYear, structure: x.structure, period: x.period, tags: (x.tags || []).filter((t) => t !== '格安') }));
     if (items.length) out[a.slug] = { city: a.city, items };
   });
   return out;
@@ -455,6 +468,10 @@ function casesWidget(D, opt) {
 // LP2 空き家買取  /lp/kaitori/
 // =====================================================================
 function lpKaitori(D) {
+  // 明記(a)：当社が買主ではないことの明示（法務2026-12-25）。hero直下CTA前・比較表直下・FAQ先頭の3か所。
+  // lp2-ok は本文同サイズ（16px継承）＋背景色・枠付き
+  const MEIKI = 'このページの「買取」は、当社が買い取ることではありません。買取業者へ売る場合の話で、当社は仲介として、買取業者の提示額と、仲介で売った場合の手残りを並べてご説明し、お客さまに選んでいただきます。';
+  const meikiBox = `<p class="lp2-ok"><b>まず、大事な明記です。</b>${MEIKI}</p>`;
   const R = D.results;
   const tc = D.tagCount;
   const cnt = (id) => (tc.find((t) => t.id === id) || { count: 0 }).count;
@@ -473,12 +490,13 @@ function lpKaitori(D) {
     ['残置物が多い／遠方で通えない', null, '片付けや立ち会いの回数を減らしたい、早く手放したい場合。'],
   ];
   const main = `
-${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker('空き家の買取を検討中の方へ')}
+${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker('空き家を買取に出すか、仲介で売るか迷っている方へ')}
 <h1 class="lp-h1">空き家の買取、<br>仲介との違いは<br><em>“手残り”</em>で比べる</h1>
 ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: wake, unit: '件', label: 'うち訳あり条件の成約' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
 <p class="lp-lead">「買取は安い」「仲介は時間がかかる」――どちらも半分だけ正解です。売却価格から手数料・片付け・修繕・待つ期間のコストを引いた<strong>最終的な手残り</strong>で並べると、選ぶべき方が見えてきます。</p>
 ${lpFig('/assets/img/akiya-old-wooden-house-1080.webp', '空き家になった古い木造住宅', true)}
-${ctaBlock('fv', '買取の相談は、話した方が早く進みます。', [ctaLink('phone', 'fv', { primary: true, label: '電話で買取の相談をする' }), ctaLink('line', 'fv')])}
+${meikiBox}
+${ctaBlock('fv', '買取か仲介かは、話した方が早く整理できます。', [ctaLink('phone', 'fv', { primary: true, label: '電話で、買取と仲介を比べて相談する' }), ctaLink('line', 'fv')])}
 ${next('当てはまるか、チェックしてみる', 'check')}`)}
 
 ${lpCheckSec({ items: fit.map((f) => f[0]), ok: '買取と仲介、両方の手残りを並べて比べられます。', nextText: '買取と仲介で何が違うのか', nextId: 'diff' })}
@@ -486,17 +504,18 @@ ${lpCheckSec({ items: fit.map((f) => f[0]), ok: '買取と仲介、両方の手�
 ${sec('diff', '', `${kicker('違いを並べる')}
 <h2 class="lp-h2">買取と仲介、6つの項目で比べると</h2>
 <div class="lp-ledger-wrap"><table class="lp-compare">
-  <thead><tr><th></th><th>買取<small>不動産会社が直接買う</small></th><th>仲介<small>一般の買主を探す</small></th></tr></thead>
+  <thead><tr><th></th><th>買取<small>買取業者が直接買う</small></th><th>仲介<small>一般の買主を探す</small></th></tr></thead>
   <tbody>
-    <tr><th>売却価格の目安</th><td>相場の60〜75%前後になりやすい</td><td>相場の95〜100%前後を目指せる場合がある</td></tr>
-    <tr><th>現金化までの期間</th><td>最短数週間〜1ヶ月程度</td><td>通常3〜6ヶ月程度</td></tr>
-    <tr><th>仲介手数料</th><td>不要</td><td>必要（法定上限内）</td></tr>
-    <tr><th>荷物・修繕</th><td>残置物そのまま・現状渡しが可能</td><td>原則は片付け・状況整理が必要（例外あり）</td></tr>
-    <tr><th>売却後の責任<small>契約不適合責任</small></th><td>免責が一般的</td><td>原則あり（古家は特約で免責も可）</td></tr>
+    <tr><th>売却価格の目安</th><td>相場より低くなりやすい（業者が再販までの費用と利益を見込むため）</td><td>相場に近い価格を目指せる場合があるが、売れるまで価格を見直すこともある</td></tr>
+    <tr><th>現金化までの期間</th><td>条件が合えば短期間で決まることが多い</td><td>数か月かかることが多い</td></tr>
+    <tr><th>仲介手数料</th><td>買取業者と直接契約：不要／当社が仲介する場合：必要（法定上限内）</td><td>必要（法定上限内）</td></tr>
+    <tr><th>荷物・修繕</th><td>残置物そのまま・現状渡しに応じる業者が多い（業者による）</td><td>原則は片付け・状況整理が必要（例外あり）</td></tr>
+    <tr><th>売却後の責任<small>契約不適合責任</small></th><td>免責とすることが多い（業者による）</td><td>原則あり（古家は特約で免責にすることもできますが、知っていて告げなかった不具合は免責されません）</td></tr>
     <tr><th>向いているケース</th><td>急ぐ／再建築不可や深刻な老朽化など一般市場で売りにくい</td><td>少しでも高く／立地や条件を活かして手取りを最大化したい</td></tr>
   </tbody>
 </table></div>
-<p class="lp-note">※ 目安は一般的な傾向で、物件・地域・時期によって変わります。詳しい解説はコラム<a href="/blog/kaitori-chukai-1/">【前編】空き家売却は買取vs仲介どっちが得？</a>と<a href="/blog/kaitori-chukai-2/">【後編】空き家売却は入口が9割！</a>で。</p>
+${meikiBox}
+<p class="lp-note">※ 目安は、買取業者が実際に提示する金額ではありません。業者の提示額は現地確認などで変わり、当社が保証するものではありません。目安は一般的な傾向で、物件・地域・時期によって変わります。詳しい解説はコラム<a href="/blog/kaitori-chukai-1/">【前編】空き家売却は買取vs仲介どっちが得？</a>と<a href="/blog/kaitori-chukai-2/">【後編】空き家売却は入口が9割！</a>で。</p>
 <p class="lp-body">ポイントは、<strong>価格だけを比べないこと</strong>。仲介で高く売れても、片付け費用や売れるまでの固定資産税・管理の手間がかかれば、手残りの差は縮みます。逆に、条件の良い家を買取に出すと、本来受け取れたはずの差額を手放すことになります。</p>
 ${next('では、買取が向くのはどんな家か', 'fit')}`)}
 
@@ -505,20 +524,20 @@ ${sec('fit', 'lp-sec-warm', `${kicker('買取が向くケース')}
 <ol class="lp-fit">
 ${fit.map((f) => { const n = f[1] ? cnt(f[1]) : 0; return `<li><div><p class="lp-fit-h">${esc(f[0])}</p><p>${esc(f[2])}</p></div>${n ? `<a class="lp-fit-n" href="#ev">この条件の当社成約 <b>${n}</b>件</a>` : ''}</li>`; }).join('\n')}
 </ol>
-<p class="lp-note">※ 件数は当社の成約実績（仲介・買取の別は区別していません）のうち、記録上その条件があった件数です。</p>
+<p class="lp-note">※ 件数は当社の成約実績（ホームページ掲載分）のうち、記録上その条件があった件数です。当社が買い取った実績ではありません。</p>
 ${next('実際に、こうした条件の家を成約させてきました', 'ev')}`)}
 
 ${sec('ev', '', `${kicker('証拠')}
 <h2 class="lp-h2">このような条件の家を、<br>成約させてきた実績</h2>
-<p class="lp-body">下の事例は「買取実績」ではありません。売り方（仲介・買取）を問わず、当社が成約までお手伝いした実績から、買取の相談が多い条件のものを選んでいます。</p>
+<p class="lp-body">下の事例は、当社が成約までお手伝いした実績です。当社が買い取った実績ではありません。その中から、買取の相談が多い条件のものを選んでいます。</p>
 <div class="lp-cases">${ev.map((r, i) => caseCard(r, { big: i === 0 })).join('\n')}</div>
 ${RESULTS_NOTE}
 <p class="lp-more"><a href="/results/">すべての成約実績を見る →</a></p>
-${next('買取価格の目安は、地域の実取引から出します', 'market')}`)}
+${next('価格の目安は、地域の実取引から出します', 'market')}`)}
 
 ${sec('market', 'lp-sec-warm', `${kicker('地域の取引データ')}
-<h2 class="lp-h2">その地域で実際に取引された、<br>古い家・小さい土地</h2>
-<p class="lp-body">買取価格は「業者の言い値」ではなく、同じ地域で実際に取引された価格が土台になります。国土交通省が公開している取引データから、築年数が古いもの・面積が小さいもの・前面道路が狭いものを抜き出しました。</p>
+<h2 class="lp-h2">買取業者の提示額は、<br>地域の実取引と比べて確かめます</h2>
+<p class="lp-body">買取業者の提示額が妥当かどうかは、同じ地域で実際に取引された価格と比べると見えてきます。国土交通省が公開している取引データから、築年数が古いもの・面積が小さいもの・前面道路が狭いものを抜き出しました。</p>
 ${casesWidget(D, { city: 'kawanishi' })}
 ${next('価格の根拠を示したうえで、選んでいただきます', 'safe')}`)}
 
@@ -526,26 +545,27 @@ ${sec('safe', '', `${kicker('安心して相談いただくために')}
 <h2 class="lp-h2">買取に決める前に、<br>手残りを並べてお見せします</h2>
 ${lpFig('/assets/img/blog-key-handover.webp', '成約後の引き渡しで鍵を受け渡す様子')}
 <ul class="lp-checks">
-  <li><b>買取価格には根拠を付けます。</b>地域の取引データと物件の条件から、なぜその金額なのかを説明します。</li>
+  <li><b>価格の目安には根拠を付けます。</b>買取業者へ売った場合と仲介で売った場合の目安を、地域の取引データと物件の条件から説明します。</li>
   <li><b>仲介で売った場合の手残りと並べます。</b>買取ありきで話を進めません。両方を比べてから選んでください。</li>
-  <li><b>断っても費用はかかりません。</b>相談・査定は無料で、売却の義務もありません。</li>
+  <li><b>断っても費用はかかりません。</b>相談・査定は無料で、売却の義務もありません。仲介手数料は法定上限内で、金額は媒介契約の前にご説明します。</li>
   <li><b>残置物があるまま・遠方からでも相談できます。</b>片付ける前の段階でのご相談の方が、無駄な費用をかけずに済むことが多いです。</li>
   <li><b>他社に情報を渡すときは、必ず先にご同意をいただきます。</b>当社以外の買取業者の提示も比べたい場合は、ご相談ください。どの会社に・どの情報を・何のために渡すかを先にご説明し、ご同意をいただいてから進めます。他社の提示額は現地確認などの条件で変わることがあり、買取額を保証するものではありません。</li>
 </ul>
 ${next('まずは電話で、状況をお聞かせください', 'end')}`)}
 
-${sec('end', 'lp-sec-navy', `<h2 class="lp-h2">空き家の買取相談は、<br>電話がいちばん早く進みます</h2>
-${ctaBlock('end', '', [ctaLink('phone', 'end', { primary: true }), ctaLink('assess', 'end', { label: 'まず金額だけ知りたい（AI査定）' })])}
+${sec('end', 'lp-sec-navy', `<h2 class="lp-h2">空き家をどう売るか、<br>電話がいちばん早く整理できます</h2>
+${ctaBlock('end', '', [ctaLink('phone', 'end', { primary: true, label: '電話で、買取と仲介を比べて相談する' }), ctaLink('assess', 'end', { label: 'まず金額だけ知りたい（AI査定）' })])}
 <p class="lp-links">あわせて見る：<a href="/results/">成約実績</a>／<a href="/area/">地区別の相場</a>／<a href="/akiya/">空き家売却の総合ページ</a></p>`)}
 `;
   return page({ lp: 'kaitori', crumb: '空き家買取の相談',
+    faqFirst: `<details open><summary>当社が空き家を買い取ってくれるのですか？</summary><p class="lp2-ok">${MEIKI}</p></details>\n`,
     title: '空き家買取と仲介の違いを「手残り」で比較｜訳あり空き家の売却相談 AGEnt-YeLL',
     desc: '空き家の買取と仲介を、価格・期間・手数料・残置物・売却後の責任で比較。再建築不可・無道路地・市街化調整区域など、当社が成約させてきた条件の実績と、地域の実取引データを掲載しています。どちらが手残りで得か、判断材料をまとめました。相談・査定は無料です。',
     main });
 }
 
 // =====================================================================
-// LP5 固定資産税・6倍リスク  /lp/zeikin/
+// LP5 固定資産税・勧告で特例が外れる条件  /lp/zeikin/
 // =====================================================================
 function lpZeikin(D) {
   const R = D.results;
@@ -567,36 +587,43 @@ function lpZeikin(D) {
     : '';
   const main = `
 ${sec('fv', 'lp-fv lp-hero lp-hero-photo lp-hero-zeikin', `${kicker('空き家の固定資産税（土地部分）が気になる方へ')}
-<p class="lp-bignum" aria-hidden="true">6<em>倍</em></p>
-<h1 class="lp-h1">土地の固定資産税が<br><em>“最大約6倍”</em>になるのは、<br>どんな家か</h1>
+<p class="lp-bignum" style="font-size:clamp(64px,20vw,110px)" aria-hidden="true">約4.2<em>倍</em></p>
+<h1 class="lp-h1">土地の固定資産税が<br>上がるのは、どんな家か</h1>
 ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: old.length, unit: '件', label: '1985年以前の家の成約' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
-<p class="lp-lead">空き家になった瞬間に上がるわけではありません。勧告を受けると土地部分が最大約6倍、家全体では数倍（最大約4倍強）になる場合があります。上がる条件と時期、上がる前にできることを、まず事実として整理します。ご自宅が対象になりそうかは、5つの質問で目安が分かります。</p>
+<p class="lp-lead">空き家になった瞬間に上がるわけではありません。特定空家等・管理不全空家等として勧告を受けると、住宅用地の特例が外れ、土地の固定資産税が最大で約4.2倍、都市計画税が最大で約2.1倍になる場合があります（200㎡以下の部分）。上がる条件と時期、上がる前にできることを整理します。ご自宅の管理の状態は、5つの質問で振り返れます。</p>
 ${lpFig('/assets/img/akiya-overgrown.webp', '草木に覆われた空き家', true)}
-${ctaBlock('fv', 'まず30秒で、ご自宅のリスクの目安を。', [ctaLink('checker', 'fv', { primary: true })])}
-${next('土地部分が最大約6倍になる仕組みを3行で', 'how')}`)}
+${ctaBlock('fv', 'まず30秒で、空き家の状態を振り返ってみてください。', [ctaLink('checker', 'fv', { primary: true })])}
+${next('土地の税額が上がる仕組みを見る', 'how')}`)}
 
 ${sec('how', '', `${kicker('仕組み')}
-<h2 class="lp-h2">税金が上がるのは、<br>「勧告」を受けた翌年度から</h2>
-<ol class="lp-steps lp-steps-flow">
-  <li><b>調査</b></li>
-  <li><b>特定空家等／管理不全空家等に指定</b><span>指定だけでは税額は変わりません</span></li>
-  <li><b>助言・指導</b></li>
-  <li class="is-hot"><b>勧告</b><span>翌年度から住宅用地特例が外れる＝ここで税が上がる</span></li>
-  <li><b>命令 → 行政代執行</b></li>
-</ol>
+<h2 class="lp-h2">税金が上がるのは、<br>「勧告」を受けた後から</h2>
 <div class="lp-facts">
-  <div><p class="lp-facts-h">なぜ「最大約6倍」なのか</p><p>家が建っている土地は「住宅用地の特例」で、固定資産税の課税標準が200㎡以下の部分は6分の1、200㎡を超える部分は3分の1に軽減されています。勧告でこの特例が外れると軽減前に戻るため、200㎡以下の部分では土地部分の固定資産税が最大約6倍（都市計画税は最大約3倍）になります。</p></div>
-  <div><p class="lp-facts-h">上がるのは土地の分だけ</p><p>建物の固定資産税は変わりません。家全体の納税額がそのまま6倍になるわけではなく、数倍（最大約4倍強）になる場合があります。</p></div>
-  <div><p class="lp-facts-h">2023年の法改正で対象が広がった</p><p>2023年12月13日施行の改正空家法で「管理不全空家等」が新設され、放置すれば特定空家等になるおそれがある段階でも、勧告を受けると特例が外れるようになりました。</p></div>
-  <div><p class="lp-facts-h">解体すれば安くなる、とは限らない</p><p>家を取り壊すと建物分の税はなくなりますが、土地は住宅用地特例の対象外になり、土地の税額は上がります。解体の前に試算が必要です。</p></div>
+  <div><p class="lp-facts-h">管理不全空家等の場合</p>
+  <ol class="lp-steps lp-steps-flow">
+    <li><b>指導</b></li>
+    <li class="is-hot"><b>勧告</b><span>住宅用地特例が外れる＝ここで税が上がる</span></li>
+  </ol></div>
+  <div><p class="lp-facts-h">特定空家等の場合</p>
+  <ol class="lp-steps lp-steps-flow">
+    <li><b>助言・指導</b></li>
+    <li class="is-hot"><b>勧告</b><span>住宅用地特例が外れる＝ここで税が上がる</span></li>
+    <li><b>命令 → 行政代執行</b></li>
+  </ol></div>
 </div>
-<p class="lp-note">参考：<a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000138.html" target="_blank" rel="noopener">国土交通省「空家等対策の推進に関する特別措置法」関連情報</a>／詳しい解説はコラム<a href="/blog/zeikin-6bai/">空き家の固定資産税、土地部分は最大約6倍になるのはいつから？</a>。個別の税額は、市区町村の資産税担当課でご確認ください。</p>
+<p class="lp-note">※ 特定空家等・管理不全空家等と判断されただけでは、税額は変わりません。勧告を受けた後の1月1日時点の状況で、その年度の固定資産税から特例が外れます。</p>
+<div class="lp-facts">
+  <div><p class="lp-facts-h">なぜ「6分の1」が外れると大きく上がるのか</p><p>家が建っている土地は「住宅用地の特例」で、固定資産税の課税標準が200㎡以下の部分は6分の1、200㎡を超える部分は3分の1に軽減されています。勧告でこの特例が外れると、課税標準は評価額の70%を上限に計算されるため、200㎡以下の部分では土地の固定資産税が最大で約4.2倍、都市計画税が最大で約2.1倍になります（負担調整により、上がり方が段階的になる場合があります）。</p></div>
+  <div><p class="lp-facts-h">上がるのは土地の分だけ</p><p>建物の固定資産税は変わりません。家全体の納税額は、土地と建物の割合によって変わり、土地だけの倍率より小さくなります。</p></div>
+  <div><p class="lp-facts-h">2023年の法改正で対象が広がった</p><p>2023年12月13日施行の改正空家法で「管理不全空家等」が新設され、放置すれば特定空家等になるおそれがある段階でも、勧告を受けると特例が外れるようになりました。</p></div>
+  <div><p class="lp-facts-h">解体すれば安くなる、とは限らない</p><p>家を取り壊すと建物分の税はなくなりますが、土地は住宅用地特例の対象外になり、土地の税額は上がります。解体の前に、市区町村で土地の税額の見込みを確認してください。</p></div>
+</div>
+<p class="lp-note">参考：<a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000138.html" target="_blank" rel="noopener">国土交通省「空家等対策の推進に関する特別措置法」関連情報</a>／詳しい解説は<a href="/blog/zeikin-6bai/">コラムでも整理しています</a>。個別の税額は市区町村の資産税担当課へ、相続税・譲渡所得税や特例が使えるかどうかは税理士へご確認ください。当社は税金の個別判断は行いません。</p>
 ${next('ご自宅はどうか、チェックしてみる', 'check')}`)}
 
 ${sec('check', 'lp-sec-warm', `${kicker('体験する')}
-<h2 class="lp-h2">5つの質問で、<br>指定されるリスクの目安を</h2>
-<p class="lp-body">建物の傷み・草木・郵便物・近所からの声・空き家になってからの期間。5つに答えると、「特定空家等」に指定されるリスクの目安が出ます。名前や連絡先の入力はありません。結果の画面から、そのまま相場の確認や相談にも進めます。</p>
-${ctaBlock('check', '', [ctaLink('checker', 'middle', { primary: true, label: '空き家リスク簡易チェックを始める' }), ctaLink('line', 'check', { label: 'LINEで相談する', sub: 'チェックの結果を見てからで大丈夫です' })])}
+<h2 class="lp-h2">5つの質問で、<br>空き家の管理の状態を振り返る</h2>
+<p class="lp-body">建物の傷み・草木・郵便物・近所からの声・空き家になってからの期間。5つに答えると、管理で気をつけたい点の目安が出ます。市区町村の判断とは関係なく、特定空家等・管理不全空家等に当たるかどうかを判定するものではありません。名前や連絡先の入力はありません。結果の画面から、そのまま相場の確認や相談にも進めます。</p>
+${ctaBlock('check', '', [ctaLink('checker', 'middle', { primary: true, label: '30秒で、空き家の状態を振り返る' }), ctaLink('line', 'check', { label: 'LINEで相談する', sub: 'チェックの結果を見てからで大丈夫です' })])}
 ${next('税金以外にかかる「持ち続けるコスト」', 'cost')}`)}
 
 ${sec('cost', '', `${kicker('判断材料')}
@@ -612,7 +639,7 @@ ${oldLine}
 <p class="lp-body">古い家ほど、判断は早い方が選択肢が多く残ります。売る・貸す・管理する、どれを選ぶにしても、まず「売るといくらか」を知っておくと比べられます。</p>
 <h3 class="lp-h3">資産価値の目安：地区の取引相場</h3>
 ${districtWidget(D, { city: 'kawanishi', staticRows: 6 })}
-${next('古い家・条件のある家でも、売れています', 'ev')}`)}
+${next('古い家・条件のある家でも、成約した例があります', 'ev')}`)}
 
 ${sec('ev', 'lp-sec-warm', `${kicker('証拠')}
 <h2 class="lp-h2">${esc(evTitle)}</h2>
@@ -623,11 +650,11 @@ ${next('売るといくらかを知ってから、決める', 'end')}`)}
 
 ${sec('end', 'lp-sec-navy', `<h2 class="lp-h2">売るといくらかを知ってから、<br>どうするか決めてください</h2>
 ${ctaBlock('end', '', [ctaLink('assess', 'end', { primary: true }), ctaLink('phone', 'end')])}
-<p class="lp-links">あわせて見る：<a href="/tools/tax-check/">空き家リスク簡易チェック</a>／<a href="/akiya/">空き家売却の総合ページ</a>／<a href="/results/">成約実績</a></p>`)}
+<p class="lp-links">あわせて見る：<a href="/tools/tax-check/">管理で気をつけたい点の目安（5問チェック）</a>／<a href="/akiya/">空き家売却の総合ページ</a>／<a href="/results/">成約実績</a></p>`)}
 `;
-  return page({ lp: 'zeikin', crumb: '固定資産税が上がるリスクの相談',
-    title: '空き家の固定資産税、土地部分は最大約6倍になる条件と、持ち続けるコスト｜AGEnt-YeLL',
-    desc: '空き家の固定資産税は、特定空家等・管理不全空家等として勧告を受けた翌年度から、土地部分が最大約6倍、家全体では数倍（最大約4倍強）になる場合があります。仕組み・2023年改正のポイント・解体の注意点を整理し、5問のリスクチェックと地区相場、成約実績で判断材料をお渡しします。相談・査定は無料です。',
+  return page({ lp: 'zeikin', crumb: '固定資産税が上がる条件の相談',
+    title: '空き家の固定資産税が上がる条件｜勧告で住宅用地特例が外れると土地は最大約4.2倍 AGEnt-YeLL',
+    desc: '空き家の固定資産税は、特定空家等・管理不全空家等として勧告を受けると住宅用地の特例が外れ、土地部分が最大で約4.2倍になる場合があります。上がる条件を一般的な仕組みとして整理し、5問で管理の状態を振り返れます。個別の税額は市区町村、相続税・譲渡所得税や特例は税理士へご確認ください。',
     main });
 }
 
