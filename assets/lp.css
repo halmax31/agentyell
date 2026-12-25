@@ -345,6 +345,16 @@ main.lp{max-width:none!important;padding:0!important;margin:0!important}
   .lp-offer{padding:12px 14px;margin:14px 0 2px}
   .lp-offer li{line-height:1.45}
   .lp-offer-s{margin-top:6px}
+  /* ヒーロー写真上限＋主CTA前倒し 2026-12-26（担当O、buy-japan 24svh型の日本語LP展開）。
+     写真フルブリードがFV全高（実測979〜1,357px）を占め、主CTAが初回表示の外だった。
+     スマホでは写真を上部24svhの帯に上限し、暗幕は帯の下端で濃紺地へ溶かす（白文字の
+     可読性維持）。主CTAは生成器 page() が長いリードより前へ移す（文言不変・順序のみ） */
+  .lp-hero-photo .lp-in>.lp-fig-hero{height:24svh;bottom:auto}
+  .lp-hero-photo::after{height:24svh;bottom:auto;background:linear-gradient(180deg,rgba(7,29,77,.82) 0%,rgba(7,29,77,.62) 55%,var(--navy-deep,#071d4d) 100%)}
+  .lp-hero-photo .lp-fig-hero figcaption{bottom:auto;top:8px;text-shadow:0 1px 6px rgba(7,29,77,.8)}
+  .lp-fv .lp-fig-hero img{max-height:24svh}
+  .lp-fv .lp-cta-fv{margin-top:16px}
+  .lp-fv .lp-cta-fv + .lp-lead{margin-top:18px}
 }
 
 /* ===== 相続LP改修雛形 v2 2026-12-12（lp2- スコープ。他LPは現行維持） =====

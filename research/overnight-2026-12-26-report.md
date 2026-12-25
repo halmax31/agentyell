@@ -183,3 +183,14 @@ norikae 6,361地区、ウィジェット併記、partners反映確認、kaitori�
 
 ## 担当H完了 68cecf1e
 akiya文字の壁対策（動画/数字カード2帯/中間CTA/h3 19件/details2件/流れピンク誤爆打ち消し）、verify322/322、本番反映確認（midcta・動画・ak-sum・h3・FAQ52件）。
+
+## 公開前診断 2026-12-26 担当O 日本語LPヒーロー24svh＋主CTA前倒し＋consent.js版上げ焼き込み
+変更: (1) assets/lp.css スマホ（≤759px）で写真ヒーローを上部24svhの帯に上限（従来FV全高が写真背景）。暗幕は帯下端で濃紺地（#071d4d）へ溶かし白文字の可読性維持、キャプションは帯上部へ。lp.css版数20261226d。(2) scripts/build-lp.js page()に fvCtaBeforeLead() 追加: 主CTA（lp-cta-fv）を長いリードより前へ移動（buy-japan ixHero型の日本語展開、文言不変・順序のみ）。kaitoriの法務明記（lp2-ok）は「hero直下CTA前」指定のため明記→CTAの順で一緒に前倒し。offerはリード後ろに残置。CTA無しLP（satei）・v2（sozoku）は対象外。(3) consent.js版上げ v20261217→v20261226 を生成器（build-lp.js page()、bake-consent-gate.js、bake-meta-pixel.js、build-ad-lp.js）と静的ページ263ファイルへ焼き込み（差分はconsent行のみを機械確認）。同意バナー圧縮（担当G）のキャッシュ反映用で、文言・同意ロジック不変。
+- 再生成: 競合しない kaitori/norikae/zeikin の3本のみ（生成器を/tmpへ出力し3本だけ反映。差分は順序＋lp.css/consent版数のみでデータ漂移なし）。順序実測: kaitori=見出し>数字>法務明記>主CTA>リード>offer、norikae/zeikin=見出し>数字>主CTA>リード>offer。
+- ①ちゃちさ: 合格 — 360/390/430px変更前後比較。写真帯は濃紺へ自然に溶け、見出し・数字カード・CTAの階層が締まった。カード入れ子・装飾追加なし（AI臭チェック）。デスクトップ1280pxも確認（写真フルブリード維持・順序のみ変更）。
+- ②動画・数字・図表・動き: 合格（既存維持） — 主役数字（17件/6,361地区等）とカウントアップ不変。動画追加なし（ヒーロー圧縮が目的）。
+- ③感覚読み: 合格 — 3本×360/390/430px全てscrollWidth=innerWidth（横はみ出し0）。写真高さ実測203px=24svh（844px画面、従来979〜1,357px）。見出し＋数字＋主CTAが一塊で拾える。
+- ④CTA: 合格 — 主CTAブロック上端390px: kaitori 1,039→641px / norikae 769→385px / zeikin 896→445px（360px: 1,074→669 / 818→385 / 939→463、430px: 987→590 / 769→385 / 854→452）。norikae/zeikinは同意バナー（上端約614px）より上に主CTA全体が収まる。kaitoriは法務明記（200px）がCTA前のため初回訪問時はバナーに重なるが、バナー消去後は初回表示（844px）内に電話CTAが入る。data-lp-cta等の計測属性不変。
+- 併用: verify-site.js 322/322パス。法務文言不変（順序変更のみ、明記の位置指定も維持）。390pxスクショ research/screenshots-2026-12-26/o-{kaitori,norikae,zeikin}-390.png。
+- 未反映（競合範囲・要再ビルド）: lp/urenai・baikyaku-zeikin・kawanishi は生成器側で順序変更が効く状態（/tmp生成で順序確認済み）だが他担当編集中のため未再生成。lp/sozoku（v2・CTA無し）と lp/satei（FV CTA無し）は順序変更の対象外だが、lp.css v20261226d読込とconsent版上げは未反映。partners/index.html は他担当編集中（未コミット変更あり）のためconsent版上げ未適用。残り旧版consentはこの6ファイルのみ。
+- 結論: 公開可。

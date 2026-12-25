@@ -10,7 +10,7 @@ const path = require('path');
 const ROOT = process.argv[2];
 if (!ROOT) { console.error('root required'); process.exit(1); }
 
-const SNIPPET = '<script src="/assets/consent.js?v=20261217"></script>' + String.fromCharCode(10);
+const SNIPPET = '<script src="/assets/consent.js?v=20261226"></script>' + String.fromCharCode(10);
 
 const TARGETS = [
   'about/index.html', 'akiya/index.html', 'akiya/kanri/index.html', 'akiya/shien-hojin/index.html',

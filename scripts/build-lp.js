@@ -191,6 +191,51 @@ ${LP_FAQ.map((f) => `<details open><summary>${esc(f[0])}</summary><p>${esc(f[1])
 <li>価格の幅と選択肢を整理してお渡しします。<b>売るかどうかは、その後に決めてください。</b></li></ol></div>`);
 }
 
+// ヒーロー順序（2026-12-26 担当O）: 主CTA（lp-cta-fv）を長いリードより前へ移す。
+// buy-japan（ixHero）の「見出し→主CTA→リード」型の日本語LP展開。文言は不変で順序のみ。
+// kaitori の法務明記（lp2-ok「まず、大事な明記です」）は「hero直下CTA前」の配置指定が
+// あるため、CTAと一緒にリードの前へ移し、明記→CTAの順を保つ。offer（相談すると
+// 分かること）はリードの後ろに残る。CTAが無いLP（satei等）・v2（sozoku）は対象外。
+function fvCtaBeforeLead(main) {
+  const fvStart = main.indexOf('<section id="fv"');
+  if (fvStart < 0) return main;
+  // fvセクションの終わり（sectionの入れ子を数える）
+  let depth = 0, fvEnd = -1;
+  const secRe = /<\/?section\b[^>]*>/g;
+  secRe.lastIndex = fvStart;
+  let sm;
+  while ((sm = secRe.exec(main))) {
+    depth += sm[0].startsWith('</') ? -1 : 1;
+    if (depth === 0) { fvEnd = sm.index; break; }
+  }
+  if (fvEnd < 0) return main;
+  let fv = main.slice(fvStart, fvEnd);
+  const leadM = fv.match(/<p class="lp-lead">[\s\S]*?<\/p>/);
+  const ctaStart = fv.indexOf('<div class="lp-cta lp-cta-fv">');
+  if (!leadM || ctaStart < 0 || ctaStart < leadM.index) return main;
+  // CTAブロック（divの入れ子を数えて切り取る）
+  let d = 0, ctaEnd = -1;
+  const divRe = /<\/?div\b[^>]*>/g;
+  divRe.lastIndex = ctaStart;
+  let dm;
+  while ((dm = divRe.exec(fv))) {
+    d += dm[0].startsWith('</') ? -1 : 1;
+    if (d === 0) { ctaEnd = dm.index + dm[0].length; break; }
+  }
+  if (ctaEnd < 0) return main;
+  const cta = fv.slice(ctaStart, ctaEnd);
+  fv = fv.slice(0, ctaStart) + fv.slice(ctaEnd);
+  // 法務明記がリードより後ろにある場合は一緒に前へ（明記→CTAの順を維持）
+  let meiki = '';
+  const meikiM = fv.match(/<p class="lp2-ok">[\s\S]*?<\/p>/);
+  if (meikiM && meikiM.index > fv.indexOf('<p class="lp-lead">')) {
+    meiki = meikiM[0] + '\n';
+    fv = fv.replace(meikiM[0] + '\n', '').replace(meikiM[0], '');
+  }
+  fv = fv.replace('<p class="lp-lead">', meiki + cta + '\n<p class="lp-lead">');
+  return main.slice(0, fvStart) + fv + main.slice(fvEnd);
+}
+
 function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
   // variant='v2'：改修雛形（2026-12-12 相続LP）。白ヘッダー帯・FV成果物・声/FAQ自動差し込みを使わず、
   // main 側で完結させる。他LPは現行維持（雛形確認後に横展開）。
@@ -207,6 +252,7 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
     if (main.includes('<div class="lp-cta lp-cta-fv">')) main = main.replace('<div class="lp-cta lp-cta-fv">', lpOffer(lp) + '\n<div class="lp-cta lp-cta-fv">');
     else main = main.replace(/<p class="lp-next">/, lpOffer(lp) + '\n<p class="lp-next">');
   }
+  if (!v2) main = fvCtaBeforeLead(main);
   if (!v2 && !main.includes('id="trust"')) {
     main = main.replace('<section id="end"', lpTrustSec() + '\n' + lpFaqSec(faqFirst) + '\n<section id="end"');
   }
@@ -231,13 +277,15 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${img}">`,
     '<link rel="stylesheet" href="/assets/cms.css?v=20261215b">',
-    `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261226c' : '20261226c'}">`,
+    `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261226d' : '20261226d'}">`,
     v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261213a">' : '',
     '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226b">',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
-  return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n${v2 ? '' : LP_HEAD + '\n'}<main class="lp">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${v2 ? '<script src="/assets/satei-switch.js?v=20261213a" defer></script>\n' : ''}<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
+  return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')
+    // 同意バナー圧縮（2026-12-26）反映のため consent.js の版を上げる（文言・同意ロジック不変、担当O）
+    .replace('/assets/consent.js?v=20261217', '/assets/consent.js?v=20261226')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n${v2 ? '' : LP_HEAD + '\n'}<main class="lp">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${v2 ? '<script src="/assets/satei-switch.js?v=20261213a" defer></script>\n' : ''}<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
 }
 
 // ---------- CTA ----------
