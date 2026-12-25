@@ -773,3 +773,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行: 数値はdecimal（築年数のみnumeric）、電話はtel、地区検索はtype=search+autocomplete=off、内部buttonはtype=button。verify-site第13節追加で512/512。commit a3af6370 push済み。
 - 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○スマホで数字キーボード直行 ④CTA○導線・計測不変。法務文言/title/meta不変、/akiya/ title/meta不触。
 - 本番実測: デプロイ遅れ約2分後、/area/kawanishi/ type=search反映、/form/ inputmode=decimal 2件反映、全200。
+
+## 夜通し第26弾（表ヘッダーscope・内部ラベル）
+- 診断: 追跡HTML282件走査で見出し階層飛び・img寸法・iframe title・空リンク・positive tabindexは0件。最大の残件は表のth scope欠落（224ページ）と、内部ページ入力のラベル欠落（liff/progress計4件、placeholder頼み）。
+- 実行: th 1,313件へscope明示（thead内=col／行見出し・theadなし先頭行=col、それ以外=row）223ページ＋liff/progress aria-label 4件。生成器同期: build-cms.js fixBodyHtmlにscope変換、bake-data/build-lp thead th、bake-area-p0。verify-site第14節追加で579/579。属性追加のみで本文・法務文言・title/meta不変を機械確認（非属性差分0）。
+- 事故と是正: commit時に `git add -A '*.html'` で未追跡の内部HTML 120件（.r3work/backups等）を巻き込みpush。直後に全件をindexから外してamend＋force-with-lease pushで是正（新規追加0件・230ファイル）。本番で内部パス404・トップ/akiya/data 200、/data/・/about/にscope反映を実測。教訓: addは追跡ファイル限定（git add -u）を使う。
+- 作るたび診断: ①ちゃちさ○（見た目不変）②動画・数字・図表○（表の読み上げ判別が改善）③感覚読み○（50〜60代の読み上げ・入力補助）④CTA○（導線・計測不変）。
