@@ -48,6 +48,9 @@ const CASES_SOURCE = '出典：国土交通省 不動産取引価格情報より
 const LP_CITIES = [
   { slug: 'kawanishi', cityName: '川西市', statsKey: 'kawanishi', areaCasesCity: '川西市' },
 ];
+// index化するLP（2026-12-25 ハルマ決定・監査 research/lp-index-audit-2026-12-25.md）
+// kaitori/zeikin は法務再チェック通過後に追加する（通過前にindex化しない）
+const INDEX_LPS = new Set(['urenai', 'norikae']);
 const LP_CITY_DEMO = [
   { slug: 'inagawa', cityName: '猪名川町', statsKey: 'inagawa', areaCasesCity: '猪名川町' },
 ];
@@ -208,8 +211,8 @@ function page({ lp, title, desc, crumb, main, variant }) {
   const heroM = main.match(/lp-fig-hero"><img src="([^"]+)"/);
   const meta = [
     `<title>${esc(title)}</title>`,
-    // 広告LPはインデックスさせない（Taki決定 2026-12-08：LPはnoindexで統一）
-    '<meta name="robots" content="noindex">',
+    // 原則noindex（2026-12-08決定）。監査でindex化と判定したLPだけindex（2026-12-25）
+    INDEX_LPS.has(lp) ? '<meta name="robots" content="index,follow">' : '<meta name="robots" content="noindex">',
     `<meta name="description" content="${esc(desc)}">`,
     `<link rel="canonical" href="${url}">`,
     '<meta property="og:type" content="website">',
@@ -904,8 +907,10 @@ main});
 // =====================================================================
 function lpSatei(D) {
   const st = D.stats;
-  const cityKeys = Object.keys(st.cities);
-  const totalDist = cityKeys.reduce((n, k) => n + st.cities[k].districts.length, 0);
+  // 表記は関西全域の現状（183市区町村・6,361地区）に合わせる（2026-12-25修正。旧11市町・2,144地区は陳腐化）
+  const kansai = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/kansai-district-stats.json'), 'utf8'));
+  const cityKeys = Object.keys(kansai.cities);
+  const totalDist = cityKeys.reduce((n, k) => n + kansai.cities[k].districts.length, 0);
   const slugOfCity = {};
   (D.areas || []).forEach((a) => { slugOfCity[a.city] = a.slug; });
   // 成約実績のうち、所在地の町名が地区データに見つかるもの（「二」「三」などの丁目表記を外して照合）
@@ -929,10 +934,10 @@ ${near.map((x) => `<tr><td>${esc(placeOf(x.r))}</td><td class="num">${man(x.r.ai
 </tbody></table></div>`
     : '';
   const main = `
-${sec('fv', 'lp-fv lp-fv-satei lp-hero lp-hero-data', `${kicker(`${cityKeys.length}市町・${totalDist.toLocaleString('ja-JP')}地区の取引データ`)}
+${sec('fv', 'lp-fv lp-fv-satei lp-hero lp-hero-data', `${kicker(`${cityKeys.length}市区町村・${totalDist.toLocaleString('ja-JP')}地区の取引データ`)}
 <h1 class="lp-h1">あなたの地区の相場、<br><em>実取引データ</em>で出ます</h1>
 <p class="lp-lead">売るかどうか決めていなくても大丈夫です。市と地区を選ぶだけで、その地区で実際に取引された価格の中央値と幅が分かります。</p>
-${statBand([{ n: cityKeys.length, unit: '市町', label: '対応エリア' }, { n: totalDist, unit: '地区', label: '実取引データ' }, { n: diffs.length, unit: '件', label: 'AI査定と成約価格の記録' }])}
+${statBand([{ n: cityKeys.length, unit: '市区町村', label: '相場データの範囲' }, { n: totalDist, unit: '地区', label: '実取引データ' }, { n: diffs.length, unit: '件', label: 'AI査定と成約価格の記録' }])}
 ${districtWidget(D, { city: 'kawanishi', withArea: true, position: 'fv', staticRows: 6 })}
 <p class="lp-sub-cta">${ctaLink('phone', 'fv', { label: '電話で相場を聞く' })}</p>
 ${next('相場は「点」ではなく「幅」で見てください', 'range')}`)}
@@ -983,8 +988,8 @@ ${ctaBlock('end', '', [ctaLink('assess', 'end', { primary: true, label: '無料�
 <p class="lp-links">もっと地区を見る：${(D.areas || []).map((a) => `<a href="/area/${esc(a.slug)}/">${esc(a.city)}</a>`).join('／')}</p>`)}
 `;
   return page({ lp: 'satei', crumb: '地区の相場から無料AI査定',
-    title: `地区別の不動産相場から無料AI査定｜${cityKeys.length}市町・${totalDist.toLocaleString('ja-JP')}地区の実取引データ AGEnt-YeLL`,
-    desc: `兵庫・大阪・京都の${cityKeys.length}市町・${totalDist.toLocaleString('ja-JP')}地区について、国土交通省の実取引データから地区ごとの中央値・坪単価・価格の幅・取引件数を表示。相場を確認したら、そのまま無料AI査定へ進めます。名前や電話番号なしで、地区の相場だけの確認もできます。`,
+    title: `地区別の不動産相場から無料AI査定｜${cityKeys.length}市区町村・${totalDist.toLocaleString('ja-JP')}地区の実取引データ AGEnt-YeLL`,
+    desc: `関西2府4県の${cityKeys.length}市区町村・${totalDist.toLocaleString('ja-JP')}地区について、国土交通省の実取引データから地区ごとの中央値・坪単価・価格の幅・取引件数を表示。相場を確認したら、そのまま無料AI査定へ進めます。名前や電話番号なしで、地区の相場だけの確認もできます。`,
     main });
 }
 
@@ -1309,8 +1314,8 @@ function pageIntl(lang, L, main) {
     .map(([hl, hp]) => `<link rel="alternate" hreflang="${hl}" href="${SITE}${hp}">`).join('\n');
   const meta = [
     `<title>${esc(L.title)}</title>`,
-    // 広告LPはインデックスさせない（Taki決定 2026-12-08：LPはnoindexで統一）
-    '<meta name="robots" content="noindex">',
+    // buy-japan 3言語はindex化（2026-12-25監査：日本語HPと競合せず機会損失が最大）
+    '<meta name="robots" content="index,follow">',
     `<meta name="description" content="${esc(L.desc)}">`,
     `<link rel="canonical" href="${url}">`,
     '<meta property="og:type" content="website">',
