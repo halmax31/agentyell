@@ -291,6 +291,16 @@
     document.body.appendChild(parts.overlay);
     document.body.appendChild(parts.drawer);
 
+    /* 現在ページそのものへのリンクに aria-current=page（読み上げで現在地が分かる） */
+    document.querySelectorAll('header a[href], #dw-drawer a[href], footer a[href]').forEach(function (a) {
+      try {
+        var u = new URL(a.getAttribute('href'), location.href);
+        if (u.origin === location.origin && u.pathname === location.pathname && !a.hasAttribute('aria-current')) {
+          a.setAttribute('aria-current', 'page');
+        }
+      } catch (e) {}
+    });
+
     var open = false;
     function setOpen(val) {
       open = val;

@@ -546,6 +546,24 @@ section('19. skip link');
   }
 }
 
+// ---------- 20. 現在ページのaria-current（2026-12-26夜通し第32弾） ----------
+// 分類の色付けだけでは読み上げで現在ページが分からない。megamenu.jsが
+// header/drawer/footer内の現在URL一致リンクへ aria-current=page を付ける配線と版数を維持する。
+section('20. 現在ページのaria-current');
+{
+  const js = fs.readFileSync(path.join(ROOT, 'assets/megamenu.js'), 'utf8');
+  const problems = [];
+  if (!js.includes("a.setAttribute('aria-current', 'page')")) problems.push('aria-current=page配線なし');
+  if (!js.includes('#dw-drawer a[href]')) problems.push('drawer対象なし');
+  if (problems.length === 0) pass('assets/megamenu.js: aria-current配線 OK');
+  else fail(`assets/megamenu.js: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('megamenu.js?v=20261226a')) fail(`${p}: megamenu.js旧版数のまま`);
+  else pass(`${p}: megamenu.js版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
