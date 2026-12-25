@@ -912,3 +912,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行: geo結果に role=status・aria-live=polite・aria-atomic、lp完了に role=status＋フォーカス、失敗に role=alert。版数 geo-area/lp とも 20261226a（生成器build-lp同期）。verify第29節追加で1670/1670パス。commit 01443989 push済み（git add -u限定・他作業research除外）。
 - 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持、結果が読み上げで分かる ③感覚読み○完了へ現在地が移る ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文不触。
 - 残り: 第33〜41弾の本番反映再確認（geo-area.js aria-live／版数20261226a）。
+
+## 夜通し第42弾
+- 本番反映再確認（第33〜41弾）: 未反映のまま（track.js aria-modal 0件・geo-area.js aria-live 0件、トップ200・Last-Modified 2026-12-25 23:06 UTC）。デプロイ遅れ継続。
+- 診断→実行: 査定入口タブ（satei-switch.js、トップ/links/lp-sozoku）に role=tab はあるが tabpanel・aria-controls・aria-labelledby・roving tabindex・矢印キー操作が無く、読み上げとキーボードでタブとして使えなかった。
+- 修正: JSでid付与＋tabpanel/aria-controls/aria-labelledby配線、roving tabindex、ArrowLeft/Right・Home/Endで切替＋フォーカス移動。版数20261213a→20261226a（3ページ＋生成器build-lp.js同期）。
+- verify第30節追加で1728/1728パス。commit a7ae8370 push済み（git add -u限定・research除外）。
+- 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○タブの現在地と切替が読み上げ・キーで分かる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 残り: 第33〜42弾の本番反映再確認（satei-switch.js tabpanel／版数20261226a）。
