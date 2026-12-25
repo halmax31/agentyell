@@ -856,6 +856,24 @@ for (const p of PAGES) {
   else pass(`${p}: track.js版数 OK`);
 }
 
+section('37. navランドマークの名前付け');
+{
+  const track = fs.readFileSync(path.join(ROOT, 'assets/track.js'), 'utf8');
+  const problems = [];
+  if (!track.includes("return 'パンくずリスト'")) problems.push('パンくずラベルなし');
+  if (!track.includes("return 'メインナビゲーション'")) problems.push('メインナビラベルなし');
+  if (!track.includes("return '次に見る'")) problems.push('town-nextラベルなし');
+  if (!track.includes("nav.getAttribute('aria-label') || nav.getAttribute('aria-labelledby')")) problems.push('既存ラベル保護なし');
+  if (!track.includes("nav.setAttribute('aria-label', labelFor(nav))")) problems.push('navラベル付与なし');
+  if (problems.length === 0) pass('navランドマーク名前付けの配線 OK');
+  else fail(`navランドマーク: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('track.js?v=20261226n')) fail(`${p}: track.js旧版数のまま`);
+  else pass(`${p}: track.js版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

@@ -590,3 +590,52 @@ document.addEventListener('ae-consent-granted', __aeClarityTags);
     }).observe(document.documentElement, { childList: true, subtree: true });
   }
 })();
+
+/* navランドマークの名前付け（2026-12-26 夜通し第49弾）
+ * ラベル無しの <nav> が全ページに約280件（パンくず228件・breadcrumb 23件・
+ * hnav 12件・town-next 11件ほか）あり、読み上げのランドマーク一覧では
+ * どのナビか区別できなかった。見た目は変えず aria-label だけを付ける。
+ * 既にラベルがある nav には触らない。ドロワー等あとから生成される
+ * nav にも MutationObserver で追随する。 */
+(function () {
+  var labeling = false;
+  function labelFor(nav) {
+    var cls = ' ' + (nav.className || '') + ' ';
+    if (cls.indexOf(' breadcrumb ') > -1 || cls.indexOf(' bc ') > -1) return 'パンくずリスト';
+    if (cls.indexOf(' hnav ') > -1 || cls.indexOf(' nav-group ') > -1) return 'メインナビゲーション';
+    if (cls.indexOf(' town-next ') > -1) return '次に見る';
+    if (cls.indexOf(' dw-drawer ') > -1) return 'サイトメニュー';
+    var node = nav.parentNode;
+    while (node) {
+      if (node.tagName === 'HEADER') return 'メインナビゲーション';
+      node = node.parentNode;
+    }
+    var first = nav.querySelector ? nav.querySelector('a') : null;
+    if (first && (first.textContent || '').replace(/\s+/g, '') === 'トップ') return 'パンくずリスト';
+    return 'ページ内ナビゲーション';
+  }
+  function labelNavs(root) {
+    if (labeling || !root || !root.querySelectorAll) return;
+    labeling = true;
+    try {
+      var navs = root.querySelectorAll('nav');
+      for (var i = 0; i < navs.length; i++) {
+        var nav = navs[i];
+        if (nav.getAttribute('aria-label') || nav.getAttribute('aria-labelledby')) continue;
+        nav.setAttribute('aria-label', labelFor(nav));
+      }
+    } catch (e) {}
+    labeling = false;
+  }
+  function run() { labelNavs(document); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+  if (typeof MutationObserver === 'function' && document.documentElement) {
+    var queued = false;
+    new MutationObserver(function () {
+      if (labeling || queued) return;
+      queued = true;
+      setTimeout(function () { queued = false; run(); }, 0);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
