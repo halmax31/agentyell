@@ -170,3 +170,21 @@ body[data-lp^="buy-japan"]{--ix-ink:var(--text-dark,#1a1a2e);--ix-muted:var(--gr
 .ix-faq details{border:1px solid #E0DDD5;border-radius:12px;padding:4px 16px;background:#fff}
 .ix-faq summary{font-weight:700;padding:12px 0;cursor:pointer}
 .ix-faq details p{padding:0 0 14px}
+
+/* 会社紹介15秒動画（2026-12-26 担当W）: trust末尾・poster先行preload=none・CLSなし */
+.ix-video{margin:22px 0 6px}
+.ix-video-h{font-weight:900;color:var(--ix-navy-d);font-size:16.5px;margin:0 0 10px}
+.ix-video-el{width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:14px;background:#071d4d;box-shadow:0 10px 26px rgba(15,38,96,.18)}
+.ix-video figcaption{font-size:13px;color:var(--ix-muted);margin-top:8px}
+@media (min-width:760px){.ix-video{max-width:640px}}
+
+/* h3階層整理（2026-12-26 担当W）: 18個のh3が平坦だったため役割で見た目を分ける。
+   why/edgeカード=番号バッジ付き数字カード、steps=既存の大きな番号、notes=警告バッジ+一段小さい見出し。
+   文言・見出しレベルは不変（CSSのみ） */
+.ix-cards{counter-reset:ixcard}
+.ix-card{counter-increment:ixcard;position:relative;padding-top:20px}
+.ix-card::before{content:counter(ixcard,decimal-leading-zero);position:absolute;top:14px;right:16px;font-family:var(--disp,'DM Serif Display',serif);font-size:26px;line-height:1;color:var(--ix-pink);opacity:.9}
+.ix-card h3{font-size:17.5px;padding-right:52px}
+.ix-note-item h3{font-size:15.5px;padding-left:30px;position:relative}
+.ix-note-item h3::before{content:"!";position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--ix-pink);color:#fff;font-size:14px;font-weight:900;line-height:21px;text-align:center}
+.ix-steps h3{font-size:16.5px}

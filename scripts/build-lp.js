@@ -164,14 +164,21 @@ const LP_VOICES = [
   { kind: '不動産オーナー', name: 'L様', text: '私は関西を中心に大家業をしている者です。先日、売却することにした物件があるのですが売却を決めた日から迅速に動いていただきとても助かりました。初めてお会いした時から、電話やメールのやり取りもとても丁寧でとても助かっています。（中略）とても親身になって相談してくださりました。また次回も、是非エージェントエールさんにお願いしたいと考えています。今後ともよろしくお願い申し上げます。' },
   { kind: '売主', name: '門真市の西岡様', text: '依頼中もアフターフォローもすごく丁寧に対応していただきました。とても信頼、安心してお任せすることが出来ました。ありがとうございました。' },
 ];
-function lpTrustSec() {
+// 会社紹介15秒動画（2026-12-26 担当W）: 動画ゼロLPの信頼セクション末尾に1本だけ。
+// poster先行・preload=noneで初期表示の転送はposter(61KB)のみ、動画本体876KBは再生時。
+// urenaiはエールくんループ動画が既にあるため入れない（1ページ1本）。
+function lpVideoFig() {
+  return `<figure class="lp-video"><p class="lp-video-h">15秒で見る、代表と会社</p><video class="lp-video-el" controls preload="none" playsinline poster="/assets/video/about-15s-web-poster.jpg" width="1280" height="720" aria-label="会社紹介動画（15秒・音声が出ます）"><source src="/assets/video/about-15s-web.mp4" type="video/mp4"></video><figcaption>会社紹介（15秒・音声が出ます）</figcaption></figure>`;
+}
+function lpTrustSec(lp) {
   return sec('trust', 'lp-sec-warm', `${kicker('お客様の声と、代表のこと')}
 <h2 class="lp-h2">声の数より、<br>成約の事実で選んでください</h2>
 <div class="lp-voices">${LP_VOICES.map((v) => `<figure class="lp-voice"><div class="lp2-voice-who"><span class="lp2-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="8" fill="#F5B8D0"/><path d="M8 42c2-8 8-12 16-12s14 4 16 12" fill="#1C3B8C"/></svg></span><figcaption>${esc(v.kind)}　${esc(v.name)}</figcaption></div><blockquote>${esc(v.text)}</blockquote></figure>`).join('')}</div>
 <p class="lp-note">掲載の許可をいただいた声のうち2件を抜粋しています（一部（中略）。全件は下のリンクから）。<a href="/voice/">すべてのお客様の声を見る →</a></p>
 <div class="lp-rep"><img src="/assets/img/koji-rep.jpg" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
 <div><p class="lp-rep-name">代表　瀧幸治<span>宅地建物取引士（国家資格）</span></p>
-<p>正直に言います。知識はAI、成約数は大手、経験は老舗に敵いません。</p><p>それでも「分からない」を調べずに終わらせないこと、一人で急がず伴走することは、うちの約束です。</p><p>相談だけでも大歓迎です。</p></div></div>`);
+<p>正直に言います。知識はAI、成約数は大手、経験は老舗に敵いません。</p><p>それでも「分からない」を調べずに終わらせないこと、一人で急がず伴走することは、うちの約束です。</p><p>相談だけでも大歓迎です。</p></div></div>
+${lp === 'urenai' ? '' : lpVideoFig()}`);
 }
 const LP_FAQ = [
   ['査定や相談をしたら、営業の電話がたくさん来ますか？', '当社は一括査定サイトではないため、ご相談いただいた情報が自動で他社に送られることはありません。他社に物件や連絡先の情報をお渡しするのは、事前にご説明してご同意をいただいた場合だけです。「もう連絡しないで」と言っていただければ、そこで止めます。'],
@@ -254,7 +261,7 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
   }
   if (!v2) main = fvCtaBeforeLead(main);
   if (!v2 && !main.includes('id="trust"')) {
-    main = main.replace('<section id="end"', lpTrustSec() + '\n' + lpFaqSec(faqFirst) + '\n<section id="end"');
+    main = main.replace('<section id="end"', lpTrustSec(lp) + '\n' + lpFaqSec(faqFirst) + '\n<section id="end"');
   }
   const p = `/lp/${lp}/`;
   const url = SITE + p, img = SITE + '/assets/og.png';
@@ -276,10 +283,10 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${img}">`,
-    '<link rel="stylesheet" href="/assets/cms.css?v=20261226c">',
-    `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261226d' : '20261226d'}">`,
-    v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261213a">' : '',
-    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226d">',
+    '<link rel="stylesheet" href="/assets/cms.css?v=20261226f">',
+    `<link rel="stylesheet" href="/assets/lp.css?v=20261226f">`,
+    v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261226f">' : '',
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226f">',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}"${srcsetAttr(heroM[1], true).replace(' srcset=', ' imagesrcset=').replace(' sizes=', ' imagesizes=')} fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
@@ -1083,7 +1090,8 @@ ${sec('trust', 'lp2-sec lp-sec-warm', `${eeruGuide('うちのことも、少し�
 <div class="lp-rep"><img src="/assets/img/koji-rep.jpg" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
 <div><p class="lp-rep-name">代表　瀧幸治<span>宅地建物取引士（国家資格）／兵庫県知事免許（1）第300618号</span></p>
 <p>知識はAI、成約数は大手、経験は老舗に敵いません。「分からない」を調べずに終わらせないのが、うちの約束です。</p></div></div>
-<figure class="lp-voice lp2-voice"><div class="lp2-voice-who"><span class="lp2-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="8" fill="#F5B8D0"/><path d="M8 42c2-8 8-12 16-12s14 4 16 12" fill="#1C3B8C"/></svg></span><figcaption>${esc(voice.kind)}　${esc(voice.name)}</figcaption></div><blockquote>${esc(voiceOne)}</blockquote><p class="lp2-voice-link"><a href="/voice/">すべてのお客様の声を見る →</a></p></figure>`)}
+<figure class="lp-voice lp2-voice"><div class="lp2-voice-who"><span class="lp2-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="8" fill="#F5B8D0"/><path d="M8 42c2-8 8-12 16-12s14 4 16 12" fill="#1C3B8C"/></svg></span><figcaption>${esc(voice.kind)}　${esc(voice.name)}</figcaption></div><blockquote>${esc(voiceOne)}</blockquote><p class="lp2-voice-link"><a href="/voice/">すべてのお客様の声を見る →</a></p></figure>
+${lpVideoFig()}`)}
 
 ${sec('faq', 'lp2-sec lp2-end', `${eeruGuide('最後に、よくある不安だよ。')}
 <h2 class="lp-h2">気になること、3つ</h2>
@@ -1529,10 +1537,10 @@ function pageIntl(lang, L, main) {
     hreflang,
     L.font ? `<link rel="preload" as="style" href="${L.font}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="${L.font}" rel="stylesheet"></noscript>` : '',
     L.heroImg ? `<link rel="preload" as="image" href="${L.heroImg}"${srcsetAttr(L.heroImg, true).replace(' srcset=', ' imagesrcset=').replace(' sizes=', ' imagesizes=')} fetchpriority="high">` : '',
-    '<link rel="stylesheet" href="/assets/lp-intl.css?v=20261226">',
+    '<link rel="stylesheet" href="/assets/lp-intl.css?v=20261226b">',
     // site-polish は日本語LPの page() にだけ入っていて pageIntl に無く、英語版は手当て・
     // zh/koは未適用・再生成で英語版も消える状態だった（2026-12-26原因特定）。3言語共通で入れる
-    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226d">',
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226f">',
     jld(crumbLd([['AGEnt-YeLL', '/'], [L.crumb, p]])),
   ].filter(Boolean).join('\n');
   const langNav = [['en', 'English'], ['zh', '简体中文'], ['ko', '한국어']]
@@ -1861,10 +1869,17 @@ const IX_TRUST = {
       ['구매를 결정하기 전에 상담할 수 있나요?', '네. 예산으로 이곳에서 무엇을 살 수 있는지 솔직하게 알려드립니다. 상담은 무료이며 의무는 없습니다.'],
       ['답장은 얼마나 걸리나요?', '원칙적으로 영업일 기준 1일 이내에 이메일로 답장합니다(일본 시간 10:00–19:00, 일요일·공휴일 휴무). 영업시간 외나 연말연시 휴무 기간에 받은 메일은 다음 영업일 이후에 답장합니다.']] },
 };
+const IX_VIDEO = {
+  en: { h: 'Who we are, in 15 seconds', cap: 'Company introduction (15 seconds, Japanese audio)', aria: 'Company introduction video (15 seconds, Japanese audio)' },
+  zh: { h: '15秒了解我们', cap: '公司介绍（15秒，日语音频）', aria: '公司介绍视频（15秒，日语音频）' },
+  ko: { h: '15초로 보는 저희 회사', cap: '회사 소개 (15초, 일본어 음성)', aria: '회사 소개 동영상 (15초, 일본어 음성)' },
+};
 function ixTrust(lang) {
   const T = IX_TRUST[lang];
+  const V = IX_VIDEO[lang];
   return ixSec('trust', '', `${ixKick(T.kicker)}<h2 class="ix-h2">${T.h2}</h2>
 <div class="ix-rep"><img src="/assets/img/koji-rep.jpg" alt="Koji Taki" width="504" height="672" loading="lazy"><p>${T.rep}</p></div>
+<figure class="ix-video"><p class="ix-video-h">${V.h}</p><video class="ix-video-el" controls preload="none" playsinline poster="/assets/video/about-15s-web-poster.jpg" width="1280" height="720" aria-label="${V.aria}"><source src="/assets/video/about-15s-web.mp4" type="video/mp4"></video><figcaption>${V.cap}</figcaption></figure>
 <div class="ix-faq">${T.faq.map((f) => `<details open><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>`);
 }
 

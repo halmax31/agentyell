@@ -325,3 +325,25 @@ LPヒーロー24svh、主CTAリード前、consent版上げ263件、verify322/32
 ## 担当T完了 f7bb1cc3
 consent/lp.css/cms.css版数統一、トップ動画5.7MB→1.3MB、法務注記白文字バグ修正、verify322/322、本番一致。
 - 公開完了（担当P）: commit 806b1a28 push済み。本番実測: norikaeにdata-diag-loader・fonts.css?v=20261226・860w srcset反映、860画像200（77,576B）、fonts.cssに500面なし。トップは軽量動画・860w・ローダー反映、地区ページはdata-h1/data-leadクラス化＋ローダー反映（本番ビルド生成）、buy-japanはdiag文字列0・860w反映。
+
+## 担当P完了 806b1a28 性能
+フォント500除去-266KB、diag遅延、srcset860w、動画軽量化、インライン集約。norikae初回約458KB減、verify322/322、本番確認。残りフォント約1.17MBは見た目変更伴うため見送り。
+- 公開完了（担当R）: commit 8561672b push済み。本番 https://agentyell.jp/results/ 200・rs-condセクション/図解4枚/誤認防止注記/data-track4件の反映をcurl実測、共有名義webpは修正版ハッシュ一致。390pxスクショは本番反映確認後、同一内容のローカル描画（r-results-cond-390.png）。
+
+## 担当R完了 8561672b results条件図解
+イメージ図4枚を絞り込み直下に独立配置（事例写真枠外・誤認防止注記・悩みページリンク）、生成器同期、共有名義素材文字被り修正、verify322/322、本番反映実測。
+
+## 担当R完了 8561672b results図解
+条件イメージ図4枚（誤認防止注記二重）、悩みページリンク、生成器同期、verify322/322、本番確認。
+## 第3波開始（01:45）
+
+## 公開前診断 2026-12-26 担当W LP動画組込＋buy-japan h3階層（生成器build-lp.js＋対象LP11本＋lp.css/lp-intl.cssのみ）
+- 変更: 動画ゼロだったLP10本（norikae/kaitori/zeikin/baikyaku-zeikin/kawanishi/satei/sozoku＋buy-japan英/中/韓）の信頼セクション（声・代表）末尾に会社紹介15秒動画 about-15s-web.mp4（876KB・1280x720・15.14秒）を1ページ1本組込。poster（61KB）先行・preload=none・controls・playsinline・width/height＋aspect-ratio固定。見出しはh3を増やさずp（「15秒で見る、代表と会社」等、buy-japanは各言語で「Japanese audio」明示）。urenaiはエールくんループ動画が既にあるため対象外（1ページ1本維持、版数のみ更新）。生成器に lpVideoFig()/IX_VIDEO を追加し lpTrustSec(lp)・sozoku・ixTrust から出力（本番ビルド再生成でも残る）。lp.css v20261226e・lp-intl.css v20261226bへ版上げ。
+- buy-japan h3階層: 18個（英、why4/edge3/steps5/notes6）が同サイズ・同色で平坦だったため、文言・見出しレベル不変のCSSのみで役割分け。why/edgeカードは番号バッジ（01〜、CSSカウンタ）付き数字カード化しh3 17.5px、stepsは既存の大きな番号＋h3 16.5px、notesは警告バッジ「!」＋h3 15.5pxで一段下げる。
+- 差分精査: 再生成前後（/tmpベースライン対照）で差分は版数行＋動画figure1行のみ（kaitori/norikae/zeikinは担当Tの法務注記色color:#3f3f4d同期分も含む）。法務文言・title/meta・数字・data-lp-cta不変。追加文言は動画見出しとキャプションのみ（約束・数字なし）。
+- ①ちゃちさ: 合格 — 360/390/430px変更前後比較（norikae/buy-japan）。動画枠は角丸14px＋影で既存カード様式と統一、posterはエールくん＋「エージェントエールとは」で一目で内容が分かる。buy-japanカード番号・notes警告バッジでh3の役割が視覚的に分かれた。カード入れ子・グラデ追加なし。
+- ②動画・数字・図表・動き: 合格 — LP10本に15秒動画（再生実測 readyState4・currentTime進行・duration15.14秒）。初期表示の転送はposter61KBのみで動画本体876KBは再生時（preload=none・読込直後readyState0を実測）。主役数字・既存図表は不変。
+- ③感覚読み: 合格 — 360/390/430px全てscrollWidth=innerWidth（横はみ出し0）。動画は390pxで358x201px（buy-japan 350x197px）、見出し16.5px・キャプション13pxで音声有無が再生前に分かる。動画位置は信頼セクション末尾（norikae上端約10,239px）で初期表示を圧迫しない。
+- ④CTA: 合格（既存維持） — 主CTA上端は変更前後同一（390px norikae 427px・buy-japan 414px）。固定バー・導線・計測属性不変。
+- 併用: verify-site.js 322/322パス。390pxスクショ research/screenshots-2026-12-26/w-{norikae-video,buyjapan-cards,buyjapan-notes,buyjapan-video,kaitori-video}-390.png（同意済み状態・ローカル描画、本番HTMLは公開後実測）。
+- 結論: 公開可。
