@@ -114,3 +114,5 @@
 - **第28弾A**: 印刷CSS新設（@media print全ページ欠落を解消。site-polish.css 1ファイル＋版数jを275ページ・生成器5本へ、画面表示不変）。verify第16節で695/695、commit 1d4d4001、本番反映実測済み。閉じたFAQ本文の印刷とskip linkは次候補。
 - **第29弾（再確認）**: エリア12・地区データ202・links・voiceへの体験査定導線（commit 84b322b8）。push直後は未反映だったが、第30弾A時点で本番反映を実測（links-taiken/voice-to-taiken/area-next-taiken/areaidx-taiken/data-end-taiken全種200）。
 - **第30弾A**: skip link全ページ欠落を是正（公開275ページbody先頭＋飛び先id="main"、共通CSS site-polish版数k、生成器4本＋bake-area-p0同期、通常時見た目不変）。verify第19節で1204/1204、commit bba7d044、本番18URL全て200・skip link反映実測。法務文言/title/meta不変、/akiya/本文・title・meta不触。残件はtaiken・lp-adのmainランドマーク新設。
+- **法務第5便反映（07:28〜）**: YouTubeサムネA案OK・B案補足行52→68pxで320px可読を目視確認、台本「4つ」と所在不明制度の説明を原文裏取り。note#5指摘4点（鑑定区別／34条の2共通ルール／路線価なし地域／当社以外費用）反映、父確認3件を台帳へ未送信追加。投稿・公開なし。
+- **第31弾**: note#5見出し画像1280×670制作・目視済み（320px可読、禁止語なし、残ゲートは父確認3件）。taiken・lp-ad6本にmainランドマーク新設（生成器同期、verify1204/1204、commit 336def7e push済み、見た目・法務文言不変）。本番はデプロイ遅れで旧版200、反映再確認が次弾。
