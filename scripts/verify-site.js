@@ -986,6 +986,39 @@ for (const p of PAGES) {
   else pass(`${p}: div/span onclickなし OK`);
 }
 
+
+section('44. 紹介動画の日本語字幕');
+{
+  const problems = [];
+  const vtts = [
+    ['assets/video/about-top60-ja.vtt', 22, '01:01.090'],
+    ['assets/video/about-full90-ja.vtt', 33, '01:31.090'],
+  ];
+  for (const [rel, cueCount, lastEnd] of vtts) {
+    const vttPath = path.join(ROOT, rel);
+    if (!fs.existsSync(vttPath)) { problems.push(`${rel}: 字幕ファイルなし`); continue; }
+    const vtt = fs.readFileSync(vttPath, 'utf8');
+    const cues = [...vtt.matchAll(/(\d\d:\d\d\.\d\d\d) --> (\d\d:\d\d\.\d\d\d)\n(.+)/g)];
+    if (!vtt.startsWith('WEBVTT\n')) problems.push(`${rel}: WEBVTTヘッダーなし`);
+    if (cues.length !== cueCount) problems.push(`${rel}: キュー数 ${cues.length} != ${cueCount}`);
+    if (!cues.length || cues[cues.length - 1][2] !== lastEnd) problems.push(`${rel}: 最終キュー終了時刻が不一致`);
+    if (!vtt.includes('代表の瀧：代表の瀧です。')) problems.push(`${rel}: 代表セリフ字幕なし`);
+  }
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-ad-lp.js'), 'utf8');
+  if (!gen.includes('<track kind="captions" src="/assets/video/about-top60-ja.vtt" srclang="ja" label="日本語字幕">')) problems.push('生成器build-ad-lpに字幕trackなし');
+  if (problems.length === 0) pass('紹介動画の日本語字幕ファイル・生成器同期 OK');
+  else fail(`紹介動画字幕: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const needs60 = text.includes('about-top60-web.mp4');
+  const needs90 = text.includes('about-full90.mp4');
+  const has60 = text.includes('<track kind="captions" src="/assets/video/about-top60-ja.vtt" srclang="ja" label="日本語字幕">');
+  const has90 = text.includes('<track kind="captions" src="/assets/video/about-full90-ja.vtt" srclang="ja" label="日本語字幕">');
+  if ((needs60 && !has60) || (needs90 && !has90)) fail(`${p}: 紹介動画に日本語字幕trackなし`);
+  else pass(`${p}: 紹介動画字幕 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
