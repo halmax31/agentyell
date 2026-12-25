@@ -45,7 +45,11 @@ const PAGES = [
   'data/kawanishi/tadain/index.html', 'data/kawanishi/kamo/index.html',
   'data/kawanishi/higashi-tada/index.html', 'data/kawanishi/kushiro/index.html',
   'data/kawanishi/hiuchi/index.html', 'data/osaka/ikuno-tsuruhashi/index.html',
-  'data/amagasaki/osho-nishimachi/index.html', 'data/kyoto/higashiyama-fukuine-kakinomotocho/index.html'
+  'data/amagasaki/osho-nishimachi/index.html', 'data/kyoto/higashiyama-fukuine-kakinomotocho/index.html',
+  // results・税チェッカー・サイトマップ・404・広告LP6本（2026-12-26 第67弾で漏れを是正）
+  'results/index.html', 'tools/tax-check/index.html', 'sitemap/index.html', '404.html',
+  'lp-ad/akiya-hochi/index.html', 'lp-ad/akiya-kaitori/index.html', 'lp-ad/nimotsu-sonomama/index.html',
+  'lp-ad/sozoku-jikka/index.html', 'lp-ad/urenai-ie/index.html', 'lp-ad/zeikin-fuan/index.html',
 ];
 
 const AREA_PAGES = [
@@ -108,8 +112,8 @@ for (const p of PAGES) {
   const dedicated090 = ['about/index.html', 'for-agent/index.html'];
   // links/ はヘッダー・フッターなしの単独ページ（電話カードは072のみ）なので090掲載なしが正
   // LPは2026-12-12に簡素ヘッダー（ロゴ＋072のみ）へ変更したため、LP全ページも090掲載なしが正
-  const intl090 = ['links/index.html'];
-  const isLp090 = (p) => p.startsWith('lp/');
+  const intl090 = ['links/index.html', '404.html'];
+  const isLp090 = (p) => p.startsWith('lp/') || p.startsWith('lp-ad/');
   const bad090 = PAGES.filter(p => (intl090.includes(p) || isLp090(p)) ? count090(p) !== 0
     : dedicated090.includes(p) ? count090(p) !== 3 : count090(p) !== 2);
   if (bad090.length === 0) {
@@ -203,8 +207,9 @@ section('6. form.html: 同意の表示・必須/任意の区別・免責文(静�
 section('7. canonical・OGP・GA4・Clarity の全ページ存在確認');
 for (const p of PAGES) {
   const text = readPage(p);
-  const hasCanonical = /<link rel="canonical" href="https:\/\/agentyell\.jp\//.test(text);
-  const hasOgImage = text.includes('property="og:image"');
+  // 404はエラーページのためcanonical/og:imageを持たないのが正（noindex）
+  const hasCanonical = p === '404.html' || /<link rel="canonical" href="https:\/\/agentyell\.jp\//.test(text);
+  const hasOgImage = p === '404.html' || text.includes('property="og:image"');
   // GA4はsrc+configの2回＋内部除外ガード(ga-disable-)の1回=3回が正(2026-12-12)
   const hasGA4 = (text.match(/G-1JHXRYR3V4/g) || []).length === 3 && text.includes('ae-internal-guard');
   // Clarity/Pixelは同意ゲート(assets/consent.js)経由。直接スニペットが残っていたら不合格(2026-12-17)
@@ -1254,6 +1259,21 @@ for (const p of PAGES) {
   const box = text.includes('data-geo-area');
   if (loads === box) pass(`${p}: geo-area読込と現在地ボックスの対応 OK`);
   else fail(`${p}: geo-area読込(${loads})と現在地ボックス(${box})が不一致`);
+}
+
+section('55. verify対象PAGESの網羅（公開ページの漏れ防止）');
+{
+  // PAGESから漏れたページは各種チェックを素通りする（results旧版数・lp-ad内部除外旧型の実事故）。
+  // 内部ページと生成詳細（blog/data/sell配下）以外、追跡HTMLは全てPAGESに入っていること。
+  let tracked = [];
+  try {
+    tracked = require('child_process').execSync("git ls-files '*.html'", { cwd: ROOT, encoding: 'utf8' })
+      .split('\n').filter(Boolean);
+  } catch (e) { tracked = []; }
+  const exempt = (f) => /^(research|app|progress|liff|line-admin|blog|data|sell)\//.test(f);
+  const missing = tracked.filter(f => !exempt(f) && !PAGES.includes(f));
+  if (tracked.length && missing.length === 0) pass('PAGES網羅: 公開ページの漏れなし OK');
+  else fail(`PAGES網羅: 漏れ ${missing.join(', ') || '(git取得失敗)'}`);
 }
 
 // ---------- Summary ----------
