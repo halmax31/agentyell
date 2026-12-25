@@ -199,6 +199,39 @@ button.faq-q{width:100%;border:0;font:inherit;text-align:left;min-height:52px}.f
 
 .logo,.hlogo{display:inline-flex;align-items:center;gap:10px}
 .logo-mark{width:36px;height:36px;border-radius:8px;display:block;flex:none}
+
+/* akiya 文字の壁対策 (2026-12-26 担当H) */
+.ak-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 4px;text-align:center}
+.ak-sum-c{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px 6px}
+.ak-sum-n{font-size:clamp(18px,5.2vw,26px);font-weight:800;color:var(--navy-d);line-height:1.3}
+.ak-sum-n .pk{color:#C93366}
+.ak-sum-l{font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:5px;font-weight:700}
+.ak-midcta{background:linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 100%);padding:42px 5%;text-align:center}
+.ak-midcta h2{font-family:var(--serif);font-size:clamp(19px,5vw,26px);font-weight:700;color:#fff;line-height:1.6;margin:0 0 8px}
+.ak-midcta p{font-size:15px;color:rgba(255,255,255,.85);margin:0 0 22px;line-height:1.8}
+.ak-midcta-btns{display:flex;flex-direction:column;gap:11px;max-width:440px;margin:0 auto}
+.ak-midcta-btns a{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:12px;font-size:17px;font-weight:800;color:#fff;text-decoration:none;padding:12px 16px}
+.ak-btn-main{background:#C93366}.ak-btn-main:hover{background:#A81E52}
+.ak-btn-line{background:#007A00}.ak-btn-line:hover{background:#006100}
+.ak-midcta-btns a:focus-visible,.ak-more summary:focus-visible{outline:3px solid #FFD34D;outline-offset:2px}
+.ak-more{margin-top:10px}
+.ak-more summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--navy);font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+h3.risk-title,h3.str-title,h3.step-title{margin-top:0}
+.ak-sum-pre{font-size:.62em;font-weight:800}
+.flow-sec .flow-step{background:transparent!important;color:inherit!important;border-color:transparent!important}
+.flow-sec .step-num{background:#C93366}
+.ak-cost-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px;text-align:left}
+.ak-cost-card{border:1.5px solid var(--border);border-radius:14px;padding:18px;background:#fff}
+.ak-h3{margin:0 0 8px;font-weight:800;color:var(--navy-d);font-size:16px}
+.ak-cost-body{margin:0;font-size:14.5px;line-height:1.9}
+.ak-fee-box{border:1.5px solid var(--border);border-radius:14px;padding:20px;background:#fff;margin-top:14px;text-align:left}
+.ak-fee-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.ak-fee-c{background:var(--cream);border-radius:12px;padding:14px;text-align:center}
+.ak-fee-l{margin:0;font-size:13.5px;color:var(--muted);font-weight:700}
+.ak-fee-n{margin:4px 0 0;font-size:20px;font-weight:800;color:var(--navy-d)}
+.ak-fee-note{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.ak-legal-note{margin:14px 0 0;font-size:13.5px;line-height:1.9;color:var(--muted)}
+@media(max-width:430px){.ak-sum{gap:7px}.ak-sum-c{padding:12px 3px}.ak-sum-l{font-size:13px}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1JHXRYR3V4"></script>
@@ -312,6 +345,14 @@ button.faq-q{width:100%;border:0;font:inherit;text-align:left;min-height:52px}.f
 </div>
 
 <p style="max-width:1080px;margin:10px auto 0;padding:0 5%;font-size:13px;color:#666;text-align:right">※取引データは国土交通省「不動産情報ライブラリ」の実取引情報を集計（2026年11月時点）</p>
+<div class="intro-video rv">
+  <figure>
+    <video controls preload="none" poster="/assets/video/about-top60-web-poster.jpg" width="854" height="480" aria-label="エージェントエールの紹介動画（約60秒）">
+      <source src="/assets/video/about-top60-web.mp4" type="video/mp4">
+    </video>
+    <figcaption class="intro-video-cap">エージェントエールの紹介動画（約60秒）</figcaption>
+  </figure>
+</div>
 
 <!-- 売り方の結論：3つの選択肢 -->
 <section style="padding:56px 0 8px">
@@ -322,15 +363,15 @@ button.faq-q{width:100%;border:0;font:inherit;text-align:left;min-height:52px}.f
     <p style="font-size:15.5px;color:var(--muted);margin-top:10px;line-height:2" class="rv">結論から言うと、空き家の売り方は「仲介」「買取」「解体して更地」の3つに分かれます。どれが向くかは、物件の状態と地区の相場、そして急ぎ具合で変わります。</p>
     <div class="risk-grid">
       <div class="risk-card rv">
-        <div class="risk-title">① 仲介で売る</div>
+        <h3 class="risk-title">① 仲介で売る</h3>
         <div class="risk-body">不動産会社が一般の買主を探して売る方法です。相場に近い価格を狙える一方、買主が見つかるまで時間がかかる場合があります。<br><strong>向くケース：</strong>立地や状態が比較的よい／売却を急いでいない</div>
       </div>
       <div class="risk-card rv" data-d="1">
-        <div class="risk-title">② 買取で売る</div>
+        <h3 class="risk-title">② 買取で売る</h3>
         <div class="risk-body">不動産会社が直接買い取る方法です。買主探しが不要で、現金化までの見通しを立てやすいのが特徴です。現況のまま、残置物がある状態でも進められる場合があります。<br><strong>向くケース：</strong>早く手放したい／遠方で通えない／家の状態に不安がある<br><a href="/lp/kaitori/" style="color:var(--navy);text-decoration:underline;font-weight:700" data-track="akiya-to-lp-kaitori">買取と仲介を「手残り」で比べる →</a></div>
       </div>
       <div class="risk-card rv" data-d="2">
-        <div class="risk-title">③ 解体して更地で売る</div>
+        <h3 class="risk-title">③ 解体して更地で売る</h3>
         <div class="risk-body">建物を解体し、土地として売る方法です。買主の選択肢が広がる場合がありますが、解体費用がかかります。<br><strong>向くケース：</strong>建物の傷みが激しい／土地としての需要が見込める地区</div>
       </div>
     </div>
@@ -374,22 +415,27 @@ button.faq-q{width:100%;border:0;font:inherit;text-align:left;min-height:52px}.f
     <div class="lbl rv">放置するリスク</div>
     <h2 class="h2 rv">空き家を放置すると、<br><span class="pk">どうなるのか。</span></h2>
     <p style="font-size:15.5px;color:var(--muted);margin-top:10px;margin-bottom:0" class="rv">知っていると行動が変わります。制度や物件の状態によって影響が変わるため、条件とあわせて確認してください。</p>
+    <div class="ak-sum rv" aria-label="放置リスクの数字まとめ">
+      <div class="ak-sum-c"><div class="ak-sum-n"><span class="ak-sum-pre">最大約</span><span class="pk">4.2倍</span></div><div class="ak-sum-l">土地の固定資産税<br>（勧告を受けた場合）</div></div>
+      <div class="ak-sum-c"><div class="ak-sum-n"><span class="pk">3年</span>以内</div><div class="ak-sum-l">相続登記<br>（知った日から）</div></div>
+      <div class="ak-sum-c"><div class="ak-sum-n"><span class="pk">10万円</span>以下</div><div class="ak-sum-l">登記を怠った場合の<br>過料の対象</div></div>
+    </div>
     <div class="risk-grid">
       <div class="risk-card rv">
         <div class="risk-icon" aria-hidden="true">💰</div>
-        <div class="risk-title">土地の固定資産税が<strong>最大約4.2倍</strong>になる場合も</div>
-        <div class="risk-body">住宅が建っている土地は「住宅用地特例」で固定資産税の課税標準が最大1/6に軽減されています。しかし<strong>「特定空家等」や「管理不全空家等」として自治体から必要な措置の勧告を受けると、この特例の対象から外れることがあり</strong>、土地部分の固定資産税が最大約4.2倍（都市計画税は最大約2.1倍）になる場合があります（地方税法349条の3の2など）。建物分は変わらないため、家全体の上がり方は土地と建物の割合によって変わります。該当しただけで直ちに外れるわけではなく、勧告の有無や時期、自治体の判断で扱いが変わります。</div>
+        <h3 class="risk-title">土地の固定資産税が<strong>最大約4.2倍</strong>になる場合も</h3>
+        <div class="risk-body">住宅が建っている土地は「住宅用地特例」で固定資産税の課税標準が最大1/6に軽減されています。しかし<strong>「特定空家等」や「管理不全空家等」として自治体から必要な措置の勧告を受けると、この特例の対象から外れることがあり</strong>、土地部分の固定資産税が最大約4.2倍（都市計画税は最大約2.1倍）になる場合があります（地方税法349条の3の2など）。<details class="ak-more"><summary>条件の詳しい説明を見る</summary>建物分は変わらないため、家全体の上がり方は土地と建物の割合によって変わります。該当しただけで直ちに外れるわけではなく、勧告の有無や時期、自治体の判断で扱いが変わります。</details></div>
         <div class="risk-ref">出典：<a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000035.html" target="_blank" rel="noopener">国土交通省 空き家対策</a></div>
       </div>
       <div class="risk-card rv" data-d="1">
         <div class="risk-icon" aria-hidden="true">📋</div>
-        <div class="risk-title">相続登記が<strong>義務化</strong>（2024年4月〜）</div>
+        <h3 class="risk-title">相続登記が<strong>義務化</strong>（2024年4月〜）</h3>
         <div class="risk-body">2024年4月1日から相続登記が義務化されました。相続を知った日から<strong>3年以内に登記しないと10万円以下の過料</strong>の対象になります（不動産登記法76条の2）。過去の相続も遡及適用されます。</div>
         <div class="risk-ref">出典：<a href="https://www.moj.go.jp/MINJI/minji05_00343.html" target="_blank" rel="noopener">法務省 相続登記の義務化</a></div>
       </div>
       <div class="risk-card rv" data-d="2">
         <div class="risk-icon" aria-hidden="true">🏚</div>
-        <div class="risk-title">老朽化で<strong>修繕費が価格を上回る</strong>場合も</div>
+        <h3 class="risk-title">老朽化で<strong>修繕費が価格を上回る</strong>場合も</h3>
         <div class="risk-body">人が住まなくなった家は、換気や手入れが止まると傷みが進みやすくなります。状態や期間によっては、<strong>修繕・解体・片付けの費用が売却価格に対して大きくなる</strong>場合があります。管理費・保険料・庭の手入れなど維持費も毎年発生します。</div>
         <div class="risk-ref">早めに状態と費用を確認すると、売る・貸す・管理を続ける選択肢を比べやすくなります</div>
       </div>
@@ -448,22 +494,22 @@ button.faq-q{width:100%;border:0;font:inherit;text-align:left;min-height:52px}.f
     <div class="str-grid">
       <div class="str-card rv">
         <div class="str-num">01</div>
-        <div class="str-title">現況引き渡しOK。解体・リフォーム不要。</div>
+        <h3 class="str-title">現況引き渡しOK。解体・リフォーム不要。</h3>
         <div class="str-body">室内に残置物がある状態でも、老朽化が進んでいても、現況のまま売り出せるケースが多くあります。物件ごとに異なるため、「片付けてから」と決める前にご相談ください。</div>
       </div>
       <div class="str-card rv" data-d="1">
         <div class="str-num">02</div>
-        <div class="str-title">遠方在住でも現地確認・書類対応まで担当</div>
+        <h3 class="str-title">遠方在住でも現地確認・書類対応まで担当</h3>
         <div class="str-body">現地確認・役所調査・内覧対応・写真報告は当社が進め、遠方の方にお越しいただく回数をできるだけ少なくします。回数の見込みはご相談時にお伝えします（物件やご事情により変わります）。</div>
       </div>
       <div class="str-card rv" data-d="2">
         <div class="str-num">03</div>
-        <div class="str-title">弁護士・税理士・司法書士をご紹介</div>
+        <h3 class="str-title">弁護士・税理士・司法書士をご紹介</h3>
         <div class="str-body">相続登記未了・複数相続人・税務申告・法的トラブルを抱える物件でも、司法書士・税理士・弁護士などの専門家をご紹介できます。</div>
       </div>
       <div class="str-card rv" data-d="3">
         <div class="str-num">04</div>
-        <div class="str-title">他社で断られた物件も歓迎します</div>
+        <h3 class="str-title">他社で断られた物件も歓迎します</h3>
         <div class="str-body">「古すぎる」「農地付き」「接道が足りない」「再建築不可」。こうした売りにくい物件ほど、正確な調査と適切な買主選定が重要です。諦める前にご相談ください。</div>
       </div>
     </div>
@@ -479,35 +525,35 @@ button.faq-q{width:100%;border:0;font:inherit;text-align:left;min-height:52px}.f
       <div class="flow-step rv">
         <div class="step-num">01</div>
         <div class="step-body">
-          <div class="step-title">まずAI査定で相場を確認（60秒・無料）</div>
+          <h3 class="step-title">まずAI査定で相場を確認（60秒・無料）</h3>
           <p class="step-text">市区町村・面積を入力するだけで、国土交通省の実取引データから参考価格帯を即時算出。「売れるかどうか」を知ってから次のステップへ。</p>
         </div>
       </div>
       <div class="flow-step rv">
         <div class="step-num">02</div>
         <div class="step-body">
-          <div class="step-title">宅建士による現地調査・正式査定（1〜2週間）</div>
+          <h3 class="step-title">宅建士による現地調査・正式査定（1〜2週間）</h3>
           <p class="step-text">現地確認・役所調査・接道確認・都市計画調査などを経て正式な査定価格を提示します。根拠を丁寧に説明します。</p>
         </div>
       </div>
       <div class="flow-step rv">
         <div class="step-num">03</div>
         <div class="step-body">
-          <div class="step-title">媒介契約・売出し開始</div>
+          <h3 class="step-title">媒介契約・売出し開始</h3>
           <p class="step-text">売出価格・媒介種別（専任媒介・一般媒介）を売主様と相談して決定。レインズ登録・各種広告で買主を探します。</p>
         </div>
       </div>
       <div class="flow-step rv">
         <div class="step-num">04</div>
         <div class="step-body">
-          <div class="step-title">内覧・交渉・売買契約</div>
+          <h3 class="step-title">内覧・交渉・売買契約</h3>
           <p class="step-text">内覧対応・価格交渉まで担当が行います。買主が決まったら重要事項説明・売買契約書の作成・締結。</p>
         </div>
       </div>
       <div class="flow-step rv">
         <div class="step-num">05</div>
         <div class="step-body">
-          <div class="step-title">決済・引き渡し・完了</div>
+          <h3 class="step-title">決済・引き渡し・完了</h3>
           <p class="step-text">売買代金の受領・所有権移転登記・鍵の引き渡しで完了。仲介手数料は成約時のみ発生します。</p>
         </div>
       </div>
@@ -521,43 +567,48 @@ button.faq-q{width:100%;border:0;font:inherit;text-align:left;min-height:52px}.f
     <div class="lbl rv">お金と段取り</div>
     <h2 class="h2 rv">相談から売却まで、<br><span class="pk">お金と段取り</span>を先に。</h2>
     <p class="rv" style="font-size:15.5px;color:var(--muted);line-height:1.95;margin-top:14px;max-width:720px">「後からいくらかかるのか分からない」が、いちばんの不安だと思います。無料の範囲、仲介手数料の上限、別にかかる費用を、相談の前にここでお伝えします。</p>
+    <div class="ak-sum rv" aria-label="お金の数字まとめ">
+      <div class="ak-sum-c"><div class="ak-sum-n"><span class="pk">0円</span></div><div class="ak-sum-l">相談・AI査定<br>正式査定</div></div>
+      <div class="ak-sum-c"><div class="ak-sum-n"><span class="pk">成約時</span><span class="ak-sum-pre">のみ</span></div><div class="ak-sum-l">仲介手数料が<br>発生するタイミング</div></div>
+      <div class="ak-sum-c"><div class="ak-sum-n"><span class="ak-sum-pre">上限</span><span class="pk">33万円</span></div><div class="ak-sum-l">800万円以下・条件と<br>合意で特例（税込）</div></div>
+    </div>
 
-    <div class="rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px;text-align:left">
-      <div style="border:1.5px solid var(--border);border-radius:14px;padding:18px;background:#fff">
-        <p style="margin:0 0 8px;font-weight:800;color:var(--navy-d);font-size:16px">無料の範囲</p>
-        <p style="margin:0;font-size:14.5px;line-height:1.9">相談・AI査定・正式査定（現地調査を含みます）は無料で、交通費などもいただきません。査定を受けたからといって、売らなければならない義務はありません。「価格だけ知りたい」「売るかどうか迷っている」段階のご相談も歓迎しています。</p>
+    <div class="rv ak-cost-grid">
+      <div class="ak-cost-card">
+        <h3 class="ak-h3">無料の範囲</h3>
+        <p class="ak-cost-body">相談・AI査定・正式査定（現地調査を含みます）は無料で、交通費などもいただきません。査定を受けたからといって、売らなければならない義務はありません。「価格だけ知りたい」「売るかどうか迷っている」段階のご相談も歓迎しています。</p>
       </div>
-      <div style="border:1.5px solid var(--border);border-radius:14px;padding:18px;background:#fff">
-        <p style="margin:0 0 8px;font-weight:800;color:var(--navy-d);font-size:16px">別にかかる費用</p>
-        <p style="margin:0;font-size:14.5px;line-height:1.9">残置物の処分・解体・リフォームは、仲介手数料とは別のお見積りです。登記費用・印紙代・測量費・税金などが別にかかる場合もあります。いずれも、進める前に内容と金額をご説明し、ご了承いただいてから進めます。</p>
+      <div class="ak-cost-card">
+        <h3 class="ak-h3">別にかかる費用</h3>
+        <p class="ak-cost-body">残置物の処分・解体・リフォームは、仲介手数料とは別のお見積りです。登記費用・印紙代・測量費・税金などが別にかかる場合もあります。いずれも、進める前に内容と金額をご説明し、ご了承いただいてから進めます。</p>
       </div>
-      <div style="border:1.5px solid var(--border);border-radius:14px;padding:18px;background:#fff">
-        <p style="margin:0 0 8px;font-weight:800;color:var(--navy-d);font-size:16px">鍵・写真報告・事例掲載</p>
-        <p style="margin:0;font-size:14.5px;line-height:1.9">遠方にお住まいの場合は、鍵をお預かりして現地確認や内覧に対応し、様子を写真でご報告する方法もご相談いただけます。鍵をお預かりする場合は、保管方法・使う場面・紛失時の対応・返却方法を、事前に書面でお約束します。貴重品や思い出の品と思われるものを見つけた場合は、触らず・動かさず、その場で写真を撮ってご連絡し、ご指示を待ちます。成約実績やお客様の声は、掲載の同意をいただいたものだけを公開しています。</p>
+      <div class="ak-cost-card">
+        <h3 class="ak-h3">鍵・写真報告・事例掲載</h3>
+        <div class="ak-cost-body">遠方にお住まいの場合は、鍵をお預かりして現地確認や内覧に対応し、様子を写真でご報告する方法もご相談いただけます。鍵をお預かりする場合は、保管方法・使う場面・紛失時の対応・返却方法を、事前に書面でお約束します。<details class="ak-more"><summary>貴重品・事例掲載の扱いを見る</summary>貴重品や思い出の品と思われるものを見つけた場合は、触らず・動かさず、その場で写真を撮ってご連絡し、ご指示を待ちます。成約実績やお客様の声は、掲載の同意をいただいたものだけを公開しています。</details></div>
       </div>
     </div>
 
-    <div class="rv" style="border:1.5px solid var(--border);border-radius:14px;padding:20px;background:#fff;margin-top:14px;text-align:left">
-      <p style="margin:0 0 6px;font-weight:800;color:var(--navy-d);font-size:16px">仲介手数料は、売買契約が成立したときのみ</p>
-      <p style="margin:0;font-size:14.5px;line-height:1.9">上限は宅地建物取引業法で定められています。売却価格が400万円を超える場合の速算式は「売却価格×3%＋6万円＋消費税」です（400万円以下は計算方法が異なります）。上限の計算例は次のとおりです。</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px">
-        <div style="background:var(--cream);border-radius:12px;padding:14px;text-align:center">
-          <p style="margin:0;font-size:13px;color:var(--muted);font-weight:700">売却価格 500万円</p>
-          <p style="margin:4px 0 0;font-size:20px;font-weight:800;color:var(--navy-d)">上限 23.1万円</p>
-          <p style="margin:2px 0 0;font-size:13px;color:var(--muted)">（税込・特例を適用しない場合）</p>
+    <div class="rv ak-fee-box">
+      <h3 class="ak-h3">仲介手数料は、売買契約が成立したときのみ</h3>
+      <p class="ak-cost-body">上限は宅地建物取引業法で定められています。売却価格が400万円を超える場合の速算式は「売却価格×3%＋6万円＋消費税」です（400万円以下は計算方法が異なります）。上限の計算例は次のとおりです。</p>
+      <div class="ak-fee-grid">
+        <div class="ak-fee-c">
+          <p class="ak-fee-l">売却価格 500万円</p>
+          <p class="ak-fee-n">上限 23.1万円</p>
+          <p class="ak-fee-note">（税込・特例を適用しない場合）</p>
         </div>
-        <div style="background:var(--cream);border-radius:12px;padding:14px;text-align:center">
-          <p style="margin:0;font-size:13px;color:var(--muted);font-weight:700">売却価格 1,000万円</p>
-          <p style="margin:4px 0 0;font-size:20px;font-weight:800;color:var(--navy-d)">上限 39.6万円</p>
-          <p style="margin:2px 0 0;font-size:13px;color:var(--muted)">（税込）</p>
+        <div class="ak-fee-c">
+          <p class="ak-fee-l">売却価格 1,000万円</p>
+          <p class="ak-fee-n">上限 39.6万円</p>
+          <p class="ak-fee-note">（税込）</p>
         </div>
-        <div style="background:var(--cream);border-radius:12px;padding:14px;text-align:center">
-          <p style="margin:0;font-size:13px;color:var(--muted);font-weight:700">売却価格 2,000万円</p>
-          <p style="margin:4px 0 0;font-size:20px;font-weight:800;color:var(--navy-d)">上限 72.6万円</p>
-          <p style="margin:2px 0 0;font-size:13px;color:var(--muted)">（税込）</p>
+        <div class="ak-fee-c">
+          <p class="ak-fee-l">売却価格 2,000万円</p>
+          <p class="ak-fee-n">上限 72.6万円</p>
+          <p class="ak-fee-note">（税込）</p>
         </div>
       </div>
-      <p style="margin:14px 0 0;font-size:13.5px;line-height:1.9;color:var(--muted)">※上記は法定上限の計算例で、実際の手数料額は媒介契約の前にご説明し、合意のうえで決めます。売却価格800万円以下の宅地・建物（空き家に限りません）は、媒介契約の前にご説明して合意した場合に限り、現地調査等の費用を含めて、上限が33万円（税込）となる特例があります。当社が買主となって買い取る場合（買取）は、仲介手数料はかかりません。ただし、買取価格は、仲介で売り出す場合の価格の目安より低くなるのが一般的です。</p>
+      <p class="ak-legal-note">※上記は法定上限の計算例で、実際の手数料額は媒介契約の前にご説明し、合意のうえで決めます。売却価格800万円以下の宅地・建物（空き家に限りません）は、媒介契約の前にご説明して合意した場合に限り、現地調査等の費用を含めて、上限が33万円（税込）となる特例があります。当社が買主となって買い取る場合（買取）は、仲介手数料はかかりません。ただし、買取価格は、仲介で売り出す場合の価格の目安より低くなるのが一般的です。</p>
     </div>
   </div>
 </section>
@@ -609,6 +660,16 @@ button.faq-q{width:100%;border:0;font:inherit;text-align:left;min-height:52px}.f
       </div>
       <p style="font-size:15.5px;color:var(--muted);line-height:2;margin-top:18px">売らずに管理を続ける場合や、自治体の制度を確認したい場合は、<a href="/akiya/kanri/" style="color:var(--navy);font-weight:700;text-decoration:underline">空き家管理サービスと料金目安</a>、制度については<a href="/akiya/shien-hojin/" style="color:var(--navy);font-weight:700;text-decoration:underline">空家等管理活用支援法人の制度・指定状況</a>をご覧ください。</p>
     </div>
+  </div>
+</section>
+
+<!-- 中間CTA（FAQ直前） -->
+<section class="ak-midcta" data-section="midcta">
+  <h2>売却するかどうかは、<br>査定を見てから。</h2>
+  <p>査定は無料・売却義務なし・他社比較も大歓迎です</p>
+  <div class="ak-midcta-btns">
+    <a href="/taiken/" class="ak-btn-main" data-track="akiya-midcta-taiken">AI査定で目安を見る（無料）</a>
+    <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="ak-btn-line" target="_blank" rel="noopener" data-track="akiya-midcta-line">LINEで相談する</a>
   </div>
 </section>
 
