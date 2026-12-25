@@ -472,6 +472,39 @@ for (const p of [
   else fail(`${p}: ${problems.join(', ')}`);
 }
 
+// ---------- 18. エリア・地区データ・links・voiceの体験査定導線（2026-12-26夜通し第29弾） ----------
+// 第28弾Cの続き。/taiken/入口が無かったエリア12・地区データ202・links・voiceへ
+// 既存文言「体験査定をはじめる」で追加し、配置別data-trackを維持する
+// （生成器bake-district.js・bake-data.jsと同期）。
+section('18. エリア・地区データ・links・voiceの体験査定導線');
+{
+  const problems = [];
+  const bd = fs.readFileSync(path.join(ROOT, 'scripts/bake-district.js'), 'utf8');
+  const bk = fs.readFileSync(path.join(ROOT, 'scripts/bake-data.js'), 'utf8');
+  if (!bd.includes('data-track="area-next-taiken"')) problems.push('bake-districtにarea-next-taikenなし');
+  if ((bk.match(/data-end-taiken/g) || []).length < 5) problems.push('bake-dataにdata-end-taiken 5か所なし');
+  if (problems.length === 0) pass('生成器: 体験査定導線 OK');
+  else fail(`生成器: ${problems.join(', ')}`);
+}
+{
+  const targets = [];
+  for (const d of fs.readdirSync(path.join(ROOT, 'area'), { withFileTypes: true })) {
+    if (d.isDirectory()) targets.push([`area/${d.name}/index.html`, 'area-next-taiken']);
+  }
+  targets.push(['area/index.html', 'areaidx-taiken'], ['links/index.html', 'links-taiken'], ['voice/index.html', 'voice-to-taiken']);
+  const walk = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) walk(f);
+    else if (e.name === 'index.html') targets.push([path.relative(ROOT, f), 'data-end-taiken']);
+  } };
+  walk(path.join(ROOT, 'data'));
+  for (const [p, t] of targets) {
+    const text = readPage(p);
+    if (text.includes(`data-track="${t}"`) && text.includes('体験査定をはじめる')) pass(`${p}: 体験査定導線 OK`);
+    else fail(`${p}: 体験査定導線なし`);
+  }
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

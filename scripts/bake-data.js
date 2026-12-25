@@ -511,7 +511,7 @@ function buildMain(data, results) {
   out.push(AREA_NOTE);
   out.push('<div class="cms-cta"><h3 class="data-cta-t">自分の家の価格を知りたい方へ</h3>' +
     '<p class="data-cta-p">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。対応は兵庫・大阪・京都を中心に行っており、奈良・滋賀・和歌山など関西の他地域の物件は、所在地と状況を伺ったうえで対応できるかどうかをご案内します。</p>' +
-    '<a href="/form/">無料AI査定をする</a><a href="/area/" class="alt">エリアページを見る</a></div>');
+    '<a href="/form/">無料AI査定をする</a><a href="/area/" class="alt">エリアページを見る</a><a href="/taiken/" class="alt" data-track="data-end-taiken">体験査定をはじめる</a></div>');
   out.push(worryGuideHtml('index'));
   out.push('</div>');
   return { html: out.join('\n'), totalDistricts, totalN, cityCount: rows.length };
@@ -764,7 +764,7 @@ function buildDistrictMain(data, def, results, reviewsByCase) {
   out.push(AREA_NOTE);
   out.push('<div class="cms-cta"><h3 class="data-cta-t">' + esc(def.name) + 'のご自宅の価格を知りたい方へ</h3>' +
     '<p class="data-cta-p">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p>' +
-    '<a href="' + formUrl(cityName, def.name) + '">無料AI査定をする</a><a href="/area/' + def.city + '/" class="alt">' + esc(cityName) + 'のエリアページを見る</a></div>');
+    '<a href="' + formUrl(cityName, def.name) + '">無料AI査定をする</a><a href="/area/' + def.city + '/" class="alt">' + esc(cityName) + 'のエリアページを見る</a><a href="/taiken/" class="alt" data-track="data-end-taiken">体験査定をはじめる</a></div>');
   out.push(worryGuideHtml('district'));
 
   out.push('</div>');
@@ -810,16 +810,16 @@ function ctaHtml(slug, c) {
   if (tier === 1) {
     return '<div class="cms-cta"><h3 class="data-cta-t">' + esc(c.city) + 'のご自宅の価格を知りたい方へ</h3>' +
       '<p class="data-cta-p">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。</p>' +
-      '<a href="' + fUrl + '">無料AI査定をする</a><a href="/area/' + slug + '/" class="alt">' + esc(c.city) + 'のエリアページを見る</a></div>';
+      '<a href="' + fUrl + '">無料AI査定をする</a><a href="/area/' + slug + '/" class="alt">' + esc(c.city) + 'のエリアページを見る</a><a href="/taiken/" class="alt" data-track="data-end-taiken">体験査定をはじめる</a></div>';
   }
   if (tier === 2) {
     return '<div class="cms-cta"><h3 class="data-cta-t">' + esc(label) + 'のご自宅の価格を知りたい方へ</h3>' +
       '<p class="data-cta-p">地区の相場はあくまで目安です。住所と土地・建物の広さを入れるだけで、実取引データから目安価格をその場で表示します（無料・登録不要）。当社の拠点は兵庫県川西市で、対応は兵庫・大阪・京都を中心に行っています。' + esc(c.city) + 'の物件もまずはご相談ください。</p>' +
-      '<a href="' + fUrl + '">無料AI査定をする</a><a href="/area/" class="alt">対応エリアを見る</a></div>';
+      '<a href="' + fUrl + '">無料AI査定をする</a><a href="/area/" class="alt">対応エリアを見る</a><a href="/taiken/" class="alt" data-track="data-end-taiken">体験査定をはじめる</a></div>';
   }
   return '<div class="cms-cta"><h3 class="data-cta-t">' + esc(label) + 'の物件について相談したい方へ</h3>' +
     '<p class="data-cta-p">このページは、国土交通省の公表データを集計した相場データの公開ページです。当社の拠点は兵庫県川西市で、対応は兵庫・大阪・京都を中心としています。' + esc(c.pref) + 'の物件については、所在地と状況を伺ったうえで、対応できるかどうかをご案内します。価格の目安は無料AI査定でもご確認いただけます（無料・登録不要）。</p>' +
-    '<a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="data-city-line">LINEで対応できるか相談する</a><a href="' + fUrl + '" class="alt">無料AI査定をする</a></div>';
+    '<a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="data-city-line">LINEで対応できるか相談する</a><a href="' + fUrl + '" class="alt">無料AI査定をする</a><a href="/taiken/" class="alt" data-track="data-end-taiken">体験査定をはじめる</a></div>';
 }
 
 function buildCityMain(data, slug, results) {
