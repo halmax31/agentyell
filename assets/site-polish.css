@@ -1,0 +1,17 @@
+/* サイト全体格上げ 2026-12-26: 小さく薄い文字の下限統一・エールくん部品・動画 */
+.hero-nums{font-size:15.5px!important;color:rgba(255,255,255,.94)!important;line-height:1.85}
+.hero-nums b{font-size:20px;color:#FFD166!important}
+.strip-lbl,.str-body,.cta-sub,.hero-note{color:rgba(255,255,255,.88)!important;font-size:14.5px!important}
+.cta-disclaimer{color:rgba(255,255,255,.75)!important;font-size:13.5px!important}
+.guide-card p,.guide-other a{font-size:14px!important}
+.guide-other a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px}
+footer{color:rgba(255,255,255,.78)!important}
+.eeru,.hero-eeru,.guide-head{display:flex;gap:12px;align-items:center}
+.hero-eeru img,.guide-head img{animation:eeru-bob 2.6s ease-in-out infinite}
+@keyframes eeru-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.hero-eeru img,.guide-head img{animation:none}}
+.trust-video,.video{max-width:760px!important}
+@media(max-width:640px){
+  .lang-pill,.hdr-sales,.sales{display:none!important}
+  .htel,.hdr a[href^="tel:"]{font-size:17px!important}
+}
