@@ -1088,3 +1088,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証: verify-site第50節追加で **2888/2888パス**。commit `909f5aa3`（3ファイル、他作業research除外）push済み。本番はpush直後時点で未反映（form・taikenともaeScrollBehavior 0件、トップ200維持）。
 - 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○動きを減らす設定では即座に目的位置へ移る ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 残り: 第54〜62弾の本番反映再確認（site-polish.css版数l・forced-colors／form `role="checkbox"`・aeScrollBehavior／字幕VTT／voice radiogroup・lp-ad check-title／kaitori相互リンク／track.js版数r・ae-contact-link／geo-area.css版数g／takeover inert・satei-switch.js版数b）。従来の判断要は不変: 実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+### 第63弾（体験査定の初期表示・JS無効時案内・自動再生整理）
+- 本番反映再確認（第54〜62弾）: 未反映のまま。トップ・form・voice・taikenとも200、トップ版数はsite-polish.css `20261226k`・track.js `20261226q`・geo-area.css `20261226f`・satei-switch.js `20261226a`、form `role="checkbox"`／voice radiogroupとも0件、字幕VTT 404、前編に「売却実績12件」残存。デプロイ遅れ継続。
+- 診断: 追跡HTML282件走査で空見出しは体験査定のstepQだけ（JS実行前・JS失敗時は質問文が空）、taikenにはnoscript案内が無く、JS無効時は空の質問・¥0・押せないボタンだけが残る導線の穴。案内動画eeruLoopもautoplay属性で、動きを減らす設定の停止判定がJS実行後になるため一瞬再生しうる状態だった。
+- 修正: stepQに第1問「どんな空き家？ どこらへん？」を初期表示（JSが同文で上書き）、noscriptで査定フォーム・電話（072-702-8043、平日・土10:00〜19:00）への導線を案内、eeruLoopのautoplay属性を除去し画面内に入った時だけJS再生（IntersectionObserver非対応時は即再生、動きを減らす設定では再生しない従来判定維持）。テスト空間（git worktree）で先行検証後に本番ツリーへ適用。
+- 検証: verify-site第51節追加で **2946/2946パス**。commit `18bf1bf4`（2ファイル、他作業research除外）push済み。本番はpush直後時点で未反映（taiken noscript 0件、200維持）。
+- 作るたび診断: ①ちゃちさ○通常表示は初期質問文のみで見た目不変 ②数字・図表○既存維持 ③感覚読み○JS無効・読込前でも質問と次の導線が分かる ④CTA○フォーム・電話導線を明示、計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 残り: 第54〜63弾の本番反映再確認（site-polish.css版数l・forced-colors／form `role="checkbox"`・aeScrollBehavior／字幕VTT／voice radiogroup・lp-ad check-title／kaitori相互リンク／track.js版数r・ae-contact-link／geo-area.css版数g／takeover inert・satei-switch.js版数b／taiken noscript）。従来の判断要は不変: 実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
