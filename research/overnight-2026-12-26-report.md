@@ -905,3 +905,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行：district.jsで概算結果に role=status・aria-live=polite・aria-atomic、一覧件数に role=status・aria-live=polite。revamp.jsで税チェッカー結果に role=status・aria-live=polite・tabindex=-1＋判定後にフォーカス、未回答時は最初の未回答質問のラジオへフォーカス。版数 district.js?v=20261212→20261226a（11ファイル＋生成器bake-area-p0同期）、revamp.jsに版数20261226a付与（14ファイル）。HTML差分は版数行のみ。verify第28節追加で1612/1612パス。commit 5608a0b8 push済み（git add -u限定・research除外、18ファイル）。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持、概算・件数・判定結果が読み上げで分かる ③感覚読み○結果へ現在地が移る ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文不触。
 - 本番実測：push直後時点で未反映（district.js aria-live 0件、/area/kawanishi/・/tools/tax-check/ 200）。次弾で第33〜40弾まとめて再確認。
+
+## 夜通し第41弾
+- 本番反映再確認（第33〜40弾）: 未反映のまま（district.js aria-live 0件・track.js aria-modal 0件・版数i、トップ200）。デプロイ遅れ継続。
+- 診断: 現在地相場（geo-area.js）の結果・失敗案内に aria-live が無く、LP折り返し依頼（lp.js）の完了・失敗表示も読み上げられなかった（第36〜40弾で直した型の未波及）。
+- 実行: geo結果に role=status・aria-live=polite・aria-atomic、lp完了に role=status＋フォーカス、失敗に role=alert。版数 geo-area/lp とも 20261226a（生成器build-lp同期）。verify第29節追加で1670/1670パス。commit 01443989 push済み（git add -u限定・他作業research除外）。
+- 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持、結果が読み上げで分かる ③感覚読み○完了へ現在地が移る ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文不触。
+- 残り: 第33〜41弾の本番反映再確認（geo-area.js aria-live／版数20261226a）。
