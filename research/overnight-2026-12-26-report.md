@@ -755,3 +755,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行: robots.txtの許可5群（*/GPTBot/ClaudeBot/PerplexityBot/AhrefsBot）全てに /progress/ /app/ /line-admin/ /liff/ /scripts/ のDisallow追加（特定UA群は*を上書きするため各群に明記）。commit d85fbbf2 push済み、verify 322/322、法務文言/title/meta不変。
 - 作るたび診断: ①ちゃちさ○（見た目変更なし）②動画・数字・図表○（既存維持）③感覚読み○ ④CTA○（導線不変、内部URLのクロール防止のみ）。
 - 本番実測: デプロイ反映後、Disallow: /progress/ が5群分あることを確認。トップ200・llms.txt200維持。
+
+## 夜通し第23弾（06:40〜、HTML重複属性の除去＋再発防止）
+- 診断: 公開対象HTML280件を全数走査（重複ID・aria参照切れ・label for・ページ内アンカーは0件）。重複属性だけ2件発見: lp/urenai videoのaria-hidden/tabindex二重、voice sectionのdata-section二重（後ろのreview-formはブラウザに無視され、計測はcontact-formで動いていた）。
+- 実行: 両ページ＋生成器scripts/build-lp.jsを修正（計測値は現行のcontact-formを維持）。verify-site.jsに第11節「HTML重複属性チェック」を追加し、修正前に2件を検出できることを確認してから修正。commit a6ce188e push済み、verify 379/379（第11節で57件追加）、法務文言/title/meta不変。
+- 作るたび診断: ①ちゃちさ○（見た目変更なし）②動画・数字・図表○（既存維持）③感覚読み○（aria重複解消）④CTA○（導線・計測値不変）。
+- 本番実測: デプロイ反映後、/voice/・/lp/urenai/ とも200、重複属性0件をgrep確認。
