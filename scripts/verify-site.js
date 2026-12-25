@@ -1276,6 +1276,32 @@ section('55. verify対象PAGESの網羅（公開ページの漏れ防止）');
   else fail(`PAGES網羅: 漏れ ${missing.join(', ') || '(git取得失敗)'}`);
 }
 
+
+section('56. 指定フォントの読込と動画playsinline');
+{
+  // font-familyでNoto Sans/Serif JPを指定してもfonts.cssを読まなければ
+  // 代替フォントで表示され、他ページと見た目が食い違う（悩み6ページ・linksの実事故）。
+  // taikenはGoogle FontsでNoto Sans JPを読むため対象外として許容する。
+  const problems = [];
+  for (const p of PAGES) {
+    const text = readPage(p);
+    const usesNoto = /font-family:\s*['"]Noto (?:Sans|Serif) JP['"]/.test(text);
+    const loads = text.includes('/assets/fonts/fonts.css') || text.includes('family=Noto+Sans+JP');
+    if (usesNoto && !loads) problems.push(`${p}: Noto指定だがフォント未読込`);
+    const vids = [...text.matchAll(/<video\b[^>]*>/g)].map(m => m[0]);
+    if (vids.some(v => !/\bplaysinline\b/.test(v))) problems.push(`${p}: playsinline無し動画あり`);
+  }
+  if (problems.length === 0) pass('Noto指定ページは全てフォント読込・動画は全てplaysinline OK');
+  else fail(`フォント/playsinline: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const usesNoto = /font-family:\s*['"]Noto (?:Sans|Serif) JP['"]/.test(text);
+  const loads = text.includes('/assets/fonts/fonts.css') || text.includes('family=Noto+Sans+JP');
+  if (!usesNoto || loads) pass(`${p}: フォント読込 OK`);
+  else fail(`${p}: Noto指定だがフォント未読込`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
