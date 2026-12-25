@@ -232,6 +232,7 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
     '<link rel="stylesheet" href="/assets/cms.css?v=20261215b">',
     `<link rel="stylesheet" href="/assets/lp.css?v=${v2 ? '20261212g' : '20261212g'}">`,
     v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261213a">' : '',
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226">',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}" fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
