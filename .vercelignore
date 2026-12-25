@@ -11,3 +11,8 @@ post-01/**
 sample-reel-01.mp4
 sample-reel-02.mp4
 aelegance-opening-clip.mp3
+
+# 未使用動画（参照0・現行web版と重複。リポジトリには制作マスターとして残す）
+assets/video/about-v2-97f07a9a
+assets/video/about-v2-97f07a9a/**
+assets/video/about-top60.mp4

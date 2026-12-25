@@ -38,6 +38,7 @@ function page(d) {
   return `<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://agentyell.jp/lp-ad/${d.slug}/">
 <title>${esc(d.title)}｜合同会社エージェントエール</title>
 <link rel="icon" href="/favicon.ico?v=20261212">
 <link rel="preload" as="style" href="/assets/fonts/fonts.css?v=20261226" onload="this.onload=null;this.rel='stylesheet'">
@@ -192,7 +193,7 @@ footer .brand{color:var(--ink);font-size:17px}
   .hero-badge{font-size:13.5px;padding:6px 10px;letter-spacing:.04em}
   .brand{font-size:16px}
 }${front?`/* trust-front (integrated) */.fronttrust{background:#fff;border-bottom:1px solid var(--line)}.fronttrust-in{max-width:720px;margin:0 auto;padding:26px 22px;display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}.fronttrust img{width:84px;height:84px;object-fit:cover;object-position:center 18%;border-radius:50%}.fronttrust .who2{font-size:14px;color:var(--mut);line-height:1.7}.fronttrust .who2 b{color:var(--ink);font-size:17px}.fronttrust .perm{font-family:'Noto Serif JP',serif;font-size:clamp(19px,5vw,23px);line-height:1.65;color:var(--ink);margin-top:4px}.front-perms{max-width:720px;margin:0 auto;padding:0 22px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.front-perms p{background:#FBEAF1;padding:14px 12px;font-size:14px;font-weight:700;line-height:1.65;text-align:center;color:var(--ink)}.sendex{background:#FBF7F0;border:1px solid var(--line);padding:16px 18px;margin-top:18px;font-size:15px;line-height:1.8}.sendex b{display:block;color:var(--ink)}.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.flow3 p{border-top:3px solid var(--pink);padding-top:10px;font-size:14px;line-height:1.65}.flow3 b{display:block;color:var(--ink)}@media(max-width:430px){.fronttrust-in{grid-template-columns:68px 1fr;padding:22px 20px;gap:14px}.fronttrust img{width:68px;height:68px}.front-perms{grid-template-columns:1fr;padding:0 20px 20px}.front-perms p{text-align:left}.flow3{grid-template-columns:1fr}}`:''}
-</style><link rel="stylesheet" href="/assets/site-polish.css?v=20261226g">
+</style><link rel="stylesheet" href="/assets/site-polish.css?v=20261226h">
 </head><body>
 <header class="hero">
   <img class="hero-bg" src="/assets/img/akiya-old-wooden-house-1080.webp" alt="" width="1080" height="1620" fetchpriority="high">

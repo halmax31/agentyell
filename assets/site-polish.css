@@ -64,3 +64,11 @@ footer{color:rgba(255,255,255,.78)!important}
   .hdr .req,.hdr .sales{white-space:nowrap}
   .hdr .req a,.hdr .sales a{font-size:14.5px!important}
 }
+/* 夜通し第12弾: 小リンク44px化（WCAG2.2 AA 2.5.8/Apple HIG。文中のインラインリンクは例外のため対象外） */
+.ft-links a,.ft-sns a,.ft-legal-links a,.lp-next a,.lp-more a,.lp-links a,.lp-foot-links a,.breadcrumb-inner a,.aud-links a{display:inline-flex;align-items:center;min-height:44px}
+.ft-legal-links a{padding:0 4px}
+.hlogo,.logo,.lp-head-logo{display:inline-flex;align-items:center;min-height:44px}
+.hdr-sales,.htel,.header-tel{min-height:44px}
+.trs-more,.honest-links a,.ak-link-b,.lp-type a{display:inline-flex;align-items:center;min-height:44px}
+.ft-brand a[href^="tel:"],.ft-sales a{display:inline-flex;align-items:center;min-height:44px}
+.ft-legal>p a,.trs-voice p a{display:inline-flex;align-items:center;min-height:44px}
