@@ -633,6 +633,8 @@ html{scroll-behavior:auto}
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
+/* 夜通し第62弾: 動きを減らす設定ではJSのなめらかスクロールも止める */
+var aeScrollBehavior=function(){return (window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth";};
 
 /* ---------------- state ---------------- */
 var state={
@@ -986,7 +988,7 @@ $("backBtn").addEventListener("click",function(){
 if(step>0){ step--; renderStep(); $("stepQ").focus({preventScroll:true});}
 });
 $("nextBtn").addEventListener("click",function(){
-if(step<3){ step++; renderStep(); window.scrollTo({top:0,behavior:"smooth"}); $("stepQ").focus({preventScroll:true});}
+if(step<3){ step++; renderStep(); window.scrollTo({top:0,behavior:aeScrollBehavior()}); $("stepQ").focus({preventScroll:true});}
 else analyze();
 });
 
@@ -1161,7 +1163,7 @@ $("stickySub").textContent=state.type==="oldhouse"
 $("stage").style.display="none";
 document.querySelector(".num-cards").style.display="none";
 $("result").classList.add("show");
-window.scrollTo({top:0,behavior:"smooth"});
+window.scrollTo({top:0,behavior:aeScrollBehavior()});
 $("result").focus({preventScroll:true});
 if(tkTimer) clearTimeout(tkTimer);
 tkTimer=setTimeout(function(){
@@ -1181,7 +1183,7 @@ document.querySelector(".num-cards").style.display="";
 resetApplyResult();
 $("stage").style.display="";
 step=0; renderStep(); refresh(false);
-window.scrollTo({top:0,behavior:"smooth"});
+window.scrollTo({top:0,behavior:aeScrollBehavior()});
 $("stepQ").focus({preventScroll:true});
 });
 $("copyBtn").addEventListener("click",function(){
@@ -1241,7 +1243,7 @@ document.querySelector(".hero").style.display="none";
 $("stage").style.display="none";
 $("result").classList.remove("show");
 $("apply").classList.add("show");
-window.scrollTo({top:0,behavior:"smooth"});
+window.scrollTo({top:0,behavior:aeScrollBehavior()});
 if(applyPhase!=="done"){
 setTimeout(function(){try{$("inZip").focus({preventScroll:true});}catch(e){}},350);
 }
@@ -1252,7 +1254,7 @@ document.querySelector(".hero").style.display="";
 $("result").classList.add("show");
 $("stickyCta").classList.add("show");
 document.body.classList.add("has-sticky");
-window.scrollTo({top:0,behavior:"smooth"});
+window.scrollTo({top:0,behavior:aeScrollBehavior()});
 }
 $("ctaBtn").addEventListener("click",openApply);
 $("stickyBtn").addEventListener("click",openApply);
@@ -1335,7 +1337,7 @@ box.classList.add("show");
 if(el){
 el.classList.add("miss");
 try{el.focus({preventScroll:true});}catch(e){}
-el.scrollIntoView({block:"center",behavior:"smooth"});
+el.scrollIntoView({block:"center",behavior:aeScrollBehavior()});
 }
 }
 function resetApplyResult(){
@@ -1355,7 +1357,7 @@ var box=$("applyResult");
 box.innerHTML=html+'<p style="margin:18px 0 0"><button class="btn ghost" id="applyAgain" type="button">入力に戻る</button></p>';
 box.classList.add("show");
 $("applyAgain").addEventListener("click",resetApplyResult);
-window.scrollTo({top:0,behavior:"smooth"});
+window.scrollTo({top:0,behavior:aeScrollBehavior()});
 }
 function resultNextHTML(data){
 if(data&&data.emailSent){

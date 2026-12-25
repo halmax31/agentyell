@@ -702,6 +702,8 @@ select{
 </div>
 
 <script>
+/* 夜通し第62弾: 動きを減らす設定ではJSのなめらかスクロールも止める（CSS側はsite-polishで対応済み） */
+function aeScrollBehavior(){return (window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth';}
 // ====== GAS API エンドポイント ======
 // 以下の URL を自分の Google Apps Script デプロイ URL に置き換えてください
 // デプロイ URL の形式: https://script.google.com/macros/s/[SCRIPT_ID]/exec
@@ -889,7 +891,7 @@ window.addEventListener('load',function(){
     fsec.insertBefore(rb, fsec.firstChild);
     if(miss.length){
       var firstMiss=miss[0].el;
-      setTimeout(function(){ try{ firstMiss.focus({preventScroll:true}); }catch(e){} firstMiss.scrollIntoView({block:'center',behavior:'smooth'}); },400);
+      setTimeout(function(){ try{ firstMiss.focus({preventScroll:true}); }catch(e){} firstMiss.scrollIntoView({block:'center',behavior:aeScrollBehavior()}); },400);
     }
   }
 
@@ -1011,7 +1013,7 @@ function enableManualAddr(focus){
   city.placeholder='例：兵庫県川西市清和台西';
   document.getElementById('city-label').textContent='市区町村（手入力）';
   showMsg('市区町村から手入力できます。町名・番地も続けて入力してください','ok');
-  if(focus!==false){ try{ city.focus({preventScroll:true}); }catch(e){} city.scrollIntoView({block:'center',behavior:'smooth'}); }
+  if(focus!==false){ try{ city.focus({preventScroll:true}); }catch(e){} city.scrollIntoView({block:'center',behavior:aeScrollBehavior()}); }
 }
 
 // 郵便番号検索
@@ -1129,9 +1131,9 @@ function assessError(msg,el){
     if(det&&!det.open) det.open=true;
     el.classList.add('miss');
     try{ el.focus({preventScroll:true}); }catch(e){}
-    el.scrollIntoView({block:'center',behavior:'smooth'});
+    el.scrollIntoView({block:'center',behavior:aeScrollBehavior()});
   } else if(box){
-    box.scrollIntoView({block:'center',behavior:'smooth'});
+    box.scrollIntoView({block:'center',behavior:aeScrollBehavior()});
   }
 }
 function clearAssessError(){

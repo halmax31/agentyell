@@ -1147,6 +1147,27 @@ for (const p of PAGES) {
   else pass(`${p}: satei-switch版数 OK`);
 }
 
+
+section('50. JSなめらかスクロールの動きを減らす設定対応（form・taiken）');
+{
+  const problems = [];
+  for (const f of ['form/index.html', 'taiken/index.html']) {
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    if (!text.includes('aeScrollBehavior')) problems.push(`${f}: aeScrollBehaviorなし`);
+    if (!text.includes("(prefers-reduced-motion: reduce)")) problems.push(`${f}: reduced-motion判定なし`);
+    if (/behavior:\s*['"]smooth['"]/.test(text)) problems.push(`${f}: behavior:'smooth'固定が残存`);
+  }
+  const revamp = fs.readFileSync(path.join(ROOT, 'assets/revamp.js'), 'utf8');
+  if (!revamp.includes('REDUCED_MOTION')) problems.push('revamp.jsのreduced-motion対応が消えている');
+  if (problems.length === 0) pass('form・taikenのJSスクロールは動きを減らす設定でauto OK');
+  else fail(`JSスクロール: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (/behavior:\s*['"]smooth['"]/.test(text) && !text.includes('aeScrollBehavior') && !text.includes('reduced?')) fail(`${p}: reduced-motion無視のsmoothスクロール`);
+  else pass(`${p}: smoothスクロール配線 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
