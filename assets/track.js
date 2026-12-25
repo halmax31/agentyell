@@ -14,7 +14,16 @@
     var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"],a[href^="mailto:"],a[href*="liff.line.me"],a[href*="line.me"],a[href*="lin.ee"]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
-    var placement = a.getAttribute('data-track') || 'none';
+    var placement = a.getAttribute('data-track') || '';
+    if (!placement) {
+      // data-track無し（電話828件等）は置き場所から補う。placement=noneのままでは
+      // どの導線が押されたか切り分けられないため。個人情報は含まない固定ラベルのみ。
+      if (a.closest && a.closest('#dw-drawer')) placement = 'drawer';
+      else if (a.closest && a.closest('header')) placement = 'header';
+      else if (a.closest && a.closest('footer')) placement = 'footer';
+      else if (a.closest && a.closest('.m-cta, #float, .float-cta')) placement = 'float-bar';
+      else placement = 'body';
+    }
     if (href.indexOf('tel:') === 0) {
       if (typeof gtag === 'function') gtag('event', 'phone_tap', Object.assign({ page: location.pathname, placement: placement }, window.__aeAttr ? window.__aeAttr() : {}));
       if (typeof fbq === 'function') fbq('track', 'Contact', { content_name: 'phone', content_category: location.pathname });
@@ -80,6 +89,16 @@
         clarityEvent(name);
         ga('cta_click', { track: name });
         if (name.indexOf('links-') === 0) ga('links_click', { track: name });
+      }
+    } else {
+      // data-track無しのフォーム/体験査定リンク（455件/2件）は従来GA4未計測だった。
+      // 既存の追跡付きリンクと二重送信しないよう、data-trackが無い場合だけ補う。
+      var ia = e.target.closest('a[href^="/form/"],a[href^="/taiken/"]');
+      if (ia) {
+        var ih = ia.getAttribute('href') || '';
+        var iname = ih.indexOf('/taiken/') === 0 ? 'taiken-link' : 'form-link';
+        clarityEvent(iname);
+        ga('cta_click', { track: iname });
       }
     }
     var a = e.target.closest('a[href^="http"]');

@@ -584,6 +584,25 @@ for (const p of PAGES) {
   else pass(`${p}: track.js版数 OK`);
 }
 
+// ---------- 22. 未計測CTAの補完（2026-12-26夜通し第34弾） ----------
+// data-track無しのフォームリンク455件はGA4未計測、電話828件はplacement=noneだった。
+// track.jsが未追跡分だけform-link/taiken-linkを補い、placementを置き場所から補う配線と版数を維持する。
+section('22. 未計測CTAの補完');
+{
+  const js = fs.readFileSync(path.join(ROOT, 'assets/track.js'), 'utf8');
+  const problems = [];
+  if (!js.includes("'form-link'")) problems.push('form-link補完なし');
+  if (!js.includes("'taiken-link'")) problems.push('taiken-link補完なし');
+  if (!js.includes("placement = 'header'")) problems.push('placement補完なし');
+  if (problems.length === 0) pass('assets/track.js: 未計測CTA補完配線 OK');
+  else fail(`assets/track.js: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('track.js?v=20261226j')) fail(`${p}: track.js旧版数のまま`);
+  else pass(`${p}: track.js版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
