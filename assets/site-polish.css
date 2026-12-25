@@ -1,15 +1,67 @@
 /* サイト全体格上げ 2026-12-26: 小さく薄い文字の下限統一・エールくん部品・動画 */
+/* P0-3 コントラストAA: ブランド色は変えず濃くする。白地/白文字用と紺地用を分ける
+   （一律に濃くすると紺地のピンク文字が沈むため）。
+   実測: #C93366/白=5.06:1, #007A00/白=5.55:1, #FF8FB5/#0F2660=6.72:1, #FF8FB5/#1C3B8C=4.80:1 */
+:root{--pink-aa:#C93366;--pink-aa-hover:#A81E52;--pink-on-dark:#FF8FB5;--line-aa:#007A00;--line-aa-hover:#006100}
+.ix{--ix-pink:#C93366}
+/* P1-6 フォーカス可視化（全ページ共通）: 紺アウトライン+黄リングの二重で白地/紺地/CTA色地のどれでも見える */
+:focus-visible{outline:3px solid #0F2660!important;outline-offset:2px;box-shadow:0 0 0 6px #FFD166}
+/* ピンク地に白文字のCTA・バッジ（旧#E84080=3.83:1 → #C93366=5.06:1） */
+.btn-hdr,.btn-lg,.btn-pk,.float-pk,.hero-direct .hd-form,.quiz-cta,.quiz-chip.on,.quiz-step,.flow-step,.cb-form button,
+.ssw-btn-ai,.m-cta a.primary,.dw-cta .dw-satei,
+.lp-kicker,.lp-btn.is-primary,.lp-cb-form button,.lp-compare thead th:nth-child(2),.lp-quiz-btn.is-yes.is-sel,.lp2-yes,.lp2-vs-b,.lp-steps li.is-hot::before,
+.diag-result a.diag-cta,.diag-chat-send,.diag-steps li::before,
+.cms-badge,.cms-cta a,.cms-comment-btn,.cms-first3-num,
+.buyer-button,.float-btn-inquiry,.hd-row button,.hd-go,.tc-submit,.geo-btn,.worry-check,.form-submit,.check-list button[aria-pressed="true"]:before,.lp2-check-in:checked + .lp2-box,.ix-btn.is-primary,.ix-head-mail,.ix-bar-mail,.ix-hero .ix-kicker
+{background:var(--pink-aa)!important;border-color:var(--pink-aa)!important;color:#fff!important}
+a.btn-gw[style*="#E84080"]{background:var(--pink-aa)!important;border-color:var(--pink-aa)!important}
+.lp-sec-warm .lp-kicker{background:var(--navy,#1C3B8C)!important;border-color:var(--navy,#1C3B8C)!important}
+.btn-lg:hover,.btn-pk:hover,.float-pk:hover,.cb-form button:hover,.buyer-button:hover,.float-btn-inquiry:hover,.ssw-btn-ai:hover,.hero-direct .hd-form:hover,.tc-submit:hover,.quiz-cta.ready:hover
+{background:var(--pink-aa-hover)!important;border-color:var(--pink-aa-hover)!important;opacity:1}
+/* LINE緑地に白文字のCTA（旧#00B900=2.65:1 / #06C755=2.26:1 → #007A00=5.55:1） */
+.float-ln,.ssw-btn-line,.m-cta a.line,.dw-cta .dw-line,.cta-line-button,.float-btn-line,
+.lp-btn.lp-btn-line.is-primary,.diag-result a.diag-cta.line,.diag-chat-line,.diag-share a,.cms-consult-line,.diag-row.me .diag-bubble
+{background:var(--line-aa)!important;border-color:var(--line-aa)!important;color:#fff!important}
+.float-ln:hover,.ssw-btn-line:hover,.cta-line-button:hover,.float-btn-line:hover,.lp-btn.lp-btn-line.is-primary:hover
+{background:var(--line-aa-hover)!important;border-color:var(--line-aa-hover)!important}
+.lp-btn-line:not(.is-primary){border-color:var(--line-aa)!important;color:var(--line-aa-hover)!important}
+/* CTA副文の半透明は実効コントラストを落とすので不透明+下限13.5px。主CTA(体験査定)を一段大きく */
+.ssw-btn small,.lp-btn-sub,.ix-btn-sub{opacity:1!important;font-size:13.5px!important}
+.ssw-btn-ai{font-size:17.5px;padding:16px 12px}
+/* 白地・淡地のピンク文字（旧3.83:1 → 5.06:1） */
+.lang-pill a:hover,.lang-bar a:hover,.svc-intl a,.pc-rail-btn.is-form .pc-rail-tx b,.trs-eyebrow,.trs-more:hover,
+.trs-item-price strong,.honest-h span,.honest-links a:hover,.hd-result .hd-price b,.faq-item summary::before,.faq-item p::before,
+.guide-title span,.guide-more,.guide-other-group h4,.guide-other-group a:hover,.lead[style],.h2 span,
+.lp-h1 em,.lp-h2 em,.lp-h3 span,.lp-ref,.lp-case-title,.lp-case-reason b,.lp-badge b,.lp-fit-n,.lp-steps li.is-hot span,
+.lp-timeline dt,.lp-limit-h,.lp-limit-v em,.lp-dist-warn,.lp-vs-cols .is-real b,.lp-quiz-count,.lp-head-tel span,.lp2-tel,.lp2-ok b,
+.cms-author-label,.cms-cat,.cms-callout .cms-callout-title,.cms-lp-link span,
+.diag-result p.diag-next strong,.diag-badges span,.diag-progress,.diag-check strong,.diag-graph-big strong
+{color:var(--pink-aa)!important}
+/* 紺地・写真上のピンク文字は明るく（#FF8FB5: 紺#0F2660で6.72:1） */
+.hero-badge,.hero-h1 span,.satei-sec .lead,.satei-sec .h2 span,.cta-h2 span,
+.lp-hero .lp-h1 em,.lp-sec-navy .lp-h2 em,.lp-bignum{color:var(--pink-on-dark)!important}
+.hcta-sub{color:rgba(255,255,255,.82)!important;font-size:13.5px}
+.quiz-note{color:rgba(255,255,255,.85)!important}
 .hero-nums{font-size:15.5px!important;color:rgba(255,255,255,.94)!important;line-height:1.85}
 .hero-nums b{font-size:20px;color:#FFD166!important}
 .strip-lbl,.str-body,.cta-sub,.hero-note{color:rgba(255,255,255,.88)!important;font-size:14.5px!important}
 .cta-disclaimer{color:rgba(255,255,255,.75)!important;font-size:13.5px!important}
-.guide-card p,.guide-other a{font-size:14px!important}
-.guide-other a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px}
+/* 案内図の階層: 主役6枚の見出しを戻し（旧指定はtitleまで14pxに潰していた）、その他のページは従として塊分け */
+.guide-sub,.guide-more{font-size:14px!important}
+.guide-title{font-size:16.5px!important}
+@media(max-width:820px){.guide-title{font-size:15.5px!important}}
+.guide-other{background:#F8F5F0}
+.guide-other-group{border-top:1px solid #E0DDD5;padding-top:10px}
+.guide-other-group h4{font-size:13.5px;letter-spacing:.04em}
+.guide-other a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;font-size:14px!important}
 footer{color:rgba(255,255,255,.78)!important}
 .eeru,.hero-eeru,.guide-head{display:flex;gap:12px;align-items:center}
 .hero-eeru img,.guide-head img{animation:eeru-bob 2.6s ease-in-out infinite}
 @keyframes eeru-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@media(prefers-reduced-motion:reduce){.hero-eeru img,.guide-head img{animation:none}}
+@media(prefers-reduced-motion:reduce){
+  .hero-eeru img,.guide-head img{animation:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 .trust-video,.video{max-width:760px!important}
 @media(max-width:640px){
   .lang-pill,.hdr-sales,.sales{display:none!important}
