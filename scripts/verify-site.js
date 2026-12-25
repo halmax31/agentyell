@@ -1230,6 +1230,32 @@ for (const p of PAGES) {
   else pass(`${p}: 動画参照の版数 OK`);
 }
 
+
+section('54. Permissions-Policyと現在地機能の整合');
+{
+  // geo-area.js は navigator.geolocation を使う。Permissions-Policy の
+  // geolocation=() は自サイトでも遮断し「現在地の相場を見る」が必ず失敗する。
+  // 自サイトのみ許可 (self) とし、使わない microphone/camera は遮断を維持する。
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  const pols = (cfg.headers || []).flatMap(h => h.headers || [])
+    .filter(x => x.key === 'Permissions-Policy').map(x => x.value);
+  const geo = fs.readFileSync(path.join(ROOT, 'assets/geo-area.js'), 'utf8');
+  const problems = [];
+  if (!geo.includes('navigator.geolocation')) problems.push('geo-area.jsにgeolocation使用なし（前提変化）');
+  if (!pols.some(p => p.includes('geolocation=(self)'))) problems.push('geolocation=(self) がない');
+  if (pols.some(p => /geolocation=\(\)/.test(p))) problems.push('geolocation=() が残っている');
+  if (!pols.some(p => p.includes('microphone=()') && p.includes('camera=()'))) problems.push('microphone/camera遮断が消えている');
+  if (problems.length === 0) pass('Permissions-Policy: 現在地は自サイトのみ許可・mic/camera遮断 OK');
+  else fail(`Permissions-Policy: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const loads = text.includes('geo-area.js');
+  const box = text.includes('data-geo-area');
+  if (loads === box) pass(`${p}: geo-area読込と現在地ボックスの対応 OK`);
+  else fail(`${p}: geo-area読込(${loads})と現在地ボックス(${box})が不一致`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
