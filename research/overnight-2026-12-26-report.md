@@ -1140,3 +1140,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 修正：resultCtaHTML()を新設し3状態すべてにLINEボタン（既存LIFFリンク、既存文言「名前・電話番号は不要です」、data-track=taiken-result-line、背景#007A00で白文字AA）を電話の上に併記。verify第57節（3状態への付与・リンク先一致）追加。
 - 作るたび診断：①ちゃちさ○既存の緑ボタン型・文言流用 ②数字・図表○既存維持 ③感覚読み○結果直下に大きなLINEボタン、電話も併記 ④CTA○LINE/電話の2択が結果画面で完結、計測はdata-track新設。法務文言/title/meta不変、/akiya/不触。
 - 検証：テスト空間（git worktree）先行（verify全パス＋インラインJS構文OK）→本番ツリー適用、verify 3697/3697、commit 777ea285 push済み。本番はデプロイ遅れで未反映（taiken-result-line 0件、200維持）。
+
+## 第70弾（08:55）
+- 本番反映再確認：第64〜69弾は未反映のまま（字幕VTT・動画404、Permissions-Policy geolocation=()旧値、トップgeo-area参照あり、kyoyu-meigi fonts.css 0件、taiken-result-line 0件、トップ200・Last-Modified 2026-12-25 23:43 UTC）。デプロイ遅れ継続。
+- 診断→実行：lp-ad6本・体験査定のアイコン/manifest欠落。lp-ad6本はapple-touch-icon・favicon.png・manifest無し（icoもsizes無し）で、iPhoneホーム画面追加時に汎用アイコン。taikenもfavicon.png・manifest欠落。標準セットへ統一、生成器build-ad-lp同期。
+- 検証：テスト空間（git worktree）先行（verify第58節追加直後7件失敗→是正後全パス）、verify 3765/3765、commit 00e4e17a push済み（9ファイル、他作業research除外）。
+- 作るたび診断：①ちゃちさ○見た目不変（タブ/ホーム画面のアイコンが正しくなる）②数字・図表○既存維持 ③感覚読み○保存・再訪時に会社アイコンで見分けられる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 残り：第64〜70弾の本番反映再確認。従来の判断要は不変。
