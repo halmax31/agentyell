@@ -936,3 +936,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - インラインスクリプト構文チェックOK、verify-site第32節追加で**1844/1844パス**。commit `8d8e8321` push済み（git add -u・research除外）。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○選択→質問→結果へ現在地が移る ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 残り：第33〜44弾の本番反映再確認（taiken stepQ tabindex／diag.js版数l）。
+
+## 夜通し第45弾：投稿フォームの結果・ステップフォーカス
+- 本番反映再確認（第33〜44弾）：反映済みを実測（diag.js focusFirst・track.js aria-modal・taiken stepQ tabindex、トップ200・Last-Modified 2026-12-25 23:14 UTC）。デプロイ遅れ解消。
+- 診断：ブログコメント（14本）はエラー・完了表示にroleが無く、空欄でも「送信できませんでした」と誤表示、成功時は全入力disabledでフォーカス喪失。口コミ（/voice/）は空欄・送信失敗がalert()、成功時はフォーム非表示でフォーカス喪失、チャットの選択肢・入力boxはステップごとにDOMから消え次ステップへ現在地が移らなかった（第36〜44弾で直した型の未波及）。
+- 実行：ブログはcmtErr role=alert／cmtDone role=status＋tabindex=-1、空欄は「コメントを入力してください。」＋aria-invalid/aria-describedby＋入力欄へフォーカス、成功は完了へ・失敗はエラーへフォーカス（生成器build-cms.js同期、14本へ反映）。口コミはalertをインラインr-err（role=alert）へ置換＋aria-invalid、成功ボックスrole=statusへフォーカス、チャットは次ステップ先頭（選択肢／文面確認）へフォーカス、フォーム⇄チャット切替時も先頭へフォーカス。
+- verify-site第33節追加で**1902/1902パス**。commit `3f6709fe` push済み（git add -u・research除外、17ファイル）。
+- 作るたび診断：①ちゃちさ○見た目不変（エラー文は空欄時のみ正確化）②数字・図表○既存維持 ③感覚読み○エラー理由・完了・次質問が読み上げとフォーカスで分かる ④CTA○導線・計測・送信内容・文言（法務）不変。title/meta不変、/akiya/不触。
+- 残り：第45弾の本番反映再確認（voice r-err／blog cmtErr role=alert）。
