@@ -505,6 +505,44 @@ section('18. エリア・地区データ・links・voiceの体験査定導線');
   }
 }
 
+// ---------- 19. skip link（2026-12-26夜通し第30弾A） ----------
+// キーボード利用者がヘッダー・メニューを飛ばして本文へ行ける入口が全ページに無かった。
+// 共通CSS(site-polish.css)の表示制御と、各ページ先頭のリンク＋飛び先#main、
+// 生成器4本の同期を維持する。対象は追跡HTMLのうち共通CSSを読む公開ページ
+// （内部ページ・researchは共通CSSなしのため対象外）。
+section('19. skip link');
+{
+  const css = fs.readFileSync(path.join(ROOT, 'assets/site-polish.css'), 'utf8');
+  const problems = [];
+  if (!css.includes('.skip-link{')) problems.push('.skip-link定義なし');
+  if (!css.includes('.skip-link:focus{')) problems.push('.skip-link:focusなし');
+  if (!css.includes('#main:focus{')) problems.push('#main:focusなし');
+  for (const g of ['scripts/build-cms.js', 'scripts/bake-data.js', 'scripts/build-lp.js', 'scripts/build-ad-lp.js']) {
+    if (!fs.readFileSync(path.join(ROOT, g), 'utf8').includes('class="skip-link"')) problems.push(`${g}にskip-linkなし`);
+  }
+  if (problems.length === 0) pass('共通CSS・生成器4本: skip link OK');
+  else fail(`skip link基盤: ${problems.join(', ')}`);
+}
+{
+  let tracked = [];
+  try {
+    tracked = require('child_process').execFileSync('git', ['ls-files', '*.html'], { cwd: ROOT, encoding: 'utf8' })
+      .split('\n').filter(Boolean);
+  } catch (e) { tracked = [...PAGES, ...LP_AD_PAGES]; }
+  for (const p of tracked) {
+    const text = readPage(p);
+    if (!text.includes('site-polish.css')) continue;
+    const problems = [];
+    if (!/<body[^>]*>\s*<a class="skip-link" href="#main">[^<]+<\/a>/.test(text)) problems.push('body先頭にskip linkなし');
+    if ((text.match(/class="skip-link"/g) || []).length !== 1) problems.push('skip linkが1件でない');
+    if ((text.match(/id="main"/g) || []).length !== 1) problems.push('id="main"が1件でない');
+    if (!/id="main" tabindex="-1"/.test(text)) problems.push('#mainにtabindex=-1なし');
+    if (text.includes('site-polish.css?v=20261226j')) problems.push('site-polish.css旧版数のまま');
+    if (problems.length === 0) pass(`${p}: skip link OK`);
+    else fail(`${p}: ${problems.join(', ')}`);
+  }
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

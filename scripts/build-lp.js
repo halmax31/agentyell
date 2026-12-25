@@ -292,13 +292,13 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
     '<link rel="stylesheet" href="/assets/cms.css?v=20261226i">',
     `<link rel="stylesheet" href="/assets/lp.css?v=20261226h">`,
     v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261226g">' : '',
-    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226j">',
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226k">',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}"${srcsetAttr(heroM[1], true).replace(' srcset=', ' imagesrcset=').replace(' sizes=', ' imagesizes=')} fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
   return `${TPL.head.replace(/<link[^>]*megamenu\.css[^>]*>\n?/g, '').replace(/<script[^>]*megamenu\.js[^>]*><\/script>\n?/g, '')
     // 同意バナー圧縮（2026-12-26）反映のため consent.js の版を上げる（文言・同意ロジック不変、担当O）
-    .replace('/assets/consent.js?v=20261217', '/assets/consent.js?v=20261226')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n${v2 ? '' : LP_HEAD + '\n'}<main class="lp">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${v2 ? '<script src="/assets/satei-switch.js?v=20261213a" defer></script>\n' : ''}<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
+    .replace('/assets/consent.js?v=20261217', '/assets/consent.js?v=20261226')}\n${meta}\n</head>\n<body data-lp="${esc(lp)}">\n<a class="skip-link" href="#main">本文へスキップ</a>\n${v2 ? '' : LP_HEAD + '\n'}<main class="lp" id="main" tabindex="-1">\n${main}\n</main>\n${LP_FOOT}\n${MCTA_HTML}\n${TPL.script}\n${v2 ? '<script src="/assets/satei-switch.js?v=20261213a" defer></script>\n' : ''}<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
 }
 
 // ---------- CTA ----------
@@ -1549,7 +1549,7 @@ function pageIntl(lang, L, main) {
     '<link rel="stylesheet" href="/assets/lp-intl.css?v=20261226b">',
     // site-polish は日本語LPの page() にだけ入っていて pageIntl に無く、英語版は手当て・
     // zh/koは未適用・再生成で英語版も消える状態だった（2026-12-26原因特定）。3言語共通で入れる
-    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226j">',
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226k">',
     jld(crumbLd([['AGEnt-YeLL', '/'], [L.crumb, p]])),
   ].filter(Boolean).join('\n');
   const langNav = [['en', 'English'], ['zh', '简体中文'], ['ko', '한국어']]
@@ -1570,7 +1570,7 @@ function pageIntl(lang, L, main) {
 <a class="ix-bar-mail" href="${ixMailHref(L)}" data-lp-cta="bar" data-kind="mail">${L.barMail}</a>
 <a class="ix-bar-form" href="/form/" data-lp-cta="bar" data-kind="assess">${L.barForm}</a>
 </nav>`;
-  return `${head}\n${meta}\n</head>\n<body data-lp="buy-japan-${lang}">\n${header}\n<main class="ix">\n${main}\n</main>\n${footer}\n${bar}\n<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
+  return `${head}\n${meta}\n</head>\n<body data-lp="buy-japan-${lang}">\n<a class="skip-link" href="#main">${{ en: 'Skip to main content', zh: '跳至主要内容', ko: '본문으로 건너뛰기' }[lang] || '本文へスキップ'}</a>\n${header}\n<main class="ix" id="main" tabindex="-1">\n${main}\n</main>\n${footer}\n${bar}\n<script src="/assets/lp.js" defer></script>\n</body>\n</html>\n`;
 }
 
 // ---------- 外国人LPのセクション部品 ----------

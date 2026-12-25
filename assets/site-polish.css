@@ -77,6 +77,12 @@ footer{color:rgba(255,255,255,.78)!important}
 #ae-consent-setting{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
 .lang-card a,.cta-primary{display:inline-flex;align-items:center;min-height:44px}
 .lang-switcher a{display:inline-flex;align-items:center;min-height:44px;color:#666!important}
+/* 夜通し第30弾A: skip link（全ページ欠落だった）。通常は画面外に置き、
+   キーボードフォーカス時だけ左上に出す。見た目・レイアウトは通常時不変。
+   飛び先(#main)はtabindex=-1でフォーカスを受けるが、全面アウトラインは出さない */
+.skip-link{position:fixed;top:-100px;left:12px;z-index:10000;display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;background:#0F2660;color:#fff;font-weight:700;font-size:15px;line-height:1.4;text-decoration:none;border-radius:0 0 10px 10px}
+.skip-link:focus{top:0;color:#fff}
+#main:focus{outline:none!important;box-shadow:none!important}
 /* 夜通し第28弾A: 印刷CSS（@media printが全ページ欠落だった）。
    50〜60代が家族・銀行・士業へ紙で持っていく場面用。画面表示は不変。
    背景色はブラウザ既定で印刷されないため、紺地・写真上の白文字が紙で消える問題を
@@ -85,7 +91,7 @@ footer{color:rgba(255,255,255,.78)!important}
   @page{margin:12mm}
   *,*::before,*::after{background:#fff!important;color:#111!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
   body{font-size:11pt;line-height:1.7}
-  .hnav,.mm-nav,.lang-pill,.m-cta,#float,.float,.ft-links,.ft-sns,.ft-legal-links,
+  .skip-link,.hnav,.mm-nav,.lang-pill,.m-cta,#float,.float,.ft-links,.ft-sns,.ft-legal-links,
   #ae-consent-banner,#ae-consent-setting,video,iframe,.trust-video,.guide-other{display:none!important}
   a{color:#111!important;text-decoration:underline}
   img{max-width:100%!important;height:auto!important}

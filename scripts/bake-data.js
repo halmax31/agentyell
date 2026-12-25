@@ -404,11 +404,11 @@ function frame(tpl, o) {
     `<meta name="twitter:image" content="${SITE}/assets/og.png">`,
     '<link rel="stylesheet" href="/assets/cms.css?v=20261226i">',
     // site-polish（2026-12-26 担当K）: AA色・focus-visible・小文字下限を地区/dataへ波及。版数は他ページ最新に合わせる
-    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226j">',
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226k">',
     PAGE_CSS,
     ...(o.ld || []).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`),
   ].join('\n');
-  return `${tpl.head}\n${meta}\n</head>\n<body>\n${tpl.header}\n<main>\n${o.main}\n</main>\n${tpl.footer}\n${MCTA_HTML}\n${tpl.script}\n</body>\n</html>\n`;
+  return `${tpl.head}\n${meta}\n</head>\n<body>\n<a class="skip-link" href="#main">本文へスキップ</a>\n${tpl.header}\n<main id="main" tabindex="-1">\n${o.main}\n</main>\n${tpl.footer}\n${MCTA_HTML}\n${tpl.script}\n</body>\n</html>\n`;
 }
 
 function districtRow(d, citySlug, soldCount, scaleMax) {

@@ -499,7 +499,7 @@
 <link rel="stylesheet" href="/assets/revamp.css?v=20261226f">
 <link rel="stylesheet" href="/assets/impact.css?v=20261226g">
 <link rel="stylesheet" href="/assets/megamenu.css?v=20261226g">
-<link rel="stylesheet" href="/assets/site-polish.css?v=20261226j">
+<link rel="stylesheet" href="/assets/site-polish.css?v=20261226k">
 <script src="/assets/megamenu.js?v=20261226a" defer></script>
 <script src="/assets/track.js?v=20261226i" defer></script>
 <!-- 診断シートは初期表示に不要なため load後のidle/スクロール/操作で遅延読込（2026-12-26性能P2。CSS→JS順で無地表示を防ぐ） -->
@@ -508,6 +508,7 @@
 <script src="/assets/geo-area.js?v=20261211c" defer></script>
 </head>
 <body data-section="area-top">
+<a class="skip-link" href="#main">本文へスキップ</a>
     <!-- Header -->
     <header>
         <a href="/" class="logo"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" class="logo-img" width="1000" height="287"></picture></a>
@@ -565,7 +566,7 @@
 </nav>
     
     <!-- Main Content -->
-    <main data-track="area-content">
+    <main data-track="area-content" id="main" tabindex="-1">
         <h1>対応エリア一覧</h1>
         <p class="subtitle">拠点は兵庫県川西市。対応は兵庫・大阪・京都を中心に、奈良・滋賀・和歌山など関西の物件もまずはご相談ください。下の11市・町は、地区相場データを公開しているメインエリアです。</p>
         <div style="display:flex;align-items:center;gap:12px;margin:18px auto;max-width:760px;text-align:left"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy" style="width:56px;height:56px;object-fit:contain;flex:none"><p style="margin:0;background:#fff7fa;border:1.5px solid #f6c3d8;border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.6;color:#0F2660">ぼく、エールくん。“自分の家はいくら？”の答えは地区で変わるよ。まずは自分の市・地区の相場から見てみてね。</p></div>
