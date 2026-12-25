@@ -977,6 +977,7 @@ ${list.length ? resultsStats(list) : ''}
     <p style="font-weight:700;margin-bottom:8px">AGEnt-YeLLで売却・購入された方へ</p>
     <p style="font-size:14px;line-height:1.9;margin-bottom:14px">よろしければ、率直なご感想をお聞かせください。いただいた声は、掲載の許可を確認したうえで「お客様の声」に載せます。相談だけされた方のご感想も歓迎です。特典・謝礼はありません。星の数や内容の指定もありません。良かった点も気になった点も、自由にお書きください。</p>
     <a href="/voice/#review-form" data-track="results-voice-request" style="display:inline-block;background:#fff;border:2px solid var(--navy,#1c3b8c);color:var(--navy,#1c3b8c);font-weight:700;padding:11px 24px;border-radius:999px;text-decoration:none">お客様の声を投稿する →</a>
+    <a href="https://g.page/r/CRshGtYBdqaQECE/review" target="_blank" rel="noopener" data-track="results-google-review" style="display:inline-block;background:#fff;border:2px solid var(--navy,#1c3b8c);color:var(--navy,#1c3b8c);font-weight:700;padding:11px 24px;border-radius:999px;text-decoration:none;margin:6px 0 0">Google口コミを投稿する →</a>
   </div>
 </div>`;
   return page({
