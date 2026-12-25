@@ -1072,3 +1072,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 本番実測: push直後時点で未反映（トップ geo-area.css版数f・site-polish.css版数k・track.js版数q、トップ200維持）。第54〜60弾まとめてデプロイ遅れ。
 - 作るたび診断: ①ちゃちさ○見た目不変（版数行のみ）②数字・図表○既存維持 ③感覚読み○表示・操作不変、トップに最新CSSが届く ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 残り: 第54〜60弾の本番反映再確認（site-polish.css版数l・forced-colors／form `role="checkbox"`／字幕VTT／voice radiogroup・lp-ad check-title／kaitori相互リンク／track.js版数r・ae-contact-link／geo-area.css版数g・mobile.css版数統一）。従来の判断要は不変: 実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+## 夜通し第61弾：aria-hidden内のフォーカス要素整理（takeover inert・査定パネル入力欄）
+- 本番反映再確認（第54〜60弾）: 未反映のまま。トップ・form・voice・about・blog/kaitori-chukai-1とも200、トップの版数はsite-polish.css `20261226k`・track.js `20261226q`・geo-area.css `20261226f`、form `role="checkbox"` 0件、voice radiogroup 0件、字幕VTT 404、前編に「売却実績12件」残存。Last-Modifiedはトップ2026-12-25 23:28 UTC。デプロイ遅れ継続。
+- 診断: 追跡HTML282件でaria-hidden配下のフォーカス可能要素を走査し、体験査定takeoverのボタン3件だけが該当（閉時はvisibility:hidden＋aria-hiddenだがinert無し、第39弾ドロワーで直した型の未波及）。あわせて査定入口パネル（トップ・links・lp/sozoku）は非表示側のa/buttonだけTab対象外にしており、トップのパネル内入力欄がaria-hiddenのままTabで入れる状態だった。元のtabindex=-1要素も復帰時に外れてしまう作りだった。
+- 実行: takeoverに初期inert、開く時にinert解除してからCTAへフォーカス、閉じる時にinert付与（結果へのフォーカス復帰は従来どおり）。satei-switch.jsの対象を `a[href],button,input,select,textarea,[tabindex]` へ拡大し、元のtabindexを保持して復帰。版数satei-switch.js `20261226a→b` を3ページ＋生成器build-lp.jsへ同期。テスト空間（git worktree）で先行検証（tabindex保持・復帰の最小テスト、verify全パス）してから本番ツリーへ適用。
+- 検証: verify-site第49節追加で **2830/2830パス**。commit `dfb062e3`（7ファイル、他作業research除外）push済み。
+- 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○閉じた画面・非表示パネルへTabや読み上げで迷い込まない ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 残り: 第54〜61弾の本番反映再確認（site-polish.css版数l・forced-colors／form `role="checkbox"`／字幕VTT／voice radiogroup・lp-ad check-title／kaitori相互リンク／track.js版数r・ae-contact-link／geo-area.css版数g／takeover inert・satei-switch.js版数b）。従来の判断要は不変: 実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
