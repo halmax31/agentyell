@@ -381,3 +381,12 @@ consent/lp.css/cms.css版数統一、トップ動画5.7MB→1.3MB、法務注記
 ## 担当W完了 cc7dd2cd LP動画
 動画ゼロLP10本に15秒動画組込、buy-japan h3役割分け、verify322/322、本番確認。
 - 公開完了（担当U2）: commit 4e0c7399 push済み。本番実測: summary4件（困りごと・売り方/実績・会社・コラム/その他/市・町から選ぶ）反映、data-track56件がリポジトリと完全一致、href差分は担当XのCSS版数20261226f分のみ。390px実測は同一内容のローカル描画（ヘッドレスから本番へ接続不可のため）。
+
+## 担当U2完了 4e0c7399 トップ導線
+初期表示リンク77→57、details4塊化、削除0本、verify322/322、本番確認。
+
+## 担当V完了 f7e1a4c3 akiya図解化
+税額バー・相続登記タイムライン・手数料バー・流れレール、CTA初出是正、verify322/322、本番確認。残り: diag FAB被り。
+- 公開完了（担当X）: commit 4891a3f0 push済み。本番実測: トップ/LP urenai/area川西とも変更CSS版数20261226f反映、本番assets 10 CSSの旧色はsite-polishのbtn-gw属性セレクタ1件のみ（他9ファイル0件）。
+## 担当X完了 4891a3f0 旧色二重管理解消
+assets旧色126件→AA色、--pink再定義、site-polish上書きはinline分のみ、版数20261226f統一、computed前後同一（装飾・area改善除く）、verify322/322、本番確認。残存旧色1件（意図的セレクタ）。
