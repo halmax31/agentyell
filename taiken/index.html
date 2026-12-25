@@ -516,7 +516,7 @@ html{scroll-behavior:auto}
 </div>
 
 <!-- ===== result ===== -->
-<section class="result" id="result" aria-label="査定結果">
+<section class="result" id="result" aria-label="査定結果" tabindex="-1">
 <div class="receipt" id="receipt"></div>
 <div class="result-nav">
 <button class="btn amber" id="ctaBtn" type="button">あと2つを入れて、幅を縮める →</button>
@@ -1078,18 +1078,28 @@ $("tkCta").focus({preventScroll:true});
 }
 function closeTakeover(showSticky){
 var tk=$("takeover");
+var wasShown=tk.classList.contains("show");
 tk.classList.remove("show"); tk.setAttribute("aria-hidden","true");
 document.body.style.overflow="";
 if(showSticky){
 $("stickyCta").classList.add("show");
 document.body.classList.add("has-sticky");
+if(wasShown) $("result").focus({preventScroll:true});
 }
 }
 $("tkClose").addEventListener("click",function(){closeTakeover(true);});
 $("tkDismiss").addEventListener("click",function(){closeTakeover(true);});
 $("tkCta").addEventListener("click",function(){closeTakeover(false);openApply();});
 document.addEventListener("keydown",function(e){
-if(e.key==="Escape"&&$("takeover").classList.contains("show")) closeTakeover(true);
+if(!$("takeover").classList.contains("show")) return;
+if(e.key==="Escape") closeTakeover(true);
+if(e.key==="Tab"){
+var items=Array.prototype.filter.call($("takeover").querySelectorAll("button,a[href]"),function(el){return el.offsetParent!==null;});
+if(!items.length) return;
+var first=items[0],last=items[items.length-1];
+if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+}
 });
 
 function showResult(){

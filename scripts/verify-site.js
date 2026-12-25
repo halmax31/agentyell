@@ -634,6 +634,22 @@ section('24. 査定フォームのエラー読み上げ');
   else fail(`form/index.html: ${problems.join(', ')}`);
 }
 
+section('25. 動的表示の読み上げ（管理相談・口コミ入力・体験査定ダイアログ）');
+{
+  const kanri = readPage('akiya/kanri/index.html');
+  const voice = readPage('voice/index.html');
+  const taiken = readPage('taiken/index.html');
+  const problems = [];
+  if (!kanri.includes('id="m-error" role="alert"')) problems.push('kanri m-errorにrole=alertなし');
+  if (!kanri.includes("setAttribute('aria-invalid','true')")) problems.push('kanri aria-invalid配線なし');
+  if (!kanri.includes('id="m-done" role="status" tabindex="-1"')) problems.push('kanri完了表示の読み上げなし');
+  if (!voice.includes('aria-label=\"\'+esc(ph)+\'\"')) problems.push('voice入力欄ラベルなし');
+  if (!taiken.includes('id="result" aria-label="査定結果" tabindex="-1"')) problems.push('taiken結果へフォーカス復帰先なし');
+  if (!taiken.includes('e.key==="Tab"')) problems.push('taikenダイアログのTab循環なし');
+  if (problems.length === 0) pass('動的表示の読み上げ配線 OK');
+  else fail(`動的表示の読み上げ: ${problems.join(', ')}`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

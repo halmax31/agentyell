@@ -598,7 +598,7 @@ document.getElementById('gmap-post-btn').addEventListener('click',()=>{
   }
   function textIn(ph,btnLabel,allowSkip,fn){
     const box=document.createElement('div');box.className='rvc-input';
-    box.innerHTML='<textarea rows="3" maxlength="600" placeholder="'+esc(ph)+'"></textarea><div class="rvc-actions"><button type="button" class="rvc-next">'+esc(btnLabel)+'</button>'+(allowSkip?'<button type="button" class="rvc-skip">ない・スキップ</button>':'')+'</div>';
+    box.innerHTML='<textarea rows="3" maxlength="600" aria-label="'+esc(ph)+'" placeholder="'+esc(ph)+'"></textarea><div class="rvc-actions"><button type="button" class="rvc-next">'+esc(btnLabel)+'</button>'+(allowSkip?'<button type="button" class="rvc-skip">ない・スキップ</button>':'')+'</div>';
     log.appendChild(box);reveal(box);
     const ta=box.querySelector('textarea');
     if(window.matchMedia&&matchMedia('(pointer: fine)').matches)ta.focus();

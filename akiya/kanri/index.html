@@ -197,11 +197,11 @@ footer{background:#020810;color:rgba(255,255,255,.62);padding:38px 0 28px;text-a
 <div class="field full"><label for="m-note">備考・気になっていること <span class="opt">任意</span></label><textarea id="m-note" name="note" rows="4" maxlength="500" placeholder="遠方で通えない、相続登記がまだ、費用だけ知りたい、など"></textarea></div>
 </div>
 <span style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" id="m-website" tabindex="-1" autocomplete="off"></label></span>
-<div class="form-error" id="m-error" hidden></div>
+<div class="form-error" id="m-error" role="alert" hidden></div>
 <p class="consent">送信すると、<a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとして扱います。相談だけでもOKで、管理契約の申込にはなりません。</p>
 <div class="submit-wrap"><button class="btn btn-pink" type="submit" id="m-submit">相談内容を送る（申込ではありません）</button></div>
 </form>
-<div class="form-done" id="m-done" hidden><strong>ご相談を受け付けました。</strong><br>管理契約の申込ではありません。内容を確認し、担当者よりご連絡します。お急ぎの場合は <a href="tel:0727028043">072-702-8043</a> へお電話ください。</div>
+<div class="form-done" id="m-done" role="status" tabindex="-1" hidden><strong>ご相談を受け付けました。</strong><br>管理契約の申込ではありません。内容を確認し、担当者よりご連絡します。お急ぎの場合は <a href="tel:0727028043">072-702-8043</a> へお電話ください。</div>
 </div>
 </div></section>
 <script>
@@ -209,7 +209,7 @@ footer{background:#020810;color:rgba(255,255,255,.62);padding:38px 0 28px;text-a
   var loaded=Date.now();
   var form=document.getElementById('management-form');
   if(!form)return;
-  function showError(msg,id){var e=document.getElementById('m-error');e.textContent=msg;e.hidden=false;var el=document.getElementById(id);if(el)el.focus();}
+  function showError(msg,id){var e=document.getElementById('m-error');e.textContent=msg;e.hidden=false;form.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby');});var el=document.getElementById(id);if(el){el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby','m-error');el.focus();}}
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
     var location=document.getElementById('m-location').value.trim();
@@ -223,7 +223,7 @@ footer{background:#020810;color:rgba(255,255,255,.62);padding:38px 0 28px;text-a
     if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showError('メールアドレスの形式を確認してください。','m-email');
     if(tel&&!/^0\d{9,10}$/.test(tel.replace(/[^0-9]/g,'')))return showError('電話番号の形式を確認してください。','m-tel');
     if(!email&&!tel)return showError('連絡先として、メールアドレスか電話番号のどちらかを入力してください。','m-email');
-    document.getElementById('m-error').hidden=true;
+    document.getElementById('m-error').hidden=true;form.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby');});
     var btn=document.getElementById('m-submit');btn.disabled=true;btn.textContent='送信中…';
     fetch('https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec',{
       method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -232,7 +232,7 @@ footer{background:#020810;color:rgba(255,255,255,.62);padding:38px 0 28px;text-a
         preferred:document.getElementById('m-preferred').value,note:document.getElementById('m-note').value.trim(),
         website:document.getElementById('m-website').value||'',elapsed:Date.now()-loaded})
     }).then(function(){
-      form.hidden=true;document.getElementById('m-done').hidden=false;
+      form.hidden=true;var done=document.getElementById('m-done');done.hidden=false;done.focus();
       if(typeof gtag==='function')gtag('event','management_consult_submit',{page:location.pathname});
       if(typeof window.clarity==='function')window.clarity('event','management-consult-submit');
     }).catch(function(){
