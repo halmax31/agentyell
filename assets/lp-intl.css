@@ -2,18 +2,29 @@
    scripts/build-lp.js の pageIntl / ix* 部品とセット。
    方針: LPらしく大胆に — 全面写真ヒーロー、特大タイポ、数字の帯、色面のリズム。
    スマホ基準で組み、PCは広げる。色はサイト共通の --navy / --pink を使う。 */
-.ix{--ix-ink:var(--text-dark,#1a1a2e);--ix-muted:var(--gray-text,#5a5a6a);--ix-line:var(--border-gray,#E0DDD5);--ix-warm:var(--cream,#F8F5F0);--ix-navy:var(--navy,#1C3B8C);--ix-navy-d:var(--navy-d,#0F2660);--ix-deep:var(--navy-deep,#071d4d);--ix-pink:var(--pink,#E84080);font-family:var(--sans,'Noto Sans JP',sans-serif);font-size:16px;line-height:1.85;color:var(--ix-ink);padding-bottom:64px}
+/* 変数は body に置く: ヘッダー/フッター/固定バーは main.ix の外にあり、.ix 内だけだと
+   var(--ix-*) が無効になって言語切替の現在地（白文字・背景なし）や固定バーの
+   メールボタン（白地に白文字）が見えなくなっていた（2026-12-26実測）。
+   --ix-pink は白文字CTAのコントラストAA用に濃い方（#C93366/白=5.06:1） */
+body[data-lp^="buy-japan"]{--ix-ink:var(--text-dark,#1a1a2e);--ix-muted:var(--gray-text,#5a5a6a);--ix-line:var(--border-gray,#E0DDD5);--ix-warm:var(--cream,#F8F5F0);--ix-navy:var(--navy,#1C3B8C);--ix-navy-d:var(--navy-d,#0F2660);--ix-deep:var(--navy-deep,#071d4d);--ix-pink:#C93366}
+.ix{font-family:var(--sans,'Noto Sans JP',sans-serif);font-size:16px;line-height:1.85;color:var(--ix-ink);padding:0 0 64px;max-width:none;margin:0}
+/* ↑ テンプレ(sell/index.html)の main{padding:48px 24px} が main.ix に漏れてヒーローが
+   左右16px+上24px絞られていた（2026-12-26実測）。全面写真の設計どおりリセットする */
 .ix a{color:var(--ix-navy)}
 .ix-in{max-width:920px;margin:0 auto;padding:0 20px}
 
 /* ヘッダー（最小クローム） */
-.ix-head{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--ix-line)}
+/* padding/display はテンプレの header{padding:12px 16px;display:flex} 漏れのリセット */
+.ix-head{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--ix-line);padding:0;display:block}
 .ix-head-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.ix-logo{flex:none;line-height:0}
 .ix-logo img{height:34px;width:auto;display:block}
-.ix-lang{margin-left:auto;display:flex;gap:2px}
-.ix-lang a{font-size:13px;font-weight:700;color:var(--ix-muted);text-decoration:none;padding:7px 9px;border-radius:999px}
+/* 言語切替: nowrap+flex:none が無いと flex の縮小で簡体中文/한국어 が1文字ずつ縦書きに崩れ、
+   ヘッダーが141pxに膨らんで横スクロールも出ていた（2026-12-26実測 360/390px） */
+.ix-lang{margin-left:auto;display:flex;gap:2px;flex:none}
+.ix-lang a{font-size:13px;font-weight:700;color:var(--ix-muted);text-decoration:none;padding:7px 9px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 .ix-lang a.on{background:var(--ix-navy);color:#fff}
-.ix-head-mail{font-size:13.5px;font-weight:700;color:#fff!important;background:var(--ix-pink);text-decoration:none;padding:9px 14px;border-radius:999px;white-space:nowrap}
+.ix-head-mail{font-size:13.5px;font-weight:700;color:#fff!important;background:var(--ix-pink);text-decoration:none;padding:9px 14px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;flex:none}
 
 /* ヒーロー */
 .ix-hero{background:var(--ix-deep);color:#fff}
@@ -24,9 +35,12 @@
 .ix-hero-body{padding:6px 0 8px;margin-top:-64px;position:relative;z-index:2}
 .ix-kicker{font-size:13px;font-weight:900;letter-spacing:.16em;color:var(--ix-pink);margin-bottom:12px}
 .ix-hero .ix-kicker{display:inline-block;background:var(--ix-pink);color:#fff;padding:5px 12px;border-radius:4px;letter-spacing:.12em}
-.ix-h1{font-family:var(--serif,'Noto Serif JP',serif);font-size:clamp(30px,7.4vw,52px);line-height:1.35;font-weight:700;margin-bottom:18px}
-.ix-h1 em{font-style:normal;color:var(--ix-pink)}
-.ix-lead{font-size:16.5px;line-height:1.95;color:rgba(255,255,255,.92);margin-bottom:24px}
+/* color:#fff はテンプレの h1{color:紺} 漏れ対策（紺地に紺文字で見出しが読めなかった）。
+   em は紺地用に明るいピンク（#FF8FB5/#071d4d は高コントラスト） */
+.ix-h1{font-family:var(--serif,'Noto Serif JP',serif);font-size:clamp(30px,7.4vw,52px);line-height:1.35;font-weight:700;margin-bottom:18px;color:#fff}
+.ix-h1 em{font-style:normal;color:#FF8FB5}
+/* リードはCTAの下（2026-12-26: 見出し→主CTAを初回表示に入れるため順序変更。文言不変） */
+.ix-lead{font-size:16.5px;line-height:1.95;color:rgba(255,255,255,.92);margin:18px 0 4px}
 .ix-lead b{color:#fff;font-size:1.12em}
 
 /* CTA */
@@ -43,7 +57,7 @@
 /* 数字の帯 */
 .ix-stats{border-top:1px solid rgba(255,255,255,.16);margin-top:26px;padding:22px 0 18px}
 .ix-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
-.ix-stat b{display:block;font-family:var(--disp,'DM Serif Display',serif);font-size:clamp(26px,6vw,38px);line-height:1.1;color:var(--ix-pink);font-weight:400}
+.ix-stat b{display:block;font-family:var(--disp,'DM Serif Display',serif);font-size:clamp(26px,6vw,38px);line-height:1.1;color:#FF8FB5;font-weight:400}
 .ix-stat span{display:block;font-size:13px;line-height:1.6;color:rgba(255,255,255,.82);margin-top:4px}
 .ix-fx{max-width:920px;margin:14px auto 0;padding:0 20px;font-size:12px;color:rgba(255,255,255,.6)}
 
@@ -108,15 +122,35 @@
 .ix-phone{font-size:13.5px;color:rgba(255,255,255,.75);margin-top:14px}
 
 /* フッター */
-.ix-foot{background:#050f2c;color:rgba(255,255,255,.78);padding:34px 0 96px;font-size:13.5px;line-height:1.9}
+.ix-foot{background:#050f2c;color:rgba(255,255,255,.78);padding:34px 0 96px;font-size:13.5px;line-height:1.9;text-align:left;margin-top:0}
 .ix-foot-name{font-weight:900;color:#fff;font-size:15px;margin-bottom:6px}
 .ix-foot-note{margin-top:12px;font-size:12px;color:rgba(255,255,255,.55)}
 
 /* スマホ固定CTAバー */
-.ix-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--ix-line);box-shadow:0 -4px 18px rgba(15,38,96,.10)}
-.ix-bar a{flex:1;text-align:center;text-decoration:none;font-weight:900;font-size:15px;border-radius:10px;padding:13px 8px}
+/* margin:0 はテンプレ nav{margin-left:40px} 漏れ対策（バーが右に40pxずれていた） */
+.ix-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:8px;margin:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--ix-line);box-shadow:0 -4px 18px rgba(15,38,96,.10)}
+.ix-bar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;line-height:1.35;text-align:center;text-decoration:none;font-weight:900;font-size:15px;border-radius:10px;padding:10px 8px}
 .ix-bar-mail{background:var(--ix-pink);color:#fff!important}
 .ix-bar-form{background:#fff;color:var(--ix-navy)!important;border:2px solid var(--ix-navy)}
+
+/* スマホ: ヘッダー1行化＋ヒーロー圧縮（見出し・主CTAを初回表示に入れる型 2026-12-26）
+   写真46svh→24svh、見出し27px、CTAは見出し直下（生成器 ixHero の順序）。
+   ヘッダーのメールボタンは固定バー＋ヒーローCTAと同導線のためスマホでは出さない */
+@media (max-width:640px){
+  .ix-head-in{padding:8px 14px;gap:8px}
+  .ix-logo img{height:30px}
+  .ix-lang a{padding:7px 8px}
+  .ix-head-mail{display:none}
+  .ix-hero-fig img{height:24svh;min-height:168px}
+  .ix-hero-fig figcaption{bottom:auto;top:8px;text-shadow:0 1px 6px rgba(7,29,77,.8)}
+  .ix-hero-body{margin-top:-40px;padding:0 0 4px}
+  .ix-hero .ix-kicker{font-size:12px;letter-spacing:.08em;margin-bottom:10px}
+  .ix-h1{font-size:27px;line-height:1.38;margin-bottom:14px}
+  .ix-cta-row{margin:0 0 6px}
+  .ix-btn{padding:13px 16px}
+  .ix-lead{font-size:15.5px;line-height:1.8;margin-top:16px}
+  .ix-stats{margin-top:18px;padding:18px 0 16px}
+}
 
 /* PC */
 @media (min-width:760px){

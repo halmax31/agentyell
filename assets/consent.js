@@ -88,19 +88,22 @@
     banner.id = 'ae-consent-banner';
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', '広告の計測への同意のお願い');
+    // 見た目だけ圧縮（2026-12-26: 初回表示の下37〜42%を占有していた）。文言・同意ロジックは不変。
+    // ボタンは44px（タップ下限）維持、本文14px/行高1.55、余白を詰めて占有率を下げる
     banner.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#fff;color:#222;' +
-      'border-top:2px solid #2b6cb0;box-shadow:0 -4px 20px rgba(0,0,0,.18);padding:16px;' +
-      'font-size:16px;line-height:1.7;box-sizing:border-box';
+      'border-top:2px solid #2b6cb0;box-shadow:0 -4px 20px rgba(0,0,0,.18);' +
+      'padding:12px 16px calc(12px + env(safe-area-inset-bottom));' +
+      'font-size:14px;line-height:1.55;box-sizing:border-box';
     banner.innerHTML =
       '<div style="max-width:760px;margin:0 auto">' +
-      '<p style="margin:0 0 10px">サイトの使いやすさの改善と広告の効果測定のため、閲覧したページや操作の情報を、' +
+      '<p style="margin:0 0 8px">サイトの使いやすさの改善と広告の効果測定のため、閲覧したページや操作の情報を、' +
       'Microsoft（Clarity）とMeta（Facebook・Instagramの運営会社）へ送ってもよろしいですか。送信先は米国です。' +
       'お名前・住所・電話番号などは送りません。同意しなくても、査定や相談などすべての機能をご利用いただけます。' +
       '詳しくは<a href="/privacy/#s7" style="color:#2b6cb0;text-decoration:underline">プライバシーポリシー</a>をご覧ください。</p>' +
-      '<div style="display:flex;gap:12px">' +
-      '<button type="button" id="ae-consent-yes" style="flex:1;min-height:52px;font-size:17px;font-weight:700;' +
+      '<div style="display:flex;gap:10px">' +
+      '<button type="button" id="ae-consent-yes" style="flex:1;min-height:44px;font-size:16px;font-weight:700;' +
       'border-radius:10px;border:2px solid #2b6cb0;background:#2b6cb0;color:#fff;cursor:pointer">同意する</button>' +
-      '<button type="button" id="ae-consent-no" style="flex:1;min-height:52px;font-size:17px;font-weight:700;' +
+      '<button type="button" id="ae-consent-no" style="flex:1;min-height:44px;font-size:16px;font-weight:700;' +
       'border-radius:10px;border:2px solid #2b6cb0;background:#fff;color:#2b6cb0;cursor:pointer">同意しない</button>' +
       '</div></div>';
     document.body.appendChild(banner);
