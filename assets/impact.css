@@ -574,9 +574,9 @@
 /* ============================================================
    9. ヘッダー整理＋営業電話リンク（全ページ共通）
    ============================================================ */
-.hdr-sales{display:inline-flex;flex-direction:column;align-items:flex-end;gap:0;line-height:1.25;text-decoration:none;color:#8a8fa3;white-space:nowrap;flex:none}
+.hdr-sales{display:inline-flex;flex-direction:column;align-items:flex-end;gap:0;line-height:1.25;text-decoration:none;color:#565B70;white-space:nowrap;flex:none}
 .hdr-sales span{font-size:13.5px;font-weight:600;letter-spacing:.04em}
-.hdr-sales b{font-size:13.5px;font-weight:700;color:#6b7089;font-variant-numeric:tabular-nums}
+.hdr-sales b{font-size:13.5px;font-weight:700;color:#454A5E;font-variant-numeric:tabular-nums}
 .hdr-sales:hover b{color:var(--navy,#1C3B8C)}
 @media (max-width:860px){
   /* 角丸の浮いた板感を消し、影を薄く */

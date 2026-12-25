@@ -113,7 +113,7 @@ h3.lp-facts-h,h3.lp-fit-h,h3.lp-vs-place,h3.lp-after-h{font-size:inherit}
 
 /* 比較表・台帳・小さな表 */
 .lp-ledger-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px -20px;padding:0 20px}
-.lp-compare,.lp-ledger,.lp-mini{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6;background:#fff}
+.lp-compare,.lp-ledger,.lp-mini{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6;background:#fff;color:var(--lp-ink,#1a1a2e)}
 .lp-compare{min-width:560px}
 .lp-compare th,.lp-compare td{border-bottom:1px solid var(--lp-line);padding:13px 10px;vertical-align:top;text-align:left}
 .lp-compare thead th{background:var(--navy,#1C3B8C);color:#fff;font-size:15px}

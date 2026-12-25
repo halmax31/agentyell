@@ -52,7 +52,7 @@ const CSS = `<style>
 .p0-needs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
 .p0-need{display:block;border:1px solid #e3e6ee;border-top:4px solid #1C3B8C;border-radius:14px;padding:16px 14px;background:#fff;text-decoration:none;color:#1F2430}
 .p0-need:nth-child(2){border-top-color:#C93366}.p0-need:nth-child(3){border-top-color:#007A00}
-.p0-need small{display:block;font-size:13.5px;font-weight:800;color:#888;letter-spacing:.08em}
+.p0-need small{display:block;font-size:13.5px;font-weight:800;color:#6E6E6E;letter-spacing:.08em}
 .p0-need b{display:block;font-size:16.5px;margin:4px 0 8px;color:#0F2660}
 .p0-need .ans{display:block;font-size:14px;line-height:1.75;color:#444}
 .p0-need .ans strong{color:#1C3B8C;font-size:17px}
@@ -71,7 +71,7 @@ const CSS = `<style>
 .p0-bars{margin:20px 0 6px;display:grid;gap:12px}
 .p0-bar{display:grid;grid-template-columns:7.5em 1fr auto;align-items:center;gap:10px;font-size:13.5px}
 .p0-bar .nm{font-weight:700;color:#0F2660;line-height:1.35}
-.p0-bar .nm small{display:block;font-weight:400;color:#888;font-size:11.5px}
+.p0-bar .nm small{display:block;font-weight:400;color:#6E6E6E;font-size:11.5px}
 .p0-bar .track{height:20px;background:#eef1f8;border-radius:999px;overflow:hidden}
 .p0-bar .fill{display:block;height:100%;width:var(--w);border-radius:999px;background:linear-gradient(90deg,#1C3B8C,#3b6fe0);transition:width 1.1s cubic-bezier(.22,1,.36,1)}
 .p0-bar.mid .fill{background:linear-gradient(90deg,#C93366,#ff7aa8)}
@@ -316,8 +316,8 @@ for (const slug of Object.keys(stats.cities)) {
   html = html.replace(/revamp\.css\?v=[0-9a-z]+/g, 'revamp.css?v=20261226f');
   // site-polish（2026-12-26 夜通し続き）: focus-visible・reduced-motion・AA色をareaへ波及。
   // 旧色は担当Yでinline直接AA化済みのため、ここは共通指定の波及が目的。冪等に1行だけ入れる。
-  if (/site-polish\.css/.test(html)) html = html.replace(/site-polish\.css\?v=[0-9a-z]+/g, 'site-polish.css?v=20261226f');
-  else html = html.replace(/(<link rel="stylesheet" href="\/assets\/megamenu\.css\?v=[0-9a-z]+">)/, '$1\n<link rel="stylesheet" href="/assets/site-polish.css?v=20261226f">');
+  if (/site-polish\.css/.test(html)) html = html.replace(/site-polish\.css\?v=[0-9a-z]+/g, 'site-polish.css?v=20261226g');
+  else html = html.replace(/(<link rel="stylesheet" href="\/assets\/megamenu\.css\?v=[0-9a-z]+">)/, '$1\n<link rel="stylesheet" href="/assets/site-polish.css?v=20261226g">');
   html = html.replace(/district\.js\?v=[0-9a-z]+/g, 'district.js?v=20261212');
   // FV+悩み: heroセクション直後（strip/photo-bandの前ではなく calc-sec の前に入れ、視線を一直線に）
   const calcIdx = html.indexOf('<section class="calc-sec"');
@@ -342,8 +342,8 @@ for (const slug of Object.keys(stats.cities)) {
   const idx = path.join(ROOT, 'area', 'index.html');
   if (fs.existsSync(idx)) {
     let h = fs.readFileSync(idx, 'utf8');
-    if (/site-polish\.css/.test(h)) h = h.replace(/site-polish\.css\?v=[0-9a-z]+/g, 'site-polish.css?v=20261226f');
-    else h = h.replace(/(<link rel="stylesheet" href="\/assets\/megamenu\.css\?v=[0-9a-z]+">)/, '$1\n<link rel="stylesheet" href="/assets/site-polish.css?v=20261226f">');
+    if (/site-polish\.css/.test(h)) h = h.replace(/site-polish\.css\?v=[0-9a-z]+/g, 'site-polish.css?v=20261226g');
+    else h = h.replace(/(<link rel="stylesheet" href="\/assets\/megamenu\.css\?v=[0-9a-z]+">)/, '$1\n<link rel="stylesheet" href="/assets/site-polish.css?v=20261226g">');
     fs.writeFileSync(idx, h);
   }
 }

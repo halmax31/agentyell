@@ -294,8 +294,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     background: none;
     border: 0;
@@ -324,7 +324,11 @@
     padding: 14px 16px 2px;
   }
   .dw-cta a {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    box-sizing: border-box;
     text-align: center;
     padding: 11px 2px;
     border-radius: 10px;
@@ -386,7 +390,11 @@
     padding-top: 8px;
   }
   .dw-cities a {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    box-sizing: border-box;
     text-align: center;
     padding: 9px 2px;
     border-radius: 8px;

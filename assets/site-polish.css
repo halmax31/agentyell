@@ -27,11 +27,12 @@
 /* 白地・淡地のピンク文字（5.06:1）。assets定義分（lp/cms/diag）は基底AA化済み、残すのはinline定義分のみ */
 .lang-pill a:hover,.lang-bar a:hover,.svc-intl a,.pc-rail-btn.is-form .pc-rail-tx b,.trs-eyebrow,.trs-more:hover,
 .trs-item-price strong,.honest-h span,.honest-links a:hover,.hd-result .hd-price b,.faq-item summary::before,.faq-item p::before,
-.guide-title span,.guide-more,.guide-other-group h4,.guide-other-group a:hover,.lead[style],.h2 span
+.guide-title span,.guide-more,.guide-other-group h4,.guide-other-group a:hover,.lead[style]:not(.white),.h2 span
 {color:var(--pink-aa)!important}
 /* 紺地・写真上のピンク文字は明るく（#FF8FB5: 紺#0F2660で6.72:1） */
 .hero-badge,.hero-h1 span,.satei-sec .lead,.satei-sec .h2 span,.cta-h2 span,
-.lp-hero .lp-h1 em,.lp-sec-navy .lp-h2 em,.lp-bignum{color:var(--pink-on-dark)!important}
+.lp-hero .lp-h1 em,.lp-sec-navy .lp-h2 em,.lp-bignum,.strip-num .u,.sec-label.w,.satei-sec .lead[style]{color:var(--pink-on-dark)!important}
+.lead.white{color:rgba(255,255,255,.88)!important}
 .hcta-sub{color:rgba(255,255,255,.82)!important;font-size:13.5px}
 .quiz-note{color:rgba(255,255,255,.85)!important}
 .hero-nums{font-size:15.5px!important;color:rgba(255,255,255,.94)!important;line-height:1.85}

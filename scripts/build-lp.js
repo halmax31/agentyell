@@ -289,10 +289,10 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${img}">`,
-    '<link rel="stylesheet" href="/assets/cms.css?v=20261226f">',
-    `<link rel="stylesheet" href="/assets/lp.css?v=20261226g">`,
-    v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261226f">' : '',
-    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226f">',
+    '<link rel="stylesheet" href="/assets/cms.css?v=20261226i">',
+    `<link rel="stylesheet" href="/assets/lp.css?v=20261226h">`,
+    v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261226g">' : '',
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226g">',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}"${srcsetAttr(heroM[1], true).replace(' srcset=', ' imagesrcset=').replace(' sizes=', ' imagesizes=')} fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
@@ -931,7 +931,7 @@ body[data-lp="urenai"] a:focus-visible,body[data-lp="urenai"] .lp2-check-in:focu
  }
 })();
 </script>`;
-  const checkSec = sec('check', 'lp-sec-warm', `<div class="lp2-guide"><video src="/taiken/eeru-loop.mp4" poster="/taiken/eeru-loop-poster.webp" width="64" height="64" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><p>まず、当てはまるか見てみよう。</p></div>
+  const checkSec = sec('check', 'lp-sec-warm', `<div class="lp2-guide"><video aria-hidden="true" tabindex="-1" src="/taiken/eeru-loop.mp4" poster="/taiken/eeru-loop-poster.webp" width="64" height="64" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><p>まず、当てはまるか見てみよう。</p></div>
 <h2 class="lp-h2">当てはまる？チェック</h2>
 <ul class="lp2-checks">${types.map((t) => { const n = R.filter((r) => tagsOf(r).some((x) => t[1].includes(x.id))).length; const anchor = t[1].find((id) => groups.some((g) => g.id === id)); return `<li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="${esc(t[0])}" data-n="${n}" data-href="${anchor ? '#tag-' + anchor : '#ev'}"><span class="lp2-box" aria-hidden="true"></span><span>${esc(t[0])}</span></label></li>`; }).join('')}</ul>
 <p class="lp2-check-hint">当てはまるものにチェックしてみてください。</p>
@@ -1549,7 +1549,7 @@ function pageIntl(lang, L, main) {
     '<link rel="stylesheet" href="/assets/lp-intl.css?v=20261226b">',
     // site-polish は日本語LPの page() にだけ入っていて pageIntl に無く、英語版は手当て・
     // zh/koは未適用・再生成で英語版も消える状態だった（2026-12-26原因特定）。3言語共通で入れる
-    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226f">',
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226g">',
     jld(crumbLd([['AGEnt-YeLL', '/'], [L.crumb, p]])),
   ].filter(Boolean).join('\n');
   const langNav = [['en', 'English'], ['zh', '简体中文'], ['ko', '한국어']]

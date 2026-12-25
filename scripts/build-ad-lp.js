@@ -104,7 +104,7 @@ body{line-break:strict;word-break:normal;overflow-wrap:break-word}
 .chk input:checked~.box::after{opacity:1}
 .chk input:focus-visible~.box{outline:3px solid rgba(232,64,128,.45);outline-offset:2px}
 .chk-t{flex:1}
-.chk-n{font-family:'DM Serif Display',serif;font-size:15px;color:#B9AF97;letter-spacing:.1em}
+.chk-n{font-family:'DM Serif Display',serif;font-size:15px;color:#7A6C4F;letter-spacing:.1em}
 .hintbox{margin-top:26px;background:var(--ink);color:#fff;padding:24px 22px;display:flex;gap:18px;align-items:center}
 .hint-num{font-family:'DM Serif Display','Noto Serif JP',serif;font-size:52px;line-height:1;color:#FFB9D2;min-width:56px;text-align:center}
 .hintbox p{font-size:16px;line-height:1.8}
@@ -192,7 +192,8 @@ footer .brand{color:var(--ink);font-size:17px}
   .hero-badge{font-size:13.5px;padding:6px 10px;letter-spacing:.04em}
   .brand{font-size:16px}
 }${front?`/* trust-front (integrated) */.fronttrust{background:#fff;border-bottom:1px solid var(--line)}.fronttrust-in{max-width:720px;margin:0 auto;padding:26px 22px;display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}.fronttrust img{width:84px;height:84px;object-fit:cover;object-position:center 18%;border-radius:50%}.fronttrust .who2{font-size:14px;color:var(--mut);line-height:1.7}.fronttrust .who2 b{color:var(--ink);font-size:17px}.fronttrust .perm{font-family:'Noto Serif JP',serif;font-size:clamp(19px,5vw,23px);line-height:1.65;color:var(--ink);margin-top:4px}.front-perms{max-width:720px;margin:0 auto;padding:0 22px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.front-perms p{background:#FBEAF1;padding:14px 12px;font-size:14px;font-weight:700;line-height:1.65;text-align:center;color:var(--ink)}.sendex{background:#FBF7F0;border:1px solid var(--line);padding:16px 18px;margin-top:18px;font-size:15px;line-height:1.8}.sendex b{display:block;color:var(--ink)}.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.flow3 p{border-top:3px solid var(--pink);padding-top:10px;font-size:14px;line-height:1.65}.flow3 b{display:block;color:var(--ink)}@media(max-width:430px){.fronttrust-in{grid-template-columns:68px 1fr;padding:22px 20px;gap:14px}.fronttrust img{width:68px;height:68px}.front-perms{grid-template-columns:1fr;padding:0 20px 20px}.front-perms p{text-align:left}.flow3{grid-template-columns:1fr}}`:''}
-</style></head><body>
+</style><link rel="stylesheet" href="/assets/site-polish.css?v=20261226g">
+</head><body>
 <header class="hero">
   <img class="hero-bg" src="/assets/img/akiya-old-wooden-house-1080.webp" alt="" width="1080" height="1620" fetchpriority="high">
   <div class="hero-top">

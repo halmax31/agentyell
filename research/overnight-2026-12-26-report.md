@@ -644,3 +644,14 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 画像圧縮（見た目不変・PSNR確認）: logo.png 1000x287/67KB→570x164/40KB（表示最大190pxの3倍解像度維持、全ページ共通-27KB）、og.png無劣化最適化46→31KB、悩みposter2点178/180→145/149KB（PSNR38超）、sell-house-exterior-1080 91→72KB（PSNR38.6）、koji-rep 67→60KB（PSNR41）。blog-drive大画像2点（352/282KB）は再圧縮PSNR34で劣化懸念のため見送り。
 - フォント（提案のみ・未実施）: fonts.cssはSans400/700/900・Serif600/700・DM Serifで使用面のみ取得、swap済み。500面3ファイル（jp/sc/kr計584KB）は@font-face無く転送0・デプロイ容量のみ。削減（900→700・Serif統合）は見た目変更のためハルマ判断のまま。未使用資産: assets/video/about-v2-97f07a9a/ 17.9MB（60/90秒は現行とハッシュ同一の重複、15/30秒はweb版へ差替済み）は外部参照不明のため削除せず、.vercelignore追加可否を提案として残す。line-stamps8点はLINE外部参照のため維持が正。research68MBもデプロイ対象だが公開URL有無の確認が先のため未触。
 - 診断4項目: ①ちゃちさ合格（見た目変更なし、ロゴは3倍解像度で鮮明さ維持）②動画・数字・図表・動き既存維持（poster圧縮のみ）③感覚読み合格（360/390/430px×代表7ページ実測で横はみ出し0、19/21通りscrollWidth=innerWidth・残り2通りは測定タイムアウトで同型ページ360/390合格）④CTA位置・文言・計測不変。法務文言/title/meta不変、/akiya/不触。verify-site 322/322。
+
+## 夜通し第11弾B SEO技術・アクセシビリティ残件（全サイト機械走査→判断不要分のみ実装）
+- 走査範囲: 追跡HTML282件中公開275件（data202含む）静的走査＋非data全73件＋data標本4件の実描画計測（390px・CDP）。canonical不整合0（欠落は404＋noindex広告LP6件のみ）/robots meta重複0/sitemap229件= index可229件と完全一致・noindex混入0/JSON-LDパースエラー0/見出しh1単一・レベル飛び0/alt欠落0/aria参照切れ0/ボタン・リンク無名0/入力ラベル欠落0（label内包・ハニーポット除く）/title・description重複0。hreflangはbuy-japan3言語相互一致、トップ言語ピルのzh→zh-Hans統一のみ実施。
+- LD住所表記ゆれ（統一せず件数報告のみ）: LD内は「火打1丁目20-10-1105」15件/15ファイルのみ。「火打1-20-10-1105」は本文25件/25ファイルでLD内0件。GBP表記確認後に統一。
+- focus残件: site-polish未読込17件（404/akiya-kanri/shien-hojin/for-agent/lp-ad6/privacy/sell2/sitemap/staff/terms/tax-check）へ読込追加し全公開ページでfocus-visible＋reduced-motion有効化。生成器同期（build-ad-lp再生成一致をサンドボックス確認、sellテンプレ経由の二重読込はbuild-cmsで除去ガード）。lp-ad heroバッジは他ページと同系の紺地ピンクAA色になる（目視可読確認）。
+- コントラスト残件（実描画23種→0種）: area #888→#6E6E6E（bake-area-p0同期）/--light:#888手書き6ページAA化/about紺地lbl・pk→#FF8FB5/breadcrumb #777→#5F5F5F/area-card-cta→#B02A58/chk-n #B9AF97→#7A6C4F（build-ad-lp同期）/cms-card-noimg #737373→#666/hdr-sales #8a8fa3→#565B70/polishのlead[style]・h2 spanが紺地で誤爆していたspecificity競合是正（satei-sec lead・lead.white・strip-num .u・sec-label.w）/lp-mini表が紺地ヒーローで白文字×白地だった不可視バグ是正（lp.css）/ssw-btnが.lp aに負けて紺文字×ピンク地だった是正。
+- タップ44px: ドロワー閉じる40→44px・ドロワーCTA42→44px・市区町村チップ→44px（megamenu.css）/ssw-tab37→44px/blogコメント入力40→44px。フッター・パンくず等の小リンク（24〜33px）はWCAG AA下限24pxは満たすが44px化はレイアウト変更を伴うため残件として報告のみ。
+- aria: 装飾ループ動画2件（taiken/urenai、生成器build-lp同期）にaria-hidden＋tabindex=-1。装飾SVG17件はaria-hidden親内を確認済みで不触。
+- 版数: 変更CSSのキャッシュ更新でsite-polish/megamenu/impact/satei-switch f→g、lp g→h、cms f/h混在→i統一（生成器bake-area/bake-data/build-cms/build-lp同期）。286ファイル。
+- 診断4項目: ①ちゃちさ合格（色はAA化のみ・レイアウト不変、before/afterスクショovernight11b-*40枚）②動画・数字・図表・動き既存維持 ③感覚読み合格（コントラスト違反0種・タップ主要部品44px・360/390/430px×代表20ページ横はみ出し0）④CTA位置・文言・計測不変。法務文言/title/meta不変（diff機械照合）、/akiya/は版数行のみ。verify-site 322/322。
+- 残り（判断要）: lp-ad6件のcanonical/description/og補完（noindex広告LP・共有想定次第）/フッター等小リンク44px化（見た目変更）/LD住所統一（GBP確認後）/buyer言語切替#999は背景写真上で実測判定不可のため未触/build-ad-lp再生成でsozoku-jikka1件だけ既存ドリフト（法務文言の改行位置、手書き側が正か要確認）。

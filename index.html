@@ -490,17 +490,17 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
 </script>
 <link rel="stylesheet" href="/assets/mobile.css?v=20261212d">
 <link rel="stylesheet" href="/assets/revamp.css?v=20261226f">
-<link rel="stylesheet" href="/assets/impact.css?v=20261226f">
-<link rel="stylesheet" href="/assets/megamenu.css?v=20261226f">
+<link rel="stylesheet" href="/assets/impact.css?v=20261226g">
+<link rel="stylesheet" href="/assets/megamenu.css?v=20261226g">
 <script src="/assets/megamenu.js?v=20261215b" defer></script>
 <script src="/assets/track.js?v=20261226i" defer></script>
 <!-- 診断シートは初期表示に不要なため load後のidle/スクロール/操作で遅延読込（2026-12-26性能P2。CSS→JS順で無地表示を防ぐ） -->
 <script data-diag-loader>(function(){var done=false;function load(){if(done)return;done=true;var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/diag.css?v=20261226j';var s=function(){if(document.querySelector('script[src*="diag.js"]'))return;var j=document.createElement('script');j.src='/assets/diag.js?v=20261226j';j.defer=true;document.head.appendChild(j)};l.onload=s;l.onerror=s;document.head.appendChild(l);setTimeout(s,1200)}function arm(){if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200)}['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});window.addEventListener('scroll',function(){if(window.scrollY>240)load()},{passive:true});if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true})})();</script>
 <link rel="stylesheet" href="/assets/geo-area.css?v=20261226f">
-<link rel="stylesheet" href="/assets/satei-switch.css?v=20261226f">
+<link rel="stylesheet" href="/assets/satei-switch.css?v=20261226g">
 <script src="/assets/satei-switch.js?v=20261213a" defer></script>
 <script src="/assets/geo-area.js?v=20261211c" defer></script>
-<link rel="stylesheet" href="/assets/site-polish.css?v=20261226f">
+<link rel="stylesheet" href="/assets/site-polish.css?v=20261226g">
 </head>
 <body>
 
@@ -547,7 +547,7 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
       </div>
     </nav>
     <div class="hact">
-      <nav class="lang-pill" aria-label="Language"><a href="/lp/buy-japan/" hreflang="en" data-track="header-intl-en">EN</a><span class="sep">/</span><a href="/lp/buy-japan/zh/" hreflang="zh" data-track="header-intl-zh">中文</a><span class="sep">/</span><a href="/lp/buy-japan/ko/" hreflang="ko" data-track="header-intl-ko">한국어</a></nav>
+      <nav class="lang-pill" aria-label="Language"><a href="/lp/buy-japan/" hreflang="en" data-track="header-intl-en">EN</a><span class="sep">/</span><a href="/lp/buy-japan/zh/" hreflang="zh-Hans" data-track="header-intl-zh">中文</a><span class="sep">/</span><a href="/lp/buy-japan/ko/" hreflang="ko" data-track="header-intl-ko">한국어</a></nav>
       <a href="tel:09081616489" class="hdr-sales" data-track="header-sales"><span>営業電話はコチラ</span><b>090-8161-6489</b></a>
       <div>
         <a href="tel:0727028043" class="htel">072-702-8043</a>

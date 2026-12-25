@@ -132,7 +132,9 @@ function loadTemplate() {
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
     // sell/index.html のヒーロー画像preloadは生成ページでは未使用（2026-12-26第11弾A実測:
     // blog/data/results等223ページが未表示画像94KBを高優先度で取得していた）ため枠から除去。
-    .replace(/<link rel="preload" as="image"[^>]*sell-house-exterior[^>]*>\n?/, '');
+    .replace(/<link rel="preload" as="image"[^>]*sell-house-exterior[^>]*>\n?/, '')
+    // sell/index.html 自体に site-polish を入れたため、生成ページでは page() 側の1本だけにする（2026-12-26第11弾B）
+    .replace(/<link rel="stylesheet" href="\/assets\/site-polish\.css[^>]*>\n?/, '');
   const header = (src.match(/<header>[\s\S]*?<\/header>/) || [''])[0];
   // フッターロゴ（非ヒーロー）は遅延読込。ヘッダーロゴはeager維持（2026-12-26速度P1）。
   // テンプレ元 sell/index.html 側も同形に揃えてあるが、戻っても再生成で崩れないようここでも保証する。
@@ -216,8 +218,8 @@ function page({ title, desc, path: p, image, ld, main, noindex, type, polish }) 
     `<meta name="twitter:title" content="${esc(title)}">`,
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${esc(img)}">`,
-    '<link rel="stylesheet" href="/assets/cms.css?v=20261226h">',
-    polish ? '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226f">' : '',
+    '<link rel="stylesheet" href="/assets/cms.css?v=20261226i">',
+    polish ? '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226g">' : '',
     (ld || []).map(jld).join('\n'),
   ].filter(Boolean).join('\n');
   return `${TPL.head}\n${meta}\n</head>\n${TPL.bodyTag}\n${TPL.header}\n<main>\n${main}\n</main>\n${TPL.footer}\n${MCTA_HTML}\n${TPL.script}\n</body>\n</html>\n`;
