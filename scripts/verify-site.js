@@ -1345,6 +1345,32 @@ for (const p of PAGES) {
   else fail(`${p}: apple-touch-iconなし`);
 }
 
+section('59. ロゴ画像の表示サイズ適正と版数');
+{
+  // ロゴの表示は最大でもフッター190px・ヘッダー約153px幅だが、1000px幅40KBの
+  // logo.webpを全ページで先に読み込んでいた。400px幅（2倍表示対応）へ縮小し、
+  // /assetsの7日キャッシュを避けるため参照には版数を付ける。
+  const problems = [];
+  const logoPath = path.join(ROOT, 'assets/img/logo.webp');
+  const buf = fs.readFileSync(logoPath);
+  // WebP VP8X/VP8/VP8L の寸法取得（外部依存なし）
+  let width = 0;
+  if (buf.toString('ascii', 12, 16) === 'VP8X') width = 1 + buf.readUIntLE(24, 3);
+  else if (buf.toString('ascii', 12, 16) === 'VP8 ') width = buf.readUInt16LE(26) & 0x3fff;
+  else if (buf.toString('ascii', 12, 16) === 'VP8L') width = 1 + (((buf[22] & 0x3f) << 8) | buf[21]);
+  if (!width || width > 400) problems.push(`logo.webp幅が400px超または取得不可: ${width}`);
+  if (buf.length >= 20000) problems.push(`logo.webpが20KB以上: ${buf.length}`);
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-lp.js'), 'utf8');
+  if (/logo\.webp(?!\?v=20261226)/.test(gen)) problems.push('build-lp.js: 版数なしロゴ参照あり');
+  if (problems.length === 0) pass(`ロゴ画像は${width}px・${buf.length}B・生成器参照も版数付き OK`);
+  else fail(`ロゴ画像: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (!/logo\.webp(?!\?v=20261226)/.test(text)) pass(`${p}: ロゴ参照の版数 OK`);
+  else fail(`${p}: 版数なしロゴ参照あり`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

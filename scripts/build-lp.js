@@ -112,7 +112,7 @@ const LP_EERU_SPEECH = {
 // ---------- LP構造改善 2026-12-12（簡素ヘッダー/フッター・FV成果物・声と代表・FAQ・CTA後の流れ） ----------
 // 煽り・限定・誇張は入れない。構造だけLP化し、トーンは正直なまま（Taki了承）。
 const LP_HEAD = `<header class="lp-head"><div class="lp-head-in">
-<a href="/" class="lp-head-logo" aria-label="AGEnt-YeLL トップへ"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL エージェントエール" width="1000" height="287"></picture></a>
+<a href="/" class="lp-head-logo" aria-label="AGEnt-YeLL トップへ"><picture><source srcset="/assets/img/logo.webp?v=20261226" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL エージェントエール" width="1000" height="287"></picture></a>
 <a class="lp-head-tel" href="tel:${TEL}" data-lp-cta="header" data-kind="phone"><span>電話で相談</span><b>${TEL_DISP}</b><small>10:00〜19:00／日曜・祝日休み</small></a>
 </div></header>`;
 const LP_FOOT = `<footer class="lp-foot"><div class="lp-in">
@@ -1049,7 +1049,7 @@ const faq = [
 ];
 const main = `
 ${sec('fv', 'lp-fv lp2-fv', `<div class="lp2-fv-top">
-<a href="/" class="lp2-logo" aria-label="AGEnt-YeLL トップへ"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL エージェントエール" width="1000" height="287"></picture></a>
+<a href="/" class="lp2-logo" aria-label="AGEnt-YeLL トップへ"><picture><source srcset="/assets/img/logo.webp?v=20261226" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL エージェントエール" width="1000" height="287"></picture></a>
 <a class="lp2-tel" href="tel:${TEL}" data-lp-cta="header" data-kind="phone">電話で相談 <b>${TEL_DISP}</b><small>10:00〜19:00／日曜・祝日休み</small></a>
 </div>
 <div class="lp2-fv-main">
@@ -1555,7 +1555,7 @@ function pageIntl(lang, L, main) {
   const langNav = [['en', 'English'], ['zh', '简体中文'], ['ko', '한국어']]
     .map(([k, label]) => `<a href="${INTL_PATH_OF[k]}"${k === lang ? ' class="on" aria-current="page"' : ''}>${label}</a>`).join('');
   const header = `<header class="ix-head"><div class="ix-head-in">
-<a href="/" class="ix-logo"><picture><source srcset="/assets/img/logo.webp" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL" width="1000" height="287"></picture></a>
+<a href="/" class="ix-logo"><picture><source srcset="/assets/img/logo.webp?v=20261226" type="image/webp"><img src="/assets/img/logo.png" alt="AGEnt-YeLL" width="1000" height="287"></picture></a>
 <nav class="ix-lang" aria-label="Language">${langNav}</nav>
 <a class="ix-head-mail" href="${ixMailHref(L)}" data-lp-cta="header" data-kind="mail">${L.headMail}</a>
 </div></header>`;
