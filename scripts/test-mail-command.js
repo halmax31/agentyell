@@ -285,7 +285,8 @@ fsrow[6]='相談受付'; fsrow[18]=new Date(Date.now()-86400000); fsrow[19]=0;
 assert.strictEqual(ctx.mailCmdFollowDaily(), 0, '相談受付後は追いかけない');
 // ポーリング: 同一スレッドの2通目も発火し、処理済みは二重発火しない
 const tPoll = ctx.mailCmdIssue_('poll@example.jp','sozoku-jikka',1,['実家が空き家のままになっている']);
-const mkMsg = (id, verb) => ({ getId: () => id, getFrom: () => 'Poll <poll@example.jp>',
+const mkMsg = (id, verb, to) => ({ getId: () => id, getFrom: () => 'Poll <poll@example.jp>',
+getTo: () => to || 'hello@agentyell.jp', getCc: () => '',
 getPlainBody: () => ctx.mailCmdLine_(tPoll, verb) + '\nお名前：ポール\n電話番号：090',
 getSubject: () => 'Re: チェックリスト' });
 const pollMsgs = [mkMsg('msg1','SHIRYO')];
@@ -302,6 +303,11 @@ const sentAfterPoll2 = sent.length;
 ctx.mailCmdPoll();
 assert.strictEqual(sent.length, sentAfterPoll2, 'poll再実行で重複なし');
 assert.ok(sheets['メールコマンドログ'].rows.some(r=>r[5]==='msg2'), 'メッセージID記録');
+// 個人宛て（hello@以外）のAY-CMDは発火しない（2026-12-16営業メール誤通知の同型）
+pollMsgs.push(mkMsg('msg3','STOP','halmax31@gmail.com'));
+const sentBeforePersonal = sent.length;
+ctx.mailCmdPoll();
+assert.strictEqual(sent.length, sentBeforePersonal, '個人宛てAY-CMDは発火しない');
 // 顧客一覧に期限・追いかけ回数
 assert.ok(sheets['顧客管理一覧'].rows[0].includes('有効期限'));
 assert.ok(sheets['顧客管理一覧'].rows[0].includes('追いかけ回数'));
