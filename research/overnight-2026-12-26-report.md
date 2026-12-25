@@ -849,3 +849,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行：megamenu.jsでheader/#dw-drawer/footer内の現在URL一致リンクへ `aria-current="page"` 配線（drawer生成後に実行）、版数20261226a→bを255ファイルへ、verify第20節追加で1262/1262パス。commit d83d09aa push済み。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○読み上げで現在地判別可 ④CTA○導線・計測不変。法務文言/title/meta不変、/akiya/不触。
 - 残り：第32弾本番反映の再確認（megamenu.js内aria-current page grep）。
+
+## 夜通し第33弾（08:00〜、印刷時にFAQ展開）
+- 本番反映再確認：第32弾aria-currentは本番反映済みを実測（megamenu.js内 `aria-current', 'page'` 1件、トップ版数20261226b）。
+- 診断：第28弾A残件。印刷CSSは入ったが閉じたdetails（FAQ等29ページ）はCSSでは開けず、紙では見出しだけ出て本文が消える。50〜60代が家族・銀行・士業へ紙で持っていく場面で実害。
+- 実行：共通track.jsにbeforeprintでdetails展開／afterprintで復元を追加（フォーム内・ヘッダー・ドロワーは除外、展開によるfaq_open誤計測はprintingフラグで抑止）。最小DOMテストで展開・除外・復元・誤計測なし・印刷後の通常計測再開を確認。版数track.js?v=20261226i→jを267ファイルへ（HTML差分は版数行のみ機械確認）、verify第21節追加で1320/1320。commit 77f6da58 push済み（git add -u限定）。
+- 作るたび診断：①ちゃちさ○画面表示不変 ②数字・図表○既存維持、紙でFAQ本文まで読める ③感覚読み○紙でも見出し＋本文が揃う ④CTA○導線・計測不変（faq_open誤発火なし）。法務文言/title/meta不変、/akiya/本文不触。
+- 本番実測：push後約4分時点で未反映（track.js beforeprint 0件・版数i、/akiya/ 200）。デプロイ遅れとして要再確認。
