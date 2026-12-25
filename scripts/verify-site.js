@@ -564,6 +564,26 @@ for (const p of PAGES) {
   else pass(`${p}: megamenu.js版数 OK`);
 }
 
+// ---------- 21. 印刷時のdetails展開（2026-12-26夜通し第33弾） ----------
+// 閉じたFAQはCSSだけでは紙に出ない。track.jsがbeforeprintで展開し
+// afterprintで戻す配線（フォーム内除外・faq_open誤計測抑止）と版数を維持する。
+section('21. 印刷時のdetails展開');
+{
+  const js = fs.readFileSync(path.join(ROOT, 'assets/track.js'), 'utf8');
+  const problems = [];
+  if (!js.includes("addEventListener('beforeprint'")) problems.push('beforeprint配線なし');
+  if (!js.includes("addEventListener('afterprint'")) problems.push('afterprint配線なし');
+  if (!js.includes("closest('form, header, #dw-drawer')")) problems.push('フォーム等除外なし');
+  if (!js.includes('if (printing ||')) problems.push('faq_open誤計測抑止なし');
+  if (problems.length === 0) pass('assets/track.js: 印刷時details展開配線 OK');
+  else fail(`assets/track.js: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('track.js?v=20261226i')) fail(`${p}: track.js旧版数のまま`);
+  else pass(`${p}: track.js版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

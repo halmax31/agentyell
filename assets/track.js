@@ -137,14 +137,34 @@
   }, true);
 
   // FAQ等の details 展開（見出しテキストは送らない。位置だけ）
+  var printing = false;
   document.addEventListener('toggle', function (e) {
     var d = e.target;
-    if (!d || d.tagName !== 'DETAILS' || !d.open || d.__ayOpened) return;
+    if (printing || !d || d.tagName !== 'DETAILS' || !d.open || d.__ayOpened) return;
     d.__ayOpened = true;
     var all = document.querySelectorAll('details');
     var idx = Array.prototype.indexOf.call(all, d);
     ga('faq_open', { faq_index: idx });
   }, true);
+
+  // 印刷時は閉じたFAQ等も紙に出す（家族・銀行・士業へ持っていく場面）。
+  // フォーム内・ヘッダー・ドロワーの details は対象外。印刷後に元へ戻し、
+  // 展開による faq_open 誤計測は printing フラグで抑止する。
+  var printOpened = [];
+  window.addEventListener('beforeprint', function () {
+    printing = true;
+    printOpened = [];
+    document.querySelectorAll('details:not([open])').forEach(function (d) {
+      if (d.closest('form, header, #dw-drawer')) return;
+      d.open = true;
+      printOpened.push(d);
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    printOpened.forEach(function (d) { d.open = false; });
+    printOpened = [];
+    setTimeout(function () { printing = false; }, 0);
+  });
 })();
 /* エールくん診断からの着地計測（回答コードのみ。個人情報なし） */
 (function () {
