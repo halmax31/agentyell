@@ -1062,6 +1062,26 @@ for (const p of PAGES) {
   else pass(`${p}: href無しリンクなし OK`);
 }
 
+
+section('47. 電話番号・メールのタップ可能化（track.js linkify）');
+{
+  const problems = [];
+  const track = fs.readFileSync(path.join(ROOT, 'assets/track.js'), 'utf8');
+  for (const needle of ["'072-702-8043': 'tel:0727028043'", "'070-8582-1364': 'tel:07085821364'", "'hello@agentyell.jp': 'mailto:hello@agentyell.jp'", 'ae-contact-link', "a,button,script,style,textarea,select,option,code,pre,[contenteditable]"]) {
+    if (!track.includes(needle)) problems.push(`track.jsに ${needle} なし`);
+  }
+  if (track.includes("'070-702-8726'")) problems.push('track.jsがFAX番号までリンク化している');
+  const results = fs.readFileSync(path.join(ROOT, 'results/index.html'), 'utf8');
+  if (!results.includes('track.js?v=20261226r')) problems.push('resultsがtrack.js旧版数のまま');
+  if (problems.length === 0) pass('電話・メールlinkify配線・FAX除外・results版数 OK');
+  else fail(`linkify: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('track.js?v=20261226q') || text.includes('track.js?v=20261217b')) fail(`${p}: track.js旧版数のまま`);
+  else pass(`${p}: track.js版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

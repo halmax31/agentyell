@@ -717,3 +717,71 @@ document.addEventListener('ae-consent-granted', __aeClarityTags);
     }).observe(document.documentElement, { childList: true, subtree: true });
   }
 })();
+
+/* 電話番号・メールのタップ可能化（2026-12-26 夜通し第59弾）
+ * 電話番号・メールアドレスがプレーンテキストのままの箇所が多数あり
+ * （blog管理8本の会社情報・LPフッター・areaのcta-note・privacy等）、
+ * スマホでタップして発信・送信できなかった。既にリンクになっている
+ * もの・ボタン・スクリプト等の中は触らず、本文テキスト中の
+ * 当社番号・メールだけを tel:/mailto: リンクにする。
+ * 計測（phone_tap/mail_tap）とPCでのコピー案内は既存配線に乗る。
+ * FAX番号（070-702-8726）は対象外。 */
+(function () {
+  var HREF = {
+    '072-702-8043': 'tel:0727028043',
+    '070-8582-1364': 'tel:07085821364',
+    '090-8161-6489': 'tel:09081616489',
+    '+81-72-702-8043': 'tel:+81727028043',
+    'hello@agentyell.jp': 'mailto:hello@agentyell.jp'
+  };
+  var PATTERN = /(072-702-8043|070-8582-1364|090-8161-6489|\+81-72-702-8043|hello@agentyell\.jp)/g;
+  var SKIP = 'a,button,script,style,textarea,select,option,code,pre,[contenteditable]';
+  var busy = false;
+  function linkify() {
+    if (busy || !document.createTreeWalker || !document.body) return;
+    busy = true;
+    try {
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      var nodes = [];
+      var node;
+      while ((node = walker.nextNode())) {
+        if (!PATTERN.test(node.nodeValue || '')) continue;
+        PATTERN.lastIndex = 0;
+        var parent = node.parentNode;
+        if (!parent || (parent.closest && parent.closest(SKIP))) continue;
+        nodes.push(node);
+      }
+      for (var i = 0; i < nodes.length; i++) {
+        var text = nodes[i];
+        var frag = document.createDocumentFragment();
+        var parts = (text.nodeValue || '').split(PATTERN);
+        for (var j = 0; j < parts.length; j++) {
+          var part = parts[j];
+          if (!part) continue;
+          if (HREF[part]) {
+            var a = document.createElement('a');
+            a.href = HREF[part];
+            a.className = 'ae-contact-link';
+            a.setAttribute('style', 'color:inherit;text-decoration:underline;text-underline-offset:2px');
+            a.textContent = part;
+            frag.appendChild(a);
+          } else {
+            frag.appendChild(document.createTextNode(part));
+          }
+        }
+        text.parentNode.replaceChild(frag, text);
+      }
+    } catch (e) {}
+    busy = false;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', linkify);
+  else linkify();
+  if (typeof MutationObserver === 'function' && document.documentElement) {
+    var queued = false;
+    new MutationObserver(function () {
+      if (busy || queued) return;
+      queued = true;
+      setTimeout(function () { queued = false; linkify(); }, 0);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+})();
