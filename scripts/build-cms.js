@@ -253,13 +253,13 @@ function propCard(p, h) {
   ].filter((x) => x[1]).map((x) => `<li><b>${x[0]}</b>${esc(x[1])}</li>`).join('');
   const price = sold ? (p.soldPriceText ? `成約価格 ${esc(p.soldPriceText)}` : '') : esc(p.priceText);
   return `<article class="cms-card${sold ? ' cms-sold' : ''}">
-  ${href ? `<a class="cms-card-img" href="${href}">${img}</a>` : `<div class="cms-card-img">${img}</div>`}
+  ${href ? `<a class="cms-card-img" href="${href}" aria-hidden="true" tabindex="-1">${img}</a>` : `<div class="cms-card-img">${img}</div>`}
   <div class="cms-card-body">
     <span class="cms-badge${STATUS_CLASS[p.status] || ''}">${esc(p.status)}</span>
     <${H}>${href ? `<a href="${href}">${esc(p.name)}</a>` : esc(p.name)}</${H}>
     ${price ? `<div class="cms-price">${price}</div>` : ''}
     <ul class="cms-specs">${specs}</ul>
-    ${href ? `<a class="cms-btn" href="${href}">詳細を見る</a>` : ''}
+    ${href ? `<a class="cms-btn" href="${href}" aria-label="「${esc(p.name)}」の詳細を見る">詳細を見る</a>` : ''}
   </div>
 </article>`;
 }
@@ -384,12 +384,12 @@ function postCard(p, h) {
     : fb ? `<img src="${fb}" alt="${esc(p.title)}（イメージ写真）"${dimAttr(fb)} loading="lazy">`
     : '<div class="cms-card-noimg">AGEnt-YeLL</div>';
   return `<article class="cms-card">
-  <a class="cms-card-img" href="${href}">${img}</a>
+  <a class="cms-card-img" href="${href}" aria-hidden="true" tabindex="-1">${img}</a>
   <div class="cms-card-body">
     <div class="cms-post-meta"><span class="cms-cat">${esc([catOf(p), p.catM].filter(Boolean).join(' / '))}</span><time datetime="${p.date}">${jpDate(p.date)}</time></div>
     <${H}><a href="${href}">${esc(p.title)}</a></${H}>
     <p class="cms-note" style="margin:0">${esc(p.summary)}</p>
-    <a class="cms-btn" href="${href}">続きを読む</a>
+    <a class="cms-btn" href="${href}" aria-label="「${esc(p.title)}」の続きを読む">続きを読む</a>
   </div>
 </article>`;
 }

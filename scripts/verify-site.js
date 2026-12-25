@@ -912,6 +912,30 @@ for (const p of PAGES) {
   else pass(`${p}: track.js版数 OK`);
 }
 
+
+section('40. カードリンクの目的明示・重複リンク整理');
+{
+  const problems = [];
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-cms.js'), 'utf8');
+  if (!gen.includes('aria-label="「${esc(p.title)}」の続きを読む"')) problems.push('生成器の続きを読むラベルなし');
+  if (!gen.includes('aria-label="「${esc(p.name)}」の詳細を見る"')) problems.push('生成器の詳細を見るラベルなし');
+  if (!gen.includes('class="cms-card-img" href="${href}" aria-hidden="true" tabindex="-1"')) problems.push('生成器の重複画像リンク整理なし');
+  let files = [];
+  try { files = require('child_process').execSync('git ls-files blog sell', { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(f => f.endsWith('/index.html')); } catch (e) { files = []; }
+  for (const rel of files) {
+    const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    if (/<a class="cms-btn" href="[^"]+">(続きを読む|詳細を見る)<\/a>/.test(text)) problems.push(`${rel}: 目的不明のカードボタン`);
+    if (/<a class="cms-card-img" href="[^"]+">/.test(text)) problems.push(`${rel}: 重複画像リンクが読み上げ・Tab対象のまま`);
+  }
+  if (problems.length === 0) pass('カードリンクの目的明示・重複整理 OK');
+  else fail(`カードリンク: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (/<a class="cms-btn" href="[^"]+">(続きを読む|詳細を見る)<\/a>/.test(text)) fail(`${p}: 目的不明のカードボタン`);
+  else pass(`${p}: カードボタン目的 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
