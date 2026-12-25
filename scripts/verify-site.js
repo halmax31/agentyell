@@ -966,6 +966,26 @@ for (const p of PAGES) {
   else pass(`${p}: site-polish.css版数 OK`);
 }
 
+
+section('43. フォームのメール受取トグル・必須・充実度メーター');
+{
+  const form = fs.readFileSync(path.join(ROOT, 'form/index.html'), 'utf8');
+  const problems = [];
+  if (!form.includes('id="email-toggle" role="checkbox" tabindex="0" aria-checked="true"')) problems.push('メール受取トグルにcheckbox配線なし');
+  if (!form.includes("setAttribute('aria-checked',emailMode?'true':'false')")) problems.push('aria-checked同期なし');
+  if (!form.includes('id="f-type" aria-required="true"')) problems.push('物件種別にaria-requiredなし');
+  if (!form.includes('id="f-zip" aria-required="true"')) problems.push('郵便番号にaria-requiredなし');
+  if (!form.includes('id="prec-track" role="progressbar"')) problems.push('充実度メーターにprogressbarなし');
+  if (!form.includes("getElementById('prec-track').setAttribute('aria-valuenow',pts)")) problems.push('aria-valuenow更新なし');
+  if (problems.length === 0) pass('フォームのトグル・必須・メーター配線 OK');
+  else fail(`フォーム配線: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if ([...text.matchAll(/<(?:div|span)[^>]*onclick=[^>]*>/g)].some(m=>!/tabindex="0"/.test(m[0]))) fail(`${p}: キーボード不可のdiv/span onclickあり`);
+  else pass(`${p}: div/span onclickなし OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

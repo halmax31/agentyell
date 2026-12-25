@@ -415,7 +415,7 @@ select{
 
       <div class="field">
         <label for="f-type"><span class="req">必須</span> 物件種別</label>
-        <select id="f-type" onchange="updatePrec()">
+        <select id="f-type" aria-required="true" onchange="updatePrec()">
           <option value="">選択してください</option>
           <option value="一戸建">一戸建</option>
           <option value="マンション">マンション</option>
@@ -429,7 +429,7 @@ select{
       <div class="field">
         <label for="f-zip"><span class="req">必須</span> 郵便番号（7桁）</label>
         <div class="zip-row">
-          <input type="text" id="f-zip" placeholder="123-4567" maxlength="8" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9-]/g,'');if(this.value.replace(/-/g,'').length===7)doZipLookup()">
+          <input type="text" id="f-zip" aria-required="true" placeholder="123-4567" maxlength="8" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9-]/g,'');if(this.value.replace(/-/g,'').length===7)doZipLookup()">
           <button type="button" class="zip-btn" onclick="doZipLookup()">住所検索</button>
         </div>
         <div class="zip-msg" id="zip-msg" role="status" aria-live="polite"></div>
@@ -449,8 +449,8 @@ select{
       </div>
 
       <!-- メールで受け取る（初期はオン。外すと、メールアドレスは不要） -->
-      <div class="email-toggle" id="email-toggle" onclick="toggleEmail()">
-        <div class="tcheck" id="tcheck"></div>
+      <div class="email-toggle" id="email-toggle" role="checkbox" tabindex="0" aria-checked="true" aria-controls="email-fields" aria-label="査定結果をメールで受け取る" onclick="toggleEmail()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();toggleEmail();}">
+        <div class="tcheck" id="tcheck" aria-hidden="true"></div>
         <div>
           <div class="toggle-text">査定結果をメールで受け取る</div>
           <div class="toggle-sub">チェックを外すと、メールアドレスは不要です（結果は画面にだけ表示されます）</div>
@@ -460,7 +460,7 @@ select{
       <div class="email-fields" id="email-fields">
         <div class="field" style="margin-top:12px;">
           <label for="f-email"><span class="req">必須</span> メールアドレス</label>
-          <input type="email" id="f-email" autocomplete="email" placeholder="example@gmail.com" onchange="updatePrec()">
+          <input type="email" id="f-email" aria-required="true" autocomplete="email" placeholder="example@gmail.com" onchange="updatePrec()">
         </div>
       </div>
     </div>
@@ -471,7 +471,7 @@ select{
         <span>入力の充実度</span>
         <span id="prec-pct">0%</span>
       </div>
-      <div class="prec-track">
+      <div class="prec-track" id="prec-track" role="progressbar" aria-label="入力の充実度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="prec-fill" id="prec-fill" style="width:0%"></div>
       </div>
       <div class="prec-items">
@@ -992,6 +992,7 @@ function updatePrec(){
   precScore=pts;
   document.getElementById('prec-pct').textContent=pts+'%';
   document.getElementById('prec-fill').style.width=pts+'%';
+  document.getElementById('prec-track').setAttribute('aria-valuenow',pts);
   
   // ピクトグラフ更新
   document.getElementById('pi-addr').className='pi'+(document.getElementById('f-city').value?' done':'');
@@ -1073,6 +1074,8 @@ function toggleEmail(){
   document.getElementById('email-toggle').className='email-toggle'+(emailMode?'':' off');
   document.getElementById('email-fields').className='email-fields'+(emailMode?'':' hide');
   document.getElementById('contact-opt').className='contact-opt'+(emailMode?'':' hide');
+  document.getElementById('email-toggle').setAttribute('aria-checked',emailMode?'true':'false');
+  document.getElementById('f-email').setAttribute('aria-required',emailMode?'true':'false');
 }
 
 // 築年数変換（プルダウン対応 → 数字のみで統一）
