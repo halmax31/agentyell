@@ -308,3 +308,15 @@ LPヒーロー24svh、主CTAリード前、consent版上げ263件、verify322/32
 - ①ちゃちさ: 合格 — 390px変更前後スクショ並列で見た目同一（p-norikae-390/p-top-390/p-data-390）。500→400は副文のみで目視差なし。②動画・数字・図表・動き: 既存維持 — 動画は同内容の軽量版、diagのFAB/入口は遅延後も表示確認（diagFab/diagEntry true）。③感覚読み: 合格 — 360/390/430px横はみ出し0。④CTA: 合格 — 主CTA・固定バー不変、FABはload後idleで出現（スクロール/操作では即時）。
 - 併用: verify-site.js 322/322。法務文言・title/meta・計測属性不変。残る最大要因はフォント残り約1.17MB（Serif700 358KB＋Sans3ウェイト796KB）で、900→700化やSerif削減は見た目変更を伴うため今回は見送り（次回判断材料）。
 - 結論: 公開可。
+
+## 公開前診断 2026-12-26 担当T 版数統一＋トップ動画差替（対象LP5本＋トップ＋生成器のみ）
+- 変更: consent.js旧版v20261217の5LP（baikyaku-zeikin/kawanishi/satei/sozoku/urenai）を生成器（build-lp.js、/tmp出力→5本のみ反映）で再生成しv20261226へ。lp.cssはurenai v20261212g・他4本v20261226c→全5本v20261226d（最新）。cms.cssはbuild-lp/bake-data生成器をv20261215b→v20261226c（build-cms最新に統一。cms.css自体の変更はresults専用.rs-*のみでLP無影響をdiff確認）し5LPへ反映。トップ動画 about-top60.mp4（5,709,250B・1920x1080）→about-top60-web.mp4（1,326,036B・854x480、同62秒、-77%）、poster 107KB→35KB（about-top60-web-poster.jpg）、preload=none・controls・表示寸法316x178pxは不変。なお並行担当Pのcommit 806b1a28がトップ動画・生成器版数・5LP再生成分を取り込み済みで、本commitは下記注記色修正の5LP反映＋診断＋スクショ。
+- 再生成差分の精査: baikyaku/kawanishi/urenaiは担当Oの主CTAリード前倒し順序が入り、urenaiは不要preload除去・生成器既入り法務注記（無料/義務なし・声（中略）・FAQ両手開示）・チェック表示名短縮（data-name不変）・I2スタイル位置移動。satei/sozokuは版数のみ。新規文言・数字変更なし（法務文言は生成器既入り分のみ、title/meta不変）。本番との差はfonts版数・diag遅延読込（担当P分）・cms版数のみだった。
+- 【追加バグ修正】baikyaku-zeikinのCTA下法務注記が白地（rgba(255,255,255,.94)）に白文字（.lp-hero-data .lp-note rgba(255,255,255,.75)）で読めなかった（390px実測・本番も再生成で同状態）。生成器ctaBlockの注記インラインにcolor:#3f3f4dを追加し5LP再生成（他LPは元々濃色で見た目不変）。修正後computed rgb(63,63,77)を確認。
+- ①ちゃちさ: 合格 — 360/390/430px変更前後比較。写真帯24svh（lp.css d）で見出し・数字・CTAが一塊に。カード入れ子・装飾追加なし。
+- ②動画・数字・図表・動き: 合格 — トップ動画は同内容軽量版（再生時-4.38MB、poster先行・preload=noneで初期表示不変）。主役数字・urenai横棒/エールくんループ不変。
+- ③感覚読み: 合格 — 6ページ×360/390/430px全てscrollWidth=innerWidth（横はみ出し0）。390px主CTA上端: baikyaku 745→346px / kawanishi 639→362px / urenai 553→404px（初回表示844px内）。satei/sozokuはCTA位置不変。
+- ④CTA: 合格 — 導線・data-lp-cta・文言不変、法務注記が読める状態に復旧。
+- 併用: verify-site.js 322/322パス。390pxスクショ research/screenshots-2026-12-26/t-{top,baikyaku-zeikin,kawanishi,satei,sozoku,urenai}-390.png（同意済み状態・ローカル描画、本番HTMLは別途実測）。
+- 競合・残り: 担当P（性能・build-cms/results/テンプレ）・Q（SEO）・R（results図解）と範囲分離。kaitori/norikae/zeikin・buy-japanのcms.css版数は生成器統一済みのため本番ビルド再生成で20261226cになる（リポジトリ個別ファイルは次回再ビルド時同期）。data202件のcms.css版数はbake-data生成器統一済み・次回bake時反映。
+- 結論: 公開可。
