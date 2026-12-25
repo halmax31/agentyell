@@ -10,6 +10,116 @@
     if (digits.length === 11) return digits.slice(0, 3) + '-' + digits.slice(3, 7) + '-' + digits.slice(7);
     return digits;
   }
+  var phoneNotice = null;
+  var phoneNoticeText = null;
+  var phoneNoticeTimer = null;
+  var phoneNoticeTrigger = null;
+  function schedulePhoneNoticeHide() {
+    if (phoneNoticeTimer) clearTimeout(phoneNoticeTimer);
+    phoneNoticeTimer = setTimeout(function () { hidePhoneNotice(false); }, 15000);
+  }
+  function hidePhoneNotice(returnFocus) {
+    if (!phoneNotice) return;
+    if (phoneNoticeTimer) clearTimeout(phoneNoticeTimer);
+    phoneNoticeTimer = null;
+    phoneNotice.hidden = true;
+    if (returnFocus && phoneNoticeTrigger && phoneNoticeTrigger.focus) phoneNoticeTrigger.focus({ preventScroll: true });
+  }
+  function ensurePhoneNotice() {
+    if (phoneNotice || !document.body) return phoneNotice;
+    var existing = document.getElementById('ae-phone-notice');
+    if (existing) {
+      phoneNotice = existing;
+      phoneNoticeText = document.getElementById('ae-phone-notice-text');
+      return phoneNotice;
+    }
+    var style = document.createElement('style');
+    style.id = 'ae-phone-notice-style';
+    style.textContent = '#ae-phone-notice{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1300;display:flex;align-items:flex-start;gap:8px;width:min(520px,calc(100vw - 24px));box-sizing:border-box;padding:14px 10px 14px 16px;background:#0F2660;color:#fff;border:2px solid #FFD166;border-radius:14px;box-shadow:0 12px 32px rgba(7,29,77,.32);font:600 15px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}' +
+      '#ae-phone-notice[hidden]{display:none!important}' +
+      '#ae-phone-notice-text{flex:1;white-space:pre-line;overflow-wrap:anywhere}' +
+      '#ae-phone-notice button{flex:none;width:44px;height:44px;margin:0;padding:0;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:10px;font-size:24px;line-height:1;cursor:pointer}' +
+      '@media(min-width:821px){#ae-phone-notice{bottom:24px}}' +
+      '@media print{#ae-phone-notice{display:none!important}}';
+    document.head.appendChild(style);
+    phoneNotice = document.createElement('div');
+    phoneNotice.id = 'ae-phone-notice';
+    phoneNotice.setAttribute('role', 'status');
+    phoneNotice.setAttribute('aria-live', 'polite');
+    phoneNotice.setAttribute('aria-atomic', 'true');
+    phoneNotice.hidden = true;
+    phoneNoticeText = document.createElement('span');
+    phoneNoticeText.id = 'ae-phone-notice-text';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', '電話番号の案内を閉じる');
+    close.textContent = '×';
+    close.addEventListener('click', function () { hidePhoneNotice(true); });
+    phoneNotice.appendChild(phoneNoticeText);
+    phoneNotice.appendChild(close);
+    phoneNotice.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') hidePhoneNotice(true);
+    });
+    phoneNotice.addEventListener('mouseenter', function () {
+      if (phoneNoticeTimer) clearTimeout(phoneNoticeTimer);
+    });
+    phoneNotice.addEventListener('mouseleave', schedulePhoneNoticeHide);
+    phoneNotice.addEventListener('focusin', function () {
+      if (phoneNoticeTimer) clearTimeout(phoneNoticeTimer);
+    });
+    phoneNotice.addEventListener('focusout', function (e) {
+      if (!phoneNotice.contains(e.relatedTarget)) schedulePhoneNoticeHide();
+    });
+    document.body.appendChild(phoneNotice);
+    return phoneNotice;
+  }
+  function showPhoneNotice(message, trigger) {
+    if (!ensurePhoneNotice()) return;
+    phoneNoticeTrigger = trigger || document.activeElement;
+    phoneNotice.hidden = false;
+    phoneNoticeText.textContent = '';
+    setTimeout(function () { phoneNoticeText.textContent = message; }, 30);
+    schedulePhoneNoticeHide();
+  }
+  function fallbackCopy(digits) {
+    var ta = document.createElement('textarea');
+    ta.value = digits;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var copied = false;
+    try { copied = document.execCommand('copy'); } catch (err) {}
+    ta.remove();
+    return copied;
+  }
+  function copyPhoneNotice(digits, successMessage, failureMessage, trigger) {
+    function done(copied) {
+      showPhoneNotice(copied ? successMessage : failureMessage, trigger);
+      if (trigger && trigger.focus && (!document.activeElement || document.activeElement === document.body)) {
+        trigger.focus({ preventScroll: true });
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        var p = navigator.clipboard.writeText(digits);
+        if (p && p.then) {
+          p.then(function () { done(true); }, function () { done(fallbackCopy(digits)); });
+          return;
+        }
+        done(true);
+      } catch (err) {
+        done(fallbackCopy(digits));
+      }
+      return;
+    }
+    done(fallbackCopy(digits));
+  }
+  window.__aeCopyPhoneNotice = copyPhoneNotice;
+  if (document.body) ensurePhoneNotice();
+  else document.addEventListener('DOMContentLoaded', ensurePhoneNotice);
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"],a[href^="mailto:"],a[href*="liff.line.me"],a[href*="line.me"],a[href*="lin.ee"]') : null;
     if (!a) return;
@@ -31,9 +141,13 @@
       if (!isTouch) {
         // PC等（タッチ非対応）：tel:遷移は発信できず何も起きないため、番号をコピーして案内する
         var digits = href.slice(4).replace(/\D/g, '');
-        try { if (navigator.clipboard && navigator.clipboard.writeText) { var p = navigator.clipboard.writeText(digits); if (p && p.catch) p.catch(function () {}); } } catch (err) {}
         if (e.preventDefault) e.preventDefault();
-        alert('電話番号 ' + fmtTel(digits) + ' をコピーしました。\nお使いの電話からおかけください（平日・土 10:00〜19:00）。');
+        copyPhoneNotice(
+          digits,
+          '電話番号 ' + fmtTel(digits) + ' をコピーしました。\nお使いの電話からおかけください（平日・土 10:00〜19:00）。',
+          '電話番号 ' + fmtTel(digits) + ' へおかけください（平日・土 10:00〜19:00）。\nコピーできませんでした。',
+          a
+        );
       }
     } else if (href.indexOf('mailto:') === 0) {
       if (typeof gtag === 'function') gtag('event', 'mail_tap', Object.assign({ page: location.pathname, placement: placement }, window.__aeAttr ? window.__aeAttr() : {}));

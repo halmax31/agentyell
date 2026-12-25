@@ -321,7 +321,7 @@ select{
 <link rel="stylesheet" href="/assets/impact.css?v=20261226g">
 <link rel="stylesheet" href="/assets/megamenu.css?v=20261226h">
 <script src="/assets/megamenu.js?v=20261226c" defer></script>
-<script src="/assets/track.js?v=20261226l" defer></script>
+<script src="/assets/track.js?v=20261226m" defer></script>
 <!-- 診断シートは初期表示に不要なため load後のidle/スクロール/操作で遅延読込（2026-12-26性能P2。CSS→JS順で無地表示を防ぐ） -->
 <script data-diag-loader>(function(){var done=false;function load(){if(done)return;done=true;var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/diag.css?v=20261226j';var s=function(){if(document.querySelector('script[src*="diag.js"]'))return;var j=document.createElement('script');j.src='/assets/diag.js?v=20261226l';j.defer=true;document.head.appendChild(j)};l.onload=s;l.onerror=s;document.head.appendChild(l);setTimeout(s,1200)}function arm(){if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200)}['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});window.addEventListener('scroll',function(){if(window.scrollY>240)load()},{passive:true});if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true})})();</script>
 <link rel="stylesheet" href="/assets/site-polish.css?v=20261226k">
@@ -599,6 +599,7 @@ select{
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg> LINEで入力途中の情報を送信
         </button>
       </div>
+      <p id="phone-copy-status" role="status" aria-live="polite" tabindex="-1" hidden style="background:#eef3ff;border:1px solid #b9c8ef;color:#0F2660;border-radius:8px;padding:13px;font-size:14.5px;font-weight:700;line-height:1.65;margin:10px 0 0;white-space:pre-line"></p>
     </div>
 
     <div class="trust">
@@ -1372,15 +1373,30 @@ function resetForm(){
 
 // エスケープハッチ
 function callPhone(){
-  var num='072-702-8043';
   var isTouch=('ontouchstart' in window)||(navigator.maxTouchPoints>0);
   if(!isTouch){
-    // PC等（タッチ非対応）：tel:リンクは発信できないため、番号をコピーして案内する
-    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText('0727028043'); } }catch(e){}
-    alert('お電話ありがとうございます。\n電話番号 072-702-8043 をコピーしました。\nお使いの電話からおかけください（平日・土 10:00〜19:00）。\n担当者がお聞きしながら入力をサポートします。');
+    // PC等（タッチ非対応）：tel:リンクは発信できないため、番号をコピーして案内する。
+    // コピーの成否が分かるまでは「コピーしました」と表示しない。
+    var success='お電話ありがとうございます。\n電話番号 072-702-8043 をコピーしました。\nお使いの電話からおかけください（平日・土 10:00〜19:00）。\n担当者がお聞きしながら入力をサポートします。';
+    var failure='お電話ありがとうございます。\n電話番号 072-702-8043 へおかけください（平日・土 10:00〜19:00）。\nコピーできませんでした。担当者がお聞きしながら入力をサポートします。';
+    if(window.__aeCopyPhoneNotice){
+      window.__aeCopyPhoneNotice('0727028043',success,failure,document.activeElement);
+      return;
+    }
+    var status=document.getElementById('phone-copy-status');
+    var show=function(message){
+      if(!status)return;
+      status.textContent=message;
+      status.hidden=false;
+      status.focus({preventScroll:true});
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText('0727028043').then(function(){show(success);},function(){show(failure);});
+    }else{
+      show(failure);
+    }
     return;
   }
-  alert('お電話ありがとうございます。\n072-702-8043 までお電話ください。\n担当者がお聞きしながら入力をサポートします。');
   window.location.href='tel:0727028043';
 }
 

@@ -813,6 +813,28 @@ for (const p of PAGES) {
   pass(`${p}: 折り返し依頼対象外 OK`);
 }
 
+section('35. 電話番号コピー案内の読み上げ・成否表示');
+{
+  const track = fs.readFileSync(path.join(ROOT, 'assets/track.js'), 'utf8');
+  const form = fs.readFileSync(path.join(ROOT, 'form/index.html'), 'utf8');
+  const problems = [];
+  if (!track.includes("phoneNotice.setAttribute('role', 'status')")) problems.push('電話案内のrole=statusなし');
+  if (!track.includes("phoneNotice.setAttribute('aria-live', 'polite')")) problems.push('電話案内のaria-liveなし');
+  if (!track.includes('window.__aeCopyPhoneNotice = copyPhoneNotice')) problems.push('電話コピー共通処理なし');
+  if (!track.includes('p.then(function () { done(true); }, function () { done(fallbackCopy(digits)); })')) problems.push('コピー失敗時の分岐なし');
+  if (track.includes("alert('電話番号 ")) problems.push('電話番号alert残存');
+  if (!form.includes('id="phone-copy-status" role="status" aria-live="polite"')) problems.push('form電話案内のrole=statusなし');
+  if (!form.includes("window.__aeCopyPhoneNotice('0727028043',success,failure,document.activeElement)")) problems.push('form電話コピー共通処理なし');
+  if (form.includes("alert('お電話ありがとうございます")) problems.push('form電話alert残存');
+  if (problems.length === 0) pass('電話番号コピー案内の配線 OK');
+  else fail(`電話番号コピー案内: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('track.js?v=20261226l')) fail(`${p}: track.js旧版数のまま`);
+  else pass(`${p}: track.js版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
