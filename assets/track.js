@@ -304,11 +304,11 @@ css.textContent = '.ae-exit{position:fixed;inset:0;background:rgba(2,8,32,.55);z
 + '.ae-exit-close{margin:12px 0 0;background:none;border:none;color:#777;font-size:14px;text-decoration:underline;cursor:pointer;font-family:inherit;padding:8px 2px}';
 document.head.appendChild(css);
 var wrap = document.createElement('div');
-wrap.className = 'ae-exit'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-label', '離脱時アンケート');
+wrap.className = 'ae-exit'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', '離脱時アンケート');
 wrap.innerHTML = '<div class="ae-exit-card"><div class="ae-exit-head"><img src="/assets/img/ailekun.webp" alt="エールくん">'
 + '<div class="ae-exit-q">帰る前に一言だけ聞かせて。探してた情報は見つかった？</div></div>'
 + '<div class="ae-exit-opts"></div><div class="ae-exit-free" style="display:none">'
-+ '<textarea rows="2" maxlength="300" placeholder="よければ一言（任意・個人情報は書かないでね）"></textarea>'
++ '<textarea rows="2" maxlength="300" aria-label="理由や気になったこと（任意・個人情報は書かないでください）" placeholder="よければ一言（任意・個人情報は書かないでね）"></textarea>'
 + '<button type="button" class="ae-exit-send">送る</button></div>'
 + '<button type="button" class="ae-exit-close">閉じる</button></div>';
 document.body.appendChild(wrap);
@@ -321,12 +321,33 @@ b.onclick = function () {
 answer = o; box.style.display = 'none';
 wrap.querySelector('.ae-exit-q').textContent = 'ありがとう。よければ一言だけ、理由や気になったことを教えてね。';
 wrap.querySelector('.ae-exit-free').style.display = '';
+var ta = wrap.querySelector('textarea'); if (ta) ta.focus();
 };
 box.appendChild(b);
 });
-function close() { wrap.remove();}
+var prevFocus = document.activeElement;
+function close() {
+document.removeEventListener('keydown', onKey, true);
+wrap.remove();
+if (prevFocus && prevFocus.focus) { try { prevFocus.focus(); } catch (e) {} }
+}
+function onKey(e) {
+if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+if (e.key !== 'Tab') return;
+// ダイアログ表示中はフォーカスを中にとどめる（キーボード利用者が背後へ迷い込まない）
+var els = Array.prototype.filter.call(
+wrap.querySelectorAll('button, textarea'),
+function (el) { return el.offsetParent !== null; });
+if (!els.length) return;
+var first = els[0], last = els[els.length - 1];
+if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+document.addEventListener('keydown', onKey, true);
 wrap.querySelector('.ae-exit-close').onclick = close;
 wrap.addEventListener('click', function (e) { if (e.target === wrap) close();});
+var firstOpt = wrap.querySelector('.ae-exit-opt');
+if (firstOpt) firstOpt.focus();
 wrap.querySelector('.ae-exit-send').onclick = function () {
 var free = wrap.querySelector('textarea').value.trim();
 var text = '' + answer + (free? '／' + free: '');
@@ -340,6 +361,7 @@ if (typeof gtag === 'function') gtag('event', 'exit_survey', { page: path, answe
 if (typeof window.clarity === 'function') window.clarity('event', 'exit-survey');
 wrap.querySelector('.ae-exit-q').textContent = 'ありがとう！参考にするね。';
 wrap.querySelector('.ae-exit-free').style.display = 'none';
+wrap.querySelector('.ae-exit-close').focus();
 setTimeout(close, 1200);
 };
 }

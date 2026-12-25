@@ -603,6 +603,23 @@ for (const p of PAGES) {
   else pass(`${p}: track.js版数 OK`);
 }
 
+section('23. 離脱アンケートのダイアログ操作性');
+{
+  const js = fs.readFileSync(path.join(ROOT, 'assets/track.js'), 'utf8');
+  const problems = [];
+  if (!js.includes("setAttribute('aria-modal', 'true')")) problems.push('aria-modalなし');
+  if (!js.includes("e.key === 'Escape'")) problems.push('Escで閉じられない');
+  if (!js.includes('prevFocus.focus()')) problems.push('閉じた後のフォーカス復帰なし');
+  if (!js.includes('aria-label="理由や気になったこと')) problems.push('textareaラベルなし');
+  if (problems.length === 0) pass('assets/track.js: 離脱アンケートのダイアログ操作性 OK');
+  else fail(`assets/track.js: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('track.js?v=20261226k')) fail(`${p}: track.js旧版数のまま`);
+  else pass(`${p}: track.js版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
