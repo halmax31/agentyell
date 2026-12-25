@@ -132,13 +132,14 @@ summary{font-weight:800;cursor:pointer;color:var(--navy-d)}
 <h3>まず状況チェック</h3>
 <p>当てはまるものに印をつけてください。</p>
 <ul class="check-list">
-<li>□ 登記簿の名義が、亡くなった親（または祖父母）のまま</li>
-<li>□ 遺言書があるか分からない／探していない</li>
-<li>□ 兄弟・親族で、誰が取得するか決まっていない</li>
-<li>□ 相続人が何人いるか、正確には分からない</li>
-<li>□ 亡くなってから3年が近い、または過ぎている</li>
-<li>□ 固定資産税の納税通知書は、誰の名前で来ているか分からない</li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">登記簿の名義が、亡くなった親（または祖父母）のまま</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">遺言書があるか分からない／探していない</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">兄弟・親族で、誰が取得するか決まっていない</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">相続人が何人いるか、正確には分からない</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">亡くなってから3年が近い、または過ぎている</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">固定資産税の納税通知書は、誰の名前で来ているか分からない</button></li>
 </ul>
+<div class="check-result" id="check-result" role="status" aria-live="polite"><h4><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40">当てはまるものから見た、進め方</h4><ul></ul></div>
 <p><strong>読み方</strong></p>
 <ul>
 <li>「名義が親のまま」→ 売却自体は進められます。決済までに登記が必要です</li>
@@ -210,6 +211,6 @@ summary{font-weight:800;cursor:pointer;color:var(--navy-d)}
 <a class="line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="sozoku-touki-miryo-bar-line">LINEで相談</a>
 <a class="assess" href="/taiken/" data-track="sozoku-touki-miryo-bar-taiken">AI査定</a>
 </nav>
-<script src="/assets/worry.js?v=20261226" defer></script>
+<script src="/assets/worry.js?v=20261226h" defer></script>
 </body>
 </html>

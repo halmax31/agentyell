@@ -131,13 +131,14 @@ summary{font-weight:800;cursor:pointer;color:var(--navy-d)}
 <h3>まず状況チェック</h3>
 <p>当てはまるものに印をつけてください。</p>
 <ul class="check-list">
-<li>□ 家具・家電がほぼそのまま残っている</li>
-<li>□ 仏壇・神棚・写真など、処分に迷う物がある</li>
-<li>□ 貴金属・書類など、探すべき物が残っている可能性がある</li>
-<li>□ 遠方で、片付けに通うのが難しい</li>
-<li>□ 片付け費用を先に払うのが不安</li>
-<li>□ 業者に見積りを頼んだことがない／金額の根拠が分からない</li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">家具・家電がほぼそのまま残っている</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">仏壇・神棚・写真など、処分に迷う物がある</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">貴金属・書類など、探すべき物が残っている可能性がある</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">遠方で、片付けに通うのが難しい</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">片付け費用を先に払うのが不安</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">業者に見積りを頼んだことがない／金額の根拠が分からない</button></li>
 </ul>
+<div class="check-result" id="check-result" role="status" aria-live="polite"><h4><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40">当てはまるものから見た、進め方</h4><ul></ul></div>
 <p><strong>読み方</strong></p>
 <ul>
 <li>「迷う物・探すべき物がある」→ 処分の前に、残す物を分ける作業が先です</li>
@@ -218,6 +219,6 @@ summary{font-weight:800;cursor:pointer;color:var(--navy-d)}
 <a class="line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="zanchibutsu-bar-line">LINEで相談</a>
 <a class="assess" href="/taiken/" data-track="zanchibutsu-bar-taiken">AI査定</a>
 </nav>
-<script src="/assets/worry.js?v=20261226" defer></script>
+<script src="/assets/worry.js?v=20261226h" defer></script>
 </body>
 </html>

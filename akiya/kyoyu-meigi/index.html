@@ -134,14 +134,15 @@ summary{font-weight:800;cursor:pointer;color:var(--navy-d)}
 <h3>まず状況チェック</h3>
 <p>当てはまるものに印をつけてください。</p>
 <ul class="check-list">
-<li>□ 共有者全員と連絡が取れる</li>
-<li>□ 共有者の中に、連絡先が分からない人がいる</li>
-<li>□ 売却に反対している共有者がいる（または返事がない）</li>
-<li>□ 誰かがその家に住んでいる／使っている</li>
-<li>□ 相続したまま、遺産分割が終わっていない</li>
-<li>□ 自分の持分が何分のいくつか、登記で確認したことがない</li>
-<li>□ 固定資産税を誰が払っているか、あいまいになっている</li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">共有者全員と連絡が取れる</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">共有者の中に、連絡先が分からない人がいる</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">売却に反対している共有者がいる（または返事がない）</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">誰かがその家に住んでいる／使っている</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">相続したまま、遺産分割が終わっていない</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">自分の持分が何分のいくつか、登記で確認したことがない</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">固定資産税を誰が払っているか、あいまいになっている</button></li>
 </ul>
+<div class="check-result" id="check-result" role="status" aria-live="polite"><h4><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40">当てはまるものから見た、進め方</h4><ul></ul></div>
 <p><strong>読み方</strong></p>
 <ul>
 <li>「全員と連絡が取れる」→ まず全体売却（進め方1）が候補です</li>
@@ -228,6 +229,6 @@ summary{font-weight:800;cursor:pointer;color:var(--navy-d)}
 <a class="line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="kyoyu-meigi-bar-line">LINEで相談</a>
 <a class="assess" href="/taiken/" data-track="kyoyu-meigi-bar-taiken">AI査定</a>
 </nav>
-<script src="/assets/worry.js?v=20261226" defer></script>
+<script src="/assets/worry.js?v=20261226h" defer></script>
 </body>
 </html>

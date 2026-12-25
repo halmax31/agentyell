@@ -468,3 +468,13 @@ diag吹き出し初期非表示→スクロール後表示→7秒消去、area�
 - ④CTA: 合格 — 主CTA/LINEの位置・文言・計測属性不変、色はAA維持。
 - 併用: verify-site.js 322/322パス。法務文言・title/meta・data-track不変（差分は色コードのみを機械照合）。残存旧色: 対象範囲内0件。範囲外に126件（blog57・lp-ad18・form12・akiya下層4・assets diag/track2・scripts bake-town/build-ad-lp4等、別担当/次回範囲）。
 - 結論: 公開可。
+
+## 公開前診断 2026-12-26 担当AC results h2階層＋悩みチェック静的出力（results＋生成器build-cms＋悩み4本＋assets/worry.jsのみ）
+- 変更① results見出し階層: h2が20個平坦（内訳・イメージ図・事例17件・現在販売中）だったのを、節見出しh2は3個（内訳20px／イメージ図・現在販売中21px＋左罫4px #C93366）に絞り、事例カード17件をh3（16.5px・紺#0F2660）へ。見出し文言21件は順序・文字列とも機械照合で完全一致（法務文言・実績表記・title/meta・data-track不変）。生成器build-cms.jsのresultCard呼び出しを'h2'→'h3'＋階層CSSをresultsConditionCards()のstyleへ同期し、CMS_OUTサンドボックス生成でもh2=3/h3=17・見出し列一致を確認。パネル見出しは21px＋左罫だと390pxで3行化し「の内訳」が孤立したため、実測で20px・罫なし（淡色パネル内で判別可、390pxで2行維持）に調整。
+- 変更② 悩み4本（kyoyu-meigi7件/saikenchiku-fuka8件/sozoku-touki-miryo6件/zanchibutsu6件）チェック静的出力: □付きliをHTML時点でbutton type=button aria-pressed=false aria-controls=check-resultへ、結果領域div#check-result role=status aria-live=politeも静的出力。worry.js（v=20261226h）は静的部品を再利用し二重生成しない（結果領域は4本とも1個を実測）。「読み方」探索は直後ulだけ・次節h3を越えないよう厳格化し、saikenchiku-fukaの法務リスト（43条2項）が隠れないことを実測。チェック文言27件は□除去以外完全一致。
+- ①ちゃちさ: 合格 — 360/390/430px変更前後スクショ並列比較（390px ac-results-hierarchy-390/ac-kyoyu-check-390）。節見出しとカード見出しの大小・左罫で階層が一目で分かり、装飾追加・カード入れ子なし。チェックは選択時✓＋淡ピンク面で色以外（形）でも状態が分かる。
+- ②動画・数字・図表・動き: 既存維持 — 主役数字（17件/5件/13市町）・種別バー・条件図解4枚・動画は不変。動きの追加なし。
+- ③感覚読み: 合格 — 5ページ×360/390/430px全てscrollWidth=innerWidth（横はみ出し0）。見出しジャンプでh1→節h2→事例h3の骨格が辿れる。チェックボタン最小高63px（44px以上）、フォーカスはsite-polish共通の紺3px＋黄リング。
+- ④CTA: 合格（既存維持） — 固定バー・末尾CTA・絞り込み（17件表示を実測）は位置・文言・計測とも不変。JS無効実測（kyoyu/saiken）: button全件aria-pressed=false・aria-controls付きで未選択状態が分かり、「読み方」本文も表示されたまま読める。JS有効時はタップでaria-pressed true→結果表示→再タップでfalse→非表示を4本とも実測。
+- 併用: verify-site.js 322/322パス。AI臭（新規文言なし、結果見出しは従来JS生成文言の静的化のみ）/WCAG（見出し階層順序・aria-pressed/controls/status・タップ63px以上・状態は✓の形でも表示）。
+- 結論: 公開可。

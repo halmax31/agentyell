@@ -128,15 +128,16 @@ summary{font-weight:800;cursor:pointer;color:var(--navy-d)}
 <h3>1. まず状況チェック：当てはまるものに印を付けてください</h3>
 <p>分からない項目は「分からない」で構いません。分からないこと自体が、確認の出発点になります。</p>
 <ul class="check-list">
-<li>□ 家の前の道に、自分の土地が2m以上接しているか分からない</li>
-<li>□ 前面の道の幅が4m未満だと思う、または測ったことがない</li>
-<li>□ 前面の道が私道で、持ち主が誰か分からない</li>
-<li>□ 旗竿地（細い通路の奥に家がある形）で、通路の幅が2m前後しかない</li>
-<li>□ 隣の土地を通らないと公道に出られない</li>
-<li>□ 水道・ガス・電気の管が、隣の土地を通っていると思う</li>
-<li>□ 「再建築不可」と言われた理由を、書面でもらっていない</li>
-<li>□ 役所の建築指導担当に、前面道路の扱いを確認したことがない</li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">家の前の道に、自分の土地が2m以上接しているか分からない</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">前面の道の幅が4m未満だと思う、または測ったことがない</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">前面の道が私道で、持ち主が誰か分からない</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">旗竿地（細い通路の奥に家がある形）で、通路の幅が2m前後しかない</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">隣の土地を通らないと公道に出られない</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">水道・ガス・電気の管が、隣の土地を通っていると思う</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">「再建築不可」と言われた理由を、書面でもらっていない</button></li>
+<li><button type="button" aria-pressed="false" aria-controls="check-result">役所の建築指導担当に、前面道路の扱いを確認したことがない</button></li>
 </ul>
+<div class="check-result" id="check-result" role="status" aria-live="polite"><h4><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40">当てはまるものから見た、進め方</h4><ul></ul></div>
 <p>印が多いほど、価格の話の前に確認すべきことが多い、という目安です。このチェックで建て替えの可否は決まりません。</p>
 <h3>2. 数字で見るルール</h3>
 <p><strong>接道は2m以上、道路は原則4m以上。</strong></p>
@@ -213,6 +214,6 @@ summary{font-weight:800;cursor:pointer;color:var(--navy-d)}
 <a class="line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="saikenchiku-fuka-bar-line">LINEで相談</a>
 <a class="assess" href="/taiken/" data-track="saikenchiku-fuka-bar-taiken">AI査定</a>
 </nav>
-<script src="/assets/worry.js?v=20261226" defer></script>
+<script src="/assets/worry.js?v=20261226h" defer></script>
 </body>
 </html>
