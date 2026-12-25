@@ -785,3 +785,17 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行: assets/megamenu.js 1ファイルで配線（パネルへ mm-panel-<分類> のid付与＋ボタンへaria-controls、ドロワーへ id=dw-drawer＋ハンバーガーへaria-controls）。版数 megamenu.js?v=20261215b→20261226a を255ファイルへ波及（HTML差分は版数行のみ機械確認）。verify-site第15節追加で637/637。commit 972a2437 push済み（git add -u限定、未追跡巻き込みなし）。
 - 作るたび診断: ①ちゃちさ○見た目不変 ②動画・数字・図表○既存維持 ③感覚読み○読み上げで開閉先が分かる ④CTA○導線・計測不変。法務文言/title/meta不変、/akiya/判定窓不触。
 - 本番実測: デプロイ反映後トップで新版数、megamenu.js内にaria-controls 3件、トップ200。
+
+## 夜通し第28弾B SNS/コンテンツ準備（YouTube共有名義サムネ、投稿・予約・公開なし）
+- 候補診断: YouTubeサムネ採用（台本法務済みで未制作はサムネのみ、主軸媒体のクリック入口、今夜で完成形まで閉じられる）。note#5は1/1元日の公開日判断待ち、IGテスト後4枠は父回答・判定1/24〜待ちで作り直しリスク、TikTokは横展開限界で見送り。理由全文は法務パック内。
+- 成果物: video/youtube-kyoyu-meigi/thumbnail-a-1280x720.png（本命「共有名義、どう売る？／進め方は4つ」クリーム地）・thumbnail-b-1280x720.png（比較案「1人反対したら？／全体売却は全員同意が前提／進め方は4つ」紺地）・thumbnail-contact-sheet-320.png（320px＋再生時間表示シミュレーション）・build_thumbnail.py。家を3色に分けた持分比喩図＋エールくん指差し、文言は台本の法務修正済みサムネ文案そのまま＋対象ラベル「家・土地の売却」のみ追加。
+- 法務パック: research/youtube-kyoyu-thumbnail-legal-pack-2026-12-26.md（サムネ文字全文・質問3項目、Claude送信は親）。
+- 作るたび診断4項目: ①ちゃちさ○ note見出し同骨格踏襲、初版の下線食い込み除去・家図拡大を目視修正 ②数字・図表○「4つ/1人」のみ根拠あり、持分比喩図あり ③感覚読み○ 主文148px2行、320pxでも主文・バッジ可読を目視確認 ④CTA○ サムネに売り込みなし、右下再生時間表示と被らない配置確認。
+- 残り: Claude法務チェック→撮影・編集後にA案設定（比較機能が使えればB案と比較）。投稿・予約・公開なし。
+
+## 夜通し第28弾C 運用・計測（/taiken/導線監査→ブログ・実績末尾CTAへ追加）
+- 候補診断: 計測イベントはGA4 34種（taiken_view/submit/complete/no_amount/timeout/error・form_start等）＋track.js委譲（cta_click/section_view/scroll_depth/video_play/faq_open）で棚卸し済み水準。欠落は導線側にあった: 追跡HTML282件中 /taiken/リンクは25件・12ページのみ（トップ4・akiya系13・about2・404・sitemap等）で、ブログ19・エリア12・地区データ202・実績・声・linksには0件。到達0は計測欠落より入口の偏在が主因と判断し、判断不要分として既存末尾CTAへの追加を実行。
+- 実行（commit 9e4b8ebd push済み）: ブログ記事14本＋/results/ の末尾CTA（cms-cta）に既存文言「体験査定をはじめる」ボタンを追加（生成器scripts/build-cms.js 2テンプレ同期）。あわせて同ブロックで未計測だったフォーム・電話リンクにdata-track（blog-end-form/taiken/tel・results-end-form/taiken/tel）を付与し、12/29判定で配置別に比較できるようにした。verify-site第17節追加で711/711パス。法務文言/title/meta不変（diffは末尾CTAブロックのみ機械確認）、/akiya/不触。
+- 本番実測: デプロイ反映後（約2分）/blog/kanri-souba/ にblog-end-taiken、/results/ にresults-end-form/taiken/tel各1件、blog/results/taikenとも200。
+- 作るたび診断4項目: ①ちゃちさ○ 既存cms-cta様式のまま・装飾追加なし、ボタンはinline-blockで折返し可（nowrapなし） ②動画・数字・図表・動き○ 既存維持、新規の数字・主張なし（文言はトップ/akiya既存の流用） ③感覚読み○ ボタン文言9字・タップ高さ既存約48px維持、記事末尾のみで本文の読みを妨げない ④CTA○ 体験査定への入口が15ページ増え、フォーム/体験/電話を配置別計測で比較可能に。
+- 残り（判断要・次弾候補）: エリア12・地区データ202・links・voiceへの体験査定導線（地区データはbake-data 4テンプレ＋202ページの機械変更で可能だが、12/29判定前に一斉追加すると配置別計測で切り分けは可能。実施可否は判定方針次第）。data-trackなしの/form/リンクは残り約49件（エリア・地区データ・LP等、電話/LINEはphone_tap/line_tapでplacement=noneとして計測自体は有り）。kanri本文中・sitemapの/taiken/リンク2件もdata-trackなし。
