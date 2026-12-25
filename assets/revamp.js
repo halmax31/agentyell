@@ -383,6 +383,9 @@
     var submit = root.querySelector('.tc-submit');
     var result = root.querySelector('.tc-result');
     if (!submit || !result) return;
+    result.setAttribute('role', 'status');
+    result.setAttribute('aria-live', 'polite');
+    result.setAttribute('tabindex', '-1');
     var levelEl = result.querySelector('.tc-level');
     var barFill = result.querySelector('.tc-bar > i');
     var descEl = result.querySelector('.tc-desc');
@@ -427,6 +430,8 @@
         alertEl.textContent = '未回答の質問があります。すべての質問にお答えください。';
         alertEl.hidden = false;
         scrollToElement(firstUnanswered);
+        var firstInput = firstUnanswered.querySelector('input[type="radio"]');
+        if (firstInput) firstInput.focus({ preventScroll: true });
         return;
       }
       alertEl.hidden = true;
@@ -465,6 +470,7 @@
         }
       }
       scrollToElement(result);
+      result.focus({ preventScroll: true });
     });
   }
 

@@ -688,6 +688,25 @@ for (const p of PAGES) {
   else pass(`${p}: megamenu版数 OK`);
 }
 
+section('28. 地区相場・税チェッカー結果の読み上げ');
+{
+  const dist = fs.readFileSync(path.join(ROOT, 'assets/district.js'), 'utf8');
+  const revamp = fs.readFileSync(path.join(ROOT, 'assets/revamp.js'), 'utf8');
+  const problems = [];
+  if (!dist.includes("result.setAttribute('aria-live', 'polite')")) problems.push('地区概算結果のaria-liveなし');
+  if (!dist.includes("count.setAttribute('aria-live', 'polite')")) problems.push('地区一覧件数のaria-liveなし');
+  if (!revamp.includes("result.setAttribute('aria-live', 'polite')")) problems.push('税チェッカー結果のaria-liveなし');
+  if (!revamp.includes('result.focus({ preventScroll: true })')) problems.push('税チェッカー結果へのフォーカスなし');
+  if (!revamp.includes('firstInput.focus({ preventScroll: true })')) problems.push('未回答質問へのフォーカスなし');
+  if (problems.length === 0) pass('地区相場・税チェッカーの読み上げ配線 OK');
+  else fail(`地区相場・税チェッカー: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('district.js?v=20261212') || text.includes('/assets/revamp.js"')) fail(`${p}: district/revamp旧版数のまま`);
+  else pass(`${p}: district/revamp版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

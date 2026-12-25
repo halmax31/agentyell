@@ -50,6 +50,7 @@
     var elEstNote = root.querySelector('.dist-est-note');
     var cta = root.querySelector('.dist-cta');
     if (!sel) return;
+    if (result) { result.setAttribute('role', 'status'); result.setAttribute('aria-live', 'polite'); result.setAttribute('aria-atomic', 'true'); }
 
     var byName = {};
     districts.forEach(function (d) { byName[d.name] = d; });
@@ -96,6 +97,7 @@
     var count = root.querySelector('.dist-count');
     var wrap = root.querySelector('.dist-table-wrap');
     if (!tbody) return;
+    if (count) { count.setAttribute('role', 'status'); count.setAttribute('aria-live', 'polite'); }
 
     var INITIAL = 12; // 初期表示は上位12地区＋展開ボタン（全件HTMLはSEO用に保持、JSで絞る）
     var expanded = false;
