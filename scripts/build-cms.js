@@ -394,7 +394,7 @@ function postCard(p, h) {
   const H = h || 'h3';
   const href = `/blog/${encodeURIComponent(postSlug(p))}/`;
   const fb = POST_THUMB_FALLBACK[postSlug(p)];
-  const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}"${dimAttr(p.image)} loading="lazy" referrerpolicy="no-referrer">`
+  const img = p.image ? `<img src="${esc(p.image)}"${fallbackSrcset(p.image.startsWith(SITE + '/') ? p.image.slice(SITE.length) : p.image)} alt="${esc(p.title)}"${dimAttr(p.image)} loading="lazy" referrerpolicy="no-referrer">`
     : fb ? `<img src="${fb}"${fallbackSrcset(fb)} alt="${esc(p.title)}（イメージ写真）"${dimAttr(fb)} loading="lazy">`
     : '<div class="cms-card-noimg">AGEnt-YeLL</div>';
   return `<article class="cms-card">

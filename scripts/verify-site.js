@@ -1494,6 +1494,33 @@ for (const p of PAGES) {
 }
 
 
+section('64. buyerヒーロー・ブログカード写真のsrcset');
+{
+  // buyerヒーロー（1080px・188KB）はスマホでも原寸読込で780px版が無かった。
+  // ブログカードの鍵・電卓写真（1400px）は860px版があるのに、CMS画像として
+  // 設定された場合は代替サムネイル用のsrcset配線を通らず原寸読込だった。
+  const problems = [];
+  const buyer780 = path.join(ROOT, 'assets/img/buyer-house-bright-780.webp');
+  const buyerOrig = fs.statSync(path.join(ROOT, 'assets/img/buyer-house-bright.webp')).size;
+  if (!fs.existsSync(buyer780)) problems.push('buyer-house-bright-780.webp実体なし');
+  else if (fs.statSync(buyer780).size >= buyerOrig) problems.push('buyer780px版が原寸以上');
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-cms.js'), 'utf8');
+  if (!/fallbackSrcset\(p\.image\.startsWith\(SITE/.test(gen)) problems.push('build-cms: CMS画像へのsrcset配線なし');
+  if (problems.length === 0) pass(`buyer780px版 < 原寸${buyerOrig}B・生成器配線 OK`);
+  else fail(`buyer/カードsrcset: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = [];
+  for (const m of text.matchAll(/<img[^>]*src="\/assets\/img\/(?:buyer-house-bright|blog-key-handover|blog-calculator-documents)\.webp"[^>]*>/g)) {
+    if (!/srcset=/.test(m[0])) bad.push(m[0].slice(0, 80));
+  }
+  if (p === 'buyer/index.html' && !/<source srcset="\/assets\/img\/buyer-house-bright-780\.webp 780w/.test(text)) bad.push('buyer source srcsetなし');
+  if (bad.length === 0) pass(`${p}: buyer/カード写真srcset OK`);
+  else fail(`${p}: srcsetなし ${bad.join(', ')}`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

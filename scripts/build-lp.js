@@ -1595,7 +1595,7 @@ ${L.stats.map((s) => `<div class="ix-stat"><b>${s.n}</b><span>${s.t}</span></div
 }
 function ixCards(id, cls, head, cards) {
   return ixSec(id, cls, `${ixKick(head.kicker)}<h2 class="ix-h2">${head.h2}</h2>${head.lead ? `<p class="ix-body">${head.lead}</p>` : ''}
-${head.img ? `<figure class="ix-fig"><img src="${head.img}"${dimAttr(head.img)} alt="${esc(head.imgAlt || '')}" loading="lazy"><figcaption>${esc(head.imgNote || '')}</figcaption></figure>` : ''}
+${head.img ? `<figure class="ix-fig"><img src="${head.img}"${srcsetAttr(head.img)}${dimAttr(head.img)} alt="${esc(head.imgAlt || '')}" loading="lazy"><figcaption>${esc(head.imgNote || '')}</figcaption></figure>` : ''}
 <div class="ix-cards">${cards.map((c) => `<article class="ix-card"><h3>${c.h}</h3><p>${c.p}</p></article>`).join('')}</div>`);
 }
 function ixPrices(D, lang, L, cls) {
