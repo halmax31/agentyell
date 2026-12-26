@@ -267,3 +267,4 @@
 - 第182弾：lp-adメール全角入力の標準検証回避（#mailformにnovalidateが無くtype=email標準検証が全角を弾きNFKC正規化まで届かなかった。novalidate＋正規化後形式チェック、版数lp-ad e、生成器build-ad-lp同期、verify11381/11381、本番反映待ち（第179弾まで反映済み、第180〜182弾未反映、トップ200・research/404維持）。法務文言/title/meta不触。
 - 第183弾：LIFF・進捗メールの形式チェック・Enter送信（版数liff e・progress d、verify11449/11449）。
 - 第184弾：電話番号の+81ゆれ吸収・先頭0形式チェック（折り返し電話3種home/form-callback/lpは先頭0でない10〜11桁も通り、+81形式は12桁で弾かれていた。+81→0正規化＋/^0\d{9,10}$/検証へ統一。査定フォーム任意電話も入力時のみ同検証、空欄は従来どおり可。版数home f・form-callback e・lp j・form k、生成器build-lp同期、verify第172節で11517/11517）。本番反映再確認ではトップ/form/taiken/liff/progress 200・home e・form h・taiken k・liff d・progress c、research/ 404維持、第180〜183弾未反映でデプロイ遅れ継続。Vercel容量のためpushは1弾1回。法務文言/title/meta不触。
+- 第185弾：管理相談電話の+81ゆれ吸収・送信値正規化（kanri-form.jsだけ第184弾から漏れ、+81形式が弾かれ送信値もハイフン付きだった。数字抽出＋+81→0正規化で検証・送信統一、版数kanri-form g、verify第173節で11585/11585）。本番反映再確認ではトップ/form/taiken 200・home e・form h・liff d、research/ 404維持、第180〜184弾未反映でデプロイ遅れ継続。Vercel容量のためpushは1弾1回。法務文言/title/meta不触。

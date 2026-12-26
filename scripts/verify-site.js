@@ -3378,7 +3378,7 @@ section('117. 管理相談・折り返し依頼スクリプトの外部化');
 {
   const problems=[];
   const specs=[
-    {js:'assets/kanri-form.js',ver:'20261226f',page:'akiya/kanri/index.html',needles:['management-form','management_inquiry','management_consult_submit'],min:2600,max:3600,inline:"getElementById('management-form')"},
+    {js:'assets/kanri-form.js',ver:'20261226g',page:'akiya/kanri/index.html',needles:['management-form','management_inquiry','management_consult_submit'],min:2600,max:3600,inline:"getElementById('management-form')"},
     {js:'assets/form-callback.js',ver:'20261226e',page:'form/index.html',needles:['cb-form-form','callback_submit','GAS_URL'],min:1600,max:2600,inline:"getElementById('cb-form-form')"},
   ];
   for(const sp of specs){
@@ -3400,7 +3400,7 @@ section('117. 管理相談・折り返し依頼スクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const a=(text.match(/\/assets\/kanri-form\.js\?v=20261226f/g)||[]).length;
+  const a=(text.match(/\/assets\/kanri-form\.js\?v=20261226g/g)||[]).length;
   const q=(text.match(/\/assets\/form-callback\.js\?v=20261226e/g)||[]).length;
   const ok=(p==='akiya/kanri/index.html'?a===1:a===0)&&(p==='form/index.html'?q===1:q===0);
   if(!ok) fail(`${p}: kanri-form.js/form-callback.js参照が想定外 (${a}/${q})`);
@@ -4306,7 +4306,7 @@ section('146. ブログコメント・管理相談送信のタイムアウト');
     if(!seg.includes('signal:')) problems.push(label+' signalなし');
   }
   const kh=fs.readFileSync(path.join(ROOT,'akiya/kanri/index.html'),'utf8');
-  if(!kh.includes('/assets/kanri-form.js?v=20261226f')) problems.push('kanri-form新版数なし');
+  if(!kh.includes('/assets/kanri-form.js?v=20261226g')) problems.push('kanri-form新版数なし');
   if(kh.includes('/assets/kanri-form.js?v=20261226a')) problems.push('kanri-form旧版数残存');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-cms.js'),'utf8');
   if(!gen.includes('/assets/blog-comment.js?v=20261226c')) problems.push('build-cms blog-comment新版数なし');
@@ -4477,7 +4477,7 @@ section('153. 折り返し・管理相談・口コミの二重送信防止');
     if(!js.includes('sending=true')) problems.push(f+' 送信中フラグなし');
     if(!js.includes('sending=false')) problems.push(f+' 失敗時解除なし');
   }
-  for(const [h,v] of [['index.html','/assets/home.js?v=20261226f'],['form/index.html','/assets/form-callback.js?v=20261226e'],['akiya/kanri/index.html','/assets/kanri-form.js?v=20261226f'],['voice/index.html','/assets/voice.js?v=20261226e'],['lp/kaitori/index.html','/assets/lp.js?v=20261226j']]){
+  for(const [h,v] of [['index.html','/assets/home.js?v=20261226f'],['form/index.html','/assets/form-callback.js?v=20261226e'],['akiya/kanri/index.html','/assets/kanri-form.js?v=20261226g'],['voice/index.html','/assets/voice.js?v=20261226e'],['lp/kaitori/index.html','/assets/lp.js?v=20261226j']]){
     if(!fs.readFileSync(path.join(ROOT,h),'utf8').includes(v)) problems.push(h+' 新版数なし');
   }
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
@@ -4881,6 +4881,22 @@ for(const p of PAGES){
   else pass(`${p}: 電話番号形式対象JS旧版数なし OK`);
 }
 
+
+section('173. 管理相談電話の+81ゆれ吸収・送信値正規化');
+{
+  const problems=[];
+  const js=fs.readFileSync(path.join(ROOT,'assets/kanri-form.js'),'utf8');
+  if(!js.includes("var tel=document.getElementById('m-tel').value.trim().normalize('NFKC').replace(/[^0-9]/g,'').replace(/^81(?=\\d{9,10}$)/,'0');"))problems.push('kanri-form +81正規化なし');
+  if(!js.includes("if(tel&&!/^0\\d{9,10}$/.test(tel))"))problems.push('kanri-form 先頭0形式チェックなし');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/kanri/index.html'),'utf8').includes('/assets/kanri-form.js?v=20261226g'))problems.push('kanri新版数なし');
+  if(problems.length===0)pass('管理相談電話の+81ゆれ吸収・送信値正規化 OK');
+  else fail(`管理相談電話形式: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/kanri-form.js?v=20261226f'))fail(`${p}: 管理相談電話旧版数残存`);
+  else pass(`${p}: 管理相談電話旧版数なし OK`);
+}
 
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);

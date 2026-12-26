@@ -10,12 +10,12 @@
     var condition=document.getElementById('m-condition').value;
     var services=Array.prototype.map.call(form.querySelectorAll('input[name="services"]:checked'),function(x){return x.value;});
     var email=document.getElementById('m-email').value.trim().normalize('NFKC');
-    var tel=document.getElementById('m-tel').value.trim().normalize('NFKC');
+    var tel=document.getElementById('m-tel').value.trim().normalize('NFKC').replace(/[^0-9]/g,'').replace(/^81(?=\d{9,10}$)/,'0');
     if(!location)return showError('物件所在地を入力してください。市区町村・町名だけでも大丈夫です。','m-location');
     if(!condition)return showError('現在の状態を選択してください。分からない場合は「その他・分からない」で大丈夫です。','m-condition');
     if(!services.length)return showError('希望する管理内容を1つ以上選んでください。「まだ決めていない・相談だけ」でも大丈夫です。','m-location');
     if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showError('メールアドレスの形式を確認してください。','m-email');
-    if(tel&&!/^0\d{9,10}$/.test(tel.replace(/[^0-9]/g,'')))return showError('電話番号の形式を確認してください。','m-tel');
+    if(tel&&!/^0\d{9,10}$/.test(tel))return showError('電話番号の形式を確認してください。','m-tel');
     if(!email&&!tel)return showError('連絡先として、メールアドレスか電話番号のどちらかを入力してください。','m-email');
     document.getElementById('m-error').hidden=true;form.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby');});
     sending=true;var btn=document.getElementById('m-submit');btn.disabled=true;btn.textContent='送信中…';
