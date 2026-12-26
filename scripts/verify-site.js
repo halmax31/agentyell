@@ -2665,6 +2665,41 @@ for(const p of PAGES){
 }
 
 
+section('98. エリア街情報CSSの外部化');
+{
+  const problems=[];
+  const cssPath=path.join(ROOT,'assets/area-town.css');
+  if(!fs.existsSync(cssPath)) problems.push('assets/area-town.cssなし');
+  else {
+    const css=fs.readFileSync(cssPath,'utf8');
+    for(const needle of ['.town-list{','.town-dl{','.town-case{','.town-next a{']) if(!css.includes(needle)) problems.push('area-town.cssに '+needle+' なし');
+    if(css.length<1000||css.length>1300) problems.push('area-town.css容量が想定外: '+css.length);
+  }
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-town.js'),'utf8');
+  if(!gen.includes('/assets/area-town.css?v=20261226a')) problems.push('生成器がarea-town.cssを出力しない');
+  if(gen.includes('<style>.town-list')) problems.push('生成器にインラインtown CSS残存');
+  const {execFileSync}=require('child_process');
+  const files=execFileSync('git',['ls-files','area/*/index.html'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n').filter(Boolean);
+  let linked=0;
+  for(const f of files){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    const count=(text.match(/\/assets\/area-town\.css\?v=20261226a/g)||[]).length;
+    if(count===1) linked++;
+    if(count!==1) problems.push(f+' 参照が1件でない: '+count);
+    if(text.includes('<style>\n.town-list')||text.includes('<style>.town-list')) problems.push(f+' インラインtown CSS残存');
+  }
+  if(linked!==11) problems.push('area-town.css参照が11ページでない: '+linked);
+  if(problems.length===0) pass('エリア街情報CSSの外部化 OK');
+  else fail(`エリア街情報CSSの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const count=(text.match(/\/assets\/area-town\.css\?v=20261226a/g)||[]).length;
+  if(count>1) fail(`${p}: area-town参照が想定外 (${count})`);
+  else pass(`${p}: area-town参照 OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
