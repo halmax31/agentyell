@@ -1210,3 +1210,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第66節追加で4309/4309パス。commit c6fd372f（4ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目不変（PC原寸維持） ②数字・図表○既存維持 ③感覚読み○表示不変、ヒーロー表示が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変。
 - 本番反映：push直後時点で未反映（kyoyu-meigi hero-img旧値）。第71〜78弾まとめて再確認要。
+
+## 第79弾：残り写真のsrcset漏れ是正
+- 本番反映再確認（第71〜78弾）：未反映のまま。トップのロゴ参照に版数なし・logo.webp 40,814B、akiya-overgrown-780/koji-rep-252/area-kawanishi-640/buyer-house-bright-780とも404、area/kawanishi preloadは旧area-kawanishi.webp、kyoyu-meigi hero-imgは原寸のみ。トップ200、research/ 404維持。デプロイ遅れ継続。
+- 診断：追跡HTMLのimg全走査で、/akiya/困った家写真2枚（表示150px高・最大約350px幅に1080px原寸159,900B/202,438B）、sellヒーロー（860px版53,306Bがあるのにpreload・picture候補なしで1080px74,630B読込）、voice帯・トップ写真帯の相談写真（860px版17,498B未使用で1400px39,126B読込）、sell室内写真（860px版なしで1080px60,428B読込）が原寸単独読込だった。
+- 修正：既存860px版へsrcset/sizes配線（akiya 2枚・sellヒーローpreload/picture・voice帯・トップ写真帯2枚）、sell-living-860.webp新設（38,172B、表示390px前後比較PSNR 42.5dB）。decoding="async"も追加。
+- 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第67節追加で4377/4377パス。commit 0320d167（6ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、写真読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文は画像属性のみ。
+- 本番反映：push直後時点で未反映（sell-living-860.webp 404、/akiya/に860 srcset 0件、トップ200維持）。第71〜79弾まとめて再確認要。
