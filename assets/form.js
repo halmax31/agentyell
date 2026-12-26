@@ -386,7 +386,11 @@ function toggleEmail(){
 // 築年数変換（プルダウン対応 → 数字のみで統一）
 function buildAge(){
   var era=document.getElementById('f-age-era').value;
-  var year=parseInt(String(document.getElementById('f-age-year').value).normalize('NFKC').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''))||0;
+  var rawAge=String(document.getElementById('f-age-year').value).normalize('NFKC');
+  // 元号表記は選択より優先（「昭和63」「平成15年築」「元年」と打っても拾う）
+  if(/昭和/.test(rawAge))era='s';else if(/平成/.test(rawAge))era='h';else if(/令和/.test(rawAge))era='r';
+  var year=parseInt(rawAge.replace(/元年/g,'1').replace(/昭和|平成|令和|西暦/g,'').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''))||0;
+  if(year>=1900)era='w'; // 西暦4桁は元号選択より優先
   
   if(!era||!year) return '';
   
