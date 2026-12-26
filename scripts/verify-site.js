@@ -3006,6 +3006,45 @@ for(const p of PAGES){
 }
 
 
+
+section('107. 代表プロフィール・リンク集CSSの外部化');
+{
+  const problems=[];
+  const targets=[
+    {page:'staff/koji/index.html',css:'assets/staff-koji.css',href:'/assets/staff-koji.css?v=20261226a',after:'/assets/mobile.css',min:5200,max:6600,needles:[':root{']},
+    {page:'links/index.html',css:'assets/links.css',href:'/assets/links.css?v=20261226a',after:'/assets/site-polish.css',min:2200,max:3200,needles:[':root{']},
+  ];
+  for(const t of targets){
+    const cssPath=path.join(ROOT,t.css);
+    if(!fs.existsSync(cssPath)) problems.push(t.css+'なし');
+    else {
+      const css=fs.readFileSync(cssPath,'utf8');
+      for(const needle of t.needles) if(!css.includes(needle)) problems.push(t.css+'に '+needle+' なし');
+      if(css.length<t.min||css.length>t.max) problems.push(t.css+'容量が想定外: '+css.length);
+    }
+    const text=fs.readFileSync(path.join(ROOT,t.page),'utf8');
+    const count=text.split(t.href).length-1;
+    if(count!==1) problems.push(t.page+' 参照が1件でない: '+count);
+    const head=text.split('</head>')[0];
+    for(const m of head.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)){
+      if(m[1].length>1100) problems.push(t.page+' headに大容量インラインstyle残存: '+m[1].length);
+    }
+    if(count===1 && text.indexOf(t.href)>text.indexOf(t.after)) problems.push(t.page+' CSS順序が'+t.after+'より後');
+  }
+  if(problems.length===0) pass('代表プロフィール・リンク集CSSの外部化 OK');
+  else fail(`代表プロフィール・リンク集CSSの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const koji=(text.match(/\/assets\/staff-koji\.css\?v=20261226a/g)||[]).length;
+  const links=(text.match(/\/assets\/links\.css\?v=20261226a/g)||[]).length;
+  const okKoji = p==='staff/koji/index.html' ? koji===1 : koji===0;
+  const okLinks = p==='links/index.html' ? links===1 : links===0;
+  if(!okKoji||!okLinks) fail(`${p}: staff-koji/links CSS参照が想定外 (${koji}/${links})`);
+  else pass(`${p}: staff-koji/links CSS参照 OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
