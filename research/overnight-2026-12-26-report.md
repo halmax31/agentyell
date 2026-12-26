@@ -1983,3 +1983,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行：normに主要用語の読み仮名統一（相続放棄・再建築不可・固定資産税・遺産分割・手数料・残置物・空家・相続・査定・売却・登記・抵当・共有・媒介・借地・底地・境界・解体・更地・農地）を追加。版数akiya x・district-search o・home-hero w・district y・revamp q、生成器bake-data/bake-area-p0同期。
 - 検証：テスト空間（git worktree）でverify第201節先行→失敗検出→修正後13489/13489、本番ツリーでも全パス、5JS node --check通過。実測：相続=そうぞく、空き家=あきや、再建築不可=さいけんちくふか、固定資産税=こていしさんぜい。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変、読み仮名で打っても見つかる ④CTA○導線・計測不変。法務文言/title/meta不触。
+
+## 第214弾：FAQ・地区検索のローマ字ゆれ吸収
+- 本番反映再確認：トップ200・home-hero版数p・akiya版数q、research/ 404維持。第206弾まで反映済み、第207〜213弾は未反映でデプロイ遅れ継続。
+- 診断：5検索（akiya/district-search/home-hero/district/revamp）は本文「相続」「空き家」「査定」に「souzoku」「akiya」「satei」とローマ字で検索しても当たらなかった（英字入力のまま検索する利用者）。
+- 実行：normに主要用語のローマ字統一（souzoku/sozoku・akiya・satei・baikyaku・touki・kyouyuu・kyoukai・tesuuryou・zanchibutsu・koteishisanzei・saikenchikufuka・souzokuhouki・isanbunkatsu・teitou・baikai・shakuchi・sokochi・kaitai・sarachi・nouchi）を追加。版数akiya y・district-search p・home-hero x・district z・revamp r、生成器bake-data/bake-area-p0同期。
+- 検証：テスト空間（git worktree）でverify第202節先行→16件失敗検出→修正後13557/13557、本番ツリーでも全パス、5JS node --check通過。実測：相続=souzoku、空き家=akiya、査定=satei、売却=baikyaku、固定資産税=koteishisanzei。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変、ローマ字で打っても見つかる ④CTA○導線・計測不変。法務文言/title/meta不触。
