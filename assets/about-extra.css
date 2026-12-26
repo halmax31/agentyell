@@ -1,0 +1,24 @@
+/* r5a 2026-12-26 ちゃちさ再診断 */
+.page-h1{word-break:keep-all;text-wrap:balance}
+.page-h1 .pk,.h2 .pk{color:#FF8FB5!important}
+.info-table td a{color:#FF8FB5}
+.info-table th,.info-table td{font-size:15.5px}
+/* r7a 2026-12-26 about共通ヘッダー是正: 固定ヘッダー(61px)裏にパンくずが隠れていた。
+   スマホは電話帯42px+main margin42px前提で60px足すと帯直下に来る */
+.breadcrumb{margin-top:61px}
+@media(max-width:860px){.breadcrumb{margin-top:103px}}
+.page-hero-tag{color:#FF8FB5} /* 紺地ピンクAA化（h1 .pkと同色） */ /* main margin42と相殺するため帯下端103pxを直接指定 */
+@media(max-width:640px){
+.page-h1{font-size:clamp(21px,6.2vw,26px)}
+.mid-cta-in{flex-direction:column;align-items:stretch;text-align:center}
+.mid-cta .btn{display:flex;align-items:center;justify-content:center;min-height:56px;font-size:16.5px;width:100%;box-sizing:border-box}
+.info-table th{width:104px;padding:13px 12px}
+.info-table td{padding:13px 12px;overflow-wrap:anywhere}
+}
+.phil-sec{background:var(--navy-deep);padding:72px 5%;position:relative;overflow:hidden}
+.phil-sec .wrap{max-width:1100px;margin:0 auto}
+.phil-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.phil-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:30px 28px}
+.phil-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:12px}
+.phil-body{font-size:15.5px;color:rgba(255,255,255,.75);line-height:2.1}
+@media(max-width:980px){.phil-grid{grid-template-columns:1fr}}

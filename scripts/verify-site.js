@@ -3483,6 +3483,42 @@ for(const p of PAGES){
 }
 
 
+section('120. 会社概要追加CSS・買主／業者向けスクリプトの外部化');
+{
+  const problems=[];
+  const specs=[
+    {file:'assets/about-extra.css',page:'about/index.html',href:'/assets/about-extra.css?v=20261226a',tag:'<link rel="stylesheet" href="/assets/about-extra.css?v=20261226a">',needles:['.page-h1{word-break:keep-all','.breadcrumb{margin-top:61px}','.phil-sec{','.phil-card{'],min:1300,max:1600,inline:['r5a 2026-12-26 ちゃちさ再診断','.phil-sec{background:var(--navy-deep)']},
+    {file:'assets/buyer.js',page:'buyer/index.html',href:'/assets/buyer.js?v=20261226a',tag:'<script src="/assets/buyer.js?v=20261226a"></script>',needles:["getElementById('float-buttons')","querySelectorAll('.faq-item')"],min:450,max:700,inline:['Floating buttons show on scroll']},
+    {file:'assets/for-agent.js',page:'for-agent/index.html',href:'/assets/for-agent.js?v=20261226a',tag:'<script src="/assets/for-agent.js?v=20261226a"></script>',needles:["querySelectorAll('.rv')","getElementById('float')"],min:280,max:480,inline:["document.querySelectorAll('.rv').forEach(el=>io.observe(el))"]},
+  ];
+  for(const sp of specs){
+    const fp=path.join(ROOT,sp.file);
+    if(!fs.existsSync(fp)) problems.push(sp.file+'なし');
+    else {
+      const body=fs.readFileSync(fp,'utf8');
+      for(const needle of sp.needles) if(!body.includes(needle)) problems.push(sp.file+'に '+needle+' なし');
+      if(body.length<sp.min||body.length>sp.max) problems.push(sp.file+'容量が想定外: '+body.length);
+    }
+    const text=fs.readFileSync(path.join(ROOT,sp.page),'utf8');
+    if(text.split(sp.tag).length-1!==1) problems.push(sp.page+' '+sp.href+'参照が1件でない');
+    for(const needle of sp.inline) if(text.includes(needle)) problems.push(sp.page+' インライン残存: '+needle);
+  }
+  const about=fs.readFileSync(path.join(ROOT,'about/index.html'),'utf8');
+  if(about.indexOf('/assets/site-polish.css')>about.indexOf('/assets/about-extra.css')) problems.push('about-extra.cssがsite-polish.cssより前');
+  if(problems.length===0) pass('会社概要追加CSS・買主／業者向けスクリプトの外部化 OK');
+  else fail(`会社概要追加CSS・買主／業者向けスクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const a=(text.match(/\/assets\/about-extra\.css\?v=20261226a/g)||[]).length;
+  const b=(text.match(/\/assets\/buyer\.js\?v=20261226a/g)||[]).length;
+  const f=(text.match(/\/assets\/for-agent\.js\?v=20261226a/g)||[]).length;
+  const ok=(p==='about/index.html'?a===1:a===0)&&(p==='buyer/index.html'?b===1:b===0)&&(p==='for-agent/index.html'?f===1:f===0);
+  if(!ok) fail(`${p}: about-extra.css/buyer.js/for-agent.js参照が想定外 (${a}/${b}/${f})`);
+  else pass(`${p}: about-extra.css/buyer.js/for-agent.js参照 OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
