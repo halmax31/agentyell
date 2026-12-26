@@ -1539,3 +1539,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第124節先行追加→1件失敗検出→修正後8253/8253、本番ツリーでも全パス。node --check通過。test-mail-commandはLIFF関連assert通過後、既存の無関係なLP改行検証で失敗（第134弾で記録済み、本弾の変更範囲外）。commit 4f13ec95。
 - 作るたび診断：①ちゃちさ○見た目不変（宣言同一） ②数字・図表○内部画面のため対象なし・既存維持 ③感覚読み○表示・送信挙動不変、再訪時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push後に再確認要（liff.css／liff.js／line-admin.css／line-admin.js が200になること）。
+
+## 第137弾 head描画ブロック解消（diag-loader defer・体験査定フォント非同期）
+- 本番反映再確認：第135・136弾（line-admin.css／line-admin.js／liff.css／liff.js）は404で未反映、トップ200・research/ 404維持。デプロイ遅れ継続。
+- 診断：公開ページのインラインは計測前必須分（内部除外ガード・gtag・個人情報URL防御）とJSON-LDのみになったため、headの同期読込へ対象を拡大。diag-loader（260ページ）はidle/スクロール/操作で診断シートを遅延読込するだけなのにheadで同期実行されHTML解析を止めていた。体験査定だけGoogle Fonts（Zen Maru Gothic等）を同期stylesheetで読み描画を止めていた（他272ページは自前フォントをpreload非同期＋noscript）。同意ゲートconsent.jsは同意済み計測の即時読込と識別子Cookie削除のため同期維持が正と判断し対象外。
+- 実行：diag-loader参照260ページへdefer付与（実行は解析完了後・DOMContentLoaded前で、idle/scroll/操作の待ち受けと診断シートの出方は不変）。体験査定のGoogle Fontsを他ページと同じpreload非同期＋noscriptへ（URL・書体・display=swap不変）。生成器build-lp.jsの海外LPローダー除去をdefer形式へ同期。
+- 検証：テスト空間（git worktree）でverify第125節先行追加→53件失敗検出→修正後8321/8321、本番ツリーでも全パス。commit 70d86701 push済み。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・診断シート・書体不変、初期表示の解析・描画が止まらなくなる ④CTA○導線・計測（同意ゲート同期維持）・文言不変。法務文言/title/meta不変、/akiya/本文はスクリプト行のみ。
+- 本番反映：push直後時点で未反映（トップにdiag-loader defer 0件・体験査定フォントpreload 0件、トップ200・research/ 404維持）。第135〜137弾まとめて再確認要。
