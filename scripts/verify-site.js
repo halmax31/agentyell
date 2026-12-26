@@ -1623,6 +1623,41 @@ for (const p of PAGES) {
 }
 
 
+
+section('68. エリア一覧カード写真のsrcset');
+{
+  // カード写真は表示が高さ110px・幅最大約296px（多くは141〜220px）なのに
+  // 640px版（合計778,906B）を全端末で読込だった。400px版（合計333,112B）を
+  // 新設しsrcset配線。360px幅1列・高精細では従来どおり640px版が選ばれる。
+  const problems = [];
+  const area = readPage('area/index.html');
+  const imgs = [...area.matchAll(/<img\b[^>]*src="\/assets\/img\/(area-[a-z-]+)-640\.webp"[^>]*>/g)];
+  if (imgs.length !== 11) problems.push(`areaカード写真が11件でない: ${imgs.length}`);
+  for (const m of imgs) {
+    const base = m[1];
+    if (!m[0].includes(`/assets/img/${base}-400.webp 400w`)) problems.push(`${base}: 400w候補なし`);
+    if (!m[0].includes(`/assets/img/${base}-640.webp 640w`)) problems.push(`${base}: 640w候補なし`);
+    if (!/sizes="\(max-width: 480px\) 50vw, 220px"/.test(m[0])) problems.push(`${base}: sizesなし`);
+    const small = path.join(ROOT, `assets/img/${base}-400.webp`);
+    const large = path.join(ROOT, `assets/img/${base}-640.webp`);
+    if (!fs.existsSync(small)) problems.push(`${base}-400.webp 実体なし`);
+    else if (fs.statSync(small).size >= fs.statSync(large).size) problems.push(`${base}-400.webp が640px版以上`);
+  }
+  if (problems.length === 0) pass('エリア一覧カード写真srcset配線 OK');
+  else fail(`エリアカード写真srcset: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = [];
+  for (const m of text.matchAll(/<img\b[^>]*>/g)) {
+    const src = m[0].match(/\bsrc="\/assets\/img\/area-[a-z-]+-640\.webp"/);
+    if (src && !/\bsrcset="[^"]*-400\.webp 400w/.test(m[0])) bad.push(m[0].slice(0, 80));
+  }
+  if (bad.length === 0) pass(`${p}: エリアカード写真の640単独読込なし OK`);
+  else fail(`${p}: エリアカード写真srcsetなし ${bad.join(', ')}`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
