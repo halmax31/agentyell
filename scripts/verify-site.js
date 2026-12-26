@@ -1770,6 +1770,52 @@ for (const p of PAGES) {
   else pass(`${p}: 15秒原寸動画なし OK`);
 }
 
+section('74. 未使用動画原寸・原寸ポスターのデプロイ除外');
+{
+  // Web版へ差し替え済みの原寸動画・ポスター(計約13MB)が参照0のまま
+  // 本番配信されていた。リポジトリには制作マスターとして残し、
+  // .vercelignoreでデプロイだけ除外する。使用中のWeb版は除外しない。
+  const unused = [
+    'assets/video/about-full90.mp4',
+    'assets/video/about-15s-web.mp4',
+    'assets/video/worry-kyoyu-meigi-30s.mp4',
+    'assets/video/worry-saikenchiku-fuka-30s.mp4',
+    'assets/video/worry-sozoku-touki-miryo-30s.mp4',
+    'assets/video/worry-zanchibutsu-30s.mp4',
+    'assets/video/about-top60-poster.jpg',
+    'assets/video/about-full90-poster.jpg',
+    'assets/video/about-15s-web-poster.jpg',
+    'assets/video/worry-kyoyu-meigi-30s-poster.jpg',
+    'assets/video/worry-saikenchiku-fuka-30s-poster.jpg',
+    'assets/video/worry-sozoku-touki-miryo-30s-poster.jpg',
+    'assets/video/worry-zanchibutsu-30s-poster.jpg',
+  ];
+  const ignore = fs.readFileSync(path.join(ROOT, '.vercelignore'), 'utf8')
+    .split('\n').map(l => l.trim());
+  const problems = [];
+  for (const f of unused) {
+    if (!ignore.includes(f)) problems.push(`${f} が除外されていない`);
+    if (!fs.existsSync(path.join(ROOT, f))) problems.push(`${f} マスター実体なし`);
+  }
+  const used = [
+    'assets/video/about-top60-web.mp4',
+    'assets/video/about-full90-web.mp4',
+    'assets/video/about-15s-854.mp4',
+  ];
+  for (const f of used) {
+    if (ignore.includes(f)) problems.push(`${f} 使用中なのに除外されている`);
+  }
+  if (problems.length === 0) pass('未使用動画原寸・原寸ポスターのデプロイ除外 OK');
+  else fail(`未使用動画原寸・原寸ポスターのデプロイ除外: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (/(about-full90|about-15s-web|worry-[a-z-]+-30s)\.mp4/.test(text) ||
+      /(about-top60|about-full90|about-15s-web|worry-[a-z-]+-30s)-poster\.jpg/.test(text)) {
+    fail(`${p}: 除外対象の原寸動画・ポスター参照が残存`);
+  } else pass(`${p}: 除外対象の原寸動画・ポスター参照なし OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

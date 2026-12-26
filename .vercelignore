@@ -18,6 +18,19 @@ post-01/**
 assets/video/about-v2-97f07a9a
 assets/video/about-v2-97f07a9a/**
 assets/video/about-top60.mp4
+assets/video/about-full90.mp4
+assets/video/about-15s-web.mp4
+assets/video/worry-kyoyu-meigi-30s.mp4
+assets/video/worry-saikenchiku-fuka-30s.mp4
+assets/video/worry-sozoku-touki-miryo-30s.mp4
+assets/video/worry-zanchibutsu-30s.mp4
+assets/video/about-top60-poster.jpg
+assets/video/about-full90-poster.jpg
+assets/video/about-15s-web-poster.jpg
+assets/video/worry-kyoyu-meigi-30s-poster.jpg
+assets/video/worry-saikenchiku-fuka-30s-poster.jpg
+assets/video/worry-sozoku-touki-miryo-30s-poster.jpg
+assets/video/worry-zanchibutsu-30s-poster.jpg
 
 # 内部資料（サイト表示に不使用・公開URLで200だったため除外。リポジトリには残す）
 # 確認済み(2026-12-26): サイトHTML/JS/CSSからresearch/等への参照はコメントのみ、
