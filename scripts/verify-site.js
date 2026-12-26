@@ -1681,6 +1681,31 @@ for (const p of PAGES) {
 }
 
 
+section('70. 動画ポスターの854px版');
+{
+  // ポスターは表示最大880px幅なのに1920/1280px原寸（62〜153KB）を読み込んでいた。
+  // 854x480版（34〜91KB、表示390pxでPSNR 52dB以上）へ差し替え、生成器build-lp同期。
+  const problems = [];
+  const posters = ['about-full90-web-poster.jpg','about-15s-poster-854.jpg',
+    'worry-kyoyu-meigi-30s-poster-854.jpg','worry-saikenchiku-fuka-30s-poster-854.jpg',
+    'worry-sozoku-touki-miryo-30s-poster-854.jpg','worry-zanchibutsu-30s-poster-854.jpg'];
+  for (const f of posters) {
+    const fp = path.join(ROOT, 'assets/video', f);
+    if (!fs.existsSync(fp)) problems.push(`${f} 実体なし`);
+    else if (fs.statSync(fp).size > 100000) problems.push(`${f} が100KB超`);
+  }
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-lp.js'), 'utf8');
+  if (!gen.includes('about-15s-poster-854.jpg')) problems.push('build-lp.js 未同期');
+  if (problems.length === 0) pass('動画ポスター854px版 OK');
+  else fail(`動画ポスター854px版: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (/poster="\/assets\/video\/(about-full90-poster|about-15s-web-poster|worry-[a-z-]+-30s-poster)\.jpg/.test(text)) fail(`${p}: 原寸ポスターが残存`);
+  else pass(`${p}: 原寸ポスターなし OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
