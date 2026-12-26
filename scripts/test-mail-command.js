@@ -83,8 +83,10 @@ assert.ok(mail.html.indexOf('やることリスト') < mail.html.indexOf('LINE�
 const mailDone = ctx.lpBuildMail_('sozoku-jikka', 2, ['実家が空き家のままになっている','税金がいくらか分からない'], block, token, [0]);
 assert.ok(mailDone.html.includes('line-through') && mailDone.html.includes('できたね'), '完了はグレー斜線');
 // 進捗ページ: チェックで即送信せず、完了済みdisabled+斜線、一括送信、LINE、相談ボタン
-const prog = fs.readFileSync(__dirname + '/../progress/index.html', 'utf8');
-new Function(prog.match(/<script>([\s\S]*)<\/script>/)[1]); // 構文エラーで読み込み固まり再発防止
+const prog = fs.readFileSync(__dirname + '/../progress/index.html', 'utf8')
+  + fs.readFileSync(__dirname + '/../assets/progress.css', 'utf8')
+  + fs.readFileSync(__dirname + '/../assets/progress.js', 'utf8');
+new Function(fs.readFileSync(__dirname + '/../assets/progress.js', 'utf8')); // 構文エラーで読み込み固まり再発防止
 assert.ok(prog.includes('checked disabled') && prog.includes('line-through'), '進捗ページ完了表示');
 assert.ok(prog.includes('進捗をまとめて送る') && prog.includes('progress_token'), '進捗ページ一括+LINE');
 assert.ok(prog.indexOf('id="send"') < prog.indexOf('相談したいときは'), '進捗ページ順序');

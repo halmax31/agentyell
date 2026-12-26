@@ -3,27 +3,7 @@
 <meta name="theme-color" content="#1C3B8C">
 <meta name="robots" content="noindex,nofollow">
 <title>進捗管理｜エージェントエール</title>
-<style>
-html{-webkit-text-size-adjust:100%}body{font-family:-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;background:#FFFBF5;color:#222;margin:0;padding:24px 18px 56px;font-size:17px}
-.wrap{width:100%;max-width:680px;margin:0 auto}h1{font-size:25px;color:#1C3B8C;line-height:1.5}
-.lead{font-size:17px;line-height:1.8}.card{background:#fff;border:1px solid #E3DCCB;border-radius:14px;padding:8px 16px;margin:16px 0}
-label{display:flex;gap:12px;align-items:center;padding:16px 2px;border-bottom:1px solid #EFE9DC;font-size:17px;line-height:1.6;cursor:pointer}
-label:last-child{border-bottom:none}input[type=checkbox]{width:26px;height:26px;accent-color:#C93366;flex:none}
-label.done{color:#9A9AA6;cursor:default}
-label.done .txt{text-decoration:line-through}.txt b{display:block;font-size:18px;color:#1C3B8C}.txt small{display:block;font-size:15px;color:#5A5A6A;line-height:1.6}label.done .txt b,label.done .txt small{color:#9A9AA6}
-label.done input{accent-color:#B9B9C2}
-label.picked{background:#FFF4F8}
-.badge{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:#9A9AA6}
-.bar{height:12px;background:#E9E2D2;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#C93366;width:0;transition:width.3s}
-button,.btn{display:block;width:100%;box-sizing:border-box;padding:18px;font-size:18px;font-weight:800;color:#fff;background:#C93366;border:none;border-radius:12px;cursor:pointer;text-align:center;text-decoration:none;margin:0 0 10px}
-button:disabled{background:#C9C9D2}.btn.line{background:#007A00}button.line{background:#C9C9D2}button.line.on{background:#007A00}.btn.gray{background:#8A8A96}
-.btn small{display:block;font-size:13px;font-weight:400;margin-top:4px}
-.mail{width:100%;box-sizing:border-box;padding:13px;font-size:16px;border:1px solid #E3DCCB;border-radius:10px;margin:6px 0 14px}
-#msg{font-size:16px;line-height:1.8;text-align:center}.small{color:#5A5A6A;font-size:15px;line-height:1.7}
-h2{font-size:19px;color:#1C3B8C;border-left:5px solid #C93366;padding-left:12px;margin:28px 0 12px}
-.qrbox{display:none;text-align:center;background:#fff;border:1px solid #E3DCCB;border-radius:14px;padding:20px;margin:0 0 12px}.qrbox img{margin:0 auto 10px}
-@media(min-width:768px){.qrbox{display:block}}
-</style></head><body><div class="wrap">
+<link rel="stylesheet" href="/assets/progress.css?v=20261226a"></head><body><div class="wrap">
 <h1>エールくんの進捗管理</h1>
 <p class="lead">やる順に並んでいるよ。できてる項目にチェックを入れて、まとめて送ってね。チェックしただけではまだ送られないよ。すでにできた項目はグレーで斜線が入っているよ。</p>
 <div class="bar"><i id="fill"></i></div><p class="small" id="count"></p>
@@ -47,80 +27,4 @@ h2{font-size:19px;color:#1C3B8C;border-left:5px solid #C93366;padding-left:12px;
 <div id="consultbtns"></div>
 <p class="small" style="text-align:center"><a href="#" id="stoplink" style="color:#8A8A96">案内が不要な方はこちら</a></p>
 </div>
-</div><script>
-var GAS='https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
-var token=new URLSearchParams(location.search).get('t')||'';
-var list=document.getElementById('list'),send=document.getElementById('send'),msg=document.getElementById('msg');
-function post(body,retry){var c=('AbortController' in window)?new AbortController():null;
-var timer=c?setTimeout(function(){c.abort();},12000):null;
-return fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body),signal:c?c.signal:undefined})
-.then(function(r){if(timer)clearTimeout(timer);return r.json();})
-.catch(function(e){if(timer)clearTimeout(timer);if(!retry)return post(body,true);throw e;});}
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
-function refresh(){
-var all=list.querySelectorAll('input'),checked=list.querySelectorAll('input:checked'),
-fresh=list.querySelectorAll('input:checked:not(:disabled)');
-document.getElementById('fill').style.width=(all.length?checked.length/all.length*100:0)+'%';
-document.getElementById('count').textContent='進み具合 '+checked.length+' / '+all.length+' つ'
-+(fresh.length?'（新しくチェック '+fresh.length+' つ）':'');
-var taxEl=document.getElementById('taxdate');send.disabled=!fresh.length&&!(taxEl&&taxEl.value);
-var lb=document.getElementById('linebtn');
-lb.disabled=!fresh.length;lb.classList.toggle('on',!!fresh.length);
-lb.textContent=fresh.length?'LINEで進捗を送る（新しく'+fresh.length+'つ・おすすめ）':'チェックするとLINEで送れるよ';
-send.textContent=fresh.length?'進捗をまとめて送る（新しく'+fresh.length+'つ）':'チェックして進捗をまとめて送る';
-[].forEach.call(all,function(b){b.closest('label').classList.toggle('picked',b.checked&&!b.disabled);});
-}
-function consultBtns(){
-var verbs=[['SOUDAN','相談したい','このまま送信するだけで、担当から返信します',false],
-['SHIRYO','次の資料がほしい','手順と期限をまとめたメールが自動で届きます',false],
-['DENWA','電話で相談したい','電話番号を書いて送信してください',false]];
-document.getElementById('consultbtns').innerHTML=verbs.map(function(v){
-var body='【AY-CMD '+token+' '+v[0]+'】\n※このまま送信ください（上の行は消さないでください）\n\n'
-+(v[0]==='SOUDAN'?'相談したいです。\n\nお名前：\n今の状況（一言でOK）：'
-:v[0]==='DENWA'?'電話で相談したいです。\n\nお名前：\n電話番号：\nつながりやすい時間帯：'
-:v[0]==='SHIRYO'?'次の資料をください。':'今後の案内は不要です。');
-return '<a class="btn" href="mailto:hello@agentyell.jp?subject='
-+encodeURIComponent('Re: エールくんから：進捗管理')+'&body='+encodeURIComponent(body)+'">'
-+v[1]+'<small>'+v[2]+'</small></a>';}).join('');
-var stopBody='【AY-CMD '+token+' STOP】\n※このまま送信ください（上の行は消さないでください）\n\n今後の案内は不要です。';
-document.getElementById('stoplink').href='mailto:hello@agentyell.jp?subject='+encodeURIComponent('Re: エールくんから：進捗管理')+'&body='+encodeURIComponent(stopBody);
-document.getElementById('consult').hidden=false;
-}
-var LIFF_PROGRESS='https://liff.line.me/2013154328-0TpJdzv3/?progress_token='+encodeURIComponent(token);
-var inLine=/Line\//.test(navigator.userAgent)||new URLSearchParams(location.search).get('via')==='line';
-post({type:'progress_get',token:token}).then(function(j){
-if(!j||!j.ok){list.innerHTML='<p>'+(j&&j.error==='stopped'?'案内を停止しているよ。また必要になったら相談してね。':j&&j.error==='expired'?'リンクの有効期限が切れているよ。もう一度チェックリストを受け取ってね。':'リンクが見つからなかったよ。メールやLINEのリンクから開いてね。')+'</p>';return;}
-document.querySelector('h1').textContent=j.title;
-list.innerHTML=j.lines.map(function(s,i){
-var done=j.done.indexOf(i+1)>=0;
-var ttl=(s&&s.title)?s.title:s, dsc=(s&&s.desc)?s.desc:'';
-return '<label class="'+(done?'done':'')+'"><input type="checkbox" value="'+(i+1)+'"'
-+(done?' checked disabled':'')+'><span class="txt"><b>'+esc(ttl)+'</b>'
-+(dsc?'<small>'+esc(dsc)+'</small>':'')+'</span>'
-+(done?'<span class="badge">できたね</span>':'')+'</label>';}).join('');
-if(!j.hasEmail)document.getElementById('mailbox').hidden=false;
-if(j.slug==='zeikin-fuan'){document.getElementById('taxbox').hidden=false;
-if(j.taxKind)document.getElementById('taxkind').value=j.taxKind;
-if(j.taxDate)document.getElementById('taxdate').value=j.taxDate;}
-list.addEventListener('change',refresh);document.getElementById('taxdate').addEventListener('change',refresh);refresh();consultBtns();
-}).catch(function(){list.innerHTML='<p>読み込みに時間がかかっているよ。</p><button type="button" onclick="location.reload()">もう一度読み込む</button>';});
-function submit(viaLine){
-var lb=document.getElementById('linebtn');
-send.disabled=true;lb.disabled=true;msg.textContent='送っているよ…';
-var done=[].map.call(list.querySelectorAll('input:checked'),function(b){return parseInt(b.value,10);});
-post({type:'progress_update',token:token,done:done,email:document.getElementById('email').value,tax_kind:(document.getElementById('taxkind')||{}).value||'',tax_date:(document.getElementById('taxdate')||{}).value||''})
-.then(function(j){
-if(j&&j.ok){
-[].forEach.call(list.querySelectorAll('input:checked:not(:disabled)'),function(b){
-b.disabled=true;var l=b.closest('label');l.classList.remove('picked');l.classList.add('done');
-l.insertAdjacentHTML('beforeend','<span class="badge">できたね</span>');});
-if(viaLine&&!j.linePushed){msg.textContent='記録したよ。LINEを開いて成功を伝えるね…';location.href=LIFF_PROGRESS;return;}
-msg.textContent=j.linePushed?'送信、成功したよ。LINEにも成功を伝えたよ。相談だけでもOKだよ。'
-:(j.hasEmail?'記録したよ。進捗メールも送ったよ。相談だけでもOKだよ。':'記録したよ。相談だけでもOKだよ。');
-}else msg.textContent='送れなかったよ。もう一度押してね。';
-refresh();})
-.catch(function(){msg.textContent='送れなかったよ。もう一度押してね。';refresh();});
-}
-send.onclick=function(){submit(false);};
-document.getElementById('linebtn').onclick=function(){submit(true);};
-</script></body></html>
+</div><script src="/assets/progress.js?v=20261226a"></script></body></html>
