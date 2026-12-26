@@ -1969,3 +1969,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行：normに略語・英字読み統一（ライン→line、エーアイ→ai、レインズ→reins、固都税→固定資産税、宅地建物取引士→宅建士、宅地建物取引業→宅建業、ゼロ円/零円→0円）を追加。版数akiya v・district-search m・home-hero u・district w・revamp o、生成器bake-data/bake-area-p0同期。
 - 検証：テスト空間（git worktree）でverify第199節先行→16件失敗検出→修正後13353/13353、本番ツリーでも全パス、5JS node --check通過。実測：ライン=LINE、エーアイ査定=AI査定、REINS=レインズ、固都税=固定資産税、宅地建物取引士=宅建士、ゼロ円=零円=0円。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変、略語・読み方で打っても見つかる ④CTA○導線・計測不変。法務文言/title/meta不触。
+
+## 第212弾：FAQ・地区検索の元号ゆれ吸収
+- 本番反映再確認：トップ200・home-hero版数p・akiya版数q、research/ 404維持。第206弾まで反映済み、第207〜211弾は未反映でデプロイ遅れ継続。
+- 診断：5検索（akiya/district-search/home-hero/district/revamp）は本文「昭和56年」に「1981年」「S56年」で検索しても当たらなかった。
+- 実行：normに元号→西暦変換（明治・大正・昭和・平成・令和＋元年、M/T/S/H/R略記）を追加。版数akiya w・district-search n・home-hero v・district x・revamp p、生成器bake-data/bake-area-p0同期。
+- 検証：verify第200節先行→16件失敗検出→修正後13421/13421、5JS node --check通過。実測：昭和56年=S56年=1981年、平成元年=1989年、令和5年=2023年、大正10年=1921年。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変、元号・西暦どちらで打っても見つかる ④CTA○導線・計測不変。法務文言/title/meta不触。
