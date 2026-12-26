@@ -1990,3 +1990,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行：normに主要用語のローマ字統一（souzoku/sozoku・akiya・satei・baikyaku・touki・kyouyuu・kyoukai・tesuuryou・zanchibutsu・koteishisanzei・saikenchikufuka・souzokuhouki・isanbunkatsu・teitou・baikai・shakuchi・sokochi・kaitai・sarachi・nouchi）を追加。版数akiya y・district-search p・home-hero x・district z・revamp r、生成器bake-data/bake-area-p0同期。
 - 検証：テスト空間（git worktree）でverify第202節先行→16件失敗検出→修正後13557/13557、本番ツリーでも全パス、5JS node --check通過。実測：相続=souzoku、空き家=akiya、査定=satei、売却=baikyaku、固定資産税=koteishisanzei。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変、ローマ字で打っても見つかる ④CTA○導線・計測不変。法務文言/title/meta不触。
+
+### 第215弾（英語ゆれ吸収）
+- 本番反映再確認：トップ200・home-hero版数w・akiya版数x、research/ 404維持。第213弾まで反映済み、第214〜215弾は未反映でデプロイ遅れ継続。
+- 診断：5検索（akiya/district-search/home-hero/district/revamp）は本文「相続」「空き家」「査定」に「inheritance」「vacant」「appraisal」と英語で検索しても当たらなかった（海外在住の相続人・英語で調べる利用者）。
+- 実行：normに主要用語の英語統一（inheritance・vacant・appraisal/valuation/estimate・sell/sale/selling・tax・fee/commission・demolition・farmland・boundary・mortgage・shared・registration、税金=せいきん）を追加。版数akiya z・district-search q・home-hero y・district aa・revamp s、生成器bake-data/bake-area-p0同期。
+- 検証：テスト空間（git worktree）でverify第203節先行→16件失敗検出→修正後13625/13625、本番ツリーでも全パス、5JS node --check通過。実測：相続=inheritance、空き家=vacant、査定=appraisal、売却=sell、税金=tax、手数料=fee、解体=demolition。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変、英語で打っても見つかる ④CTA○導線・計測不変。法務文言/title/meta不触。
