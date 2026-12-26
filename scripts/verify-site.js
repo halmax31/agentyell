@@ -1816,6 +1816,35 @@ for (const p of PAGES) {
   } else pass(`${p}: 除外対象の原寸動画・ポスター参照なし OK`);
 }
 
+
+section('75. LINEスタンプ画像の512px版');
+{
+  // LINE画像メッセージの表示は最大でも約240px幅なのに、1024x1024・
+  // 199〜332KB(合計約2.25MB)のPNGを送信していた。512px(2倍表示対応)・
+  // 合計約1.08MBへ縮小(表示240px前後比較でPSNR48dB超)。
+  // URLはGAS側で組み立てるため不変。デプロイ除外されていないことも確認。
+  const stamps = ['thanks','makasete','otsukare','wait','welcome','cheer','hello','done'];
+  const ignore = fs.readFileSync(path.join(ROOT, '.vercelignore'), 'utf8');
+  const problems = [];
+  for (const k of stamps) {
+    const rel = `assets/img/line-stamps/${k}.png`;
+    const fp = path.join(ROOT, rel);
+    if (!fs.existsSync(fp)) { problems.push(`${rel} 実体なし`); continue; }
+    const buf = fs.readFileSync(fp);
+    const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
+    if (w !== 512 || h !== 512) problems.push(`${rel} が${w}x${h}`);
+    if (buf.length > 200000) problems.push(`${rel} が200KB超`);
+    if (ignore.includes(rel)) problems.push(`${rel} 使用中なのに除外されている`);
+  }
+  if (problems.length === 0) pass('LINEスタンプ画像512px版 OK');
+  else fail(`LINEスタンプ画像512px版: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (/line-stamps\/[a-z]+\.png/.test(text)) fail(`${p}: スタンプ画像をページ表示に使用`);
+  else pass(`${p}: スタンプ画像のページ表示使用なし OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
