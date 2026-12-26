@@ -15,15 +15,19 @@ document.getElementById('review-form-el').addEventListener('submit',async(e)=>{
   if(!v('r-comment')){rerr.textContent='ご感想を入力してください。一言でも大丈夫です。';rerr.hidden=false;rta.setAttribute('aria-invalid','true');rta.setAttribute('aria-describedby','r-err');rta.focus();return;}
   rta.removeAttribute('aria-invalid');rta.removeAttribute('aria-describedby');rerr.hidden=true;
   btn.disabled=true;btn.innerHTML='送信中...';
+  const controller=('AbortController' in window)?new AbortController():null;
+  const timer=controller?setTimeout(()=>controller.abort(),15000):null;
   try{
-    await fetch(REVIEW_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    await fetch(REVIEW_API,{method:'POST',mode:'no-cors',signal:controller?controller.signal:undefined,headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify({type:'review',kind:v('r-type'),rating:stars,area:v('r-area'),age:v('r-age'),name:v('r-name'),
         text:v('r-comment'),website:v('r-website'),elapsed:Date.now()-PAGE_LOADED,caseId:(new URLSearchParams(location.search).get('case')||'')})});
+    clearTimeout(timer);
     submittedText=v('r-comment');
     f.style.display='none';
     const sb=document.getElementById('success-box');sb.classList.add('show');sb.focus({preventScroll:true});
     if(typeof window.clarity==='function')window.clarity('event','voice-submitted');
   }catch(err){
+    clearTimeout(timer);
     rerr.textContent='送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。';rerr.hidden=false;rerr.focus();
   }
   btn.disabled=false;btn.innerHTML='声を投稿する';

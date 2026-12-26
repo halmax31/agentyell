@@ -471,11 +471,13 @@
       wait.appendChild(img);
       wait.appendChild(el('div', 'diag-bubble', '考え中…'));
       body.appendChild(wait); scrollDown();
+      var controller = ('AbortController' in window) ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 30000) : null;
       fetch(CHAT_ENDPOINT, {
-        method: 'POST',
+        method: 'POST', signal: controller ? controller.signal : undefined,
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ type: 'eeru_chat', text: text, session_id: chatSession, history: chatHistory.slice(-6) })
-      }).then(function (r) { return r.json(); }).then(function (d) {
+      }).then(function (r) { clearTimeout(timer); return r.json(); }).then(function (d) {
         wait.remove();
         var reply = (d && d.reply) || 'ごめんね、今ちょっと調子が悪いみたい。少ししてからもう一度話しかけてね。';
         bubble(reply);
@@ -508,6 +510,7 @@
         send.disabled = false;
         input.focus();
       }).catch(function () {
+        clearTimeout(timer);
         wait.remove();
         bubble('ごめんね、今ちょっと調子が悪いみたい。少ししてからもう一度話しかけてね。');
         send.disabled = false;
