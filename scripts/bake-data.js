@@ -121,7 +121,7 @@ function miniAssessHtml(def, d, cityName) {
     '<p id="mini-note" class="data-mini-note">広さ×この地区の中央値の単純計算です。査定額ではありません。土地だけの目安です（建物の価格は含みません）。' + esc(def.name) + 'の取引中央値 ' + fmt(d.median) + '円/㎡（' + fmt(d.tsubo) + '円/坪、取引' + d.n + '件）で計算します。実際の価格は立地・接道・土地の形・建物の状態などで変わり、この金額での売却を保証するものではありません。入力内容は送信されません。</p>' +
     '<p class="data-mini-next" id="mini-next" hidden><a id="mini-form-link" href="' + formUrl(cityName, def.name) + '" data-track="data-mini-to-form">建物込みで詳しく見る（無料AI査定）</a></p>' +
     '</section>' +
-    '<script src="/assets/data-mini.js?v=20261226c" defer data-med="' + d.median + '" data-lo="' + d.q25 + '" data-hi="' + d.q75 + '" data-show-range="' + (d.n >= 5 ? '1' : '0') + '" data-form="' + esc(formUrl(cityName, def.name)) + '" data-district="' + esc(def.name) + '"></script>';
+    '<script src="/assets/data-mini.js?v=20261226d" defer data-med="' + d.median + '" data-lo="' + d.q25 + '" data-hi="' + d.q75 + '" data-show-range="' + (d.n >= 5 ? '1' : '0') + '" data-form="' + esc(formUrl(cityName, def.name)) + '" data-district="' + esc(def.name) + '"></script>';
 }
 
 /* ---------- 地区個別ページの対象(明示定義) ----------
