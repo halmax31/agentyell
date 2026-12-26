@@ -249,8 +249,8 @@
     function renderSearch() {
       hit.textContent = '';
       if (!search) return;
-      var query = norm(search.value);
-      if (!query) return;
+      var terms = search.value.split(/[\s\u3000]+/).map(norm).filter(Boolean); /* 複数語AND検索 */
+      if (!terms.length) return;
       var all = sortedByTsubo(currentDistricts());
       var topTsubo = all.length ? (all[0].tsubo || 0) : 0;
       /* 順位はランキング本体と同じ母集団（取引MIN_N件以上）で数える。
@@ -261,7 +261,8 @@
       })).forEach(function (d, i) { rankOf[d.name] = i + 1; });
       var matched = [];
       all.forEach(function (district) {
-        if (norm(district.name).indexOf(query) >= 0) {
+        var nm = norm(district.name);
+        if (terms.every(function (t) { return nm.indexOf(t) >= 0; })) {
           matched.push({ rank: rankOf[district.name] || '対象外', district: district });
         }
       });
