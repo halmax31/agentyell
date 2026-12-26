@@ -139,8 +139,8 @@ function loadTemplate() {
   // フッターロゴ（非ヒーロー）は遅延読込。ヘッダーロゴはeager維持（2026-12-26速度P1）。
   // テンプレ元 sell/index.html 側も同形に揃えてあるが、戻っても再生成で崩れないようここでも保証する。
   const footer = ((src.match(/<!-- Float Button Container -->[\s\S]*?<\/footer>/) || [''])[0])
-    .replace('<img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55">',
-      '<img src="/assets/img/logo.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" loading="lazy" decoding="async">');
+    .replace('<img src="/assets/img/logo-400.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55">',
+      '<img src="/assets/img/logo-400.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" loading="lazy" decoding="async">');
   const script = (src.match(/<script>\s*\/\/ Float Button[\s\S]*?<\/script>/) || [''])[0];
   const bodyTag = '<body>';
   TPL = { head, header, footer, script, bodyTag };

@@ -1935,6 +1935,38 @@ for (const p of PAGES) {
   else pass(`${p}: 720w srcsetのsizes整合 OK`);
 }
 
+section('78. ロゴWebP配線と400px版フォールバック');
+{
+  // 悩み6ページだけロゴがWebPなしで570px・40,963Bのlogo.png直読みだった。
+  // 全ページのimgフォールバックを400px版(29,989B、表示最大190pxの2倍)へ替え、
+  // ヘッダーのwidth/height属性(1000x287、実寸と不一致)も実寸400x115へ是正。
+  // JSON-LDのlogo.png(570x164)は検索向けに据え置く。
+  const problems = [];
+  const fp = path.join(ROOT, 'assets/img/logo-400.png');
+  if (!fs.existsSync(fp)) problems.push('logo-400.png 実体なし');
+  else {
+    const buf = fs.readFileSync(fp);
+    const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
+    if (w !== 400 || h !== 115) problems.push(`logo-400.png が${w}x${h}`);
+    if (buf.length >= 40963) problems.push('logo-400.png が原寸以上');
+  }
+  if (!fs.existsSync(path.join(ROOT, 'assets/img/logo.png'))) problems.push('JSON-LD用logo.png実体なし');
+  for (const g of ['scripts/build-lp.js', 'scripts/build-cms.js', 'scripts/bake-data.js']) {
+    const gen = fs.readFileSync(path.join(ROOT, g), 'utf8');
+    if (!gen.includes('logo-400.png')) problems.push(`${g} にlogo-400配線なし`);
+  }
+  if (problems.length === 0) pass('ロゴ400px版フォールバック OK');
+  else fail(`ロゴ400px版フォールバック: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (/<img src="\/assets\/img\/logo\.png"/.test(text) ||
+      /<img src="\/assets\/img\/logo-400\.png"[^>]*width="1000"/.test(text))
+    fail(`${p}: ロゴ原寸PNG参照または寸法不一致が残存`);
+  else pass(`${p}: ロゴ配線 OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
