@@ -1,0 +1,9 @@
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const pnReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pnIo=new IntersectionObserver(e=>e.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('on');pnIo.unobserve(x.target);
+ if(x.target.id==='pn-nums'&&!pnReduce)x.target.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,t0=performance.now();
+  const f=t=>{const p=Math.min((t-t0)/900,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('ja-JP');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});}),{threshold:.05,rootMargin:'0px 0px 140px 0px'});
+['pn-nums','pn-flow','pn-chart'].forEach(id=>{const el=document.getElementById(id);if(el)pnIo.observe(el)});
+window.addEventListener('scroll',()=>{document.getElementById('float').classList.toggle('show',scrollY>400);},{passive:true});
+// data-track 計測は assets/track.js の委譲リスナーに一本化（2026-12-11）

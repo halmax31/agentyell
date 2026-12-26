@@ -3340,6 +3340,40 @@ for(const p of PAGES){
 }
 
 
+section('116. 空き家・パートナースクリプトの外部化');
+{
+  const problems=[];
+  const specs=[
+    {js:'assets/akiya.js',page:'akiya/index.html',needles:['submitInlineForm','faq-search','data-faq-filter'],min:1300,max:1800,inline:'function submitInlineForm'},
+    {js:'assets/partners.js',page:'partners/index.html',needles:['pn-nums','pn-chart','data-count'],min:900,max:1300,inline:'pnReduce'},
+  ];
+  for(const sp of specs){
+    const jsPath=path.join(ROOT,sp.js);
+    if(!fs.existsSync(jsPath)) problems.push(sp.js+'なし');
+    else {
+      const js=fs.readFileSync(jsPath,'utf8');
+      for(const needle of sp.needles) if(!js.includes(needle)) problems.push(sp.js+'に '+needle+' なし');
+      if(js.length<sp.min||js.length>sp.max) problems.push(sp.js+'容量が想定外: '+js.length);
+    }
+    const text=fs.readFileSync(path.join(ROOT,sp.page),'utf8');
+    const href='/'+sp.js+'?v=20261226a';
+    const n=text.split('<script src="'+href+'"></script>').length-1;
+    if(n!==1) problems.push(sp.page+' '+href+'参照が1件でない: '+n);
+    if(text.includes(sp.inline)) problems.push(sp.page+' インラインスクリプト残存');
+  }
+  if(problems.length===0) pass('空き家・パートナースクリプトの外部化 OK');
+  else fail(`空き家・パートナースクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const a=(text.match(/\/assets\/akiya\.js\?v=20261226a/g)||[]).length;
+  const q=(text.match(/\/assets\/partners\.js\?v=20261226a/g)||[]).length;
+  const ok=(p==='akiya/index.html'?a===1:a===0)&&(p==='partners/index.html'?q===1:q===0);
+  if(!ok) fail(`${p}: akiya.js/partners.js参照が想定外 (${a}/${q})`);
+  else pass(`${p}: akiya.js/partners.js参照 OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

@@ -1,0 +1,7 @@
+function submitInlineForm(e){e.preventDefault();const f=e.target;const city=f.city.value;const area=f.area.value;window.location.href='/form/?city='+encodeURIComponent(city)+(area?'&area='+area:'');}
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+window.addEventListener('scroll',()=>{document.getElementById('float').classList.toggle('show',scrollY>500);},{passive:true});
+document.querySelectorAll('.faq-q').forEach(q=>{q.addEventListener('click',()=>{const open=q.classList.toggle('open');q.setAttribute('aria-expanded',open?'true':'false');q.nextElementSibling.classList.toggle('show',open);});});
+(function(){const items=[...document.querySelectorAll('.faq-item')],chips=[...document.querySelectorAll('[data-faq-filter]')],search=document.getElementById('faq-search'),count=document.getElementById('faq-count'),empty=document.getElementById('faq-empty');let cat='all';function apply(){const word=(search.value||'').trim();let n=0;items.forEach(it=>{const ok=(cat==='all'||(it.dataset.faqCat||'').split(' ').includes(cat))&&(!word||it.textContent.includes(word));it.hidden=!ok;if(ok)n++;});count.textContent=n+'件の質問を表示しています';empty.hidden=n!==0;}chips.forEach(ch=>ch.addEventListener('click',()=>{cat=ch.dataset.faqFilter;chips.forEach(x=>x.setAttribute('aria-pressed',x===ch?'true':'false'));apply();}));search.addEventListener('input',apply);apply();})();
+// data-track 計測は assets/track.js の委譲リスナーに一本化（2026-12-11）
