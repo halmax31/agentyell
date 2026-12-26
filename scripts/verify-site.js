@@ -2492,6 +2492,39 @@ for (const p of PAGES) {
   else pass(`${p}: worry-base.css参照 OK`);
 }
 
+section('93. 単独ページ3件共通CSSの外部化');
+{
+  const problems = [];
+  const cssPath = path.join(ROOT, 'assets/simple.css');
+  if (!fs.existsSync(cssPath)) problems.push('assets/simple.cssなし');
+  else {
+    const css = fs.readFileSync(cssPath, 'utf8');
+    for (const needle of ['--pink:#C93366', '.breadcrumb {', 'scroll-behavior:smooth']) {
+      if (!css.includes(needle)) problems.push('simple.cssに ' + needle + ' なし');
+    }
+    if (css.length < 6000 || css.length > 6250) problems.push('simple.css容量が想定外: ' + css.length);
+  }
+  const SIMPLE = ['privacy/index.html','sitemap/index.html','tools/tax-check/index.html'];
+  let linked = 0;
+  for (const p of SIMPLE) {
+    const text = readPage(p);
+    const count = (text.match(/\/assets\/simple\.css\?v=20261226a/g) || []).length;
+    if (count === 1) linked++; else problems.push(p + ' simple.css参照が1件でない: ' + count);
+    if (text.includes('--pink:#C93366')) problems.push(p + ' 共通style残存');
+    if (!(text.indexOf('/assets/simple.css') < text.indexOf('/assets/mobile.css'))) problems.push(p + ' link位置が想定外');
+  }
+  if (linked !== 3) problems.push('simple.css参照が3ページでない: ' + linked);
+  if (problems.length === 0) pass('単独ページ3件共通CSSの外部化 OK');
+  else fail(`単独ページ3件共通CSSの外部化: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const count = (text.match(/\/assets\/simple\.css\?v=20261226a/g) || []).length;
+  const expected = /^(privacy|sitemap|tools\/tax-check)\/index\.html$/.test(p) ? 1 : 0;
+  if (count !== expected) fail(`${p}: simple.css参照が想定外 (${count})`);
+  else pass(`${p}: simple.css参照 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

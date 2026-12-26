@@ -1,0 +1,191 @@
+
+
+:root{
+
+  --navy:#1C3B8C;--navy-d:#0F2660;--navy-deep:#071d4d;--navy-pale:#EEF2FB;
+
+  --pink:#C93366;--text:#1a1a1a;--muted:#555;--light:#6E6E6E;--border:#DDD8D0;--off:#F8F6F2;
+
+  --sans:'Noto Sans JP',sans-serif;--serif:'Noto Serif JP',serif;--disp:'DM Serif Display',serif;
+
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{font-family:var(--sans);color:var(--text);background:#fff;line-height:1.85;-webkit-font-smoothing:antialiased}
+
+a{color:var(--navy)}
+
+
+
+/* HEADER */
+
+.hdr{background:#fff;border-bottom:1px solid var(--border);padding:0 5%;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+
+.hdr-left{display:flex;align-items:center;gap:24px}
+
+.hlogo{display:flex;align-items:center;gap:9px;text-decoration:none}.hlogo .logo-img,.logo .logo-img{height:clamp(34px,9vw,44px);width:auto;display:block}
+
+.hlogo-nm{font-family:var(--disp);font-size:16px;color:var(--navy)}
+
+.hlogo-sb{display:block;font-size:13px;color:var(--light);letter-spacing:.1em}
+
+.hlang{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;}
+
+.hlang a{color:var(--navy);padding:2px 6px;border-radius:3px;transition:background .15s;}
+
+.hlang a.active{background:var(--pink);color:#fff;}
+
+.hlang a:not(.active):hover{background:#f0f0f4;}
+
+.hdr-right{font-size:14.5px}
+
+.hdr-right a{color:var(--navy);text-decoration:none;font-weight:700;}
+
+
+
+/* BREADCRUMB */
+
+.bc{background:var(--off);border-bottom:1px solid var(--border);padding:10px 5%}
+
+.bc ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px;max-width:900px;margin:0 auto}
+
+.bc li{font-size:13.5px;color:var(--light)}
+
+.bc li a{color:var(--navy)}
+
+.bc li+li::before{content:'/';color:var(--border);margin:0 6px}
+
+
+
+/* MAIN */
+
+.main{max-width:900px;margin:0 auto;padding:56px 5% 96px}
+
+
+
+.page-title{font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:700;color:var(--navy);margin-bottom:6px}
+
+.page-subtitle{font-size:14.5px;color:var(--light);margin-bottom:40px}
+
+.page-subtitle span{color:var(--navy);font-weight:700}
+
+
+
+/* TOC */
+
+.toc{background:var(--navy-pale);border-radius:10px;padding:24px 28px;margin-bottom:48px}
+
+.toc-title{font-size:14.5px;font-weight:700;color:var(--navy);letter-spacing:.1em;margin-bottom:14px}
+
+.toc-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+
+.toc-list li a{font-size:14.5px;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:6px}
+
+.toc-list li a::before{content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--pink);flex-shrink:0}
+
+.toc-list li a:hover{text-decoration:underline}
+
+
+
+/* SECTION */
+
+.prv-section{margin-bottom:52px;scroll-margin-top:80px}
+
+.prv-h2{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--navy);padding-bottom:10px;border-bottom:2px solid var(--navy-pale);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+
+.prv-h2 .num{font-family:var(--disp);font-size:15.5px;color:var(--pink);min-width:28px}
+
+.prv-p{font-size:15.5px;color:var(--muted);line-height:2.1;margin-bottom:14px}
+
+.prv-p:last-child{margin-bottom:0}
+
+.prv-p strong{color:var(--text);font-weight:700}
+
+.prv-ul{list-style:none;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+
+.prv-ul li{font-size:15.5px;color:var(--muted);line-height:1.85;padding-left:16px;position:relative}
+
+.prv-ul li::before{content:'';position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--navy)}
+
+
+
+/* 表 */
+
+.prv-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px}
+
+.prv-table th,.prv-table td{padding:12px 16px;border:1px solid var(--border);text-align:left;line-height:1.7;vertical-align:top}
+
+.prv-table th{background:var(--navy-pale);color:var(--navy);font-weight:700;width:30%}
+
+.prv-table td{color:var(--muted)}
+
+
+
+/* ハイライト */
+
+.prv-highlight{background:var(--navy-pale);border-left:4px solid var(--navy);padding:16px 20px;border-radius:0 8px 8px 0;margin:16px 0}
+
+.prv-highlight p{font-size:15.5px;color:var(--navy);line-height:1.9}
+
+.prv-highlight p strong{font-weight:700}
+
+
+
+/* 約束ボックス */
+
+.promise-box{background:linear-gradient(135deg,var(--navy-d),var(--navy));border-radius:12px;padding:28px 32px;margin:32px 0;color:#fff}
+
+.promise-box-title{font-family:var(--serif);font-size:17px;font-weight:700;color:#fff;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+
+.promise-box-title::before{content:'';display:block;width:3px;height:18px;background:var(--pink);border-radius:2px}
+
+.promise-box-item{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start;font-size:14.5px;color:rgba(255,255,255,.75);line-height:1.8}
+
+.promise-box-item:last-child{margin-bottom:0}
+
+.promise-box-icon{color:var(--pink);flex-shrink:0;margin-top:2px;font-size:15px}
+
+.promise-box-item strong{color:#fff}
+
+
+
+/* 改訂履歴 */
+
+.revision{background:var(--off);border-radius:8px;padding:20px 24px;margin-top:48px}
+
+.revision-title{font-size:13.5px;font-weight:700;letter-spacing:.12em;color:var(--light);text-transform:uppercase;margin-bottom:10px}
+
+.revision-item{font-size:13.5px;color:var(--light);margin-bottom:4px;display:flex;gap:12px}
+
+.revision-date{color:var(--navy);font-weight:700;min-width:80px}
+
+
+
+/* FOOTER */
+
+.footer{background:var(--navy-d);color:rgba(255,255,255,.5);padding:40px 5% 24px}
+
+.footer-inner{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:20px}
+
+.footer-copy{font-size:13px;color:rgba(255,255,255,.62);max-width:900px;margin:0 auto;text-align:center}
+
+
+
+@media(max-width:600px){
+
+  .toc-list{grid-template-columns:1fr}
+
+  .prv-table{display:block;overflow-x:auto}
+
+  .hlang{display:none;}
+
+}
+
+
+/* Breadcrumb (added 2026-12-05) */
+.breadcrumb { background: var(--cream, #faf6ef); border-bottom: 1px solid var(--border, #e5ddd0); padding: 10px 5%; font-size:13.5px; color: var(--muted, #777); }
+.breadcrumb-inner { max-width: 1080px; margin: 0 auto; }
+.breadcrumb a { color: inherit; text-decoration: underline; }
