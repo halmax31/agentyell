@@ -3557,7 +3557,7 @@ section('122. 進捗管理CSS・スクリプトの外部化');
   const problems=[];
   const specs=[
     {file:'assets/progress.css',page:'progress/index.html',tag:'<link rel="stylesheet" href="/assets/progress.css?v=20261226a">',needles:['max-width:680px','.qrbox{','label.done .txt'],min:2100,max:2400,inline:['.qrbox{display:none']},
-    {file:'assets/progress.js',page:'progress/index.html',tag:'<script src="/assets/progress.js?v=20261226c" defer></script>',needles:["progress_get","progress_token","AbortController"],min:5200,max:5500,inline:['function post(body']},
+    {file:'assets/progress.js',page:'progress/index.html',tag:'<script src="/assets/progress.js?v=20261226d" defer></script>',needles:["progress_get","progress_token","AbortController"],min:5200,max:5900,inline:['function post(body']},
   ];
   for(const sp of specs){
     const fp=path.join(ROOT,sp.file);
@@ -3622,7 +3622,7 @@ section('124. LIFF送信画面CSS・スクリプトの外部化');
   const problems=[];
   const specs=[
     {file:'assets/liff.css',page:'liff/index.html',tag:'<link rel="stylesheet" href="/assets/liff.css?v=20261226a">',needles:['background:#FBF7F0','color:#14204a','padding:48px 20px'],min:130,max:220,inline:['background:#FBF7F0']},
-    {file:'assets/liff.js',page:'liff/index.html',tag:'<script src="/assets/liff.js?v=20261226d" defer></script>',needles:['var LIFF_ID','progress_link','liff_check','lp_mail'],min:3900,max:4800,inline:['var LIFF_ID']},
+    {file:'assets/liff.js',page:'liff/index.html',tag:'<script src="/assets/liff.js?v=20261226e" defer></script>',needles:['var LIFF_ID','progress_link','liff_check','lp_mail'],min:3900,max:5000,inline:['var LIFF_ID']},
   ];
   for(const sp of specs){
     const fp=path.join(ROOT,sp.file);
@@ -4382,7 +4382,7 @@ for(const p of PAGES){
 section('149. LIFF・LINE管理・媒体ダッシュボード取得のタイムアウト');
 {
   const problems=[];
-  for(const [f,ver,html] of [['assets/liff.js','20261226d','liff/index.html'],['assets/line-admin.js','20261226b','line-admin/index.html'],['assets/app-media.js','20261226b','app/media/index.html']]){
+  for(const [f,ver,html] of [['assets/liff.js','20261226e','liff/index.html'],['assets/line-admin.js','20261226b','line-admin/index.html'],['assets/app-media.js','20261226b','app/media/index.html']]){
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('AbortController')) problems.push(f+' AbortControllerなし');
     if(!js.includes('.abort()')) problems.push(f+' タイムアウト中断なし');
@@ -4540,8 +4540,8 @@ section('156. LIFFメール・進捗送信の二重送信防止');
   if(!pg.includes('if(sending)return')) problems.push('progress送信中ガードなし');
   if(!pg.includes('sending=true')) problems.push('progress送信中フラグなし');
   if(!pg.includes('sending=false')) problems.push('progress解除なし');
-  if(!fs.readFileSync(path.join(ROOT,'liff/index.html'),'utf8').includes('/assets/liff.js?v=20261226d')) problems.push('liff新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'progress/index.html'),'utf8').includes('/assets/progress.js?v=20261226c')) problems.push('progress新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'liff/index.html'),'utf8').includes('/assets/liff.js?v=20261226e')) problems.push('liff新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'progress/index.html'),'utf8').includes('/assets/progress.js?v=20261226d')) problems.push('progress新版数なし');
   if(problems.length===0) pass('LIFFメール・進捗送信の二重送信防止 OK');
   else fail(`二重送信防止3: ${problems.join(', ')}`);
 }
@@ -4699,7 +4699,7 @@ section('164. メールアドレスの全角ゆれ吸収');
   chk('assets/kanri-form.js',"var email=document.getElementById('m-email').value.trim().normalize('NFKC')",'kanriメールNFKCなし');
   chk('assets/lp-ad.js',"var mail=document.getElementById('mailaddr').value.trim().normalize('NFKC');",'lp-adメールNFKCなし');
   chk('assets/liff.js',"var email = document.getElementById('mailaddr').value.trim().normalize('NFKC')",'liffメールNFKCなし');
-  chk('assets/progress.js',"email:document.getElementById('email').value.trim().normalize('NFKC')",'progressメールNFKCなし');
+  chk('assets/progress.js',"var email=document.getElementById('email').value.trim().normalize('NFKC');",'progressメールNFKCなし');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
   if(!gen.includes('lp-ad.js?v=20261226e'))problems.push('build-ad-lp.js新版数なし');
   if(problems.length===0)pass('メールアドレスの全角ゆれ吸収 OK');
@@ -4837,6 +4837,27 @@ for(const p of PAGES){
   if(text.includes('/assets/lp-ad.js?v=20261226d'))fail(`${p}: lp-ad旧版数残存`);
   else pass(`${p}: lp-ad旧版数なし OK`);
 }
+
+section('171. LIFF・進捗メールの形式チェック・Enter送信');
+{
+  const problems=[];
+  const lf=fs.readFileSync(path.join(ROOT,'assets/liff.js'),'utf8');
+  if(!lf.includes("if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){document.getElementById('mailmsg').textContent='送れなかった…アドレスを確認してね。';document.getElementById('mailaddr').focus();return;}"))problems.push('liff形式チェックなし');
+  if(!lf.includes("document.getElementById('mailaddr').addEventListener('keydown'"))problems.push('liff Enter送信なし');
+  const pg=fs.readFileSync(path.join(ROOT,'assets/progress.js'),'utf8');
+  if(!pg.includes("if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){msg.textContent='メールアドレスの形式を確認してください。';document.getElementById('email').focus();return;}"))problems.push('progress形式チェックなし');
+  if(!pg.includes("document.getElementById('email').addEventListener('keydown'"))problems.push('progress Enter送信なし');
+  if(!fs.readFileSync(path.join(ROOT,'liff/index.html'),'utf8').includes('/assets/liff.js?v=20261226e'))problems.push('liff新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'progress/index.html'),'utf8').includes('/assets/progress.js?v=20261226d'))problems.push('progress新版数なし');
+  if(problems.length===0)pass('LIFF・進捗メールの形式チェック・Enter送信 OK');
+  else fail(`LIFF・進捗メール形式: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/liff.js?v=20261226d')||text.includes('/assets/progress.js?v=20261226c'))fail(`${p}: LIFF・進捗メール旧版数残存`);
+  else pass(`${p}: LIFF・進捗メール旧版数なし OK`);
+}
+
 
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);

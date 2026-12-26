@@ -57,11 +57,13 @@ list.addEventListener('change',refresh);document.getElementById('taxdate').addEv
 var sending=false;
 function submit(viaLine){
 if(sending)return;
+var email=document.getElementById('email').value.trim().normalize('NFKC');
+if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='メールアドレスの形式を確認してください。';document.getElementById('email').focus();return;}
 sending=true;
 var lb=document.getElementById('linebtn');
 send.disabled=true;lb.disabled=true;msg.textContent='送っているよ…';
 var done=[].map.call(list.querySelectorAll('input:checked'),function(b){return parseInt(b.value,10);});
-post({type:'progress_update',token:token,done:done,email:document.getElementById('email').value.trim().normalize('NFKC'),tax_kind:(document.getElementById('taxkind')||{}).value||'',tax_date:(document.getElementById('taxdate')||{}).value||''})
+post({type:'progress_update',token:token,done:done,email:email,tax_kind:(document.getElementById('taxkind')||{}).value||'',tax_date:(document.getElementById('taxdate')||{}).value||''})
 .then(function(j){
 if(j&&j.ok){
 [].forEach.call(list.querySelectorAll('input:checked:not(:disabled)'),function(b){
@@ -74,5 +76,6 @@ msg.textContent=j.linePushed?'送信、成功したよ。LINEにも成功を伝�
 sending=false;refresh();})
 .catch(function(){msg.textContent='送れなかったよ。もう一度押してね。';sending=false;refresh();});
 }
+document.getElementById('email').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();if(!send.disabled)submit(false);}});
 send.onclick=function(){submit(false);};
 document.getElementById('linebtn').onclick=function(){submit(true);};

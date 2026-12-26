@@ -265,3 +265,4 @@
 - **第180弾**: 引き継ぎURL数値の全角・カンマゆれ吸収（査定フォームへの引き継ぎURL数値area・estimate・land・bldg・age・tcは全角数字・カンマ付きだと弾かれ面積・参考額・築年数が引き継がれなかった。numParamでNFKC＋カンマ・空白除去へ統一。見た目・計測・文言不変、版数form i、verify第168節で11245/11245）。本番反映再確認ではトップ200・diag-loader e・home d・track u・home-hero c・revamp c、research/ 404維持、第171〜179弾が未反映でデプロイ遅れ継続。Vercel容量のためpushは1弾1回。法務文言/title/meta不触。
 - 第181弾：面積・築年数の単位・約ゆれ吸収（約100㎡・45年等）。7JS正規化拡張、verify11313/11313、本番反映待ち（第180弾も未反映でデプロイ遅れ継続、トップ200・research/404維持）。
 - 第182弾：lp-adメール全角入力の標準検証回避（#mailformにnovalidateが無くtype=email標準検証が全角を弾きNFKC正規化まで届かなかった。novalidate＋正規化後形式チェック、版数lp-ad e、生成器build-ad-lp同期、verify11381/11381、本番反映待ち（第179弾まで反映済み、第180〜182弾未反映、トップ200・research/404維持）。法務文言/title/meta不触。
+- 第183弾：LIFF・進捗メールの形式チェック・Enter送信（版数liff e・progress d、verify11449/11449）。
