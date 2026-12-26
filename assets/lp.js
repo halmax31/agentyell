@@ -134,7 +134,7 @@
     if (cache[slug]) return cache[slug];
     cache[slug] = fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json').then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
-    });
+    }).catch(function (err) { delete cache[slug]; throw err; }); // 失敗をキャッシュせず、選び直せば再取得できる
     return cache[slug];
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-lp-dist]'), function (root) {

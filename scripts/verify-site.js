@@ -3468,7 +3468,7 @@ section('119. LP地域取引事例データの外部化・遅延取得');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
   if(!gen.includes('assets/data/lp-area-cases.json')) problems.push('build-lp.js JSON書出未同期');
   if(gen.includes('lp-ac-data')) problems.push('build-lp.js インラインJSON残存');
-  if(!gen.includes('/assets/lp.js?v=20261226b')) problems.push('build-lp.js lp.js版数未同期');
+  if(!gen.includes('/assets/lp.js?v=20261226c')) problems.push('build-lp.js lp.js版数未同期');
   if(problems.length===0) pass('LP地域取引事例データの外部化・遅延取得 OK');
   else fail(`LP地域取引事例データの外部化・遅延取得: ${problems.slice(0,8).join(', ')}`);
 }
@@ -3476,7 +3476,7 @@ for(const p of PAGES){
   const text=readPage(p);
   const inline=(text.match(/lp-ac-data/g)||[]).length;
   const isLp=p.startsWith('lp/');
-  const v=(text.match(/\/assets\/lp\.js\?v=20261226b/g)||[]).length;
+  const v=(text.match(/\/assets\/lp\.js\?v=20261226c/g)||[]).length;
   const ok=inline===0&&(isLp?v===1:v===0);
   if(!ok) fail(`${p}: lp-ac-data/lp.js版数が想定外 (${inline}/${v})`);
   else pass(`${p}: lp-ac-data/lp.js版数 OK`);
@@ -3999,6 +3999,32 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/track.js?v=20261226s')) fail(`${p}: track旧版数残存`);
   else pass(`${p}: track旧版数なし OK`);
+}
+
+
+section('135. LP地区データ取得失敗時の再試行');
+{
+  const problems=[];
+  const lp=fs.readFileSync(path.join(ROOT,'assets/lp.js'),'utf8');
+  if(!lp.includes('delete cache[slug]')) problems.push('lp.js 失敗キャッシュ削除なし');
+  const {execSync}=require('child_process');
+  const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
+  let refs=0;
+  for(const f of htmlFiles){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    refs+=(text.match(/\/assets\/lp\.js\?v=20261226c/g)||[]).length;
+    if(text.includes('/assets/lp.js?v=20261226b')) problems.push(f+' lp旧版数残存');
+  }
+  if(refs!==11) problems.push('lp新版参照が11でない: '+refs);
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
+  if(gen.includes('/assets/lp.js?v=20261226b')) problems.push('build-lp.js lp旧版数残存');
+  if(problems.length===0) pass('LP地区データ取得失敗時の再試行 OK');
+  else fail(`LP地区再試行: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/lp.js?v=20261226b')) fail(`${p}: lp旧版数残存`);
+  else pass(`${p}: lp旧版数なし OK`);
 }
 
 
