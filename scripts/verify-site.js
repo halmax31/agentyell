@@ -2291,6 +2291,53 @@ for (const p of PAGES) {
   else pass(`${p}: template.css参照 OK`);
 }
 
+
+section('88. 地区データ共通CSSの外部化');
+{
+  // data202ページへ同じstyle（6,802B）が複製されていた。
+  // site-polish.cssの直後という同じ位置のlinkへ置き換え、
+  // カスケード順序と宣言を変えずに7日キャッシュを再利用する。
+  const problems = [];
+  const cssPath = path.join(ROOT, 'assets/data.css');
+  if (!fs.existsSync(cssPath)) problems.push('assets/data.cssなし');
+  else {
+    const css = fs.readFileSync(cssPath, 'utf8');
+    for (const needle of ['.data-table-wrap{overflow-x:auto', '.data-h1{', '@media(max-width:640px)']) {
+      if (!css.includes(needle)) problems.push('data.cssに ' + needle + ' なし');
+    }
+    if (css.length < 6500 || css.length > 7200) problems.push('data.css容量が想定外: ' + css.length);
+  }
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/bake-data.js'), 'utf8');
+  if (!gen.includes('/assets/data.css?v=20261226a')) problems.push('bake-data.jsにdata.cssリンクなし');
+  if (gen.includes('.data-table-wrap{overflow-x:auto')) problems.push('bake-data.jsに共通styleが残存');
+  let linked = 0;
+  const walk = (dir) => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) walk(full);
+      else if (ent.name.endsWith('.html')) {
+        const text = fs.readFileSync(full, 'utf8');
+        const hasDataCss = text.includes('/assets/data.css?v=20261226a');
+        if (hasDataCss) linked++;
+        if (text.includes('.data-table-wrap{overflow-x:auto')) problems.push(path.relative(ROOT, full) + 'に共通styleが残存');
+        const polishAt = text.indexOf('/assets/site-polish.css');
+        const dataAt = text.indexOf('/assets/data.css?v=20261226a');
+        if (dataAt >= 0 && polishAt >= 0 && dataAt < polishAt) problems.push(path.relative(ROOT, full) + 'でdata.cssがsite-polish.cssより前');
+      }
+    }
+  };
+  walk(path.join(ROOT, 'data'));
+  if (linked !== 202) problems.push('data.css参照が202ページでない: ' + linked);
+  if (problems.length === 0) pass('地区データ共通CSSの外部化 OK');
+  else fail(`地区データ共通CSSの外部化: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const count = (text.match(/\/assets\/data\.css\?v=20261226a/g) || []).length;
+  if (count > 1 || (count === 1 && text.includes('.data-table-wrap{overflow-x:auto'))) fail(`${p}: data.css参照/共通style残存が不正`);
+  else pass(`${p}: data.css参照 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

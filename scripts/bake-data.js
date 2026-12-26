@@ -292,95 +292,7 @@ const MCTA_HTML = `<nav class="m-cta" aria-label="スマホ用クイック連絡
   <a href="/#needs" class="primary" data-track="bar-guide"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h17"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg></span>案内図</a>
 </nav>`;
 
-const PAGE_CSS = `<style>
-.data-table-wrap{overflow-x:auto;margin:16px 0 8px}
-.data-table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}
-.data-table th,.data-table td{border:1px solid #E0DDD5;padding:7px 10px;text-align:left;vertical-align:top}
-.data-table th{background:#F8F5F0;white-space:nowrap}
-.data-table td.num,.data-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.data-ref{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid #C93366;color:#C93366;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
-.data-city-lead{font-size:15px;line-height:1.9;color:#333;margin:4px 0 4px}
-.data-note{font-size:13.5px;color:#5a5a6a;line-height:1.8;margin:8px 0 24px}
-/* 2026-12-26 性能P2: 生成器の繰り返しインラインstyleを集約（宣言は従来と同一・見た目不変） */
-.data-h1{font-size:27px;line-height:1.5;margin:8px 0 12px}
-.data-lead{font-size:15.5px;line-height:1.95;max-width:760px}
-.data-body{font-size:15px;line-height:1.95;max-width:760px}
-.data-cta-t{font-weight:700;font-size:17px;margin:0 0 6px}
-.data-cta-p{font-size:14.5px;line-height:1.8;margin:0 0 8px}
-.data-sec{margin:0 0 8px}
-.data-sold{display:inline-block;margin-left:6px;padding:1px 7px;background:#1C3B8C;color:#fff;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
-.cms-faq details+details{border-top:1px solid #E0DDD5}
-.cms-faq summary{padding:12px 16px;background:#F8F5F0;font-weight:700;font-size:15px;cursor:pointer}
-.cms-faq details p{margin:0;padding:12px 16px;font-size:15px;line-height:1.85}
-.data-compare th:first-child,.data-compare td:first-child{position:sticky;left:0;background:#fff}
-.data-compare th:first-child{background:#F8F5F0}
-.data-mini{max-width:760px;margin:20px 0;padding:16px;border:2px solid #1C3B8C;border-radius:12px;background:#fff;box-sizing:border-box}
-.data-mini-title{font-weight:700;font-size:17px;margin:0 0 4px}
-.data-mini-eeru{font-size:14px;color:#1C3B8C;margin:0 0 12px}
-.data-mini-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.data-mini-row label{font-weight:700;font-size:15px}
-.data-mini-row input{width:110px;max-width:34vw;padding:10px;font-size:17px;border:1.5px solid #999;border-radius:8px;box-sizing:border-box}
-.data-mini-unit{display:inline-flex;border:1.5px solid #1C3B8C;border-radius:99px;overflow:hidden}
-.data-mini-unit button{padding:10px 14px;font-size:15px;font-weight:700;color:#1C3B8C;background:#fff;border:0;cursor:pointer;min-height:44px;min-width:52px}
-.data-mini-unit button.is-on{background:#1C3B8C;color:#fff}
-.data-mini-row>button{padding:11px 18px;font-size:16px;font-weight:700;color:#fff;background:#C93366;border:0;border-radius:99px;cursor:pointer;min-height:44px}
-.data-mini-result{font-size:17px;line-height:1.7;margin:12px 0 0;min-height:1.7em}
-.data-mini-note{font-size:13.5px;color:#555;line-height:1.8;margin:8px 0 0}
-.data-mini-next{margin:12px 0 0}
-.data-mini-next a{display:inline-block;padding:11px 18px;border:2px solid #1C3B8C;border-radius:99px;color:#1C3B8C;font-weight:700;text-decoration:none}
-.data-summary{background:#F8F5F0;border-left:4px solid #1C3B8C;border-radius:0 8px 8px 0;padding:14px 16px;font-size:15.5px;line-height:1.9;max-width:760px;margin:0 0 20px}
-.data-search{max-width:760px;margin:16px 0 4px}
-.data-search label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
-.data-search input{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1.5px solid #999;border-radius:8px;min-height:44px}
-.data-search-count{font-size:13.5px;color:#555;margin:6px 0 0}
-.data-district-wrap{max-height:60dvh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border:1px solid #E0DDD5;border-radius:8px}
-.data-district-wrap thead th{position:sticky;top:0;z-index:2}
-.data-ic{width:1em;height:1em;vertical-align:-.12em}
-.data-search label .data-ic{width:18px;height:18px;vertical-align:-3px;margin-right:6px;color:#1C3B8C}
-.data-stars{display:inline-flex;gap:1px;vertical-align:-2px}
-.data-stars svg{width:15px;height:15px;display:block}
-.data-chart{max-width:760px;margin:18px 0 4px}
-.data-chart-title{font-weight:700;font-size:16.5px;margin:0 0 4px}
-.data-chart svg{display:block;width:100%;height:auto}
-.data-bars{max-width:760px;margin:10px 0 4px}
-.data-bar-row{display:grid;grid-template-columns:minmax(76px,112px) 1fr minmax(96px,auto);align-items:center;gap:10px;padding:5px 0}
-.data-bar-name{font-size:14.5px;font-weight:700;line-height:1.45}
-.data-bar-name a{display:inline-block;padding:6px 0}
-.data-bar-name small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
-.data-bar-track{background:#EDE9E1;border-radius:99px;height:18px;overflow:hidden}
-.data-bar-fill{display:block;height:18px;background:#7FA6D9;border-radius:99px;min-width:6px}
-.data-bar-row.is-self .data-bar-fill{background:#1C3B8C}
-.data-bar-val{font-size:15px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.data-bar-val small{display:block;font-size:12.5px;font-weight:400;color:#5a5a6a}
-.data-band{display:block;position:relative;height:8px;background:#EDE9E1;border-radius:99px;margin:6px 0 2px;min-width:104px}
-.data-band i{position:absolute;top:0;height:8px;background:#7FA6D9;border-radius:99px}
-.data-band b{position:absolute;top:-2px;width:3px;height:12px;background:#1C3B8C;border-radius:2px;transform:translateX(-50%)}
-/* 固定バー「案内図」見切れ修正（2026-12-26 担当K）:
-   テンプレ nav{margin-left:40px} が .m-cta に漏れてバーが右へ40pxずれ、
-   さらに丸型LINEボタン（.float-btn-container、bottom24px）が案内図セルに重なっていた。
-   バー自体にLINE導線があるため、スマホでは丸ボタンを出さない（impact.cssの意図どおり）。 */
-.m-cta{margin:0}
-@media(max-width:860px){.float-btn-container{display:none!important}}
-/* 地区表のモバイルカード化（2026-12-26 担当K）:
-   min-width:560pxの横スクロール表を、640px以下では1行=1カードにし、
-   列名は data-label で各値の左に出す。数字・文言は表のまま（表示だけ変更）。 */
-@media(max-width:640px){
-.data-table-wrap{overflow-x:visible}
-.data-district-wrap{overflow-x:hidden;overflow-y:auto;padding:10px;box-sizing:border-box}
-.data-table{display:block;min-width:0;font-size:15px}
-.data-table caption{display:block}
-.data-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.data-table tbody{display:block}
-.data-table tr{display:block;border:1px solid #E0DDD5;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fff}
-.data-table td{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border:0;padding:3px 0}
-.data-table td::before{content:attr(data-label);font-size:13.5px;color:#5a5a6a;font-weight:700;flex:none}
-.data-table td:first-child{justify-content:flex-start;font-size:16.5px;font-weight:700;padding:0 0 6px;margin:0 0 4px;border-bottom:1px solid #EDE9E1}
-.data-table td:first-child::before{content:none}
-.data-table .data-band{flex:1 1 100%;min-width:0}
-.data-compare td:first-child{position:static}
-.data-ref,.data-sold{font-size:13px}
-}
-</style>`;
+const PAGE_CSS_LINK = '<link rel="stylesheet" href="/assets/data.css?v=20261226a">';
 
 // ページの枠(head+meta+header/footer)を組み立てる共通処理
 function frame(tpl, o) {
@@ -405,7 +317,7 @@ function frame(tpl, o) {
     '<link rel="stylesheet" href="/assets/cms.css?v=20261226i">',
     // site-polish（2026-12-26 担当K）: AA色・focus-visible・小文字下限を地区/dataへ波及。版数は他ページ最新に合わせる
     '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226l">',
-    PAGE_CSS,
+    PAGE_CSS_LINK,
     ...(o.ld || []).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`),
   ].join('\n');
   return `${tpl.head}\n${meta}\n</head>\n<body>\n<a class="skip-link" href="#main">本文へスキップ</a>\n${tpl.header}\n<main id="main" tabindex="-1">\n${o.main}\n</main>\n${tpl.footer}\n${MCTA_HTML}\n${tpl.script}\n</body>\n</html>\n`;
