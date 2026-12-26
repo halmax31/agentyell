@@ -102,7 +102,7 @@ const CSS = `<style>
 </style>`;
 
 function eeru(text) {
-  return `<div class="p0-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p class="bub" style="margin:0">${text}</p></div>`;
+  return `<div class="p0-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy" decoding="async"><p class="bub" style="margin:0">${text}</p></div>`;
 }
 function cta(city, pos) {
   // 査定フォームボタンは置かない（2026-12-12 Taki意見「査定導線を最小限に」で本番ページから撤去済み。
@@ -162,7 +162,7 @@ ${eeru(`ぼく、エールくん。${city}で“自分の家はいくら？”�
 <a class="p0-need" href="#p0-cost" data-track="p0-need-cost"><small>知りたいこと 3</small><b>費用はいくら？</b><span class="ans">1,000万円で売れたら手数料上限<strong>39.6万円</strong>。売れなければ0円。</span><span class="go">費用の内訳を見る →</span></a>
 </div>
 <div class="p0-badges"><span>宅地建物取引士が直接対応</span><span>売却義務なし</span><span>荷物・名義そのままで相談可</span></div>
-<div class="p0-person"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="64px" alt="代表 瀧幸治" width="64" height="64" loading="lazy">
+<div class="p0-person"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="64px" alt="代表 瀧幸治" width="64" height="64" loading="lazy" decoding="async">
 <p><b>代表・宅地建物取引士　瀧幸治</b><br>売らなくても大丈夫です。まずは価格だけ知って、売る・貸す・持ち続けるを一緒に考えましょう。</p></div>
 ${cta(city, 'fv')}
 </div></section>
@@ -262,7 +262,7 @@ ${cta(city, 'flow')}
 <section class="p0-sec p0-reveal" data-section="p0-staff"><div class="wrap">
 ${eeru('最後に、担当する人を紹介するね')}
 <h2 class="p0-h2">対応するのは、代表の瀧幸治です</h2>
-<div class="p0-person"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="64px" alt="代表 瀧幸治" width="64" height="64" loading="lazy">
+<div class="p0-person"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="64px" alt="代表 瀧幸治" width="64" height="64" loading="lazy" decoding="async">
 <p><b>瀧幸治（代表・宅地建物取引士）</b><br>知識はAI、大手ほどの成約数はありません。だからこそ、一件ずつ根拠を示して、納得してから進めていただけるよう心がけています。分からないことは調べ直してからお答えします。</p></div>
 <ul class="p0-list">
 <li>最初から最後まで、担当が変わることはありません。</li>
@@ -283,7 +283,7 @@ ${eeru('最後に、担当する人を紹介するね')}
 </div></section><!--/P0-COMPANY-->`;
 
   // 締めの決め台詞（最終CTA内・1回のみ、常時表示しない）
-  const closing = `<!--P0-CLOSING--><p class="p0-eeru"><img src="/assets/img/ailekun.webp" alt="エールくん" width="46" height="46" loading="lazy"><span>諦めるのはまだ早いよ！</span></p><!--/P0-CLOSING-->`;
+  const closing = `<!--P0-CLOSING--><p class="p0-eeru"><img src="/assets/img/ailekun.webp" alt="エールくん" width="46" height="46" loading="lazy" decoding="async"><span>諦めるのはまだ早いよ！</span></p><!--/P0-CLOSING-->`;
 
   return { fv, nav, worry, cards, mid, company, closing };
 }

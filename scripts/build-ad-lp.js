@@ -35,7 +35,7 @@ function page(d) {
     `<details open><summary>${brk(f.q)}<span class="plus" aria-hidden="true">+</span></summary><p>${sent(f.a)}</p></details>`).join('');
   const sec = (num, guide, title, body) => `<section class="sec reveal" ${num==='01'?'id="check" role="group" aria-labelledby="check-title"':''}>
     <div class="sec-head"><span class="sec-num">${num}</span><div><h2${num==='01'?' id="check-title"':''}>${head(title)}</h2></div></div>
-    <div class="sec-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="44" height="44" loading="lazy"><p>${esc(guide)}</p></div>${body}</section>`;
+    <div class="sec-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="44" height="44" loading="lazy" decoding="async"><p>${esc(guide)}</p></div>${body}</section>`;
   return `<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1C3B8C">
@@ -245,7 +245,7 @@ ${sec('01', '当てはまるものだけで大丈夫だよ', '当てはまりま
     <p class="exit-bubble" id="exitmsg">当てはまったね。次にやること1つから始めよう。チェックリストはLINEがおすすめだよ。</p></div>
 ${front?`<div class="sendex"><b>LINEで送るのは、これだけで大丈夫です</b>${sent(d.trustFront.sendExample)}<div class="flow3"><p><b>1. LINEで送る</b>市区町村と希望だけ</p><p><b>2. 順番を返す</b>次にやること1つを整理</p><p><b>3. 家族で判断</b>売る・売らないは後で</p></div></div>`:''}${d.taxDate?`<div class="taxdate"><p>税金の期限や、取得した時期が分かれば教えてね（任意）<small>分かれば期限に合わせて案内するよ。分からなければ空欄のままでOK。</small></p><div class="row"><select id="taxkind" aria-label="日付の種類"><option value="deadline">いつまで（期限）</option><option value="acquired">いつ取ったか（取得時期）</option></select><input type="date" id="taxdate" aria-label="税金の期限または取得時期"></div></div>`:''}
         <a class="btn line" data-cta="line-check" href="${LINE}"><span>確認してLINEで受け取る</span><span class="arr" aria-hidden="true">→</span></a>
-    <div class="qrbox"><img src="https://qr-official.line.me/gs/M_181zlaqz_GW.png?oat_content=qr" alt="公式LINE QRコード" width="180" height="180" loading="lazy"><p>パソコンの方は、スマホで読み取るとLINEで友だち追加できます。<br>チェック結果は上のLINEボタンか、下のメールで受け取ってください。</p></div>
+    <div class="qrbox"><img src="https://qr-official.line.me/gs/M_181zlaqz_GW.png?oat_content=qr" alt="公式LINE QRコード" width="180" height="180" loading="lazy" decoding="async"><p>パソコンの方は、スマホで読み取るとLINEで友だち追加できます。<br>チェック結果は上のLINEボタンか、下のメールで受け取ってください。</p></div>
     <p class="exit-or">LINEが開けない人はメールでどうぞ</p>
     <form id="mailform">
       <input type="email" id="mailaddr" autocomplete="email" required placeholder="メールアドレス（you@example.jp）" aria-label="メールアドレス">

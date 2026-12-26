@@ -243,7 +243,7 @@ function propCard(p, h) {
   const sold = p.status === '成約済';
   const href = sold ? null : `/sell/${encodeURIComponent(p.id)}/`;
   const img = p.mainPhoto
-    ? `<img src="${esc(p.mainPhoto)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer">`
+    ? `<img src="${esc(p.mainPhoto)}" alt="${esc(p.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
     : '<div class="cms-card-noimg">写真準備中</div>';
   const area = p.landArea ? `土地 ${num(p.landArea)}㎡` : '';
   const bld = p.bldgArea ? `建物 ${num(p.bldgArea)}㎡` : '';
@@ -323,7 +323,7 @@ function propDetail(p, areas) {
   const thumbs = p.photos.slice(1);
   const gallery = p.photos.length ? `<div class="cms-gallery">
   <img src="${esc(p.photos[0])}" alt="${esc(p.name)}" referrerpolicy="no-referrer">
-  ${thumbs.length ? `<div class="thumbs">${thumbs.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.name)} 写真${i + 2}" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>` : ''}
+  ${thumbs.length ? `<div class="thumbs">${thumbs.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.name)} 写真${i + 2}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`).join('')}</div>` : ''}
 </div>` : '';
   const main = `<div class="cms-wrap">
   <p class="cms-crumb"><a href="/">トップ</a> ＞ <a href="/sell/">売物件一覧</a> ＞ ${esc(p.name)}</p>
@@ -463,7 +463,7 @@ function blogIntro(posts) {
     return links.length ? `<div class="cms-intent"><b>${esc(t)}</b><small>${esc(sub)}</small>${links.join('')}</div>` : '';
   }).join('');
   if (!first3 && !intents) return '';
-  return `<div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>ぼく、エールくん。制度の名前で来た人へ。全部読まなくて大丈夫。期限と、次に誰へ聞くかだけ拾っていこう。</p></div>
+  return `<div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy" decoding="async"><p>ぼく、エールくん。制度の名前で来た人へ。全部読まなくて大丈夫。期限と、次に誰へ聞くかだけ拾っていこう。</p></div>
 ${first3 ? `<h2 class="cms-h2" style="margin-top:8px">まず読む3本</h2><div class="cms-first3">${first3}</div>` : ''}
 ${intents ? `<h2 class="cms-h2">困りごとから選ぶ</h2><div class="cms-intents">${intents}</div>` : ''}
 <h2 class="cms-h2">記事一覧</h2>`;
@@ -646,6 +646,10 @@ function fixBodyHtml(html, fallbackTitle, resultCount) {
       return row.replace(/<th\b[^>]*>/gi, (t) => addScope(t, scope));
     });
   });
+  // lazy本文画像のdecoding(2026-12-26第92弾): 再生成でも非同期デコードを維持する。
+  out = out.replace(/<img\b[^>]*>/gi, (tag) =>
+    tag.includes('loading="lazy"') && !tag.includes('decoding=')
+      ? tag.replace('loading="lazy"', 'loading="lazy" decoding="async"') : tag);
   // 本文画像の alt 補完：既知ID→文脈見出し→記事タイトルの順で決める（SEO/アクセシビリティ基礎）
   // あわせて実寸 width/height を補う（CLS対策、2026-12-26速度P1。表示寸法はCSSが決める）
   let lastHeading = '';
@@ -857,7 +861,7 @@ function eeruGuideText(heading) {
   return /[？?]$/.test(t) ? `「${t}」一緒に確認しよう。` : `「${t}」を見よう。`;
 }
 const eeruGuideHtml = (heading) =>
-  `<div class="cms-guide cms-guide-sec"><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40" loading="lazy"><p>${esc(eeruGuideText(heading))}</p></div>`;
+  `<div class="cms-guide cms-guide-sec"><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40" loading="lazy" decoding="async"><p>${esc(eeruGuideText(heading))}</p></div>`;
 // FV主役数字カード（2026-12-26夜通し第7弾）: 本文に既にある数字だけをヒーロー直下に大きく出す。
 // 新規の主張・法務文言は足さない。数字の意味は本文の表現のまま短く添える。
 // 第10弾A(2026-12-26)で残り4本（kaitori-chukai-2/kanri-keiyaku/kanri-kihon/kanri-matome）も追加し全14本設置。
@@ -888,7 +892,7 @@ function numCardsHtml(slug) {
 // 結論（第1節）直後の相談カード1つ: 本文中盤に次の一手を置く
 function consultCardHtml(track = 'blog-consult') {
   return `<aside class="cms-consult-card" aria-label="相談のご案内">
-  <div class="cms-guide cms-guide-sec"><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40" loading="lazy"><p>うちの場合はどうなる？と思ったら、相談だけでもどうぞ。</p></div>
+  <div class="cms-guide cms-guide-sec"><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40" loading="lazy" decoding="async"><p>うちの場合はどうなる？と思ったら、相談だけでもどうぞ。</p></div>
   <div class="cms-consult-btns"><a class="cms-consult-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="${track}-line">LINEで相談</a><a class="cms-consult-tel" href="tel:0727028043" data-track="${track}-tel">072-702-8043</a></div>
   <p class="cms-consult-note">電話の受付 月〜土 10:00〜19:00（日曜・祝日休み）／売る・売らないは話を聞いてからで大丈夫です</p>
 </aside>`;
@@ -930,7 +934,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
     ${p.updatedAt && p.updatedAt !== p.date ? `<span>更新 <time datetime="${p.updatedAt}">${jpDate(p.updatedAt)}</time></span>` : ''}
     ${p.author ? `<span>執筆：${esc(p.author)}</span>` : ''}</div>
   <h1>${esc(p.title)}</h1>
-  <!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>${String(postSlug(p)).startsWith('kanri-') ? 'ぼく、エールくん。売らずに持つなら、管理の続け方が大事だよね。費用と頼める範囲を順に見よう。' : 'ぼく、エールくん。この制度、“うちは当てはまる？”が一番気になるよね。条件と期限、専門家に聞く境目を順に見よう。'}</p></div><!--/EERU-INTENT-->
+  <!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy" decoding="async"><p>${String(postSlug(p)).startsWith('kanri-') ? 'ぼく、エールくん。売らずに持つなら、管理の続け方が大事だよね。費用と頼める範囲を順に見よう。' : 'ぼく、エールくん。この制度、“うちは当てはまる？”が一番気になるよね。条件と期限、専門家に聞く境目を順に見よう。'}</p></div><!--/EERU-INTENT-->
   ${numCardsHtml(postSlug(p))}
   ${p.image ? `<img class="cms-eyecatch" src="${esc(p.image)}"${fallbackSrcset(p.image.startsWith(SITE + '/') ? p.image.slice(SITE.length) : p.image, '(max-width: 760px) calc(100vw - 40px), 720px')} alt="${esc(p.title)}"${dimAttr(p.image)} fetchpriority="high" referrerpolicy="no-referrer">` : ''}
   ${tocHtml}
@@ -1120,7 +1124,7 @@ function resultCard(r, reviewsByCase, h) {
   const tagsHtml = tags.length ? `<div class="rs-tags">${tags.map((t) => `<span class="rs-tag">${esc(t)}</span>`).join('')}</div>` : '';
   const hitokoto = r.hitokoto ? `<p class="rs-hitokoto">「${esc(r.hitokoto)}」</p>` : '';
   return `<article class="cms-card rs-card" data-city="${esc((r.city || '').replace('神崎郡市','神崎郡市川町'))}" data-type="${esc(r.type || '')}" data-tags="${esc(tagLabels(r).join('|'))}">
-  ${r.photo ? `<div class="cms-card-img"><img src="${esc(r.photo)}" alt="${esc(place)}の成約事例の写真" loading="lazy"></div>` : ''}
+  ${r.photo ? `<div class="cms-card-img"><img src="${esc(r.photo)}" alt="${esc(place)}の成約事例の写真" loading="lazy" decoding="async"></div>` : ''}
   <div class="cms-card-body">
     <div class="rs-badges"><span class="cms-badge sold">成約済</span>${r.type ? `<span class="rs-badge">${esc(r.type)}</span>` : ''}${ymText ? `<span class="rs-badge">${ymText}成約</span>` : ''}</div>
     ${tagsHtml}

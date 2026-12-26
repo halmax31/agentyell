@@ -54,7 +54,7 @@ function cardHtml(post, img, idx, total) {
   const alt = img.alt || post.title || 'Instagram投稿';
   return '<a class="ig-card" href="' + esc(post.url) + '" target="_blank" rel="noopener" ' +
     'aria-label="Instagramで見る：' + esc(post.title || alt) + '" data-track="top-ig-post">' +
-    '<img src="' + esc(img.src) + '" alt="' + esc(alt) + '" width="1080" height="1080" loading="lazy">' +
+    '<img src="' + esc(img.src) + '" alt="' + esc(alt) + '" width="1080" height="1080" loading="lazy" decoding="async">' +
     badges.join('') +
     '<span class="ig-ov">' + IG_ICON + 'Instagramで見る</span></a>';
 }

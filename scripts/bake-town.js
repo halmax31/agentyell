@@ -24,7 +24,7 @@ const CONSULTS = {
 // 指定法人との誤認防止のため、非指定であることと民間契約に基づく相談であることをカード内に明記する。
 function managementCard(slug, city, designatedNote) {
   return '<div style="border:2px solid var(--pink);border-radius:16px;padding:20px;margin:20px 0;background:#fff">'
-    + '<h3 style="font-size:18px;color:var(--navy-d);margin:0 0 10px;line-height:1.6"><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40" loading="lazy" style="vertical-align:middle;margin-right:8px">' + city + 'の空き家、「売る前に管理してほしい」も相談できます</h3>'
+    + '<h3 style="font-size:18px;color:var(--navy-d);margin:0 0 10px;line-height:1.6"><img src="/assets/img/ailekun.webp" alt="エールくん" width="40" height="40" loading="lazy" decoding="async" style="vertical-align:middle;margin-right:8px">' + city + 'の空き家、「売る前に管理してほしい」も相談できます</h3>'
     + '<p style="font-size:14.5px;line-height:1.9;margin:0 0 12px">遠方で通えない、相続した実家をすぐには売らない、売却前に状態を整えたい。そんな方から、空き家の管理のご相談も受けています。</p>'
     + '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px">'
     + '<span style="border:1.5px solid var(--border);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--navy-d)">定期巡回・写真で報告</span>'

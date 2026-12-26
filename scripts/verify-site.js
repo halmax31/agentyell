@@ -2013,6 +2013,33 @@ for (const p of PAGES) {
   else pass(`${p}: カード画像decoding OK`);
 }
 
+
+section('80. lazy画像のdecoding');
+{
+  // lazy画像701件中325件にdecoding指定がなく、スクロール到達時の
+  // デコードが描画を止めうる状態だった。第91弾のカード81枚だけでは
+  // マスコット・代表写真・本文写真等が残るため、公開ページと生成器を統一する。
+  const { execSync } = require('child_process');
+  const gens = ['scripts/bake-area-p0.js','scripts/bake-eeru-intent.js','scripts/bake-ig.js',
+    'scripts/bake-town.js','scripts/build-ad-lp.js','scripts/build-cms.js','scripts/build-lp.js'];
+  const problems = [];
+  for (const g of gens) {
+    const gen = fs.readFileSync(path.join(ROOT, g), 'utf8');
+    const bad = [...gen.matchAll(/<img\b[^>]*loading="lazy"(?![^>]*decoding="async")[^>]*>/g)].length +
+      [...gen.matchAll(/' loading="lazy"'(?! \+ ' decoding)/g)].length;
+    if (bad) problems.push(`${g}: lazy画像decodingなし${bad}件`);
+  }
+  if (problems.length === 0) pass('生成器のlazy画像decoding OK');
+  else fail(`生成器のlazy画像decoding: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = [...text.matchAll(/<img\b[^>]*>/g)]
+    .filter(m => m[0].includes('loading="lazy"') && !m[0].includes('decoding="async"')).length;
+  if (bad) fail(`${p}: lazy画像decodingなし${bad}件`);
+  else pass(`${p}: lazy画像decoding OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

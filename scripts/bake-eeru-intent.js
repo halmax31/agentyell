@@ -8,9 +8,9 @@ const path = require('path');
 const ROOT = process.argv[2] || path.join(__dirname, '..');
 
 const guide = (text, cls) =>
-  `<!--EERU-INTENT--><div class="${cls || 'cms-guide'}"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>${text}</p></div><!--/EERU-INTENT-->`;
+  `<!--EERU-INTENT--><div class="${cls || 'cms-guide'}"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy" decoding="async"><p>${text}</p></div><!--/EERU-INTENT-->`;
 const guideInline = (text) =>
-  `<!--EERU-INTENT--><div style="display:flex;align-items:center;gap:12px;margin:18px 0;text-align:left"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy" style="width:56px;height:56px;object-fit:contain;flex:none"><p style="margin:0;background:#fff7fa;border:1.5px solid #f6c3d8;border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.6;color:#0F2660">${text}</p></div><!--/EERU-INTENT-->`;
+  `<!--EERU-INTENT--><div style="display:flex;align-items:center;gap:12px;margin:18px 0;text-align:left"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy" decoding="async" style="width:56px;height:56px;object-fit:contain;flex:none"><p style="margin:0;background:#fff7fa;border:1.5px solid #f6c3d8;border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px;line-height:1.6;color:#0F2660">${text}</p></div><!--/EERU-INTENT-->`;
 
 const LP_SPEECH = {
   kaitori: 'ぼく、エールくん。早く手放したい気持ち、まず受け止めるね。買取と仲介、手残りで比べよう。',

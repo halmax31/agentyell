@@ -178,7 +178,7 @@ function lpTrustSec(lp) {
 <h2 class="lp-h2">声の数より、<br>成約の事実で選んでください</h2>
 <div class="lp-voices">${LP_VOICES.map((v) => `<figure class="lp-voice"><div class="lp2-voice-who"><span class="lp2-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="8" fill="#F5B8D0"/><path d="M8 42c2-8 8-12 16-12s14 4 16 12" fill="#1C3B8C"/></svg></span><figcaption>${esc(v.kind)}　${esc(v.name)}</figcaption></div><blockquote>${esc(v.text)}</blockquote></figure>`).join('')}</div>
 <p class="lp-note">掲載の許可をいただいた声のうち2件を抜粋しています（一部（中略）。全件は下のリンクから）。<a href="/voice/">すべてのお客様の声を見る →</a></p>
-<div class="lp-rep"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
+<div class="lp-rep"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="代表・瀧幸治" width="504" height="672" loading="lazy" decoding="async">
 <div><p class="lp-rep-name">代表　瀧幸治<span>宅地建物取引士（国家資格）</span></p>
 <p>正直に言います。知識はAI、成約数は大手、経験は老舗に敵いません。</p><p>それでも「分からない」を調べずに終わらせないこと、一人で急がず伴走することは、うちの約束です。</p><p>相談だけでも大歓迎です。</p></div></div>
 ${lp === 'urenai' ? '' : lpVideoFig()}`);
@@ -253,7 +253,7 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
   const speech = LP_EERU_SPEECH[lp];
   if (!v2 && speech && !main.includes('<!--EERU-INTENT-->')) {
     main = main.replace(/<p class="lp-lead">[\s\S]*?<\/p>/, (m) =>
-      m + `\n<!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>${speech}</p></div><!--/EERU-INTENT-->`);
+      m + `\n<!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy" decoding="async"><p>${speech}</p></div><!--/EERU-INTENT-->`);
   }
   // FV成果物3点をFVのCTA直前に、声・代表・FAQ・CTA後の流れを締めセクションの直前に差し込む
   // 2026-12-15 P1: FVの査定スイッチ（AI査定+LINE写真）注入を廃止。FVは悩み別CTA1本に絞り、
@@ -329,7 +329,7 @@ function callbackForm(position) {
 function ctaBlock(position, lead, items, extra) {
   // 締め（end）のみエールくんの決め台詞を1回。常時表示はしない
   const eeru = position === 'end'
-    ? `<p class="lp-eeru"><img src="/assets/img/ailekun.webp" alt="エールくん" width="46" height="46" loading="lazy"><span>諦めるのはまだ早いよ！</span></p>\n  `
+    ? `<p class="lp-eeru"><img src="/assets/img/ailekun.webp" alt="エールくん" width="46" height="46" loading="lazy" decoding="async"><span>諦めるのはまだ早いよ！</span></p>\n  `
     : '';
   return `<div class="lp-cta lp-cta-${position}">
   ${lead ? `<p class="lp-cta-lead">${lead}</p>` : ''}
@@ -395,7 +395,7 @@ function srcsetAttr(src, hero) {
   return ` srcset="${cands.join(', ')}" sizes="${hero ? '100vw' : '(max-width: 760px) 100vw, 760px'}"`;
 }
 
-const lpFig = (src, alt, hero) => `<figure class="lp-fig${hero ? ' lp-fig-hero' : ''}"><img src="${src}"${srcsetAttr(src, hero)}${dimAttr(src)} alt="${esc(alt)}"${hero ? ' fetchpriority="high"' : ' loading="lazy"'}><figcaption>イメージ写真</figcaption></figure>`;
+const lpFig = (src, alt, hero) => `<figure class="lp-fig${hero ? ' lp-fig-hero' : ''}"><img src="${src}"${srcsetAttr(src, hero)}${dimAttr(src)} alt="${esc(alt)}"${hero ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}><figcaption>イメージ写真</figcaption></figure>`;
 
 // FVの数字バンド：すべて実データの自動計算。0件の項目は出さない（推測で埋めない原則どおり）。
 // 数字は最終値をHTMLに書き、assets/lp.js が表示時にカウントアップさせる（JSなしでも数字は読める）
@@ -1093,7 +1093,7 @@ ${sec('trust', 'lp2-sec lp-sec-warm', `${eeruGuide('うちのことも、少し�
 <p class="lp-body">${esc(evLabel)}</p>
 <div class="lp-cases">${caseCard(ev, { big: true})}</div>
 <p class="lp-note">※ 成約実績は、売主様・買主様の同意を得たものだけを掲載しています。所在地は町名までです。<a href="/results/">すべての成約実績を見る →</a></p>
-<div class="lp-rep"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
+<div class="lp-rep"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="代表・瀧幸治" width="504" height="672" loading="lazy" decoding="async">
 <div><p class="lp-rep-name">代表　瀧幸治<span>宅地建物取引士（国家資格）／兵庫県知事免許（1）第300618号</span></p>
 <p>知識はAI、成約数は大手、経験は老舗に敵いません。「分からない」を調べずに終わらせないのが、うちの約束です。</p></div></div>
 <figure class="lp-voice lp2-voice"><div class="lp2-voice-who"><span class="lp2-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="8" fill="#F5B8D0"/><path d="M8 42c2-8 8-12 16-12s14 4 16 12" fill="#1C3B8C"/></svg></span><figcaption>${esc(voice.kind)}　${esc(voice.name)}</figcaption></div><blockquote>${esc(voiceOne)}</blockquote><p class="lp2-voice-link"><a href="/voice/">すべてのお客様の声を見る →</a></p></figure>
@@ -1595,7 +1595,7 @@ ${L.stats.map((s) => `<div class="ix-stat"><b>${s.n}</b><span>${s.t}</span></div
 }
 function ixCards(id, cls, head, cards) {
   return ixSec(id, cls, `${ixKick(head.kicker)}<h2 class="ix-h2">${head.h2}</h2>${head.lead ? `<p class="ix-body">${head.lead}</p>` : ''}
-${head.img ? `<figure class="ix-fig"><img src="${head.img}"${srcsetAttr(head.img)}${dimAttr(head.img)} alt="${esc(head.imgAlt || '')}" loading="lazy"><figcaption>${esc(head.imgNote || '')}</figcaption></figure>` : ''}
+${head.img ? `<figure class="ix-fig"><img src="${head.img}"${srcsetAttr(head.img)}${dimAttr(head.img)} alt="${esc(head.imgAlt || '')}" loading="lazy" decoding="async"><figcaption>${esc(head.imgNote || '')}</figcaption></figure>` : ''}
 <div class="ix-cards">${cards.map((c) => `<article class="ix-card"><h3>${c.h}</h3><p>${c.p}</p></article>`).join('')}</div>`);
 }
 function ixPrices(D, lang, L, cls) {
@@ -1887,7 +1887,7 @@ function ixTrust(lang) {
   const T = IX_TRUST[lang];
   const V = IX_VIDEO[lang];
   return ixSec('trust', '', `${ixKick(T.kicker)}<h2 class="ix-h2">${T.h2}</h2>
-<div class="ix-rep"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="Koji Taki" width="504" height="672" loading="lazy"><p>${T.rep}</p></div>
+<div class="ix-rep"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="Koji Taki" width="504" height="672" loading="lazy" decoding="async"><p>${T.rep}</p></div>
 <figure class="ix-video"><p class="ix-video-h">${V.h}</p><video class="ix-video-el" controls preload="none" playsinline poster="/assets/video/about-15s-poster-854.jpg?v=20261226" width="854" height="480" aria-label="${V.aria}"><source src="/assets/video/about-15s-854.mp4?v=20261226" type="video/mp4"></video><figcaption>${V.cap}</figcaption></figure>
 <div class="ix-faq">${T.faq.map((f) => `<details open><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>`);
 }
