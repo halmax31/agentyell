@@ -1401,3 +1401,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第90節追加で5941/5941パス。commit 9531d5af（14ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目不変（宣言・順序同一） ②数字・図表○既存維持 ③感覚読み○表示不変、エリア遷移時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（area-p0.css 404・area.css 404、川西ページにarea-p0参照0件）。第101・102弾まとめて再確認要（area.css/area-p0.css 200・エリアページに参照）。
+
+## 第103弾：lp-ad共通CSSの外部化
+- 本番再確認：第101弾area.css・第102弾area-p0.cssとも404で未反映（トップ・/area/kawanishi/ 200維持）。デプロイ遅れ継続。
+- 診断：lp-ad6ページへ共通style 12,626Bが複製（うちakiya-kaitori・nimotsu-sonomamaはtrust-front追加分付き14,096B）。広告LPは遷移のたびHTML内で再転送・再パースされていた。
+- 修正：宣言そのままassets/lp-ad.cssへ移し同じ位置の版数付きlink（?v=20261226a）へ置換。trust追加分だけ小styleに残しカスケード順序・見た目不変。HTML約12.6KB/ページ削減、2ページ目以降は7日キャッシュ再利用。生成器build-ad-lp.js同期。
+- 検証：テスト空間（git worktree）先行→本番ツリー適用、verify第91節追加で6009/6009パス。commit 783607ec push済み。
+- 作るたび診断：①ちゃちさ○見た目不変（宣言・順序同一）②数字・図表○既存維持③感覚読み○表示不変、LP遷移時のHTML読込が軽くなる④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 残り：第101〜103弾の本番反映再確認（area.css/area-p0.css/lp-ad.cssが200、push直後時点でlp-ad.css 404・lp-adページ200維持）。
