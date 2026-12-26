@@ -2092,7 +2092,7 @@ section('82. エリア相場・現在地相場の市別取得と池田市判定'
   if (!district.includes("fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json',")) problems.push('districtの市別取得なし');
   if (geo.includes("fetch('/assets/data/district-stats.json')")) problems.push('geoが全市町JSONを取得');
   if (!geo.includes("fetch('/assets/data/district/' + encodeURIComponent(info.key) + '.json', fetchOpt)")) problems.push('geoの市別取得なし');
-  if (!bake.includes('district.js?v=20261226as')) problems.push('生成器のdistrict版数が旧い');
+  if (!bake.includes('district.js?v=20261226at')) problems.push('生成器のdistrict版数が旧い');
   // メイン11市・町の判定コード（政令市は先頭3桁）が全てあること
   const codes = ['28217', '28301', '28214', '28207', '28202', '28204', '27215', '27204'];
   for (const code of codes) if (!geo.includes("'" + code + "'")) problems.push(`geo判定コード${code}なし`);
@@ -2107,7 +2107,7 @@ section('82. エリア相場・現在地相場の市別取得と池田市判定'
 for (const p of PAGES) {
   const text = readPage(p);
   const bad = [];
-  if (text.includes('district.js?v=') && !text.includes('district.js?v=20261226as')) bad.push('district版数');
+  if (text.includes('district.js?v=') && !text.includes('district.js?v=20261226at')) bad.push('district版数');
   if (text.includes('geo-area.js?v=') && !text.includes('geo-area.js?v=20261226c')) bad.push('geo-area版数');
   if (bad.length) fail(`${p}: ${bad.join('・')}が20261226bでない`);
   else pass(`${p}: district/geo-area版数 OK`);
@@ -2133,7 +2133,7 @@ section('83. ランキングの相場データ市別取得');
 }
 for (const p of PAGES) {
   const text = readPage(p);
-  if (text.includes('revamp.js?v=') && !text.includes('revamp.js?v=20261226ak')) fail(`${p}: revamp版数が20261226dでない`);
+  if (text.includes('revamp.js?v=') && !text.includes('revamp.js?v=20261226al')) fail(`${p}: revamp版数が20261226dでない`);
   else pass(`${p}: revamp版数 OK`);
 }
 
@@ -2540,14 +2540,14 @@ section('94. 地区検索スクリプトの外部化');
     if(js.length<500||js.length>12500) problems.push('district-search.js容量が想定外: '+js.length);
   }
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8');
-  if(!gen.includes('/assets/district-search.js?v=20261226ai')) problems.push('生成器が外部スクリプトを出さない');
+  if(!gen.includes('/assets/district-search.js?v=20261226aj')) problems.push('生成器が外部スクリプトを出さない');
   const {execFileSync}=require('child_process');
   const files=execFileSync('git',['ls-files','data/*/index.html'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n').filter(Boolean);
   let linked=0;
   for(const f of files){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
     const hasSearch=text.includes('id="district-search"');
-    const count=(text.match(/\/assets\/district-search\.js\?v=20261226ai/g)||[]).length;
+    const count=(text.match(/\/assets\/district-search\.js\?v=20261226aj/g)||[]).length;
     if(hasSearch&&count===1) linked++;
     if(hasSearch&&count!==1) problems.push(f+' 参照が1件でない: '+count);
     if(!hasSearch&&count!==0) problems.push(f+' 検索なしなのに参照あり');
@@ -2559,7 +2559,7 @@ section('94. 地区検索スクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const count=(text.match(/\/assets\/district-search\.js\?v=20261226ai/g)||[]).length;
+  const count=(text.match(/\/assets\/district-search\.js\?v=20261226aj/g)||[]).length;
   if(count!==0) fail(`${p}: district-search.js参照が想定外 (${count})`);
   else pass(`${p}: district-search.js参照 OK`);
 }
@@ -3274,7 +3274,7 @@ section('114. トップスクリプトの外部化');
 {
   const problems=[];
   const specs=[
-    {js:'assets/home-hero.js',needles:['hdInput','district_search','district-search.json'],min:3000,max:17500,href:'/assets/home-hero.js?v=20261226aq',inline:'trackSearch'},
+    {js:'assets/home-hero.js',needles:['hdInput','district_search','district-search.json'],min:3000,max:17500,href:'/assets/home-hero.js?v=20261226ar',inline:'trackSearch'},
     {js:'assets/home.js',needles:['cb-form-top','callback_submit','hero-nums b','float'],min:3200,max:5500,href:'/assets/home.js?v=20261226g',inline:'cb-form-top'},
   ];
   for(const sp of specs){
@@ -3297,7 +3297,7 @@ section('114. トップスクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const h=(text.match(/\/assets\/home-hero\.js\?v=20261226aq/g)||[]).length;
+  const h=(text.match(/\/assets\/home-hero\.js\?v=20261226ar/g)||[]).length;
   const m=(text.match(/\/assets\/home\.js\?v=20261226g/g)||[]).length;
   const ok=p==='index.html'?(h===1&&m===1):(h===0&&m===0);
   if(!ok) fail(`${p}: home.js参照が想定外 (${h}/${m})`);
@@ -3356,7 +3356,7 @@ section('116. 空き家・パートナースクリプトの外部化');
       if(js.length<sp.min||js.length>sp.max) problems.push(sp.js+'容量が想定外: '+js.length);
     }
     const text=fs.readFileSync(path.join(ROOT,sp.page),'utf8');
-    const href='/'+sp.js+'?v='+(sp.js.includes('partners')?'20261226d':'20261226ar');
+    const href='/'+sp.js+'?v='+(sp.js.includes('partners')?'20261226d':'20261226as');
     const n=text.split('<script src="'+href+'" defer></script>').length-1;
     if(n!==1) problems.push(sp.page+' '+href+'参照が1件でない: '+n);
     if(text.includes(sp.inline)) problems.push(sp.page+' インラインスクリプト残存');
@@ -3366,7 +3366,7 @@ section('116. 空き家・パートナースクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const a=(text.match(/\/assets\/akiya\.js\?v=20261226ar/g)||[]).length;
+  const a=(text.match(/\/assets\/akiya\.js\?v=20261226as/g)||[]).length;
   const q=(text.match(/\/assets\/partners\.js\?v=20261226d/g)||[]).length;
   const ok=(p==='akiya/index.html'?a===1:a===0)&&(p==='partners/index.html'?q===1:q===0);
   if(!ok) fail(`${p}: akiya.js/partners.js参照が想定外 (${a}/${q})`);
@@ -3712,7 +3712,7 @@ section('126. 同期外部スクリプト全廃（consent.jsのみ例外・LIFF 
     if(text.indexOf('sdk.js')>text.indexOf(consumer)) problems.push(page+' 消費側がSDKより前');
   }
   // 生成器がdefer形式を出力すること（再生成で戻らない）
-  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226ai" defer'],['scripts/bake-data.js','data-mini.js?v=20261226h" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226g" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226c" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
+  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226aj" defer'],['scripts/bake-data.js','data-mini.js?v=20261226h" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226g" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226c" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
   for(const [g,needle] of gens){
     const gen=fs.readFileSync(path.join(ROOT,g),'utf8');
     if(!gen.includes(needle)) problems.push(g+' がdefer形式を出力しない: '+needle);
@@ -3829,7 +3829,7 @@ section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={megamenu:0,track:0,district:0,'diag-loader':0,taiken:0};
-  const newV={megamenu:'20261226d',track:'20261226u',district:'20261226as','diag-loader':'20261226e',taiken:'20261226z'};
+  const newV={megamenu:'20261226d',track:'20261226u',district:'20261226at','diag-loader':'20261226e',taiken:'20261226z'};
   const oldV={megamenu:'20261226c',track:'20261226r',district:'20261226b','diag-loader':'20261226b',taiken:'20261226c'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
@@ -3841,7 +3841,7 @@ section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
   const want={megamenu:255,track:268,district:11,'diag-loader':260,taiken:1};
   for(const k of Object.keys(want)) if(refs[k]!==want[k]) problems.push(k+'.js新版参照が'+want[k]+'でない: '+refs[k]);
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen.includes('district.js?v=20261226as')) problems.push('bake-area-p0.jsがdistrict新版数を出力しない');
+  if(!gen.includes('district.js?v=20261226at')) problems.push('bake-area-p0.jsがdistrict新版数を出力しない');
   if(problems.length===0) pass('共通スクロールのrAF間引き・CTA二重登録解消 OK');
   else fail(`共通スクロール: ${problems.slice(0,8).join(', ')}`);
 }
@@ -3864,7 +3864,7 @@ section('130. 出現アニメーションの監視解除・非対応フォール
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={'area-reveal':0,akiya:0,voice:0,partners:0,'for-agent':0};
-  const newV={'area-reveal':'20261226b',akiya:'20261226ar',voice:'20261226e',partners:'20261226d','for-agent':'20261226c'};
+  const newV={'area-reveal':'20261226b',akiya:'20261226as',voice:'20261226e',partners:'20261226d','for-agent':'20261226c'};
   const oldV={'area-reveal':'20261226a',akiya:'20261226b',voice:'20261226b',partners:'20261226c','for-agent':'20261226b'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
@@ -4039,12 +4039,12 @@ section('136. 地区データ取得失敗時の再試行');
   let refs=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    refs+=(text.match(/\/assets\/district\.js\?v=20261226as/g)||[]).length;
+    refs+=(text.match(/\/assets\/district\.js\?v=20261226at/g)||[]).length;
     if(text.includes('/assets/district.js?v=20261226c')) problems.push(f+' district旧版数残存');
   }
   if(refs!==11) problems.push('district新版参照が11でない: '+refs);
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen.includes('district.js?v=20261226as')) problems.push('bake-area-p0.js district新版数なし');
+  if(!gen.includes('district.js?v=20261226at')) problems.push('bake-area-p0.js district新版数なし');
   if(problems.length===0) pass('地区データ取得失敗時の再試行 OK');
   else fail(`地区データ再試行: ${problems.slice(0,8).join(', ')}`);
 }
@@ -4064,7 +4064,7 @@ section('137. トップ地区検索の読込前送信');
   if(!js.includes('load().then(judge)')) problems.push('home-hero.js 読込後判定なし');
   if(!js.includes('地区データを読み込めませんでした')) problems.push('home-hero.js 失敗案内なし');
   const idx=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-  if(!idx.includes('/assets/home-hero.js?v=20261226aq')) problems.push('index.html home-hero新版数なし');
+  if(!idx.includes('/assets/home-hero.js?v=20261226ar')) problems.push('index.html home-hero新版数なし');
   if(idx.includes('/assets/home-hero.js?v=20261226a"')) problems.push('index.html home-hero旧版数残存');
   if(problems.length===0) pass('トップ地区検索の読込前送信 OK');
   else fail(`トップ地区検索読込前送信: ${problems.join(', ')}`);
@@ -4127,7 +4127,7 @@ section('140. トップ地区検索の取得タイムアウト');
   if(!js.includes('controller.abort()')) problems.push('home-hero.js タイムアウト中断なし');
   if(!js.includes('clearTimeout(timer)')) problems.push('home-hero.js タイマー解除なし');
   const idx=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-  if(!idx.includes('/assets/home-hero.js?v=20261226aq')) problems.push('index.html home-hero新版数なし');
+  if(!idx.includes('/assets/home-hero.js?v=20261226ar')) problems.push('index.html home-hero新版数なし');
   if(problems.length===0) pass('トップ地区検索の取得タイムアウト OK');
   else fail(`トップ地区検索タイムアウト: ${problems.join(', ')}`);
 }
@@ -4150,12 +4150,12 @@ section('141. 地区データ取得のタイムアウト');
   let refs=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    refs+=(text.match(/\/assets\/district\.js\?v=20261226as/g)||[]).length;
+    refs+=(text.match(/\/assets\/district\.js\?v=20261226at/g)||[]).length;
     if(text.includes('/assets/district.js?v=20261226d')) problems.push(f+' district旧版数残存');
   }
   if(refs!==11) problems.push('district新版参照が11でない: '+refs);
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen.includes('district.js?v=20261226as')) problems.push('bake-area-p0.js district新版数なし');
+  if(!gen.includes('district.js?v=20261226at')) problems.push('bake-area-p0.js district新版数なし');
   if(problems.length===0) pass('地区データ取得のタイムアウト OK');
   else fail(`地区データタイムアウト: ${problems.slice(0,8).join(', ')}`);
 }
@@ -4217,7 +4217,7 @@ section('143. ランキング・LP地区データ取得のタイムアウト');
   let rrefs=0,lrefs=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    rrefs+=(text.match(/\/assets\/revamp\.js\?v=20261226ak/g)||[]).length;
+    rrefs+=(text.match(/\/assets\/revamp\.js\?v=20261226al/g)||[]).length;
     lrefs+=(text.match(/\/assets\/lp\.js\?v=20261226o/g)||[]).length;
     if(text.includes('/assets/revamp.js?v=20261226b')) problems.push(f+' revamp旧版数残存');
     if(text.includes('/assets/lp.js?v=20261226c')) problems.push(f+' lp旧版数残存');
@@ -4580,7 +4580,7 @@ section('158. 空き家インラインフォームの入力チェック');
   if(!js.includes('if(!city)')) problems.push('市区町村空チェックなし');
   if(!js.includes('areaNum>0')) problems.push('土地面積チェックなし');
   if(!js.includes('encodeURIComponent(area)')) problems.push('areaエンコードなし');
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar')) problems.push('akiya新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as')) problems.push('akiya新版数なし');
   if(problems.length===0) pass('空き家インラインフォームの入力チェック OK');
   else fail(`空き家インラインフォーム是正: ${problems.join(', ')}`);
 }
@@ -4598,7 +4598,7 @@ section('159. 地区検索のカタカナ・全半角ゆれ吸収');
   if(!js.includes("normalize('NFKC')")) problems.push('NFKC正規化なし');
   if(!js.includes('0x60')) problems.push('カタカナ→ひらがな変換なし');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8');
-  if(!gen.includes('/assets/district-search.js?v=20261226ai')) problems.push('bake-data.js新版数なし');
+  if(!gen.includes('/assets/district-search.js?v=20261226aj')) problems.push('bake-data.js新版数なし');
   if(problems.length===0) pass('地区検索のカタカナ・全半角ゆれ吸収 OK');
   else fail(`地区検索ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -4616,7 +4616,7 @@ section('160. トップ地区検索のカタカナ・全半角ゆれ吸収');
   if(!js.includes("normalize('NFKC')")) problems.push('NFKC正規化なし');
   if(!js.includes('0x60')) problems.push('カタカナ→ひらがな変換なし');
   if(!js.includes('norm(r[0])')) problems.push('地区名側の正規化なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq')) problems.push('index.html新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar')) problems.push('index.html新版数なし');
   if(problems.length===0) pass('トップ地区検索のカタカナ・全半角ゆれ吸収 OK');
   else fail(`トップ地区検索ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -4634,7 +4634,7 @@ section('161. FAQ検索のカタカナ・全半角ゆれ吸収');
   if(!js.includes("normalize('NFKC')")) problems.push('NFKC正規化なし');
   if(!js.includes('0x60')) problems.push('カタカナ→ひらがな変換なし');
   if(!js.includes('norm(it.textContent)')) problems.push('FAQ本文側の正規化なし');
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar')) problems.push('akiya新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as')) problems.push('akiya新版数なし');
   if(problems.length===0) pass('FAQ検索のカタカナ・全半角ゆれ吸収 OK');
   else fail(`FAQ検索ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -4655,7 +4655,7 @@ section('162. エリア地区検索のカタカナ・全半角ゆれ吸収');
   if(!rjs.includes("normalize('NFKC')")||!rjs.includes('0x60')) problems.push('revamp正規化なし');
   if(!rjs.includes('norm(district.name)')) problems.push('revamp地区名側の正規化なし');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen.includes('district.js?v=20261226as')) problems.push('bake-area-p0.js新版数なし');
+  if(!gen.includes('district.js?v=20261226at')) problems.push('bake-area-p0.js新版数なし');
   if(problems.length===0) pass('エリア地区検索のカタカナ・全半角ゆれ吸収 OK');
   else fail(`エリア地区検索ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -4746,9 +4746,9 @@ section('166. 地区・FAQ検索のヶ・小書き・濁点ゆれ吸収');
   chk('assets/district-search.js','district-search検索ゆれ吸収なし');
   chk('assets/akiya.js','akiya FAQ検索ゆれ吸収なし');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8');
-  if(!gen.includes('district-search.js?v=20261226ai'))problems.push('bake-data.js新版数なし');
+  if(!gen.includes('district-search.js?v=20261226aj'))problems.push('bake-data.js新版数なし');
   const gen2=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen2.includes('district.js?v=20261226as'))problems.push('bake-area-p0.js新版数なし');
+  if(!gen2.includes('district.js?v=20261226at'))problems.push('bake-area-p0.js新版数なし');
   if(problems.length===0)pass('地区・FAQ検索のヶ・小書き・濁点ゆれ吸収 OK');
   else fail(`検索ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -4955,12 +4955,12 @@ section('176. 面積・築年数の平米・築ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes("replace(/[,、\\s]|約|平方メートル|平米|m2|築|年|歳/g,''"))problems.push(f+'平米・築ゆれ吸収なし');
   }
-  for(const [p2,v] of [['akiya/index.html','/assets/akiya.js?v=20261226ar'],['index.html','/assets/home-hero.js?v=20261226aq'],['form/index.html','/assets/form.js?v=20261226aa'],['taiken/index.html','/assets/taiken.js?v=20261226z']]){
+  for(const [p2,v] of [['akiya/index.html','/assets/akiya.js?v=20261226as'],['index.html','/assets/home-hero.js?v=20261226ar'],['form/index.html','/assets/form.js?v=20261226aa'],['taiken/index.html','/assets/taiken.js?v=20261226z']]){
     if(!fs.readFileSync(path.join(ROOT,p2),'utf8').includes(v))problems.push(p2+' 新版数なし');
   }
   if(!fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8').includes('/assets/lp.js?v=20261226o'))problems.push('build-lp lp新版数なし');
   if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('data-mini.js?v=20261226h'))problems.push('bake-data data-mini新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0 district新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0 district新版数なし');
   if(problems.length===0)pass('面積・築年数の平米・築ゆれ吸収 OK');
   else fail(`平米・築ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -4978,12 +4978,12 @@ section('177. 面積の坪表記ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('坪表記は選択単位より優先'))problems.push(f+'坪表記ゆれ吸収なし');
   }
-  for(const [p2,v] of [['akiya/index.html','/assets/akiya.js?v=20261226ar'],['index.html','/assets/home-hero.js?v=20261226aq'],['form/index.html','/assets/form.js?v=20261226aa']]){
+  for(const [p2,v] of [['akiya/index.html','/assets/akiya.js?v=20261226as'],['index.html','/assets/home-hero.js?v=20261226ar'],['form/index.html','/assets/form.js?v=20261226aa']]){
     if(!fs.readFileSync(path.join(ROOT,p2),'utf8').includes(v))problems.push(p2+' 新版数なし');
   }
   if(!fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8').includes('/assets/lp.js?v=20261226o'))problems.push('build-lp lp新版数なし');
   if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('data-mini.js?v=20261226h'))problems.push('bake-data data-mini新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0 district新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0 district新版数なし');
   if(problems.length===0)pass('面積の坪表記ゆれ吸収 OK');
   else fail(`坪表記ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5061,7 +5061,7 @@ section('181. 面積・築年数の漢数字ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('漢数字ゆれ'))problems.push(f+'漢数字ゆれ吸収なし');
   }
-  const vers=[['akiya/index.html','akiya.js?v=20261226ar'],['index.html','home-hero.js?v=20261226aq'],['form/index.html','form.js?v=20261226aa'],['taiken/index.html','taiken.js?v=20261226z']];
+  const vers=[['akiya/index.html','akiya.js?v=20261226as'],['index.html','home-hero.js?v=20261226ar'],['form/index.html','form.js?v=20261226aa'],['taiken/index.html','taiken.js?v=20261226z']];
   for(const [page,v] of vers){ if(!fs.readFileSync(path.join(ROOT,page),'utf8').includes('/assets/'+v))problems.push(page+' 新版数なし'); }
   if(problems.length===0)pass('面積・築年数の漢数字ゆれ吸収 OK');
   else fail(`漢数字ゆれ吸収: ${problems.join(', ')}`);
@@ -5119,11 +5119,11 @@ section('184. 面積・築年数の万表記ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('万表記ゆれ'))problems.push(f+'万表記ゆれ吸収なし');
   }
-  const vers=[['akiya/index.html','akiya.js?v=20261226ar'],['index.html','home-hero.js?v=20261226aq'],['form/index.html','form.js?v=20261226aa'],['taiken/index.html','taiken.js?v=20261226z'],['lp/kaitori/index.html','lp.js?v=20261226o']];
+  const vers=[['akiya/index.html','akiya.js?v=20261226as'],['index.html','home-hero.js?v=20261226ar'],['form/index.html','form.js?v=20261226aa'],['taiken/index.html','taiken.js?v=20261226z'],['lp/kaitori/index.html','lp.js?v=20261226o']];
   for(const [page,v] of vers){ if(!fs.readFileSync(path.join(ROOT,page),'utf8').includes('/assets/'+v))problems.push(page+' 新版数なし'); }
   if(!fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8').includes('/assets/lp.js?v=20261226o'))problems.push('build-lp.js未同期');
   if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('data-mini.js?v=20261226h'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('面積・築年数の万表記ゆれ吸収 OK');
   else fail(`万表記ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5239,10 +5239,10 @@ section('190. FAQ・地区検索の複数語AND検索');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('複数語AND検索'))problems.push(f+'複数語AND検索なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
   if(problems.length===0)pass('FAQ・地区検索の複数語AND検索 OK');
   else fail(`複数語AND検索: ${problems.join(', ')}`);
 }
@@ -5261,10 +5261,10 @@ section('191. FAQ・地区検索の区切り記号ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('区切り記号ゆれ'))problems.push(f+'区切り記号ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
   if(problems.length===0)pass('FAQ・地区検索の区切り記号ゆれ吸収 OK');
   else fail(`区切り記号ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5282,10 +5282,10 @@ section('192. FAQ・地区検索の括弧・ハイフンゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('括弧・ハイフンゆれ'))problems.push(f+'括弧・ハイフンゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
   if(problems.length===0)pass('FAQ・地区検索の括弧・ハイフンゆれ吸収 OK');
   else fail(`括弧・ハイフンゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5303,10 +5303,10 @@ section('193. FAQ・地区検索の異体字ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('異体字ゆれ'))problems.push(f+'異体字ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
   if(problems.length===0)pass('FAQ・地区検索の異体字ゆれ吸収 OK');
   else fail(`異体字ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5324,10 +5324,10 @@ section('194. FAQ・地区検索の漢数字ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('漢数字ゆれ（「三千万円」'))problems.push(f+'漢数字ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
   if(problems.length===0)pass('FAQ・地区検索の漢数字ゆれ吸収 OK');
   else fail(`漢数字ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5346,10 +5346,10 @@ section('195. FAQ・地区検索の万・億ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('万・億ゆれ'))problems.push(f+'万・億ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
   if(problems.length===0)pass('FAQ・地区検索の万・億ゆれ吸収 OK');
   else fail(`万・億ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5367,12 +5367,12 @@ section('196. FAQ・地区検索の小数単位ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('小数単位ゆれ'))problems.push(f+'小数単位ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の小数単位ゆれ吸収 OK');
   else fail(`小数単位ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5389,12 +5389,12 @@ section('197. FAQ・地区検索のパーセント・割・平米ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('パーセント・割・平米ゆれ'))problems.push(f+'パーセント・割・平米ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索のパーセント・割・平米ゆれ吸収 OK');
   else fail(`パーセント・割・平米ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5412,12 +5412,12 @@ section('198. FAQ・地区検索の送り仮名ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('送り仮名ゆれ'))problems.push(f+'送り仮名ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の送り仮名ゆれ吸収 OK');
   else fail(`送り仮名ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5435,12 +5435,12 @@ section('199. FAQ・地区検索の略語・英字読みゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('略語・英字読みゆれ'))problems.push(f+'略語・英字読みゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の略語・英字読みゆれ吸収 OK');
   else fail(`略語・英字読みゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5457,12 +5457,12 @@ section('200. FAQ・地区検索の元号ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('元号ゆれ'))problems.push(f+'元号ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の元号ゆれ吸収 OK');
   else fail(`元号ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5480,12 +5480,12 @@ section('201. FAQ・地区検索の読み仮名ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('読み仮名ゆれ'))problems.push(f+'読み仮名ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の読み仮名ゆれ吸収 OK');
   else fail(`読み仮名ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5504,12 +5504,12 @@ section('202. FAQ・地区検索のローマ字ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('ローマ字ゆれ'))problems.push(f+'ローマ字ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索のローマ字ゆれ吸収 OK');
   else fail(`ローマ字ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5526,12 +5526,12 @@ section('203. FAQ・地区検索の英語ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('英語ゆれ'))problems.push(f+'英語ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の英語ゆれ吸収 OK');
   else fail(`英語ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5548,12 +5548,12 @@ section('204. FAQ・地区検索の中国語・韓国語ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('中国語・韓国語ゆれ'))problems.push(f+'中国語・韓国語ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の中国語・韓国語ゆれ吸収 OK');
   else fail(`中国語・韓国語ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5570,12 +5570,12 @@ section('205. FAQ・地区検索の言い換えゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('言い換えゆれ'))problems.push(f+'言い換えゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の言い換えゆれ吸収 OK');
   else fail(`言い換えゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5593,12 +5593,12 @@ section('206. FAQ・地区検索の悩み表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('悩み表現ゆれ'))problems.push(f+'悩み表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の悩み表現ゆれ吸収 OK');
   else fail(`悩み表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5615,12 +5615,12 @@ section('207. FAQ・地区検索の暮らし表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('暮らし表現ゆれ'))problems.push(f+'暮らし表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の暮らし表現ゆれ吸収 OK');
   else fail(`暮らし表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5638,12 +5638,12 @@ section('208. FAQ・地区検索の手続き・書類表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('手続き・書類表現ゆれ'))problems.push(f+'手続き・書類表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の手続き・書類表現ゆれ吸収 OK');
   else fail(`手続き・書類表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5660,12 +5660,12 @@ section('209. FAQ・地区検索の土地・建て替え表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('土地・建て替え表現ゆれ'))problems.push(f+'土地・建て替え表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の土地・建て替え表現ゆれ吸収 OK');
   else fail(`土地・建て替え表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5682,12 +5682,12 @@ section('210. FAQ・地区検索の税金・契約表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('税金・契約表現ゆれ'))problems.push(f+'税金・契約表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の税金・契約表現ゆれ吸収 OK');
   else fail(`税金・契約表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5704,12 +5704,12 @@ section('211. FAQ・地区検索の相談・連絡表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('相談・連絡表現ゆれ'))problems.push(f+'相談・連絡表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の相談・連絡表現ゆれ吸収 OK');
   else fail(`相談・連絡表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5727,12 +5727,12 @@ section('212. FAQ・地区検索の物件・住まい表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('物件・住まい表現ゆれ'))problems.push(f+'物件・住まい表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の物件・住まい表現ゆれ吸収 OK');
   else fail(`物件・住まい表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5749,12 +5749,12 @@ section('213. FAQ・地区検索のお金・支払い表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('お金・支払い表現ゆれ'))problems.push(f+'お金・支払い表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索のお金・支払い表現ゆれ吸収 OK');
   else fail(`お金・支払い表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5771,12 +5771,12 @@ section('214. FAQ・地区検索の家族・相続人表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('家族・相続人表現ゆれ'))problems.push(f+'家族・相続人表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の家族・相続人表現ゆれ吸収 OK');
   else fail(`家族・相続人表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5793,12 +5793,12 @@ section('215. FAQ・地区検索の専門家・相談先表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('専門家・相談先表現ゆれ'))problems.push(f+'専門家・相談先表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の専門家・相談先表現ゆれ吸収 OK');
   else fail(`専門家・相談先表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5815,12 +5815,12 @@ section('216. FAQ・地区検索の時間・期間表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('時間・期間表現ゆれ'))problems.push(f+'時間・期間表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の時間・期間表現ゆれ吸収 OK');
   else fail(`時間・期間表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5838,12 +5838,12 @@ section('217. FAQ・地区検索の相手・活用表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('相手・活用表現ゆれ'))problems.push(f+'相手・活用表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の相手・活用表現ゆれ吸収 OK');
   else fail(`相手・活用表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5860,12 +5860,12 @@ section('218. FAQ・地区検索の状態・劣化表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('状態・劣化表現ゆれ'))problems.push(f+'状態・劣化表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の状態・劣化表現ゆれ吸収 OK');
   else fail(`状態・劣化表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5883,12 +5883,12 @@ section('219. FAQ・地区検索の境界・隣地・道路・設備表現ゆれ
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('境界・隣地・道路・設備表現ゆれ'))problems.push(f+'境界・隣地・道路・設備表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の境界・隣地・道路・設備表現ゆれ吸収 OK');
   else fail(`境界・隣地・道路・設備表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5906,12 +5906,12 @@ section('220. FAQ・地区検索の法規制・防災表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('法規制・防災表現ゆれ'))problems.push(f+'法規制・防災表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の法規制・防災表現ゆれ吸収 OK');
   else fail(`法規制・防災表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5928,12 +5928,12 @@ section('221. FAQ・地区検索の借地・管理・持分表現ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('借地・管理・持分表現ゆれ'))problems.push(f+'借地・管理・持分表現ゆれ吸収なし');
   }
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226ar'))problems.push('akiya/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226aq'))problems.push('index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226as'))problems.push('area/kawanishi 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226ak'))problems.push('index.html revamp新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226ai'))problems.push('bake-data.js未同期');
-  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226as'))problems.push('bake-area-p0.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
   if(problems.length===0)pass('FAQ・地区検索の借地・管理・持分表現ゆれ吸収 OK');
   else fail(`借地・管理・持分表現ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5942,6 +5942,28 @@ for(const p of PAGES){
   const text=readPage(p);
   if(/\/assets\/(akiya\.js\?v=20261226aq|district-search\.js\?v=20261226ah|home-hero\.js\?v=20261226ap|district\.js\?v=20261226ar|revamp\.js\?v=20261226aj)(?![a-z])/.test(text))fail(`${p}: 借地・管理・持分表現ゆれ対象JS旧版数残存`);
   else pass(`${p}: 借地・管理・持分表現ゆれ対象JS旧版数なし OK`);
+}
+
+section('222. FAQ・地区検索の補助金・支援制度表現ゆれ吸収');
+{
+  const problems=[];
+  for(const f of ['assets/akiya.js','assets/district-search.js','assets/home-hero.js','assets/district.js','assets/revamp.js']){
+    const js=fs.readFileSync(path.join(ROOT,f),'utf8');
+    if(!js.includes('補助金・支援制度表現ゆれ'))problems.push(f+'補助金・支援制度表現ゆれ吸収なし');
+  }
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226as'))problems.push('akiya/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226ar'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'area/kawanishi/index.html'),'utf8').includes('/assets/district.js?v=20261226at'))problems.push('area/kawanishi 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/revamp.js?v=20261226al'))problems.push('index.html revamp新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('district-search.js?v=20261226aj'))problems.push('bake-data.js未同期');
+  if(!fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8').includes('district.js?v=20261226at'))problems.push('bake-area-p0.js未同期');
+  if(problems.length===0)pass('FAQ・地区検索の補助金・支援制度表現ゆれ吸収 OK');
+  else fail(`補助金・支援制度表現ゆれ吸収: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(/\/assets\/(akiya\.js\?v=20261226ar|district-search\.js\?v=20261226ai|home-hero\.js\?v=20261226aq|district\.js\?v=20261226as|revamp\.js\?v=20261226ak)(?![a-z])/.test(text))fail(`${p}: 補助金・支援制度表現ゆれ対象JS旧版数残存`);
+  else pass(`${p}: 補助金・支援制度表現ゆれ対象JS旧版数なし OK`);
 }
 
 // ---------- Summary ----------
