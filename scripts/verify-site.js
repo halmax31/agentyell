@@ -2606,17 +2606,17 @@ section('96. エリアP0アニメーションの外部化');
   else {
     const js=fs.readFileSync(jsPath,'utf8');
     for(const needle of ['__p0anim','prefers-reduced-motion','IntersectionObserver','p0-progress']) if(!js.includes(needle)) problems.push('area-p0.jsに '+needle+' なし');
-    if(js.length<900||js.length>1150) problems.push('area-p0.js容量が想定外: '+js.length);
+    if(js.length<900||js.length>1400) problems.push('area-p0.js容量が想定外: '+js.length);
   }
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen.includes('/assets/area-p0.js?v=20261226b')) problems.push('生成器がarea-p0.jsを出力しない');
+  if(!gen.includes('/assets/area-p0.js?v=20261226c')) problems.push('生成器がarea-p0.jsを出力しない');
   if(gen.includes('window.__p0anim')) problems.push('生成器にインラインP0アニメーション残存');
   const {execFileSync}=require('child_process');
   const files=execFileSync('git',['ls-files','area/*/index.html'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n').filter(Boolean);
   let linked=0;
   for(const f of files){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    const count=(text.match(/\/assets\/area-p0\.js\?v=20261226b/g)||[]).length;
+    const count=(text.match(/\/assets\/area-p0\.js\?v=20261226c/g)||[]).length;
     if(count===1) linked++;
     if(count!==1) problems.push(f+' 参照が1件でない: '+count);
     if(text.includes('window.__p0anim')) problems.push(f+' インラインP0アニメーション残存');
@@ -2627,7 +2627,7 @@ section('96. エリアP0アニメーションの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const count=(text.match(/\/assets\/area-p0\.js\?v=20261226b/g)||[]).length;
+  const count=(text.match(/\/assets\/area-p0\.js\?v=20261226c/g)||[]).length;
   if(count>1) fail(`${p}: area-p0.js参照が想定外 (${count})`);
   else pass(`${p}: area-p0.js参照 OK`);
 }
@@ -3356,7 +3356,7 @@ section('116. 空き家・パートナースクリプトの外部化');
       if(js.length<sp.min||js.length>sp.max) problems.push(sp.js+'容量が想定外: '+js.length);
     }
     const text=fs.readFileSync(path.join(ROOT,sp.page),'utf8');
-    const href='/'+sp.js+'?v=20261226c';
+    const href='/'+sp.js+'?v='+(sp.js.includes('partners')?'20261226d':'20261226c');
     const n=text.split('<script src="'+href+'" defer></script>').length-1;
     if(n!==1) problems.push(sp.page+' '+href+'参照が1件でない: '+n);
     if(text.includes(sp.inline)) problems.push(sp.page+' インラインスクリプト残存');
@@ -3367,7 +3367,7 @@ section('116. 空き家・パートナースクリプトの外部化');
 for(const p of PAGES){
   const text=readPage(p);
   const a=(text.match(/\/assets\/akiya\.js\?v=20261226c/g)||[]).length;
-  const q=(text.match(/\/assets\/partners\.js\?v=20261226c/g)||[]).length;
+  const q=(text.match(/\/assets\/partners\.js\?v=20261226d/g)||[]).length;
   const ok=(p==='akiya/index.html'?a===1:a===0)&&(p==='partners/index.html'?q===1:q===0);
   if(!ok) fail(`${p}: akiya.js/partners.js参照が想定外 (${a}/${q})`);
   else pass(`${p}: akiya.js/partners.js参照 OK`);
@@ -3712,7 +3712,7 @@ section('126. 同期外部スクリプト全廃（consent.jsのみ例外・LIFF 
     if(text.indexOf('sdk.js')>text.indexOf(consumer)) problems.push(page+' 消費側がSDKより前');
   }
   // 生成器がdefer形式を出力すること（再生成で戻らない）
-  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226b" defer'],['scripts/bake-data.js','district-search.js?v=20261226a" defer'],['scripts/bake-data.js','data-mini.js?v=20261226a" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226a" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226a" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226a" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
+  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226a" defer'],['scripts/bake-data.js','data-mini.js?v=20261226a" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226a" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226a" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226a" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
   for(const [g,needle] of gens){
     const gen=fs.readFileSync(path.join(ROOT,g),'utf8');
     if(!gen.includes(needle)) problems.push(g+' がdefer形式を出力しない: '+needle);
@@ -3785,14 +3785,14 @@ section('128. 残りフロート・進捗スクロールのrAF間引き・要素
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
     for(const k of Object.keys(refs)){
-      refs[k]+=(text.match(new RegExp('/assets/'+k+'\\.js\\?v=20261226[bc]','g'))||[]).length;
+      refs[k]+=(text.match(new RegExp('/assets/'+k+'\\.js\\?v=20261226[bcd]','g'))||[]).length;
       if(text.includes('/assets/'+k+'.js?v=20261226a')) problems.push(f+' '+k+'.js旧版数残存');
     }
   }
   const want={voice:1,home:1,buyer:1,akiya:1,partners:1,'for-agent':1,'area-p0':11};
   for(const k of Object.keys(want)) if(refs[k]!==want[k]) problems.push(k+'.js新版参照が'+want[k]+'でない: '+refs[k]);
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen.includes('area-p0.js?v=20261226b')) problems.push('bake-area-p0.jsが新版数を出力しない');
+  if(!gen.includes('area-p0.js?v=20261226c')) problems.push('bake-area-p0.jsが新版数を出力しない');
   if(problems.length===0) pass('残りフロート・進捗スクロールのrAF間引き・要素キャッシュ・初期状態反映 OK');
   else fail(`残りフロート・進捗スクロール: ${problems.slice(0,8).join(', ')}`);
 }
@@ -3864,8 +3864,8 @@ section('130. 出現アニメーションの監視解除・非対応フォール
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={'area-reveal':0,akiya:0,voice:0,partners:0,'for-agent':0};
-  const newV={'area-reveal':'20261226b',akiya:'20261226c',voice:'20261226c',partners:'20261226c','for-agent':'20261226c'};
-  const oldV={'area-reveal':'20261226a',akiya:'20261226b',voice:'20261226b',partners:'20261226b','for-agent':'20261226b'};
+  const newV={'area-reveal':'20261226b',akiya:'20261226c',voice:'20261226c',partners:'20261226d','for-agent':'20261226c'};
+  const oldV={'area-reveal':'20261226a',akiya:'20261226b',voice:'20261226b',partners:'20261226c','for-agent':'20261226b'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
     for(const k of Object.keys(refs)){
@@ -3882,9 +3882,44 @@ section('130. 出現アニメーションの監視解除・非対応フォール
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const old=[['area-reveal','20261226a'],['akiya','20261226b'],['voice','20261226b'],['partners','20261226b'],['for-agent','20261226b']].filter(([k,v])=>text.includes('/assets/'+k+'.js?v='+v)).map(([k])=>k);
+  const old=[['area-reveal','20261226a'],['akiya','20261226b'],['voice','20261226b'],['partners','20261226c'],['for-agent','20261226b']].filter(([k,v])=>text.includes('/assets/'+k+'.js?v='+v)).map(([k])=>k);
   if(old.length) fail(`${p}: 旧版数残存 (${old.join(',')})`);
   else pass(`${p}: 出現JS旧版数なし OK`);
+}
+
+
+section('131. 数字・図表監視のIO非対応フォールバック');
+{
+  const problems=[];
+  const p0=fs.readFileSync(path.join(ROOT,'assets/area-p0.js'),'utf8');
+  if(!p0.includes("'IntersectionObserver' in window")) problems.push('area-p0.js IO非対応フォールバックなし');
+  if(!p0.includes("classList.add('in')")) problems.push('area-p0.js 即表示なし');
+  const pn=fs.readFileSync(path.join(ROOT,'assets/partners.js'),'utf8');
+  if((pn.match(/'IntersectionObserver' in window/g)||[]).length<2) problems.push('partners.js pnIo IO非対応フォールバックなし');
+  const {execSync}=require('child_process');
+  const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
+  const refs={'area-p0':0,partners:0};
+  const newV={'area-p0':'20261226c',partners:'20261226d'};
+  const oldV={'area-p0':'20261226b',partners:'20261226c'};
+  for(const f of htmlFiles){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    for(const k of Object.keys(refs)){
+      refs[k]+=(text.match(new RegExp('/assets/'+k+'\\.js\\?v='+newV[k],'g'))||[]).length;
+      if(text.includes('/assets/'+k+'.js?v='+oldV[k])) problems.push(f+' '+k+'.js旧版数残存');
+    }
+  }
+  const want={'area-p0':11,partners:1};
+  for(const k of Object.keys(want)) if(refs[k]!==want[k]) problems.push(k+'.js新版参照が'+want[k]+'でない: '+refs[k]);
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
+  if(!gen.includes('area-p0.js?v=20261226c')) problems.push('bake-area-p0.jsが新版数を出力しない');
+  if(problems.length===0) pass('数字・図表監視のIO非対応フォールバック OK');
+  else fail(`数字・図表監視フォールバック: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const old=[['area-p0','20261226b'],['partners','20261226c']].filter(([k,v])=>text.includes('/assets/'+k+'.js?v='+v)).map(([k])=>k);
+  if(old.length) fail(`${p}: 旧版数残存 (${old.join(',')})`);
+  else pass(`${p}: 数字・図表JS旧版数なし OK`);
 }
 
 
