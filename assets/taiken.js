@@ -807,7 +807,7 @@ var settled=false;
 var seq=++applySeq;
 var cbName="__aeTaikenCb"+seq+"_"+Date.now();
 var s=null;
-function cleanupApplyJsonp(){cleanupApplyJsonp();if(s&&s.parentNode)s.parentNode.removeChild(s);}
+function cleanupApplyJsonp(){try{delete window[cbName];}catch(e){window[cbName]=null;}if(s&&s.parentNode)s.parentNode.removeChild(s);}
 var timer=setTimeout(function(){
 if(settled||seq!==applySeq) return;
 applyPhase="done";
@@ -823,7 +823,7 @@ if(settled||seq!==applySeq) return;
 settled=true;
 clearTimeout(timer);
 applyPhase="done";
-try{delete window[cbName];}catch(e){window[cbName]=null;}
+cleanupApplyJsonp();
 if(data&&data.success&&data.aiAmount>0){
 if(typeof gtag==='function')gtag('event','taiken_complete');
 var meta="地区："+esc(data.district||"市区町村平均")+"　／　参照事例："+esc(data.samples)+"件";

@@ -3215,7 +3215,7 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
 {
   const problems=[];
   const specs=[
-    {page:'taiken/index.html',js:'assets/taiken.js',href:'/assets/taiken.js?v=20261226f',min:33000,max:40000,needles:['taiken-result-line','resultCtaHTML','aeScrollBehavior','stepQ'],inline:'resultCtaHTML'},
+    {page:'taiken/index.html',js:'assets/taiken.js',href:'/assets/taiken.js?v=20261226g',min:33000,max:40000,needles:['taiken-result-line','resultCtaHTML','aeScrollBehavior','stepQ'],inline:'resultCtaHTML'},
     {page:'form/index.html',js:'assets/form.js',href:'/assets/form.js?v=20261226d',min:33000,max:40000,needles:['aeScrollBehavior','assess-err','aria-invalid','prec-track'],inline:'function aeScrollBehavior'}
   ];
   for(const sp of specs){
@@ -3236,7 +3236,7 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const t=(text.match(/\/assets\/taiken\.js\?v=20261226f/g)||[]).length;
+  const t=(text.match(/\/assets\/taiken\.js\?v=20261226g/g)||[]).length;
   const f=(text.match(/\/assets\/form\.js\?v=20261226d/g)||[]).length;
   const ok=(p==='taiken/index.html'?t===1:t===0)&&(p==='form/index.html'?f===1:f===0);
   if(!ok) fail(`${p}: taiken.js/form.js参照が想定外 (${t}/${f})`);
@@ -3829,7 +3829,7 @@ section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={megamenu:0,track:0,district:0,'diag-loader':0,taiken:0};
-  const newV={megamenu:'20261226d',track:'20261226u',district:'20261226e','diag-loader':'20261226e',taiken:'20261226f'};
+  const newV={megamenu:'20261226d',track:'20261226u',district:'20261226e','diag-loader':'20261226e',taiken:'20261226g'};
   const oldV={megamenu:'20261226c',track:'20261226r',district:'20261226b','diag-loader':'20261226b',taiken:'20261226c'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
@@ -3959,7 +3959,7 @@ section('133. 自動再生ループのタブ非表示停止');
     if(!js.includes('document.hidden')) problems.push(f+' document.hidden判定なし');
   }
   const tk=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
-  if(!tk.includes('/assets/taiken.js?v=20261226f')) problems.push('taiken.js新版参照なし');
+  if(!tk.includes('/assets/taiken.js?v=20261226g')) problems.push('taiken.js新版参照なし');
   if(tk.includes('/assets/taiken.js?v=20261226b')) problems.push('taiken.js旧版数残存');
   const ur=fs.readFileSync(path.join(ROOT,'lp/urenai/index.html'),'utf8');
   if(!ur.includes('/assets/lp-urenai.js?v=20261226b')) problems.push('lp-urenai.js新版参照なし');
@@ -4089,7 +4089,7 @@ section('138. 郵便番号検索の競合是正');
   const fh=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
   if(!fh.includes('/assets/form.js?v=20261226d')) problems.push('form/index.html form新版数なし');
   const th=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
-  if(!th.includes('/assets/taiken.js?v=20261226f')) problems.push('taiken/index.html taiken新版数なし');
+  if(!th.includes('/assets/taiken.js?v=20261226g')) problems.push('taiken/index.html taiken新版数なし');
   if(problems.length===0) pass('郵便番号検索の競合是正 OK');
   else fail(`郵便番号検索競合: ${problems.join(', ')}`);
 }
@@ -4255,7 +4255,7 @@ section('144. 郵便番号検索の取得タイムアウト');
   if(!fh.includes('/assets/form.js?v=20261226d')) problems.push('form新版数なし');
   if(fh.includes('/assets/form.js?v=20261226b')) problems.push('form旧版数残存');
   const th=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
-  if(!th.includes('/assets/taiken.js?v=20261226f')) problems.push('taiken新版数なし');
+  if(!th.includes('/assets/taiken.js?v=20261226g')) problems.push('taiken新版数なし');
   if(th.includes('/assets/taiken.js?v=20261226d')) problems.push('taiken旧版数残存');
   if(problems.length===0) pass('郵便番号検索の取得タイムアウト OK');
   else fail(`郵便番号検索タイムアウト: ${problems.slice(0,8).join(', ')}`);
@@ -4431,7 +4431,7 @@ section('151. 体験査定JSONPの競合防止・後片付け');
   if(js.includes('__aeTaikenCb"+Date.now()')) problems.push('taiken時刻のみコールバック残存');
   if(!js.includes('cleanupApplyJsonp')) problems.push('taiken後片付けなし');
   const h=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
-  if(!h.includes('/assets/taiken.js?v=20261226f')) problems.push('taiken新版数なし');
+  if(!h.includes('/assets/taiken.js?v=20261226g')) problems.push('taiken新版数なし');
   if(problems.length===0) pass('体験査定JSONPの競合防止・後片付け OK');
   else fail(`体験査定JSONP競合: ${problems.join(', ')}`);
 }
@@ -4507,6 +4507,25 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/track.js?v=20261226t')) fail(`${p}: track旧版数残存`);
   else pass(`${p}: track旧版数なし OK`);
+}
+
+
+section('155. 体験査定JSONP後片付けの無限再帰是正');
+{
+  const problems=[];
+  const js=fs.readFileSync(path.join(ROOT,'assets/taiken.js'),'utf8');
+  if(js.includes('function cleanupApplyJsonp(){cleanupApplyJsonp();')) problems.push('cleanup無限再帰残存');
+  if(!js.includes('delete window[cbName]')) problems.push('コールバック削除なし');
+  if(!js.includes('s.parentNode.removeChild(s)')) problems.push('スクリプト要素除去なし');
+  const h=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
+  if(!h.includes('/assets/taiken.js?v=20261226g')) problems.push('taiken新版数なし');
+  if(problems.length===0) pass('体験査定JSONP後片付け OK');
+  else fail(`体験査定JSONP後片付け: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/taiken.js?v=20261226f')) fail(`${p}: taiken旧版数残存`);
+  else pass(`${p}: taiken旧版数なし OK`);
 }
 
 
