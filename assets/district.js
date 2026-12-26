@@ -20,7 +20,7 @@ function kanjiNum(s){var d='〇一二三四五六七八九',u={'十':10,'百':10
     }
     if (typeof window.clarity === 'function') window.clarity('event', 'district-' + action);
   }
-  var norm = function (s) { return String(s || '').normalize('NFKC').replace(/[\s\u3000]/g, '').replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }).replace(/[ゖゕ]/g,'か').replace(/け/g,'か').replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){return 'あいうえおつやゆよわ'['ぁぃぅぇぉっゃゅょゎ'.indexOf(c)]}).replace(/ー/g,'').normalize('NFD').replace(/[\u3099\u309a]/g,'').toLowerCase(); };
+  var norm = function (s) { return String(s || '').normalize('NFKC').replace(/[\s\u3000]/g, '').replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }).replace(/[ゖゕ]/g,'か').replace(/け/g,'か').replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){return 'あいうえおつやゆよわ'['ぁぃぅぇぉっゃゅょゎ'.indexOf(c)]}).replace(/ー/g,'').normalize('NFD').replace(/[\u3099\u309a]/g,'').replace(/[、・,，\/／|｜+＋\-－‐‑‒–—―()（）「」『』【】［］\[\]〈〉《》"“”'‘’：:；;？?！!。…~〜＝=＆&＠@＃#＊*＿_＼\\]/g,'').toLowerCase(); };
   var fmt = function (n) { return Math.round(n).toLocaleString('ja-JP'); };
   var man = function (yen) {
     var v = Math.round((yen / 10000) * 10) / 10;
@@ -222,7 +222,7 @@ function kanjiNum(s){var d='〇一二三四五六七八九',u={'十':10,'百':10
     if (search) {
       var searched = false;
       search.addEventListener('input', function () {
-        var terms = search.value.split(/[\s\u3000、・,，\/／|｜+＋]+/).map(norm).filter(Boolean); /* 複数語AND検索・区切り記号ゆれ */
+        var terms = search.value.split(/[\s\u3000、・,，\/／|｜+＋\-－‐‑‒–—―()（）「」『』【】［］\[\]〈〉《》"“”'‘’：:；;？?！!。…~〜＝=＆&＠@＃#＊*＿_＼\\]+/).map(norm).filter(Boolean); /* 複数語AND検索・区切り記号ゆれ・括弧・ハイフンゆれ（「空き家（税金）」「清和台-西」「3000万円」等） */
         searching = !!terms.length;
         var list = terms.length ? sorted.filter(function (d) { var nm = norm(d.name); return terms.every(function (t) { return nm.indexOf(t) >= 0; }); }) : sorted;
         if (terms.length && !searched) { searched = true; trackDist('table_search'); }

@@ -25,7 +25,7 @@
   function norm(s) {
     return String(s || '').normalize('NFKC').replace(/[\s\u3000]/g, '').replace(/[ァ-ヶ]/g, function (c) {
       return String.fromCharCode(c.charCodeAt(0) - 0x60);
-    }).replace(/[ゖゕ]/g,'か').replace(/け/g,'か').replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){return 'あいうえおつやゆよわ'['ぁぃぅぇぉっゃゅょゎ'.indexOf(c)]}).replace(/ー/g,'').normalize('NFD').replace(/[\u3099\u309a]/g,'').toLowerCase();
+    }).replace(/[ゖゕ]/g,'か').replace(/け/g,'か').replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){return 'あいうえおつやゆよわ'['ぁぃぅぇぉっゃゅょゎ'.indexOf(c)]}).replace(/ー/g,'').normalize('NFD').replace(/[\u3099\u309a]/g,'').replace(/[、・,，\/／|｜+＋\-－‐‑‒–—―()（）「」『』【】［］\[\]〈〉《》"“”'‘’：:；;？?！!。…~〜＝=＆&＠@＃#＊*＿_＼\\]/g,'').toLowerCase();
   }
 
   /* 市別データ取得（表示中の市だけ。失敗時は次回リトライできるよう戻す） */
@@ -249,7 +249,7 @@
     function renderSearch() {
       hit.textContent = '';
       if (!search) return;
-      var terms = search.value.split(/[\s\u3000、・,，\/／|｜+＋]+/).map(norm).filter(Boolean); /* 複数語AND検索・区切り記号ゆれ */
+      var terms = search.value.split(/[\s\u3000、・,，\/／|｜+＋\-－‐‑‒–—―()（）「」『』【】［］\[\]〈〉《》"“”'‘’：:；;？?！!。…~〜＝=＆&＠@＃#＊*＿_＼\\]+/).map(norm).filter(Boolean); /* 複数語AND検索・区切り記号ゆれ・括弧・ハイフンゆれ（「空き家（税金）」「清和台-西」「3000万円」等） */
       if (!terms.length) return;
       var all = sortedByTsubo(currentDistricts());
       var topTsubo = all.length ? (all[0].tsubo || 0) : 0;
