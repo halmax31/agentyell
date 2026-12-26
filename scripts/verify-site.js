@@ -2594,6 +2594,41 @@ for(const p of PAGES){
 }
 
 
+section('96. エリアP0アニメーションの外部化');
+{
+  const problems=[];
+  const jsPath=path.join(ROOT,'assets/area-p0.js');
+  if(!fs.existsSync(jsPath)) problems.push('assets/area-p0.jsなし');
+  else {
+    const js=fs.readFileSync(jsPath,'utf8');
+    for(const needle of ['__p0anim','prefers-reduced-motion','IntersectionObserver','p0-progress']) if(!js.includes(needle)) problems.push('area-p0.jsに '+needle+' なし');
+    if(js.length<900||js.length>1150) problems.push('area-p0.js容量が想定外: '+js.length);
+  }
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
+  if(!gen.includes('/assets/area-p0.js?v=20261226a')) problems.push('生成器がarea-p0.jsを出力しない');
+  if(gen.includes('window.__p0anim')) problems.push('生成器にインラインP0アニメーション残存');
+  const {execFileSync}=require('child_process');
+  const files=execFileSync('git',['ls-files','area/*/index.html'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n').filter(Boolean);
+  let linked=0;
+  for(const f of files){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    const count=(text.match(/\/assets\/area-p0\.js\?v=20261226a/g)||[]).length;
+    if(count===1) linked++;
+    if(count!==1) problems.push(f+' 参照が1件でない: '+count);
+    if(text.includes('window.__p0anim')) problems.push(f+' インラインP0アニメーション残存');
+  }
+  if(linked!==11) problems.push('area-p0.js参照が11ページでない: '+linked);
+  if(problems.length===0) pass('エリアP0アニメーションの外部化 OK');
+  else fail(`エリアP0アニメーションの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const count=(text.match(/\/assets\/area-p0\.js\?v=20261226a/g)||[]).length;
+  if(count>1) fail(`${p}: area-p0.js参照が想定外 (${count})`);
+  else pass(`${p}: area-p0.js参照 OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
