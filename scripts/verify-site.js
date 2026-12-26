@@ -2195,6 +2195,51 @@ for (const p of PAGES) {
   else pass(`${p}: 生成専用JSON参照なし OK`);
 }
 
+section('86. ヒーロー画像の優先取得（LCP）');
+{
+  // 悩み4ページのヒーロー背景はCSS変数--hero-img経由で、ブラウザが
+  // worry.css読込後にしか発見できずpreloadが無かった。buyer・for-agent・
+  // resultsのヒーロー画像もfetchpriority無しで、他ページのヒーローと不統一。
+  // 背景は画面幅で振り分けたpreload（media一致）、imgはfetchpriorityで優先する。
+  const problems = [];
+  const worry = {
+    'akiya/kyoyu-meigi/index.html': [['/assets/img/hero-residential-street-860.webp', '(max-width:1024px)'], ['/assets/img/hero-residential-street.webp', '(min-width:1025px)']],
+    'akiya/saikenchiku-fuka/index.html': [['/assets/img/akiya-old-wooden-house-860.webp', '(max-width:1024px)'], ['/assets/img/akiya-old-wooden-house.webp', '(min-width:1025px)']],
+    'akiya/sozoku-touki-miryo/index.html': [['/assets/img/form-documents.webp', null]],
+    'akiya/zanchibutsu/index.html': [['/assets/img/akiya-interior-860.webp', '(max-width:1024px)'], ['/assets/img/akiya-interior.webp', '(min-width:1025px)']],
+  };
+  for (const [page, imgs] of Object.entries(worry)) {
+    const text = readPage(page);
+    for (const [href, media] of imgs) {
+      const tag = `<link rel="preload" as="image" type="image/webp" href="${href}"` + (media ? ` media="${media}"` : '') + ' fetchpriority="high">';
+      if (!text.includes(tag)) problems.push(`${page}: ${href}のpreloadなし`);
+      if (!fs.existsSync(path.join(ROOT, href))) problems.push(`${page}: ${href}実体なし`);
+    }
+  }
+  const heroImgs = {
+    'buyer/index.html': 'buyer-house-bright.webp',
+    'for-agent/index.html': 'form-documents.webp',
+    'results/index.html': 'koji-rep.jpg',
+  };
+  for (const [page, src] of Object.entries(heroImgs)) {
+    const text = readPage(page);
+    const m = text.match(new RegExp('<img[^>]*src="/assets/img/' + src.replace('.', '\\.') + '"[^>]*>'));
+    if (!m) problems.push(`${page}: ヒーロー画像なし`);
+    else if (!m[0].includes('fetchpriority="high"')) problems.push(`${page}: ヒーロー画像にfetchpriorityなし`);
+  }
+  if (problems.length === 0) pass('ヒーロー画像の優先取得 OK');
+  else fail(`ヒーロー画像の優先取得: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = [];
+  for (const m of text.matchAll(/--hero-img:url\((\/assets\/img\/[a-z0-9-]+\.webp)\)/g)) {
+    if (!text.includes(`<link rel="preload" as="image" type="image/webp" href="${m[1]}"`)) bad.push(m[1]);
+  }
+  if (bad.length) fail(`${p}: --hero-imgのpreloadなし ${bad.join(',')}`);
+  else pass(`${p}: --hero-img preload OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
