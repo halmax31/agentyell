@@ -1385,3 +1385,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第88節先行追加→1件失敗検出→修正後5805/5805、本番ツリーでも全パス。commit 7800cf40（205ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目不変（宣言・順序同一） ②数字・図表○既存維持 ③感覚読み○表示不変、地区データ遷移時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（data.css 404、data/aioiは表示可能）。第93〜100弾まとめて再確認要（diag版数m・district/geo-area/revamp版数b・池田市判定・district-search.json 200・生成専用JSON 404・悩みpreload・buyer fetchpriority・template.css/data.css 200）。
+
+## 第101弾：エリア共通CSSの外部化
+- 本番反映再確認（第93〜100弾）：未反映のまま。diag版数20261226l・district-search.json/template.css/data.cssとも404・生成専用JSON（district-stats.json）200・トップ200・Last-Modified 2026-12-26 00:44 UTC・research/ 404維持。デプロイ遅れ継続。
+- 診断：エリア11ページへ同じstyle（約15.3KB）が複製され、違いはヒーロー背景URL（area-bg-*.webp）と川西の写真帯（photo-band）だけだった。エリア間を遷移するたびHTML内で再転送・再パースされ、共通CSSとしてキャッシュできていなかった。
+- 修正：宣言をそのままassets/area.css（15,403B）へ移し、mobile.cssより前という同じ位置を版数付きlink（?v=20261226a）へ置換。市別ヒーロー背景と川西photo-bandは各ページの小styleに残置。カスケード順序・宣言は不変、HTML約15.2KB/ページ削減、2ページ目以降は7日キャッシュを再利用。
+- 検証：テスト空間（git worktree）でverify第89節先行追加→12件失敗検出→修正後5873/5873、本番ツリーでも全パス。commit 97f529b0（13ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目不変（宣言・順序同一） ②数字・図表○既存維持 ③感覚読み○表示不変、エリア遷移時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で要再確認（area.css 200・エリアページにarea.css参照）。第93〜101弾まとめて再確認要。
