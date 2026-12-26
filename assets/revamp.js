@@ -249,7 +249,7 @@
     function renderSearch() {
       hit.textContent = '';
       if (!search) return;
-      var terms = search.value.split(/[\s\u3000]+/).map(norm).filter(Boolean); /* 複数語AND検索 */
+      var terms = search.value.split(/[\s\u3000、・,，\/／|｜+＋]+/).map(norm).filter(Boolean); /* 複数語AND検索・区切り記号ゆれ */
       if (!terms.length) return;
       var all = sortedByTsubo(currentDistricts());
       var topTsubo = all.length ? (all[0].tsubo || 0) : 0;

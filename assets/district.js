@@ -222,7 +222,7 @@ function kanjiNum(s){var d='〇一二三四五六七八九',u={'十':10,'百':10
     if (search) {
       var searched = false;
       search.addEventListener('input', function () {
-        var terms = search.value.split(/[\s\u3000]+/).map(norm).filter(Boolean); /* 複数語AND検索 */
+        var terms = search.value.split(/[\s\u3000、・,，\/／|｜+＋]+/).map(norm).filter(Boolean); /* 複数語AND検索・区切り記号ゆれ */
         searching = !!terms.length;
         var list = terms.length ? sorted.filter(function (d) { var nm = norm(d.name); return terms.every(function (t) { return nm.indexOf(t) >= 0; }); }) : sorted;
         if (terms.length && !searched) { searched = true; trackDist('table_search'); }
