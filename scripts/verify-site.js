@@ -805,7 +805,7 @@ section('34. 折り返し依頼の結果・エラー読み上げ');
 {
   const problems = [];
   for (const [file, suffix] of [['index.html','top'],['form/index.html','form']]) {
-    const text = fs.readFileSync(path.join(ROOT, file), 'utf8') + (file==='form/index.html' && fs.existsSync(path.join(ROOT,'assets/form.js')) ? fs.readFileSync(path.join(ROOT,'assets/form.js'),'utf8') : '');
+    const text = fs.readFileSync(path.join(ROOT, file), 'utf8') + (file==='form/index.html' && fs.existsSync(path.join(ROOT,'assets/form.js')) ? fs.readFileSync(path.join(ROOT,'assets/form.js'),'utf8') : '') + (file==='index.html' && fs.existsSync(path.join(ROOT,'assets/home.js')) ? fs.readFileSync(path.join(ROOT,'assets/home.js'),'utf8') : '');
     if (!text.includes(`id="cb-err-${suffix}" role="alert"`)) problems.push(`${file}: cb-err role=alertなし`);
     if (!text.includes(`id="cb-done-${suffix}" role="status" tabindex="-1"`)) problems.push(`${file}: cb-done role=statusなし`);
     if (!text.includes("telEl.setAttribute('aria-invalid','true')")) problems.push(`${file}: aria-invalidなし`);
@@ -2141,7 +2141,7 @@ section('84. トップ地区検索の軽量インデックス');
 {
   // トップ検索は全市横断だが使うのは地区名・取引件数・坪単価中央値・更新日だけ。
   // 全量258KBではなく軽量インデックス（約72KB）を読み、数値は全量と一致させる。
-  const top = readPage('index.html');
+  const top = readPage('index.html') + (fs.existsSync(path.join(ROOT,'assets/home-hero.js')) ? fs.readFileSync(path.join(ROOT,'assets/home-hero.js'),'utf8') : '');
   const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-lp.js'), 'utf8');
   const full = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/district-stats.json'), 'utf8'));
   const problems = [];
@@ -3267,6 +3267,41 @@ for(const p of PAGES){
   const ok=p==='voice/index.html'?n===1:n===0;
   if(!ok) fail(`${p}: voice.js参照が想定外 (${n})`);
   else pass(`${p}: voice.js参照 OK`);
+}
+
+
+section('114. トップスクリプトの外部化');
+{
+  const problems=[];
+  const specs=[
+    {js:'assets/home-hero.js',needles:['hdInput','district_search','district-search.json'],min:3000,max:4500,href:'/assets/home-hero.js?v=20261226a',inline:'trackSearch'},
+    {js:'assets/home.js',needles:['cb-form-top','callback_submit','hero-nums b','float'],min:3200,max:5200,href:'/assets/home.js?v=20261226a',inline:'cb-form-top'},
+  ];
+  for(const sp of specs){
+    const jsPath=path.join(ROOT,sp.js);
+    if(!fs.existsSync(jsPath)) problems.push(sp.js+'なし');
+    else {
+      const js=fs.readFileSync(jsPath,'utf8');
+      for(const needle of sp.needles) if(!js.includes(needle)) problems.push(sp.js+'に '+needle+' なし');
+      if(js.length<sp.min||js.length>sp.max) problems.push(sp.js+'容量が想定外: '+js.length);
+    }
+    const text=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+    const n=text.split('<script src="'+sp.href+'"></script>').length-1;
+    if(n!==1) problems.push('index.html '+sp.href+'参照が1件でない: '+n);
+  }
+  const text=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+  if(text.includes('function trackSearch')) problems.push('index.html 地区検索インライン残存');
+  if(text.includes("getElementById('cb-form-top')")) problems.push('index.html 折り返しインライン残存');
+  if(problems.length===0) pass('トップスクリプトの外部化 OK');
+  else fail(`トップスクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const h=(text.match(/\/assets\/home-hero\.js\?v=20261226a/g)||[]).length;
+  const m=(text.match(/\/assets\/home\.js\?v=20261226a/g)||[]).length;
+  const ok=p==='index.html'?(h===1&&m===1):(h===0&&m===0);
+  if(!ok) fail(`${p}: home.js参照が想定外 (${h}/${m})`);
+  else pass(`${p}: home.js参照 OK`);
 }
 
 // ---------- Summary ----------

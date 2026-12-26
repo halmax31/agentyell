@@ -1,0 +1,62 @@
+// ✅ 改善版：スクロール600px で表示 + transform アニメーション
+window.addEventListener('scroll',()=>{
+  document.getElementById('float').classList.toggle('show',scrollY>600);
+},{passive:true});
+// data-track 計測は assets/track.js の委譲リスナーに一本化（2026-12-11）
+
+// 電話番号だけコールバック（berger/hp-ig-contact）
+// GAS受け口（type:'callback'）の対応が入るまでは、送信してもサーバー側に記録されない。
+// そのため電話CTA（tel:）を必ず併記している。GAS対応後に有効化される前提の実装。
+(function(){
+  var GAS_URL='https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
+  var loaded=Date.now();
+  var form=document.getElementById('cb-form-top');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var tel=(document.getElementById('cb-tel-top').value||'').replace(/[^0-9]/g,'');
+    var telEl=document.getElementById('cb-tel-top'),errEl=document.getElementById('cb-err-top');
+    if(tel.length<10||tel.length>11){errEl.textContent='電話番号を正しく入力してください。';errEl.hidden=false;telEl.setAttribute('aria-invalid','true');telEl.setAttribute('aria-describedby','cb-err-top');telEl.focus();return;}
+    errEl.hidden=true;telEl.removeAttribute('aria-invalid');telEl.removeAttribute('aria-describedby');
+    var btn=form.querySelector('button');
+    btn.disabled=true;btn.textContent='送信中...';
+    fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({type:'callback',phone:tel,page:'top',
+        website:(document.getElementById('cb-website-top')||{}).value||'',elapsed:Date.now()-loaded})})
+    .then(function(){
+      form.style.display='none';
+      var doneEl=document.getElementById('cb-done-top');doneEl.hidden=false;doneEl.focus({preventScroll:true});
+      if(typeof window.clarity==='function')window.clarity('event','callback-top');
+      if(typeof gtag==='function')gtag('event','callback_submit',{page:location.pathname});
+    })
+    .catch(function(){
+      errEl.textContent='送信できませんでした。お手数ですが、お電話（072-702-8043）でご連絡ください。';errEl.hidden=false;errEl.focus({preventScroll:true});
+      btn.disabled=false;btn.textContent='折り返しを依頼する';
+    });
+  });
+})();
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets=document.querySelectorAll('.trs-item,.trs-voice,.honest-rep,.guide-flow,.ssw,.qc,.trust-video');
+  if(reduced||!('IntersectionObserver' in window)){targets.forEach(function(el){el.classList.add('on')});}
+  else{
+    targets.forEach(function(el){el.classList.add('rv2')});
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io2.unobserve(e.target)}})},{threshold:.12});
+    targets.forEach(function(el){io2.observe(el)});
+  }
+  // 数字カウントアップ（実データの数字のみ。表示値は元のテキストに戻す）
+  var nums=document.querySelectorAll('.hero-nums b,.trs-badge b,.trs-nums b');
+  function count(el){
+    var orig=el.textContent,m=orig.replace(/,/g,'').match(/^(\D*)([0-9]+(?:\.[0-9]+)?)(\D*)$/);
+    if(!m||reduced)return;
+    var end=parseFloat(m[2]);if(isNaN(end))return;
+    var t0=null,dur=900;
+    function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),v=Math.round(end*(1-Math.pow(1-k,3)));
+      el.textContent=m[1]+v.toLocaleString('ja-JP')+m[3];if(k<1)requestAnimationFrame(step);else el.textContent=orig;}
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);io3.unobserve(e.target)}})},{threshold:.4});
+    nums.forEach(function(el){io3.observe(el)});
+  }
+})();
