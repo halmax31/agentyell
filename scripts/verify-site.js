@@ -3274,7 +3274,7 @@ section('114. トップスクリプトの外部化');
 {
   const problems=[];
   const specs=[
-    {js:'assets/home-hero.js',needles:['hdInput','district_search','district-search.json'],min:3000,max:4500,href:'/assets/home-hero.js?v=20261226a',inline:'trackSearch'},
+    {js:'assets/home-hero.js',needles:['hdInput','district_search','district-search.json'],min:3000,max:5500,href:'/assets/home-hero.js?v=20261226b',inline:'trackSearch'},
     {js:'assets/home.js',needles:['cb-form-top','callback_submit','hero-nums b','float'],min:3200,max:5500,href:'/assets/home.js?v=20261226b',inline:'cb-form-top'},
   ];
   for(const sp of specs){
@@ -3297,7 +3297,7 @@ section('114. トップスクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const h=(text.match(/\/assets\/home-hero\.js\?v=20261226a/g)||[]).length;
+  const h=(text.match(/\/assets\/home-hero\.js\?v=20261226b/g)||[]).length;
   const m=(text.match(/\/assets\/home\.js\?v=20261226b/g)||[]).length;
   const ok=p==='index.html'?(h===1&&m===1):(h===0&&m===0);
   if(!ok) fail(`${p}: home.js参照が想定外 (${h}/${m})`);
@@ -4052,6 +4052,27 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/district.js?v=20261226c')) fail(`${p}: district旧版数残存`);
   else pass(`${p}: district旧版数なし OK`);
+}
+
+
+section('137. トップ地区検索の読込前送信');
+{
+  const problems=[];
+  const js=fs.readFileSync(path.join(ROOT,'assets/home-hero.js'),'utf8');
+  if(!js.includes('loadPromise')) problems.push('home-hero.js loadPromiseなし');
+  if(!js.includes("if(!r.ok)throw new Error('HTTP '+r.status)")) problems.push('home-hero.js HTTP判定なし');
+  if(!js.includes('load().then(judge)')) problems.push('home-hero.js 読込後判定なし');
+  if(!js.includes('地区データを読み込めませんでした')) problems.push('home-hero.js 失敗案内なし');
+  const idx=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+  if(!idx.includes('/assets/home-hero.js?v=20261226b')) problems.push('index.html home-hero新版数なし');
+  if(idx.includes('/assets/home-hero.js?v=20261226a')) problems.push('index.html home-hero旧版数残存');
+  if(problems.length===0) pass('トップ地区検索の読込前送信 OK');
+  else fail(`トップ地区検索読込前送信: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/home-hero.js?v=20261226a')) fail(`${p}: home-hero旧版数残存`);
+  else pass(`${p}: home-hero旧版数なし OK`);
 }
 
 

@@ -4,9 +4,10 @@ document.addEventListener('DOMContentLoaded',function(){
           if(typeof gtag==='function')gtag('event','district_search',{page:location.pathname,result:result,via:via});
           if(typeof window.clarity==='function')window.clarity('event','district-search-'+result);
         }
-        function load(){if(data||loading)return;loading=true;fetch('/assets/data/district-search.json').then(function(r){return r.json()}).then(function(j){data=j;loading=false;render(input.value.trim())}).catch(function(){loading=false})}
+        var loadPromise=null;
+        function load(){if(data)return Promise.resolve(data);if(loadPromise)return loadPromise;loading=true;loadPromise=fetch('/assets/data/district-search.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){data=j;loading=false;render(input.value.trim());return j}).catch(function(e){loading=false;loadPromise=null;throw e});return loadPromise}
         var hdFocused=false;
-        input.addEventListener('focus',function(){load();if(!hdFocused){hdFocused=true;trackSearch('focus','input')}});
+        input.addEventListener('focus',function(){load().catch(function(){});if(!hdFocused){hdFocused=true;trackSearch('focus','input')}});
         function matches(q){var out=[];if(!data||!q)return out;Object.keys(data.cities).forEach(function(slug){var c=data.cities[slug];c.districts.forEach(function(r){if(r[0].indexOf(q)>-1)out.push({slug:slug,city:c.city,d:{name:r[0],n:r[1],tsubo:r[2]}})})});out.sort(function(a,b){return (a.d.name===q?0:1)-(b.d.name===q?0:1)||b.d.n-a.d.n});return out.slice(0,6)}
         function extra(){var t=document.getElementById('hdType'),l=document.getElementById('hdLand'),e='';if(t&&t.value)e+='&type='+encodeURIComponent(t.value);if(l&&l.value&&+l.value>0)e+='&land='+encodeURIComponent(l.value);return e}
         function show(m){sug.hidden=true;res.hidden=false;
@@ -19,7 +20,8 @@ document.addEventListener('DOMContentLoaded',function(){
           sug.innerHTML=ms.map(function(m,i){return '<li><button type="button" data-i="'+i+'">'+m.city+' '+m.d.name+'</button></li>'}).join('');
           sug.hidden=false;
           Array.prototype.forEach.call(sug.querySelectorAll('button'),function(b){b.addEventListener('click',function(){trackSearch('hit','suggest');input.value=ms[+b.dataset.i].d.name;show(ms[+b.dataset.i])})})}
-        input.addEventListener('input',function(){load();render(input.value.trim())});
-        document.getElementById('hdForm').addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();if(!q){input.focus();input.setAttribute('aria-invalid','true');return}input.removeAttribute('aria-invalid');load();
-          var ms=matches(q);if(ms.length){trackSearch('hit','submit');show(ms[0])}else{trackSearch('miss','submit');res.hidden=false;res.innerHTML='<p class="hd-place">「'+q.replace(/[<>&"]/g,'')+'」の地区データが見つかりませんでした</p><p class="hd-price">この検索はメイン11市・町分です。相場データ全体は関西183市区町村・6,361地区を公開しています。データがない地域の物件も、まずはご相談ください。</p><div class="hd-btns"><a class="hd-more" href="/area/">対応エリア・地区別相場を見る</a><a class="hd-go" data-track="hero-district-miss-to-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener">LINEで相談する</a></div>'}});
+        input.addEventListener('input',function(){load().catch(function(){});render(input.value.trim())});
+        document.getElementById('hdForm').addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();if(!q){input.focus();input.setAttribute('aria-invalid','true');return}input.removeAttribute('aria-invalid');
+          function judge(){var ms=matches(q);if(ms.length){trackSearch('hit','submit');show(ms[0])}else{trackSearch('miss','submit');res.hidden=false;res.innerHTML='<p class="hd-place">「'+q.replace(/[<>&"]/g,'')+'」の地区データが見つかりませんでした</p><p class="hd-price">この検索はメイン11市・町分です。相場データ全体は関西183市区町村・6,361地区を公開しています。データがない地域の物件も、まずはご相談ください。</p><div class="hd-btns"><a class="hd-more" href="/area/">対応エリア・地区別相場を見る</a><a class="hd-go" data-track="hero-district-miss-to-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener">LINEで相談する</a></div>'}}
+          if(data)judge();else{res.hidden=false;res.innerHTML='<p class="hd-place">地区データを読み込んでいます…</p>';load().then(judge).catch(function(){res.hidden=false;res.innerHTML='<p class="hd-place">地区データを読み込めませんでした。もう一度お試しください。</p><div class="hd-btns"><a class="hd-more" href="/area/">対応エリア・地区別相場を見る</a></div>'})}});
       });
