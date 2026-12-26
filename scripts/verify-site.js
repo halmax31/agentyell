@@ -1521,6 +1521,31 @@ for (const p of PAGES) {
 }
 
 
+section('65. ブログアイキャッチのsrcset');
+{
+  // アイキャッチは記事幅最大720px（.cms-article max-width:760px・padding20px）表示なのに
+  // 1280/800px原寸をfetchpriority=highで読み込んでいた。720px版を新設しsrcset配線。
+  const problems = [];
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-cms.js'), 'utf8');
+  if (!/cms-eyecatch" src="\$\{esc\(p\.image\)\}"\$\{fallbackSrcset/.test(gen)) problems.push('build-cms: アイキャッチへのsrcset配線なし');
+  if (!/for \(const w of \[720, 780, 860\]\)/.test(gen)) problems.push('build-cms: fallbackSrcsetに720なし');
+  if (problems.length === 0) pass('アイキャッチsrcset生成器配線 OK');
+  else fail(`アイキャッチsrcset: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = [];
+  for (const m of text.matchAll(/<img class="cms-eyecatch"[^>]*>/g)) {
+    const w = m[0].match(/width="(\d+)"/);
+    if (w && Number(w[1]) > 720 && !/srcset="[^"]*-720\.webp 720w/.test(m[0])) bad.push(m[0].slice(0, 80));
+    const v = m[0].match(/srcset="([^"]*-720\.webp) 720w/);
+    if (v && !fs.existsSync(path.join(ROOT, v[1].replace(/^\//, '')))) bad.push(`720px版実体なし: ${v[1]}`);
+  }
+  if (bad.length === 0) pass(`${p}: アイキャッチsrcset OK`);
+  else fail(`${p}: アイキャッチsrcsetなし ${bad.join(', ')}`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

@@ -376,19 +376,19 @@ const POST_THUMB_FALLBACK = {
   'souzoku-tochi-kokko-kizoku': '/assets/img/akiya-overgrown.webp',
   'jusho-henko-touki-gimuka': '/assets/img/form-documents.webp',
 };
-// 代替サムネイルに縮小版（-780/-860）がある場合はsrcsetでスマホの読込量を減らす
-function fallbackSrcset(src) {
+// 代替サムネイル・アイキャッチに縮小版（-720/-780/-860）がある場合はsrcsetでスマホの読込量を減らす
+function fallbackSrcset(src, sizes) {
   if (!src.endsWith('.webp')) return '';
   const base = src.slice(0, -5);
   const cands = [];
-  for (const w of [780, 860]) {
+  for (const w of [720, 780, 860]) {
     const v = `${base}-${w}.webp`;
     const d = localImageSize(v);
     if (d && d.w === w) cands.push(`${v} ${w}w`);
   }
   const d0 = localImageSize(src);
   if (d0 && cands.length) cands.push(`${src} ${d0.w}w`);
-  return cands.length > 1 ? ` srcset="${cands.join(', ')}" sizes="(max-width: 760px) 100vw, 400px"` : '';
+  return cands.length > 1 ? ` srcset="${cands.join(', ')}" sizes="${sizes || '(max-width: 760px) 100vw, 400px'}"` : '';
 }
 function postCard(p, h) {
   const H = h || 'h3';
@@ -922,7 +922,7 @@ function blogPost(p, posts, cats, comments, allResults, reviewsByCase, areas) {
   <h1>${esc(p.title)}</h1>
   <!--EERU-INTENT--><div class="cms-guide"><img src="/assets/img/ailekun.webp" alt="エールくん" width="56" height="56" loading="lazy"><p>${String(postSlug(p)).startsWith('kanri-') ? 'ぼく、エールくん。売らずに持つなら、管理の続け方が大事だよね。費用と頼める範囲を順に見よう。' : 'ぼく、エールくん。この制度、“うちは当てはまる？”が一番気になるよね。条件と期限、専門家に聞く境目を順に見よう。'}</p></div><!--/EERU-INTENT-->
   ${numCardsHtml(postSlug(p))}
-  ${p.image ? `<img class="cms-eyecatch" src="${esc(p.image)}" alt="${esc(p.title)}"${dimAttr(p.image)} fetchpriority="high" referrerpolicy="no-referrer">` : ''}
+  ${p.image ? `<img class="cms-eyecatch" src="${esc(p.image)}"${fallbackSrcset(p.image.startsWith(SITE + '/') ? p.image.slice(SITE.length) : p.image, '(max-width: 760px) calc(100vw - 40px), 720px')} alt="${esc(p.title)}"${dimAttr(p.image)} fetchpriority="high" referrerpolicy="no-referrer">` : ''}
   ${tocHtml}
   ${bodyWithGuide}
   ${(p.tags || []).length ? `<div class="cms-tags">${p.tags.map((t) => `<span>#${esc(t)}</span>`).join('')}</div>` : ''}
