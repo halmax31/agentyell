@@ -1427,3 +1427,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 診断：地区データ114ページへ同一の地区検索script（572B）が複製されていた。処理そのままassets/district-search.js（573B）へ外部化し同じ位置のscript参照へ置換。HTML約0.5KB/ページ削減、2ページ目以降は7日キャッシュ再利用。生成器bake-data.js同期。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・検索挙動不変、遷移時HTML軽量化 ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - テスト空間でverify第94節先行→1件失敗検出→修正後6213/6213、本番ツリーでも全パス。commit ccffcda2 push済み。本番district-search.js 404・data/aioi参照0件で未反映、再確認要。
+
+## 第107弾（診断シート遅延ローダーの外部化）
+- 本番再確認：第101〜106弾は未反映（area.css/area-p0.css/lp-ad.css/worry-base.css/simple.css/district-search.jsとも404、トップ200、research/ 404維持）。デプロイ遅れ継続。
+- 診断：260ページへ同一の診断シート遅延ローダーscript（851B）が複製されていた。
+- 実行：処理そのままassets/diag-loader.jsへ移し同じ位置の同期参照（?v=20261226a）へ置換。生成器build-lp.jsの海外LP除外を外部形式へ同期。作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・診断の出方不変、遷移時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文はローダー行のみ。
+- 検証：テスト空間（git worktree）でverify第95節先行→53件失敗検出→6281/6281、本番ツリーでも全パス、HTML差分はローダー行のみ機械確認。commit cd027650 push済み（他作業research除外）。本番はpush直後時点で未反映（diag-loader.js 404、トップ200維持）。
