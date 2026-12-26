@@ -1997,3 +1997,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行：normに主要用語の英語統一（inheritance・vacant・appraisal/valuation/estimate・sell/sale/selling・tax・fee/commission・demolition・farmland・boundary・mortgage・shared・registration、税金=せいきん）を追加。版数akiya z・district-search q・home-hero y・district aa・revamp s、生成器bake-data/bake-area-p0同期。
 - 検証：テスト空間（git worktree）でverify第203節先行→16件失敗検出→修正後13625/13625、本番ツリーでも全パス、5JS node --check通過。実測：相続=inheritance、空き家=vacant、査定=appraisal、売却=sell、税金=tax、手数料=fee、解体=demolition。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変、英語で打っても見つかる ④CTA○導線・計測不変。法務文言/title/meta不触。
+
+### 第216弾（中国語・韓国語ゆれ吸収）
+- 本番反映再確認：トップ200・home-hero版数w・akiya版数x、research/ 404維持。第213弾まで反映済み、第214〜216弾は未反映でデプロイ遅れ継続。
+- 診断：5検索（akiya/district-search/home-hero/district/revamp）は本文「相続」「空き家」「査定」に「继承」「空房」「估价」「상속」「빈집」「평가」と中国語・韓国語で検索しても当たらなかった（buyerは英・中・韓3言語展開、海外在住の相続人）。
+- 実行：normに主要用語の中国語・韓国語統一（继承/繼承/상속=相続、空房/빈집=空き家、估价/평가=査定、出售/매각=売却、手续费/수수료=手数料、拆除/철거=解体、登记/등기=登記、税/세금=税金等）を追加。濁点除去のNFDで分解されたハングルはNFC再合成してから照合。版数akiya aa・district-search r・home-hero z・district ab・revamp t、生成器bake-data/bake-area-p0同期。verify旧版数判定のaa誤一致（20261226a前方一致）も境界付きに是正。
+- 検証：verify第204節先行→16件失敗検出→修正後13693/13693、5JS node --check通過。実測：相続=继承=상속、空き家=空房=빈집、査定=估价=평가、売却=出售、手数料=手续费=수수료、解体=拆除=철거。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変、中国語・韓国語で打っても見つかる ④CTA○導線・計測不変。法務文言/title/meta不触。
