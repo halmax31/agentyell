@@ -3356,7 +3356,7 @@ section('116. 空き家・パートナースクリプトの外部化');
       if(js.length<sp.min||js.length>sp.max) problems.push(sp.js+'容量が想定外: '+js.length);
     }
     const text=fs.readFileSync(path.join(ROOT,sp.page),'utf8');
-    const href='/'+sp.js+'?v='+(sp.js.includes('partners')?'20261226d':'20261226c');
+    const href='/'+sp.js+'?v='+(sp.js.includes('partners')?'20261226d':'20261226d');
     const n=text.split('<script src="'+href+'" defer></script>').length-1;
     if(n!==1) problems.push(sp.page+' '+href+'参照が1件でない: '+n);
     if(text.includes(sp.inline)) problems.push(sp.page+' インラインスクリプト残存');
@@ -3366,7 +3366,7 @@ section('116. 空き家・パートナースクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const a=(text.match(/\/assets\/akiya\.js\?v=20261226c/g)||[]).length;
+  const a=(text.match(/\/assets\/akiya\.js\?v=20261226d/g)||[]).length;
   const q=(text.match(/\/assets\/partners\.js\?v=20261226d/g)||[]).length;
   const ok=(p==='akiya/index.html'?a===1:a===0)&&(p==='partners/index.html'?q===1:q===0);
   if(!ok) fail(`${p}: akiya.js/partners.js参照が想定外 (${a}/${q})`);
@@ -3864,7 +3864,7 @@ section('130. 出現アニメーションの監視解除・非対応フォール
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={'area-reveal':0,akiya:0,voice:0,partners:0,'for-agent':0};
-  const newV={'area-reveal':'20261226b',akiya:'20261226c',voice:'20261226e',partners:'20261226d','for-agent':'20261226c'};
+  const newV={'area-reveal':'20261226b',akiya:'20261226d',voice:'20261226e',partners:'20261226d','for-agent':'20261226c'};
   const oldV={'area-reveal':'20261226a',akiya:'20261226b',voice:'20261226b',partners:'20261226c','for-agent':'20261226b'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
@@ -4569,6 +4569,25 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/data-mini.js?v=20261226a')) fail(`${p}: data-mini旧版数残存`);
   else pass(`${p}: data-mini旧版数なし OK`);
+}
+
+
+section('158. 空き家インラインフォームの入力チェック');
+{
+  const problems=[];
+  const js=fs.readFileSync(path.join(ROOT,'assets/akiya.js'),'utf8');
+  if(!js.includes('f.city.value.trim()')) problems.push('市区町村trimなし');
+  if(!js.includes('if(!city)')) problems.push('市区町村空チェックなし');
+  if(!js.includes('Number(area)>0')) problems.push('土地面積チェックなし');
+  if(!js.includes('encodeURIComponent(area)')) problems.push('areaエンコードなし');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226d')) problems.push('akiya新版数なし');
+  if(problems.length===0) pass('空き家インラインフォームの入力チェック OK');
+  else fail(`空き家インラインフォーム是正: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/akiya.js?v=20261226c')) fail(`${p}: akiya旧版数残存`);
+  else pass(`${p}: akiya旧版数なし OK`);
 }
 
 
