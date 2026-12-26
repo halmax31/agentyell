@@ -680,14 +680,6 @@
   <a href="/#needs" class="primary" data-track="bar-guide"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h17"/><path d="M7 20v-6M12 20V6M17 20v-9"/></svg></span>案内図</a>
 </nav>
 
-<script>
-// Reveal animations
-if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.1});
-  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-}else{
-  document.querySelectorAll('.rv').forEach(el=>el.classList.add('on'));
-}
-</script>
+<script src="/assets/area-reveal.js?v=20261226a"></script>
 </body>
 </html>

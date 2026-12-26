@@ -2700,6 +2700,41 @@ for(const p of PAGES){
 }
 
 
+section('99. 出現アニメーションの外部化');
+{
+  const problems=[];
+  const jsPath=path.join(ROOT,'assets/area-reveal.js');
+  if(!fs.existsSync(jsPath)) problems.push('assets/area-reveal.jsなし');
+  else {
+    const js=fs.readFileSync(jsPath,'utf8');
+    for(const needle of ['IntersectionObserver',".rv","classList.add('on')",'threshold:.1']) if(!js.includes(needle)) problems.push('area-reveal.jsに '+needle+' なし');
+    if(js.length<250||js.length>450) problems.push('area-reveal.js容量が想定外: '+js.length);
+  }
+  const {execFileSync}=require('child_process');
+  const files=execFileSync('git',['ls-files','area/*/index.html'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n').filter(Boolean);
+  let linked=0;
+  for(const f of files){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    const count=(text.match(/\/assets\/area-reveal\.js\?v=20261226a/g)||[]).length;
+    if(count===1) linked++;
+    if(count!==1) problems.push(f+' 参照が1件でない: '+count);
+    if(text.includes('// Reveal animations')) problems.push(f+' インラインreveal残存');
+  }
+  if(linked!==11) problems.push('area-reveal.js参照が11ページでない: '+linked);
+  const top=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+  if((top.match(/\/assets\/area-reveal\.js\?v=20261226a/g)||[]).length!==1) problems.push('トップ参照が1件でない');
+  if(top.includes('// Reveal animations')) problems.push('トップにインラインreveal残存');
+  if(problems.length===0) pass('出現アニメーションの外部化 OK');
+  else fail(`出現アニメーションの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const count=(text.match(/\/assets\/area-reveal\.js\?v=20261226a/g)||[]).length;
+  if(count>1||text.includes('// Reveal animations')) fail(`${p}: area-reveal参照が想定外 (${count})`);
+  else pass(`${p}: area-reveal参照 OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
