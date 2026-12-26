@@ -1,12 +1,5 @@
 // Floating buttons show on scroll
-window.addEventListener('scroll', () => {
-  const floatButtons = document.getElementById('float-buttons');
-  if (window.scrollY > 400) {
-    floatButtons.classList.add('show');
-  } else {
-    floatButtons.classList.remove('show');
-  }
-}, { passive: true });
+(function(){var el=document.getElementById('float-buttons');if(!el)return;var ticking=false;function update(){ticking=false;el.classList.toggle('show',scrollY>400);}window.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(update);},{passive:true});update();})();
 
 // FAQ accordion
 document.querySelectorAll('.faq-item').forEach(item => {

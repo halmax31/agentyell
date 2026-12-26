@@ -1,7 +1,5 @@
 // ✅ 改善版：スクロール600px で表示 + transform アニメーション
-window.addEventListener('scroll',()=>{
-  document.getElementById('float').classList.toggle('show',scrollY>600);
-},{passive:true});
+(function(){var el=document.getElementById('float');if(!el)return;var ticking=false;function update(){ticking=false;el.classList.toggle('show',scrollY>600);}window.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(update);},{passive:true});update();})();
 // data-track 計測は assets/track.js の委譲リスナーに一本化（2026-12-11）
 
 // 電話番号だけコールバック（berger/hp-ig-contact）

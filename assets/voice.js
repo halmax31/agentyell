@@ -2,9 +2,7 @@ const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 // ✅ 改善版：スクロール500px で表示 + transform アニメーション
-window.addEventListener('scroll',()=>{
-  document.getElementById('float').classList.toggle('show',scrollY>500);
-},{passive:true});
+(function(){var el=document.getElementById('float');if(!el)return;var ticking=false;function update(){ticking=false;el.classList.toggle('show',scrollY>500);}window.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(update);},{passive:true});update();})();
 
 const REVIEW_API='https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
 const PAGE_LOADED=Date.now();

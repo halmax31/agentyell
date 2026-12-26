@@ -85,7 +85,7 @@ ${eeru(`ぼく、エールくん。${city}で“自分の家はいくら？”�
 <p><b>代表・宅地建物取引士　瀧幸治</b><br>売らなくても大丈夫です。まずは価格だけ知って、売る・貸す・持ち続けるを一緒に考えましょう。</p></div>
 ${cta(city, 'fv')}
 </div></section>
-<script src="/assets/area-p0.js?v=20261226a" defer></script><!--/P0-FV-->`;
+<script src="/assets/area-p0.js?v=20261226b" defer></script><!--/P0-FV-->`;
 
   // チップ目次6個（FV直下）。簡易計算入口はFVのニーズカード1（#calc）が担う
   const nav = `<!--P0-NAV--><nav class="p0-nav" aria-label="このページの目次"><div class="wrap">
