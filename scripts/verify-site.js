@@ -2133,6 +2133,40 @@ for (const p of PAGES) {
   else pass(`${p}: revamp版数 OK`);
 }
 
+section('84. トップ地区検索の軽量インデックス');
+{
+  // トップ検索は全市横断だが使うのは地区名・取引件数・坪単価中央値・更新日だけ。
+  // 全量258KBではなく軽量インデックス（約72KB）を読み、数値は全量と一致させる。
+  const top = readPage('index.html');
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-lp.js'), 'utf8');
+  const full = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/district-stats.json'), 'utf8'));
+  const problems = [];
+  if (top.includes("fetch('/assets/data/district-stats.json')")) problems.push('トップが全量JSONを取得');
+  if (!top.includes("fetch('/assets/data/district-search.json')")) problems.push('トップの軽量取得なし');
+  if (!gen.includes('district-search.json')) problems.push('生成器が軽量インデックスを書かない');
+  const searchPath = path.join(ROOT, 'assets/data/district-search.json');
+  if (!fs.existsSync(searchPath)) problems.push('軽量インデックスなし');
+  else {
+    const idx = JSON.parse(fs.readFileSync(searchPath, 'utf8'));
+    if (idx.updated !== full.updated) problems.push('更新日が不一致');
+    if (JSON.stringify(Object.keys(idx.cities).sort()) !== JSON.stringify(Object.keys(full.cities).sort())) problems.push('市一覧が不一致');
+    for (const [slug, city] of Object.entries(full.cities)) {
+      const got = idx.cities[slug];
+      if (!got || got.city !== city.city) { problems.push(`${slug}: 市名が不一致`); continue; }
+      const expected = city.districts.map(d => [d.name, d.n, d.tsubo]);
+      if (JSON.stringify(got.districts) !== JSON.stringify(expected)) problems.push(`${slug}: 地区データが不一致`);
+    }
+    if (fs.statSync(searchPath).size >= fs.statSync(path.join(ROOT, 'assets/data/district-stats.json')).size / 2) problems.push('軽量インデックスが全量の半分以上');
+  }
+  if (problems.length === 0) pass('トップ地区検索の軽量インデックス整合 OK');
+  else fail(`トップ地区検索の軽量インデックス: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes("fetch('/assets/data/district-stats.json')")) fail(`${p}: 全量相場JSONをブラウザ取得`);
+  else pass(`${p}: 全量相場JSONのブラウザ取得なし OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

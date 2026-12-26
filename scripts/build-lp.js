@@ -1433,6 +1433,14 @@ function writeDistrictSplit(outDir, stats) {
       districts: c.districts.map((d) => ({ name: d.name, n: d.n, q25: d.q25, median: d.median, q75: d.q75, tsubo: d.tsubo })) };
     fs.writeFileSync(path.join(dir, k + '.json'), JSON.stringify(slim));
   });
+  // トップの全市横断検索用軽量インデックス（地区名・取引件数・坪単価中央値だけ。
+  // 全量258KBのうち検索が使うのはこの3項目で、約72KBまで落とせる）
+  const search = { updated: stats.updated, cities: {} };
+  Object.keys(stats.cities).forEach((k) => {
+    const c = stats.cities[k];
+    search.cities[k] = { city: c.city, districts: c.districts.map((d) => [d.name, d.n, d.tsubo]) };
+  });
+  fs.writeFileSync(path.join(outDir, 'assets/data/district-search.json'), JSON.stringify(search));
 }
 
 // =====================================================================

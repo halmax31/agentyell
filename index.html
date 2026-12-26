@@ -581,10 +581,10 @@ button.hero-cta-card{width:100%;text-align:left;font-family:inherit}
           if(typeof gtag==='function')gtag('event','district_search',{page:location.pathname,result:result,via:via});
           if(typeof window.clarity==='function')window.clarity('event','district-search-'+result);
         }
-        function load(){if(data||loading)return;loading=true;fetch('/assets/data/district-stats.json').then(function(r){return r.json()}).then(function(j){data=j;loading=false;render(input.value.trim())}).catch(function(){loading=false})}
+        function load(){if(data||loading)return;loading=true;fetch('/assets/data/district-search.json').then(function(r){return r.json()}).then(function(j){data=j;loading=false;render(input.value.trim())}).catch(function(){loading=false})}
         var hdFocused=false;
         input.addEventListener('focus',function(){load();if(!hdFocused){hdFocused=true;trackSearch('focus','input')}});
-        function matches(q){var out=[];if(!data||!q)return out;Object.keys(data.cities).forEach(function(slug){var c=data.cities[slug];c.districts.forEach(function(d){if(d.name.indexOf(q)>-1)out.push({slug:slug,city:c.city,d:d})})});out.sort(function(a,b){return (a.d.name===q?0:1)-(b.d.name===q?0:1)||b.d.n-a.d.n});return out.slice(0,6)}
+        function matches(q){var out=[];if(!data||!q)return out;Object.keys(data.cities).forEach(function(slug){var c=data.cities[slug];c.districts.forEach(function(r){if(r[0].indexOf(q)>-1)out.push({slug:slug,city:c.city,d:{name:r[0],n:r[1],tsubo:r[2]}})})});out.sort(function(a,b){return (a.d.name===q?0:1)-(b.d.name===q?0:1)||b.d.n-a.d.n});return out.slice(0,6)}
         function extra(){var t=document.getElementById('hdType'),l=document.getElementById('hdLand'),e='';if(t&&t.value)e+='&type='+encodeURIComponent(t.value);if(l&&l.value&&+l.value>0)e+='&land='+encodeURIComponent(l.value);return e}
         function show(m){sug.hidden=true;res.hidden=false;
           res.innerHTML='<p class="hd-place">'+m.city+' '+m.d.name+'</p>'
