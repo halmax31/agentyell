@@ -3255,7 +3255,7 @@ section('113. 口コミスクリプトの外部化');
     if(js.length<9000||js.length>12000) problems.push('assets/voice.js容量が想定外: '+js.length);
   }
   const text=fs.readFileSync(path.join(ROOT,'voice/index.html'),'utf8');
-  const n=text.split('<script src="/assets/voice.js?v=20261226d" defer></script>').length-1;
+  const n=text.split('<script src="/assets/voice.js?v=20261226e" defer></script>').length-1;
   if(n!==1) problems.push('voice/index.html voice.js参照が1件でない: '+n);
   if(text.includes('const REVIEW_API=')) problems.push('voice/index.html インラインスクリプト残存');
   if(problems.length===0) pass('口コミスクリプトの外部化 OK');
@@ -3263,7 +3263,7 @@ section('113. 口コミスクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const n=(text.match(/\/assets\/voice\.js\?v=20261226d/g)||[]).length;
+  const n=(text.match(/\/assets\/voice\.js\?v=20261226e/g)||[]).length;
   const ok=p==='voice/index.html'?n===1:n===0;
   if(!ok) fail(`${p}: voice.js参照が想定外 (${n})`);
   else pass(`${p}: voice.js参照 OK`);
@@ -3275,7 +3275,7 @@ section('114. トップスクリプトの外部化');
   const problems=[];
   const specs=[
     {js:'assets/home-hero.js',needles:['hdInput','district_search','district-search.json'],min:3000,max:5500,href:'/assets/home-hero.js?v=20261226c',inline:'trackSearch'},
-    {js:'assets/home.js',needles:['cb-form-top','callback_submit','hero-nums b','float'],min:3200,max:5500,href:'/assets/home.js?v=20261226c',inline:'cb-form-top'},
+    {js:'assets/home.js',needles:['cb-form-top','callback_submit','hero-nums b','float'],min:3200,max:5500,href:'/assets/home.js?v=20261226d',inline:'cb-form-top'},
   ];
   for(const sp of specs){
     const jsPath=path.join(ROOT,sp.js);
@@ -3298,7 +3298,7 @@ section('114. トップスクリプトの外部化');
 for(const p of PAGES){
   const text=readPage(p);
   const h=(text.match(/\/assets\/home-hero\.js\?v=20261226c/g)||[]).length;
-  const m=(text.match(/\/assets\/home\.js\?v=20261226c/g)||[]).length;
+  const m=(text.match(/\/assets\/home\.js\?v=20261226d/g)||[]).length;
   const ok=p==='index.html'?(h===1&&m===1):(h===0&&m===0);
   if(!ok) fail(`${p}: home.js参照が想定外 (${h}/${m})`);
   else pass(`${p}: home.js参照 OK`);
@@ -3378,8 +3378,8 @@ section('117. 管理相談・折り返し依頼スクリプトの外部化');
 {
   const problems=[];
   const specs=[
-    {js:'assets/kanri-form.js',ver:'20261226b',page:'akiya/kanri/index.html',needles:['management-form','management_inquiry','management_consult_submit'],min:2600,max:3600,inline:"getElementById('management-form')"},
-    {js:'assets/form-callback.js',ver:'20261226b',page:'form/index.html',needles:['cb-form-form','callback_submit','GAS_URL'],min:1600,max:2600,inline:"getElementById('cb-form-form')"},
+    {js:'assets/kanri-form.js',ver:'20261226c',page:'akiya/kanri/index.html',needles:['management-form','management_inquiry','management_consult_submit'],min:2600,max:3600,inline:"getElementById('management-form')"},
+    {js:'assets/form-callback.js',ver:'20261226c',page:'form/index.html',needles:['cb-form-form','callback_submit','GAS_URL'],min:1600,max:2600,inline:"getElementById('cb-form-form')"},
   ];
   for(const sp of specs){
     const jsPath=path.join(ROOT,sp.js);
@@ -3400,8 +3400,8 @@ section('117. 管理相談・折り返し依頼スクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const a=(text.match(/\/assets\/kanri-form\.js\?v=20261226b/g)||[]).length;
-  const q=(text.match(/\/assets\/form-callback\.js\?v=20261226b/g)||[]).length;
+  const a=(text.match(/\/assets\/kanri-form\.js\?v=20261226c/g)||[]).length;
+  const q=(text.match(/\/assets\/form-callback\.js\?v=20261226c/g)||[]).length;
   const ok=(p==='akiya/kanri/index.html'?a===1:a===0)&&(p==='form/index.html'?q===1:q===0);
   if(!ok) fail(`${p}: kanri-form.js/form-callback.js参照が想定外 (${a}/${q})`);
   else pass(`${p}: kanri-form.js/form-callback.js参照 OK`);
@@ -3468,7 +3468,7 @@ section('119. LP地域取引事例データの外部化・遅延取得');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
   if(!gen.includes('assets/data/lp-area-cases.json')) problems.push('build-lp.js JSON書出未同期');
   if(gen.includes('lp-ac-data')) problems.push('build-lp.js インラインJSON残存');
-  if(!gen.includes('/assets/lp.js?v=20261226e')) problems.push('build-lp.js lp.js版数未同期');
+  if(!gen.includes('/assets/lp.js?v=20261226f')) problems.push('build-lp.js lp.js版数未同期');
   if(problems.length===0) pass('LP地域取引事例データの外部化・遅延取得 OK');
   else fail(`LP地域取引事例データの外部化・遅延取得: ${problems.slice(0,8).join(', ')}`);
 }
@@ -3476,7 +3476,7 @@ for(const p of PAGES){
   const text=readPage(p);
   const inline=(text.match(/lp-ac-data/g)||[]).length;
   const isLp=p.startsWith('lp/');
-  const v=(text.match(/\/assets\/lp\.js\?v=20261226e/g)||[]).length;
+  const v=(text.match(/\/assets\/lp\.js\?v=20261226f/g)||[]).length;
   const ok=inline===0&&(isLp?v===1:v===0);
   if(!ok) fail(`${p}: lp-ac-data/lp.js版数が想定外 (${inline}/${v})`);
   else pass(`${p}: lp-ac-data/lp.js版数 OK`);
@@ -3785,7 +3785,7 @@ section('128. 残りフロート・進捗スクロールのrAF間引き・要素
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
     for(const k of Object.keys(refs)){
-      refs[k]+=(text.match(new RegExp('/assets/'+k+'\\.js\\?v=20261226[bcd]','g'))||[]).length;
+      refs[k]+=(text.match(new RegExp('/assets/'+k+'\\.js\\?v=20261226[bcde]','g'))||[]).length;
       if(text.includes('/assets/'+k+'.js?v=20261226a')) problems.push(f+' '+k+'.js旧版数残存');
     }
   }
@@ -3864,7 +3864,7 @@ section('130. 出現アニメーションの監視解除・非対応フォール
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={'area-reveal':0,akiya:0,voice:0,partners:0,'for-agent':0};
-  const newV={'area-reveal':'20261226b',akiya:'20261226c',voice:'20261226d',partners:'20261226d','for-agent':'20261226c'};
+  const newV={'area-reveal':'20261226b',akiya:'20261226c',voice:'20261226e',partners:'20261226d','for-agent':'20261226c'};
   const oldV={'area-reveal':'20261226a',akiya:'20261226b',voice:'20261226b',partners:'20261226c','for-agent':'20261226b'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
@@ -4012,7 +4012,7 @@ section('135. LP地区データ取得失敗時の再試行');
   let refs=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    refs+=(text.match(/\/assets\/lp\.js\?v=20261226e/g)||[]).length;
+    refs+=(text.match(/\/assets\/lp\.js\?v=20261226f/g)||[]).length;
     if(text.includes('/assets/lp.js?v=20261226b')) problems.push(f+' lp旧版数残存');
   }
   if(refs!==11) problems.push('lp新版参照が11でない: '+refs);
@@ -4218,14 +4218,14 @@ section('143. ランキング・LP地区データ取得のタイムアウト');
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
     rrefs+=(text.match(/\/assets\/revamp\.js\?v=20261226c/g)||[]).length;
-    lrefs+=(text.match(/\/assets\/lp\.js\?v=20261226e/g)||[]).length;
+    lrefs+=(text.match(/\/assets\/lp\.js\?v=20261226f/g)||[]).length;
     if(text.includes('/assets/revamp.js?v=20261226b')) problems.push(f+' revamp旧版数残存');
     if(text.includes('/assets/lp.js?v=20261226c')) problems.push(f+' lp旧版数残存');
   }
   if(rrefs!==14) problems.push('revamp新版参照が14でない: '+rrefs);
   if(lrefs!==11) problems.push('lp新版参照が11でない: '+lrefs);
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
-  if(!gen.includes('/assets/lp.js?v=20261226e')) problems.push('build-lp.js lp新版数なし');
+  if(!gen.includes('/assets/lp.js?v=20261226f')) problems.push('build-lp.js lp新版数なし');
   if(gen.includes('/assets/lp.js?v=20261226c')) problems.push('build-lp.js lp旧版数残存');
   if(problems.length===0) pass('ランキング・LP地区データ取得のタイムアウト OK');
   else fail(`ランキング・LP地区データタイムアウト: ${problems.slice(0,8).join(', ')}`);
@@ -4279,10 +4279,10 @@ section('145. 折り返し依頼送信のタイムアウト');
     if(!seg.includes('signal:')) problems.push(label+' signalなし');
   }
   const ih=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-  if(!ih.includes('/assets/home.js?v=20261226c')) problems.push('home新版数なし');
+  if(!ih.includes('/assets/home.js?v=20261226d')) problems.push('home新版数なし');
   if(ih.includes('/assets/home.js?v=20261226b')) problems.push('home旧版数残存');
   const fh=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
-  if(!fh.includes('/assets/form-callback.js?v=20261226b')) problems.push('form-callback新版数なし');
+  if(!fh.includes('/assets/form-callback.js?v=20261226c')) problems.push('form-callback新版数なし');
   if(fh.includes('/assets/form-callback.js?v=20261226a')) problems.push('form-callback旧版数残存');
   if(problems.length===0) pass('折り返し依頼送信のタイムアウト OK');
   else fail(`折り返し依頼送信タイムアウト: ${problems.slice(0,8).join(', ')}`);
@@ -4306,7 +4306,7 @@ section('146. ブログコメント・管理相談送信のタイムアウト');
     if(!seg.includes('signal:')) problems.push(label+' signalなし');
   }
   const kh=fs.readFileSync(path.join(ROOT,'akiya/kanri/index.html'),'utf8');
-  if(!kh.includes('/assets/kanri-form.js?v=20261226b')) problems.push('kanri-form新版数なし');
+  if(!kh.includes('/assets/kanri-form.js?v=20261226c')) problems.push('kanri-form新版数なし');
   if(kh.includes('/assets/kanri-form.js?v=20261226a')) problems.push('kanri-form旧版数残存');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-cms.js'),'utf8');
   if(!gen.includes('/assets/blog-comment.js?v=20261226c')) problems.push('build-cms blog-comment新版数なし');
@@ -4337,7 +4337,7 @@ section('147. LP送信のタイムアウト');
   if(!aseg.includes('clearTimeout(timer)')) problems.push('lp-ad.js タイマー解除なし');
   if(!aseg.includes('signal:')) problems.push('lp-ad.js signalなし');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
-  if(!gen.includes('/assets/lp.js?v=20261226e')) problems.push('build-lp lp新版数なし');
+  if(!gen.includes('/assets/lp.js?v=20261226f')) problems.push('build-lp lp新版数なし');
   const gen2=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
   if(!gen2.includes('/assets/lp-ad.js?v=20261226c')) problems.push('build-ad-lp lp-ad新版数なし');
   if(problems.length===0) pass('LP送信のタイムアウト OK');
@@ -4368,7 +4368,7 @@ section('148. 診断チャット・口コミ投稿のタイムアウト');
   const loader=fs.readFileSync(path.join(ROOT,'assets/diag-loader.js'),'utf8');
   if(!loader.includes('/assets/diag.js?v=20261226p')) problems.push('diag-loader diag新版数なし');
   const vh=fs.readFileSync(path.join(ROOT,'voice/index.html'),'utf8');
-  if(!vh.includes('/assets/voice.js?v=20261226d')) problems.push('voice新版数なし');
+  if(!vh.includes('/assets/voice.js?v=20261226e')) problems.push('voice新版数なし');
   if(problems.length===0) pass('診断チャット・口コミ投稿のタイムアウト OK');
   else fail(`診断チャット・口コミ投稿タイムアウト: ${problems.slice(0,8).join(', ')}`);
 }
@@ -4465,6 +4465,30 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/blog-comment.js?v=20261226b')||text.includes('/assets/lp-ad.js?v=20261226b')) fail(`${p}: 二重送信防止旧版数残存`);
   else pass(`${p}: 二重送信防止旧版数なし OK`);
+}
+
+
+section('153. 折り返し・管理相談・口コミの二重送信防止');
+{
+  const problems=[];
+  for(const f of ['assets/home.js','assets/form-callback.js','assets/lp.js','assets/kanri-form.js','assets/voice.js']){
+    const js=fs.readFileSync(path.join(ROOT,f),'utf8');
+    if(!js.includes('if(sending)return')) problems.push(f+' 送信中ガードなし');
+    if(!js.includes('sending=true')) problems.push(f+' 送信中フラグなし');
+    if(!js.includes('sending=false')) problems.push(f+' 失敗時解除なし');
+  }
+  for(const [h,v] of [['index.html','/assets/home.js?v=20261226d'],['form/index.html','/assets/form-callback.js?v=20261226c'],['akiya/kanri/index.html','/assets/kanri-form.js?v=20261226c'],['voice/index.html','/assets/voice.js?v=20261226e'],['lp/kaitori/index.html','/assets/lp.js?v=20261226f']]){
+    if(!fs.readFileSync(path.join(ROOT,h),'utf8').includes(v)) problems.push(h+' 新版数なし');
+  }
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
+  if(!gen.includes('/assets/lp.js?v=20261226f')) problems.push('build-lp lp新版数なし');
+  if(problems.length===0) pass('折り返し・管理相談・口コミの二重送信防止 OK');
+  else fail(`二重送信防止2: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/home.js?v=20261226c')||text.includes('/assets/form-callback.js?v=20261226b')||text.includes('/assets/kanri-form.js?v=20261226b')||text.includes('/assets/voice.js?v=20261226d')||text.includes('/assets/lp.js?v=20261226e')) fail(`${p}: 二重送信防止2旧版数残存`);
+  else pass(`${p}: 二重送信防止2旧版数なし OK`);
 }
 
 

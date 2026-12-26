@@ -1671,3 +1671,8 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - ブログコメント・lp-adメールの二重送信防止：送信中フラグ＋ボタン無効化、失敗時は解除して再送可能（成功時は従来どおり）。版数blog-comment c・lp-ad c（生成器build-cms/build-ad-lp同期）、verify第152節10157/10157。
 - 本番反映：第161〜163弾未反映（liff/line-admin/app-media a・form c・taiken e）、トップ200、research/ 404維持。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変 ④CTA○導線・計測不変。法務文言/title/meta不触。
+
+## 第165弾（2026-12-26）
+- 折り返し・管理相談・口コミの二重送信防止：home.js・form-callback.js・lp.js折り返し、kanri-form.js管理相談、voice.js口コミはボタン無効化のみでEnter連打で二重送信し得た。送信中フラグ追加、失敗時は解除して再送可能。版数home d・form-callback c・lp f（生成器build-lp同期）・kanri-form c・voice e、verify第153節10225/10225。
+- 本番反映：第161〜164弾未反映（liff a・form c・taiken e）、トップ200、research/ 404維持。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変 ④CTA○導線・計測不変。法務文言/title/meta不触。

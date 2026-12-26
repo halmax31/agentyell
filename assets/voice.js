@@ -5,16 +5,16 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>e.forE
 
 const REVIEW_API='https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
 const PAGE_LOADED=Date.now();
-let submittedText='';
+let submittedText='';let sending=false;
 document.getElementById('review-form-el').addEventListener('submit',async(e)=>{
-  e.preventDefault();
+  e.preventDefault();if(sending)return;
   const f=e.target,btn=f.querySelector('.btn-submit');
   const v=(id)=>(document.getElementById(id).value||'').trim();
   const stars=(f.querySelector('input[name=stars]:checked')||{}).value||'';
   const rerr=document.getElementById('r-err'),rta=document.getElementById('r-comment');
   if(!v('r-comment')){rerr.textContent='ご感想を入力してください。一言でも大丈夫です。';rerr.hidden=false;rta.setAttribute('aria-invalid','true');rta.setAttribute('aria-describedby','r-err');rta.focus();return;}
   rta.removeAttribute('aria-invalid');rta.removeAttribute('aria-describedby');rerr.hidden=true;
-  btn.disabled=true;btn.innerHTML='送信中...';
+  sending=true;btn.disabled=true;btn.innerHTML='送信中...';
   const controller=('AbortController' in window)?new AbortController():null;
   const timer=controller?setTimeout(()=>controller.abort(),15000):null;
   try{
@@ -30,7 +30,7 @@ document.getElementById('review-form-el').addEventListener('submit',async(e)=>{
     clearTimeout(timer);
     rerr.textContent='送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。';rerr.hidden=false;rerr.focus();
   }
-  btn.disabled=false;btn.innerHTML='声を投稿する';
+  sending=false;btn.disabled=false;btn.innerHTML='声を投稿する';
 });
 
 // 投稿完了後：感想文をコピーして Google口コミ投稿画面（g.page依頼リンク）を開く

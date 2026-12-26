@@ -2,9 +2,10 @@
   var loaded=Date.now();
   var form=document.getElementById('management-form');
   if(!form)return;
+  var sending=false;
   function showError(msg,id){var e=document.getElementById('m-error');e.textContent=msg;e.hidden=false;form.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby');});var el=document.getElementById(id);if(el){el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby','m-error');el.focus();}}
   form.addEventListener('submit',function(ev){
-    ev.preventDefault();
+    ev.preventDefault();if(sending)return;
     var location=document.getElementById('m-location').value.trim();
     var condition=document.getElementById('m-condition').value;
     var services=Array.prototype.map.call(form.querySelectorAll('input[name="services"]:checked'),function(x){return x.value;});
@@ -17,7 +18,7 @@
     if(tel&&!/^0\d{9,10}$/.test(tel.replace(/[^0-9]/g,'')))return showError('電話番号の形式を確認してください。','m-tel');
     if(!email&&!tel)return showError('連絡先として、メールアドレスか電話番号のどちらかを入力してください。','m-email');
     document.getElementById('m-error').hidden=true;form.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby');});
-    var btn=document.getElementById('m-submit');btn.disabled=true;btn.textContent='送信中…';
+    sending=true;var btn=document.getElementById('m-submit');btn.disabled=true;btn.textContent='送信中…';
     var controller=('AbortController' in window)?new AbortController():null;
     var timer=controller?setTimeout(function(){controller.abort()},15000):null;
     fetch('https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec',{
@@ -30,7 +31,7 @@
       form.hidden=true;var done=document.getElementById('m-done');done.hidden=false;done.focus();
       if(typeof gtag==='function')gtag('event','management_consult_submit',{page:location.pathname});
       if(typeof window.clarity==='function')window.clarity('event','management-consult-submit');
-    }).catch(function(){clearTimeout(timer);
+    }).catch(function(){clearTimeout(timer);sending=false;
       btn.disabled=false;btn.textContent='相談内容を送る（申込ではありません）';
       showError('送信できませんでした。お手数ですが、お電話（072-702-8043）またはLINEでご相談ください。','m-submit');
     });

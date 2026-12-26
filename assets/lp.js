@@ -104,13 +104,14 @@
   var loaded = Date.now();
   Array.prototype.forEach.call(document.querySelectorAll('form[data-lp-cb]'), function (form) {
     var box = form.closest('.lp-cb');
+    var sending = false;
     form.addEventListener('submit', function (e) {
-      e.preventDefault();
+      e.preventDefault(); if(sending)return;
       var telEl = form.querySelector('input[type="tel"]');
       var hp = form.querySelector('.lp-hp input');
       var tel = (telEl.value || '').replace(/[^0-9]/g, '');
       if (tel.length < 10 || tel.length > 11) { telEl.focus(); telEl.setCustomValidity('電話番号を正しく入力してください。'); telEl.reportValidity(); telEl.setCustomValidity(''); return; }
-      var btn = form.querySelector('button');
+      sending=true; var btn = form.querySelector('button');
       btn.disabled = true; btn.textContent = '送信中...';
       var controller = ('AbortController' in window) ? new AbortController() : null;
       var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
@@ -124,7 +125,7 @@
           if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'callback', content_category: 'lp-' + LP });
         })
         .catch(function () {
-          clearTimeout(timer);
+          clearTimeout(timer); sending=false;
           btn.disabled = false; btn.textContent = '折り返しを依頼する';
           var note = box && box.querySelector('.lp-cb-note');
           if (note) { note.setAttribute('role', 'alert'); note.textContent = '送信できませんでした。お手数ですが、お電話（072-702-8043）でご連絡ください。'; }
