@@ -1459,3 +1459,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第114節先行追加→2件失敗検出→修正後7573/7573、本番ツリーでも全パス。home.js／home-hero.jsともnode --check通過。commit 2ee1b3b1 push済み。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・検索・折り返し・動き不変、トップ再訪時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（home.js／home-hero.js 404、トップ200維持）。第124〜126弾まとめて再確認要。
+
+## 第127弾：売れないLP CSS・スクリプトの外部化
+- 本番反映再確認：第124〜126弾（taiken.js／form.js／voice.js／home.js／home-hero.js）は404で未反映、トップ200・research/ 404維持。デプロイ遅れ継続。
+- 診断：公開ページに残る単独インラインではlp/urenaiのstyle 3,094字＋script 1,446字が最大級で、再訪・遷移のたびHTML内で再転送・再パースされていた。
+- 修正：宣言・処理そのままassets/lp-urenai.css・assets/lp-urenai.jsへ移し、同じ位置の版数付き参照（?v=20261226a）へ置換。HTML約4.5KB削減、2回目以降は7日キャッシュ再利用。生成器build-lp.js同期。
+- 検証：テスト空間（git worktree）でverify第115節先行追加→2件失敗検出→修正後7641/7641、本番ツリーでも全パス。node --check通過。commit 867ce100 push済み。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持（条件別横棒・診断連動パネル不変） ③感覚読み○表示・チェック挙動不変、再訪時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で未反映（lp-urenai.css／lp-urenai.js 404、/lp/urenai/・トップ200維持）。第124〜127弾まとめて再確認要。
