@@ -1017,7 +1017,7 @@ section('44. 紹介動画の日本語字幕');
 for (const p of PAGES) {
   const text = readPage(p);
   const needs60 = text.includes('about-top60-web.mp4');
-  const needs90 = text.includes('about-full90.mp4');
+  const needs90 = text.includes('about-full90-web.mp4') || text.includes('about-full90.mp4');
   const has60 = text.includes('<track kind="captions" src="/assets/video/about-top60-ja.vtt?v=20261226" srclang="ja" label="日本語字幕">');
   const has90 = text.includes('<track kind="captions" src="/assets/video/about-full90-ja.vtt?v=20261226" srclang="ja" label="日本語字幕">');
   if ((needs60 && !has60) || (needs90 && !has90)) fail(`${p}: 紹介動画に日本語字幕trackなし`);
@@ -1655,6 +1655,29 @@ for (const p of PAGES) {
   }
   if (bad.length === 0) pass(`${p}: エリアカード写真の640単独読込なし OK`);
   else fail(`${p}: エリアカード写真srcsetなし ${bad.join(', ')}`);
+}
+
+
+section('69. 紹介動画90秒のWeb版');
+{
+  // 90秒動画は表示最大880px幅なのに1920px・8,304,816Bの原寸を配信していた。
+  // 60秒版と同じ854px幅のWeb版（3,320,102B、約60%削減）を新設し差し替え。
+  // 表示390px幅の前後並列比較（10/45/80秒）で見た目同一を確認。
+  const problems = [];
+  const about = readPage('about/index.html');
+  if (!about.includes('src="/assets/video/about-full90-web.mp4?v=20261226" width="854" height="480"')) problems.push('about: 90秒Web版の配線なし');
+  if (about.includes('src="/assets/video/about-full90.mp4')) problems.push('about: 90秒原寸が残存');
+  const web = path.join(ROOT, 'assets/video/about-full90-web.mp4');
+  const orig = path.join(ROOT, 'assets/video/about-full90.mp4');
+  if (!fs.existsSync(web)) problems.push('about-full90-web.mp4 実体なし');
+  else if (fs.statSync(web).size >= fs.statSync(orig).size * 0.5) problems.push('about-full90-web.mp4 が原寸の半分以上');
+  if (problems.length === 0) pass('紹介動画90秒Web版配線 OK');
+  else fail(`紹介動画90秒Web版: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('src="/assets/video/about-full90.mp4')) fail(`${p}: 90秒原寸動画が残存`);
+  else pass(`${p}: 90秒原寸動画なし OK`);
 }
 
 
