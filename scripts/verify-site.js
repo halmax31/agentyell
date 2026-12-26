@@ -2890,6 +2890,44 @@ for(const p of PAGES){
 }
 
 
+section('104. 会社概要・買主CSSの外部化');
+{
+  const problems=[];
+  const targets=[
+    {page:'about/index.html',css:'assets/about.css',href:'/assets/about.css?v=20261226a',after:'/assets/mobile.css',min:10000,max:12000,needles:[':root{','.wrap{']},
+    {page:'buyer/index.html',css:'assets/buyer.css',href:'/assets/buyer.css?v=20261226a',after:'/assets/mobile.css',min:11000,max:13500,needles:[':root','.hero-chips{','.num-card{']},
+  ];
+  for(const t of targets){
+    const cssPath=path.join(ROOT,t.css);
+    if(!fs.existsSync(cssPath)) problems.push(t.css+'なし');
+    else {
+      const css=fs.readFileSync(cssPath,'utf8');
+      for(const needle of t.needles) if(!css.includes(needle)) problems.push(t.css+'に '+needle+' なし');
+      if(css.length<t.min||css.length>t.max) problems.push(t.css+'容量が想定外: '+css.length);
+    }
+    const text=fs.readFileSync(path.join(ROOT,t.page),'utf8');
+    const count=text.split(t.href).length-1;
+    if(count!==1) problems.push(t.page+' 参照が1件でない: '+count);
+    const head=text.split('</head>')[0];
+    for(const m of head.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)){
+      if(m[1].length>1100) problems.push(t.page+' headに大容量インラインstyle残存: '+m[1].length);
+    }
+    if(count===1 && text.indexOf(t.href)>text.indexOf(t.after)) problems.push(t.page+' CSS順序が'+t.after+'より後');
+  }
+  if(problems.length===0) pass('会社概要・買主CSSの外部化 OK');
+  else fail(`会社概要・買主CSSの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const about=(text.match(/\/assets\/about\.css\?v=20261226a/g)||[]).length;
+  const buyer=(text.match(/\/assets\/buyer\.css\?v=20261226a/g)||[]).length;
+  const okAbout = p==='about/index.html' ? about===1 : about===0;
+  const okBuyer = p==='buyer/index.html' ? buyer===1 : buyer===0;
+  if(!okAbout||!okBuyer) fail(`${p}: about/buyer CSS参照が想定外 (${about}/${buyer})`);
+  else pass(`${p}: about/buyer CSS参照 OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
