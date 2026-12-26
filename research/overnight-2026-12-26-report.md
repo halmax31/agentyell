@@ -1547,3 +1547,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第125節先行追加→53件失敗検出→修正後8321/8321、本番ツリーでも全パス。commit 70d86701 push済み。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・診断シート・書体不変、初期表示の解析・描画が止まらなくなる ④CTA○導線・計測（同意ゲート同期維持）・文言不変。法務文言/title/meta不変、/akiya/本文はスクリプト行のみ。
 - 本番反映：push直後時点で未反映（トップにdiag-loader defer 0件・体験査定フォントpreload 0件、トップ200・research/ 404維持）。第135〜137弾まとめて再確認要。
+
+## 第138弾 同期外部スクリプト全廃（consent.jsのみ例外・LIFF SDK含むdefer化）
+- 本番反映再確認：第135〜137弾は未反映のまま（line-admin.css／liff.js 404、トップにdiag-loader defer 0件、トップ200・research/ 404維持）。デプロイ遅れ継続。
+- 診断：head同期はconsent.js（同意ゲート、法務・計測のため同期維持）とLIFF SDK（liff／line-adminの2ページ、外部CDN）だけになったが、本文側にも同期外部スクリプトが429件残っていた（float-btn 233・district-search 114・blog-comment 14・area-reveal 12・data-mini 12・area-p0 11・lp-ad 6・単独ページ各1）。いずれも対象要素は配置済みで、deferでも実行は解析完了後・DOMContentLoaded前、文書順は維持される（form.js→form-callback.jsのGAS_URL依存、LIFF SDK→liff.js／line-admin.jsの依存とも順序不変。document.currentScriptもdeferで有効）。後続インラインが依存する箇所は全走査でなし（form追従CTA・taiken_viewは独立）。
+- 実行：同期外部スクリプト429件（268ファイル）へdefer付与。生成器bake-area-p0／bake-data／build-ad-lp／build-cms／build-lpとテンプレsell/index.htmlもdefer形式へ同期し再生成で戻らない。既存verifyの正確タグ期待値もdefer形式へ更新。
+- 検証：テスト空間（git worktree）でverify第126節先行追加→52件失敗検出→修正後8389/8389、本番ツリーでも全パス。commit 4cbf6fb9 push済み（他作業research除外）。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・挙動不変、HTML解析がスクリプト読込で止まらなくなる ④CTA○導線・計測（同意ゲート同期維持）・文言不変。法務文言/title/meta不変、/akiya/本文はスクリプト行のみ。
+- 本番反映：push直後時点で未反映（トップにfloat-btn defer 0件、トップ200・research/ 404維持）。第135〜138弾まとめて再確認要。
