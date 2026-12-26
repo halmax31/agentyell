@@ -237,7 +237,7 @@ footer .brand{color:var(--ink);font-size:17px}
   <div class="stat"><b>1<i>人</i></b><span>代表が一貫担当</span></div>
   <div class="stat"><b>0<i>円</i></b><span>相談・査定</span></div>
 </div>
-${front?`<section class="fronttrust" aria-label="相談相手と安心材料"><div class="fronttrust-in"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" width="504" height="672" loading="lazy" decoding="async"><div><p class="who2"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">川西拠点・相談から成約まで一貫担当</span><span class="nb">｜兵庫県知事免許（1）第300618号</span></p><p class="perm">${sent(d.trustFront.permission)}</p></div></div><div class="front-perms"><p>売らなくてもいい</p><p>電話は希望したときだけ</p><p>${brk(d.trustFront.unfinished)}</p></div></section>`:''}<div class="wrap">
+${front?`<section class="fronttrust" aria-label="相談相手と安心材料"><div class="fronttrust-in"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="代表 瀧幸治" width="504" height="672" loading="lazy" decoding="async"><div><p class="who2"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">川西拠点・相談から成約まで一貫担当</span><span class="nb">｜兵庫県知事免許（1）第300618号</span></p><p class="perm">${sent(d.trustFront.permission)}</p></div></div><div class="front-perms"><p>売らなくてもいい</p><p>電話は希望したときだけ</p><p>${brk(d.trustFront.unfinished)}</p></div></section>`:''}<div class="wrap">
 ${sec('01', '当てはまるものだけで大丈夫だよ', '当てはまりますか？', `${checks}
   <div class="hintbox"><div class="hint-num" id="hint-num">0</div><p id="hint" role="status" aria-live="polite">当てはまるものに印を付けてね。次にやること1つだけ整理するよ。相談の義務はないよ。</p></div>
   <div class="exitbox" id="exitbox" aria-live="polite">
@@ -259,7 +259,7 @@ ${sec('02', d.timelineTitle + 'を見よう', esc(d.timelineTitle), timeline)}
 ${sec('03', '売り方、比べてみよう', '売り方を比べると', compare)}
 ${sec('04', '迷っていても大丈夫だよ', 'まだ迷っていても大丈夫です', `<div class="reassure"><video controls preload="none" poster="/assets/video/about-top60-web-poster.jpg?v=20261226" playsinline src="/assets/video/about-top60-web.mp4?v=20261226" width="854" height="480" aria-label="代表紹介動画（約60秒）"><track kind="captions" src="/assets/video/about-top60-ja.vtt?v=20261226" srclang="ja" label="日本語字幕"></video><div class="reassure-points"><p><b>売る・売らないは後でいい</b><span>まずは期限と選択肢を整理します。</span></p><p><b>相談だけでも歓迎</b><span>話を聞いてから決めてください。</span></p><p><b>しつこい営業はしません</b><span>代表が1件ずつ向き合います。</span></p></div></div>`)}
 ${sec('05', '相談相手を紹介するね', '相談相手について', `<div class="trust">
-  <div class="trust-ph"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" width="504" height="672" loading="lazy" decoding="async"></div>
+  <div class="trust-ph"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="代表 瀧幸治" width="504" height="672" loading="lazy" decoding="async"></div>
   <div><blockquote>「分からないことは、<br>一緒に考えていきましょう」</blockquote>
   <p class="who"><b>代表　瀧幸治</b>（宅地建物取引士）<br><span class="nb">兵庫県知事免許（1）第300618号</span><br>知識はAI、成約数は大手、経験は老舗に敵いません。<br class="br-pc">だからこそ、1件ずつ丁寧に向き合います。</p></div></div>`)}
 ${sec('06', '気になる質問に答えるね', 'よくある質問', faq)}

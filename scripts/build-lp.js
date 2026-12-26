@@ -178,7 +178,7 @@ function lpTrustSec(lp) {
 <h2 class="lp-h2">声の数より、<br>成約の事実で選んでください</h2>
 <div class="lp-voices">${LP_VOICES.map((v) => `<figure class="lp-voice"><div class="lp2-voice-who"><span class="lp2-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="8" fill="#F5B8D0"/><path d="M8 42c2-8 8-12 16-12s14 4 16 12" fill="#1C3B8C"/></svg></span><figcaption>${esc(v.kind)}　${esc(v.name)}</figcaption></div><blockquote>${esc(v.text)}</blockquote></figure>`).join('')}</div>
 <p class="lp-note">掲載の許可をいただいた声のうち2件を抜粋しています（一部（中略）。全件は下のリンクから）。<a href="/voice/">すべてのお客様の声を見る →</a></p>
-<div class="lp-rep"><img src="/assets/img/koji-rep.jpg" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
+<div class="lp-rep"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
 <div><p class="lp-rep-name">代表　瀧幸治<span>宅地建物取引士（国家資格）</span></p>
 <p>正直に言います。知識はAI、成約数は大手、経験は老舗に敵いません。</p><p>それでも「分からない」を調べずに終わらせないこと、一人で急がず伴走することは、うちの約束です。</p><p>相談だけでも大歓迎です。</p></div></div>
 ${lp === 'urenai' ? '' : lpVideoFig()}`);
@@ -1093,7 +1093,7 @@ ${sec('trust', 'lp2-sec lp-sec-warm', `${eeruGuide('うちのことも、少し�
 <p class="lp-body">${esc(evLabel)}</p>
 <div class="lp-cases">${caseCard(ev, { big: true})}</div>
 <p class="lp-note">※ 成約実績は、売主様・買主様の同意を得たものだけを掲載しています。所在地は町名までです。<a href="/results/">すべての成約実績を見る →</a></p>
-<div class="lp-rep"><img src="/assets/img/koji-rep.jpg" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
+<div class="lp-rep"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="代表・瀧幸治" width="504" height="672" loading="lazy">
 <div><p class="lp-rep-name">代表　瀧幸治<span>宅地建物取引士（国家資格）／兵庫県知事免許（1）第300618号</span></p>
 <p>知識はAI、成約数は大手、経験は老舗に敵いません。「分からない」を調べずに終わらせないのが、うちの約束です。</p></div></div>
 <figure class="lp-voice lp2-voice"><div class="lp2-voice-who"><span class="lp2-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="17" r="8" fill="#F5B8D0"/><path d="M8 42c2-8 8-12 16-12s14 4 16 12" fill="#1C3B8C"/></svg></span><figcaption>${esc(voice.kind)}　${esc(voice.name)}</figcaption></div><blockquote>${esc(voiceOne)}</blockquote><p class="lp2-voice-link"><a href="/voice/">すべてのお客様の声を見る →</a></p></figure>
@@ -1887,7 +1887,7 @@ function ixTrust(lang) {
   const T = IX_TRUST[lang];
   const V = IX_VIDEO[lang];
   return ixSec('trust', '', `${ixKick(T.kicker)}<h2 class="ix-h2">${T.h2}</h2>
-<div class="ix-rep"><img src="/assets/img/koji-rep.jpg" alt="Koji Taki" width="504" height="672" loading="lazy"><p>${T.rep}</p></div>
+<div class="ix-rep"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="Koji Taki" width="504" height="672" loading="lazy"><p>${T.rep}</p></div>
 <figure class="ix-video"><p class="ix-video-h">${V.h}</p><video class="ix-video-el" controls preload="none" playsinline poster="/assets/video/about-15s-web-poster.jpg?v=20261226" width="1280" height="720" aria-label="${V.aria}"><source src="/assets/video/about-15s-web.mp4?v=20261226" type="video/mp4"></video><figcaption>${V.cap}</figcaption></figure>
 <div class="ix-faq">${T.faq.map((f) => `<details open><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>`);
 }

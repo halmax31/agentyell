@@ -1399,6 +1399,34 @@ for (const p of PAGES) {
   else fail(`${p}: ${[...new Set(bad)].join(', ')}`);
 }
 
+section('61. 代表写真のsrcset');
+{
+  // 代表写真koji-rep.jpg（504px・62KB）は表示が最大240px・多くは64〜132pxなのに
+  // 全箇所で原寸を読んでいた。252px/336px WebPのsrcsetで読込量を減らす。
+  const problems = [];
+  const orig = fs.statSync(path.join(ROOT, 'assets/img/koji-rep.jpg')).size;
+  for (const w of [252, 336]) {
+    const f = path.join(ROOT, `assets/img/koji-rep-${w}.webp`);
+    if (!fs.existsSync(f)) problems.push(`koji-rep-${w}.webp実体なし`);
+    else if (fs.statSync(f).size >= orig) problems.push(`koji-rep-${w}.webpが原寸以上`);
+  }
+  for (const g of ['scripts/bake-area-p0.js', 'scripts/build-ad-lp.js', 'scripts/build-cms.js', 'scripts/build-lp.js']) {
+    const gen = fs.readFileSync(path.join(ROOT, g), 'utf8');
+    if (/koji-rep\.jpg"(?! srcset=)/.test(gen)) problems.push(`${g}: srcsetなし代表写真参照あり`);
+  }
+  if (problems.length === 0) pass(`代表写真252/336px WebP < 原寸${orig}B・生成器配線 OK`);
+  else fail(`代表写真srcset: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = [];
+  for (const m of text.matchAll(/<img[^>]*src="\/assets\/img\/koji-rep\.jpg"[^>]*>/g)) {
+    if (!/srcset="\/assets\/img\/koji-rep-252\.webp 252w, \/assets\/img\/koji-rep-336\.webp 336w, \/assets\/img\/koji-rep\.jpg 504w" sizes="/.test(m[0])) bad.push('srcset/sizesなし');
+  }
+  if (bad.length === 0) pass(`${p}: 代表写真srcset OK`);
+  else fail(`${p}: ${[...new Set(bad)].join(', ')}`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

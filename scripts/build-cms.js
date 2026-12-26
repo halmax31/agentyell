@@ -1187,7 +1187,7 @@ function resultsPage(list, reviewsByCase, props) {
     <p class="rs-hero-label">Track Record</p>
     <h1>売れないと言われた家にも、<br>理由がある。</h1>
     <p class="rs-hero-sub">理由が分かれば、売り方は変えられます。<br>AGEnt-YeLLがお手伝いした成約実績の一部をご紹介します。</p>
-    <p class="rs-hero-rep"><img src="/assets/img/koji-rep.jpg" alt="代表 瀧幸治" width="504" height="672"><span>代表　瀧幸治（宅地建物取引士）</span></p>
+    <p class="rs-hero-rep"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="代表 瀧幸治" width="504" height="672"><span>代表　瀧幸治（宅地建物取引士）</span></p>
     <p class="rs-hero-note">※掲載は売主様・買主様の同意をいただいたもののみ。所在地は町名までとし、番地は掲載していません。</p>
   </div>
 </section>
