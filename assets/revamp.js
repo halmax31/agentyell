@@ -25,7 +25,7 @@
   function norm(s) {
     return String(s || '').normalize('NFKC').replace(/[\s\u3000]/g, '').replace(/[ァ-ヶ]/g, function (c) {
       return String.fromCharCode(c.charCodeAt(0) - 0x60);
-    }).replace(/[ゖゕ]/g,'か').replace(/け/g,'か').replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){return 'あいうえおつやゆよわ'['ぁぃぅぇぉっゃゅょゎ'.indexOf(c)]}).replace(/ー/g,'').normalize('NFD').replace(/[\u3099\u309a]/g,'').replace(/[、・,，\/／|｜+＋\-－‐‑‒–—―()（）「」『』【】［］\[\]〈〉《》"“”'‘’：:；;？?！!。…~〜＝=＆&＠@＃#＊*＿_＼\\]/g,'').replace(/[髙﨑澤濱邊邉齊齋桧蘆舘嶋嶌遙德廣惠靜寬乘龜龍櫻國圓萬兩條藏藥譯鐵錢關隱雜靈顏顯驅驗髮鹽麥黑點黨冨峯]/g,function(c){var m='髙高﨑崎澤沢濱浜邊辺邉辺齊斉齋斎桧檜蘆芦舘館嶋島嶌島遙遥德徳廣広惠恵靜静寬寛乘乗龜亀龍竜櫻桜國国圓円萬万兩両條条藏蔵藥薬譯訳鐵鉄錢銭關関隱隠雜雑靈霊顏顔顯顕驅駆驗験髮髪鹽塩麥麦黑黒點点黨党冨富峯峰';return m[m.indexOf(c)+1]}).toLowerCase();
+    }).replace(/[ゖゕ]/g,'か').replace(/け/g,'か').replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){return 'あいうえおつやゆよわ'['ぁぃぅぇぉっゃゅょゎ'.indexOf(c)]}).replace(/ー/g,'').normalize('NFD').replace(/[\u3099\u309a]/g,'').replace(/[、・,，\/／|｜+＋\-－‐‑‒–—―()（）「」『』【】［］\[\]〈〉《》"“”'‘’：:；;？?！!。…~〜＝=＆&＠@＃#＊*＿_＼\\]/g,'').replace(/[髙﨑澤濱邊邉齊齋桧蘆舘嶋嶌遙德廣惠靜寬乘龜龍櫻國圓萬兩條藏藥譯鐵錢關隱雜靈顏顯驅驗髮鹽麥黑點黨冨峯]/g,function(c){var m='髙高﨑崎澤沢濱浜邊辺邉辺齊斉齋斎桧檜蘆芦舘館嶋島嶌島遙遥德徳廣広惠恵靜静寬寛乘乗龜亀龍竜櫻桜國国圓円萬万兩両條条藏蔵藥薬譯訳鐵鉄錢銭關関隱隠雜雑靈霊顏顔顯顕驅駆驗験髮髪鹽塩麥麦黑黒點点黨党冨富峯峰';return m[m.indexOf(c)+1]}).replace(/(\d)千/g,'$1000').replace(/(\d)百/g,'$100').replace(/(\d)十/g,'$10').replace(/[〇一二三四五六七八九十百千]+/g,function(m){var d='〇一二三四五六七八九',u={'十':10,'百':100,'千':1000},n=0,c=0;for(var i=0;i<m.length;i++){var ch=m[i];if(u[ch]){n+=(c||1)*u[ch];c=0}else c=d.indexOf(ch)}return String(n+c)})/*漢数字ゆれ（「三千万円」「一丁目」等）*/.toLowerCase();
   }
 
   /* 市別データ取得（表示中の市だけ。失敗時は次回リトライできるよう戻す） */
