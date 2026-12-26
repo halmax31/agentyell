@@ -1274,3 +1274,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第74節追加で4853/4853パス。commit eb0523ce（2ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目不変②数字・図表○既存維持③感覚読み○表示不変、デプロイ・配信容量だけ削減④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（about-full90.mp4 200のまま・about-15s-854.mp4 404・トップ200）。第79〜86弾まとめて再確認要（原寸が404になり、Web版が200になること）。
+
+## 第87弾：LINEスタンプ画像の512px版
+- 本番反映再確認（第79〜86弾）：未反映のまま。sell-living-860／area-kobe-400／about-full90-web／about-15s-854／worry-zanchibutsu-30s-web／taiken/eeru-loop-180とも404、原寸about-full90.mp4は200のまま、/area/に400w 0件、トップ200・Last-Modified 2026-12-26 00:13 UTC、research/ 404維持。デプロイ遅れ継続。
+- 診断：LINEスタンプ風画像8枚（GASがURLを組み立ててLINE画像メッセージで送信）は表示が最大でも約240px幅なのに、1024x1024・199〜332KB（合計2,251,302B）のPNGを送っていた。追跡HTMLからの参照は0件で、未使用資産走査で発見（GAS動的参照のため除外対象ではない）。
+- 修正：512x512（2倍表示対応）へ縮小し合計1,081,635B（約52%削減）。表示240pxの前後比較でPSNR 48.0〜49.3dB。URL不変のためGAS側変更なし。
+- 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第75節追加で4921/4921パス。commit 5d49bbeb（9ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目同一（PSNR 48dB超）②数字・図表○既存維持③感覚読み○表示不変、LINEでの画像読込が軽くなる④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で要再確認（line-stamps/thanks.pngが約147KBになること）。第79〜87弾まとめて再確認要。
