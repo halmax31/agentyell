@@ -2415,6 +2415,47 @@ for (const p of PAGES) {
   else pass(`${p}: area-p0.css参照 OK`);
 }
 
+section('91. lp-ad共通CSSの外部化');
+{
+  // lp-ad6ページへ共通style（12,626B）が複製されていた（うち2ページはtrust-front追加分付き）。
+  // 同じ位置のlinkへ置き換え、trust追加分だけ小styleに残し、カスケード順序と宣言を変えない。
+  const problems = [];
+  const cssPath = path.join(ROOT, 'assets/lp-ad.css');
+  if (!fs.existsSync(cssPath)) problems.push('assets/lp-ad.cssなし');
+  else {
+    const css = fs.readFileSync(cssPath, 'utf8');
+    for (const needle of [':root{--ink:#14204a', '.hero{min-height:88svh}', '@media(max-width:430px)']) {
+      if (!css.includes(needle)) problems.push('lp-ad.cssに ' + needle + ' なし');
+    }
+    if (css.includes('.fronttrust')) problems.push('lp-ad.cssにtrust-front混入');
+    if (css.length < 12400 || css.length > 12800) problems.push('lp-ad.css容量が想定外: ' + css.length);
+  }
+  const LP_AD = ['akiya-hochi','akiya-kaitori','nimotsu-sonomama','sozoku-jikka','urenai-ie','zeikin-fuan'];
+  let linked = 0;
+  for (const slug of LP_AD) {
+    const text = readPage('lp-ad/' + slug + '/index.html');
+    const count = (text.match(/\/assets\/lp-ad\.css\?v=20261226a/g) || []).length;
+    if (count === 1) linked++; else problems.push(slug + ' lp-ad.css参照が1件でない: ' + count);
+    if (text.includes(':root{--ink:#14204a')) problems.push(slug + ' 共通style残存');
+    const trust = slug === 'akiya-kaitori' || slug === 'nimotsu-sonomama';
+    if (trust !== text.includes('/* trust-front')) problems.push(slug + ' trust-front有無が想定外');
+    if (!text.includes('/assets/lp-ad.css?v=20261226a">' + (trust ? '<style>/* trust-front' : '<link rel="stylesheet" href="/assets/site-polish.css'))) problems.push(slug + ' link位置が想定外');
+  }
+  if (linked !== 6) problems.push('lp-ad.css参照が6ページでない: ' + linked);
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-ad-lp.js'), 'utf8');
+  if (!gen.includes('/assets/lp-ad.css?v=20261226a')) problems.push('生成器build-ad-lpにlp-ad.css参照なし');
+  if (gen.includes(':root{--ink:#14204a')) problems.push('生成器build-ad-lpに共通宣言残存');
+  if (problems.length === 0) pass('lp-ad共通CSSの外部化 OK');
+  else fail(`lp-ad共通CSSの外部化: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const count = (text.match(/\/assets\/lp-ad\.css\?v=20261226a/g) || []).length;
+  const expected = /^lp-ad\/(akiya-hochi|akiya-kaitori|nimotsu-sonomama|sozoku-jikka|urenai-ie|zeikin-fuan)\/index\.html$/.test(p) ? 1 : 0;
+  if (count !== expected) fail(`${p}: lp-ad.css参照が想定外 (${count})`);
+  else pass(`${p}: lp-ad.css参照 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
