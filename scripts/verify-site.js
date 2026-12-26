@@ -641,7 +641,7 @@ section('24. 査定フォームのエラー読み上げ');
 
 section('25. 動的表示の読み上げ（管理相談・口コミ入力・体験査定ダイアログ）');
 {
-  const kanri = readPage('akiya/kanri/index.html');
+  const kanri = readPage('akiya/kanri/index.html') + (fs.existsSync(path.join(ROOT,'assets/kanri-form.js')) ? fs.readFileSync(path.join(ROOT,'assets/kanri-form.js'),'utf8') : '');
   const voice = readPage('voice/index.html') + (fs.existsSync(path.join(ROOT,'assets/voice.js')) ? fs.readFileSync(path.join(ROOT,'assets/voice.js'),'utf8') : '');
   const taiken = readPage('taiken/index.html') + (fs.existsSync(path.join(ROOT,'assets/taiken.js')) ? fs.readFileSync(path.join(ROOT,'assets/taiken.js'),'utf8') : '');
   const problems = [];
@@ -805,7 +805,7 @@ section('34. 折り返し依頼の結果・エラー読み上げ');
 {
   const problems = [];
   for (const [file, suffix] of [['index.html','top'],['form/index.html','form']]) {
-    const text = fs.readFileSync(path.join(ROOT, file), 'utf8') + (file==='form/index.html' && fs.existsSync(path.join(ROOT,'assets/form.js')) ? fs.readFileSync(path.join(ROOT,'assets/form.js'),'utf8') : '') + (file==='index.html' && fs.existsSync(path.join(ROOT,'assets/home.js')) ? fs.readFileSync(path.join(ROOT,'assets/home.js'),'utf8') : '');
+    const text = fs.readFileSync(path.join(ROOT, file), 'utf8') + (file==='form/index.html' && fs.existsSync(path.join(ROOT,'assets/form.js')) ? fs.readFileSync(path.join(ROOT,'assets/form.js'),'utf8') : '') + (file==='form/index.html' && fs.existsSync(path.join(ROOT,'assets/form-callback.js')) ? fs.readFileSync(path.join(ROOT,'assets/form-callback.js'),'utf8') : '') + (file==='index.html' && fs.existsSync(path.join(ROOT,'assets/home.js')) ? fs.readFileSync(path.join(ROOT,'assets/home.js'),'utf8') : '');
     if (!text.includes(`id="cb-err-${suffix}" role="alert"`)) problems.push(`${file}: cb-err role=alertなし`);
     if (!text.includes(`id="cb-done-${suffix}" role="status" tabindex="-1"`)) problems.push(`${file}: cb-done role=statusなし`);
     if (!text.includes("telEl.setAttribute('aria-invalid','true')")) problems.push(`${file}: aria-invalidなし`);
@@ -3372,6 +3372,41 @@ for(const p of PAGES){
   if(!ok) fail(`${p}: akiya.js/partners.js参照が想定外 (${a}/${q})`);
   else pass(`${p}: akiya.js/partners.js参照 OK`);
 }
+
+
+section('117. 管理相談・折り返し依頼スクリプトの外部化');
+{
+  const problems=[];
+  const specs=[
+    {js:'assets/kanri-form.js',page:'akiya/kanri/index.html',needles:['management-form','management_inquiry','management_consult_submit'],min:2600,max:3300,inline:"getElementById('management-form')"},
+    {js:'assets/form-callback.js',page:'form/index.html',needles:['cb-form-form','callback_submit','GAS_URL'],min:1600,max:2200,inline:"getElementById('cb-form-form')"},
+  ];
+  for(const sp of specs){
+    const jsPath=path.join(ROOT,sp.js);
+    if(!fs.existsSync(jsPath)) problems.push(sp.js+'なし');
+    else {
+      const js=fs.readFileSync(jsPath,'utf8');
+      for(const needle of sp.needles) if(!js.includes(needle)) problems.push(sp.js+'に '+needle+' なし');
+      if(js.length<sp.min||js.length>sp.max) problems.push(sp.js+'容量が想定外: '+js.length);
+    }
+    const text=fs.readFileSync(path.join(ROOT,sp.page),'utf8');
+    const href='/'+sp.js+'?v=20261226a';
+    const n=text.split('<script src="'+href+'"></script>').length-1;
+    if(n!==1) problems.push(sp.page+' '+href+'参照が1件でない: '+n);
+    if(text.includes(sp.inline)) problems.push(sp.page+' インラインスクリプト残存');
+  }
+  if(problems.length===0) pass('管理相談・折り返し依頼スクリプトの外部化 OK');
+  else fail(`管理相談・折り返し依頼スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const a=(text.match(/\/assets\/kanri-form\.js\?v=20261226a/g)||[]).length;
+  const q=(text.match(/\/assets\/form-callback\.js\?v=20261226a/g)||[]).length;
+  const ok=(p==='akiya/kanri/index.html'?a===1:a===0)&&(p==='form/index.html'?q===1:q===0);
+  if(!ok) fail(`${p}: kanri-form.js/form-callback.js参照が想定外 (${a}/${q})`);
+  else pass(`${p}: kanri-form.js/form-callback.js参照 OK`);
+}
+
 
 
 // ---------- Summary ----------
