@@ -1706,6 +1706,29 @@ for (const p of PAGES) {
 }
 
 
+
+section('71. エールくんループ動画の180px版');
+{
+  // 表示は60x78px(taiken)・64x64px(urenai)なのに360x640原寸を配信し、
+  // taikenはmp4(108KB)より重いwebm(157KB)を先に選んでいた。
+  // 180x320版(59KB・表示60pxでPSNR40dB超)+ポスター180px版(4.9KB)へ差し替え。
+  const problems = [];
+  for (const f of ['eeru-loop-180.mp4','eeru-loop-poster-180.webp']) {
+    const fp = path.join(ROOT, 'taiken', f);
+    if (!fs.existsSync(fp)) problems.push(`${f} 実体なし`);
+    else if (fs.statSync(fp).size > 70000) problems.push(`${f} が70KB超`);
+  }
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-lp.js'), 'utf8');
+  if (!gen.includes('eeru-loop-180.mp4')) problems.push('build-lp.js 未同期');
+  if (problems.length === 0) pass('エールくんループ180px版 OK');
+  else fail(`エールくんループ180px版: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (/eeru-loop\.(mp4|webm)|eeru-loop-poster\.webp/.test(text)) fail(`${p}: 原寸ループ動画が残存`);
+  else pass(`${p}: 原寸ループ動画なし OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

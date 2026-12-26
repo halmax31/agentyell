@@ -931,7 +931,7 @@ body[data-lp="urenai"] a:focus-visible,body[data-lp="urenai"] .lp2-check-in:focu
  }
 })();
 </script>`;
-  const checkSec = sec('check', 'lp-sec-warm', `<div class="lp2-guide"><video aria-hidden="true" tabindex="-1" src="/taiken/eeru-loop.mp4" poster="/taiken/eeru-loop-poster.webp" width="64" height="64" muted loop playsinline preload="metadata"></video><p>まず、当てはまるか見てみよう。</p></div>
+  const checkSec = sec('check', 'lp-sec-warm', `<div class="lp2-guide"><video aria-hidden="true" tabindex="-1" src="/taiken/eeru-loop-180.mp4" poster="/taiken/eeru-loop-poster-180.webp" width="64" height="64" muted loop playsinline preload="metadata"></video><p>まず、当てはまるか見てみよう。</p></div>
 <h2 class="lp-h2">当てはまる？チェック</h2>
 <ul class="lp2-checks">${types.map((t) => { const n = R.filter((r) => tagsOf(r).some((x) => t[1].includes(x.id))).length; const anchor = t[1].find((id) => groups.some((g) => g.id === id)); return `<li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="${esc(t[0])}" data-n="${n}" data-href="${anchor ? '#tag-' + anchor : '#ev'}"><span class="lp2-box" aria-hidden="true"></span><span>${esc(t[0])}</span></label></li>`; }).join('')}</ul>
 <p class="lp2-check-hint">当てはまるものにチェックしてみてください。</p>
