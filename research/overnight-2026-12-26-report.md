@@ -1170,3 +1170,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第61節追加で3969/3969パス。commit fe8440d8（40ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目同一（並列比較済み）②数字・図表○既存維持 ③感覚読み○表示不変、初回表示が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：第71〜73弾ともデプロイ遅れで未反映（koji-rep-252.webp 404、トップにsrcset 0件、トップ200維持）。次回再確認要。
+
+### 第74弾：エリア10ページの未使用画像preload是正
+- 本番反映再確認：第71〜73弾は未反映のまま（トップのロゴ参照に版数なし・logo.webp 40,814B、akiya-overgrown-780.webp 404、koji-rep-252.webp 404、トップ200・Last-Modified 2026-12-26 00:00 UTC）。デプロイ遅れ継続。
+- 診断：画像preload全21件を走査し、エリア10ページ（池田以外）が本文で表示しない写真area-*.webp（73〜237KB、合計約1.46MB）をfetchpriority=highでpreloadしていた。参照はog:image/twitter:imageのみ。実際に表示するヒーロー背景area-bg-*.webp（13〜26KB）はpreload無しで、初回表示と帯域を奪い合っていた。池田だけ正しくarea-bgをpreloadしていた。
+- 実行：10ページのpreload先を実使用のarea-bg-*.webpへ差し替え（合計約178KB、差し引き約1.28MB分・1ページあたり約60〜212KBの無駄読込を解消）。テスト空間（git worktree）先行→本番ツリー適用。表示・文言・導線は不変。
+- 検証：verify-site第62節追加（PAGES全件で画像preloadがog/twitter以外でも参照されているか機械確認）で4037/4037パス。commit 91346754（11ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、ヒーロー背景が先に届く ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で未反映（area/kawanishi preloadは旧area-kawanishi.webpのまま、トップ200維持）。第71〜74弾まとめて再確認要。
