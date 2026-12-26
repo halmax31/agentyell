@@ -1234,3 +1234,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第69節追加で4513/4513パス。commit 460154bb（3ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目同一（並列比較済み） ②数字・図表○既存維持、字幕維持 ③感覚読み○表示不変、再生開始・通信量が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（about-full90-web.mp4 404、/about/は原寸参照のまま200維持）。第79〜81弾まとめて再確認要。
+
+## 第82弾：動画ポスターの854px版
+- 本番再確認：第79〜81弾は未反映（sell-living-860.webp／area-kobe-400.webp／about-full90-web.mp4とも404、/area/に400w 0件、/about/は原寸90秒参照のまま）。トップ・/about/ 200、research/ 404維持。デプロイ遅れ継続。
+- 診断：動画ポスター6枚（90秒1920px・108KB、15秒1280px・62KB、悩み30秒4本1280px・70〜153KB）が表示最大880px幅に対して原寸読込。preload="none"でもポスターは初期表示で取得される。
+- 実行：854x480版6枚（34〜91KB、表示390px前後比較PSNR 52.0〜55.0dB）を新設し16ページへ差し替え、video width/heightを854x480へ統一、生成器build-lp.js同期。テスト空間（git worktree）先行検証後に本番ツリー適用。
+- 検証：verify-site第70節追加で4581/4581パス。commit 20b4a1ad（24ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目同一（PSNR 52dB以上）②数字・図表○既存維持③感覚読み○表示不変、初期表示が軽くなる④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文はポスター属性のみ。
+- 残り：第79〜82弾の本番反映再確認（sell-living-860／area-kobe-400／about-full90-web／about-full90-web-posterが200、/area/に400w、/about/にWeb版参照）。
