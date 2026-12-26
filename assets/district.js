@@ -19,7 +19,7 @@
     }
     if (typeof window.clarity === 'function') window.clarity('event', 'district-' + action);
   }
-  var norm = function (s) { return String(s || '').normalize('NFKC').replace(/[\s\u3000]/g, '').replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }).toLowerCase(); };
+  var norm = function (s) { return String(s || '').normalize('NFKC').replace(/[\s\u3000]/g, '').replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }).replace(/[ゖゕ]/g,'か').replace(/け/g,'か').replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){return 'あいうえおつやゆよわ'['ぁぃぅぇぉっゃゅょゎ'.indexOf(c)]}).replace(/ー/g,'').normalize('NFD').replace(/[\u3099\u309a]/g,'').toLowerCase(); };
   var fmt = function (n) { return Math.round(n).toLocaleString('ja-JP'); };
   var man = function (yen) {
     var v = Math.round((yen / 10000) * 10) / 10;
