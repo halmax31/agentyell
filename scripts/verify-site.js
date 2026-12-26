@@ -2525,6 +2525,41 @@ for (const p of PAGES) {
   else pass(`${p}: simple.css参照 OK`);
 }
 
+section('94. 地区検索スクリプトの外部化');
+{
+  const problems=[];
+  const jsPath=path.join(ROOT,'assets/district-search.js');
+  if(!fs.existsSync(jsPath)) problems.push('assets/district-search.jsなし');
+  else {
+    const js=fs.readFileSync(jsPath,'utf8');
+    for(const needle of ['district-search','district-tbody','district-search-count','見つかりませんでした']) if(!js.includes(needle)) problems.push('district-search.jsに '+needle+' なし');
+    if(js.length<500||js.length>650) problems.push('district-search.js容量が想定外: '+js.length);
+  }
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8');
+  if(!gen.includes('/assets/district-search.js?v=20261226a')) problems.push('生成器が外部スクリプトを出さない');
+  const {execFileSync}=require('child_process');
+  const files=execFileSync('git',['ls-files','data/*/index.html'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n').filter(Boolean);
+  let linked=0;
+  for(const f of files){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    const hasSearch=text.includes('id="district-search"');
+    const count=(text.match(/\/assets\/district-search\.js\?v=20261226a/g)||[]).length;
+    if(hasSearch&&count===1) linked++;
+    if(hasSearch&&count!==1) problems.push(f+' 参照が1件でない: '+count);
+    if(!hasSearch&&count!==0) problems.push(f+' 検索なしなのに参照あり');
+    if(text.includes('var rows=document.querySelectorAll("#district-tbody tr")')) problems.push(f+' インライン検索残存');
+  }
+  if(linked!==114) problems.push('district-search.js参照が114ページでない: '+linked);
+  if(problems.length===0) pass('地区検索スクリプトの外部化 OK');
+  else fail(`地区検索スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const count=(text.match(/\/assets\/district-search\.js\?v=20261226a/g)||[]).length;
+  if(count!==0) fail(`${p}: district-search.js参照が想定外 (${count})`);
+  else pass(`${p}: district-search.js参照 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
