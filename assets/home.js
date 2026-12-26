@@ -13,7 +13,7 @@
   var sending=false;
   form.addEventListener('submit',function(e){
     e.preventDefault();if(sending)return;
-    var tel=(document.getElementById('cb-tel-top').value||'').replace(/[^0-9]/g,'');
+    var tel=(document.getElementById('cb-tel-top').value||'').normalize('NFKC').replace(/[^0-9]/g,'');
     var telEl=document.getElementById('cb-tel-top'),errEl=document.getElementById('cb-err-top');
     if(tel.length<10||tel.length>11){errEl.textContent='電話番号を正しく入力してください。';errEl.hidden=false;telEl.setAttribute('aria-invalid','true');telEl.setAttribute('aria-describedby','cb-err-top');telEl.focus();return;}
     errEl.hidden=true;telEl.removeAttribute('aria-invalid');telEl.removeAttribute('aria-describedby');

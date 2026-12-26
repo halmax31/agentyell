@@ -654,7 +654,7 @@ $("auxLink").href="https://agentyell.jp/form/?utm_source=taiken-satei&utm_medium
 
 /* 郵便番号 -> 住所（既存フォームと同じ住所検索サービス） */
 $("inZip").addEventListener("input",function(){
-var zip=this.value.replace(/[^0-9]/g,"");
+var zip=this.value.normalize("NFKC").replace(/[^0-9]/g,"");
 if(zip.length!==7){
 lastZip="";
 addrCity=""; addrTown="";

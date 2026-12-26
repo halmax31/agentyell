@@ -175,7 +175,7 @@
       <div class="field">
         <label for="f-zip"><span class="req">必須</span> 郵便番号（7桁）</label>
         <div class="zip-row">
-          <input type="text" id="f-zip" aria-required="true" placeholder="123-4567" maxlength="8" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9-]/g,'');if(this.value.replace(/-/g,'').length===7)doZipLookup()">
+          <input type="text" id="f-zip" aria-required="true" placeholder="123-4567" maxlength="8" inputmode="numeric" oninput="this.value=this.value.normalize('NFKC').replace(/[^0-9-]/g,'');if(this.value.replace(/-/g,'').length===7)doZipLookup()">
           <button type="button" class="zip-btn" onclick="doZipLookup()">住所検索</button>
         </div>
         <div class="zip-msg" id="zip-msg" role="status" aria-live="polite"></div>
@@ -447,7 +447,7 @@
 
 </div>
 
-<script src="/assets/form.js?v=20261226d" defer></script>
+<script src="/assets/form.js?v=20261226e" defer></script>
 
 <section class="qc-sec" data-section="quick-contact">
   <div class="qc-box">
@@ -467,7 +467,7 @@
     <p class="cb-note">折り返しは営業時間（10:00〜19:00／日曜・祝日除く）にお電話します。<br>※業者さまからの営業・勧誘は、ヘッダーの営業用番号へお願いします。査定フォームからの営業連絡には対応いたしかねます。</p>
   </div>
 </section>
-<script src="/assets/form-callback.js?v=20261226c" defer></script>
+<script src="/assets/form-callback.js?v=20261226d" defer></script>
 
 <!-- 手数料・費用の明示（トラックA 2026-12-11）: 法定上限と価格帯別計算例。事実のみ -->
 <section id="fee" data-section="fee" style="max-width:760px;margin:0 auto;padding:8px 5% 56px">

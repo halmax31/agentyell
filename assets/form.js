@@ -315,7 +315,7 @@ function enableManualAddr(focus){
 // 郵便番号検索（連打・訂正時は最後の検索だけ反映し、古い応答で住所を上書きしない）
 var zipLookupSeq=0;
 function doZipLookup(){
-  var zip=document.getElementById('f-zip').value.replace(/[^0-9]/g,'');
+  var zip=document.getElementById('f-zip').value.normalize('NFKC').replace(/[^0-9]/g,'');
   if(zip.length!==7){showMsg('7桁の郵便番号を入力してください','err');document.getElementById('f-zip').focus();return;}
 
   var seq=++zipLookupSeq;

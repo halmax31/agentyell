@@ -10,7 +10,7 @@
     var condition=document.getElementById('m-condition').value;
     var services=Array.prototype.map.call(form.querySelectorAll('input[name="services"]:checked'),function(x){return x.value;});
     var email=document.getElementById('m-email').value.trim();
-    var tel=document.getElementById('m-tel').value.trim();
+    var tel=document.getElementById('m-tel').value.trim().normalize('NFKC');
     if(!location)return showError('物件所在地を入力してください。市区町村・町名だけでも大丈夫です。','m-location');
     if(!condition)return showError('現在の状態を選択してください。分からない場合は「その他・分からない」で大丈夫です。','m-condition');
     if(!services.length)return showError('希望する管理内容を1つ以上選んでください。「まだ決めていない・相談だけ」でも大丈夫です。','m-location');
