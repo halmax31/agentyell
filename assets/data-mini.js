@@ -9,14 +9,16 @@ bs.classList.toggle("is-on",u==="sqm");bt.classList.toggle("is-on",u==="tsubo");
 bs.setAttribute("aria-pressed",u==="sqm"?"true":"false");bt.setAttribute("aria-pressed",u==="tsubo"?"true":"false");}
 bs.addEventListener("click",function(){setUnit("sqm");});
 bt.addEventListener("click",function(){setUnit("tsubo");});
-b.addEventListener("click",function(){var v=parseFloat(inp.value);var r=document.getElementById("mini-result");
+function calc(){var v=parseFloat(inp.value);var r=document.getElementById("mini-result");
 var sqm=unit==="sqm"?v:v*CONV;
-if(!v||v<=0||sqm>33058){r.textContent=unit==="sqm"?"土地の広さを㎡で入れてください（例：132）。":"土地の広さを坪で入れてください（例：40）。";return;}
+if(!v||v<=0||sqm>33058){document.getElementById("mini-next").hidden=true;r.textContent=unit==="sqm"?"土地の広さを㎡で入れてください（例：132）。":"土地の広さを坪で入れてください（例：40）。";return;}
 var med=+ds.med,lo=+ds.lo,hi=+ds.hi;
 var man=function(x){return Math.round(x/10000).toLocaleString("ja-JP");};
 r.innerHTML="土地だけなら <strong>約"+man(med*sqm)+"万円</strong> 前後"+(ds.showRange==="1"?"（幅の目安：約"+man(lo*sqm)+"万円〜約"+man(hi*sqm)+"万円）":"");
 var a=document.getElementById("mini-form-link");
 a.href=ds.form+"&area="+Math.round(sqm*100)/100+"&estimate="+Math.round(med*sqm);
 document.getElementById("mini-next").hidden=false;
-if(typeof gtag==="function")gtag("event","data_mini_calc",{district:ds.district,unit:unit});
-});})();
+if(typeof gtag==="function")gtag("event","data_mini_calc",{district:ds.district,unit:unit});}
+b.addEventListener("click",calc);
+inp.addEventListener("input",function(){document.getElementById("mini-next").hidden=true;});
+inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();calc();}});})();
