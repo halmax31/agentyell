@@ -3099,19 +3099,19 @@ section('109. lp-ad共通スクリプトの外部化');
   const slugs=['akiya-hochi','akiya-kaitori','nimotsu-sonomama','sozoku-jikka','urenai-ie','zeikin-fuan'];
   for(const slug of slugs){
     const text=fs.readFileSync(path.join(ROOT,'lp-ad',slug,'index.html'),'utf8');
-    const ref='<script src="/assets/lp-ad.js?v=20261226b" defer data-lp-slug="'+slug+'"></script>';
+    const ref='<script src="/assets/lp-ad.js?v=20261226c" defer data-lp-slug="'+slug+'"></script>';
     const count=text.split(ref).length-1;
     if(count!==1) problems.push(slug+' lp-ad.js参照が1件でない: '+count);
     if(text.includes("document.querySelectorAll('[data-cta]')")) problems.push(slug+' インラインlp-adスクリプト残存');
   }
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
-  if(!gen.includes('/assets/lp-ad.js?v=20261226b')) problems.push('build-ad-lp.js未同期');
+  if(!gen.includes('/assets/lp-ad.js?v=20261226c')) problems.push('build-ad-lp.js未同期');
   if(problems.length===0) pass('lp-ad共通スクリプトの外部化 OK');
   else fail(`lp-ad共通スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const n=(text.match(/\/assets\/lp-ad\.js\?v=20261226b/g)||[]).length;
+  const n=(text.match(/\/assets\/lp-ad\.js\?v=20261226c/g)||[]).length;
   const ok = p.startsWith('lp-ad/') ? n===1 : n===0;
   if(!ok) fail(`${p}: lp-ad.js参照が想定外 (${n})`);
   else pass(`${p}: lp-ad.js参照 OK`);
@@ -3146,13 +3146,13 @@ section('110. ブログコメント共通スクリプトの外部化');
   };
   for(const [page,post] of Object.entries(posts)){
     const text=fs.readFileSync(path.join(ROOT,page),'utf8');
-    const ref='<script src="/assets/blog-comment.js?v=20261226b" defer data-post="'+post+'"></script>';
+    const ref='<script src="/assets/blog-comment.js?v=20261226c" defer data-post="'+post+'"></script>';
     const count=text.split(ref).length-1;
     if(count!==1) problems.push(page+' blog-comment.js参照が1件でない: '+count);
     if(text.includes("type:'comment',post:'")) problems.push(page+' インラインコメントスクリプト残存');
   }
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-cms.js'),'utf8');
-  if(!gen.includes('/assets/blog-comment.js?v=20261226b')) problems.push('build-cms.js未同期');
+  if(!gen.includes('/assets/blog-comment.js?v=20261226c')) problems.push('build-cms.js未同期');
   if(problems.length===0) pass('ブログコメント共通スクリプトの外部化 OK');
   else fail(`ブログコメント共通スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
 }
@@ -3712,7 +3712,7 @@ section('126. 同期外部スクリプト全廃（consent.jsのみ例外・LIFF 
     if(text.indexOf('sdk.js')>text.indexOf(consumer)) problems.push(page+' 消費側がSDKより前');
   }
   // 生成器がdefer形式を出力すること（再生成で戻らない）
-  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226a" defer'],['scripts/bake-data.js','data-mini.js?v=20261226a" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226b" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226b" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
+  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226a" defer'],['scripts/bake-data.js','data-mini.js?v=20261226a" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226c" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226c" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
   for(const [g,needle] of gens){
     const gen=fs.readFileSync(path.join(ROOT,g),'utf8');
     if(!gen.includes(needle)) problems.push(g+' がdefer形式を出力しない: '+needle);
@@ -4309,7 +4309,7 @@ section('146. ブログコメント・管理相談送信のタイムアウト');
   if(!kh.includes('/assets/kanri-form.js?v=20261226b')) problems.push('kanri-form新版数なし');
   if(kh.includes('/assets/kanri-form.js?v=20261226a')) problems.push('kanri-form旧版数残存');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-cms.js'),'utf8');
-  if(!gen.includes('/assets/blog-comment.js?v=20261226b')) problems.push('build-cms blog-comment新版数なし');
+  if(!gen.includes('/assets/blog-comment.js?v=20261226c')) problems.push('build-cms blog-comment新版数なし');
   if(problems.length===0) pass('ブログコメント・管理相談送信のタイムアウト OK');
   else fail(`ブログコメント・管理相談送信タイムアウト: ${problems.slice(0,8).join(', ')}`);
 }
@@ -4339,7 +4339,7 @@ section('147. LP送信のタイムアウト');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
   if(!gen.includes('/assets/lp.js?v=20261226e')) problems.push('build-lp lp新版数なし');
   const gen2=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
-  if(!gen2.includes('/assets/lp-ad.js?v=20261226b')) problems.push('build-ad-lp lp-ad新版数なし');
+  if(!gen2.includes('/assets/lp-ad.js?v=20261226c')) problems.push('build-ad-lp lp-ad新版数なし');
   if(problems.length===0) pass('LP送信のタイムアウト OK');
   else fail(`LP送信タイムアウト: ${problems.slice(0,8).join(', ')}`);
 }
@@ -4439,6 +4439,32 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/taiken.js?v=20261226e')) fail(`${p}: 体験査定旧版数残存`);
   else pass(`${p}: 体験査定旧版数なし OK`);
+}
+
+
+
+section('152. ブログコメント・lp-adメールの二重送信防止');
+{
+  const problems=[];
+  const bc=fs.readFileSync(path.join(ROOT,'assets/blog-comment.js'),'utf8');
+  if(!bc.includes('if(sending)return')) problems.push('blog-comment送信中ガードなし');
+  if(!bc.includes('sending=true')) problems.push('blog-comment送信中フラグなし');
+  if(!bc.includes('sending=false')) problems.push('blog-comment失敗時解除なし');
+  const ad=fs.readFileSync(path.join(ROOT,'assets/lp-ad.js'),'utf8');
+  if(!ad.includes('if(mailSending)return')) problems.push('lp-ad送信中ガードなし');
+  if(!ad.includes('mailSending=true')) problems.push('lp-ad送信中フラグなし');
+  if(!ad.includes('mailSending=false')) problems.push('lp-ad解除なし');
+  const g1=fs.readFileSync(path.join(ROOT,'scripts/build-cms.js'),'utf8');
+  if(!g1.includes('/assets/blog-comment.js?v=20261226c')) problems.push('build-cms blog-comment新版数なし');
+  const g2=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
+  if(!g2.includes('/assets/lp-ad.js?v=20261226c')) problems.push('build-ad-lp lp-ad新版数なし');
+  if(problems.length===0) pass('ブログコメント・lp-adメールの二重送信防止 OK');
+  else fail(`二重送信防止: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/blog-comment.js?v=20261226b')||text.includes('/assets/lp-ad.js?v=20261226b')) fail(`${p}: 二重送信防止旧版数残存`);
+  else pass(`${p}: 二重送信防止旧版数なし OK`);
 }
 
 

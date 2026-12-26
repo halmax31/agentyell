@@ -128,7 +128,7 @@ ${sec('06', '気になる質問に答えるね', 'よくある質問', faq)}
 </section>
 </main>
 <footer><span class="brand">AGEnt-YeLL</span><br><span class="nb">合同会社エージェントエール</span>｜<span class="nb">兵庫県川西市火打1-20-10-1105</span><br><span class="nb">営業時間 月〜土 10:00〜19:00</span>（日曜・祝日休み）<br>電話 <a class="nb" href="tel:0727028043">072-702-8043</a></footer>
-<script src="/assets/lp-ad.js?v=20261226b" defer data-lp-slug="${d.slug}"></script></body></html>`;
+<script src="/assets/lp-ad.js?v=20261226c" defer data-lp-slug="${d.slug}"></script></body></html>`;
 }
 for (const d of data) {
   const dir = path.join(root, 'lp-ad', d.slug);
