@@ -1750,6 +1750,26 @@ for (const p of PAGES) {
 }
 
 
+section('73. 紹介動画15秒の854px版');
+{
+  // 表示は最大880px幅・width/height属性も854x480なのに1280x720原寸
+  // (896KB・音声94kbps)を11ページで配信していた。854x480・CRF28・
+  // 音声64kbps版(430KB、表示390pxでPSNR41dB超)へ差し替え。
+  const problems = [];
+  const fp = path.join(ROOT, 'assets/video/about-15s-854.mp4');
+  if (!fs.existsSync(fp)) problems.push('15秒854px版実体なし');
+  else if (fs.statSync(fp).size > 500000) problems.push('15秒854px版が500KB超');
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-lp.js'), 'utf8');
+  if (!gen.includes('about-15s-854.mp4')) problems.push('build-lp.js 未同期');
+  if (problems.length === 0) pass('紹介動画15秒854px版 OK');
+  else fail(`紹介動画15秒854px版: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (/about-15s-web\.mp4/.test(text)) fail(`${p}: 15秒原寸動画が残存`);
+  else pass(`${p}: 15秒原寸動画なし OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

@@ -171,7 +171,7 @@ const LP_VOICES = [
 // poster先行・preload=noneで初期表示の転送はposter(61KB)のみ、動画本体876KBは再生時。
 // urenaiはエールくんループ動画が既にあるため入れない（1ページ1本）。
 function lpVideoFig() {
-  return `<figure class="lp-video"><h3 class="lp-video-h">15秒で見る、代表と会社</h3><video class="lp-video-el" controls preload="none" playsinline poster="/assets/video/about-15s-poster-854.jpg?v=20261226" width="854" height="480" aria-label="会社紹介動画（15秒・音声が出ます）"><source src="/assets/video/about-15s-web.mp4?v=20261226" type="video/mp4"></video><figcaption>会社紹介（15秒・音声が出ます）</figcaption></figure>`;
+  return `<figure class="lp-video"><h3 class="lp-video-h">15秒で見る、代表と会社</h3><video class="lp-video-el" controls preload="none" playsinline poster="/assets/video/about-15s-poster-854.jpg?v=20261226" width="854" height="480" aria-label="会社紹介動画（15秒・音声が出ます）"><source src="/assets/video/about-15s-854.mp4?v=20261226" type="video/mp4"></video><figcaption>会社紹介（15秒・音声が出ます）</figcaption></figure>`;
 }
 function lpTrustSec(lp) {
   return sec('trust', 'lp-sec-warm', `${kicker('お客様の声と、代表のこと')}
@@ -1888,7 +1888,7 @@ function ixTrust(lang) {
   const V = IX_VIDEO[lang];
   return ixSec('trust', '', `${ixKick(T.kicker)}<h2 class="ix-h2">${T.h2}</h2>
 <div class="ix-rep"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="Koji Taki" width="504" height="672" loading="lazy"><p>${T.rep}</p></div>
-<figure class="ix-video"><p class="ix-video-h">${V.h}</p><video class="ix-video-el" controls preload="none" playsinline poster="/assets/video/about-15s-poster-854.jpg?v=20261226" width="854" height="480" aria-label="${V.aria}"><source src="/assets/video/about-15s-web.mp4?v=20261226" type="video/mp4"></video><figcaption>${V.cap}</figcaption></figure>
+<figure class="ix-video"><p class="ix-video-h">${V.h}</p><video class="ix-video-el" controls preload="none" playsinline poster="/assets/video/about-15s-poster-854.jpg?v=20261226" width="854" height="480" aria-label="${V.aria}"><source src="/assets/video/about-15s-854.mp4?v=20261226" type="video/mp4"></video><figcaption>${V.cap}</figcaption></figure>
 <div class="ix-faq">${T.faq.map((f) => `<details open><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div>`);
 }
 
