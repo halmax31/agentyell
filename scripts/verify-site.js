@@ -2628,6 +2628,42 @@ for(const p of PAGES){
   else pass(`${p}: area-p0.js参照 OK`);
 }
 
+section('97. フロートボタン表示スクリプトの外部化');
+{
+  const problems=[];
+  const jsPath=path.join(ROOT,'assets/float-btn.js');
+  if(!fs.existsSync(jsPath)) problems.push('assets/float-btn.jsなし');
+  else {
+    const js=fs.readFileSync(jsPath,'utf8');
+    for(const needle of ['float-btn-container','scroll-down','window.scrollY >= 400']) if(!js.includes(needle)) problems.push('float-btn.jsに '+needle+' なし');
+    if(js.length<250||js.length>500) problems.push('float-btn.js容量が想定外: '+js.length);
+  }
+  for(const g of ['scripts/build-cms.js','scripts/bake-data.js','scripts/build-lp.js']){
+    const gen=fs.readFileSync(path.join(ROOT,g),'utf8');
+    if(!gen.includes('float-btn')) problems.push(g+'がfloat-btn.jsを出力しない');
+    if(gen.includes('// Float Button')) problems.push(g+'にインライン残存');
+  }
+  const {execFileSync}=require('child_process');
+  const files=execFileSync('git',['ls-files','*.html'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n').filter(Boolean);
+  let linked=0;
+  for(const f of files){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    const count=(text.match(/\/assets\/float-btn\.js\?v=20261226a/g)||[]).length;
+    if(count===1) linked++;
+    if(count>1) problems.push(f+' 参照が複数: '+count);
+    if(text.includes('// Float Button')) problems.push(f+' インライン残存');
+  }
+  if(linked!==233) problems.push('float-btn.js参照が233ページでない: '+linked);
+  if(problems.length===0) pass('フロートボタン表示スクリプトの外部化 OK');
+  else fail(`フロートボタン表示スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const count=(text.match(/\/assets\/float-btn\.js\?v=20261226a/g)||[]).length;
+  if(count>1||text.includes('// Float Button')) fail(`${p}: float-btn参照が想定外 (${count})`);
+  else pass(`${p}: float-btn参照 OK`);
+}
+
 
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);

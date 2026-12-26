@@ -282,7 +282,7 @@ function loadTemplate(root) {
   const footer = ((src.match(/<!-- Float Button Container -->[\s\S]*?<\/footer>/) || [''])[0])
     .replace('<img src="/assets/img/logo-400.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55">',
       '<img src="/assets/img/logo-400.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" loading="lazy" decoding="async">');
-  const script = (src.match(/<script>\s*\/\/ Float Button[\s\S]*?<\/script>/) || [''])[0];
+  const script = (src.match(/<script src=\"\/assets\/float-btn\.js\?v=20261226a\"><\/script>/) || [''])[0];
   return { head, header, footer, script };
 }
 
