@@ -376,12 +376,26 @@ const POST_THUMB_FALLBACK = {
   'souzoku-tochi-kokko-kizoku': '/assets/img/akiya-overgrown.webp',
   'jusho-henko-touki-gimuka': '/assets/img/form-documents.webp',
 };
+// 代替サムネイルに縮小版（-780/-860）がある場合はsrcsetでスマホの読込量を減らす
+function fallbackSrcset(src) {
+  if (!src.endsWith('.webp')) return '';
+  const base = src.slice(0, -5);
+  const cands = [];
+  for (const w of [780, 860]) {
+    const v = `${base}-${w}.webp`;
+    const d = localImageSize(v);
+    if (d && d.w === w) cands.push(`${v} ${w}w`);
+  }
+  const d0 = localImageSize(src);
+  if (d0 && cands.length) cands.push(`${src} ${d0.w}w`);
+  return cands.length > 1 ? ` srcset="${cands.join(', ')}" sizes="(max-width: 760px) 100vw, 400px"` : '';
+}
 function postCard(p, h) {
   const H = h || 'h3';
   const href = `/blog/${encodeURIComponent(postSlug(p))}/`;
   const fb = POST_THUMB_FALLBACK[postSlug(p)];
   const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}"${dimAttr(p.image)} loading="lazy" referrerpolicy="no-referrer">`
-    : fb ? `<img src="${fb}" alt="${esc(p.title)}（イメージ写真）"${dimAttr(fb)} loading="lazy">`
+    : fb ? `<img src="${fb}"${fallbackSrcset(fb)} alt="${esc(p.title)}（イメージ写真）"${dimAttr(fb)} loading="lazy">`
     : '<div class="cms-card-noimg">AGEnt-YeLL</div>';
   return `<article class="cms-card">
   <a class="cms-card-img" href="${href}" aria-hidden="true" tabindex="-1">${img}</a>

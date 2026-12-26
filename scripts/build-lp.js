@@ -384,7 +384,7 @@ function srcsetAttr(src, hero) {
   if (!src || !src.endsWith('.webp')) return '';
   const base = src.slice(0, -5).replace(/-(860|1080)$/, '');
   const cands = [];
-  for (const w of [860, 1080]) {
+  for (const w of [780, 860, 1080]) {
     const v = `${base}-${w}.webp`;
     const d = imgDim(v);
     if (d && d.w === w) cands.push(`${v} ${w}w`);

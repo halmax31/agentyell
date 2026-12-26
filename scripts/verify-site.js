@@ -1371,6 +1371,34 @@ for (const p of PAGES) {
   else fail(`${p}: 版数なしロゴ参照あり`);
 }
 
+section('60. ヒーロー背景・代替サムネイル画像のsrcset');
+{
+  // lp-ad6本のhero-bg（1080px・160KB）と草木空き家写真（1000px・181KB）は
+  // スマホでも原寸を読んでいた。縮小版（860px/780px）srcsetで読込量を減らす。
+  const problems = [];
+  const v780 = fs.statSync(path.join(ROOT, 'assets/img/akiya-overgrown-780.webp')).size;
+  const v1000 = fs.statSync(path.join(ROOT, 'assets/img/akiya-overgrown.webp')).size;
+  if (v780 >= v1000) problems.push(`780px版が原寸以上: ${v780} >= ${v1000}`);
+  for (const g of ['scripts/build-ad-lp.js', 'scripts/build-lp.js', 'scripts/build-cms.js']) {
+    const gen = fs.readFileSync(path.join(ROOT, g), 'utf8');
+    if (!/780|860/.test(gen)) problems.push(`${g}: 縮小版srcset配線なし`);
+  }
+  if (problems.length === 0) pass(`草木空き家780px版 ${v780}B < 原寸 ${v1000}B・生成器配線 OK`);
+  else fail(`ヒーロー画像srcset: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = [];
+  for (const m of text.matchAll(/<img[^>]*>/g)) {
+    const tag = m[0];
+    if (/class="hero-bg"/.test(tag) && !/srcset=/.test(tag)) bad.push('hero-bg srcsetなし');
+    if (/src="\/assets\/img\/akiya-overgrown\.webp"/.test(tag) && !/srcset=/.test(tag)) bad.push('akiya-overgrown srcsetなし');
+  }
+  if (/rel="preload" as="image" href="\/assets\/img\/akiya-overgrown\.webp"(?! imagesrcset)/.test(text)) bad.push('preload imagesrcsetなし');
+  if (bad.length === 0) pass(`${p}: ヒーロー画像srcset OK`);
+  else fail(`${p}: ${[...new Set(bad)].join(', ')}`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
