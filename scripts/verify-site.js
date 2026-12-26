@@ -3163,6 +3163,52 @@ for(const p of PAGES){
 }
 
 
+section('111. 地区ミニ査定共通スクリプトの外部化');
+{
+  const problems=[];
+  const jsPath=path.join(ROOT,'assets/data-mini.js');
+  if(!fs.existsSync(jsPath)) problems.push('assets/data-mini.jsなし');
+  else {
+    const js=fs.readFileSync(jsPath,'utf8');
+    for(const needle of ['mini-btn','ds.med','ds.showRange','data_mini_calc','土地だけなら' ,'mini-result']) if(!js.includes(needle)) problems.push('data-mini.jsに '+needle+' なし');
+    if(js.length<1200||js.length>2200) problems.push('data-mini.js容量が想定外: '+js.length);
+  }
+  const miniPages=[
+    'data/amagasaki/osho-nishimachi/index.html',
+    'data/kawanishi/higashi-tada/index.html',
+    'data/kawanishi/hiuchi/index.html',
+    'data/kawanishi/kamo/index.html',
+    'data/kawanishi/kushiro/index.html',
+    'data/kawanishi/minami-hanayashiki/index.html',
+    'data/kawanishi/nishitada/index.html',
+    'data/kawanishi/seiwadai-higashi/index.html',
+    'data/kawanishi/seiwadai-nishi/index.html',
+    'data/kawanishi/tadain/index.html',
+    'data/kyoto/higashiyama-fukuine-kakinomotocho/index.html',
+    'data/osaka/ikuno-tsuruhashi/index.html'
+  ];
+  for(const page of miniPages){
+    const text=fs.readFileSync(path.join(ROOT,page),'utf8');
+    const n=(text.match(/\/assets\/data-mini\.js\?v=20261226a/g)||[]).length;
+    if(n!==1) problems.push(page+' data-mini.js参照が1件でない: '+n);
+    if(text.includes('var med=')) problems.push(page+' インラインミニ査定スクリプト残存');
+    for(const attr of ['data-med=','data-lo=','data-hi=','data-show-range=','data-form=','data-district=']) if(!text.includes(attr)) problems.push(page+' '+attr+'なし');
+  }
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8');
+  if(!gen.includes('/assets/data-mini.js?v=20261226a')) problems.push('bake-data.js未同期');
+  if(problems.length===0) pass('地区ミニ査定共通スクリプトの外部化 OK');
+  else fail(`地区ミニ査定共通スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const n=(text.match(/\/assets\/data-mini\.js\?v=20261226a/g)||[]).length;
+  const mini=['data/amagasaki/osho-nishimachi/index.html','data/kawanishi/higashi-tada/index.html','data/kawanishi/hiuchi/index.html','data/kawanishi/kamo/index.html','data/kawanishi/kushiro/index.html','data/kawanishi/minami-hanayashiki/index.html','data/kawanishi/nishitada/index.html','data/kawanishi/seiwadai-higashi/index.html','data/kawanishi/seiwadai-nishi/index.html','data/kawanishi/tadain/index.html','data/kyoto/higashiyama-fukuine-kakinomotocho/index.html','data/osaka/ikuno-tsuruhashi/index.html'];
+  const ok = mini.includes(p) ? n===1 : n===0;
+  if(!ok) fail(`${p}: data-mini.js参照が想定外 (${n})`);
+  else pass(`${p}: data-mini.js参照 OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

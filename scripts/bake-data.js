@@ -121,27 +121,7 @@ function miniAssessHtml(def, d, cityName) {
     '<p id="mini-note" class="data-mini-note">広さ×この地区の中央値の単純計算です。査定額ではありません。土地だけの目安です（建物の価格は含みません）。' + esc(def.name) + 'の取引中央値 ' + fmt(d.median) + '円/㎡（' + fmt(d.tsubo) + '円/坪、取引' + d.n + '件）で計算します。実際の価格は立地・接道・土地の形・建物の状態などで変わり、この金額での売却を保証するものではありません。入力内容は送信されません。</p>' +
     '<p class="data-mini-next" id="mini-next" hidden><a id="mini-form-link" href="' + formUrl(cityName, def.name) + '" data-track="data-mini-to-form">建物込みで詳しく見る（無料AI査定）</a></p>' +
     '</section>' +
-    '<script>(function(){var b=document.getElementById("mini-btn");if(!b)return;' +
-    'var inp=document.getElementById("mini-area"),unit="sqm",CONV=3.30579;' +
-    'var bs=document.getElementById("mini-unit-sqm"),bt=document.getElementById("mini-unit-tsubo");' +
-    'function setUnit(u){if(u===unit)return;var v=parseFloat(inp.value);' +
-    'if(v>0)inp.value=Math.round((u==="tsubo"?v/CONV:v*CONV)*100)/100;' +
-    'unit=u;inp.placeholder=u==="sqm"?"例：132":"例：40";inp.max=u==="sqm"?"33058":"10000";' +
-    'bs.classList.toggle("is-on",u==="sqm");bt.classList.toggle("is-on",u==="tsubo");' +
-    'bs.setAttribute("aria-pressed",u==="sqm"?"true":"false");bt.setAttribute("aria-pressed",u==="tsubo"?"true":"false");}' +
-    'bs.addEventListener("click",function(){setUnit("sqm");});' +
-    'bt.addEventListener("click",function(){setUnit("tsubo");});' +
-    'b.addEventListener("click",function(){var v=parseFloat(inp.value);var r=document.getElementById("mini-result");' +
-    'var sqm=unit==="sqm"?v:v*CONV;' +
-    'if(!v||v<=0||sqm>33058){r.textContent=unit==="sqm"?"土地の広さを㎡で入れてください（例：132）。":"土地の広さを坪で入れてください（例：40）。";return;}' +
-    'var med=' + d.median + ',lo=' + d.q25 + ',hi=' + d.q75 + ';' +
-    'var man=function(x){return Math.round(x/10000).toLocaleString("ja-JP");};' +
-    'r.innerHTML="土地だけなら <strong>約"+man(med*sqm)+"万円</strong> 前後' + (d.n >= 5 ? '（幅の目安：約"+man(lo*sqm)+"万円〜約"+man(hi*sqm)+"万円）' : '') + '";' +
-    'var a=document.getElementById("mini-form-link");' +
-    'a.href="' + formUrl(cityName, def.name) + '&area="+Math.round(sqm*100)/100+"&estimate="+Math.round(med*sqm);' +
-    'document.getElementById("mini-next").hidden=false;' +
-    'if(typeof gtag==="function")gtag("event","data_mini_calc",{district:"' + esc(def.name) + '",unit:unit});' +
-    '});})();</script>';
+    '<script src="/assets/data-mini.js?v=20261226a" data-med="' + d.median + '" data-lo="' + d.q25 + '" data-hi="' + d.q75 + '" data-show-range="' + (d.n >= 5 ? '1' : '0') + '" data-form="' + esc(formUrl(cityName, def.name)) + '" data-district="' + esc(def.name) + '"></script>';
 }
 
 /* ---------- 地区個別ページの対象(明示定義) ----------
