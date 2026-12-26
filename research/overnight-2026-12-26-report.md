@@ -1282,3 +1282,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第75節追加で4921/4921パス。commit 5d49bbeb（9ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目同一（PSNR 48dB超）②数字・図表○既存維持③感覚読み○表示不変、LINEでの画像読込が軽くなる④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で要再確認（line-stamps/thanks.pngが約147KBになること）。第79〜87弾まとめて再確認要。
+
+### 第88弾（未使用原寸画像・原寸ループ・note素材のデプロイ除外）
+- 本番反映再確認：第79〜86弾は反映済みを実測（sell-living-860/area-kobe-400/about-full90-web/about-15s-854/worry-zanchibutsu-30s-web/eeru-loop-180とも200、原寸about-full90.mp4は404、/area/に400w 11件、research/ 404維持）。第87弾のみ未反映（line-stamps 8枚とも旧容量、thanks.png 329,232B）。
+- 診断：WebP/180px版へ差し替え済みの原寸画像6点（akiya-old-wooden-house.jpg等）・taiken原寸ループ3点・note制作素材（note-assets）が参照0のまま本番200で配信されていた（計約1.93MB）。
+- 実行：.vercelignoreでデプロイだけ除外（マスターはリポジトリに保持、使用中WebP/180px版/taikenページは除外しないことをverifyで機械確認）。除外パターンが使用中素材に当たらないことを事前シミュレーションで確認後に適用。
+- 検証：verify-site第76節追加で4989/4989パス。commit 37248194（2ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目不変②数字・図表○既存維持③感覚読み○表示不変、デプロイ・配信容量だけ削減④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で要再確認（除外対象が404・使用中WebP/180px版200・thanks.png約147KB）。第87・88弾まとめて再確認要。
