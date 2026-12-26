@@ -1377,3 +1377,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第87節追加（template.css実体・宣言・順序・生成器同期・235ページ参照）で5737/5737パス。commit 2f1b29e3（237ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目不変（宣言・順序同一） ②数字・図表○既存維持 ③感覚読み○表示不変、ページ遷移時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（sell/dataは旧style残存・template.css 404、トップ200維持）。第93〜99弾まとめて再確認要（diag版数m・district/geo-area/revamp版数b・池田市判定・district-search.json 200・生成専用JSON 404・悩みpreload・buyer fetchpriority・template.css 200）。
+
+### 第100弾：地区データ共通CSSの外部化
+- 本番反映再確認（第93〜99弾）：未反映のまま。トップは表示可能、district-search.json・template.cssとも404、/area/は表示可能。デプロイ遅れ継続。
+- 診断：地区データ202ページへ同じstyle（6,802B）が複製されていた。第99弾で共通テンプレートCSSを外部化した後も、data専用CSSだけがページ遷移のたびHTML内で再転送・再パースされ、共通CSSとしてキャッシュできていなかった。生成器bake-data.js側には未反映の追加クラス（data-h1等）も含まれていた。
+- 修正：生成器側の宣言をそのまま `assets/data.css`（7,231B）へ移し、202ページのsite-polish.css直後という同じ位置を版数付きlinkへ置換。カスケード順序と既存宣言は不変、追加クラスは将来の生成用に保持。生成器bake-data.jsもlink出力へ同期し再生成で戻らない。HTMLは1ページ約6.8KB削減、2ページ目以降は7日キャッシュを再利用。
+- 検証：テスト空間（git worktree）でverify第88節先行追加→1件失敗検出→修正後5805/5805、本番ツリーでも全パス。commit 7800cf40（205ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目不変（宣言・順序同一） ②数字・図表○既存維持 ③感覚読み○表示不変、地区データ遷移時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で未反映（data.css 404、data/aioiは表示可能）。第93〜100弾まとめて再確認要（diag版数m・district/geo-area/revamp版数b・池田市判定・district-search.json 200・生成専用JSON 404・悩みpreload・buyer fetchpriority・template.css/data.css 200）。
