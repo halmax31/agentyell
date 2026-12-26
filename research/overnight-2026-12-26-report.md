@@ -1242,3 +1242,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：verify-site第70節追加で4581/4581パス。commit 20b4a1ad（24ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目同一（PSNR 52dB以上）②数字・図表○既存維持③感覚読み○表示不変、初期表示が軽くなる④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文はポスター属性のみ。
 - 残り：第79〜82弾の本番反映再確認（sell-living-860／area-kobe-400／about-full90-web／about-full90-web-posterが200、/area/に400w、/about/にWeb版参照）。
+
+## 第83弾：エールくんループ動画の180px版
+- 本番再確認：第79〜82弾は未反映（sell-living-860/area-kobe-400/about-full90-web/about-full90-web-posterとも404、/area/に400w 0件、トップ・/area/・/about/ 200、research/ 404維持）。デプロイ遅れ継続。
+- 診断：エールくん案内ループ動画は表示60x78px（taiken）・64x64px（lp/urenai）なのに360x640原寸を配信し、taikenはmp4（108KB）より重いwebm（157KB）を先に選んでいた。ポスターも360x640・12KB。
+- 実行：180x320版mp4（59,377B、表示60px幅でPSNR 40.2〜41.7dB）＋ポスター180px版（4,892B）を新設し、taiken・lp/urenaiへ差し替え（webm source除去）、生成器build-lp同期。
+- 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第71節追加で4649/4649パス。commit a08e51f3（6ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目同一（表示サイズPSNR40dB超）②数字・図表○既存維持③感覚読み○表示不変、案内動画の読込が軽くなる④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で未反映（taiken/eeru-loop-180.mp4 404、/taiken/に180参照0件）。第79〜83弾まとめて再確認要。
