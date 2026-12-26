@@ -3084,6 +3084,38 @@ for(const p of PAGES){
 }
 
 
+section('109. lp-ad共通スクリプトの外部化');
+{
+  const problems=[];
+  const jsPath=path.join(ROOT,'assets/lp-ad.js');
+  if(!fs.existsSync(jsPath)) problems.push('assets/lp-ad.jsなし');
+  else {
+    const js=fs.readFileSync(jsPath,'utf8');
+    for(const needle of ['lpSlug','lp_check','lp_mail_submit','refreshHandover','cta_click']) if(!js.includes(needle)) problems.push('lp-ad.jsに '+needle+' なし');
+    if(js.length<3400||js.length>4600) problems.push('lp-ad.js容量が想定外: '+js.length);
+  }
+  const slugs=['akiya-hochi','akiya-kaitori','nimotsu-sonomama','sozoku-jikka','urenai-ie','zeikin-fuan'];
+  for(const slug of slugs){
+    const text=fs.readFileSync(path.join(ROOT,'lp-ad',slug,'index.html'),'utf8');
+    const ref='<script src="/assets/lp-ad.js?v=20261226a" data-lp-slug="'+slug+'"></script>';
+    const count=text.split(ref).length-1;
+    if(count!==1) problems.push(slug+' lp-ad.js参照が1件でない: '+count);
+    if(text.includes("document.querySelectorAll('[data-cta]')")) problems.push(slug+' インラインlp-adスクリプト残存');
+  }
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
+  if(!gen.includes('/assets/lp-ad.js?v=20261226a')) problems.push('build-ad-lp.js未同期');
+  if(problems.length===0) pass('lp-ad共通スクリプトの外部化 OK');
+  else fail(`lp-ad共通スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const n=(text.match(/\/assets\/lp-ad\.js\?v=20261226a/g)||[]).length;
+  const ok = p.startsWith('lp-ad/') ? n===1 : n===0;
+  if(!ok) fail(`${p}: lp-ad.js参照が想定外 (${n})`);
+  else pass(`${p}: lp-ad.js参照 OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
