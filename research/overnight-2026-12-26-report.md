@@ -1314,3 +1314,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第79節を先に追加し2件失敗を検出→修正後5193/5193パス。本番ツリーでも5193/5193パス、HTML差分はカード画像行のみ機械確認。commit f659b824（20ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目不変（720px版は表示350pxの2倍相当） ②数字・図表○既存維持 ③感覚読み○表示不変、一覧・関連記事の読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 残り：第87〜91弾の本番反映再確認（thanks.png約147KB・除外対象404・本文720px版200・logo-400.png 200・悩みページlogo.webp参照・ブログカードsrcset/decoding）。
+
+## 第92弾（lazy画像のdecoding統一）
+- 本番反映再確認（第87〜91弾）：未反映のまま。トップ200・Last-Modified 2026-12-26 00:30 UTC、logo-400.png 404、thanks.png 329,232B、除外対象旧画像は取得可能、research/ 404維持。デプロイ遅れ継続。
+- 診断：lazy画像701件中325件にdecoding指定が無く、スクロール到達時のデコードが描画を止めうる状態だった。第91弾のカード81枚だけではマスコット・代表写真・本文写真等が残り、生成器7本にも同型漏れがあった。
+- 修正：57ページ325件へdecoding="async"を追加し、生成器7本（bake-area-p0/bake-eeru-intent/bake-ig/bake-town/build-ad-lp/build-cms/build-lp）を同期。build-cmsのfixBodyHtmlにもlazy本文画像への付与を追加し再生成で戻らない形にした。fetchpriority="high"の初期表示画像29件は対象外。
+- 検証：テスト空間（git worktree）でverify第80節を先に追加し44件失敗を検出→修正後5261/5261パス。本番ツリーでも5261/5261パス、生成器の構文確認済み、差分はdecoding属性とCMS配線のみ機械確認。commit d4a8177e（65ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、スクロール時の描画停止を避ける ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文は属性のみ。
+- 本番反映：push直後時点で未反映（トップにlazy画像decodingなし7件残存、logo-400.png 404、thanks.png旧容量）。第87〜92弾まとめて再確認要。
