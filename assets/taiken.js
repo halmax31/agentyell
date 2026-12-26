@@ -645,7 +645,7 @@ p.set("type",TYPES[state.type].form);
 p.set("land",String(tsuboToM2(state.land)));
 if(state.type!=="land") p.set("bldg",String(tsuboToM2(state.building)));
 if(state.type==="house"){ p.set("cond",CONDS[state.condition].form); p.set("age",String(AGES[state.age].y)); }
-if(state.type==="oldhouse"&&$("inAge").value) p.set("age",$("inAge").value.normalize('NFKC').replace(/[,、\s]|約|平方メートル|m2|年|歳/g,''));
+if(state.type==="oldhouse"&&$("inAge").value) p.set("age",$("inAge").value.normalize('NFKC').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''));
 if(city) p.set("city",city);
 if(addr) p.set("addr",addr);
 if(email) p.set("email",email);
@@ -761,7 +761,7 @@ return;
 var ageYears="";
 if(state.type==="house") ageYears=String(AGES[state.age].y);
 if(state.type==="oldhouse"){
-var av=parseInt(String($("inAge").value).normalize('NFKC').replace(/[,、\s]|約|平方メートル|m2|年|歳/g,''),10);
+var av=parseInt(String($("inAge").value).normalize('NFKC').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''),10);
 if(!av||av<1||av>150){ applyError("築年数を入力してください（おおよそで大丈夫です）。",$("inAge")); return; }
 ageYears=String(av);
 }

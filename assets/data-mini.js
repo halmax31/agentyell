@@ -2,7 +2,7 @@
 var ds=document.currentScript.dataset;
 var inp=document.getElementById("mini-area"),unit="sqm",CONV=3.30579;
 var bs=document.getElementById("mini-unit-sqm"),bt=document.getElementById("mini-unit-tsubo");
-function num(v){return parseFloat(String(v||'').normalize('NFKC').replace(/[,、\s]|約|平方メートル|m2|年|歳/g,''));}function setUnit(u){if(u===unit)return;var v=num(inp.value);
+function num(v){return parseFloat(String(v||'').normalize('NFKC').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''));}function setUnit(u){if(u===unit)return;var v=num(inp.value);
 if(v>0)inp.value=Math.round((u==="tsubo"?v/CONV:v*CONV)*100)/100;
 unit=u;inp.placeholder=u==="sqm"?"例：132":"例：40";inp.max=u==="sqm"?"33058":"10000";
 bs.classList.toggle("is-on",u==="sqm");bt.classList.toggle("is-on",u==="tsubo");

@@ -178,7 +178,7 @@
       card.querySelector('.v-n').textContent = d.n + '件';
       card.querySelector('.lp-dist-warn').hidden = d.n >= 5;
       var est = card.querySelector('.lp-dist-est');
-      var area = areaIn ? parseFloat(String(areaIn.value).normalize('NFKC').replace(/[,、\s]|約|平方メートル|m2|年|歳/g,'')) : NaN;
+      var area = areaIn ? parseFloat(String(areaIn.value).normalize('NFKC').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,'')) : NaN;
       var href = '/form/?district=' + encodeURIComponent(d.name);
       if (area > 0) {
         est.hidden = false;

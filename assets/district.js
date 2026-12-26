@@ -82,7 +82,7 @@
 
     function update() {
       var d = byName[sel.value];
-      var area = parseFloat(String(areaInput ? areaInput.value : '').normalize('NFKC').replace(/[,、\s]|約|平方メートル|m2|年|歳/g,''));
+      var area = parseFloat(String(areaInput ? areaInput.value : '').normalize('NFKC').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''));
       if (!d) {
         if (result) result.classList.remove('show');
         return;
