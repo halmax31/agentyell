@@ -1194,3 +1194,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）で先行検証後に本番ツリーへ適用。verify-site第64節追加で4173/4173パス。commit 7671679f（16ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、初回表示が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（buyer-house-bright-780.webp 404・buyer 200維持）。第71〜76弾まとめて再確認要。
+
+## 第77弾：ブログアイキャッチのsrcset化
+- 本番再確認：第71〜76弾とも未反映（トップのロゴ版数なし・logo.webp 40,814B、akiya-overgrown-780/koji-rep-252/area-kawanishi-640/buyer-780とも404、area/kawanishi preload旧値、トップ200・Last-Modified 2026-12-26 00:07 UTC）。デプロイ遅れ継続。
+- 診断：ブログアイキャッチは記事幅最大720px表示（.cms-article max-width:760px・padding20px）なのに、720px超の4記事（1280/800px・合計約590KB）が原寸をfetchpriority=highで読み込んでいた。生成器build-cmsのアイキャッチ出力にsrcset配線が無かった（カード側は第76弾で配線済み）。
+- 修正：720px版4枚を新設（合計約373KB、表示350px前後比較PSNR 38.0〜41.5dB）、4記事へsrcset/sizes付与。生成器fallbackSrcsetに720とsizes引数を追加しアイキャッチ出力へ配線（カード側の既定sizesは不変）。
+- 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第65節追加で4241/4241パス。commit 7e749784（10ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、記事冒頭の読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で未反映（720px版404・kanri-fuzenに720参照0件）。第71〜77弾まとめて再確認要。
