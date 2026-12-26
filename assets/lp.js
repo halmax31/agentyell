@@ -109,8 +109,8 @@
       e.preventDefault(); if(sending)return;
       var telEl = form.querySelector('input[type="tel"]');
       var hp = form.querySelector('.lp-hp input');
-      var tel = (telEl.value || '').normalize('NFKC').replace(/[^0-9]/g, '');
-      if (tel.length < 10 || tel.length > 11) { telEl.focus(); telEl.setCustomValidity('電話番号を正しく入力してください。'); telEl.reportValidity(); telEl.setCustomValidity(''); return; }
+      var tel = (telEl.value || '').normalize('NFKC').replace(/[^0-9]/g, '').replace(/^81(?=\d{9,10}$)/,'0');
+      if (!/^0\d{9,10}$/.test(tel)) { telEl.focus(); telEl.setCustomValidity('電話番号を正しく入力してください。'); telEl.reportValidity(); telEl.setCustomValidity(''); return; }
       sending=true; var btn = form.querySelector('button');
       btn.disabled = true; btn.textContent = '送信中...';
       var controller = ('AbortController' in window) ? new AbortController() : null;

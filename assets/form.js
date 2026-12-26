@@ -454,6 +454,7 @@ function doAssess(){
   var city=document.getElementById('f-city').value||'';
   var addr=document.getElementById('f-addr').value.trim().normalize('NFKC'); // 番地の全角数字・全角ハイフンを半角へ。地区キー照合が外れないように
   var tel=document.getElementById('f-tel').value.trim().normalize('NFKC');
+  if(tel){var telDigits=tel.replace(/[^0-9]/g,'').replace(/^81(?=\d{9,10}$)/,'0');if(!/^0\d{9,10}$/.test(telDigits)){funnelEvent('form_submit_error',{reason:'tel_invalid'});assessError('電話番号を正しく入力してください（電話番号は任意のため、空欄でも査定できます）',document.getElementById('f-tel'));return;}tel=telDigits;}
   if(!city&&!addr){funnelEvent('form_submit_error',{reason:'address_missing'});assessError('住所が未入力です。郵便番号で検索するか、「住所を手入力」から市区町村を入力してください',document.getElementById('f-zip'));return;}
 
   // メール受取は必須ではない（emailModeがOFFでも査定可能）

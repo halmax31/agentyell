@@ -8,9 +8,9 @@
   var sending=false;
   form.addEventListener('submit',function(e){
     e.preventDefault();if(sending)return;
-    var tel=(document.getElementById('cb-tel-form').value||'').normalize('NFKC').replace(/[^0-9]/g,'');
+    var tel=(document.getElementById('cb-tel-form').value||'').normalize('NFKC').replace(/[^0-9]/g,'').replace(/^81(?=\d{9,10}$)/,'0');
     var telEl=document.getElementById('cb-tel-form'),errEl=document.getElementById('cb-err-form');
-    if(tel.length<10||tel.length>11){errEl.textContent='電話番号を正しく入力してください。';errEl.hidden=false;telEl.setAttribute('aria-invalid','true');telEl.setAttribute('aria-describedby','cb-err-form');telEl.focus();return;}
+    if(!/^0\d{9,10}$/.test(tel)){errEl.textContent='電話番号を正しく入力してください。';errEl.hidden=false;telEl.setAttribute('aria-invalid','true');telEl.setAttribute('aria-describedby','cb-err-form');telEl.focus();return;}
     errEl.hidden=true;telEl.removeAttribute('aria-invalid');telEl.removeAttribute('aria-describedby');
     sending=true;var btn=form.querySelector('button');
     btn.disabled=true;btn.textContent='送信中...';
