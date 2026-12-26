@@ -1967,6 +1967,52 @@ for (const p of PAGES) {
 }
 
 
+section('79. ブログカード画像のsrcset・decoding');
+{
+  // カード表示はスマホ最大約350px・PC約291〜348pxなのに、720px版がある
+  // 1280/800px画像4点が20箇所で原寸読込だった(生成済みHTMLが-720新設前)。
+  // 生成器fallbackSrcsetは対応済みのため、HTMLへ配線し再発を機械確認する。
+  // あわせてカード画像81枚へdecoding="async"を付け、生成器にも同期する。
+  const { execSync } = require('child_process');
+  const blogPages = execSync('git ls-files blog', { cwd: ROOT, encoding: 'utf8' })
+    .split('\n').filter(f => f.endsWith('/index.html'));
+  const problems = [];
+  let cards = 0, wired = 0;
+  for (const page of blogPages) {
+    const text = readPage(page);
+    for (const m of text.matchAll(/<a class="cms-card-img"[^>]*>(<img\b[^>]*>)<\/a>/g)) {
+      cards++;
+      const tag = m[1];
+      if (!tag.includes('decoding="async"')) problems.push(`${page}: decodingなし`);
+      const src = (tag.match(/src="([^"]+)"/) || [])[1] || '';
+      const local = src.replace(/^https:\/\/agentyell\.jp/, '');
+      if (!local.endsWith('.webp')) continue;
+      const variants = [720, 780, 860].filter(w =>
+        fs.existsSync(path.join(ROOT, local.replace(/\.webp$/, `-${w}.webp`).replace(/^\//, ''))));
+      if (!variants.length) continue;
+      wired++;
+      if (!tag.includes('srcset="') || !variants.some(w => tag.includes(`-${w}.webp ${w}w`)))
+        problems.push(`${page}: ${local} srcsetなし`);
+      if (!tag.includes('sizes="(max-width: 760px) 100vw, 400px"'))
+        problems.push(`${page}: ${local} sizes不一致`);
+    }
+  }
+  if (cards < 81) problems.push(`カードが${cards}件しかない`);
+  if (wired < 32) problems.push(`srcset対象カードが${wired}件しかない`);
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-cms.js'), 'utf8');
+  if ((gen.match(/loading="lazy" decoding="async"/g) || []).length < 2)
+    problems.push('生成器postCardにdecoding配線なし');
+  if (problems.length === 0) pass(`ブログカード画像srcset・decoding OK (${cards}件中srcset${wired}件)`);
+  else fail(`ブログカード画像srcset・decoding: ${[...new Set(problems)].join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = [...text.matchAll(/<a class="cms-card-img"[^>]*>(<img\b[^>]*>)<\/a>/g)]
+    .filter(m => !m[1].includes('decoding="async"')).length;
+  if (bad) fail(`${p}: カード画像decodingなし${bad}件`);
+  else pass(`${p}: カード画像decoding OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
