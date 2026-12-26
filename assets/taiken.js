@@ -405,8 +405,8 @@ var era=/大正|大(?=[\d〇一二三四五六七八九十元])|T(?=[\d元])/i.t
 var cleaned=raw.replace(/元年/g,"1").replace(/大正|明治|昭和|平成|令和|西暦|大|明|昭|平|令|[TMSHR]/gi,"").replace(/元/g,"1");
 var n=parseInt(kanjiNum(cleaned.normalize('NFKC')).replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''),10);
 if(isNaN(n))return NaN;
+if(n>=1900)return new Date().getFullYear()-n; // 西暦併記ゆれ（「2003年（平成15年）」は西暦を優先。元号側で計算すると負になる）
 if(era)return new Date().getFullYear()-(era+n);
-if(n>=1900)return new Date().getFullYear()-n;
 return n;
 }
 function handoffURL(){

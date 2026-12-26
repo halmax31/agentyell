@@ -169,7 +169,7 @@ window.addEventListener('load',function(){
     setV('f-cond', params.get('cond'));
     if(params.get('land')){ document.getElementById('f-land').value=areaParam(params.get('land')); document.getElementById('f-land-unit').value='m2'; }
     if(params.get('bldg')){ document.getElementById('f-bldg').value=areaParam(params.get('bldg')); document.getElementById('f-bldg-unit').value='m2'; }
-    var ageRaw=String(params.get('age')||'').normalize('NFKC').replace(/年\s*[0-9〇一二三四五六七八九十]{1,3}月.*$/,'年'); // 年月ゆれ（「昭和63年4月」「1985年4月」は月以降を落とす。年を消すと634・19854に連結され築0年化するため） var ageEra=/大正|大(?=[\d〇一二三四五六七八九十元])|T(?=[\d元])/i.test(ageRaw)?1911:(/明治|明(?=[\d〇一二三四五六七八九十元])|M(?=[\d元])/i.test(ageRaw)?1867:(/昭和|昭(?=[\d〇一二三四五六七八九十元])|S(?=[\d元])/i.test(ageRaw)?1925:(/平成|平(?=[\d〇一二三四五六七八九十元])|H(?=[\d元])/i.test(ageRaw)?1988:(/令和|令(?=[\d〇一二三四五六七八九十元])|R(?=[\d元])/i.test(ageRaw)?2018:0)))); var ageNum=parseInt(numParam(ageRaw.replace(/元年/g,'1').replace(/大正|明治|昭和|平成|令和|西暦|大|明|昭|平|令|[TMSHR]/gi,'').replace(/元/g,'1')),10); var ageY=/新築/.test(ageRaw)?0:(ageEra&&!isNaN(ageNum)?new Date().getFullYear()-(ageEra+ageNum):(ageNum>=1900?new Date().getFullYear()-ageNum:ageNum)); // 新築・築0年ゆれ・元号略記ゆれ（S63・H15・昭63等）・大正・明治ゆれ（大正10・明治40・T10・M40等）・西暦の引き継ぎも落とさない
+    var ageRaw=String(params.get('age')||'').normalize('NFKC').replace(/年\s*[0-9〇一二三四五六七八九十]{1,3}月.*$/,'年'); // 年月ゆれ（「昭和63年4月」「1985年4月」は月以降を落とす。年を消すと634・19854に連結され築0年化するため） var ageEra=/大正|大(?=[\d〇一二三四五六七八九十元])|T(?=[\d元])/i.test(ageRaw)?1911:(/明治|明(?=[\d〇一二三四五六七八九十元])|M(?=[\d元])/i.test(ageRaw)?1867:(/昭和|昭(?=[\d〇一二三四五六七八九十元])|S(?=[\d元])/i.test(ageRaw)?1925:(/平成|平(?=[\d〇一二三四五六七八九十元])|H(?=[\d元])/i.test(ageRaw)?1988:(/令和|令(?=[\d〇一二三四五六七八九十元])|R(?=[\d元])/i.test(ageRaw)?2018:0)))); var ageNum=parseInt(numParam(ageRaw.replace(/元年/g,'1').replace(/大正|明治|昭和|平成|令和|西暦|大|明|昭|平|令|[TMSHR]/gi,'').replace(/元/g,'1')),10); var ageY=/新築/.test(ageRaw)?0:(ageNum>=1900?new Date().getFullYear()-ageNum:(ageEra&&!isNaN(ageNum)?new Date().getFullYear()-(ageEra+ageNum):ageNum)); // 西暦併記ゆれ（「2003年（平成15年）」の引き継ぎは西暦を優先） // 新築・築0年ゆれ・元号略記ゆれ（S63・H15・昭63等）・大正・明治ゆれ（大正10・明治40・T10・M40等）・西暦の引き継ぎも落とさない
     if(params.get('age')&&!isNaN(ageY)&&ageY>=0){
       document.getElementById('f-age-era').value='w';
       var yIn=document.getElementById('f-age-year');
@@ -393,7 +393,7 @@ function buildAge(){
   // 元号表記は選択より優先（「昭和63」「平成15年築」「元年」と打っても拾う）
   if(/大正|大(?=[\d〇一二三四五六七八九十元])|T(?=[\d元])/i.test(rawAge))era='t';else if(/明治|明(?=[\d〇一二三四五六七八九十元])|M(?=[\d元])/i.test(rawAge))era='m';else if(/昭和|昭(?=[\d〇一二三四五六七八九十元])|S(?=[\d元])/i.test(rawAge))era='s';else if(/平成|平(?=[\d〇一二三四五六七八九十元])|H(?=[\d元])/i.test(rawAge))era='h';else if(/令和|令(?=[\d〇一二三四五六七八九十元])|R(?=[\d元])/i.test(rawAge))era='r'; // 元号略記ゆれ（S63・H15・R5・昭63・平15・令5）・大正・明治ゆれ（大正10・明治40・大10・明40・T10・M40）も拾う
   var year=parseInt(rawAge.replace(/元年/g,'1').replace(/大正|明治|昭和|平成|令和|西暦|大|明|昭|平|令|[TMSHR]/gi,'').replace(/元/g,'1').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''))||0;
-  if(year>=1900)era='w'; // 西暦4桁は元号選択より優先
+  if(year>=1900)era='w'; // 西暦4桁・西暦併記ゆれ（「2003年（平成15年）」）は元号選択・元号表記より優先
   
   if(!era||!year) return '';
   
