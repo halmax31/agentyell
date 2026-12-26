@@ -1579,3 +1579,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行: 全5本を表示時unobserve＋非対応時即表示へ統一、aboutインラインをarea-reveal.js（版数b、計13ページ）参照へ置換。akiya/voice/partners/for-agent版数c。閾値.1・見た目・計測・法務文言/title/meta不変、/akiya/本文は版数行のみ。
 - 検証: テスト空間（git worktree）でverify第130節先行→17件失敗検出→修正後8661/8661、本番ツリーでも全パス。対象JS5本node --check通過。commit d9666ba6 push済み（他作業research除外）。push直後本番未反映（aboutにarea-reveal参照なし）。
 - 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○出現の出方不変、非対応環境でも内容が見える ④CTA○導線・計測・文言不変。
+
+### 第143弾（数字・図表監視のIO非対応フォールバック）
+- 本番反映再確認（第135〜142弾）: 未反映のまま。line-admin.css・liff.js 404、トップdiag-loader deferなし・megamenu c、体験査定フォント同期stylesheetのまま、トップ200、research/ 404維持。
+- 診断: area-p0.js（エリア11ページ）とpartners.jsのpnIoだけIO非対応ガードが無く、非対応環境では例外で停止。area-p0はp0-anim付与後なので.p0-revealがopacity:0のまま不可視＋進捗バーも止まり、partnersは数字・流れ・グラフが未表示＋フロートも止まる。
+- 実行: 両方にIO非対応時は即表示（in/on付与）へフォールバック追加。閾値・見た目・計測・法務文言/title/meta不変。版数area-p0 c（11ページ＋生成器bake-area-p0同期）／partners d。
+- 検証: テスト空間（git worktree）でverify第131節先行→13件失敗検出→修正後8729/8729、本番ツリーでも全パス。対象JS2本node --check通過。commit a8bd2e1d（他作業research除外）。
+- 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持、非対応でも表示 ③感覚読み○出方不変 ④CTA○導線・計測・文言不変。
