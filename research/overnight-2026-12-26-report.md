@@ -1353,3 +1353,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第84節追加（全量取得禁止・生成器同期・更新日/市一覧/地区データ一致・容量半分未満、全PAGESで全量JSONのブラウザ取得なし）で5533/5533パス。commit 39f10435 push済み。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持、数値は全量と一致 ③感覚読み○表示不変、検索の待ち時間と通信量が減る ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（トップは旧district-stats.json取得のまま・district-search.json 404・トップ200・research/ 404維持）。第93〜96弾まとめて再確認要（diag版数m・district/geo-area/revamp版数b・池田市判定・district-search.json 200）。
+
+### 第97弾：生成専用JSONのデプロイ除外
+- 本番反映再確認（第93〜96弾）：未反映のまま。トップdiag版数l・revamp版数a、/area/ geo-area版数a、district-search.json 404、geo-area.jsに27204なし、トップ200・Last-Modified 2026-12-26 00:44 UTC、research/ 404維持。デプロイ遅れ継続。
+- 診断：第93〜96弾でブラウザ取得が無くなった全量相場JSON等、生成スクリプト専用JSON 4点（district-stats.json 257,878B・kansai-district-stats.json 728,412B・ig-posts.json 1,009B・type-stats.json 2,764B、計990,063B）が追跡HTML/JS参照0件のまま本番URLで200公開だった。
+- 修正：.vercelignoreでデプロイだけ除外（マスターはリポジトリに残す）。Vercel buildCommandのbuild-cms.jsが読むresults.jsonと、使用中のdistrict-search.json・district/<市>.jsonは除外しないことをverifyで機械確認。
+- 検証：テスト空間（git worktree）でverify第85節先行追加→1件失敗検出→修正後5601/5601、本番ツリーでも全パス。commit 06b98ac9 push済み。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、デプロイ容量と不要な公開データだけ削減 ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で未反映（生成専用JSON 200のまま・district-search.json 404・トップ200維持）。第93〜97弾まとめて再確認要（diag版数m・district/geo-area/revamp版数b・池田市判定・district-search.json 200・生成専用JSON 404）。
