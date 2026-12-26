@@ -3274,7 +3274,7 @@ section('114. トップスクリプトの外部化');
 {
   const problems=[];
   const specs=[
-    {js:'assets/home-hero.js',needles:['hdInput','district_search','district-search.json'],min:3000,max:5500,href:'/assets/home-hero.js?v=20261226c',inline:'trackSearch'},
+    {js:'assets/home-hero.js',needles:['hdInput','district_search','district-search.json'],min:3000,max:5500,href:'/assets/home-hero.js?v=20261226d',inline:'trackSearch'},
     {js:'assets/home.js',needles:['cb-form-top','callback_submit','hero-nums b','float'],min:3200,max:5500,href:'/assets/home.js?v=20261226d',inline:'cb-form-top'},
   ];
   for(const sp of specs){
@@ -3297,7 +3297,7 @@ section('114. トップスクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const h=(text.match(/\/assets\/home-hero\.js\?v=20261226c/g)||[]).length;
+  const h=(text.match(/\/assets\/home-hero\.js\?v=20261226d/g)||[]).length;
   const m=(text.match(/\/assets\/home\.js\?v=20261226d/g)||[]).length;
   const ok=p==='index.html'?(h===1&&m===1):(h===0&&m===0);
   if(!ok) fail(`${p}: home.js参照が想定外 (${h}/${m})`);
@@ -4064,7 +4064,7 @@ section('137. トップ地区検索の読込前送信');
   if(!js.includes('load().then(judge)')) problems.push('home-hero.js 読込後判定なし');
   if(!js.includes('地区データを読み込めませんでした')) problems.push('home-hero.js 失敗案内なし');
   const idx=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-  if(!idx.includes('/assets/home-hero.js?v=20261226c')) problems.push('index.html home-hero新版数なし');
+  if(!idx.includes('/assets/home-hero.js?v=20261226d')) problems.push('index.html home-hero新版数なし');
   if(idx.includes('/assets/home-hero.js?v=20261226a')) problems.push('index.html home-hero旧版数残存');
   if(problems.length===0) pass('トップ地区検索の読込前送信 OK');
   else fail(`トップ地区検索読込前送信: ${problems.join(', ')}`);
@@ -4127,7 +4127,7 @@ section('140. トップ地区検索の取得タイムアウト');
   if(!js.includes('controller.abort()')) problems.push('home-hero.js タイムアウト中断なし');
   if(!js.includes('clearTimeout(timer)')) problems.push('home-hero.js タイマー解除なし');
   const idx=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-  if(!idx.includes('/assets/home-hero.js?v=20261226c')) problems.push('index.html home-hero新版数なし');
+  if(!idx.includes('/assets/home-hero.js?v=20261226d')) problems.push('index.html home-hero新版数なし');
   if(problems.length===0) pass('トップ地区検索の取得タイムアウト OK');
   else fail(`トップ地区検索タイムアウト: ${problems.join(', ')}`);
 }
@@ -4606,6 +4606,24 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/district-search.js?v=20261226a')) fail(`${p}: district-search旧版数残存`);
   else pass(`${p}: district-search旧版数なし OK`);
+}
+
+
+section('160. トップ地区検索のカタカナ・全半角ゆれ吸収');
+{
+  const problems=[];
+  const js=fs.readFileSync(path.join(ROOT,'assets/home-hero.js'),'utf8');
+  if(!js.includes("normalize('NFKC')")) problems.push('NFKC正規化なし');
+  if(!js.includes('0x60')) problems.push('カタカナ→ひらがな変換なし');
+  if(!js.includes('norm(r[0])')) problems.push('地区名側の正規化なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226d')) problems.push('index.html新版数なし');
+  if(problems.length===0) pass('トップ地区検索のカタカナ・全半角ゆれ吸収 OK');
+  else fail(`トップ地区検索ゆれ吸収: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/home-hero.js?v=20261226c')) fail(`${p}: home-hero旧版数残存`);
+  else pass(`${p}: home-hero旧版数なし OK`);
 }
 
 
