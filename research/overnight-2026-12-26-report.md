@@ -1369,3 +1369,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第86節先行追加→5件失敗検出→修正後5669/5669、本番ツリーでも全パス。commit 5402b3e2（8ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、ヒーロー背景・代表写真が先に届く ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文はpreload行のみ。
 - 本番反映：push直後時点で未反映（kyoyu-meigiにpreloadなし・buyerにfetchpriorityなし、トップ200維持）。第93〜98弾まとめて再確認要（diag版数m・district/geo-area/revamp版数b・池田市判定・district-search.json 200・生成専用JSON 404・悩みpreload・buyer fetchpriority）。
+
+### 第99弾：売物件テンプレート共通CSSの外部化
+- 本番反映再確認（第93〜98弾）：未反映のまま。トップdiag版数l・district-stats.json取得、/area/ geo-area/revamp版数a、district-search.json 404、生成専用JSON 200、悩みpreload・buyer fetchpriorityなし、トップ200、research/ 404維持。デプロイ遅れ継続。
+- 診断：sell/index.html由来の共通style（12,429B）がblog19・data202・lp11・results1・sell2の計235ページへ一字一句複製されていた。ページ遷移のたびHTML内で再転送・再パースされ、共通CSSとしてキャッシュできていなかった。
+- 修正：宣言をそのまま `assets/template.css` へ移し、235ページの同じ位置を版数付きlinkへ置換。mobile.css等より前に置く順序を維持し、カスケードと見た目は不変。生成器build-cms/bake-data/build-lpはsellテンプレートを読むため再生成でも戻らない。HTMLは1ページ約12.4KB削減、2ページ目以降は7日キャッシュを再利用。
+- 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第87節追加（template.css実体・宣言・順序・生成器同期・235ページ参照）で5737/5737パス。commit 2f1b29e3（237ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目不変（宣言・順序同一） ②数字・図表○既存維持 ③感覚読み○表示不変、ページ遷移時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で未反映（sell/dataは旧style残存・template.css 404、トップ200維持）。第93〜99弾まとめて再確認要（diag版数m・district/geo-area/revamp版数b・池田市判定・district-search.json 200・生成専用JSON 404・悩みpreload・buyer fetchpriority・template.css 200）。
