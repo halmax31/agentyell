@@ -1361,3 +1361,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第85節先行追加→1件失敗検出→修正後5601/5601、本番ツリーでも全パス。commit 06b98ac9 push済み。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、デプロイ容量と不要な公開データだけ削減 ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（生成専用JSON 200のまま・district-search.json 404・トップ200維持）。第93〜97弾まとめて再確認要（diag版数m・district/geo-area/revamp版数b・池田市判定・district-search.json 200・生成専用JSON 404）。
+
+### 第98弾：ヒーロー画像の優先取得（LCP）
+- 本番反映再確認（第93〜97弾）：未反映のまま。トップdiag版数l・revamp/geo-area版数a、district-search.json 404、生成専用JSON（district-stats.json）200、トップ200、research/ 404維持。デプロイ遅れ継続。
+- 診断：悩み4ページ（kyoyu-meigi／saikenchiku-fuka／sozoku-touki-miryo／zanchibutsu）のヒーロー背景はCSS変数--hero-img経由で、worry.css読込後にしかブラウザが発見できずpreloadが無かった。buyer・for-agent・resultsのヒーロー画像もfetchpriority無しで、他ページのヒーロー（fetchpriority="high"）と不統一だった。voiceの写真帯はヒーロー下のため対象外。
+- 修正：悩み4ページへ画面幅で振り分けたpreload（860px版はmedia="(max-width:1024px)"、原寸は"(min-width:1025px)"、sozokuのform-documents.webpは単独）をfetchpriority="high"で追加し、CSSの振り分けと一致させて二重取得を防いだ。buyer・for-agent・resultsのヒーローimgへfetchpriority="high"を追加。見た目・文言・導線は不変。
+- 検証：テスト空間（git worktree）でverify第86節先行追加→5件失敗検出→修正後5669/5669、本番ツリーでも全パス。commit 5402b3e2（8ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、ヒーロー背景・代表写真が先に届く ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文はpreload行のみ。
+- 本番反映：push直後時点で未反映（kyoyu-meigiにpreloadなし・buyerにfetchpriorityなし、トップ200維持）。第93〜98弾まとめて再確認要（diag版数m・district/geo-area/revamp版数b・池田市判定・district-search.json 200・生成専用JSON 404・悩みpreload・buyer fetchpriority）。
