@@ -169,7 +169,7 @@ window.addEventListener('load',function(){
     setV('f-cond', params.get('cond'));
     if(params.get('land')){ document.getElementById('f-land').value=areaParam(params.get('land')); document.getElementById('f-land-unit').value='m2'; }
     if(params.get('bldg')){ document.getElementById('f-bldg').value=areaParam(params.get('bldg')); document.getElementById('f-bldg-unit').value='m2'; }
-    var ageY=/新築/.test(String(params.get('age')||''))?0:parseInt(numParam(params.get('age')),10); // 新築・築0年ゆれの引き継ぎも落とさない
+    var ageRaw=String(params.get('age')||'').normalize('NFKC'); var ageEra=/昭和|昭(?=[\d〇一二三四五六七八九十元])|S(?=[\d元])/i.test(ageRaw)?1925:(/平成|平(?=[\d〇一二三四五六七八九十元])|H(?=[\d元])/i.test(ageRaw)?1988:(/令和|令(?=[\d〇一二三四五六七八九十元])|R(?=[\d元])/i.test(ageRaw)?2018:0)); var ageNum=parseInt(numParam(ageRaw.replace(/元年/g,'1').replace(/昭和|平成|令和|西暦|昭|平|令|[SHR]/gi,'').replace(/元/g,'1')),10); var ageY=/新築/.test(ageRaw)?0:(ageEra&&!isNaN(ageNum)?new Date().getFullYear()-(ageEra+ageNum):(ageNum>=1900?new Date().getFullYear()-ageNum:ageNum)); // 新築・築0年ゆれ・元号略記ゆれ（S63・H15・昭63等）・西暦の引き継ぎも落とさない
     if(params.get('age')&&!isNaN(ageY)&&ageY>=0){
       document.getElementById('f-age-era').value='w';
       var yIn=document.getElementById('f-age-year');
@@ -391,8 +391,8 @@ function buildAge(){
   var rawAge=kanjiNum(String(document.getElementById('f-age-year').value).normalize('NFKC'));
   if(/新築/.test(rawAge)||/^\s*(築)?0(年|歳)?\s*$/.test(rawAge))return '0'; // 新築・築0年ゆれは築0年として拾う
   // 元号表記は選択より優先（「昭和63」「平成15年築」「元年」と打っても拾う）
-  if(/昭和/.test(rawAge))era='s';else if(/平成/.test(rawAge))era='h';else if(/令和/.test(rawAge))era='r';
-  var year=parseInt(rawAge.replace(/元年/g,'1').replace(/昭和|平成|令和|西暦/g,'').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''))||0;
+  if(/昭和|昭(?=[\d〇一二三四五六七八九十元])|S(?=[\d元])/i.test(rawAge))era='s';else if(/平成|平(?=[\d〇一二三四五六七八九十元])|H(?=[\d元])/i.test(rawAge))era='h';else if(/令和|令(?=[\d〇一二三四五六七八九十元])|R(?=[\d元])/i.test(rawAge))era='r'; // 元号略記ゆれ（S63・H15・R5・昭63・平15・令5）も拾う
+  var year=parseInt(rawAge.replace(/元年/g,'1').replace(/昭和|平成|令和|西暦|昭|平|令|[SHR]/gi,'').replace(/元/g,'1').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''))||0;
   if(year>=1900)era='w'; // 西暦4桁は元号選択より優先
   
   if(!era||!year) return '';
