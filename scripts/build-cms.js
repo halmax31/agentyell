@@ -219,7 +219,7 @@ function page({ title, desc, path: p, image, ld, main, noindex, type, polish }) 
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${esc(img)}">`,
     '<link rel="stylesheet" href="/assets/cms.css?v=20261226i">',
-    polish ? '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226l">' : '',
+    polish ? '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226m">' : '',
     (ld || []).map(jld).join('\n'),
   ].filter(Boolean).join('\n');
   return `${TPL.head}\n${meta}\n</head>\n${TPL.bodyTag}\n<a class="skip-link" href="#main">本文へスキップ</a>\n${TPL.header}\n<main id="main" tabindex="-1">\n${main}\n</main>\n${TPL.footer}\n${MCTA_HTML}\n${TPL.script}\n</body>\n</html>\n`;
