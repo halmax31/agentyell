@@ -1523,3 +1523,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第122節先行追加→1件失敗検出→修正後8117/8117、本番ツリーでも全パス。node --check通過。commit f42563a9 push済み。なおtest-mail-commandは進捗ページ検証を通過後、無関係のLP改行検証（473行目）で失敗する既存状態を確認（本弾の変更範囲外）。
 - 作るたび診断：①ちゃちさ○見た目不変（宣言同一） ②数字・図表○進み具合バー既存維持 ③感覚読み○表示・チェック・送信挙動不変、再訪時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（progress.css／progress.js 404、トップ・/progress/ 200、research/ 404維持）。第124〜134弾まとめて再確認要。
+
+## 第135弾：LINE管理CSS・スクリプトの外部化
+- 本番反映再確認：第124〜134弾は未反映のまま（taiken.js／form.js／voice.js／home.js／home-hero.js／lp-urenai.css・js／akiya.js／partners.js／kanri-form.js／form-callback.js／results.css・js／lp-area-cases.json／about-extra.css／buyer.js／for-agent.js／app-media.css・js／progress.css・jsとも404、トップ200、research/ 404維持）。
+- 診断：公開ページのインラインは計測前必須分（内部除外ガード・gtag・個人情報URL防御）とJSON-LDのみのため、繰り返し開く内部ページへ対象を拡大。LINE管理（/line-admin/）のstyle 4,258字＋script 16,367字が再訪のたびHTML内で再転送・再パースされていた（追跡HTML中、JSON-LDを除く最大）。
+- 実行：宣言・処理そのままassets/line-admin.css・assets/line-admin.jsへ移し、同じ位置（LIFF SDK直後／body末尾）の版数付き参照（?v=20261226a）へ置換。HTML 23,855字→3,319字（約20.5KB削減）、2回目以降は7日キャッシュ再利用。LIFF ID未設定（空）の状態・通信しない挙動は不変。
+- 検証：テスト空間（git worktree）でverify第123節先行追加→1件失敗検出→修正後8185/8185、本番ツリーでも全パス。node --check通過。commit 57131c30 push済み。
+- 作るたび診断：①ちゃちさ○見た目不変（宣言同一） ②数字・図表○内部ページのため対象なし・既存維持 ③感覚読み○表示・タブ・送信挙動不変、再訪時のHTML読込が軽くなる ④CTA○内部ページのため導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で未反映（line-admin.css／line-admin.js 404、トップ・/line-admin/ 200、research/ 404維持）。第124〜135弾まとめて再確認要。
