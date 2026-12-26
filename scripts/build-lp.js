@@ -850,87 +850,8 @@ ${casesLedger(R.filter((r) => r.note || r.hitokoto).slice(0, 10))}`;
   const marketPick = [];
   Object.keys(D.casesMap || {}).forEach((s) => (D.casesMap[s] || []).forEach((x) => { if ((x.tags || []).some((t) => t === '接道難' || t === '狭小')) marketPick.push(Object.assign({ city: ((D.areas || []).find((a) => a.slug === s) || {}).city }, x)); }));
   // 2026-12-26 担当I2: 条件別横棒+診断連動結果パネル+FV CTA初回表示内（lp/urenai/index.htmlと同期）
-  const urStyle = `<style id="urenai-i2">
-/* 2026-12-26 担当I2: 条件別横棒+診断連動CTA+FV CTA初回表示内（build-lp.js lpUrenaiと同期） */
-/* 本番lp.css旧版ではFV文字が写真の下に隠れるため、このページで重なり順を固定 */
-body[data-lp="urenai"] .lp-hero-photo .lp-in{position:static}
-body[data-lp="urenai"] .lp-hero-photo .lp-in>*{position:relative;z-index:2}
-body[data-lp="urenai"] .lp-hero-photo .lp-in>.lp-fig-hero{position:absolute;inset:0;z-index:0;margin:0}
-body[data-lp="urenai"] .lp-fv{padding:30px 0 30px}
-body[data-lp="urenai"] .lp-fv .lp-h1{margin-bottom:14px}
-body[data-lp="urenai"] .lp-stats{margin:14px 0 12px}
-body[data-lp="urenai"] .lp-stat-l{font-size:12.5px}
-body[data-lp="urenai"] .lp-lead{line-height:1.75;margin-bottom:16px}
-body[data-lp="urenai"] .lp-cta-fv{margin:0 0 16px}
-body[data-lp="urenai"] .lp-offer{margin-top:0}
-body[data-lp="urenai"] .lp-next{margin-top:22px}
-/* 診断チェック */
-body[data-lp="urenai"] .lp2-check{min-height:56px;font-size:16.5px}
-body[data-lp="urenai"] .lp2-guide video{width:64px;height:64px;object-fit:contain;flex:none}
-.ur-result{display:none;margin-top:16px;background:#fff;border:2px solid #1C3B8C;border-radius:14px;padding:16px 18px;line-height:1.7}
-.ur-result.is-on{display:block}
-.ur-result-h{margin:0 0 6px;font-weight:800;color:#0F2660;font-size:17px}
-.ur-result-h b{color:#C93366;font-size:24px;font-variant-numeric:tabular-nums}
-.ur-result p{margin:0}
-.ur-result ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
-.ur-result li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;color:#0F2660}
-.ur-result li a{font-size:14px;white-space:nowrap}
-.ur-result li span b{color:#C93366;font-size:19px;font-variant-numeric:tabular-nums}
-/* 条件別 横棒グラフ（軸0起点・長さは件数に比例・最大12件=100%） */
-.ur-bars{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
-.ur-bar{display:grid;grid-template-columns:8.2em 1fr 3.4em;align-items:center;gap:10px;min-height:46px;padding:3px 2px;border-radius:8px;text-decoration:none}
-a.ur-bar:hover,a.ur-bar:focus-visible{background:#fff}
-.ur-bar-l{font-size:14.5px;font-weight:700;color:#0F2660;line-height:1.35}
-.ur-bar-track{display:block;height:20px;background:#E7EBF5;border-radius:999px;overflow:hidden}
-.ur-bar-fill{display:block;height:100%;width:var(--w);background:#1C3B8C;border-radius:999px}
-.ur-bars.pre .ur-bar-fill{width:0}
-.ur-bars.pre.is-in .ur-bar-fill{width:var(--w);transition:width .9s cubic-bezier(.2,.7,.2,1)}
-.ur-bar-n{font-size:15px;font-weight:700;color:#0F2660;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ur-bar-n b{font-size:22px;color:#C93366;margin-right:1px}
-body[data-lp="urenai"] a:focus-visible,body[data-lp="urenai"] .lp2-check-in:focus-visible+.lp2-box{outline:3px solid #0F2660;outline-offset:2px;box-shadow:0 0 0 6px #FFD94D}
-@media (max-width:430px){
- body[data-lp="urenai"] .lp-fv{padding:24px 0 26px}
- body[data-lp="urenai"] .lp-fv .lp-h1{font-size:33px;line-height:1.38}
- .ur-bar{grid-template-columns:7.4em 1fr 3.2em;gap:8px}
- .ur-bar-l{font-size:13.5px}
-}
-@media (prefers-reduced-motion:reduce){
- .ur-bars.pre .ur-bar-fill{width:var(--w)}
- .ur-bars.pre.is-in .ur-bar-fill{transition:none}
-}
-</style>`;
-  const urScript = `<script>
-(function(){
- var boxes=[].slice.call(document.querySelectorAll('.lp2-check-in[data-name]'));
- var panel=document.getElementById('ur-result');
- function render(){
-  var sel=boxes.filter(function(b){return b.checked;});
-  if(!sel.length){panel.className='ur-result';panel.innerHTML='';return;}
-  var items=sel.map(function(b){
-   return '<li><span>'+b.dataset.name+' <b>'+b.dataset.n+'</b>件</span><a href="'+b.dataset.href+'">成約例を見る</a></li>';
-  }).join('');
-  panel.innerHTML='<p class="ur-result-h">当てはまる条件 <b>'+sel.length+'</b>つ。当社で成約した例があります</p>'
-   +'<ul>'+items+'</ul>'
-   +'<p style="margin-top:10px">件数は成約実績17件の内訳で、1件に複数の条件が重なる場合はそれぞれに数えています。下のLINEで、そのまま相談できます。</p>';
-  panel.className='ur-result is-on';
- }
- boxes.forEach(function(b){b.addEventListener('change',render);});
- var bars=document.querySelector('.ur-bars');
- var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(bars&&!reduce&&'IntersectionObserver' in window){
-  bars.classList.add('pre');
-  new IntersectionObserver(function(es,io){es.forEach(function(e){
-   if(e.isIntersecting){bars.classList.add('is-in');io.disconnect();}
-  });},{threshold:.25}).observe(bars);
- }
- var v=document.querySelector('.lp2-guide video');
- if(v&&!reduce&&'IntersectionObserver' in window){
-  new IntersectionObserver(function(es){es.forEach(function(e){
-   if(e.isIntersecting){v.play().catch(function(){});}else{v.pause();}
-  });},{threshold:.3}).observe(v);
- }
-})();
-</script>`;
+  const urStyle = `<link rel="stylesheet" href="/assets/lp-urenai.css?v=20261226a">`;
+  const urScript = `<script src="/assets/lp-urenai.js?v=20261226a"></script>`;
   const checkSec = sec('check', 'lp-sec-warm', `<div class="lp2-guide"><video aria-hidden="true" tabindex="-1" src="/taiken/eeru-loop-180.mp4" poster="/taiken/eeru-loop-poster-180.webp" width="64" height="64" muted loop playsinline preload="metadata"></video><p>まず、当てはまるか見てみよう。</p></div>
 <h2 class="lp-h2">当てはまる？チェック</h2>
 <ul class="lp2-checks">${types.map((t) => { const n = R.filter((r) => tagsOf(r).some((x) => t[1].includes(x.id))).length; const anchor = t[1].find((id) => groups.some((g) => g.id === id)); return `<li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="${esc(t[0])}" data-n="${n}" data-href="${anchor ? '#tag-' + anchor : '#ev'}"><span class="lp2-box" aria-hidden="true"></span><span>${esc(t[0])}</span></label></li>`; }).join('')}</ul>

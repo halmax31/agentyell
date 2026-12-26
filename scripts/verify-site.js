@@ -3304,6 +3304,42 @@ for(const p of PAGES){
   else pass(`${p}: home.js参照 OK`);
 }
 
+section('115. 売れないLP CSS・スクリプトの外部化');
+{
+  const problems=[];
+  const specs=[
+    {file:'assets/lp-urenai.css',needles:['.ur-result','.ur-bars','lp-hero-photo'],min:2800,max:3400},
+    {file:'assets/lp-urenai.js',needles:['ur-result','lp2-check-in','ur-bars'],min:1200,max:1700},
+  ];
+  for(const sp of specs){
+    const fp=path.join(ROOT,sp.file);
+    if(!fs.existsSync(fp)) problems.push(sp.file+'なし');
+    else {
+      const body=fs.readFileSync(fp,'utf8');
+      for(const needle of sp.needles) if(!body.includes(needle)) problems.push(sp.file+'に '+needle+' なし');
+      if(body.length<sp.min||body.length>sp.max) problems.push(sp.file+'容量が想定外: '+body.length);
+    }
+  }
+  const text=fs.readFileSync(path.join(ROOT,'lp/urenai/index.html'),'utf8');
+  if(text.split('<link rel="stylesheet" href="/assets/lp-urenai.css?v=20261226a">').length-1!==1) problems.push('lp/urenai css参照が1件でない');
+  if(text.split('<script src="/assets/lp-urenai.js?v=20261226a"></script>').length-1!==1) problems.push('lp/urenai js参照が1件でない');
+  if(text.includes('id="urenai-i2"')) problems.push('lp/urenai インラインCSS残存');
+  if(text.includes("getElementById('ur-result')")) problems.push('lp/urenai インラインJS残存');
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
+  if(!gen.includes('/assets/lp-urenai.css?v=20261226a')||!gen.includes('/assets/lp-urenai.js?v=20261226a')) problems.push('build-lp.js未同期');
+  if(problems.length===0) pass('売れないLP CSS・スクリプトの外部化 OK');
+  else fail(`売れないLP CSS・スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const c=(text.match(/\/assets\/lp-urenai\.css\?v=20261226a/g)||[]).length;
+  const j=(text.match(/\/assets\/lp-urenai\.js\?v=20261226a/g)||[]).length;
+  const ok=p==='lp/urenai/index.html'?(c===1&&j===1):(c===0&&j===0);
+  if(!ok) fail(`${p}: lp-urenai参照が想定外 (${c}/${j})`);
+  else pass(`${p}: lp-urenai参照 OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
