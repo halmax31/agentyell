@@ -2560,6 +2560,40 @@ for(const p of PAGES){
   else pass(`${p}: district-search.js参照 OK`);
 }
 
+section('95. 診断シート遅延ローダーの外部化');
+{
+  const problems=[];
+  const jsPath=path.join(ROOT,'assets/diag-loader.js');
+  if(!fs.existsSync(jsPath)) problems.push('assets/diag-loader.jsなし');
+  else {
+    const js=fs.readFileSync(jsPath,'utf8');
+    for(const needle of ['/assets/diag.css?v=20261226j','/assets/diag.js?v=20261226m','requestIdleCallback','pointerdown']) if(!js.includes(needle)) problems.push('diag-loader.jsに '+needle+' なし');
+    if(js.length<750||js.length>1000) problems.push('diag-loader.js容量が想定外: '+js.length);
+  }
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
+  if(!gen.includes('diag-loader')) problems.push('生成器が海外LPでローダーを外さない');
+  const {execFileSync}=require('child_process');
+  const files=execFileSync('git',['ls-files','*.html'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n').filter(Boolean);
+  let linked=0;
+  for(const f of files){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    const count=(text.match(/\/assets\/diag-loader\.js\?v=20261226a/g)||[]).length;
+    if(count===1) linked++;
+    if(count>1) problems.push(f+' 参照が複数: '+count);
+    if(text.includes('data-diag-loader')) problems.push(f+' インラインローダー残存');
+  }
+  if(linked!==260) problems.push('diag-loader.js参照が260ページでない: '+linked);
+  if(problems.length===0) pass('診断シート遅延ローダーの外部化 OK');
+  else fail(`診断シート遅延ローダーの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const count=(text.match(/\/assets\/diag-loader\.js\?v=20261226a/g)||[]).length;
+  if(count>1||text.includes('data-diag-loader')) fail(`${p}: diag-loader参照が想定外 (${count})`);
+  else pass(`${p}: diag-loader参照 OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
