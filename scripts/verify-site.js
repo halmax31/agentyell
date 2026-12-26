@@ -1079,7 +1079,7 @@ section('47. 電話番号・メールのタップ可能化（track.js linkify）
   }
   if (track.includes("'070-702-8726'")) problems.push('track.jsがFAX番号までリンク化している');
   const results = fs.readFileSync(path.join(ROOT, 'results/index.html'), 'utf8');
-  if (!results.includes('track.js?v=20261226s')) problems.push('resultsがtrack.js旧版数のまま');
+  if (!results.includes('track.js?v=20261226t')) problems.push('resultsがtrack.js旧版数のまま');
   if (problems.length === 0) pass('電話・メールlinkify配線・FAX除外・results版数 OK');
   else fail(`linkify: ${problems.join(', ')}`);
 }
@@ -3829,7 +3829,7 @@ section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={megamenu:0,track:0,district:0,'diag-loader':0,taiken:0};
-  const newV={megamenu:'20261226d',track:'20261226s',district:'20261226c','diag-loader':'20261226c',taiken:'20261226c'};
+  const newV={megamenu:'20261226d',track:'20261226t',district:'20261226c','diag-loader':'20261226c',taiken:'20261226c'};
   const oldV={megamenu:'20261226c',track:'20261226r',district:'20261226b','diag-loader':'20261226b',taiken:'20261226a'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
@@ -3972,6 +3972,33 @@ for(const p of PAGES){
   const old=[['taiken','20261226b'],['lp-urenai','20261226a']].filter(([k,v])=>text.includes('/assets/'+k+'.js?v='+v)).map(([k])=>k);
   if(old.length) fail(`${p}: 旧版数残存 (${old.join(',')})`);
   else pass(`${p}: 自動再生JS旧版数なし OK`);
+}
+
+
+
+section('134. DOM監視の統合・関係追加時のみ再走査');
+{
+  const problems=[];
+  const track=fs.readFileSync(path.join(ROOT,'assets/track.js'),'utf8');
+  if((track.match(/new MutationObserver/g)||[]).length!==1) problems.push('track.js MutationObserverが1つでない: '+(track.match(/new MutationObserver/g)||[]).length);
+  if(!track.includes('__aeWatch')) problems.push('track.js 共通監視__aeWatchなし');
+  if(!track.includes('addedNodes')) problems.push('track.js 追加ノード判定なし');
+  const {execSync}=require('child_process');
+  const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
+  let refs=0;
+  for(const f of htmlFiles){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    refs+=(text.match(/\/assets\/track\.js\?v=20261226t/g)||[]).length;
+    if(text.includes('/assets/track.js?v=20261226s')) problems.push(f+' track旧版数残存');
+  }
+  if(refs!==268) problems.push('track新版参照が268でない: '+refs);
+  if(problems.length===0) pass('DOM監視の統合・関係追加時のみ再走査 OK');
+  else fail(`DOM監視統合: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/track.js?v=20261226s')) fail(`${p}: track旧版数残存`);
+  else pass(`${p}: track旧版数なし OK`);
 }
 
 

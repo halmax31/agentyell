@@ -550,6 +550,47 @@ function __aeClarityTags() {
 __aeClarityTags();
 document.addEventListener('ae-consent-granted', __aeClarityTags);
 
+/* DOM監視の共通化（2026-12-26 夜通し第146弾）
+ * 下の5処理（新しいタブ予告・nav名前付け・表名前付け・マスコット整理・
+ * 電話/メールlinkify）が各自MutationObserverを持ち、DOM変更のたびに
+ * 全文書走査が5回走っていた。監視を1本に統合し、追加ノードがその処理に
+ * 関係するときだけ再走査する。初回実行・見た目・計測・文言は不変。 */
+var __aeWatchers = [];
+var __aeWatchQueued = null;
+function __aeWatch(fn, selector, textPattern) {
+  __aeWatchers.push({ fn: fn, selector: selector || '', textPattern: textPattern || null });
+  if (__aeWatchers.length > 1) return;
+  if (typeof MutationObserver !== 'function' || !document.documentElement) return;
+  new MutationObserver(function (records) {
+    var due = [];
+    for (var i = 0; i < __aeWatchers.length; i++) {
+      var w = __aeWatchers[i];
+      if (__aeWatchQueued && __aeWatchQueued.indexOf(w) > -1) continue;
+      var hit = false;
+      for (var r = 0; r < records.length && !hit; r++) {
+        var added = records[r].addedNodes;
+        for (var a = 0; a < added.length; a++) {
+          var n = added[a];
+          if (w.selector && n.nodeType === 1 && ((n.matches && n.matches(w.selector)) || (n.querySelector && n.querySelector(w.selector)))) { hit = true; break; }
+          if (w.textPattern && n.textContent && w.textPattern.test(n.textContent)) { hit = true; break; }
+        }
+      }
+      if (hit) due.push(w);
+    }
+    if (!due.length) return;
+    if (!__aeWatchQueued) {
+      __aeWatchQueued = due;
+      setTimeout(function () {
+        var run = __aeWatchQueued;
+        __aeWatchQueued = null;
+        run.forEach(function (w) { w.fn(); });
+      }, 0);
+    } else {
+      due.forEach(function (w) { if (__aeWatchQueued.indexOf(w) === -1) __aeWatchQueued.push(w); });
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+}
+
 /* 新しいタブで開くリンクの予告（2026-12-26 夜通し第48弾）
  * target="_blank" が全ページで2,274件あるのに「新しいタブで開きます」の
  * 注記が無く、読み上げではタブが増えることが事前に分からなかった
@@ -587,14 +628,7 @@ document.addEventListener('ae-consent-granted', __aeClarityTags);
   function run() { annotate(document); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
-  if (typeof MutationObserver === 'function' && document.documentElement) {
-    var queued = false;
-    new MutationObserver(function () {
-      if (annotating || queued) return;
-      queued = true;
-      setTimeout(function () { queued = false; run(); }, 0);
-    }).observe(document.documentElement, { childList: true, subtree: true });
-  }
+  __aeWatch(run, 'a[target="_blank"]');
 })();
 
 /* navランドマークの名前付け（2026-12-26 夜通し第49弾）
@@ -636,14 +670,7 @@ document.addEventListener('ae-consent-granted', __aeClarityTags);
   function run() { labelNavs(document); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
-  if (typeof MutationObserver === 'function' && document.documentElement) {
-    var queued = false;
-    new MutationObserver(function () {
-      if (labeling || queued) return;
-      queued = true;
-      setTimeout(function () { queued = false; run(); }, 0);
-    }).observe(document.documentElement, { childList: true, subtree: true });
-  }
+  __aeWatch(run, 'nav');
 })();
 
 /* 表の名前付け（2026-12-26 夜通し第51弾）
@@ -685,14 +712,7 @@ document.addEventListener('ae-consent-granted', __aeClarityTags);
   function run() { labelTables(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
-  if (typeof MutationObserver === 'function' && document.documentElement) {
-    var queued = false;
-    new MutationObserver(function () {
-      if (labeling || queued) return;
-      queued = true;
-      setTimeout(function () { queued = false; run(); }, 0);
-    }).observe(document.documentElement, { childList: true, subtree: true });
-  }
+  __aeWatch(run, 'table,h1,h2,h3,h4,h5,h6');
 })();
 
 /* 装飾マスコットの読み上げ重複整理（2026-12-26 夜通し第53弾）
@@ -714,14 +734,7 @@ document.addEventListener('ae-consent-granted', __aeClarityTags);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tidy);
   else tidy();
-  if (typeof MutationObserver === 'function' && document.documentElement) {
-    var queued = false;
-    new MutationObserver(function () {
-      if (queued) return;
-      queued = true;
-      setTimeout(function () { queued = false; tidy(); }, 0);
-    }).observe(document.documentElement, { childList: true, subtree: true });
-  }
+  __aeWatch(tidy, 'img[src$="/ailekun.webp"]');
 })();
 
 /* 電話番号・メールのタップ可能化（2026-12-26 夜通し第59弾）
@@ -782,12 +795,5 @@ document.addEventListener('ae-consent-granted', __aeClarityTags);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', linkify);
   else linkify();
-  if (typeof MutationObserver === 'function' && document.documentElement) {
-    var queued = false;
-    new MutationObserver(function () {
-      if (busy || queued) return;
-      queued = true;
-      setTimeout(function () { queued = false; linkify(); }, 0);
-    }).observe(document.documentElement, { childList: true, subtree: true });
-  }
+  __aeWatch(linkify, '', new RegExp(PATTERN.source));
 })();
