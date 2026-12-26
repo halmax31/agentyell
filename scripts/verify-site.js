@@ -2091,7 +2091,7 @@ section('82. エリア相場・現在地相場の市別取得と池田市判定'
   if (district.includes("fetch('/assets/data/district-stats.json')")) problems.push('districtが全市町JSONを取得');
   if (!district.includes("fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json')")) problems.push('districtの市別取得なし');
   if (geo.includes("fetch('/assets/data/district-stats.json')")) problems.push('geoが全市町JSONを取得');
-  if (!geo.includes("fetch('/assets/data/district/' + encodeURIComponent(info.key) + '.json')")) problems.push('geoの市別取得なし');
+  if (!geo.includes("fetch('/assets/data/district/' + encodeURIComponent(info.key) + '.json', fetchOpt)")) problems.push('geoの市別取得なし');
   if (!bake.includes('district.js?v=20261226d')) problems.push('生成器のdistrict版数が旧い');
   // メイン11市・町の判定コード（政令市は先頭3桁）が全てあること
   const codes = ['28217', '28301', '28214', '28207', '28202', '28204', '27215', '27204'];
@@ -2108,7 +2108,7 @@ for (const p of PAGES) {
   const text = readPage(p);
   const bad = [];
   if (text.includes('district.js?v=') && !text.includes('district.js?v=20261226d')) bad.push('district版数');
-  if (text.includes('geo-area.js?v=') && !text.includes('geo-area.js?v=20261226b')) bad.push('geo-area版数');
+  if (text.includes('geo-area.js?v=') && !text.includes('geo-area.js?v=20261226c')) bad.push('geo-area版数');
   if (bad.length) fail(`${p}: ${bad.join('・')}が20261226bでない`);
   else pass(`${p}: district/geo-area版数 OK`);
 }
@@ -4097,6 +4097,25 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/form.js?v=20261226a')||text.includes('/assets/taiken.js?v=20261226c')) fail(`${p}: 郵便番号検索旧版数残存`);
   else pass(`${p}: 郵便番号検索旧版数なし OK`);
+}
+
+
+section('139. 現在地相場の取得タイムアウト');
+{
+  const problems=[];
+  const geo=fs.readFileSync(path.join(ROOT,'assets/geo-area.js'),'utf8');
+  if(!geo.includes('AbortController')) problems.push('geo-area.js AbortControllerなし');
+  if(!geo.includes("if (!r.ok) throw new Error('geocoder: HTTP ' + r.status)")) problems.push('geo-area.js HTTP判定なし');
+  if(!geo.includes('clearTimeout(timer)')) problems.push('geo-area.js タイマー解除なし');
+  const ah=fs.readFileSync(path.join(ROOT,'area/index.html'),'utf8');
+  if(!ah.includes('/assets/geo-area.js?v=20261226c')) problems.push('area/index.html geo-area新版数なし');
+  if(problems.length===0) pass('現在地相場の取得タイムアウト OK');
+  else fail(`現在地相場タイムアウト: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/geo-area.js?v=20261226b')) fail(`${p}: geo-area旧版数残存`);
+  else pass(`${p}: geo-area旧版数なし OK`);
 }
 
 

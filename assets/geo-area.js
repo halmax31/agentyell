@@ -119,9 +119,13 @@
       btn.textContent = '位置情報を取得中…';
       navigator.geolocation.getCurrentPosition(function (pos) {
         var lat = pos.coords.latitude, lon = pos.coords.longitude;
+        // 応答が止まるとボタンが無効のまま戻らないため、10秒で打ち切って失敗案内へ
+        var controller = ('AbortController' in window) ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+        var fetchOpt = controller ? { signal: controller.signal } : undefined;
         fetch('https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=' +
-          encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon))
-          .then(function (r) { return r.json(); })
+          encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon), fetchOpt)
+          .then(function (r) { if (!r.ok) throw new Error('geocoder: HTTP ' + r.status); return r.json(); })
           .then(function (geo) {
             var res = (geo && geo.results) || {};
             var info = resolveCity(res.muniCd);
@@ -137,7 +141,7 @@
               btn.textContent = '現在地の相場を見る';
               return;
             }
-            return fetch('/assets/data/district/' + encodeURIComponent(info.key) + '.json')
+            return fetch('/assets/data/district/' + encodeURIComponent(info.key) + '.json', fetchOpt)
               .then(function (r) { if (!r.ok) throw new Error('district: HTTP ' + r.status); return r.json(); })
               .then(function (cityData) {
                 var districts = (cityData && cityData.districts) || [];
@@ -164,7 +168,8 @@
                 btn.textContent = '現在地の相場を見る';
               });
           })
-          .catch(fail);
+          .catch(fail)
+          .then(function () { if (timer) clearTimeout(timer); });
       }, fail, { timeout: 10000, maximumAge: 600000 });
     });
   }
