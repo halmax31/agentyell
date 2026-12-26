@@ -805,7 +805,9 @@ updateAuxLink();
 
 var settled=false;
 var seq=++applySeq;
-var cbName="__aeTaikenCb"+Date.now();
+var cbName="__aeTaikenCb"+seq+"_"+Date.now();
+var s=null;
+function cleanupApplyJsonp(){cleanupApplyJsonp();if(s&&s.parentNode)s.parentNode.removeChild(s);}
 var timer=setTimeout(function(){
 if(settled||seq!==applySeq) return;
 applyPhase="done";
@@ -846,11 +848,12 @@ renderApplyResult(
 }
 };
 var qs=Object.keys(params).map(function(k){return k+"="+encodeURIComponent(params[k]);}).join("&");
-var s=document.createElement("script");
+s=document.createElement("script");
 s.onerror=function(){
 if(settled||seq!==applySeq) return;
 settled=true;
 clearTimeout(timer);
+cleanupApplyJsonp();
 applyPhase="idle";
 btn.disabled=false;
 btn.textContent="この"+applyReqCount+"つで、査定結果を見る →";
