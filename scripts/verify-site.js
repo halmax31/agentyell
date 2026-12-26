@@ -2572,7 +2572,7 @@ section('95. 診断シート遅延ローダーの外部化');
   else {
     const js=fs.readFileSync(jsPath,'utf8');
     for(const needle of ['/assets/diag.css?v=20261226j','/assets/diag.js?v=20261226n','requestIdleCallback','pointerdown']) if(!js.includes(needle)) problems.push('diag-loader.jsに '+needle+' なし');
-    if(js.length<750||js.length>1000) problems.push('diag-loader.js容量が想定外: '+js.length);
+    if(js.length<750||js.length>1400) problems.push('diag-loader.js容量が想定外: '+js.length);
   }
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
   if(!gen.includes('diag-loader')) problems.push('生成器が海外LPでローダーを外さない');
@@ -2581,7 +2581,7 @@ section('95. 診断シート遅延ローダーの外部化');
   let linked=0;
   for(const f of files){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    const count=(text.match(/\/assets\/diag-loader\.js\?v=20261226b/g)||[]).length;
+    const count=(text.match(/\/assets\/diag-loader\.js\?v=20261226c/g)||[]).length;
     if(count===1) linked++;
     if(count>1) problems.push(f+' 参照が複数: '+count);
     if(text.includes('data-diag-loader')) problems.push(f+' インラインローダー残存');
@@ -2592,7 +2592,7 @@ section('95. 診断シート遅延ローダーの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const count=(text.match(/\/assets\/diag-loader\.js\?v=20261226b/g)||[]).length;
+  const count=(text.match(/\/assets\/diag-loader\.js\?v=20261226c/g)||[]).length;
   if(count>1||text.includes('data-diag-loader')) fail(`${p}: diag-loader参照が想定外 (${count})`);
   else pass(`${p}: diag-loader参照 OK`);
 }
@@ -3660,8 +3660,8 @@ section('125. head描画ブロック解消（diag-loader defer・体験査定フ
   let linked=0, deferred=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    const all=(text.match(/\/assets\/diag-loader\.js\?v=20261226b/g)||[]).length;
-    const def=(text.match(/<script src="\/assets\/diag-loader\.js\?v=20261226b" defer><\/script>/g)||[]).length;
+    const all=(text.match(/\/assets\/diag-loader\.js\?v=20261226c/g)||[]).length;
+    const def=(text.match(/<script src="\/assets\/diag-loader\.js\?v=20261226c" defer><\/script>/g)||[]).length;
     linked+=all; deferred+=def;
     if(all!==def) problems.push(f+' diag-loaderがdeferでない');
   }
@@ -3683,7 +3683,7 @@ section('125. head描画ブロック解消（diag-loader defer・体験査定フ
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const sync=(text.match(/<script src="\/assets\/diag-loader\.js\?v=20261226b"><\/script>/g)||[]).length;
+  const sync=(text.match(/<script src="\/assets\/diag-loader\.js\?v=20261226c"><\/script>/g)||[]).length;
   if(sync!==0) fail(`${p}: diag-loader同期版が残存`);
   else pass(`${p}: diag-loader同期版なし OK`);
 }
@@ -3829,8 +3829,8 @@ section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={megamenu:0,track:0,district:0,'diag-loader':0,taiken:0};
-  const newV={megamenu:'20261226d',track:'20261226s',district:'20261226c','diag-loader':'20261226b',taiken:'20261226b'};
-  const oldV={megamenu:'20261226c',track:'20261226r',district:'20261226b','diag-loader':'20261226a',taiken:'20261226a'};
+  const newV={megamenu:'20261226d',track:'20261226s',district:'20261226c','diag-loader':'20261226c',taiken:'20261226b'};
+  const oldV={megamenu:'20261226c',track:'20261226r',district:'20261226b','diag-loader':'20261226b',taiken:'20261226a'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
     for(const k of Object.keys(refs)){
@@ -3847,7 +3847,7 @@ section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const old=[['megamenu','20261226c'],['track','20261226r'],['district','20261226b'],['diag-loader','20261226a'],['taiken','20261226a']].filter(([k,v])=>text.includes('/assets/'+k+'.js?v='+v)).map(([k])=>k);
+  const old=[['megamenu','20261226c'],['track','20261226r'],['district','20261226b'],['diag-loader','20261226b'],['taiken','20261226a']].filter(([k,v])=>text.includes('/assets/'+k+'.js?v='+v)).map(([k])=>k);
   if(old.length) fail(`${p}: 旧版数残存 (${old.join(',')})`);
   else pass(`${p}: 共通JS旧版数なし OK`);
 }
@@ -3920,6 +3920,33 @@ for(const p of PAGES){
   const old=[['area-p0','20261226b'],['partners','20261226c']].filter(([k,v])=>text.includes('/assets/'+k+'.js?v='+v)).map(([k])=>k);
   if(old.length) fail(`${p}: 旧版数残存 (${old.join(',')})`);
   else pass(`${p}: 数字・図表JS旧版数なし OK`);
+}
+
+
+section('132. diag-loader読込後の監視解除');
+{
+  const problems=[];
+  const js=fs.readFileSync(path.join(ROOT,'assets/diag-loader.js'),'utf8');
+  if(!js.includes("removeEventListener('scroll',onScroll)")) problems.push('diag-loader.js 読込後のスクロール監視解除なし');
+  if(!js.includes('cancelIdleCallback')) problems.push('diag-loader.js idle予約取消なし');
+  if(!js.includes('clearTimeout')) problems.push('diag-loader.js タイマー取消なし');
+  if(!js.includes('scrollY>240')) problems.push('diag-loader.js 閾値240が変わった');
+  const {execSync}=require('child_process');
+  const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
+  let refs=0;
+  for(const f of htmlFiles){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    refs+=(text.match(/\/assets\/diag-loader\.js\?v=20261226c/g)||[]).length;
+    if(text.includes('/assets/diag-loader.js?v=20261226b')) problems.push(f+' diag-loader旧版数残存');
+  }
+  if(refs!==260) problems.push('diag-loader新版参照が260でない: '+refs);
+  if(problems.length===0) pass('diag-loader読込後の監視解除 OK');
+  else fail(`diag-loader監視解除: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/diag-loader.js?v=20261226b')) fail(`${p}: diag-loader旧版数残存`);
+  else pass(`${p}: diag-loader旧版数なし OK`);
 }
 
 
