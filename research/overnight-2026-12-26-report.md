@@ -1499,3 +1499,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第119節先行追加→12件失敗検出→修正後7913/7913、本番ツリーでも全パス。node --check通過。commit 95b34cc0 push済み。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○取引事例表は初期表示・切替とも既存維持 ③感覚読み○初期表示不変、市切替分は必要時だけ取得しHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（lp-area-cases.json 404、/lp/kaitori/・トップ200、research/ 404維持）。第124〜131弾まとめて再確認要。
+
+## 第132弾：会社概要追加CSS・買主／業者向けスクリプトの外部化
+- 本番反映再確認：第124〜131弾（taiken.js／form.js／voice.js／home.js／home-hero.js／lp-urenai.css／lp-urenai.js／akiya.js／partners.js／kanri-form.js／form-callback.js／results.css／results.js／lp-area-cases.json）は404で未反映、トップ・/lp/kaitori/ 200・research/ 404維持。デプロイ遅れ継続。
+- 診断：公開ページに残るインラインのうち、計測前に必要な内部除外ガード・gtag・個人情報URL防御を除くと、会社概要の追加style 2件（874字＋549字）、買主script 567字、業者向けscript 367字が上位で、再訪・遷移のたびHTML内で再転送・再パースされていた。
+- 修正：宣言・処理そのままassets/about-extra.css・assets/buyer.js・assets/for-agent.jsへ移し、版数付き参照（?v=20261226a）へ置換。会社概要はsite-polish.css直後という上書き順序を維持し、価値観セクション用CSSも同じ外部ファイルへ集約。HTML約1.4KB／0.5KB／0.3KB削減、2回目以降は7日キャッシュ再利用。
+- 検証：テスト空間（git worktree）でverify第120節先行追加→4件失敗検出→修正後7981/7981、本番ツリーでも全パス。node --check両JS通過。commit 0658b5dd push済み。
+- 作るたび診断：①ちゃちさ○見た目不変（宣言・上書き順序同一） ②数字・図表○既存維持 ③感覚読み○表示・FAQ・出現アニメーション・フロート表示不変、再訪時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で未反映（about-extra.css／buyer.js／for-agent.js 404、トップ・/about/・/buyer/・/for-agent/ 200、research/ 404維持）。第124〜132弾まとめて再確認要。
