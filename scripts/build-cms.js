@@ -691,20 +691,7 @@ function commentsSection(p, comments) {
     <p class="cms-comment-done" id="cmtDone" role="status" tabindex="-1" hidden>ありがとうございます。コメントを受け付けました。確認後にこのページへ表示されます。</p>
     <p class="cms-comment-err" id="cmtErr" role="alert" tabindex="-1" hidden>送信できませんでした。少し時間をおいてもう一度お試しください。</p>
   </form>
-  <script>
-  (function(){var t0=Date.now();var f=document.getElementById('cmtForm');if(!f)return;
-  f.addEventListener('submit',function(ev){ev.preventDefault();
-    var name=document.getElementById('cmtName').value.trim();
-    var text=document.getElementById('cmtText').value.trim();
-    var web=document.getElementById('cmtWebsite').value;
-    var err=document.getElementById('cmtErr'),ta=document.getElementById('cmtText'),done=document.getElementById('cmtDone');
-    if(!text){err.textContent='コメントを入力してください。';err.hidden=false;ta.setAttribute('aria-invalid','true');ta.setAttribute('aria-describedby','cmtErr');ta.focus();return;}
-    ta.removeAttribute('aria-invalid');ta.removeAttribute('aria-describedby');err.hidden=true;
-    fetch('${API}',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'comment',post:'${p.id}',name:name,text:text,website:web,elapsed:Date.now()-t0})})
-    .then(function(){f.querySelectorAll('input,textarea,button').forEach(function(el){el.disabled=true;});done.hidden=false;err.hidden=true;done.focus();})
-    .catch(function(){err.textContent='送信できませんでした。少し時間をおいてもう一度お試しください。';err.hidden=false;err.focus();});
-  });})();
-  </scr` + `ipt>
+  <script src="/assets/blog-comment.js?v=20261226a" data-post="${p.id}"></scr` + `ipt>
 </section>`;
 }
 

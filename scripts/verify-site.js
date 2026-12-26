@@ -784,8 +784,9 @@ section('33. 投稿フォームの結果・ステップフォーカス');
   const problems = [];
   if (!cms.includes('id="cmtDone" role="status" tabindex="-1"')) problems.push('ブログ完了のrole=statusなし');
   if (!cms.includes('id="cmtErr" role="alert" tabindex="-1"')) problems.push('ブログエラーのrole=alertなし');
-  if (!cms.includes("ta.setAttribute('aria-invalid','true')")) problems.push('ブログ空欄のaria-invalidなし');
-  if (!cms.includes('done.focus()')) problems.push('ブログ完了へのフォーカスなし');
+  const blogCommentJs = fs.existsSync(path.join(ROOT,'assets/blog-comment.js')) ? fs.readFileSync(path.join(ROOT,'assets/blog-comment.js'),'utf8') : '';
+  if (!cms.includes("ta.setAttribute('aria-invalid','true')") && !blogCommentJs.includes("ta.setAttribute('aria-invalid','true')")) problems.push('ブログ空欄のaria-invalidなし');
+  if (!cms.includes('done.focus()') && !blogCommentJs.includes('done.focus()')) problems.push('ブログ完了へのフォーカスなし');
   if (!voice.includes('id="r-err" role="alert"')) problems.push('口コミエラーのrole=alertなし');
   if (!voice.includes("sb.focus({preventScroll:true})")) problems.push('口コミ完了へのフォーカスなし');
   if (!voice.includes("if(fb)fb.focus({preventScroll:true})")) problems.push('口コミチャット次ステップへのフォーカスなし');
@@ -3113,6 +3114,52 @@ for(const p of PAGES){
   const ok = p.startsWith('lp-ad/') ? n===1 : n===0;
   if(!ok) fail(`${p}: lp-ad.js参照が想定外 (${n})`);
   else pass(`${p}: lp-ad.js参照 OK`);
+}
+
+
+section('110. ブログコメント共通スクリプトの外部化');
+{
+  const problems=[];
+  const jsPath=path.join(ROOT,'assets/blog-comment.js');
+  if(!fs.existsSync(jsPath)) problems.push('assets/blog-comment.jsなし');
+  else {
+    const js=fs.readFileSync(jsPath,'utf8');
+    for(const needle of ['cmtForm','dataset.post','currentScript','aria-invalid','コメントを入力してください']) if(!js.includes(needle)) problems.push('blog-comment.jsに '+needle+' なし');
+    if(js.length<1100||js.length>1800) problems.push('blog-comment.js容量が想定外: '+js.length);
+  }
+  const posts={
+    'blog/jusho-henko-touki-gimuka/index.html':'jusho-henko-touki-gimuka',
+    'blog/kaitori-chukai-1/index.html':'akiya-kaitori-vs-chukai-01',
+    'blog/kaitori-chukai-2/index.html':'akiya-kaitori-vs-chukai-02',
+    'blog/kanri-choice/index.html':'akiya-kanri-choice-01',
+    'blog/kanri-fuzen/index.html':'akiya-kanri-kanrifuzen-02',
+    'blog/kanri-keiyaku/index.html':'akiya-kanri-keiyaku-05',
+    'blog/kanri-kihon/index.html':'akiya-kanri-kihon-03',
+    'blog/kanri-matome/index.html':'akiya-kanri-kawanishi-matome-08',
+    'blog/kanri-souba/index.html':'akiya-kanri-souba-04',
+    'blog/kanri-sozokumae/index.html':'akiya-kanri-souzokumae-06',
+    'blog/kanri-tsugi/index.html':'akiya-kanri-tsugitte-07',
+    'blog/souzoku-tochi-kokko-kizoku/index.html':'souzoku-tochi-kokko-kizoku',
+    'blog/sozoku-tokurei/index.html':'sozoku-akiya-tokurei',
+    'blog/zeikin-6bai/index.html':'akiya-koteishisanzei-6bai',
+  };
+  for(const [page,post] of Object.entries(posts)){
+    const text=fs.readFileSync(path.join(ROOT,page),'utf8');
+    const ref='<script src="/assets/blog-comment.js?v=20261226a" data-post="'+post+'"></script>';
+    const count=text.split(ref).length-1;
+    if(count!==1) problems.push(page+' blog-comment.js参照が1件でない: '+count);
+    if(text.includes("type:'comment',post:'")) problems.push(page+' インラインコメントスクリプト残存');
+  }
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-cms.js'),'utf8');
+  if(!gen.includes('/assets/blog-comment.js?v=20261226a')) problems.push('build-cms.js未同期');
+  if(problems.length===0) pass('ブログコメント共通スクリプトの外部化 OK');
+  else fail(`ブログコメント共通スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const n=(text.match(/\/assets\/blog-comment\.js\?v=20261226a/g)||[]).length;
+  if(n!==0) fail(`${p}: blog-comment.js参照が想定外 (${n})`);
+  else pass(`${p}: blog-comment.js参照 OK`);
 }
 
 
