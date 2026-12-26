@@ -1622,3 +1622,6 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 第149弾: トップ地区検索の読込前送信是正（home-hero.jsは地区データ読込完了前に送信すると、存在する地区でも「見つかりませんでした」誤表示＋district_search miss誤計測だった。load()をPromise化・HTTP判定追加・二重取得統合し、送信時は読込完了後に判定、失敗時は再試行案内＋エリア一覧導線を表示。見た目・計測定義・文言（通常時）不変、版数home-hero b）。本番反映再確認では旧版数のまま（diag-loader b・megamenu d・track s・district c・area-p0 b、トップ200、research/ 404維持）でデプロイ遅れ継続。
 - 検証: テスト空間（git worktree）でverify第137節追加→旧版数参照1件失敗検出→修正後9137/9137、本番ツリーでも全パス。node --check通過。
 - 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、読込前送信でも正しく判定 ④CTA○導線不変、miss誤計測解消。法務文言/title/meta不触、/akiya/不触。
+- 第150弾: 郵便番号検索の競合是正（form.jsは検索を連打・訂正すると古い応答が新しい住所を上書きし得た。zipLookupSeqで最後の検索だけ反映＋HTTP判定追加。taiken.jsは7桁入力後に削除してもlastZipが残り、飛行中の応答が住所を復活させ得たため削除時に初期化＋HTTP判定追加。見た目・計測・文言不変、版数form b・taiken d）。本番反映再確認では第148・149弾が未反映（district c・home-hero a、diag-loader b・megamenu d・track s、トップ200、research/ 404維持）でデプロイ遅れ継続。
+- 検証: テスト空間（git worktree）でverify第138節先行→3件失敗検出→修正後9205/9205、本番ツリーでも全パス。node --check両JS通過。
+- 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、訂正・削除後も住所がずれない ④CTA○導線・計測・文言不変。法務文言/title/meta不触、/akiya/不触。

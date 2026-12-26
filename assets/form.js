@@ -312,14 +312,17 @@ function enableManualAddr(focus){
   if(focus!==false){ try{ city.focus({preventScroll:true}); }catch(e){} city.scrollIntoView({block:'center',behavior:aeScrollBehavior()}); }
 }
 
-// 郵便番号検索
+// 郵便番号検索（連打・訂正時は最後の検索だけ反映し、古い応答で住所を上書きしない）
+var zipLookupSeq=0;
 function doZipLookup(){
   var zip=document.getElementById('f-zip').value.replace(/[^0-9]/g,'');
   if(zip.length!==7){showMsg('7桁の郵便番号を入力してください','err');document.getElementById('f-zip').focus();return;}
 
+  var seq=++zipLookupSeq;
   fetch('https://zipcloud.ibsnet.co.jp/api/search?zipcode='+zip)
-    .then(r=>r.json())
+    .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
     .then(d=>{
+      if(seq!==zipLookupSeq)return;
       if(!d.results||!d.results[0]){funnelEvent('form_zip_lookup',{result:'not_found'});enableManualAddr(false);showMsg('郵便番号が見つかりませんでした。市区町村から手入力できます','err');return;}
       var r=d.results[0];
       document.getElementById('f-city').value=r.address1+r.address2;
@@ -331,7 +334,7 @@ function doZipLookup(){
       funnelEvent('form_zip_lookup',{result:'ok'});
       trackAddressComplete();
     })
-    .catch(e=>{funnelEvent('form_zip_lookup',{result:'error'});enableManualAddr(false);showMsg('検索に失敗しました。市区町村から手入力できます','err');});
+    .catch(e=>{if(seq!==zipLookupSeq)return;funnelEvent('form_zip_lookup',{result:'error'});enableManualAddr(false);showMsg('検索に失敗しました。市区町村から手入力できます','err');});
 }
 
 function showMsg(t,cls){

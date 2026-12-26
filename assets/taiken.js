@@ -656,6 +656,7 @@ $("auxLink").href="https://agentyell.jp/form/?utm_source=taiken-satei&utm_medium
 $("inZip").addEventListener("input",function(){
 var zip=this.value.replace(/[^0-9]/g,"");
 if(zip.length!==7){
+lastZip="";
 addrCity=""; addrTown="";
 $("addrFound").classList.remove("show");
 updateAuxLink();
@@ -665,7 +666,7 @@ if(zip===lastZip&&addrCity) return;
 lastZip=zip;
 $("zipNote").textContent="住所を検索しています…";
 fetch("https://zipcloud.ibsnet.co.jp/api/search?zipcode="+zip)
-.then(function(r){return r.json();})
+.then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
 .then(function(d){
 if(lastZip!==zip) return;
 if(!d.results||!d.results[0]){
