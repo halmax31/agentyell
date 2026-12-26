@@ -1491,3 +1491,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第118節先行追加→2件失敗検出→修正後7845/7845、本番ツリーでも全パス。node --check通過。commit 3eede921。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○条件カード・実績カード既存維持 ③感覚読み○表示・絞り込み挙動不変、再訪時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push後再確認要（results.css／results.js 200）。第124〜130弾まとめて再確認要。
+
+## 第131弾：LP地域取引事例データの外部化・遅延取得
+- 本番反映再確認：第124〜130弾（taiken.js／form.js／voice.js／home.js／home-hero.js／lp-urenai.css／lp-urenai.js／akiya.js／partners.js／kanri-form.js／form-callback.js／results.css／results.js）は404で未反映、トップ200・research/ 404維持。デプロイ遅れ継続。
+- 診断：公開ページ最大のインラインはlp/kaitoriの地域取引事例JSON 8,759字（10市町分）で、市切替時にしか使わないのに初期HTMLで全量転送されていた。lp/kawanishiの857字は市固定でセレクタが無く完全な死蔵データだった。初期表示の表はHTMLに焼き込み済み。
+- 修正：JSONをassets/data/lp-area-cases.json（11,471B）へ移し、assets/lp.jsがセレクタのフォーカス／市切替／?area=指定時だけfetchで遅延取得（取得失敗時は表示中の市へ戻し再試行可能）。kaitori HTML約8.8KB・kawanishi約0.9KB削減、lp.js版数20261226bへ更新（LP11ページ）。生成器build-lp.jsはJSON書出へ同期しインラインJSONを出さない。
+- 検証：テスト空間（git worktree）でverify第119節先行追加→12件失敗検出→修正後7913/7913、本番ツリーでも全パス。node --check通過。commit 95b34cc0 push済み。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○取引事例表は初期表示・切替とも既存維持 ③感覚読み○初期表示不変、市切替分は必要時だけ取得しHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で未反映（lp-area-cases.json 404、/lp/kaitori/・トップ200、research/ 404維持）。第124〜131弾まとめて再確認要。
