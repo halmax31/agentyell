@@ -1483,3 +1483,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第117節先行追加→3件失敗検出→修正後7777/7777、本番ツリーでも全パス。node --check両方通過。commit 0ca7ca05 push済み。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・フォーム挙動不変、再訪時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文はスクリプト行のみ。
 - 本番反映：push直後時点で未反映（kanri-form.js／form-callback.js 404、トップ・管理・フォーム200、research/ 404維持）。第124〜129弾まとめて再確認要。
+
+## 第130弾：成約実績CSS・スクリプトの外部化
+- 本番反映再確認：第124〜129弾（taiken.js／form.js／voice.js／home.js／home-hero.js／lp-urenai.css／lp-urenai.js／akiya.js／partners.js／kanri-form.js／form-callback.js）は404で未反映、トップ200・research/ 404維持。デプロイ遅れ継続。
+- 診断：公開ページに残るインラインでは成約実績の条件カードstyle 943字＋絞り込みscript 817字が最大級で、再訪・遷移のたびHTML内で再転送・再パースされていた。生成器build-cms.jsにも同じインラインが複製されていた。
+- 修正：宣言・処理そのままassets/results.css・assets/results.jsへ移し、同じ位置の版数付き参照（?v=20261226a）へ置換。HTML約1.7KB削減、2回目以降は7日キャッシュ再利用。生成器build-cms.js同期。
+- 検証：テスト空間（git worktree）でverify第118節先行追加→2件失敗検出→修正後7845/7845、本番ツリーでも全パス。node --check通過。commit 3eede921。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○条件カード・実績カード既存維持 ③感覚読み○表示・絞り込み挙動不変、再訪時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push後再確認要（results.css／results.js 200）。第124〜130弾まとめて再確認要。
