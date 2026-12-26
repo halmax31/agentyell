@@ -785,7 +785,7 @@ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ applyError("正しいメールア
 var cityNoPref=city.replace(/^(北海道|東京都|京都府|大阪府|.{2,3}県)/,"");
 var cityParts=cityNoPref.match(/^(.{2,}?[市区町村])(.*)/)||[cityNoPref,cityNoPref,""];
 var mainCity=city.slice(0,city.length-cityNoPref.length)+(cityParts[1]||cityNoPref);
-var districtKeyOf=function(v){var m=String(v||"").normalize("NFKC").trim().match(/^[^\d\-－\s]+/);return m?m[0].replace(/[一二三四五六七八九十]+丁目$/,""):"";}; // 丁目・番地表記は地区名でない（数字だけ消すと「丁目番号」が残り照合が外れる）
+var districtKeyOf=function(v){var s=String(v||"").normalize("NFKC").trim().replace(/[〇零一二三四五六七八九十]+(?=[\-－番地号ノ])/g,function(m){return kanjiNum(m)});var m=s.match(/^[^\d\-－\s]+/);return m?m[0].replace(/[一二三四五六七八九十]+丁目$/,""):"";}; // 丁目・番地表記は地区名でない（数字だけ消すと「丁目番号」が残り照合が外れる）。漢数字番地ゆれ（「清和台西一-二-三」等）は数字へ直してから切る（一庫等の地区名の漢数字は残す）
 var districtKey=districtKeyOf(cityParts[2])||districtKeyOf(addr)||"";
 var cityDistrict=mainCity+"_"+districtKey;
 
