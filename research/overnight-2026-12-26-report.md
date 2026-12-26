@@ -1415,3 +1415,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 悩み4ページの共通style 2件（6,769B＋902B）をassets/worry-base.css（7,669B）へ外部化、worry.css前の同じ位置にlink。HTML約7.6KB/ページ削減。
 - テスト空間先行、verify第92節で6077/6077、commit f062347d push済み。本番反映はデプロイ遅れで要再確認。
 - 診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変・遷移が軽い ④CTA○導線・計測・文言不変。法務文言/title/meta不変。
+
+## 第105弾（単独ページ3件共通CSSの外部化）
+- 本番再確認：第101〜104弾未反映（area.css/area-p0.css/lp-ad.css/worry-base.css 404、トップ200）。デプロイ遅れ継続。
+- 診断：privacy・sitemap・tools/tax-checkへ同一style（6,120B）複製。宣言そのままassets/simple.cssへ外部化し同じ位置のlinkへ置換。HTML約6.1KB/ページ削減。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、遷移時HTML軽量化 ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- verify第93節追加で6145/6145、commit 2a363ce0 push済み。本番simple.css 404・privacy 200で未反映、再確認要。
