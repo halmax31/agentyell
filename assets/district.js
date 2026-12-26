@@ -20,7 +20,7 @@ function kanjiNum(s){var d='〇一二三四五六七八九',u={'十':10,'百':10
     }
     if (typeof window.clarity === 'function') window.clarity('event', 'district-' + action);
   }
-  var norm = function (s) { return String(s || '').normalize('NFKC').replace(/[\s\u3000]/g, '').replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }).replace(/[ゖゕ]/g,'か').replace(/け/g,'か').replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){return 'あいうえおつやゆよわ'['ぁぃぅぇぉっゃゅょゎ'.indexOf(c)]}).replace(/ー/g,'').normalize('NFD').replace(/[\u3099\u309a]/g,'').replace(/[、・,，\/／|｜+＋\-－‐‑‒–—―()（）「」『』【】［］\[\]〈〉《》"“”'‘’：:；;？?！!。…~〜＝=＆&＠@＃#＊*＿_＼\\]/g,'').toLowerCase(); };
+  var norm = function (s) { return String(s || '').normalize('NFKC').replace(/[\s\u3000]/g, '').replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }).replace(/[ゖゕ]/g,'か').replace(/け/g,'か').replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){return 'あいうえおつやゆよわ'['ぁぃぅぇぉっゃゅょゎ'.indexOf(c)]}).replace(/ー/g,'').normalize('NFD').replace(/[\u3099\u309a]/g,'').replace(/[、・,，\/／|｜+＋\-－‐‑‒–—―()（）「」『』【】［］\[\]〈〉《》"“”'‘’：:；;？?！!。…~〜＝=＆&＠@＃#＊*＿_＼\\]/g,'').replace(/[髙﨑澤濱邊邉齊齋桧蘆舘嶋嶌遙德廣惠靜寬乘龜龍櫻國圓萬兩條藏藥譯鐵錢關隱雜靈顏顯驅驗髮鹽麥黑點黨冨峯]/g,function(c){var m='髙高﨑崎澤沢濱浜邊辺邉辺齊斉齋斎桧檜蘆芦舘館嶋島嶌島遙遥德徳廣広惠恵靜静寬寛乘乗龜亀龍竜櫻桜國国圓円萬万兩両條条藏蔵藥薬譯訳鐵鉄錢銭關関隱隠雜雑靈霊顏顔顯顕驅駆驗験髮髪鹽塩麥麦黑黒點点黨党冨富峯峰';return m[m.indexOf(c)+1]}).toLowerCase(); };
   var fmt = function (n) { return Math.round(n).toLocaleString('ja-JP'); };
   var man = function (yen) {
     var v = Math.round((yen / 10000) * 10) / 10;
@@ -222,7 +222,7 @@ function kanjiNum(s){var d='〇一二三四五六七八九',u={'十':10,'百':10
     if (search) {
       var searched = false;
       search.addEventListener('input', function () {
-        var terms = search.value.split(/[\s\u3000、・,，\/／|｜+＋\-－‐‑‒–—―()（）「」『』【】［］\[\]〈〉《》"“”'‘’：:；;？?！!。…~〜＝=＆&＠@＃#＊*＿_＼\\]+/).map(norm).filter(Boolean); /* 複数語AND検索・区切り記号ゆれ・括弧・ハイフンゆれ（「空き家（税金）」「清和台-西」「3000万円」等） */
+        var terms = search.value.split(/[\s\u3000、・,，\/／|｜+＋\-－‐‑‒–—―()（）「」『』【】［］\[\]〈〉《》"“”'‘’：:；;？?！!。…~〜＝=＆&＠@＃#＊*＿_＼\\]+/).map(norm).filter(Boolean); /* 複数語AND検索・区切り記号ゆれ・括弧・ハイフンゆれ・異体字ゆれ（「空き家（税金）」「清和台-西」「3000万円」等） */
         searching = !!terms.length;
         var list = terms.length ? sorted.filter(function (d) { var nm = norm(d.name); return terms.every(function (t) { return nm.indexOf(t) >= 0; }); }) : sorted;
         if (terms.length && !searched) { searched = true; trackDist('table_search'); }
