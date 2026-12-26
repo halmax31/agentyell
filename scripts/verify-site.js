@@ -2712,28 +2712,28 @@ section('99. 出現アニメーションの外部化');
   else {
     const js=fs.readFileSync(jsPath,'utf8');
     for(const needle of ['IntersectionObserver',".rv","classList.add('on')",'threshold:.1']) if(!js.includes(needle)) problems.push('area-reveal.jsに '+needle+' なし');
-    if(js.length<250||js.length>450) problems.push('area-reveal.js容量が想定外: '+js.length);
+    if(js.length<250||js.length>500) problems.push('area-reveal.js容量が想定外: '+js.length);
   }
   const {execFileSync}=require('child_process');
   const files=execFileSync('git',['ls-files','area/*/index.html'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n').filter(Boolean);
   let linked=0;
   for(const f of files){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    const count=(text.match(/\/assets\/area-reveal\.js\?v=20261226a/g)||[]).length;
+    const count=(text.match(/\/assets\/area-reveal\.js\?v=20261226b/g)||[]).length;
     if(count===1) linked++;
     if(count!==1) problems.push(f+' 参照が1件でない: '+count);
     if(text.includes('// Reveal animations')) problems.push(f+' インラインreveal残存');
   }
   if(linked!==11) problems.push('area-reveal.js参照が11ページでない: '+linked);
   const top=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-  if((top.match(/\/assets\/area-reveal\.js\?v=20261226a/g)||[]).length!==1) problems.push('トップ参照が1件でない');
+  if((top.match(/\/assets\/area-reveal\.js\?v=20261226b/g)||[]).length!==1) problems.push('トップ参照が1件でない');
   if(top.includes('// Reveal animations')) problems.push('トップにインラインreveal残存');
   if(problems.length===0) pass('出現アニメーションの外部化 OK');
   else fail(`出現アニメーションの外部化: ${problems.slice(0,8).join(', ')}`);
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const count=(text.match(/\/assets\/area-reveal\.js\?v=20261226a/g)||[]).length;
+  const count=(text.match(/\/assets\/area-reveal\.js\?v=20261226b/g)||[]).length;
   if(count>1||text.includes('// Reveal animations')) fail(`${p}: area-reveal参照が想定外 (${count})`);
   else pass(`${p}: area-reveal参照 OK`);
 }
@@ -3255,7 +3255,7 @@ section('113. 口コミスクリプトの外部化');
     if(js.length<9000||js.length>12000) problems.push('assets/voice.js容量が想定外: '+js.length);
   }
   const text=fs.readFileSync(path.join(ROOT,'voice/index.html'),'utf8');
-  const n=text.split('<script src="/assets/voice.js?v=20261226b" defer></script>').length-1;
+  const n=text.split('<script src="/assets/voice.js?v=20261226c" defer></script>').length-1;
   if(n!==1) problems.push('voice/index.html voice.js参照が1件でない: '+n);
   if(text.includes('const REVIEW_API=')) problems.push('voice/index.html インラインスクリプト残存');
   if(problems.length===0) pass('口コミスクリプトの外部化 OK');
@@ -3263,7 +3263,7 @@ section('113. 口コミスクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const n=(text.match(/\/assets\/voice\.js\?v=20261226b/g)||[]).length;
+  const n=(text.match(/\/assets\/voice\.js\?v=20261226c/g)||[]).length;
   const ok=p==='voice/index.html'?n===1:n===0;
   if(!ok) fail(`${p}: voice.js参照が想定外 (${n})`);
   else pass(`${p}: voice.js参照 OK`);
@@ -3356,7 +3356,7 @@ section('116. 空き家・パートナースクリプトの外部化');
       if(js.length<sp.min||js.length>sp.max) problems.push(sp.js+'容量が想定外: '+js.length);
     }
     const text=fs.readFileSync(path.join(ROOT,sp.page),'utf8');
-    const href='/'+sp.js+'?v=20261226b';
+    const href='/'+sp.js+'?v=20261226c';
     const n=text.split('<script src="'+href+'" defer></script>').length-1;
     if(n!==1) problems.push(sp.page+' '+href+'参照が1件でない: '+n);
     if(text.includes(sp.inline)) problems.push(sp.page+' インラインスクリプト残存');
@@ -3366,8 +3366,8 @@ section('116. 空き家・パートナースクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const a=(text.match(/\/assets\/akiya\.js\?v=20261226b/g)||[]).length;
-  const q=(text.match(/\/assets\/partners\.js\?v=20261226b/g)||[]).length;
+  const a=(text.match(/\/assets\/akiya\.js\?v=20261226c/g)||[]).length;
+  const q=(text.match(/\/assets\/partners\.js\?v=20261226c/g)||[]).length;
   const ok=(p==='akiya/index.html'?a===1:a===0)&&(p==='partners/index.html'?q===1:q===0);
   if(!ok) fail(`${p}: akiya.js/partners.js参照が想定外 (${a}/${q})`);
   else pass(`${p}: akiya.js/partners.js参照 OK`);
@@ -3489,7 +3489,7 @@ section('120. 会社概要追加CSS・買主／業者向けスクリプトの外
   const specs=[
     {file:'assets/about-extra.css',page:'about/index.html',href:'/assets/about-extra.css?v=20261226a',tag:'<link rel="stylesheet" href="/assets/about-extra.css?v=20261226a">',needles:['.page-h1{word-break:keep-all','.breadcrumb{margin-top:61px}','.phil-sec{','.phil-card{'],min:1300,max:1600,inline:['r5a 2026-12-26 ちゃちさ再診断','.phil-sec{background:var(--navy-deep)']},
     {file:'assets/buyer.js',page:'buyer/index.html',href:'/assets/buyer.js?v=20261226b',tag:'<script src="/assets/buyer.js?v=20261226b" defer></script>',needles:["getElementById('float-buttons')","querySelectorAll('.faq-item')"],min:450,max:900,inline:['Floating buttons show on scroll']},
-    {file:'assets/for-agent.js',page:'for-agent/index.html',href:'/assets/for-agent.js?v=20261226b',tag:'<script src="/assets/for-agent.js?v=20261226b" defer></script>',needles:["querySelectorAll('.rv')","getElementById('float')"],min:280,max:700,inline:["document.querySelectorAll('.rv').forEach(el=>io.observe(el))"]},
+    {file:'assets/for-agent.js',page:'for-agent/index.html',href:'/assets/for-agent.js?v=20261226c',tag:'<script src="/assets/for-agent.js?v=20261226c" defer></script>',needles:["querySelectorAll('.rv')","getElementById('float')"],min:280,max:900,inline:["document.querySelectorAll('.rv').forEach(el=>io.observe(el))"]},
   ];
   for(const sp of specs){
     const fp=path.join(ROOT,sp.file);
@@ -3512,7 +3512,7 @@ for(const p of PAGES){
   const text=readPage(p);
   const a=(text.match(/\/assets\/about-extra\.css\?v=20261226a/g)||[]).length;
   const b=(text.match(/\/assets\/buyer\.js\?v=20261226b/g)||[]).length;
-  const f=(text.match(/\/assets\/for-agent\.js\?v=20261226b/g)||[]).length;
+  const f=(text.match(/\/assets\/for-agent\.js\?v=20261226c/g)||[]).length;
   const ok=(p==='about/index.html'?a===1:a===0)&&(p==='buyer/index.html'?b===1:b===0)&&(p==='for-agent/index.html'?f===1:f===0);
   if(!ok) fail(`${p}: about-extra.css/buyer.js/for-agent.js参照が想定外 (${a}/${b}/${f})`);
   else pass(`${p}: about-extra.css/buyer.js/for-agent.js参照 OK`);
@@ -3785,7 +3785,7 @@ section('128. 残りフロート・進捗スクロールのrAF間引き・要素
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
     for(const k of Object.keys(refs)){
-      refs[k]+=(text.match(new RegExp('/assets/'+k+'\\.js\\?v=20261226b','g'))||[]).length;
+      refs[k]+=(text.match(new RegExp('/assets/'+k+'\\.js\\?v=20261226[bc]','g'))||[]).length;
       if(text.includes('/assets/'+k+'.js?v=20261226a')) problems.push(f+' '+k+'.js旧版数残存');
     }
   }
@@ -3850,6 +3850,41 @@ for(const p of PAGES){
   const old=[['megamenu','20261226c'],['track','20261226r'],['district','20261226b'],['diag-loader','20261226a'],['taiken','20261226a']].filter(([k,v])=>text.includes('/assets/'+k+'.js?v='+v)).map(([k])=>k);
   if(old.length) fail(`${p}: 旧版数残存 (${old.join(',')})`);
   else pass(`${p}: 共通JS旧版数なし OK`);
+}
+
+
+section('130. 出現アニメーションの監視解除・非対応フォールバック統一');
+{
+  const problems=[];
+  for(const k of ['area-reveal','akiya','voice','partners','for-agent']){
+    const js=fs.readFileSync(path.join(ROOT,'assets/'+k+'.js'),'utf8');
+    if(!js.includes('io.unobserve(x.target)')) problems.push(k+'.js unobserveなし');
+    if(!js.includes("'IntersectionObserver' in window")) problems.push(k+'.js IO非対応フォールバックなし');
+  }
+  const {execSync}=require('child_process');
+  const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
+  const refs={'area-reveal':0,akiya:0,voice:0,partners:0,'for-agent':0};
+  const newV={'area-reveal':'20261226b',akiya:'20261226c',voice:'20261226c',partners:'20261226c','for-agent':'20261226c'};
+  const oldV={'area-reveal':'20261226a',akiya:'20261226b',voice:'20261226b',partners:'20261226b','for-agent':'20261226b'};
+  for(const f of htmlFiles){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    for(const k of Object.keys(refs)){
+      refs[k]+=(text.match(new RegExp('/assets/'+k+'\\.js\\?v='+newV[k],'g'))||[]).length;
+      if(text.includes('/assets/'+k+'.js?v='+oldV[k])) problems.push(f+' '+k+'.js旧版数残存');
+    }
+  }
+  const want={'area-reveal':13,akiya:1,voice:1,partners:1,'for-agent':1};
+  for(const k of Object.keys(want)) if(refs[k]!==want[k]) problems.push(k+'.js新版参照が'+want[k]+'でない: '+refs[k]);
+  const about=fs.readFileSync(path.join(ROOT,'about/index.html'),'utf8');
+  if(about.includes("querySelectorAll('.rv')")) problems.push('aboutにインラインreveal残存');
+  if(problems.length===0) pass('出現アニメーションの監視解除・非対応フォールバック統一 OK');
+  else fail(`出現アニメーション統一: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const old=[['area-reveal','20261226a'],['akiya','20261226b'],['voice','20261226b'],['partners','20261226b'],['for-agent','20261226b']].filter(([k,v])=>text.includes('/assets/'+k+'.js?v='+v)).map(([k])=>k);
+  if(old.length) fail(`${p}: 旧版数残存 (${old.join(',')})`);
+  else pass(`${p}: 出現JS旧版数なし OK`);
 }
 
 
