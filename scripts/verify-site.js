@@ -6373,15 +6373,34 @@ section('241. CTA再設計（LINE・AI査定・電話番号の浮き解消）');
   const problems=[];
   for(const needle of ['CTA再設計 2026-12-26','.ssw-btn-line{background:#fff!important','header .htel,header .header-tel','.m-cta a.line{background:#fff','cta-tel'])
     if(!css.includes(needle))problems.push('site-polish.css: '+needle+' なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('site-polish.css?v=20261226m'))problems.push('index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('site-polish.css?v=20261226n'))problems.push('index.html 新版数なし');
   for(const g of ['scripts/bake-area-p0.js','scripts/bake-data.js','scripts/build-lp.js','scripts/build-cms.js','scripts/build-ad-lp.js'])
-    if(!fs.readFileSync(path.join(ROOT,g),'utf8').includes('site-polish.css?v=20261226m'))problems.push(g+'未同期');
+    if(!fs.readFileSync(path.join(ROOT,g),'utf8').includes('site-polish.css?v=20261226n'))problems.push(g+'未同期');
   if(problems.length===0)pass('CTA再設計 OK');
   else fail(`CTA再設計: ${problems.join(', ')}`);
 }
 for(const p of PAGES){
   const text=readPage(p);
   if(/site-polish\.css\?v=20261226[kl](?![a-z])/.test(text))fail(`${p}: site-polish.css旧版数残存`);
+  else pass(`${p}: site-polish.css旧版数なし OK`);
+}
+
+
+section('242. 全ページ統一+公式アイコン（LINE吹き出し・SNS公式色・ボタン/カード/帯）');
+{
+  const css=fs.readFileSync(path.join(ROOT,'assets/site-polish.css'),'utf8');
+  const problems=[];
+  for(const needle of ['全ページ統一+公式アイコン','.ssw-btn-line::before{background-color:transparent','公式Instagram','公式YouTube','.cms-card,.guide-card,.risk-card','a.btn-line[href*="line.me"]'])
+    if(!css.includes(needle))problems.push('site-polish.css: '+needle+' なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('site-polish.css?v=20261226n'))problems.push('index.html 新版数なし');
+  for(const g of ['scripts/bake-area-p0.js','scripts/bake-data.js','scripts/build-lp.js','scripts/build-cms.js','scripts/build-ad-lp.js'])
+    if(!fs.readFileSync(path.join(ROOT,g),'utf8').includes('site-polish.css?v=20261226n'))problems.push(g+'未同期');
+  if(problems.length===0)pass('全ページ統一+公式アイコン OK');
+  else fail(`全ページ統一+公式アイコン: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(/site-polish\.css\?v=20261226[klm](?![a-z])/.test(text))fail(`${p}: site-polish.css旧版数残存`);
   else pass(`${p}: site-polish.css旧版数なし OK`);
 }
 
