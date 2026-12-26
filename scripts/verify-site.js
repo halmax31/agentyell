@@ -1845,6 +1845,57 @@ for (const p of PAGES) {
   else pass(`${p}: スタンプ画像のページ表示使用なし OK`);
 }
 
+section('76. 未使用原寸画像・原寸ループ・note素材のデプロイ除外');
+{
+  // WebP/180px版へ差し替え済みの原寸画像6点・原寸ループ3点と、
+  // note制作素材(note-assets)が参照0のまま本番配信されていた(計約1.93MB)。
+  // リポジトリには制作マスターとして残し、.vercelignoreでデプロイだけ除外する。
+  const unused = [
+    'assets/img/akiya-old-wooden-house.jpg',
+    'assets/img/area-residential-street.jpg',
+    'assets/img/hero-residential-street.jpg',
+    'assets/img/blog-calculator-documents.jpg',
+    'assets/img/blog-key-handover.jpg',
+    'assets/img/buyer-living.webp',
+    'taiken/eeru-loop.mp4',
+    'taiken/eeru-loop.webm',
+    'taiken/eeru-loop-poster.webp',
+    '/note-assets',
+    'note-assets/**',
+  ];
+  const ignore = fs.readFileSync(path.join(ROOT, '.vercelignore'), 'utf8')
+    .split('\n').map(l => l.trim());
+  const problems = [];
+  for (const f of unused) {
+    if (!ignore.includes(f)) problems.push(`${f} が除外されていない`);
+    if (!f.startsWith('/') && !f.endsWith('/**') &&
+        !fs.existsSync(path.join(ROOT, f))) problems.push(`${f} マスター実体なし`);
+  }
+  const used = [
+    'assets/img/akiya-old-wooden-house.webp',
+    'assets/img/area-residential-street.webp',
+    'assets/img/hero-residential-street.webp',
+    'assets/img/blog-calculator-documents.webp',
+    'assets/img/blog-key-handover.webp',
+    'taiken/eeru-loop-180.mp4',
+    'taiken/eeru-loop-poster-180.webp',
+    'taiken/index.html',
+  ];
+  for (const f of used) {
+    if (ignore.includes(f)) problems.push(`${f} 使用中なのに除外されている`);
+    if (!fs.existsSync(path.join(ROOT, f))) problems.push(`${f} 使用中実体なし`);
+  }
+  if (problems.length === 0) pass('未使用原寸画像・原寸ループ・note素材のデプロイ除外 OK');
+  else fail(`未使用原寸画像・原寸ループ・note素材のデプロイ除外: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (/(akiya-old-wooden-house|area-residential-street|hero-residential-street|blog-calculator-documents|blog-key-handover)\.jpg/.test(text) ||
+      /buyer-living\.webp|taiken\/eeru-loop\.(mp4|webm)|eeru-loop-poster\.webp|note-assets\//.test(text)) {
+    fail(`${p}: 除外対象の未使用素材参照が残存`);
+  } else pass(`${p}: 除外対象の未使用素材参照なし OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

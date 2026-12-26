@@ -65,3 +65,17 @@ gas-analytics/**
 
 # リポジトリ設定ファイル（本番200だったため除外）
 /.gitattributes
+
+# 未使用原寸画像・原寸ループ・note制作素材（参照0・本番200を確認、計約1.93MB。
+# 使用中のWebP/180px版は除外しない。リポジトリには制作マスターとして残す）
+assets/img/akiya-old-wooden-house.jpg
+assets/img/area-residential-street.jpg
+assets/img/hero-residential-street.jpg
+assets/img/blog-calculator-documents.jpg
+assets/img/blog-key-handover.jpg
+assets/img/buyer-living.webp
+taiken/eeru-loop.mp4
+taiken/eeru-loop.webm
+taiken/eeru-loop-poster.webp
+/note-assets
+note-assets/**
