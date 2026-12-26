@@ -25,17 +25,32 @@
     return v.toLocaleString('ja-JP', { minimumFractionDigits: (v % 1 === 0 ? 0 : 1), maximumFractionDigits: 1 }) + '万円';
   };
 
-  fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json')
-    .then(function (r) { if (!r.ok) throw new Error('district: HTTP ' + r.status); return r.json(); })
-    .then(function (city) {
-      if (!city || !city.districts) return;
-      if (calcRoot) { try { initCalc(calcRoot, city.districts, fmt, man, city.city); } catch (e) { /* 他の機能を止めない */ } }
-      if (tableRoot) { try { initTable(tableRoot, city.districts, fmt); } catch (e) { /* 同上 */ } }
-    })
-    .catch(function () {
-      var note = document.querySelector('.dist-count');
-      if (note) note.textContent = '地区データの読み込みに失敗しました。時間をおいて、もう一度ご覧ください。';
-    });
+  var loading = false;
+  function loadDistrict() {
+    if (loading) return;
+    loading = true;
+    fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json')
+      .then(function (r) { if (!r.ok) throw new Error('district: HTTP ' + r.status); return r.json(); })
+      .then(function (city) {
+        loading = false;
+        if (!city || !city.districts) return;
+        if (calcRoot) { try { initCalc(calcRoot, city.districts, fmt, man, city.city); } catch (e) { /* 他の機能を止めない */ } }
+        if (tableRoot) { try { initTable(tableRoot, city.districts, fmt); } catch (e) { /* 同上 */ } }
+      })
+      .catch(function () {
+        loading = false;
+        var note = tableRoot ? tableRoot.querySelector('.dist-count') : document.querySelector('.dist-count');
+        if (!note) return;
+        note.textContent = '地区データの読み込みに失敗しました。 ';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dist-retry-btn';
+        btn.textContent = 'もう一度読み込む';
+        btn.addEventListener('click', function () { btn.disabled = true; loadDistrict(); });
+        note.appendChild(btn);
+      });
+  }
+  loadDistrict();
 
   function initCalc(root, districts, fmt, man, cityName) {
     var sel = root.querySelector('.dist-select');
