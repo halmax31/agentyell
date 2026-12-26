@@ -1,3 +1,4 @@
+function kanjiDigits(s){var m={'〇':'0','零':'0','一':'1','二':'2','三':'3','四':'4','五':'5','六':'6','七':'7','八':'8','九':'9'};return String(s).replace(/[〇零一二三四五六七八九]/g,function(ch){return m[ch]})}/*電話・郵便番号の漢数字ゆれ（「〇九〇…」「六六六-〇〇一七」等）を1桁ずつ数字へ*/
 (function(){
   var loaded=Date.now();
   var form=document.getElementById('management-form');
@@ -10,7 +11,7 @@
     var condition=document.getElementById('m-condition').value;
     var services=Array.prototype.map.call(form.querySelectorAll('input[name="services"]:checked'),function(x){return x.value;});
     var email=document.getElementById('m-email').value.trim().normalize('NFKC').replace(/\s/g,'').replace(/[。、]/g,'.'); // 句読点ゆれ（「agentyell。jp」等）はドットへ
-    var tel=document.getElementById('m-tel').value.trim().normalize('NFKC').replace(/[^0-9]/g,'').replace(/^81(?=\d{9,10}$)/,'0');
+    var tel=kanjiDigits(document.getElementById('m-tel').value.trim().normalize('NFKC')).replace(/[^0-9]/g,'').replace(/^81(?=\d{9,10}$)/,'0');
     if(!location)return showError('物件所在地を入力してください。市区町村・町名だけでも大丈夫です。','m-location');
     if(!condition)return showError('現在の状態を選択してください。分からない場合は「その他・分からない」で大丈夫です。','m-condition');
     if(!services.length)return showError('希望する管理内容を1つ以上選んでください。「まだ決めていない・相談だけ」でも大丈夫です。','m-location');

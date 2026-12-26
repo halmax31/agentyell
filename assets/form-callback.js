@@ -1,3 +1,4 @@
+function kanjiDigits(s){var m={'〇':'0','零':'0','一':'1','二':'2','三':'3','四':'4','五':'5','六':'6','七':'7','八':'8','九':'9'};return String(s).replace(/[〇零一二三四五六七八九]/g,function(ch){return m[ch]})}/*電話・郵便番号の漢数字ゆれ（「〇九〇…」「六六六-〇〇一七」等）を1桁ずつ数字へ*/
 // 電話番号だけコールバック（berger/hp-ig-contact）
 // GAS受け口（type:'callback'）の対応が入るまでは、送信してもサーバー側に記録されない。
 // そのため電話CTA（tel:）を必ず併記している。GAS対応後に有効化される前提の実装。
@@ -8,7 +9,7 @@
   var sending=false;
   form.addEventListener('submit',function(e){
     e.preventDefault();if(sending)return;
-    var tel=(document.getElementById('cb-tel-form').value||'').normalize('NFKC').replace(/[^0-9]/g,'').replace(/^81(?=\d{9,10}$)/,'0');
+    var tel=kanjiDigits((document.getElementById('cb-tel-form').value||'').normalize('NFKC')).replace(/[^0-9]/g,'').replace(/^81(?=\d{9,10}$)/,'0');
     var telEl=document.getElementById('cb-tel-form'),errEl=document.getElementById('cb-err-form');
     if(!/^0\d{9,10}$/.test(tel)){errEl.textContent='電話番号を正しく入力してください。';errEl.hidden=false;telEl.setAttribute('aria-invalid','true');telEl.setAttribute('aria-describedby','cb-err-form');telEl.focus();return;}
     errEl.hidden=true;telEl.removeAttribute('aria-invalid');telEl.removeAttribute('aria-describedby');

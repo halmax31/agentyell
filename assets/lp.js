@@ -1,3 +1,4 @@
+function kanjiDigits(s){var m={'〇':'0','零':'0','一':'1','二':'2','三':'3','四':'4','五':'5','六':'6','七':'7','八':'8','九':'9'};return String(s).replace(/[〇零一二三四五六七八九]/g,function(ch){return m[ch]})}/*電話・郵便番号の漢数字ゆれ（「〇九〇…」「六六六-〇〇一七」等）を1桁ずつ数字へ*/
 function kanjiNum(s){return String(s).replace(/[〇一二三四五六七八九十百千]+/g,function(m){var d='〇一二三四五六七八九',u={'十':10,'百':100,'千':1000},n=0,c=0;for(var i=0;i<m.length;i++){var ch=m[i];if(u[ch]){n+=(c||1)*u[ch];c=0}else c=d.indexOf(ch)}return String(n+c)})}/*漢数字ゆれ（「百平米」「四十五年」等）を数字へ*/
 /* 集客用LP（/lp/<slug>/）のクライアント処理 — scripts/build-lp.js とセット
  *  0. 動的LPパラメータ ?area=<11エリアのスラッグ>&creative=001（2026-12-12）
@@ -110,7 +111,7 @@ function kanjiNum(s){return String(s).replace(/[〇一二三四五六七八九�
       e.preventDefault(); if(sending)return;
       var telEl = form.querySelector('input[type="tel"]');
       var hp = form.querySelector('.lp-hp input');
-      var tel = (telEl.value || '').normalize('NFKC').replace(/[^0-9]/g, '').replace(/^81(?=\d{9,10}$)/,'0');
+      var tel = kanjiDigits((telEl.value || '').normalize('NFKC')).replace(/[^0-9]/g, '').replace(/^81(?=\d{9,10}$)/,'0');
       if (!/^0\d{9,10}$/.test(tel)) { telEl.focus(); telEl.setCustomValidity('電話番号を正しく入力してください。'); telEl.reportValidity(); telEl.setCustomValidity(''); return; }
       sending=true; var btn = form.querySelector('button');
       btn.disabled = true; btn.textContent = '送信中...';

@@ -1,3 +1,4 @@
+function kanjiDigits(s){var m={'〇':'0','零':'0','一':'1','二':'2','三':'3','四':'4','五':'5','六':'6','七':'7','八':'8','九':'9'};return String(s).replace(/[〇零一二三四五六七八九]/g,function(ch){return m[ch]})}/*電話・郵便番号の漢数字ゆれ（「〇九〇…」「六六六-〇〇一七」等）を1桁ずつ数字へ*/
 function kanjiNum(s){return String(s).replace(/[〇一二三四五六七八九十百千]+/g,function(m){var d='〇一二三四五六七八九',u={'十':10,'百':100,'千':1000},n=0,c=0;for(var i=0;i<m.length;i++){var ch=m[i];if(u[ch]){n+=(c||1)*u[ch];c=0}else c=d.indexOf(ch)}return String(n+c)})}/*漢数字ゆれ（「百平米」「四十五年」等）を数字へ*/
 /* 夜通し第62弾: 動きを減らす設定ではJSのなめらかスクロールも止める（CSS側はsite-polishで対応済み） */
 function aeScrollBehavior(){return (window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth';}
@@ -318,7 +319,7 @@ function enableManualAddr(focus){
 // 郵便番号検索（連打・訂正時は最後の検索だけ反映し、古い応答で住所を上書きしない）
 var zipLookupSeq=0;
 function doZipLookup(){
-  var zip=document.getElementById('f-zip').value.normalize('NFKC').replace(/[^0-9]/g,'');
+  var zip=kanjiDigits(document.getElementById('f-zip').value.normalize('NFKC')).replace(/[^0-9]/g,'');
   if(zip.length!==7){showMsg('7桁の郵便番号を入力してください','err');document.getElementById('f-zip').focus();return;}
 
   var seq=++zipLookupSeq;
@@ -466,7 +467,7 @@ function doAssess(){
   var city=document.getElementById('f-city').value||'';
   var addr=document.getElementById('f-addr').value.trim().normalize('NFKC'); // 番地の全角数字・全角ハイフンを半角へ。地区キー照合が外れないように
   var tel=document.getElementById('f-tel').value.trim().normalize('NFKC');
-  if(tel){var telDigits=tel.replace(/[^0-9]/g,'').replace(/^81(?=\d{9,10}$)/,'0');if(!/^0\d{9,10}$/.test(telDigits)){funnelEvent('form_submit_error',{reason:'tel_invalid'});assessError('電話番号を正しく入力してください（電話番号は任意のため、空欄でも査定できます）',document.getElementById('f-tel'));return;}tel=telDigits;}
+  if(tel){var telDigits=kanjiDigits(tel).replace(/[^0-9]/g,'').replace(/^81(?=\d{9,10}$)/,'0');if(!/^0\d{9,10}$/.test(telDigits)){funnelEvent('form_submit_error',{reason:'tel_invalid'});assessError('電話番号を正しく入力してください（電話番号は任意のため、空欄でも査定できます）',document.getElementById('f-tel'));return;}tel=telDigits;}
   if(!city&&!addr){funnelEvent('form_submit_error',{reason:'address_missing'});assessError('住所が未入力です。郵便番号で検索するか、「住所を手入力」から市区町村を入力してください',document.getElementById('f-zip'));return;}
 
   // メール受取は必須ではない（emailModeがOFFでも査定可能）

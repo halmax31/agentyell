@@ -1,3 +1,4 @@
+function kanjiDigits(s){var m={'〇':'0','零':'0','一':'1','二':'2','三':'3','四':'4','五':'5','六':'6','七':'7','八':'8','九':'9'};return String(s).replace(/[〇零一二三四五六七八九]/g,function(ch){return m[ch]})}/*電話・郵便番号の漢数字ゆれ（「〇九〇…」「六六六-〇〇一七」等）を1桁ずつ数字へ*/
 // ✅ 改善版：スクロール600px で表示 + transform アニメーション
 (function(){var el=document.getElementById('float');if(!el)return;var ticking=false;function update(){ticking=false;el.classList.toggle('show',scrollY>600);}window.addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(update);},{passive:true});update();})();
 // data-track 計測は assets/track.js の委譲リスナーに一本化（2026-12-11）
@@ -13,7 +14,7 @@
   var sending=false;
   form.addEventListener('submit',function(e){
     e.preventDefault();if(sending)return;
-    var tel=(document.getElementById('cb-tel-top').value||'').normalize('NFKC').replace(/[^0-9]/g,'').replace(/^81(?=\d{9,10}$)/,'0');
+    var tel=kanjiDigits((document.getElementById('cb-tel-top').value||'').normalize('NFKC')).replace(/[^0-9]/g,'').replace(/^81(?=\d{9,10}$)/,'0');
     var telEl=document.getElementById('cb-tel-top'),errEl=document.getElementById('cb-err-top');
     if(!/^0\d{9,10}$/.test(tel)){errEl.textContent='電話番号を正しく入力してください。';errEl.hidden=false;telEl.setAttribute('aria-invalid','true');telEl.setAttribute('aria-describedby','cb-err-top');telEl.focus();return;}
     errEl.hidden=true;telEl.removeAttribute('aria-invalid');telEl.removeAttribute('aria-describedby');
