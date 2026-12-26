@@ -1079,7 +1079,7 @@ section('47. 電話番号・メールのタップ可能化（track.js linkify）
   }
   if (track.includes("'070-702-8726'")) problems.push('track.jsがFAX番号までリンク化している');
   const results = fs.readFileSync(path.join(ROOT, 'results/index.html'), 'utf8');
-  if (!results.includes('track.js?v=20261226t')) problems.push('resultsがtrack.js旧版数のまま');
+  if (!results.includes('track.js?v=20261226u')) problems.push('resultsがtrack.js旧版数のまま');
   if (problems.length === 0) pass('電話・メールlinkify配線・FAX除外・results版数 OK');
   else fail(`linkify: ${problems.join(', ')}`);
 }
@@ -3829,7 +3829,7 @@ section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={megamenu:0,track:0,district:0,'diag-loader':0,taiken:0};
-  const newV={megamenu:'20261226d',track:'20261226t',district:'20261226e','diag-loader':'20261226e',taiken:'20261226f'};
+  const newV={megamenu:'20261226d',track:'20261226u',district:'20261226e','diag-loader':'20261226e',taiken:'20261226f'};
   const oldV={megamenu:'20261226c',track:'20261226r',district:'20261226b','diag-loader':'20261226b',taiken:'20261226c'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
@@ -3988,7 +3988,7 @@ section('134. DOM監視の統合・関係追加時のみ再走査');
   let refs=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    refs+=(text.match(/\/assets\/track\.js\?v=20261226t/g)||[]).length;
+    refs+=(text.match(/\/assets\/track\.js\?v=20261226u/g)||[]).length;
     if(text.includes('/assets/track.js?v=20261226s')) problems.push(f+' track旧版数残存');
   }
   if(refs!==268) problems.push('track新版参照が268でない: '+refs);
@@ -4489,6 +4489,24 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/home.js?v=20261226c')||text.includes('/assets/form-callback.js?v=20261226b')||text.includes('/assets/kanri-form.js?v=20261226b')||text.includes('/assets/voice.js?v=20261226d')||text.includes('/assets/lp.js?v=20261226e')) fail(`${p}: 二重送信防止2旧版数残存`);
   else pass(`${p}: 二重送信防止2旧版数なし OK`);
+}
+
+
+section('154. 離脱アンケートの二重送信防止・keepalive');
+{
+  const problems=[];
+  const js=fs.readFileSync(path.join(ROOT,'assets/track.js'),'utf8');
+  if(!js.includes('exitSending')) problems.push('track送信中ガードなし');
+  if(!js.includes("keepalive: true")) problems.push('track keepaliveなし');
+  const h=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+  if(!h.includes('/assets/track.js?v=20261226u')) problems.push('track新版数なし');
+  if(problems.length===0) pass('離脱アンケート二重送信防止 OK');
+  else fail(`離脱アンケート: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/track.js?v=20261226t')) fail(`${p}: track旧版数残存`);
+  else pass(`${p}: track旧版数なし OK`);
 }
 
 

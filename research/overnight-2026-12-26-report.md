@@ -1676,3 +1676,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 折り返し・管理相談・口コミの二重送信防止：home.js・form-callback.js・lp.js折り返し、kanri-form.js管理相談、voice.js口コミはボタン無効化のみでEnter連打で二重送信し得た。送信中フラグ追加、失敗時は解除して再送可能。版数home d・form-callback c・lp f（生成器build-lp同期）・kanri-form c・voice e、verify第153節10225/10225。
 - 本番反映：第161〜164弾未反映（liff a・form c・taiken e）、トップ200、research/ 404維持。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変 ④CTA○導線・計測不変。法務文言/title/meta不触。
+
+## 第166弾（離脱アンケートの二重送信防止・keepalive）
+- 本番反映再確認：トップ200、diag-loader e・home c、research/ 404維持。第165弾（home d）は未反映でデプロイ遅れ継続。
+- 診断：track.js離脱アンケート送信は連打で二重送信し得て、keepaliveなしで送信直後の離脱では記録が落ち得た。送信中ガード＋ボタン無効化＋keepalive:true。版数track u（268ページ）。
+- 検証：worktreeでverify第154節先行追加→61件失敗検出→修正後10293/10293、本番ツリー全パス、node --check通過。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変 ④CTA○導線・計測不変。法務文言/title/meta不触。
