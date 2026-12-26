@@ -656,8 +656,11 @@
       scrollDown();
     };
     if (!statsCache[slug]) {
-      statsCache[slug] = fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json')
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+      var controller = ('AbortController' in window) ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+      statsCache[slug] = fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json', controller ? { signal: controller.signal } : undefined)
+        .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .catch(function (e) { clearTimeout(timer); throw e; });
     }
     statsCache[slug].then(render).catch(function () {
       delete statsCache[slug]; // 失敗をキャッシュせず、もう一度押せば再取得できる
