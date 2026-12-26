@@ -665,8 +665,10 @@ return;
 if(zip===lastZip&&addrCity) return;
 lastZip=zip;
 $("zipNote").textContent="住所を検索しています…";
-fetch("https://zipcloud.ibsnet.co.jp/api/search?zipcode="+zip)
-.then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+var controller=("AbortController" in window)?new AbortController():null;
+var timer=controller?setTimeout(function(){controller.abort();},10000):null;
+fetch("https://zipcloud.ibsnet.co.jp/api/search?zipcode="+zip,controller?{signal:controller.signal}:undefined)
+.then(function(r){clearTimeout(timer);if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
 .then(function(d){
 if(lastZip!==zip) return;
 if(!d.results||!d.results[0]){
@@ -687,6 +689,7 @@ $("inZip").classList.remove("miss");
 updateAuxLink();
 })
 .catch(function(){
+clearTimeout(timer);
 if(lastZip!==zip) return;
 $("manualField").classList.add("show");
 $("zipNote").textContent="住所検索に失敗しました。下の欄に市区町村から手入力してください。";
