@@ -1,0 +1,863 @@
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+/* 夜通し第62弾: 動きを減らす設定ではJSのなめらかスクロールも止める */
+var aeScrollBehavior=function(){return (window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth";};
+
+/* ---------------- state ---------------- */
+var state={
+type:"house", // house | oldhouse | land
+area:"suburb", // city | suburb | rural
+land:40, // 坪
+building:28, // 坪
+age:"y31", // y10 y20 y30 y31 y41
+condition:"normal", // good normal worn damaged
+tops:{}
+};
+var step=0;
+
+var TYPES={
+house:{ico:"🏠",t:"一戸建て",d:"まだ住める家。建物にも値段がつきます",form:"一戸建"},
+oldhouse:{ico:"🏚️",t:"古家付き土地",d:"家は古く、土地として売るイメージ",form:"一戸建"},
+land:{ico:"🌱",t:"空き地",d:"建物なし。土地だけの査定です",form:"土地"}
+};
+var AREAS={
+city:{ico:"🏙️",t:"都市部・駅近",d:"需要が高く、坪単価が高いエリア",base:85},
+suburb:{ico:"🏘️",t:"郊外の住宅地",d:"いちばん多い、ふつうの住宅地",base:45},
+rural:{ico:"⛰️",t:"地方・山間部",d:"買い手は少なめ。価格は控えめ",base:12}
+};
+var AGES={
+y10:{t:"築10年以内",f:.70,y:5}, y20:{t:"築11〜20年",f:.50,y:15},
+y30:{t:"築21〜30年",f:.32,y:25}, y31:{t:"築31〜40年",f:.18,y:35}, y41:{t:"築41年以上",f:.08,y:45}
+};
+var CONDS={
+good:{ico:"✨",t:"きれい",d:"手入れが行き届いている",f:1.15,form:"良好"},
+normal:{ico:"🙂",t:"ふつう",d:"年相応。大きな傷みなし",f:1.00,form:"普通"},
+worn:{ico:"🍂",t:"傷みあり",d:"外壁・水回りに直しが必要",f:.75,form:"要修繕"},
+damaged:{ico:"💧",t:"雨漏り・傾き",d:"大きな修繕が必要な状態",f:.45,form:"ボロボロ"}
+};
+var TOPS=[
+{id:"station",ico:"🚉",t:"駅から徒歩5分以内",d:"買い手が一気に増えます",pct:12,plus:true},
+{id:"parking",ico:"🚗",t:"駐車場2台分あり",d:"郊外では特に強い味方",pct:8,plus:true},
+{id:"corner",ico:"☀️",t:"角地・日当たり良好",d:"明るさは住まい選びの決め手",pct:6,plus:true},
+{id:"reform",ico:"🛠️",t:"リフォーム済み",d:"水回りが新しいと印象アップ",pct:10,plus:true},
+{id:"stuff",ico:"📦",t:"残置物が多い",d:"家具・荷物がそのまま残っている",pct:-7,plus:false},
+{id:"shared",ico:"👨‍👩‍👧",t:"共有名義・相続未了",d:"売る前に権利の整理が必要です",pct:-5,plus:false},
+{id:"boundary",ico:"📏",t:"境界があいまい",d:"隣地との境が確定していない",pct:-6,plus:false},
+{id:"slope",ico:"🪜",t:"坂道・階段が多い",d:"車が入れない立地は苦戦しがち",pct:-8,plus:false}
+];
+
+/* ---------------- calculation (sample) ---------------- */
+function calc(){
+var base=AREAS[state.area].base; // 万円/坪（体験用サンプル）
+var landVal=state.land*base;
+var buildVal=0;
+if(state.type==="house"){
+buildVal=state.building*18*AGES[state.age].f*CONDS[state.condition].f;
+}else if(state.type==="oldhouse"){
+buildVal=-Math.min(150, state.building*3); // 解体費イメージ
+}
+var sub=landVal+buildVal;
+var pct=0, lines=[];
+TOPS.forEach(function(tp){
+if(state.tops[tp.id]){ pct+=tp.pct; lines.push(tp);}
+});
+var total=Math.max(10, sub*(1+pct/100));
+var spread = lines.filter(function(l){return!l.plus}).length>=2?.22:.15;
+return {landVal:landVal, buildVal:buildVal, sub:sub, pct:pct, lines:lines,
+total:total, low:total*(1-spread), high:total*(1+spread)};
+}
+function fmt(man){ // 万円 -> 表示
+man=Math.round(man);
+if(man>=10000){
+var oku=Math.floor(man/10000), rest=man%10000;
+return "¥"+oku+"億"+(rest?rest.toLocaleString()+"万":"")+"円";
+}
+return "¥"+man.toLocaleString()+"万円";
+}
+function fmtShort(man){
+man=Math.round(man);
+if(man>=10000){
+var oku=(man/10000);
+return (Math.round(oku*100)/100).toLocaleString()+"億円";
+}
+return man.toLocaleString()+"万円";
+}
+
+/* ---------------- owl + scene SVG ---------------- */
+function owlSVG(size){
+return '<svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="エールくん">'
++'<ellipse cx="50" cy="56" rx="34" ry="38" fill="#8a5a33"/>'
++'<ellipse cx="50" cy="66" rx="22" ry="26" fill="#f3e2c2"/>'
++'<path d="M22 30 L34 14 L40 30 Z" fill="#8a5a33"/><path d="M78 30 L66 14 L60 30 Z" fill="#8a5a33"/>'
++'<circle cx="37" cy="44" r="12" fill="#fff"/><circle cx="63" cy="44" r="12" fill="#fff"/>'
++'<circle cx="37" cy="45" r="5.5" fill="#263238"/><circle cx="63" cy="45" r="5.5" fill="#263238"/>'
++'<circle cx="39" cy="43" r="1.8" fill="#fff"/><circle cx="65" cy="43" r="1.8" fill="#fff"/>'
++'<path d="M44 56 L56 56 L50 65 Z" fill="#f2a93b"/>'
++'<path d="M18 58 Q6 70 16 82 Q24 74 24 62 Z" fill="#75502c"/>'
++'<path d="M82 58 Q94 70 84 82 Q76 74 76 62 Z" fill="#75502c"/>'
++'<path d="M38 94 h10 M54 94 h10" stroke="#f2a93b" stroke-width="4" stroke-linecap="round"/>'
++'</svg>';
+}
+$("tkOwl").innerHTML=owlSVG();
+/* 案内役ループ: 画面外・動きを減らす設定では止める（表示のみ） */
+(function(){
+var v=$("eeruLoop"); if(!v) return;
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){ v.removeAttribute("autoplay"); v.pause(); return; }
+if("IntersectionObserver" in window){
+new IntersectionObserver(function(es){es.forEach(function(e){
+if(e.isIntersecting){ var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}); } else v.pause();
+});},{threshold:.2}).observe(v);
+}else{ var pr0=v.play(); if(pr0&&pr0.catch)pr0.catch(function(){}); }
+var nav=document.querySelector(".nav");
+if(nav){
+var onScroll=function(){ nav.classList.toggle("nav-stuck",window.scrollY>520); };
+window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+}
+})();
+
+function sceneSVG(){
+var c=calc();
+var weeds = state.condition==="worn"||state.condition==="damaged"||state.type!=="house";
+var sparkle = state.condition==="good"||state.tops.reform;
+var houseW = state.type==="land"? 0: 90+Math.min(70,state.building*1.4);
+var hx = 200-houseW/2, hy=150, hh=78;
+var s='<svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice" role="img" aria-label="選んだ家のイメージ">';
+// sun / clouds
+if(state.tops.corner){
+s+='<circle cx="348" cy="38" r="22" fill="#ffd166"/><g stroke="#f2a93b" stroke-width="4" stroke-linecap="round">'
++'<path d="M348 4v8M348 64v8M314 38h8M374 38h8M324 14l6 6M366 56l6 6M372 14l-6 6M330 56l-6 6"/></g>';
+}else{
+s+='<g fill="#ffffff" opacity=".9"><ellipse cx="70" cy="36" rx="34" ry="14"/><ellipse cx="96" cy="28" rx="24" ry="12"/>'
++'<ellipse cx="322" cy="30" rx="28" ry="12"/></g>';
+}
+// distant houses / hills by area
+if(state.area==="city"){
+s+='<g fill="#9db8ad" opacity=".8"><rect x="8" y="62" width="34" height="68"/><rect x="48" y="44" width="28" height="86"/>'
++'<rect x="330" y="52" width="30" height="78"/><rect x="364" y="70" width="28" height="60"/></g>'
++'<g fill="#fff3c4"><rect x="16" y="74" width="7" height="9"/><rect x="56" y="58" width="7" height="9"/><rect x="340" y="66" width="7" height="9"/></g>';
+}else if(state.area==="rural"){
+s+='<path d="M0 130 Q70 70 140 118 T400 104 V132 H0 Z" fill="#5d8a5a" opacity=".75"/>'
++'<g fill="#3f6b45"><path d="M36 132 l12-34 12 34Z"/><path d="M338 132 l12-38 12 38Z"/><path d="M362 132 l10-28 10 28Z"/></g>';
+}else{
+s+='<g opacity=".85"><rect x="18" y="96" width="52" height="36" fill="#e8dcc4"/><path d="M12 98 L44 76 L76 98Z" fill="#8a6d4f"/>'
++'<rect x="332" y="96" width="52" height="36" fill="#e8dcc4"/><path d="M326 98 L358 76 L390 98Z" fill="#8a6d4f"/></g>';
+}
+// ground line
+s+='<rect x="0" y="130" width="400" height="4" fill="#00000018"/>';
+if(state.type==="land"){
+s+='<g><rect x="140" y="96" width="120" height="44" rx="4" fill="#fffdf7" stroke="#8a5a33" stroke-width="3"/>'
++'<text x="200" y="116" text-anchor="middle" font-size="16" font-weight="900" fill="#17352c" font-family="sans-serif">売土地</text>'
++'<text x="200" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#5d7268" font-family="sans-serif">'+state.land+'坪</text>'
++'<rect x="196" y="140" width="8" height="26" fill="#8a5a33"/></g>';
+}else{
+var wall = state.type==="oldhouse"? "#cfc4ae": "#fff6e3";
+var roof = state.type==="oldhouse"? "#7a6a55": "#b54434";
+s+='<g>'
++'<rect x="'+hx+'" y="'+(hy-hh+26)+'" width="'+houseW+'" height="'+(hh-26)+'" fill="'+wall+'" stroke="#00000022"/>'
++'<path d="M'+(hx-14)+' '+(hy-hh+30)+' L200 '+(hy-hh-16)+' L'+(hx+houseW+14)+' '+(hy-hh+30)+' Z" fill="'+roof+'"/>'
++'<rect x="188" y="'+(hy-38)+'" width="24" height="38" rx="3" fill="#8a5a33"/>'
++'<circle cx="206" cy="'+(hy-19)+'" r="2.4" fill="#ffd166"/>'
++'<rect x="'+(hx+12)+'" y="'+(hy-hh+44)+'" width="24" height="22" rx="3" fill="'+(state.condition==="damaged"?"#9db8ad":"#ffe9a8")+'" stroke="#8a5a33" stroke-width="2"/>'
++'<rect x="'+(hx+houseW-36)+'" y="'+(hy-hh+44)+'" width="24" height="22" rx="3" fill="'+(state.condition==="damaged"?"#9db8ad":"#ffe9a8")+'" stroke="#8a5a33" stroke-width="2"/>';
+if(state.condition==="damaged"){
+s+='<path d="M'+(hx+houseW-30)+' '+(hy-hh+44)+' l8 10 l-6 8" stroke="#5d7268" stroke-width="2.4" fill="none"/>';
+}
+s+='</g>';
+}
+// weeds / flowers
+if(weeds){
+s+='<g stroke="#4e7d4a" stroke-width="3" stroke-linecap="round" fill="none">'
++'<path d="M96 168 q-4-16-10-22 M104 168 q0-18 6-26 M112 168 q4-14 12-20"/>'
++'<path d="M292 172 q-4-16-10-22 M300 172 q0-18 6-26 M308 172 q4-14 12-20"/></g>';
+}else{
+s+='<g><circle cx="100" cy="162" r="5" fill="#e4572e"/><circle cx="118" cy="170" r="5" fill="#ffd166"/>'
++'<circle cx="292" cy="164" r="5" fill="#ff8fab"/><circle cx="310" cy="172" r="5" fill="#ffd166"/></g>';
+}
+if(sparkle && state.type!=="land"){
+s+='<g fill="#ffd166"><path d="M128 66 l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>'
++'<path d="M272 52 l2.4 7 7 2.4-7 2.4-2.4 7-2.4-7-7-2.4 7-2.4Z"/></g>';
+}
+if(state.tops.parking){
+s+='<g><rect x="300" y="158" width="64" height="20" rx="7" fill="#2a7a5f"/>'
++'<path d="M312 158 q6-14 20-14 q14 0 20 14Z" fill="#2a7a5f"/>'
++'<rect x="320" y="148" width="22" height="9" rx="2" fill="#bfe3ea"/>'
++'<circle cx="316" cy="179" r="7" fill="#263238"/><circle cx="348" cy="179" r="7" fill="#263238"/></g>';
+}
+if(state.tops.station){
+s+='<g><rect x="26" y="140" width="46" height="30" rx="5" fill="#fffdf7" stroke="#17614c" stroke-width="3"/>'
++'<text x="49" y="161" text-anchor="middle" font-size="15" font-weight="900" fill="#17614c" font-family="sans-serif">駅</text>'
++'<rect x="46" y="170" width="6" height="20" fill="#5d7268"/></g>';
+}
+if(state.tops.stuff){
+s+='<g fill="#c99a5b" stroke="#8a5a33" stroke-width="2"><rect x="58" y="156" width="26" height="22"/>'
++'<rect x="66" y="136" width="22" height="20"/><rect x="86" y="160" width="20" height="18"/></g>';
+}
+s+='</svg>';
+return s;
+}
+
+/* ---------------- steps ---------------- */
+var STEPS=[
+{q:"どんな空き家？ どこらへん？",hint:"まずはメインを選んでね",
+bubble:"家とエリアで、値段の大枠が決まるよ。"},
+{q:"広さはどれくらい？",hint:"スライダーを動かしてみて",
+bubble:"土地が広いほど、もちろん金額も大きくなるよ。"},
+{q:"築年数と、今の状態は？",hint:"建物の値段はここで決まる",
+bubble:"建物は年数がたつほど価値が下がる。でも土地は残るよ。"},
+{q:"条件をトッピングしよう",hint:"当てはまるものを全部タップ",
+bubble:"プラスもマイナスも、正直に選ぶほど本物に近づくよ。"}
+];
+
+function optBtn(group,key,data){
+var pressed=state[group]===key;
+return '<button type="button" class="opt" data-group="'+group+'" data-key="'+key+'" aria-pressed="'+pressed+'">'
++'<span class="ico" aria-hidden="true">'+data.ico+'</span>'
++'<span class="t">'+data.t+'</span><span class="d">'+data.d+'</span></button>';
+}
+function renderStep(){
+var body=$("stepBody");
+$("stepNo").textContent="STEP "+(step+1)+" / 4";
+$("stepHint").textContent=STEPS[step].hint;
+$("stepQ").textContent=STEPS[step].q;
+$("bubble").textContent=STEPS[step].bubble;
+var segs=$("steps").children;
+for(var i=0;i<segs.length;i++) segs[i].classList.toggle("done",i<=step);
+$("backBtn").style.display=step===0?"none":"";
+$("nextBtn").textContent=step===3?"この内容で査定する 🧾":"つぎへ →";
+$("nextBtn").className="btn "+(step===3?"amber":"primary");
+
+if(step===0){
+body.innerHTML='<div class="opts">'
++Object.keys(TYPES).map(function(k){return optBtn("type",k,TYPES[k])}).join("")
++'</div><p class="group-label">エリアの感じは？</p><div class="opts">'
++Object.keys(AREAS).map(function(k){return optBtn("area",k,AREAS[k])}).join("")
++'</div>';
+}else if(step===1){
+var showBuilding=state.type!=="land";
+body.innerHTML=
+'<div class="slider-block"><div class="slider-head"><label for="landRange">土地の広さ</label>'
++'<span class="val" id="landVal"></span></div>'
++'<input type="range" id="landRange" min="10" max="200" step="1" value="'+state.land+'" aria-label="土地の広さ（坪）">'
++'<div class="scale"><span>10坪</span><span>ふつうの住宅地は30〜50坪</span><span>200坪</span></div></div>'
++(showBuilding
+?'<div class="slider-block"><div class="slider-head"><label for="buildRange">建物の広さ</label>'
++'<span class="val" id="buildVal"></span></div>'
++'<input type="range" id="buildRange" min="10" max="80" step="1" value="'+state.building+'" aria-label="建物の広さ（坪）">'
++'<div class="scale"><span>10坪</span><span>2階建てなら25〜40坪くらい</span><span>80坪</span></div></div>'
+:'<p style="color:var(--muted);font-weight:700;line-height:1.7">空き地なので、土地の広さだけで計算します。</p>');
+bindSlider("landRange","land","landVal");
+if(showBuilding) bindSlider("buildRange","building","buildVal");
+}else if(step===2){
+if(state.type!=="house"){
+body.innerHTML='<p style="color:var(--muted);font-weight:700;line-height:1.8;margin:0">'
++(state.type==="land"
+?"建物がないので、築年数・状態は関係ありません。土地の条件だけで値段が決まります。"
+:"古家付き土地は、建物に値段がつかず「解体費ぶん」が差し引かれるイメージです。築年数・状態はほぼ影響しません。")
++'</p>';
+}else{
+body.innerHTML='<p class="group-label">築年数</p><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(104px,1fr))">'
++Object.keys(AGES).map(function(k){
+var pressed=state.age===k;
+return '<button type="button" class="opt" data-group="age" data-key="'+k+'" aria-pressed="'+pressed+'" style="align-items:center;text-align:center">'
++'<span class="t" style="font-size:15px">'+AGES[k].t+'</span></button>';
+}).join("")
++'</div><p class="group-label">今の状態</p><div class="opts two">'
++Object.keys(CONDS).map(function(k){return optBtn("condition",k,CONDS[k])}).join("")
++'</div>';
+}
+}else{
+var plus=TOPS.filter(function(t){return t.plus}), minus=TOPS.filter(function(t){return!t.plus});
+function topBtn(tp){
+return '<button type="button" class="top '+(tp.plus?"plus":"minus")+'" data-top="'+tp.id+'" aria-pressed="'+!!state.tops[tp.id]+'">'
++'<span class="ico" aria-hidden="true">'+tp.ico+'</span>'
++'<span class="tt"><b>'+tp.t+'</b><span>'+tp.d+'</span></span>'
++'<span class="pct">'+(tp.pct>0?"+":"")+tp.pct+'%</span></button>';
+}
+body.innerHTML='<p class="group-label">値段が上がる条件</p><div class="toppings">'
++plus.map(topBtn).join("")+'</div>'
++'<p class="group-label">値段が下がる条件（正直にどうぞ）</p><div class="toppings">'
++minus.map(topBtn).join("")+'</div>';
+}
+bindOpts();
+}
+function bindOpts(){
+var btns=$("stepBody").querySelectorAll("[data-group]");
+btns.forEach(function(b){
+b.addEventListener("click",function(){
+state[b.dataset.group]=b.dataset.key;
+renderStep(); refresh(true);
+/* 再描画で押したボタンが消えるため、同じ選択肢へフォーカスを戻す */
+var again=$("stepBody").querySelector('[data-group="'+b.dataset.group+'"][data-key="'+b.dataset.key+'"]');
+if(again) again.focus({preventScroll:true});
+});
+});
+var tops=$("stepBody").querySelectorAll("[data-top]");
+tops.forEach(function(b){
+b.addEventListener("click",function(){
+var id=b.dataset.top;
+state.tops[id]=!state.tops[id];
+b.setAttribute("aria-pressed",!!state.tops[id]);
+refresh(true);
+});
+});
+}
+function bindSlider(id,key,valId){
+var el=$(id);
+function show(){
+var tsubo=+el.value, sqm=Math.round(tsubo*3.30578);
+$(valId).innerHTML=tsubo+"坪 <small>（約"+sqm+"㎡）</small>";
+}
+show();
+el.addEventListener("input",function(){ state[key]=+el.value; show(); refresh(false);});
+}
+
+/* ---------------- live tray ---------------- */
+var shownTotal=0, tweenId=null;
+function tweenPrice(to){
+var el=$("priceNow"), from=shownTotal, start=null;
+if(tweenId) cancelAnimationFrame(tweenId);
+function frame(ts){
+if(!start) start=ts;
+var p=Math.min(1,(ts-start)/450), e=1-Math.pow(1-p,3);
+shownTotal=from+(to-from)*e;
+el.textContent=fmt(shownTotal);
+if(p<1) tweenId=requestAnimationFrame(frame);
+}
+tweenId=requestAnimationFrame(frame);
+}
+function refresh(pop){
+var c=calc();
+$("scene").innerHTML=sceneSVG();
+tweenPrice(c.total);
+if(pop){
+var el=$("priceNow");
+el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+}
+$("priceRange").textContent="だいたい "+fmtShort(c.low)+" 〜 "+fmtShort(c.high)+" の幅";
+var rows=[
+["メイン",TYPES[state.type].t],
+["エリア",AREAS[state.area].t],
+["土地",state.land+"坪 → "+fmtShort(c.landVal)]
+];
+if(state.type==="house") rows.push(["建物",state.building+"坪・"+AGES[state.age].t+" → "+fmtShort(c.buildVal)]);
+if(state.type==="oldhouse") rows.push(["古家","解体費イメージ −"+fmtShort(-c.buildVal)]);
+c.lines.forEach(function(tp){
+rows.push([tp.t,(tp.pct>0?"+":"")+tp.pct+"%"]);
+});
+$("cartLines").innerHTML=rows.map(function(r){
+var cls=r[1].indexOf("+")===0?"up":(r[1].indexOf("-")===0?"down":"");
+return '<div class="row"><span class="k">'+r[0]+'</span><span class="v '+cls+'">'+r[1]+'</span></div>';
+}).join("");
+}
+
+/* ---------------- nav / result ---------------- */
+$("backBtn").addEventListener("click",function(){
+if(step>0){ step--; renderStep(); $("stepQ").focus({preventScroll:true});}
+});
+$("nextBtn").addEventListener("click",function(){
+if(step<3){ step++; renderStep(); window.scrollTo({top:0,behavior:aeScrollBehavior()}); $("stepQ").focus({preventScroll:true});}
+else analyze();
+});
+
+function analyze(){
+var ov=$("overlay"), items=$("checks").children;
+ov.classList.add("show");
+for(var i=0;i<items.length;i++) items[i].classList.remove("done");
+items[0].classList.add("done");
+[450,900,1350].forEach(function(ms,i){
+setTimeout(function(){ items[i+1].classList.add("done");},ms);
+});
+setTimeout(function(){
+ov.classList.remove("show");
+showResult();
+},1850);
+}
+
+function adviceList(c){
+var out=[];
+if(state.tops.shared) out.push(["👨‍👩‍👧","<b>相続・共有名義は、先に整理を。</b>売れるかどうかは権利関係で決まります。相続登記には期限もあるので、早めの相談がおすすめです。"]);
+if(state.tops.stuff) out.push(["📦","<b>残置物は、片付ける前に相談を。</b>そのまま売れる場合もあれば、片付けた方が高く売れる場合もあります。見積もり前に捨てないでください。"]);
+if(state.type==="oldhouse") out.push(["🏚️","<b>古家は、壊す前に査定を。</b>解体すると固定資産税が上がる場合があります。「古家付きのまま売る」選択肢も比べましょう。"]);
+if(state.condition==="damaged") out.push(["💧","<b>雨漏り・傾きがあっても、土地の価値は残ります。</b>修繕して売るか、現況のまま売るか、両方の数字を出すのがおすすめです。"]);
+if(state.tops.boundary) out.push(["📏","<b>境界は、売る前に確定を。</b>隣地との境があいまいだと、買い手がつきにくくなります。"]);
+if(state.area==="rural") out.push(["⛰️","<b>地方の家は、探し方で結果が変わります。</b>空き家バンクや移住希望者への発信など、届け先を広げる工夫が効きます。"]);
+if(state.tops.station||state.tops.parking) out.push(["🚉","<b>立地の強みは、しっかりアピールを。</b>駅近・駐車場は写真と説明の見せ方で反響が変わります。"]);
+if(out.length<2) out.push(["🔍","<b>本当の査定は、現地を見てから。</b>接道・日当たり・周辺の成約事例で、金額は大きく動きます。まずは気軽にご相談ください。"]);
+return out.slice(0,3);
+}
+
+/* ---------------- handoff to detailed assessment ----------------
+   本査定フォーム（agentyell.jp/form/）の既存の引き継ぎ仕組みを使う。
+   一戸建て・古家付きは refill（種類・状態・面積・築年数を初期入力）、
+   空き地は建物面積の不足表示が出ない area+quiz 経路。
+   条件トッピングとエリア感はフォーム側に受け口がないため、
+   コピー文に含めて備考欄へ貼れる形にする。 */
+function tsuboToM2(tsubo){ return Math.round(tsubo*3.30578*10)/10; }
+function handoffURL(){
+var p=new URLSearchParams();
+p.set("utm_source","taiken-satei");
+p.set("utm_medium","cta");
+if(state.type==="land"){
+p.set("quiz","1");
+p.set("type",TYPES.land.form);
+p.set("area",String(tsuboToM2(state.land)));
+}else{
+p.set("refill","1");
+p.set("type",TYPES[state.type].form);
+p.set("land",String(tsuboToM2(state.land)));
+p.set("bldg",String(tsuboToM2(state.building)));
+if(state.type==="house"){
+p.set("cond",CONDS[state.condition].form);
+p.set("age",String(AGES[state.age].y));
+}
+}
+return "https://agentyell.jp/form/?"+p.toString();
+}
+function carryChips(){
+if(state.type==="house") return ["種類：一戸建","土地 "+state.land+"坪","建物 "+state.building+"坪",AGES[state.age].t,"状態："+CONDS[state.condition].t];
+if(state.type==="oldhouse") return ["種類：一戸建（古家付き）","土地 "+state.land+"坪","建物 "+state.building+"坪"];
+return ["種類：土地","土地 "+state.land+"坪"];
+}
+function handoffHTML(c){
+var chips=carryChips(), rest="";
+if(state.type==="house"){
+rest="あとは物件の住所（郵便番号）とメールアドレスを入れるだけです。築年数は選んだ範囲の真ん中（築"+AGES[state.age].y+"年）で計算します。";
+}else if(state.type==="oldhouse"){
+rest="あとは物件の住所（郵便番号）・築年数・メールアドレスを入れるだけです。";
+}else{
+rest="あとは物件の住所（郵便番号）とメールアドレスを入れるだけです。";
+}
+var topNames=c.lines.map(function(tp){return tp.t;});
+var topNote=topNames.length
+?"<p>条件（"+topNames.join("、")+"）も、送信時に一緒に伝わります。書き直しは不要です。</p>"
+:"";
+return "<b>診断のやり直しはありません。あとは必須項目だけ。</b>"
++'<div class="carry">'+chips.map(function(s){return '<span class="chip">✓ '+s+"</span>";}).join("")+"</div>"
++"<p>"+rest+"別の診断はありません。体験の金額は引き継がず、住所をもとに計算し直します。</p>"
++topNote;
+}
+
+
+/* ---------------- full-screen handoff takeover ----------------
+   レシートを一瞬見せてから、画面全体で「幅」を突きつける。
+   閉じたら下部に固定CTAが残るので、導線は消えない。 */
+var tkTimer=null;
+function openTakeover(){
+var tk=$("takeover");
+tk.removeAttribute("inert"); tk.classList.add("show"); tk.setAttribute("aria-hidden","false");
+document.body.style.overflow="hidden";
+$("tkCta").focus({preventScroll:true});
+}
+function closeTakeover(showSticky){
+var tk=$("takeover");
+var wasShown=tk.classList.contains("show");
+tk.classList.remove("show"); tk.setAttribute("aria-hidden","true"); tk.setAttribute("inert","");
+document.body.style.overflow="";
+if(showSticky){
+$("stickyCta").classList.add("show");
+document.body.classList.add("has-sticky");
+if(wasShown) $("result").focus({preventScroll:true});
+}
+}
+$("tkClose").addEventListener("click",function(){closeTakeover(true);});
+$("tkDismiss").addEventListener("click",function(){closeTakeover(true);});
+$("tkCta").addEventListener("click",function(){closeTakeover(false);openApply();});
+document.addEventListener("keydown",function(e){
+if(!$("takeover").classList.contains("show")) return;
+if(e.key==="Escape") closeTakeover(true);
+if(e.key==="Tab"){
+var items=Array.prototype.filter.call($("takeover").querySelectorAll("button,a[href]"),function(el){return el.offsetParent!==null;});
+if(!items.length) return;
+var first=items[0],last=items[items.length-1];
+if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+}
+});
+
+function showResult(){
+var c=calc();
+var rows=[
+["メイン",TYPES[state.type].t],
+["エリア",AREAS[state.area].t],
+["土地 "+state.land+"坪",fmtShort(c.landVal)]
+];
+if(state.type==="house"){
+rows.push(["建物 "+state.building+"坪（"+AGES[state.age].t+"・"+CONDS[state.condition].t+"）",fmtShort(c.buildVal)]);
+}else if(state.type==="oldhouse"){
+rows.push(["古家（解体費イメージ）","−"+fmtShort(-c.buildVal)]);
+}
+c.lines.forEach(function(tp){ rows.push([tp.t,(tp.pct>0?"+":"")+tp.pct+"%"]);});
+
+$("receipt").innerHTML=
+'<div class="stamp">体験<br>査定</div>'
++'<h3>空き家査定レシート</h3>'
++'<div class="sub">AGENT YELL 体験サイト ／ サンプル計算</div>'
++rows.map(function(r){return '<div class="r-row"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")
++'<div class="r-total"><div class="lab">査定イメージ（幅）</div>'
++'<div class="amt">'+fmtShort(c.low)+' 〜 '+fmtShort(c.high)+'</div>'
++'<div class="note">真ん中あたりで '+fmt(c.total)+' 前後</div></div>'
++'<div class="barcode" aria-hidden="true"></div>'
++'<div class="sub">※実際の査定額・売却価格を保証するものではありません</div>';
+
+$("advice").innerHTML=adviceList(c).map(function(a){
+return '<div class="a"><span class="ico" aria-hidden="true">'+a[0]+'</span><span>'+a[1]+'</span></div>';
+}).join("");
+
+$("handoff").innerHTML=handoffHTML(c);
+updateAuxLink();
+$("tkRange").textContent=fmtShort(c.low)+" 〜 "+fmtShort(c.high);
+$("tkDiff").innerHTML="体験計算では、幅は約 <b>"+fmtShort(c.high-c.low)+"</b>。住所がわかれば、詳しい査定でもっと絞り込めます。";
+var isOld=state.type==="oldhouse";
+var required=isOld
+?[["📍","物件の住所","郵便番号7桁でOK"],["🏚️","築年数","建物の築年数"],["✉️","メールアドレス","査定結果の受け取り先"]]
+:[["📍","物件の住所","郵便番号7桁でOK"],["✉️","メールアドレス","査定結果の受け取り先"]];
+$("tkTitle").innerHTML="あと"+required.length+"つだけで、<br><span class=\"hl\">この幅が縮まる。</span>";
+$("tkReqLabel").innerHTML="残りはこの"+required.length+"つだけ"+'<span class="must">必須</span>';
+$("tkReq").className="tk-req"+(required.length===3?" req3":"");
+$("tkReq").innerHTML=required.map(function(r,i){
+return '<div class="req"><span class="num">'+(i+1)+'</span><span class="ico" aria-hidden="true">'+r[0]+'</span><b>'+r[1]+'</b><span>'+r[2]+'</span></div>';
+}).join("");
+var ctaText="あと"+required.length+"つを入れて、幅を縮める →";
+$("tkCta").textContent=ctaText; $("ctaBtn").textContent=ctaText;
+$("tkChips").innerHTML=carryChips().map(function(s){return '<span class="chip">✓ '+s+"</span>";}).join("");
+$("tkSub").textContent="このまま専用画面で、上の"+required.length+"つを入れるだけ。別の診断はありません。";
+prepareApply(c,required.length);
+$("stickyRange").textContent=fmtShort(c.low)+" 〜 "+fmtShort(c.high);
+$("stickySub").textContent=state.type==="oldhouse"
+?"あとは住所・築年数・メールだけ"
+:"詳しい査定は、あとは住所とメールだけ";
+
+$("stage").style.display="none";
+document.querySelector(".num-cards").style.display="none";
+$("result").classList.add("show");
+window.scrollTo({top:0,behavior:aeScrollBehavior()});
+$("result").focus({preventScroll:true});
+if(tkTimer) clearTimeout(tkTimer);
+tkTimer=setTimeout(function(){
+if($("result").classList.contains("show")) openTakeover();
+},1100);
+}
+
+$("retryBtn").addEventListener("click",function(){
+if(tkTimer) clearTimeout(tkTimer);
+closeTakeover(false);
+$("stickyCta").classList.remove("show");
+document.body.classList.remove("has-sticky");
+$("result").classList.remove("show");
+$("apply").classList.remove("show");
+document.querySelector(".hero").style.display="";
+document.querySelector(".num-cards").style.display="";
+resetApplyResult();
+$("stage").style.display="";
+step=0; renderStep(); refresh(false);
+window.scrollTo({top:0,behavior:aeScrollBehavior()});
+$("stepQ").focus({preventScroll:true});
+});
+$("copyBtn").addEventListener("click",function(){
+var c=calc(), btn=$("copyBtn");
+var lines=[
+"【空き家査定 体験サイトの入力内容】",
+"種類："+TYPES[state.type].t+"／エリアの感じ："+AREAS[state.area].t,
+"土地："+state.land+"坪（約"+tsuboToM2(state.land)+"㎡）"
++(state.type!=="land"?"／建物："+state.building+"坪（約"+tsuboToM2(state.building)+"㎡）":"")
+];
+if(state.type==="house") lines.push("築年数："+AGES[state.age].t+"／状態："+CONDS[state.condition].t);
+if(c.lines.length) lines.push("条件："+c.lines.map(function(tp){return tp.t;}).join("、"));
+lines.push("査定イメージ："+fmtShort(c.low)+"〜"+fmtShort(c.high)+"（真ん中 "+fmt(c.total)+"前後）");
+lines.push("※体験サイトのサンプル計算です");
+var text=lines.join("\n");
+function done(){ btn.textContent="コピーしました ✓"; setTimeout(function(){btn.textContent="結果をコピー"},2000);}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done,function(){fallback()});
+}else fallback();
+function fallback(){
+var ta=document.createElement("textarea");
+ta.value=text; document.body.appendChild(ta); ta.select();
+try{document.execCommand("copy");done();}catch(e){btn.textContent="コピーできませんでした";}
+document.body.removeChild(ta);
+}
+});
+
+/* ---------------- dedicated apply screen ----------------
+   必須（住所=郵便番号・メール、古家付きは築年数）だけを大きく入力し、
+   既存の査定フォームと同じ受け口（GAS即時査定API）へそのまま送信する。
+   診断で選んだ条件は小さな確認表示のみで、再入力はさせない。
+   送信できない場合に備え、入力内容を引き継ぐ査定フォームへの
+   補助リンク（個人情報はフラグメント形式で、フォーム側でURLから除去される）を残す。 */
+var GAS_URL="https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec";
+var addrCity="", addrTown="", lastZip="", applyPhase="idle", applyReqCount=2, applySeq=0;
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(ch){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+
+function prepareApply(c,reqCount){
+applyReqCount=reqCount;
+$("applyTitle").innerHTML="あと"+reqCount+"つだけで、<br><span class=\"hl\">詳しい査定へ。</span>";
+$("applyBubble").textContent="診断は終わり！あとは必須"+reqCount+"つだけ入れてね。";
+$("applyRange").innerHTML="体験イメージは <b>"+fmtShort(c.low)+" 〜 "+fmtShort(c.high)+"</b>。住所がわかれば、実取引データで絞り込めます。";
+$("applyChips").innerHTML=carryChips().map(function(s){return '<span class="chip">✓ '+esc(s)+"</span>";}).join("");
+$("ageField").style.display=state.type==="oldhouse"?"":"none";
+$("emailNum").textContent=state.type==="oldhouse"?"3":"2";
+$("applySubmit").textContent="この"+reqCount+"つで、査定結果を見る →";
+updateAuxLink();
+}
+function openApply(){
+if(tkTimer) clearTimeout(tkTimer);
+closeTakeover(false);
+$("stickyCta").classList.remove("show");
+document.body.classList.remove("has-sticky");
+document.querySelector(".hero").style.display="none";
+$("stage").style.display="none";
+$("result").classList.remove("show");
+$("apply").classList.add("show");
+window.scrollTo({top:0,behavior:aeScrollBehavior()});
+if(applyPhase!=="done"){
+setTimeout(function(){try{$("inZip").focus({preventScroll:true});}catch(e){}},350);
+}
+}
+function closeApply(){
+$("apply").classList.remove("show");
+document.querySelector(".hero").style.display="";
+$("result").classList.add("show");
+$("stickyCta").classList.add("show");
+document.body.classList.add("has-sticky");
+window.scrollTo({top:0,behavior:aeScrollBehavior()});
+}
+$("ctaBtn").addEventListener("click",openApply);
+$("stickyBtn").addEventListener("click",openApply);
+$("applyBack").addEventListener("click",closeApply);
+
+/* 補助リンク: 入力済みの個人情報があるときは、フォーム側が用意している
+   フラグメント形式の引き継ぎ（サーバーへ送られず、読み込み前にURLから除去される）を使う */
+function updateAuxLink(){
+var email=$("inEmail").value.trim();
+var manual=$("inManualAddr").value.trim();
+var banchi=$("inBanchi").value.trim();
+var city=manual||addrCity;
+var addr=manual?"":(addrTown+banchi);
+if(!email&&!city){ $("auxLink").href=handoffURL(); return; }
+var p=new URLSearchParams();
+p.set("refill","1");
+p.set("type",TYPES[state.type].form);
+p.set("land",String(tsuboToM2(state.land)));
+if(state.type!=="land") p.set("bldg",String(tsuboToM2(state.building)));
+if(state.type==="house"){ p.set("cond",CONDS[state.condition].form); p.set("age",String(AGES[state.age].y)); }
+if(state.type==="oldhouse"&&$("inAge").value) p.set("age",$("inAge").value);
+if(city) p.set("city",city);
+if(addr) p.set("addr",addr);
+if(email) p.set("email",email);
+$("auxLink").href="https://agentyell.jp/form/?utm_source=taiken-satei&utm_medium=aux#"+p.toString();
+}
+
+/* 郵便番号 -> 住所（既存フォームと同じ住所検索サービス） */
+$("inZip").addEventListener("input",function(){
+var zip=this.value.replace(/[^0-9]/g,"");
+if(zip.length!==7){
+addrCity=""; addrTown="";
+$("addrFound").classList.remove("show");
+updateAuxLink();
+return;
+}
+if(zip===lastZip&&addrCity) return;
+lastZip=zip;
+$("zipNote").textContent="住所を検索しています…";
+fetch("https://zipcloud.ibsnet.co.jp/api/search?zipcode="+zip)
+.then(function(r){return r.json();})
+.then(function(d){
+if(lastZip!==zip) return;
+if(!d.results||!d.results[0]){
+addrCity=""; addrTown="";
+$("addrFound").classList.remove("show");
+$("manualField").classList.add("show");
+$("zipNote").textContent="郵便番号が見つかりませんでした。下の欄に市区町村から手入力してください。";
+updateAuxLink();
+return;
+}
+var r=d.results[0];
+addrCity=r.address1+r.address2;
+addrTown=r.address3||"";
+$("addrFoundText").textContent="✓ "+addrCity+" "+addrTown;
+$("addrFound").classList.add("show");
+$("zipNote").textContent="住所が出ました。番地は任意です（入れると精度が上がります）。";
+$("inZip").classList.remove("miss");
+updateAuxLink();
+})
+.catch(function(){
+if(lastZip!==zip) return;
+$("manualField").classList.add("show");
+$("zipNote").textContent="住所検索に失敗しました。下の欄に市区町村から手入力してください。";
+});
+});
+$("manualToggle").addEventListener("click",function(){
+var f=$("manualField");
+f.classList.toggle("show");
+if(f.classList.contains("show")) $("inManualAddr").focus();
+});
+["inEmail","inBanchi","inManualAddr","inAge"].forEach(function(id){
+$(id).addEventListener("input",function(){ this.classList.remove("miss"); updateAuxLink(); });
+});
+
+function applyError(msg,el){
+var box=$("applyErr");
+box.textContent=msg;
+box.classList.add("show");
+if(el){
+el.classList.add("miss");
+try{el.focus({preventScroll:true});}catch(e){}
+el.scrollIntoView({block:"center",behavior:aeScrollBehavior()});
+}
+}
+function resetApplyResult(){
+applySeq++;
+applyPhase="idle";
+$("applyResult").classList.remove("show");
+$("applyResult").innerHTML="";
+$("applyForm").style.display="";
+$("applyErr").classList.remove("show");
+var btn=$("applySubmit");
+btn.disabled=false;
+btn.textContent="この"+applyReqCount+"つで、査定結果を見る →";
+}
+function renderApplyResult(html){
+$("applyForm").style.display="none";
+var box=$("applyResult");
+box.innerHTML=html+'<p style="margin:18px 0 0"><button class="btn ghost" id="applyAgain" type="button">入力に戻る</button></p>';
+box.classList.add("show");
+$("applyAgain").addEventListener("click",resetApplyResult);
+window.scrollTo({top:0,behavior:aeScrollBehavior()});
+}
+function resultNextHTML(data){
+if(data&&data.emailSent){
+return '<div class="next">受け付けました。査定結果はメールにも送りました。このあと担当の宅建士が内容を確認し、メールでご連絡します。完全無料・売却義務はありません。</div>';
+}
+return '<div class="next">結果はこの画面でご確認ください。詳しく知りたい場合や、メールが届かない場合はお電話でご相談ください。</div>';
+}
+function resultCtaHTML(){
+return '<a class="line-btn" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="taiken-result-line">LINEで相談する<small>名前・電話番号は不要です</small></a>'
++'<br><a class="tel" href="tel:0727028043">☎ 072-702-8043</a>';
+}
+
+$("applyForm").addEventListener("submit",function(e){
+e.preventDefault();
+if(applyPhase==="loading") return;
+$("applyErr").classList.remove("show");
+var manual=$("inManualAddr").value.trim();
+var useManual=$("manualField").classList.contains("show")&&manual;
+var city=useManual?manual:addrCity;
+var addr=useManual?"":(addrTown+$("inBanchi").value.trim());
+if(!city){
+applyError("物件の住所が未入力です。郵便番号7桁を入れるか、「住所を手入力」から市区町村を入力してください。",
+$("manualField").classList.contains("show")?$("inManualAddr"):$("inZip"));
+return;
+}
+var ageYears="";
+if(state.type==="house") ageYears=String(AGES[state.age].y);
+if(state.type==="oldhouse"){
+var av=parseInt($("inAge").value,10);
+if(!av||av<1||av>150){ applyError("築年数を入力してください（おおよそで大丈夫です）。",$("inAge")); return; }
+ageYears=String(av);
+}
+var email=$("inEmail").value.trim();
+if(!email){ applyError("メールアドレスを入力してください。",$("inEmail")); return; }
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ applyError("正しいメールアドレスを入力してください。",$("inEmail")); return; }
+
+/* 市区町村と地区の分割は、既存フォームと同じ方式 */
+var cityNoPref=city.replace(/^(北海道|東京都|京都府|大阪府|.{2,3}県)/,"");
+var cityParts=cityNoPref.match(/^(.{2,}?[市区町村])(.*)/)||[cityNoPref,cityNoPref,""];
+var mainCity=city.slice(0,city.length-cityNoPref.length)+(cityParts[1]||cityNoPref);
+var districtKey=(cityParts[2]||"").trim()||addr.replace(/[0-9\-－\s]/g,"")||"";
+var cityDistrict=mainCity+"_"+districtKey;
+
+var c=calc();
+var noteLines=["【体験サイトから】種類："+TYPES[state.type].t+"／エリアの感じ："+AREAS[state.area].t];
+if(c.lines.length) noteLines.push("条件："+c.lines.map(function(tp){return tp.t;}).join("、"));
+noteLines.push("体験イメージ："+fmtShort(c.low)+"〜"+fmtShort(c.high)+"（サンプル計算）");
+var prec=25+25+(state.type!=="land"?25:0)+(ageYears?25:0);
+var params={
+action:"assess",
+cityDistrict:cityDistrict,
+land:String(Math.round(tsuboToM2(state.land))),
+bldg:state.type!=="land"?String(Math.round(tsuboToM2(state.building))):"",
+age:ageYears,
+struct:"",
+cond:state.type==="house"?CONDS[state.condition].form:"",
+type:TYPES[state.type].form,
+note:noteLines.join("\n"),
+precScore:String(prec),
+name:"",
+email:email,
+tel:"",
+addr:addr
+};
+applyPhase="loading";
+if(typeof gtag==='function')gtag('event','taiken_submit');
+var btn=$("applySubmit");
+btn.disabled=true;
+btn.textContent="査定しています…（少し時間がかかる場合があります）";
+updateAuxLink();
+
+var settled=false;
+var seq=++applySeq;
+var cbName="__aeTaikenCb"+Date.now();
+var timer=setTimeout(function(){
+if(settled||seq!==applySeq) return;
+applyPhase="done";
+if(typeof gtag==='function')gtag('event','taiken_timeout');
+renderApplyResult(
+'<div class="lab">詳しい査定</div>'
++'<div class="amt" style="font-size:clamp(24px,6.5vw,34px)">送信しました</div>'
++'<p class="meta">結果の表示に時間がかかっています。査定結果のメールが届いているかご確認ください。届かない場合は、下の補助リンクから査定フォームへ進むか、お電話でご相談ください。</p>'
++resultCtaHTML());
+},30000);
+window[cbName]=function(data){
+if(settled||seq!==applySeq) return;
+settled=true;
+clearTimeout(timer);
+applyPhase="done";
+try{delete window[cbName];}catch(e){window[cbName]=null;}
+if(data&&data.success&&data.aiAmount>0){
+if(typeof gtag==='function')gtag('event','taiken_complete');
+var meta="地区："+esc(data.district||"市区町村平均")+"　／　参照事例："+esc(data.samples)+"件";
+if(data.samples&&data.samples<10) meta+="<br>※参照事例が少ないため、この金額は参考値としてご覧ください。";
+meta+="<br>※国土交通省「不動産情報ライブラリ」の実取引データをもとにした机上査定の概算です。不動産鑑定士による鑑定評価ではなく、実際の成約価格を保証するものではありません。正式な査定は現地確認のうえでお知らせします。";
+renderApplyResult(
+'<div class="lab">詳しい査定額（中央値）</div>'
++'<div class="amt">'+fmt(data.aiAmount/10000)+'</div>'
++'<div class="range">目安の範囲　'+fmtShort(data.aiLower/10000)+' 〜 '+fmtShort(data.aiUpper/10000)+'</div>'
++'<p class="meta">'+meta+'</p>'
++resultNextHTML(data)
++resultCtaHTML());
+}else{
+if(typeof gtag==='function')gtag('event','taiken_no_amount');
+renderApplyResult(
+'<div class="lab">詳しい査定</div>'
++'<div class="amt" style="font-size:clamp(24px,6.5vw,34px)">個別に査定します</div>'
++'<p class="meta">この条件では自動で金額を出せませんでした。担当の宅建士が個別に確認します。'
++(data&&data.emailSent?"査定結果はメールでご連絡します。":"")+'</p>'
++resultNextHTML(data)
++resultCtaHTML());
+}
+};
+var qs=Object.keys(params).map(function(k){return k+"="+encodeURIComponent(params[k]);}).join("&");
+var s=document.createElement("script");
+s.onerror=function(){
+if(settled||seq!==applySeq) return;
+settled=true;
+clearTimeout(timer);
+applyPhase="idle";
+btn.disabled=false;
+btn.textContent="この"+applyReqCount+"つで、査定結果を見る →";
+if(typeof gtag==='function')gtag('event','taiken_error');
+applyError("送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。うまくいかない場合は、下の「入力内容を引き継いだ査定フォーム」からどうぞ（入力済みの内容は引き継がれます）。",null);
+};
+s.src=GAS_URL+"?"+qs+"&callback="+cbName;
+document.head.appendChild(s);
+});
+
+
+/* init */
+renderStep();
+shownTotal=0;
+refresh(false);
+})();

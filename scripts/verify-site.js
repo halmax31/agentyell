@@ -628,7 +628,7 @@ for (const p of PAGES) {
 
 section('24. 査定フォームのエラー読み上げ');
 {
-  const html = readPage('form/index.html');
+  const html = readPage('form/index.html') + (fs.existsSync(path.join(ROOT,'assets/form.js')) ? fs.readFileSync(path.join(ROOT,'assets/form.js'),'utf8') : '');
   const problems = [];
   if (!html.includes('id="assess-err" class="assess-err" role="alert"')) problems.push('assess-errにrole=alertなし');
   if (!html.includes('id="zip-msg" role="status" aria-live="polite"')) problems.push('zip-msgにaria-liveなし');
@@ -643,7 +643,7 @@ section('25. 動的表示の読み上げ（管理相談・口コミ入力・体�
 {
   const kanri = readPage('akiya/kanri/index.html');
   const voice = readPage('voice/index.html');
-  const taiken = readPage('taiken/index.html');
+  const taiken = readPage('taiken/index.html') + (fs.existsSync(path.join(ROOT,'assets/taiken.js')) ? fs.readFileSync(path.join(ROOT,'assets/taiken.js'),'utf8') : '');
   const problems = [];
   if (!kanri.includes('id="m-error" role="alert"')) problems.push('kanri m-errorにrole=alertなし');
   if (!kanri.includes("setAttribute('aria-invalid','true')")) problems.push('kanri aria-invalid配線なし');
@@ -764,7 +764,7 @@ for (const p of PAGES) {
 
 section('32. 体験査定のステップ移動フォーカス');
 {
-  const tk = fs.readFileSync(path.join(ROOT, 'taiken/index.html'), 'utf8');
+  const tk = fs.readFileSync(path.join(ROOT, 'taiken/index.html'), 'utf8') + (fs.existsSync(path.join(ROOT,'assets/taiken.js')) ? fs.readFileSync(path.join(ROOT,'assets/taiken.js'),'utf8') : '');
   const problems = [];
   if (!tk.includes('<h2 class="q" id="stepQ" tabindex="-1">')) problems.push('stepQにtabindexなし');
   if (!tk.includes('if(again) again.focus({preventScroll:true});')) problems.push('選択肢再描画後のフォーカス復帰なし');
@@ -804,7 +804,7 @@ section('34. 折り返し依頼の結果・エラー読み上げ');
 {
   const problems = [];
   for (const [file, suffix] of [['index.html','top'],['form/index.html','form']]) {
-    const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    const text = fs.readFileSync(path.join(ROOT, file), 'utf8') + (file==='form/index.html' && fs.existsSync(path.join(ROOT,'assets/form.js')) ? fs.readFileSync(path.join(ROOT,'assets/form.js'),'utf8') : '');
     if (!text.includes(`id="cb-err-${suffix}" role="alert"`)) problems.push(`${file}: cb-err role=alertなし`);
     if (!text.includes(`id="cb-done-${suffix}" role="status" tabindex="-1"`)) problems.push(`${file}: cb-done role=statusなし`);
     if (!text.includes("telEl.setAttribute('aria-invalid','true')")) problems.push(`${file}: aria-invalidなし`);
@@ -822,7 +822,7 @@ for (const p of PAGES) {
 section('35. 電話番号コピー案内の読み上げ・成否表示');
 {
   const track = fs.readFileSync(path.join(ROOT, 'assets/track.js'), 'utf8');
-  const form = fs.readFileSync(path.join(ROOT, 'form/index.html'), 'utf8');
+  const form = fs.readFileSync(path.join(ROOT, 'form/index.html'), 'utf8') + (fs.existsSync(path.join(ROOT,'assets/form.js')) ? fs.readFileSync(path.join(ROOT,'assets/form.js'),'utf8') : '');
   const problems = [];
   if (!track.includes("phoneNotice.setAttribute('role', 'status')")) problems.push('電話案内のrole=statusなし');
   if (!track.includes("phoneNotice.setAttribute('aria-live', 'polite')")) problems.push('電話案内のaria-liveなし');
@@ -975,7 +975,7 @@ for (const p of PAGES) {
 
 section('43. フォームのメール受取トグル・必須・充実度メーター');
 {
-  const form = fs.readFileSync(path.join(ROOT, 'form/index.html'), 'utf8');
+  const form = fs.readFileSync(path.join(ROOT, 'form/index.html'), 'utf8') + (fs.existsSync(path.join(ROOT,'assets/form.js')) ? fs.readFileSync(path.join(ROOT,'assets/form.js'),'utf8') : '');
   const problems = [];
   if (!form.includes('id="email-toggle" role="checkbox" tabindex="0" aria-checked="true"')) problems.push('メール受取トグルにcheckbox配線なし');
   if (!form.includes("setAttribute('aria-checked',emailMode?'true':'false')")) problems.push('aria-checked同期なし');
@@ -1133,7 +1133,7 @@ for (const p of PAGES) {
 section('49. aria-hidden内のフォーカス要素整理（takeover inert・査定パネル入力欄）');
 {
   const problems = [];
-  const taiken = fs.readFileSync(path.join(ROOT, 'taiken/index.html'), 'utf8');
+  const taiken = fs.readFileSync(path.join(ROOT, 'taiken/index.html'), 'utf8') + (fs.existsSync(path.join(ROOT,'assets/taiken.js')) ? fs.readFileSync(path.join(ROOT,'assets/taiken.js'),'utf8') : '');
   if (!taiken.includes('id="takeover" role="dialog" aria-modal="true" aria-labelledby="tkTitle" aria-hidden="true" inert')) problems.push('takeover初期inertなし');
   if (!taiken.includes('tk.removeAttribute("inert")')) problems.push('takeover開く時にinert解除なし');
   if (!taiken.includes('tk.setAttribute("inert","")')) problems.push('takeover閉じる時にinert付与なし');
@@ -1158,7 +1158,7 @@ section('50. JSなめらかスクロールの動きを減らす設定対応（fo
 {
   const problems = [];
   for (const f of ['form/index.html', 'taiken/index.html']) {
-    const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8') + (fs.existsSync(path.join(ROOT, f==='form/index.html' ? 'assets/form.js' : 'assets/taiken.js')) ? fs.readFileSync(path.join(ROOT, f==='form/index.html' ? 'assets/form.js' : 'assets/taiken.js'),'utf8') : '');
     if (!text.includes('aeScrollBehavior')) problems.push(`${f}: aeScrollBehaviorなし`);
     if (!text.includes("(prefers-reduced-motion: reduce)")) problems.push(`${f}: reduced-motion判定なし`);
     if (/behavior:\s*['"]smooth['"]/.test(text)) problems.push(`${f}: behavior:'smooth'固定が残存`);
@@ -1178,7 +1178,7 @@ for (const p of PAGES) {
 section('51. 体験査定の初期表示・JavaScript無効時案内・自動再生整理');
 {
   const problems = [];
-  const taiken = fs.readFileSync(path.join(ROOT, 'taiken/index.html'), 'utf8');
+  const taiken = fs.readFileSync(path.join(ROOT, 'taiken/index.html'), 'utf8') + (fs.existsSync(path.join(ROOT,'assets/taiken.js')) ? fs.readFileSync(path.join(ROOT,'assets/taiken.js'),'utf8') : '');
   if (!taiken.includes('<h2 class="q" id="stepQ" tabindex="-1">どんな空き家？ どこらへん？</h2>')) problems.push('stepQ初期文なし');
   if (!taiken.includes('<noscript><section class="panel" aria-label="JavaScriptが無効な場合のご案内">')) problems.push('noscript案内なし');
   if (!taiken.includes('href="https://agentyell.jp/form/"') || !taiken.includes('href="tel:0727028043"')) problems.push('noscript導線なし');
@@ -1307,7 +1307,7 @@ section('57. 体験査定の結果画面にLINE導線があるか');
 {
   // 結果画面は最も関心が高い場面だが、CTAが電話だけだった（LINEはフッターのみ）。
   // 完了・金額なし・タイムアウトの3状態すべてにLINEボタンが出ること。
-  const taiken = fs.readFileSync(path.join(ROOT, 'taiken/index.html'), 'utf8');
+  const taiken = fs.readFileSync(path.join(ROOT, 'taiken/index.html'), 'utf8') + (fs.existsSync(path.join(ROOT,'assets/taiken.js')) ? fs.readFileSync(path.join(ROOT,'assets/taiken.js'),'utf8') : '');
   const problems = [];
   if (!taiken.includes('data-track="taiken-result-line"')) problems.push('結果LINEボタンなし');
   if (!taiken.includes('https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="taiken-result-line"')) problems.push('LINEリンク先/属性が既存と不一致');
@@ -1320,7 +1320,7 @@ section('57. 体験査定の結果画面にLINE導線があるか');
 }
 for (const p of PAGES) {
   const text = readPage(p);
-  if (p === 'taiken/index.html' ? text.includes('taiken-result-line') : true) pass(`${p}: 結果CTA確認 OK`);
+  if (p === 'taiken/index.html' ? (text.includes('taiken-result-line') || (fs.existsSync(path.join(ROOT,'assets/taiken.js')) && fs.readFileSync(path.join(ROOT,'assets/taiken.js'),'utf8').includes('taiken-result-line'))) : true) pass(`${p}: 結果CTA確認 OK`);
   else fail(`${p}: 結果LINE導線なし`);
 }
 
@@ -3208,6 +3208,39 @@ for(const p of PAGES){
   else pass(`${p}: data-mini.js参照 OK`);
 }
 
+
+
+section('112. 体験査定・査定フォーム共通スクリプトの外部化');
+{
+  const problems=[];
+  const specs=[
+    {page:'taiken/index.html',js:'assets/taiken.js',href:'/assets/taiken.js?v=20261226a',min:33000,max:40000,needles:['taiken-result-line','resultCtaHTML','aeScrollBehavior','stepQ'],inline:'resultCtaHTML'},
+    {page:'form/index.html',js:'assets/form.js',href:'/assets/form.js?v=20261226a',min:33000,max:40000,needles:['aeScrollBehavior','assess-err','aria-invalid','prec-track'],inline:'function aeScrollBehavior'}
+  ];
+  for(const sp of specs){
+    const jsPath=path.join(ROOT,sp.js);
+    if(!fs.existsSync(jsPath)) problems.push(sp.js+'なし');
+    else {
+      const js=fs.readFileSync(jsPath,'utf8');
+      for(const needle of sp.needles) if(!js.includes(needle)) problems.push(sp.js+'に '+needle+' なし');
+      if(js.length<sp.min||js.length>sp.max) problems.push(sp.js+'容量が想定外: '+js.length);
+    }
+    const text=fs.readFileSync(path.join(ROOT,sp.page),'utf8');
+    const n=text.split('<script src="'+sp.href+'"></script>').length-1;
+    if(n!==1) problems.push(sp.page+' '+sp.href+'参照が1件でない: '+n);
+    if(text.includes(sp.inline)) problems.push(sp.page+' インラインスクリプト残存');
+  }
+  if(problems.length===0) pass('体験査定・査定フォームスクリプトの外部化 OK');
+  else fail(`体験査定・査定フォームスクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const t=(text.match(/\/assets\/taiken\.js\?v=20261226a/g)||[]).length;
+  const f=(text.match(/\/assets\/form\.js\?v=20261226a/g)||[]).length;
+  const ok=(p==='taiken/index.html'?t===1:t===0)&&(p==='form/index.html'?f===1:f===0);
+  if(!ok) fail(`${p}: taiken.js/form.js参照が想定外 (${t}/${f})`);
+  else pass(`${p}: taiken.js/form.js参照 OK`);
+}
 
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
