@@ -233,7 +233,7 @@ for (const slug of Object.keys(stats.cities)) {
   // 旧色は担当Yでinline直接AA化済みのため、ここは共通指定の波及が目的。冪等に1行だけ入れる。
   if (/site-polish\.css/.test(html)) html = html.replace(/site-polish\.css\?v=[0-9a-z]+/g, 'site-polish.css?v=20261226l');
   else html = html.replace(/(<link rel="stylesheet" href="\/assets\/megamenu\.css\?v=[0-9a-z]+">)/, '$1\n<link rel="stylesheet" href="/assets/site-polish.css?v=20261226l">');
-  html = html.replace(/district\.js\?v=[0-9a-z]+/g, 'district.js?v=20261226aq');
+  html = html.replace(/district\.js\?v=[0-9a-z]+/g, 'district.js?v=20261226ar');
   // FV+悩み: heroセクション直後（strip/photo-bandの前ではなく calc-sec の前に入れ、視線を一直線に）
   const calcIdx = html.indexOf('<section class="calc-sec"');
   const tableIdx = html.indexOf('<section class="table-sec"');
