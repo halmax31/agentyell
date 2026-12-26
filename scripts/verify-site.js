@@ -1546,6 +1546,45 @@ for (const p of PAGES) {
 }
 
 
+section('66. 悩みページヒーロー背景の表示サイズ適正化');
+{
+  // 悩み3ページのヒーロー背景（CSS変数--hero-img）が原寸1400/1080px・202〜237KBで、
+  // スマホでもそのまま読込だった。860px版が既にあるため、1024px以下は860px版、
+  // 1025px以上は従来の原寸（見た目不変）に振り分ける。
+  const pairs = [
+    ['akiya/kyoyu-meigi/index.html', 'hero-residential-street'],
+    ['akiya/saikenchiku-fuka/index.html', 'akiya-old-wooden-house'],
+    ['akiya/zanchibutsu/index.html', 'akiya-interior'],
+  ];
+  const problems = [];
+  for (const [page, base] of pairs) {
+    const text = readPage(page);
+    const small = `/assets/img/${base}-860.webp`;
+    const orig = `/assets/img/${base}.webp`;
+    if (!text.includes(`.hero{--hero-img:url(${small})}`)) problems.push(`${page}: 860px版が既定でない`);
+    if (!text.includes(`@media(min-width:1025px){.hero{--hero-img:url(${orig})}}`)) problems.push(`${page}: PC原寸の振り分けなし`);
+    const sp = path.join(ROOT, small.replace(/^\//, ''));
+    const op = path.join(ROOT, orig.replace(/^\//, ''));
+    if (!fs.existsSync(sp)) problems.push(`${small} 実体なし`);
+    else if (fs.statSync(sp).size >= fs.statSync(op).size) problems.push(`${small} が原寸以上`);
+  }
+  if (problems.length === 0) pass('悩み3ページ: ヒーロー背景860px/原寸振り分け OK');
+  else fail(`悩みヒーロー背景: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = [];
+  for (const m of text.matchAll(/--hero-img:url\((\/assets\/img\/[a-z0-9-]+\.webp)\)/g)) {
+    const fp = path.join(ROOT, m[1].replace(/^\//, ''));
+    const smallEnough = fs.existsSync(fp) && fs.statSync(fp).size < 51200; // form-documents.webp 14.9KB等は原寸で可
+    if (!smallEnough && !/-860\.webp$/.test(m[1]) && !text.includes(`@media(min-width:1025px){.hero{--hero-img:url(${m[1]})}}`)) bad.push(m[1]);
+  }
+  if (bad.length === 0) pass(`${p}: ヒーロー背景の原寸直指定なし OK`);
+  else fail(`${p}: ヒーロー背景原寸直指定 ${bad.join(', ')}`);
+}
+
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
