@@ -1,3 +1,4 @@
+function kanjiNum(s){return String(s).replace(/[〇一二三四五六七八九十百千]+/g,function(m){var d='〇一二三四五六七八九',u={'十':10,'百':100,'千':1000},n=0,c=0;for(var i=0;i<m.length;i++){var ch=m[i];if(u[ch]){n+=(c||1)*u[ch];c=0}else c=d.indexOf(ch)}return String(n+c)})}/*漢数字ゆれ（「百平米」「四十五年」等）を数字へ*/
 /* 集客用LP（/lp/<slug>/）のクライアント処理 — scripts/build-lp.js とセット
  *  0. 動的LPパラメータ ?area=<11エリアのスラッグ>&creative=001（2026-12-12）
  *     area は許可リスト外を無視し、見出し上に「○○市の方へ」を textContent で差し込み、
@@ -178,7 +179,7 @@
       card.querySelector('.v-n').textContent = d.n + '件';
       card.querySelector('.lp-dist-warn').hidden = d.n >= 5;
       var est = card.querySelector('.lp-dist-est');
-      var rawArea = areaIn ? String(areaIn.value).normalize('NFKC') : ''; var area = areaIn ? parseFloat(rawArea.replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,'')) * (/坪/.test(rawArea) ? 3.306 : 1) : NaN; /*坪表記は選択単位より優先し㎡へ換算*/
+      var rawArea = areaIn ? kanjiNum(String(areaIn.value).normalize('NFKC')) : ''; var area = areaIn ? parseFloat(rawArea.replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,'')) * (/坪/.test(rawArea) ? 3.306 : 1) : NaN; /*坪表記は選択単位より優先し㎡へ換算*/
       var href = '/form/?district=' + encodeURIComponent(d.name);
       if (area > 0) {
         est.hidden = false;

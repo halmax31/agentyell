@@ -1,3 +1,4 @@
+function kanjiNum(s){return String(s).replace(/[〇一二三四五六七八九十百千]+/g,function(m){var d='〇一二三四五六七八九',u={'十':10,'百':100,'千':1000},n=0,c=0;for(var i=0;i<m.length;i++){var ch=m[i];if(u[ch]){n+=(c||1)*u[ch];c=0}else c=d.indexOf(ch)}return String(n+c)})}/*漢数字ゆれ（「百平米」「四十五年」等）を数字へ*/
 /* 地区別相場（簡易計算＋地区別単価一覧）
  * データ: /assets/data/district/<slug>.json（市別分割。国土交通省「不動産情報ライブラリ」の取引価格情報を集計した統計キャッシュの焼き込み）
  * 使い方: 計算カードに data-district-calc data-city="<slug>"、一覧の section に data-district-table data-city="<slug>" を付ける。
@@ -82,7 +83,7 @@
 
     function update() {
       var d = byName[sel.value];
-      var rawArea = String(areaInput ? areaInput.value : '').normalize('NFKC'); var area = parseFloat(rawArea.replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,'')) * (/坪/.test(rawArea) ? 3.306 : 1); /*坪表記は選択単位より優先し㎡へ換算*/
+      var rawArea = kanjiNum(String(areaInput ? areaInput.value : '').normalize('NFKC')); var area = parseFloat(rawArea.replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,'')) * (/坪/.test(rawArea) ? 3.306 : 1); /*坪表記は選択単位より優先し㎡へ換算*/
       if (!d) {
         if (result) result.classList.remove('show');
         return;

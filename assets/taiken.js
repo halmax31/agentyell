@@ -1,3 +1,4 @@
+function kanjiNum(s){return String(s).replace(/[〇一二三四五六七八九十百千]+/g,function(m){var d='〇一二三四五六七八九',u={'十':10,'百':100,'千':1000},n=0,c=0;for(var i=0;i<m.length;i++){var ch=m[i];if(u[ch]){n+=(c||1)*u[ch];c=0}else c=d.indexOf(ch)}return String(n+c)})}/*漢数字ゆれ（「百平米」「四十五年」等）を数字へ*/
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id)};
@@ -400,7 +401,7 @@ function ageYearsFrom(v){ // 元号表記は選択より優先。「昭和63年�
 var raw=String(v||"").normalize("NFKC");
 var era=/昭和/.test(raw)?1925:(/平成/.test(raw)?1988:(/令和/.test(raw)?2018:0));
 var cleaned=raw.replace(/元年/g,"1").replace(/昭和|平成|令和|西暦/g,"");
-var n=parseInt(cleaned.normalize('NFKC').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''),10);
+var n=parseInt(kanjiNum(cleaned.normalize('NFKC')).replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''),10);
 if(isNaN(n))return NaN;
 if(era)return new Date().getFullYear()-(era+n);
 if(n>=1900)return new Date().getFullYear()-n;

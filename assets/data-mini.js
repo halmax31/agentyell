@@ -1,8 +1,9 @@
+function kanjiNum(s){return String(s).replace(/[〇一二三四五六七八九十百千]+/g,function(m){var d='〇一二三四五六七八九',u={'十':10,'百':100,'千':1000},n=0,c=0;for(var i=0;i<m.length;i++){var ch=m[i];if(u[ch]){n+=(c||1)*u[ch];c=0}else c=d.indexOf(ch)}return String(n+c)})}/*漢数字ゆれ（「百平米」「四十五年」等）を数字へ*/
 (function(){var b=document.getElementById("mini-btn");if(!b)return;
 var ds=document.currentScript.dataset;
 var inp=document.getElementById("mini-area"),unit="sqm",CONV=3.30579;
 var bs=document.getElementById("mini-unit-sqm"),bt=document.getElementById("mini-unit-tsubo");
-function num(v){return parseFloat(String(v||'').normalize('NFKC').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''));}function sqmOf(){var raw=String(inp.value||'').normalize('NFKC'),v=num(raw);/*坪表記は選択単位より優先*/if(/坪/.test(raw))return v*CONV;if(/平方メートル|平米|m2/.test(raw))return v;return unit==="sqm"?v:v*CONV;}function setUnit(u){if(u===unit)return;var raw=String(inp.value||'').normalize('NFKC'),v=num(raw);var cur=/坪/.test(raw)?"tsubo":(/平方メートル|平米|m2/.test(raw)?"sqm":unit);
+function num(v){return parseFloat(kanjiNum(String(v||'').normalize('NFKC')).replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''));}function sqmOf(){var raw=String(inp.value||'').normalize('NFKC'),v=num(raw);/*坪表記は選択単位より優先*/if(/坪/.test(raw))return v*CONV;if(/平方メートル|平米|m2/.test(raw))return v;return unit==="sqm"?v:v*CONV;}function setUnit(u){if(u===unit)return;var raw=String(inp.value||'').normalize('NFKC'),v=num(raw);var cur=/坪/.test(raw)?"tsubo":(/平方メートル|平米|m2/.test(raw)?"sqm":unit);
 if(v>0)inp.value=Math.round((cur===u?v:(u==="tsubo"?v/CONV:v*CONV))*100)/100;
 unit=u;inp.placeholder=u==="sqm"?"例：132":"例：40";inp.max=u==="sqm"?"33058":"10000";
 bs.classList.toggle("is-on",u==="sqm");bt.classList.toggle("is-on",u==="tsubo");

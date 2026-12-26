@@ -1840,3 +1840,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 診断：メール欄に日本語入力の句読点が混ざると（例「hello@agentyell。jp」「hello@agentyell、jp」）、NFKCでも「。」はドットにならず形式チェックで弾かれて結果が届かなかった。査定フォーム・体験査定2か所・管理相談・lp-ad6本・LIFF・進捗のメール正規化に句読点→ドット変換を追加し、検証・計測・送信・引き継ぎで同じ値を使うよう統一。版数form r・taiken q・kanri-form i・lp-ad g・liff g・progress f、生成器build-ad-lp同期。
 - 検証：worktreeでverify第180節先行追加→10件失敗検出→修正後12061/12061、本番ツリー全パス、6JS node --check通過、実測（hello@agentyell。jp→hello@agentyell.jp、全角＋半角句点ｈｅｌｌｏ＠ａｇｅｎｔｙｅｌｌ｡ｊｐ→hello@agentyell.jp）。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変、句読点が混ざっても結果が届く ④CTA○導線・計測不変。法務文言/title/meta不触。
+
+## 夜通し第193弾：面積・築年数の漢数字ゆれ吸収
+- 本番反映再確認：トップ200、form l・taiken m、research/ 404維持。第187〜192弾は未反映でデプロイ遅れ継続。
+- 診断：面積・築年数欄に漢数字で打つと（例「百平米」「四十五年」「昭和六十三年」）、数値正規化が漢数字を扱えずNaNで計算・送信・引き継ぎが落ちていた。akiya/data-mini/district/lp/home-hero/form/taikenの7JSにkanjiNum変換（〇〜九・十百千）を追加し、面積・築年数・引き継ぎURL数値で統一。版数akiya k・data-mini g・district l・lp m・home-hero j・form s・taiken r、生成器bake-data/bake-area-p0/build-lp同期。
+- 検証：worktreeでverify第181節先行追加→39件失敗検出→修正後12129/12129、本番ツリー全パス、7JS node --check通過、実測（百平米→100平米、四十五年→45年、昭和六十三年→昭和63年、約百二十坪→約120坪）。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変、漢数字で打っても入る ④CTA○導線・計測不変。法務文言/title/meta不触。
