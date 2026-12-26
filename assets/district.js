@@ -29,15 +29,19 @@
   function loadDistrict() {
     if (loading) return;
     loading = true;
-    fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json')
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+    fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json', controller ? { signal: controller.signal } : undefined)
       .then(function (r) { if (!r.ok) throw new Error('district: HTTP ' + r.status); return r.json(); })
       .then(function (city) {
+        clearTimeout(timer);
         loading = false;
         if (!city || !city.districts) return;
         if (calcRoot) { try { initCalc(calcRoot, city.districts, fmt, man, city.city); } catch (e) { /* 他の機能を止めない */ } }
         if (tableRoot) { try { initTable(tableRoot, city.districts, fmt); } catch (e) { /* 同上 */ } }
       })
       .catch(function () {
+        clearTimeout(timer);
         loading = false;
         var note = tableRoot ? tableRoot.querySelector('.dist-count') : document.querySelector('.dist-count');
         if (!note) return;
