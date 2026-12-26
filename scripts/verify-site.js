@@ -2438,8 +2438,8 @@ section('91. lp-ad共通CSSの外部化');
     if (count === 1) linked++; else problems.push(slug + ' lp-ad.css参照が1件でない: ' + count);
     if (text.includes(':root{--ink:#14204a')) problems.push(slug + ' 共通style残存');
     const trust = slug === 'akiya-kaitori' || slug === 'nimotsu-sonomama';
-    if (trust !== text.includes('/* trust-front')) problems.push(slug + ' trust-front有無が想定外');
-    if (!text.includes('/assets/lp-ad.css?v=20261226a">' + (trust ? '<style>/* trust-front' : '<link rel="stylesheet" href="/assets/site-polish.css'))) problems.push(slug + ' link位置が想定外');
+    if (trust !== text.includes('/assets/lp-ad-trust.css?v=20261226a')) problems.push(slug + ' trust-front有無が想定外');
+    if (!text.includes('/assets/lp-ad.css?v=20261226a">' + (trust ? '<link rel="stylesheet" href="/assets/lp-ad-trust.css' : '<link rel="stylesheet" href="/assets/site-polish.css'))) problems.push(slug + ' link位置が想定外');
   }
   if (linked !== 6) problems.push('lp-ad.css参照が6ページでない: ' + linked);
   const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-ad-lp.js'), 'utf8');
@@ -2732,6 +2732,44 @@ for(const p of PAGES){
   const count=(text.match(/\/assets\/area-reveal\.js\?v=20261226a/g)||[]).length;
   if(count>1||text.includes('// Reveal animations')) fail(`${p}: area-reveal参照が想定外 (${count})`);
   else pass(`${p}: area-reveal参照 OK`);
+}
+
+
+section('100. trust-front CSSの外部化');
+{
+  const problems=[];
+  const cssPath=path.join(ROOT,'assets/lp-ad-trust.css');
+  if(!fs.existsSync(cssPath)) problems.push('assets/lp-ad-trust.cssなし');
+  else {
+    const css=fs.readFileSync(cssPath,'utf8');
+    for(const needle of ['.fronttrust{','.front-perms{','.sendex{','.flow3{','@media(max-width:430px)']) if(!css.includes(needle)) problems.push('lp-ad-trust.cssに '+needle+' なし');
+    if(css.length<1300||css.length>1700) problems.push('lp-ad-trust.css容量が想定外: '+css.length);
+  }
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
+  if(gen.includes('<style>/* trust-front')) problems.push('生成器にインラインtrust CSS残存');
+  if(!gen.includes('/assets/lp-ad-trust.css?v=20261226a')) problems.push('生成器にlp-ad-trust参照なし');
+  const {execFileSync}=require('child_process');
+  const files=execFileSync('git',['ls-files','lp-ad/*/index.html'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n').filter(Boolean);
+  let linked=0;
+  for(const f of files){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    const count=(text.match(/\/assets\/lp-ad-trust\.css\?v=20261226a/g)||[]).length;
+    if(count===1) linked++;
+    if(count>1) problems.push(f+' 参照が複数: '+count);
+    if(text.includes('<style>/* trust-front')) problems.push(f+' インラインtrust CSS残存');
+    // trust section present iff css linked
+    if(text.includes('class="fronttrust"') && count!==1) problems.push(f+' fronttrustあるのにCSS参照なし');
+    if(!text.includes('class="fronttrust"') && count!==0) problems.push(f+' fronttrustないのにCSS参照あり');
+  }
+  if(linked!==2) problems.push('lp-ad-trust.css参照が2ページでない: '+linked);
+  if(problems.length===0) pass('trust-front CSSの外部化 OK');
+  else fail(`trust-front CSSの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const count=(text.match(/\/assets\/lp-ad-trust\.css\?v=20261226a/g)||[]).length;
+  if(count>1||text.includes('<style>/* trust-front')) fail(`${p}: lp-ad-trust参照が想定外 (${count})`);
+  else pass(`${p}: lp-ad-trust参照 OK`);
 }
 
 
