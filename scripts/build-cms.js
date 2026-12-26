@@ -499,6 +499,16 @@ function fixBodyHtml(html, fallbackTitle, resultCount) {
   // (sozoku-tokurei / zeikin-6bai)があったため、中身が空白だけのfigureは出さない。
   // img等の中身があるfigureには触れない。
   out = out.replace(/<figure[^>]*>\s*<\/figure>/gi, '');
+  // 本文画像のsrcset(2026-12-26第89弾): 記事幅は最大720pxなのに800〜1280px原寸を
+  // 読んでいた本文figure画像へ、-720版がある場合だけsrcset/sizesを付ける。
+  out = out.replace(/<img([^>]*?)src="([^"]+)"([^>]*)>/gi, (m, pre, src, post) => {
+    if (/srcset=/i.test(pre + post)) return m;
+    const local = src.startsWith(SITE + '/') ? src.slice(SITE.length) : src;
+    if (!local.startsWith('/assets/img/')) return m;
+    const ss = fallbackSrcset(local, '(max-width: 760px) calc(100vw - 40px), 720px')
+      .replaceAll('/assets/img/', SITE + '/assets/img/');
+    return ss ? `<img${pre}src="${src}"${ss}${post}>` : m;
+  });
   // 装飾絵文字→単色SVG(2026-12-26第10弾B): CMS本文の📞は再生成でも戻らない形に。
   out = out.split('📞').join('<svg class="ae-ic" style="width:1.05em;height:1.05em;vertical-align:-.14em;flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>');
   // 実記録と合わない実績表現の是正(2026-12-11 Taki指示): シート本文の「豊富な実績」は

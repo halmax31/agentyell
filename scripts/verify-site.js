@@ -1896,6 +1896,45 @@ for (const p of PAGES) {
   } else pass(`${p}: 除外対象の未使用素材参照なし OK`);
 }
 
+section('77. ブログ本文画像の720px版srcset');
+{
+  // 本文figure画像は記事幅最大720px表示なのに800〜1280px原寸
+  // (10枚・計約1.54MB)を読んでいた。-720版(計約0.72MB)へsrcset配線し、
+  // 生成器fixBodyHtmlも再生成で戻らない形にした。
+  const { execSync } = require('child_process');
+  const blogPages = execSync('git ls-files blog', { cwd: ROOT, encoding: 'utf8' })
+    .split('\n').filter(f => f.split('/').length === 3);
+  const problems = [];
+  let checked = 0;
+  for (const p of blogPages) {
+    const text = readPage(p);
+    for (const m of text.matchAll(/<figure><img[^>]+><\/figure>/g)) {
+      const tag = m[0];
+      const w = Number((tag.match(/width="(\d+)"/) || [])[1] || 0);
+      if (w <= 720) continue;
+      checked++;
+      const src = (tag.match(/src="([^"]+)"/) || [])[1] || '';
+      const local = src.replace(/^https:\/\/agentyell\.jp/, '').replace(/^\//, '');
+      const small = local.replace(/\.webp$/, '-720.webp');
+      if (!tag.includes(`srcset="`) || !tag.includes('-720.webp 720w')) problems.push(`${p}: ${local} srcsetなし`);
+      if (!fs.existsSync(path.join(ROOT, small))) problems.push(`${small} 実体なし`);
+      else if (fs.statSync(path.join(ROOT, small)).size >= fs.statSync(path.join(ROOT, local)).size)
+        problems.push(`${small} が原寸以上`);
+    }
+  }
+  if (checked < 10) problems.push(`対象figureが${checked}件しかない`);
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-cms.js'), 'utf8');
+  if (!gen.includes('本文画像のsrcset(2026-12-26第89弾)')) problems.push('生成器に本文srcset配線なし');
+  if (problems.length === 0) pass(`ブログ本文画像720px版srcset OK (${checked}件)`);
+  else fail(`ブログ本文画像720px版srcset: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (/-720\.webp 720w/.test(text) && !/sizes="\(max-width: 760px\)/.test(text))
+    fail(`${p}: 720w srcsetにsizesなし`);
+  else pass(`${p}: 720w srcsetのsizes整合 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
