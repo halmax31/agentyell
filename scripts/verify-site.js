@@ -1427,6 +1427,39 @@ for (const p of PAGES) {
   else fail(`${p}: ${[...new Set(bad)].join(', ')}`);
 }
 
+section('62. 画像preloadが実際に使われているか');
+{
+  // エリア10ページは本文で使わない写真（73〜237KB）を高優先preloadし、
+  // 実際に表示する背景（area-bg-*.webp、13〜26KB）はpreload無しだった。
+  // og:image/twitter:imageだけの参照は表示に使われないため数えない。
+  const problems = [];
+  for (const p of PAGES) {
+    const text = readPage(p);
+    for (const m of text.matchAll(/<link rel="preload" as="image" href="([^"]+)"[^>]*>/g)) {
+      const base = m[1].split('?')[0];
+      const rest = text
+        .replace(/<link rel="preload" as="image"[^>]*>/g, '')
+        .replace(/<meta (?:property="og:image"|name="twitter:image")[^>]*>/g, '');
+      if (!rest.includes(base)) problems.push(`${p}: 未使用preload ${base}`);
+    }
+  }
+  if (problems.length === 0) pass('画像preloadは全て表示に使われている OK');
+  else fail(`未使用preload: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = [];
+  for (const m of text.matchAll(/<link rel="preload" as="image" href="([^"]+)"[^>]*>/g)) {
+    const base = m[1].split('?')[0];
+    const rest = text
+      .replace(/<link rel="preload" as="image"[^>]*>/g, '')
+      .replace(/<meta (?:property="og:image"|name="twitter:image")[^>]*>/g, '');
+    if (!rest.includes(base)) bad.push(base);
+  }
+  if (bad.length === 0) pass(`${p}: 画像preload使用 OK`);
+  else fail(`${p}: 未使用preload ${bad.join(', ')}`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
