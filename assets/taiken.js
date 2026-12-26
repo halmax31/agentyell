@@ -400,6 +400,7 @@ return out.slice(0,3);
 function tsuboToM2(tsubo){ return Math.round(tsubo*3.30578*10)/10; }
 function ageYearsFrom(v){ // 元号表記は選択より優先。「昭和63年築」「1985年築」も築年数へ換算
 var raw=String(v||"").normalize("NFKC");
+if(/新築/.test(raw)||/^\s*(築)?0(年|歳)?\s*$/.test(raw))return 0; // 新築・築0年ゆれは築0年として拾う
 var era=/昭和/.test(raw)?1925:(/平成/.test(raw)?1988:(/令和/.test(raw)?2018:0));
 var cleaned=raw.replace(/元年/g,"1").replace(/昭和|平成|令和|西暦/g,"");
 var n=parseInt(kanjiNum(cleaned.normalize('NFKC')).replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''),10);
@@ -657,7 +658,7 @@ p.set("type",TYPES[state.type].form);
 p.set("land",String(tsuboToM2(state.land)));
 if(state.type!=="land") p.set("bldg",String(tsuboToM2(state.building)));
 if(state.type==="house"){ p.set("cond",CONDS[state.condition].form); p.set("age",String(AGES[state.age].y)); }
-if(state.type==="oldhouse"&&$("inAge").value){var ay=ageYearsFrom($("inAge").value);if(ay>=1&&ay<=150)p.set("age",String(ay));}
+if(state.type==="oldhouse"&&$("inAge").value){var ay=ageYearsFrom($("inAge").value);if(ay>=0&&ay<=150)p.set("age",String(ay));}
 if(city) p.set("city",city);
 if(addr) p.set("addr",addr);
 if(email) p.set("email",email);
@@ -774,7 +775,7 @@ var ageYears="";
 if(state.type==="house") ageYears=String(AGES[state.age].y);
 if(state.type==="oldhouse"){
 var av=ageYearsFrom($("inAge").value);
-if(!av||av<1||av>150){ applyError("築年数を入力してください（おおよそで大丈夫です）。",$("inAge")); return; }
+if(isNaN(av)||av<0||av>150){ applyError("築年数を入力してください（おおよそで大丈夫です）。",$("inAge")); return; }
 ageYears=String(av);
 }
 var email=$("inEmail").value.trim().normalize("NFKC").replace(/\s/g,"").replace(/[。、]/g,"."); // 句読点ゆれ（「agentyell。jp」等）はドットへ

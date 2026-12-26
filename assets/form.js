@@ -169,8 +169,8 @@ window.addEventListener('load',function(){
     setV('f-cond', params.get('cond'));
     if(params.get('land')){ document.getElementById('f-land').value=areaParam(params.get('land')); document.getElementById('f-land-unit').value='m2'; }
     if(params.get('bldg')){ document.getElementById('f-bldg').value=areaParam(params.get('bldg')); document.getElementById('f-bldg-unit').value='m2'; }
-    var ageY=parseInt(numParam(params.get('age')),10);
-    if(!isNaN(ageY)&&ageY>0){
+    var ageY=/新築/.test(String(params.get('age')||''))?0:parseInt(numParam(params.get('age')),10); // 新築・築0年ゆれの引き継ぎも落とさない
+    if(params.get('age')&&!isNaN(ageY)&&ageY>=0){
       document.getElementById('f-age-era').value='w';
       var yIn=document.getElementById('f-age-year');
       yIn.style.display='';
@@ -389,6 +389,7 @@ function toggleEmail(){
 function buildAge(){
   var era=document.getElementById('f-age-era').value;
   var rawAge=kanjiNum(String(document.getElementById('f-age-year').value).normalize('NFKC'));
+  if(/新築/.test(rawAge)||/^\s*(築)?0(年|歳)?\s*$/.test(rawAge))return '0'; // 新築・築0年ゆれは築0年として拾う
   // 元号表記は選択より優先（「昭和63」「平成15年築」「元年」と打っても拾う）
   if(/昭和/.test(rawAge))era='s';else if(/平成/.test(rawAge))era='h';else if(/令和/.test(rawAge))era='r';
   var year=parseInt(rawAge.replace(/元年/g,'1').replace(/昭和|平成|令和|西暦/g,'').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''))||0;
