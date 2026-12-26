@@ -20,7 +20,7 @@ boxes.forEach(function(b){b.addEventListener('change',refreshHandover);});
 ['taxkind','taxdate'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',refreshHandover);});
 refreshHandover();
 if(GAS_EP){var mf=document.getElementById('mailform');var mailSending=false;
-  mf.addEventListener('submit',function(ev){ev.preventDefault();if(mailSending)return;var mail=document.getElementById('mailaddr').value.trim().normalize('NFKC');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){document.getElementById('mailmsg').textContent='送れなかった…アドレスを確認してね。';return;}mailSending=true;var mbtn=mf.querySelector('button[type="submit"],button');if(mbtn)mbtn.disabled=true;
+  mf.addEventListener('submit',function(ev){ev.preventDefault();if(mailSending)return;var mail=document.getElementById('mailaddr').value.trim().normalize('NFKC').replace(/\s/g,'');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){document.getElementById('mailmsg').textContent='送れなかった…アドレスを確認してね。';return;}mailSending=true;var mbtn=mf.querySelector('button[type="submit"],button');if(mbtn)mbtn.disabled=true;
     var controller=('AbortController' in window)?new AbortController():null;
     var timer=controller?setTimeout(function(){controller.abort();},15000):null;
     fetch(GAS_EP,{method:'POST',signal:controller?controller.signal:undefined,headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'lp_mail',email:mail,hp:document.getElementById('mailhp').value,lp_slug:LP_SLUG,count:checkedItems().length,items:checkedItems(),tax_kind:(document.getElementById('taxkind')||{}).value||'',tax_date:(document.getElementById('taxdate')||{}).value||''})})

@@ -57,7 +57,7 @@ list.addEventListener('change',refresh);document.getElementById('taxdate').addEv
 var sending=false;
 function submit(viaLine){
 if(sending)return;
-var email=document.getElementById('email').value.trim().normalize('NFKC');
+var email=document.getElementById('email').value.trim().normalize('NFKC').replace(/\s/g,'');
 if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='メールアドレスの形式を確認してください。';document.getElementById('email').focus();return;}
 sending=true;
 var lb=document.getElementById('linebtn');
