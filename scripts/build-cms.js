@@ -1169,7 +1169,7 @@ function resultsPanel(list) {
 // 図には「イメージ図（実物件の写真ではありません）」が焼き込み済みで、直上にも誤認防止注記を置く。
 // 共有名義・残置物・相続登記未了は掲載実績の条件タグに無いため、件数や実績とは結び付けない（相談ページへの案内のみ）。
 function resultsConditionCards() {
-  return `<style>.rs-cond{margin:0 0 28px}.rs-cond-title{font-size:19px;line-height:1.55;color:#0f2660;margin:0 0 6px}.rs-cond-note{font-size:14px;line-height:1.8;color:#444;margin:0 0 14px}.rs-cond-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.rs-cond-card{display:block;border:1.5px solid #d9e1ef;border-radius:14px;overflow:hidden;background:#fff;text-decoration:none;color:#0f2660}.rs-cond-card img{display:block;width:100%;height:auto;aspect-ratio:3/2}.rs-cond-cap{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:48px;padding:8px 10px;font-size:15px;font-weight:700;white-space:nowrap}.rs-cond-cap b{color:#c93366;font-size:17px}@media(min-width:760px){.rs-cond-grid{grid-template-columns:repeat(4,1fr)}}.rs-panel-title{font-size:20px}.rs-cond-title{font-size:21px;border-left:4px solid #c93366;padding-left:10px}.cms-wrap>.cms-h2{font-size:21px}#rs-grid .cms-card-body h3{font-size:16.5px;color:#0f2660}</style>
+  return `<link rel="stylesheet" href="/assets/results.css?v=20261226a">
   <section class="rs-cond" aria-labelledby="rs-cond-title">
     <h2 class="rs-cond-title" id="rs-cond-title">売りにくい条件のイメージ図</h2>
     <p class="rs-cond-note">図は条件の説明用イメージで、成約事例の物件写真ではありません。各事例の条件はカードのタグをご覧ください。押すと条件別の相談ページへ進みます。</p>
@@ -1195,9 +1195,7 @@ function resultsPage(list, reviewsByCase, props) {
 ${list.length ? resultsStats(list) : ''}
 <div class="cms-wrap">
   <p class="cms-crumb"><a href="/">トップ</a> ＞ 成約実績</p>
-  ${list.length ? `${resultsPanel(list)}${resultsConditionCards()}\n  <div class="cms-grid" id="rs-grid">${list.map((r) => resultCard(r, reviewsByCase, 'h3')).join('\n')}</div><script>
-(function(){var cards=[].slice.call(document.querySelectorAll('.rs-card'));var city=document.getElementById('rs-city'),type=document.getElementById('rs-type'),tag=document.getElementById('rs-tag'),count=document.getElementById('rs-count'),empty=document.getElementById('rs-empty');if(!cards.length||!city)return;function apply(){var n=0;cards.forEach(function(c){var ok=(!city.value||c.dataset.city===city.value)&&(!type.value||c.dataset.type===type.value)&&(!tag.value||(c.dataset.tags||'').split('|').indexOf(tag.value)>=0);c.hidden=!ok;if(ok)n++;});count.textContent=n+'件を表示しています';empty.hidden=n!==0;}[city,type,tag].forEach(function(el){el.addEventListener('change',apply);});document.getElementById('rs-reset').addEventListener('click',function(){city.value='';type.value='';tag.value='';apply();});apply();})();
-</script>` : '<div class="cms-empty">成約実績は準備中です。</div>'}
+  ${list.length ? `${resultsPanel(list)}${resultsConditionCards()}\n  <div class="cms-grid" id="rs-grid">${list.map((r) => resultCard(r, reviewsByCase, 'h3')).join('\n')}</div><script src="/assets/results.js?v=20261226a"></script>` : '<div class="cms-empty">成約実績は準備中です。</div>'}
   ${props && props.filter((x) => x.status !== '成約済').length ? `<h2 class="cms-h2">現在販売中の物件</h2><div class="cms-chips">${props.filter((x) => x.status !== '成約済').map((x) => `<a class="cms-chip" href="/sell/${encodeURIComponent(x.id)}/">${esc(x.name)}（${esc(x.priceText)}）</a>`).join('')}</div>` : ''}
   <div class="cms-cta">
     <p style="margin-bottom:8px;font-weight:700">あなたの家も、まずは無料で概算価格を</p>

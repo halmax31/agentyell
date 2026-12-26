@@ -3408,6 +3408,42 @@ for(const p of PAGES){
 }
 
 
+section('118. 成約実績CSS・スクリプトの外部化');
+{
+  const problems=[];
+  const specs=[
+    {file:'assets/results.css',needles:['.rs-cond-grid','.rs-cond-card','#rs-grid'],min:800,max:1100},
+    {file:'assets/results.js',needles:['rs-city','rs-reset','rs-count'],min:700,max:1000},
+  ];
+  for(const sp of specs){
+    const fp=path.join(ROOT,sp.file);
+    if(!fs.existsSync(fp)) problems.push(sp.file+'なし');
+    else {
+      const body=fs.readFileSync(fp,'utf8');
+      for(const needle of sp.needles) if(!body.includes(needle)) problems.push(sp.file+'に '+needle+' なし');
+      if(body.length<sp.min||body.length>sp.max) problems.push(sp.file+'容量が想定外: '+body.length);
+    }
+  }
+  const text=fs.readFileSync(path.join(ROOT,'results/index.html'),'utf8');
+  if(text.split('<link rel="stylesheet" href="/assets/results.css?v=20261226a">').length-1!==1) problems.push('results css参照が1件でない');
+  if(text.split('<script src="/assets/results.js?v=20261226a"></script>').length-1!==1) problems.push('results js参照が1件でない');
+  if(text.includes('.rs-cond{margin')) problems.push('results インラインCSS残存');
+  if(text.includes("getElementById('rs-city')")) problems.push('results インラインJS残存');
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-cms.js'),'utf8');
+  if(!gen.includes('/assets/results.css?v=20261226a')||!gen.includes('/assets/results.js?v=20261226a')) problems.push('build-cms.js未同期');
+  if(gen.includes('.rs-cond{margin')) problems.push('build-cms.js インラインCSS残存');
+  if(problems.length===0) pass('成約実績CSS・スクリプトの外部化 OK');
+  else fail(`成約実績CSS・スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const c=(text.match(/\/assets\/results\.css\?v=20261226a/g)||[]).length;
+  const j=(text.match(/\/assets\/results\.js\?v=20261226a/g)||[]).length;
+  const ok=p==='results/index.html'?(c===1&&j===1):(c===0&&j===0);
+  if(!ok) fail(`${p}: results参照が想定外 (${c}/${j})`);
+  else pass(`${p}: results参照 OK`);
+}
+
 
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
