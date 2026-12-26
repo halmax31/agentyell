@@ -529,7 +529,7 @@
 <script src="/assets/track.js?v=20261226r" defer></script>
 <!-- 診断シートは初期表示に不要なため load後のidle/スクロール/操作で遅延読込（2026-12-26性能P2。CSS→JS順で無地表示を防ぐ） -->
 <script data-diag-loader>(function(){var done=false;function load(){if(done)return;done=true;var l=document.createElement('link');l.rel='stylesheet';l.href='/assets/diag.css?v=20261226j';var s=function(){if(document.querySelector('script[src*="diag.js"]'))return;var j=document.createElement('script');j.src='/assets/diag.js?v=20261226l';j.defer=true;document.head.appendChild(j)};l.onload=s;l.onerror=s;document.head.appendChild(l);setTimeout(s,1200)}function arm(){if('requestIdleCallback'in window)requestIdleCallback(load,{timeout:2500});else setTimeout(load,1200)}['pointerdown','keydown','touchstart'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true})});window.addEventListener('scroll',function(){if(window.scrollY>240)load()},{passive:true});if(document.readyState==='complete')arm();else window.addEventListener('load',arm,{once:true})})();</script>
-<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/sell-house-exterior-1080.webp 1080w, /assets/img/sell-house-exterior.webp 1400w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/sell-house-exterior-860.webp 860w, /assets/img/sell-house-exterior-1080.webp 1080w, /assets/img/sell-house-exterior.webp 1400w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="/assets/site-polish.css?v=20261226l">
 </head>
 <body data-section="sell-list">
@@ -596,7 +596,7 @@
         <h1>売物件・買取物件一覧</h1>
         <p class="subtitle">AGEnt-YeLL で現在販売・買取中の物件です。</p>
 <figure class="photo-band" style="padding-left:0;padding-right:0">
-  <picture><source srcset="/assets/img/sell-house-exterior-1080.webp 1080w, /assets/img/sell-house-exterior.webp 1400w" sizes="100vw" type="image/webp"><img src="/assets/img/sell-house-exterior.jpg" alt="一戸建て住宅の外観イメージ写真" width="1400" height="933" fetchpriority="high"></picture>
+  <picture><source srcset="/assets/img/sell-house-exterior-860.webp 860w, /assets/img/sell-house-exterior-1080.webp 1080w, /assets/img/sell-house-exterior.webp 1400w" sizes="100vw" type="image/webp"><img src="/assets/img/sell-house-exterior.jpg" alt="一戸建て住宅の外観イメージ写真" width="1400" height="933" fetchpriority="high"></picture>
   <figcaption class="photo-cap">※写真はイメージです（掲載物件ではありません）</figcaption>
 </figure>
 <div class="aud-bar seg-buy"><div class="aud-in"><span class="aud-badge">買いたい方へ</span><span class="aud-text">このページは「販売中・買取中の物件を探している方」向けです</span><span class="aud-links"><a href="/buyer/">購入の相談</a><a href="/form/">売りたい方はこちら</a></span></div></div>
@@ -619,7 +619,7 @@
 </article></div>
 <!--/CMS:PROPERTIES-->
 
-        <figure class="photo-band" style="padding-left:0;padding-right:0"><picture><source srcset="/assets/img/sell-living.webp" type="image/webp"><img src="/assets/img/sell-living.webp" alt="整った室内のイメージ写真" width="1080" height="721" loading="lazy"></picture></figure>
+        <figure class="photo-band" style="padding-left:0;padding-right:0"><picture><source srcset="/assets/img/sell-living-860.webp 860w, /assets/img/sell-living.webp 1080w" sizes="(max-width: 800px) 100vw, 1080px" type="image/webp"><img src="/assets/img/sell-living.webp" srcset="/assets/img/sell-living-860.webp 860w, /assets/img/sell-living.webp 1080w" sizes="(max-width: 800px) 100vw, 1080px" alt="整った室内のイメージ写真" width="1080" height="721" loading="lazy" decoding="async"></picture></figure>
         
 <!-- CTA: LINE Update Notification -->
         <section class="cta-line-section" data-section="cta-line-update">

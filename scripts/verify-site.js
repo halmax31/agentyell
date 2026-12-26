@@ -1585,6 +1585,44 @@ for (const p of PAGES) {
 
 
 
+section('67. 残り写真のsrcset漏れ是正');
+{
+  // /akiya/困った家写真2枚（表示150px高・最大約350px幅に1080px原寸160/202KB）、
+  // sellヒーロー（860px版があるのに候補なし）、voice帯・トップ写真帯（860px版未使用）、
+  // sell室内写真（860px版なし）が原寸読込だった。既存860px版へsrcset配線し、
+  // sell-living-860.webpを新設（60,428B→38,172B、表示390pxでPSNR 42.5dB）。
+  const problems = [];
+  const akiya = readPage('akiya/index.html');
+  if (!akiya.includes('akiya-old-wooden-house-860.webp 860w')) problems.push('akiya: 古家写真srcsetなし');
+  if (!akiya.includes('akiya-interior-860.webp 860w')) problems.push('akiya: 室内写真srcsetなし');
+  const sell = readPage('sell/index.html');
+  if (!sell.includes('imagesrcset="/assets/img/sell-house-exterior-860.webp 860w')) problems.push('sell: preloadに860なし');
+  if (!sell.includes('sell-living-860.webp 860w')) problems.push('sell: 室内写真srcsetなし');
+  const voice = readPage('voice/index.html');
+  if (!voice.includes('voice-consultation-hands-860.webp 860w')) problems.push('voice: 帯写真srcsetなし');
+  const top = readPage('index.html');
+  if (!top.includes('voice-consultation-hands-860.webp 860w')) problems.push('top: 相談写真srcsetなし');
+  if (!top.includes('sell-living-860.webp 860w')) problems.push('top: 室内写真srcsetなし');
+  const small = path.join(ROOT, 'assets/img/sell-living-860.webp');
+  const orig = path.join(ROOT, 'assets/img/sell-living.webp');
+  if (!fs.existsSync(small)) problems.push('sell-living-860.webp 実体なし');
+  else if (fs.statSync(small).size >= fs.statSync(orig).size) problems.push('sell-living-860.webp が原寸以上');
+  if (problems.length === 0) pass('残り写真srcset配線 OK');
+  else fail(`残り写真srcset: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = [];
+  for (const m of text.matchAll(/<img\b[^>]*>/g)) {
+    const src = m[0].match(/\bsrc="(\/assets\/img\/(?:akiya-interior|akiya-old-wooden-house-1080|voice-consultation-hands|sell-living)\.webp)"/);
+    if (src && !/\bsrcset=/.test(m[0])) bad.push(src[1]);
+  }
+  for (const m of text.matchAll(/<source srcset="\/assets\/img\/(?:voice-consultation-hands|sell-living)\.webp" type="image\/webp">/g)) bad.push(m[0].slice(0, 80));
+  if (bad.length === 0) pass(`${p}: 対象写真の原寸単独読込なし OK`);
+  else fail(`${p}: 対象写真srcsetなし ${bad.join(', ')}`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
