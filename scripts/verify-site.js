@@ -2639,7 +2639,7 @@ section('97. フロートボタン表示スクリプトの外部化');
   if(!fs.existsSync(jsPath)) problems.push('assets/float-btn.jsなし');
   else {
     const js=fs.readFileSync(jsPath,'utf8');
-    for(const needle of ['float-btn-container','scroll-down','window.scrollY >= 400']) if(!js.includes(needle)) problems.push('float-btn.jsに '+needle+' なし');
+    for(const needle of ['scroll-down','window.scrollY >= 400']) if(!js.includes(needle)) problems.push('float-btn.jsに '+needle+' なし');
     if(js.length<250||js.length>500) problems.push('float-btn.js容量が想定外: '+js.length);
   }
   for(const g of ['scripts/build-cms.js','scripts/bake-data.js','scripts/build-lp.js']){
@@ -2652,7 +2652,7 @@ section('97. フロートボタン表示スクリプトの外部化');
   let linked=0;
   for(const f of files){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    const count=(text.match(/\/assets\/float-btn\.js\?v=20261226a/g)||[]).length;
+    const count=(text.match(/\/assets\/float-btn\.js\?v=20261226b/g)||[]).length;
     if(count===1) linked++;
     if(count>1) problems.push(f+' 参照が複数: '+count);
     if(text.includes('// Float Button')) problems.push(f+' インライン残存');
@@ -2663,7 +2663,7 @@ section('97. フロートボタン表示スクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const count=(text.match(/\/assets\/float-btn\.js\?v=20261226a/g)||[]).length;
+  const count=(text.match(/\/assets\/float-btn\.js\?v=20261226b/g)||[]).length;
   if(count>1||text.includes('// Float Button')) fail(`${p}: float-btn参照が想定外 (${count})`);
   else pass(`${p}: float-btn参照 OK`);
 }
@@ -3712,7 +3712,7 @@ section('126. 同期外部スクリプト全廃（consent.jsのみ例外・LIFF 
     if(text.indexOf('sdk.js')>text.indexOf(consumer)) problems.push(page+' 消費側がSDKより前');
   }
   // 生成器がdefer形式を出力すること（再生成で戻らない）
-  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226a" defer'],['scripts/bake-data.js','district-search.js?v=20261226a" defer'],['scripts/bake-data.js','data-mini.js?v=20261226a" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226a" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226a" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226a" defer'],['sell/index.html','float-btn.js?v=20261226a" defer']];
+  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226a" defer'],['scripts/bake-data.js','district-search.js?v=20261226a" defer'],['scripts/bake-data.js','data-mini.js?v=20261226a" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226a" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226a" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226a" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
   for(const [g,needle] of gens){
     const gen=fs.readFileSync(path.join(ROOT,g),'utf8');
     if(!gen.includes(needle)) problems.push(g+' がdefer形式を出力しない: '+needle);
@@ -3725,6 +3725,35 @@ for(const p of PAGES){
   const sync=[...text.matchAll(/<script[^>]*\bsrc="([^"]+)"[^>]*>/g)].filter(m=>!/\b(async|defer)\b/.test(m[0])&&!m[1].startsWith('/assets/consent.js')).length;
   if(sync!==0) fail(`${p}: 同期外部スクリプトが残存 (${sync})`);
   else pass(`${p}: 同期外部スクリプトなし OK`);
+}
+
+
+
+section('127. フロートボタンのpassive化・rAF間引き・初期状態反映');
+{
+  const problems=[];
+  const js=fs.readFileSync(path.join(ROOT,'assets/float-btn.js'),'utf8');
+  if(!js.includes("{ passive: true }")) problems.push('float-btn.jsがpassiveでない');
+  if(!js.includes('requestAnimationFrame')) problems.push('float-btn.jsにrAF間引きなし');
+  if(js.includes('querySelector')) problems.push('float-btn.jsに毎回DOM検索が残存');
+  if(!/update\(\);\s*\}\)\(\);/.test(js)) problems.push('float-btn.jsに初期状態反映なし');
+  if(!js.includes('window.scrollY >= 400')) problems.push('float-btn.js閾値400が変わった');
+  const {execSync}=require('child_process');
+  const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
+  let linked=0;
+  for(const f of htmlFiles){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    linked+=(text.match(/\/assets\/float-btn\.js\?v=20261226b/g)||[]).length;
+    if(text.includes('/assets/float-btn.js?v=20261226a')) problems.push(f+' 旧版数残存');
+  }
+  if(linked!==233) problems.push('float-btn.js新版参照が233ページでない: '+linked);
+  if(problems.length===0) pass('フロートボタンのpassive化・rAF間引き・初期状態反映 OK');
+  else fail(`フロートボタンのpassive化・rAF間引き・初期状態反映: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/float-btn.js?v=20261226a')) fail(`${p}: float-btn旧版数が残存`);
+  else pass(`${p}: float-btn旧版数なし OK`);
 }
 
 

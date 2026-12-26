@@ -1,9 +1,14 @@
 // Float Button: Show/Hide on Scroll
-window.addEventListener('scroll', () => {
-    const container = document.querySelector('.float-btn-container');
-    if (window.scrollY >= 400) {
-        document.body.classList.add('scroll-down');
-    } else {
-        document.body.classList.remove('scroll-down');
-    }
-});
+(function () {
+  var ticking = false;
+  function update() {
+    ticking = false;
+    document.body.classList.toggle('scroll-down', window.scrollY >= 400);
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+})();
