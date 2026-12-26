@@ -451,7 +451,8 @@ function doAssess(){
   if(!type){funnelEvent('form_submit_error',{reason:'type_missing'});assessError('物件種別を選択してください',document.getElementById('f-type'));return;}
 
   var city=document.getElementById('f-city').value||'';
-  var addr=document.getElementById('f-addr').value.trim();
+  var addr=document.getElementById('f-addr').value.trim().normalize('NFKC'); // 番地の全角数字・全角ハイフンを半角へ。地区キー照合が外れないように
+  var tel=document.getElementById('f-tel').value.trim().normalize('NFKC');
   if(!city&&!addr){funnelEvent('form_submit_error',{reason:'address_missing'});assessError('住所が未入力です。郵便番号で検索するか、「住所を手入力」から市区町村を入力してください',document.getElementById('f-zip'));return;}
 
   // メール受取は必須ではない（emailModeがOFFでも査定可能）
@@ -491,7 +492,7 @@ function doAssess(){
     is_inquiry:emailMode,
     user_name:emailMode?(document.getElementById('f-name').value.trim()||null):null,
     user_email:emailMode?em:null,
-    user_phone:emailMode?(document.getElementById('f-tel').value.trim()||null):null,
+    user_phone:emailMode?(tel||null):null,
     property_address:emailMode?((city+' '+addr).trim()):null
   };
 
@@ -511,7 +512,7 @@ function doAssess(){
   if(emailMode){
     params.name=document.getElementById('f-name').value.trim();
     params.email=em;
-    params.tel=document.getElementById('f-tel').value.trim();
+    params.tel=tel;
     params.addr=addr;
   }
   
@@ -725,7 +726,7 @@ function sendViaLine(){
   var data={
     type:document.getElementById('f-type').value,
     city:document.getElementById('f-city').value,
-    addr:document.getElementById('f-addr').value,
+    addr:document.getElementById('f-addr').value.trim().normalize('NFKC'),
     land:convertArea(document.getElementById('f-land').value,document.getElementById('f-land-unit').value),
     bldg:convertArea(document.getElementById('f-bldg').value,document.getElementById('f-bldg-unit').value),
     age:buildAge(),

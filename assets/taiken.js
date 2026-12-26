@@ -634,8 +634,8 @@ $("applyBack").addEventListener("click",closeApply);
    フラグメント形式の引き継ぎ（サーバーへ送られず、読み込み前にURLから除去される）を使う */
 function updateAuxLink(){
 var email=$("inEmail").value.trim().normalize("NFKC");
-var manual=$("inManualAddr").value.trim();
-var banchi=$("inBanchi").value.trim();
+var manual=$("inManualAddr").value.trim().normalize("NFKC");
+var banchi=$("inBanchi").value.trim().normalize("NFKC"); // 番地の全角数字・全角ハイフンを半角へ。地区キー照合が外れないように
 var city=manual||addrCity;
 var addr=manual?"":(addrTown+banchi);
 if(!email&&!city){ $("auxLink").href=handoffURL(); return; }
@@ -748,10 +748,11 @@ $("applyForm").addEventListener("submit",function(e){
 e.preventDefault();
 if(applyPhase==="loading") return;
 $("applyErr").classList.remove("show");
-var manual=$("inManualAddr").value.trim();
+var manual=$("inManualAddr").value.trim().normalize("NFKC");
+var banchi=$("inBanchi").value.trim().normalize("NFKC");
 var useManual=$("manualField").classList.contains("show")&&manual;
 var city=useManual?manual:addrCity;
-var addr=useManual?"":(addrTown+$("inBanchi").value.trim());
+var addr=useManual?"":(addrTown+banchi);
 if(!city){
 applyError("物件の住所が未入力です。郵便番号7桁を入れるか、「住所を手入力」から市区町村を入力してください。",
 $("manualField").classList.contains("show")?$("inManualAddr"):$("inZip"));

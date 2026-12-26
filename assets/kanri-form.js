@@ -6,7 +6,7 @@
   function showError(msg,id){var e=document.getElementById('m-error');e.textContent=msg;e.hidden=false;form.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby');});var el=document.getElementById(id);if(el){el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby','m-error');el.focus();}}
   form.addEventListener('submit',function(ev){
     ev.preventDefault();if(sending)return;
-    var location=document.getElementById('m-location').value.trim();
+    var location=document.getElementById('m-location').value.trim().normalize('NFKC');
     var condition=document.getElementById('m-condition').value;
     var services=Array.prototype.map.call(form.querySelectorAll('input[name="services"]:checked'),function(x){return x.value;});
     var email=document.getElementById('m-email').value.trim().normalize('NFKC');
