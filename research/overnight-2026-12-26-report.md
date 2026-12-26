@@ -1531,3 +1531,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第123節先行追加→1件失敗検出→修正後8185/8185、本番ツリーでも全パス。node --check通過。commit 57131c30 push済み。
 - 作るたび診断：①ちゃちさ○見た目不変（宣言同一） ②数字・図表○内部ページのため対象なし・既存維持 ③感覚読み○表示・タブ・送信挙動不変、再訪時のHTML読込が軽くなる ④CTA○内部ページのため導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（line-admin.css／line-admin.js 404、トップ・/line-admin/ 200、research/ 404維持）。第124〜135弾まとめて再確認要。
+
+## 第136弾 LIFF送信画面CSS・スクリプトの外部化
+- 本番反映再確認：第124〜134弾は反映済みを実測（taiken.js／form.js／voice.js／home.js／home-hero.js／lp-urenai.css・js／akiya.js／partners.js／kanri-form.js／form-callback.js／results.css・js／lp-area-cases.json／about-extra.css／buyer.js／for-agent.js／app-media.css・js／progress.css・js とも200、トップ200、research/ 404維持）。第135弾 line-admin.css／line-admin.js のみ404でデプロイ遅れ継続。
+- 診断：公開ページのインラインは計測前必須分（内部除外ガード・gtag・個人情報URL防御）とJSON-LDのみのため、顧客がLINEから繰り返し開くLIFF送信画面へ対象を拡大。/liff/ のstyle 145字＋script 4,001字（チェックリスト送信・進捗ひも付け・メール代替）が再訪のたびHTML内で再転送・再パースされていた。
+- 実行：宣言・処理そのまま assets/liff.css・assets/liff.js へ移し、同じ位置（LIFF SDK直前／body末尾）の版数付き参照（?v=20261226a）へ置換。HTML 6,054字→1,121字（約4.9KB削減）、2回目以降は7日キャッシュ再利用。LIFF ID・GAS_ENDPOINT・送信挙動は不変。既存検証test-mail-commandは外部ファイルも読む形へ更新（構文チェック追加）。
+- 検証：テスト空間（git worktree）でverify第124節先行追加→1件失敗検出→修正後8253/8253、本番ツリーでも全パス。node --check通過。test-mail-commandはLIFF関連assert通過後、既存の無関係なLP改行検証で失敗（第134弾で記録済み、本弾の変更範囲外）。commit 4f13ec95。
+- 作るたび診断：①ちゃちさ○見た目不変（宣言同一） ②数字・図表○内部画面のため対象なし・既存維持 ③感覚読み○表示・送信挙動不変、再訪時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push後に再確認要（liff.css／liff.js／line-admin.css／line-admin.js が200になること）。
