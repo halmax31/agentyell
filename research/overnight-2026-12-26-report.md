@@ -1258,3 +1258,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第72節追加で4717/4717パス。commit 74aa98e2（9ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目同一（並列比較済み）②数字・図表○既存維持、動画内の文字も判読可③感覚読み○表示不変、再生開始・通信量が軽くなる④CTA○導線・計測・文言不変。法務文言/title/meta不変。
 - 本番反映：push直後時点で未反映（worry-zanchibutsu-30s-web.mp4 404、ページは原寸参照のまま200）。第79〜84弾まとめて再確認要。
+
+## 第85弾：紹介動画15秒の854px版
+- 本番反映再確認（第79〜84弾）：未反映のまま。sell-living-860／area-kobe-400／about-full90-web／eeru-loop-180／worry-zanchibutsu-30s-webとも404、/area/に400w 0件、トップ200・Last-Modified 2026-12-26 00:24 UTC、research/ 404維持。デプロイ遅れ継続。
+- 診断：紹介動画15秒は表示最大880px幅・width/height属性も854x480なのに1280x720原寸（896,181B・音声94kbps）をLP9本＋buy-japan3言語＋partnersの11ページで配信していた。第81弾90秒・第84弾悩み30秒の同型残り。
+- 修正：854x480・CRF28・preset slow・音声64kbps・faststartのabout-15s-854.mp4（430,342B、約52%削減）を新設し11ページのsourceを差し替え（版数?v=20261226維持）、生成器build-lp.js同期。表示390pxの前後比較（3/8/13秒）PSNR 41.1〜42.2dB。
+- 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第73節追加で4785/4785パス。commit 7696991d（14ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目同一（PSNR 41dB超）②数字・図表○既存維持③感覚読み○表示不変、再生開始・通信量が軽くなる④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で要再確認（about-15s-854.mp4）。第79〜85弾まとめて再確認要。
