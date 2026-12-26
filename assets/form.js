@@ -411,8 +411,9 @@ function convertUnit(inputId, sel){
 
 // 面積単位変換（m²に統一 → 数字のみで転送）
 function convertArea(val,unit){
-  if(!val||isNaN(val)) return '';
-  var n=parseFloat(String(val).normalize('NFKC').replace(/[,、\s]|約|平方メートル|m2|年|歳/g,''));
+  // 全角・カンマ・単位付き入力（約１００㎡等）は正規化してから判定する（正規化前のisNaNでは全部弾かれる）
+  var n=parseFloat(String(val||'').normalize('NFKC').replace(/[,、\s]|約|平方メートル|m2|年|歳/g,''));
+  if(isNaN(n)) return '';
   // 坪で入力された場合、m²に変換（1坪≈3.306m²）
   if(unit==='tsubo') n=n*3.306;
   return String(Math.round(n)); // m²の数字のみ返す
