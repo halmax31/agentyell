@@ -1155,3 +1155,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 作るたび診断：①ちゃちさ○見た目同一（並列比較済み）②数字・図表○既存維持 ③感覚読み○表示不変、初回表示が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文は版数行のみ。
 - 検証：テスト空間（git worktree）先行→本番ツリー適用、verify第59節（ロゴ幅・容量・参照版数）追加で3833/3833、commit 76663892（263ファイル、他作業research除外）push済み。本番はpush直後時点で第71弾のみ未反映（トップに版数付きロゴ参照0件・logo.webp 40,814B、200維持）。
 - 残り：第71弾の本番反映再確認（トップにlogo.webp?v=20261226、logo.webpが約17KB）。従来の判断要は不変：実機見た目確認、IG D14–D30予約承認＋LINE実機確認、note#3 12/28公開、D24/25（65秒）短縮可否、terms正式化・results写真等。
+
+### 第72弾：ヒーロー背景・代替サムネイル画像のsrcset化
+- 診断：lp-ad6本のhero-bg（akiya-old-wooden-house-1080.webp、160KB、fetchpriority high）がスマホでも原寸読込で、既存860px版（116KB）が未使用。草木空き家写真akiya-overgrown.webp（1000px・181KB）も/akiya/・lp/zeikinのヒーロー＋preload、ブログ代替サムネイル6件で原寸読込だった。
+- 実行：akiya-overgrown-780.webp（140,638B、quality55）を新設。表示390px幅の前後並列比較で画質同一を確認。lp-ad hero-bgへ860/1080 srcset、/akiya/ picture・preload・imgとlp/zeikin preload・imgへ780/1000 srcset、ブログカード6件へ780/1000 srcset（sizesはカード幅）付与。生成器build-ad-lp・build-lp（srcset候補に780追加）・build-cms（代替サムネイルsrcset自動配線）同期。
+- 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第60節追加で3901/3901パス。commit fe30f1de（19ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目同一（並列比較済み）②数字・図表○既存維持 ③感覚読み○表示不変、初回表示が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文は画像属性のみ。
+- 本番反映：第71・72弾ともデプロイ遅れで未反映（トップのロゴ参照に版数なし・logo.webp 40,814B、lp-adに860 srcset 0件、akiya-overgrown-780.webp 404、トップ200維持）。次回再確認要。
