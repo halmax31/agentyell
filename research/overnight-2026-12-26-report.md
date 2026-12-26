@@ -1345,3 +1345,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第83節追加で5465/5465パス。commit 72181dd8 push済み。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、ランキング表示が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：未反映（revamp版数a・diag版数l・district版数a、research/ 404維持）。第93〜95弾まとめて再確認要（diag版数m・district/geo-area版数b・revamp版数b・池田市判定）。
+
+### 第96弾：トップ地区検索の軽量インデックス
+- 本番反映再確認（第93〜95弾）：未反映のまま。トップdiag版数l・revamp版数a、/area/ geo-area版数a、トップ200・Last-Modified 2026-12-26 00:44 UTC、research/ 404維持。デプロイ遅れ継続。
+- 診断：第95弾で残置したトップ地区検索は全市横断だが、使うのは地区名・取引件数・坪単価中央値・更新日だけなのに全量257,878Bを読んでいた。
+- 修正：軽量インデックス `assets/data/district-search.json`（72,456B、約72%削減）を新設しトップ検索を差し替え。生成器build-lp.jsのwriteDistrictSplitも同期し再生成で戻らない形にした。検索結果・並び順・表示文言・計測は不変（火打／中央／町／不一致で旧実装と結果一致を実測）。
+- 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第84節追加（全量取得禁止・生成器同期・更新日/市一覧/地区データ一致・容量半分未満、全PAGESで全量JSONのブラウザ取得なし）で5533/5533パス。commit 39f10435 push済み。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持、数値は全量と一致 ③感覚読み○表示不変、検索の待ち時間と通信量が減る ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で未反映（トップは旧district-stats.json取得のまま・district-search.json 404・トップ200・research/ 404維持）。第93〜96弾まとめて再確認要（diag版数m・district/geo-area/revamp版数b・池田市判定・district-search.json 200）。
