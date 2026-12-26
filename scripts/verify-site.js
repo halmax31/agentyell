@@ -1184,7 +1184,7 @@ section('51. 体験査定の初期表示・JavaScript無効時案内・自動再
   if (!taiken.includes('<noscript><section class="panel" aria-label="JavaScriptが無効な場合のご案内">')) problems.push('noscript案内なし');
   if (!taiken.includes('href="https://agentyell.jp/form/"') || !taiken.includes('href="tel:0727028043"')) problems.push('noscript導線なし');
   if (/<video[^>]*\bautoplay\b/.test(taiken)) problems.push('eeruLoopにautoplay残存');
-  if (!taiken.includes('pr0=v.play()')) problems.push('IntersectionObserver非対応時の再生なし');
+  if (!taiken.includes('else syncLoop()')) problems.push('IntersectionObserver非対応時の再生なし');
   if (problems.length === 0) pass('体験査定は初期文・noscript導線あり、動画は画面内でのみ再生 OK');
   else fail(`体験査定初期表示: ${problems.join(', ')}`);
 }
@@ -3215,7 +3215,7 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
 {
   const problems=[];
   const specs=[
-    {page:'taiken/index.html',js:'assets/taiken.js',href:'/assets/taiken.js?v=20261226b',min:33000,max:40000,needles:['taiken-result-line','resultCtaHTML','aeScrollBehavior','stepQ'],inline:'resultCtaHTML'},
+    {page:'taiken/index.html',js:'assets/taiken.js',href:'/assets/taiken.js?v=20261226c',min:33000,max:40000,needles:['taiken-result-line','resultCtaHTML','aeScrollBehavior','stepQ'],inline:'resultCtaHTML'},
     {page:'form/index.html',js:'assets/form.js',href:'/assets/form.js?v=20261226a',min:33000,max:40000,needles:['aeScrollBehavior','assess-err','aria-invalid','prec-track'],inline:'function aeScrollBehavior'}
   ];
   for(const sp of specs){
@@ -3236,7 +3236,7 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const t=(text.match(/\/assets\/taiken\.js\?v=20261226b/g)||[]).length;
+  const t=(text.match(/\/assets\/taiken\.js\?v=20261226c/g)||[]).length;
   const f=(text.match(/\/assets\/form\.js\?v=20261226a/g)||[]).length;
   const ok=(p==='taiken/index.html'?t===1:t===0)&&(p==='form/index.html'?f===1:f===0);
   if(!ok) fail(`${p}: taiken.js/form.js参照が想定外 (${t}/${f})`);
@@ -3322,18 +3322,18 @@ section('115. 売れないLP CSS・スクリプトの外部化');
   }
   const text=fs.readFileSync(path.join(ROOT,'lp/urenai/index.html'),'utf8');
   if(text.split('<link rel="stylesheet" href="/assets/lp-urenai.css?v=20261226a">').length-1!==1) problems.push('lp/urenai css参照が1件でない');
-  if(text.split('<script src="/assets/lp-urenai.js?v=20261226a" defer></script>').length-1!==1) problems.push('lp/urenai js参照が1件でない');
+  if(text.split('<script src="/assets/lp-urenai.js?v=20261226b" defer></script>').length-1!==1) problems.push('lp/urenai js参照が1件でない');
   if(text.includes('id="urenai-i2"')) problems.push('lp/urenai インラインCSS残存');
   if(text.includes("getElementById('ur-result')")) problems.push('lp/urenai インラインJS残存');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
-  if(!gen.includes('/assets/lp-urenai.css?v=20261226a')||!gen.includes('/assets/lp-urenai.js?v=20261226a')) problems.push('build-lp.js未同期');
+  if(!gen.includes('/assets/lp-urenai.css?v=20261226a')||!gen.includes('/assets/lp-urenai.js?v=20261226b')) problems.push('build-lp.js未同期');
   if(problems.length===0) pass('売れないLP CSS・スクリプトの外部化 OK');
   else fail(`売れないLP CSS・スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
 }
 for(const p of PAGES){
   const text=readPage(p);
   const c=(text.match(/\/assets\/lp-urenai\.css\?v=20261226a/g)||[]).length;
-  const j=(text.match(/\/assets\/lp-urenai\.js\?v=20261226a/g)||[]).length;
+  const j=(text.match(/\/assets\/lp-urenai\.js\?v=20261226b/g)||[]).length;
   const ok=p==='lp/urenai/index.html'?(c===1&&j===1):(c===0&&j===0);
   if(!ok) fail(`${p}: lp-urenai参照が想定外 (${c}/${j})`);
   else pass(`${p}: lp-urenai参照 OK`);
@@ -3712,7 +3712,7 @@ section('126. 同期外部スクリプト全廃（consent.jsのみ例外・LIFF 
     if(text.indexOf('sdk.js')>text.indexOf(consumer)) problems.push(page+' 消費側がSDKより前');
   }
   // 生成器がdefer形式を出力すること（再生成で戻らない）
-  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226a" defer'],['scripts/bake-data.js','data-mini.js?v=20261226a" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226a" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226a" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226a" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
+  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226a" defer'],['scripts/bake-data.js','data-mini.js?v=20261226a" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226a" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226a" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
   for(const [g,needle] of gens){
     const gen=fs.readFileSync(path.join(ROOT,g),'utf8');
     if(!gen.includes(needle)) problems.push(g+' がdefer形式を出力しない: '+needle);
@@ -3829,7 +3829,7 @@ section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={megamenu:0,track:0,district:0,'diag-loader':0,taiken:0};
-  const newV={megamenu:'20261226d',track:'20261226s',district:'20261226c','diag-loader':'20261226c',taiken:'20261226b'};
+  const newV={megamenu:'20261226d',track:'20261226s',district:'20261226c','diag-loader':'20261226c',taiken:'20261226c'};
   const oldV={megamenu:'20261226c',track:'20261226r',district:'20261226b','diag-loader':'20261226b',taiken:'20261226a'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
@@ -3947,6 +3947,31 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/diag-loader.js?v=20261226b')) fail(`${p}: diag-loader旧版数残存`);
   else pass(`${p}: diag-loader旧版数なし OK`);
+}
+
+
+section('133. 自動再生ループのタブ非表示停止');
+{
+  const problems=[];
+  for(const f of ['assets/taiken.js','assets/lp-urenai.js']){
+    const js=fs.readFileSync(path.join(ROOT,f),'utf8');
+    if(!js.includes('visibilitychange')) problems.push(f+' visibilitychangeなし');
+    if(!js.includes('document.hidden')) problems.push(f+' document.hidden判定なし');
+  }
+  const tk=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
+  if(!tk.includes('/assets/taiken.js?v=20261226c')) problems.push('taiken.js新版参照なし');
+  if(tk.includes('/assets/taiken.js?v=20261226b')) problems.push('taiken.js旧版数残存');
+  const ur=fs.readFileSync(path.join(ROOT,'lp/urenai/index.html'),'utf8');
+  if(!ur.includes('/assets/lp-urenai.js?v=20261226b')) problems.push('lp-urenai.js新版参照なし');
+  if(ur.includes('/assets/lp-urenai.js?v=20261226a')) problems.push('lp-urenai.js旧版数残存');
+  if(problems.length===0) pass('自動再生ループのタブ非表示停止 OK');
+  else fail(`自動再生ループ非表示停止: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const old=[['taiken','20261226b'],['lp-urenai','20261226a']].filter(([k,v])=>text.includes('/assets/'+k+'.js?v='+v)).map(([k])=>k);
+  if(old.length) fail(`${p}: 旧版数残存 (${old.join(',')})`);
+  else pass(`${p}: 自動再生JS旧版数なし OK`);
 }
 
 

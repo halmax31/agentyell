@@ -23,8 +23,9 @@
  }
  var v=document.querySelector('.lp2-guide video');
  if(v&&!reduce&&'IntersectionObserver' in window){
-  new IntersectionObserver(function(es){es.forEach(function(e){
-   if(e.isIntersecting){v.play().catch(function(){});}else{v.pause();}
-  });},{threshold:.3}).observe(v);
+  var inView=false;
+  var syncLoop=function(){ if(inView&&!document.hidden){v.play().catch(function(){});}else{v.pause();} };
+  document.addEventListener('visibilitychange',syncLoop);
+  new IntersectionObserver(function(es){es.forEach(function(e){ inView=e.isIntersecting; syncLoop(); });},{threshold:.3}).observe(v);
  }
 })();

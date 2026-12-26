@@ -104,11 +104,12 @@ $("tkOwl").innerHTML=owlSVG();
 (function(){
 var v=$("eeruLoop"); if(!v) return;
 if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){ v.removeAttribute("autoplay"); v.pause(); return; }
+var inView=true;
+function syncLoop(){ if(inView&&!document.hidden){ var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}); } else v.pause(); }
+document.addEventListener("visibilitychange",syncLoop);
 if("IntersectionObserver" in window){
-new IntersectionObserver(function(es){es.forEach(function(e){
-if(e.isIntersecting){ var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}); } else v.pause();
-});},{threshold:.2}).observe(v);
-}else{ var pr0=v.play(); if(pr0&&pr0.catch)pr0.catch(function(){}); }
+new IntersectionObserver(function(es){es.forEach(function(e){ inView=e.isIntersecting; syncLoop(); });},{threshold:.2}).observe(v);
+}else syncLoop();
 var nav=document.querySelector(".nav");
 if(nav){
 var ticking=false;
