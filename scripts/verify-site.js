@@ -2240,6 +2240,57 @@ for (const p of PAGES) {
   else pass(`${p}: --hero-img preload OK`);
 }
 
+
+section('87. 売物件テンプレート共通CSSの外部化');
+{
+  // sell/index.html由来の共通style（12,429B）が235ページへ複製されていた。
+  // 同じ位置のlinkへ置き換え、カスケード順序と宣言を変えずに
+  // 2ページ目以降は7日キャッシュのtemplate.cssを再利用する。
+  const problems = [];
+  const cssPath = path.join(ROOT, 'assets/template.css');
+  if (!fs.existsSync(cssPath)) problems.push('assets/template.cssなし');
+  else {
+    const css = fs.readFileSync(cssPath, 'utf8');
+    for (const needle of ['--navy-deep: #071d4d', 'header {', '.logo,.hlogo{']) {
+      if (!css.includes(needle)) problems.push('template.cssに ' + needle + ' なし');
+    }
+    if (css.length < 12000 || css.length > 13000) problems.push('template.css容量が想定外: ' + css.length);
+  }
+  const sell = readPage('sell/index.html');
+  const templateAt = sell.indexOf('/assets/template.css?v=20261226a');
+  const mobileAt = sell.indexOf('/assets/mobile.css');
+  if (templateAt < 0) problems.push('sellにtemplate.cssリンクなし');
+  if (mobileAt >= 0 && templateAt > mobileAt) problems.push('template.cssがmobile.cssより後（カスケード順序変更）');
+  if (sell.includes('--navy-deep: #071d4d')) problems.push('sellに共通styleが残存');
+  for (const gen of ['scripts/build-cms.js', 'scripts/bake-data.js', 'scripts/build-lp.js']) {
+    const text = fs.readFileSync(path.join(ROOT, gen), 'utf8');
+    if (!text.includes("sell/index.html")) problems.push(gen + 'がsellテンプレートを読まない');
+  }
+  let linked = 0;
+  const walk = (dir) => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) walk(full);
+      else if (ent.name.endsWith('.html')) {
+        const text = fs.readFileSync(full, 'utf8');
+        const hasTemplate = text.includes('/assets/template.css?v=20261226a');
+        if (hasTemplate) linked++;
+        if (hasTemplate && text.includes('--navy-deep: #071d4d')) problems.push(path.relative(ROOT, full) + 'に共通styleが残存');
+      }
+    }
+  };
+  for (const dir of ['blog', 'data', 'lp', 'results', 'sell']) walk(path.join(ROOT, dir));
+  if (linked !== 235) problems.push('template.css参照が235ページでない: ' + linked);
+  if (problems.length === 0) pass('売物件テンプレート共通CSSの外部化 OK');
+  else fail(`売物件テンプレート共通CSSの外部化: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const count = (text.match(/\/assets\/template\.css\?v=20261226a/g) || []).length;
+  if (count > 1 || (count === 1 && text.includes('--navy-deep: #071d4d'))) fail(`${p}: template.css参照/共通style残存が不正`);
+  else pass(`${p}: template.css参照 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
