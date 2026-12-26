@@ -1572,3 +1572,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第129節先行追加→61件失敗検出→修正後8593/8593、本番ツリーでも全パス。対象JS6本ともnode --check通過。commit 71720eb6 push済み（他作業research除外）。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・CTA・吹き出し・ナビの出方不変、スクロール処理が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文は版数行のみ。
 - 本番反映：push直後時点で未反映（トップmegamenu版数cのまま、line-admin.css／liff.js 404、トップ200・research/ 404維持）。第135〜141弾まとめて再確認要。
+
+## 第142弾（出現アニメーションの監視解除・非対応フォールバック統一）
+- 本番反映再確認（第135〜141弾）: 未反映のまま。line-admin.css/js・liff.css/js 404、トップmegamenu c・diag-loader a（deferなし）、体験査定フォント同期stylesheetのまま、トップ200、research/ 404維持。
+- 診断: .rv出現IOが5本（area-reveal 12ページ・akiya・voice・partners・for-agent）で表示後もunobserveせず監視継続。akiya/voice/partners/for-agentはIO非対応フォールバックが無く、.rv{opacity:0}のため内容が永久に不可視になる。aboutは同処理がインライン複製。
+- 実行: 全5本を表示時unobserve＋非対応時即表示へ統一、aboutインラインをarea-reveal.js（版数b、計13ページ）参照へ置換。akiya/voice/partners/for-agent版数c。閾値.1・見た目・計測・法務文言/title/meta不変、/akiya/本文は版数行のみ。
+- 検証: テスト空間（git worktree）でverify第130節先行→17件失敗検出→修正後8661/8661、本番ツリーでも全パス。対象JS5本node --check通過。commit d9666ba6 push済み（他作業research除外）。push直後本番未反映（aboutにarea-reveal参照なし）。
+- 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○出現の出方不変、非対応環境でも内容が見える ④CTA○導線・計測・文言不変。
