@@ -2928,6 +2928,45 @@ for(const p of PAGES){
 }
 
 
+
+section('105. エリア一覧・業者向けCSSの外部化');
+{
+  const problems=[];
+  const targets=[
+    {page:'area/index.html',css:'assets/area-index.css',href:'/assets/area-index.css?v=20261226a',after:'/assets/mobile.css',min:10000,max:12500,needles:[':root','.breadcrumb {']},
+    {page:'for-agent/index.html',css:'assets/for-agent.css',href:'/assets/for-agent.css?v=20261226a',after:'/assets/mobile.css',min:10000,max:12000,needles:[':root{','.can-ok{']},
+  ];
+  for(const t of targets){
+    const cssPath=path.join(ROOT,t.css);
+    if(!fs.existsSync(cssPath)) problems.push(t.css+'なし');
+    else {
+      const css=fs.readFileSync(cssPath,'utf8');
+      for(const needle of t.needles) if(!css.includes(needle)) problems.push(t.css+'に '+needle+' なし');
+      if(css.length<t.min||css.length>t.max) problems.push(t.css+'容量が想定外: '+css.length);
+    }
+    const text=fs.readFileSync(path.join(ROOT,t.page),'utf8');
+    const count=text.split(t.href).length-1;
+    if(count!==1) problems.push(t.page+' 参照が1件でない: '+count);
+    const head=text.split('</head>')[0];
+    for(const m of head.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)){
+      if(m[1].length>1100) problems.push(t.page+' headに大容量インラインstyle残存: '+m[1].length);
+    }
+    if(count===1 && text.indexOf(t.href)>text.indexOf(t.after)) problems.push(t.page+' CSS順序が'+t.after+'より後');
+  }
+  if(problems.length===0) pass('エリア一覧・業者向けCSSの外部化 OK');
+  else fail(`エリア一覧・業者向けCSSの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const areaIndex=(text.match(/\/assets\/area-index\.css\?v=20261226a/g)||[]).length;
+  const forAgent=(text.match(/\/assets\/for-agent\.css\?v=20261226a/g)||[]).length;
+  const okAreaIndex = p==='area/index.html' ? areaIndex===1 : areaIndex===0;
+  const okForAgent = p==='for-agent/index.html' ? forAgent===1 : forAgent===0;
+  if(!okAreaIndex||!okForAgent) fail(`${p}: area-index/for-agent CSS参照が想定外 (${areaIndex}/${forAgent})`);
+  else pass(`${p}: area-index/for-agent CSS参照 OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
