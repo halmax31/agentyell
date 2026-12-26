@@ -783,7 +783,8 @@ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ applyError("正しいメールア
 var cityNoPref=city.replace(/^(北海道|東京都|京都府|大阪府|.{2,3}県)/,"");
 var cityParts=cityNoPref.match(/^(.{2,}?[市区町村])(.*)/)||[cityNoPref,cityNoPref,""];
 var mainCity=city.slice(0,city.length-cityNoPref.length)+(cityParts[1]||cityNoPref);
-var districtKey=(cityParts[2]||"").trim()||addr.replace(/[0-9\-－\s]/g,"")||"";
+var districtKeyOf=function(v){var m=String(v||"").normalize("NFKC").trim().match(/^[^\d\-－\s]+/);return m?m[0].replace(/[一二三四五六七八九十]+丁目$/,""):"";}; // 丁目・番地表記は地区名でない（数字だけ消すと「丁目番号」が残り照合が外れる）
+var districtKey=districtKeyOf(cityParts[2])||districtKeyOf(addr)||"";
 var cityDistrict=mainCity+"_"+districtKey;
 
 var c=calc();

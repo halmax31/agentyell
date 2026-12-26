@@ -486,7 +486,9 @@ function doAssess(){
   var cityNoPref=city.replace(/^(北海道|東京都|京都府|大阪府|.{2,3}県)/,'');
   var cityParts=cityNoPref.match(/^(.{2,}?[市区町村])(.*)/)||[cityNoPref,cityNoPref,''];
   var mainCity=city.slice(0,city.length-cityNoPref.length)+(cityParts[1]||cityNoPref);
-  var districtKey=(cityParts[2]||'').trim()||(addr.replace(/[0-9\-－\s]/g,''))||'';
+  // 丁目・番地表記は地区名でない（数字だけ消すと「清和台西丁目番号」が残り地区照合が外れるため、数字の手前までを地区名とする）
+  var districtKeyOf=function(v){var m=String(v||'').normalize('NFKC').trim().match(/^[^\d\-－\s]+/);return m?m[0].replace(/[一二三四五六七八九十]+丁目$/,''):'';};
+  var districtKey=districtKeyOf(cityParts[2])||districtKeyOf(addr)||'';
   var cityDistrict=mainCity+'_'+districtKey;
 
   // 結果表示の分岐用（査定ログ自体はGASがスプレッドシートに記録する）
