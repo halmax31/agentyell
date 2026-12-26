@@ -1646,3 +1646,6 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 第157弾: 折り返し依頼送信のタイムアウト（home.js・form-callback.jsのGAS送信にタイムアウトがなく、応答が止まるとボタンが「送信中...」で無効のまま戻らなかった。AbortControllerで15秒打ち切り、成功・失敗ともタイマー解除、失敗時は既存の電話案内＋ボタン復帰へ。見た目・計測・文言不変、版数home c・form-callback b）。本番反映再確認では第148〜150弾は反映済み（district d・home-hero b・form b・taiken d・diag-loader c・track t、トップ200、research/ 404維持）、第152〜156弾が未反映でデプロイ遅れ継続。Vercel容量のためpushは1弾1回。
 - 検証: テスト空間（git worktree）でverify第145節先行→3件失敗検出→修正後9681/9681、本番ツリーでも全パス。node --check通過。
 - 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変、止まったら電話案内に戻る ④CTA○導線・計測不変。法務文言/title/meta不触、/akiya/不触。
+- 第158弾: ブログコメント・管理相談送信のタイムアウト（blog-comment.js・kanri-form.jsのGAS送信にタイムアウトがなく、応答が止まると完了もエラーも出ず戻らなかった。AbortControllerで15秒打ち切り、成功・失敗ともタイマー解除、失敗時は既存の再試行／電話・LINE案内へ。見た目・計測・文言不変、版数blog-comment b（ブログ14本＋生成器build-cms同期）・kanri-form b）。本番反映再確認では第148〜151弾は反映済み（district d・home-hero b・form b・taiken d・diag-loader c・track t、トップ200、research/ 404維持）、第152〜157弾が未反映でデプロイ遅れ継続。Vercel容量のためpushは1弾1回。
+- 検証: テスト空間（git worktree）でverify第146節先行→2件失敗検出→修正後9749/9749、本番ツリーでも全パス。node --check通過。
+- 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変、止まったら既存案内に戻る ④CTA○導線・計測不変。法務文言/title/meta不触、/akiya/本文は版数行のみ。

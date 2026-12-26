@@ -3126,7 +3126,7 @@ section('110. ブログコメント共通スクリプトの外部化');
   else {
     const js=fs.readFileSync(jsPath,'utf8');
     for(const needle of ['cmtForm','dataset.post','currentScript','aria-invalid','コメントを入力してください']) if(!js.includes(needle)) problems.push('blog-comment.jsに '+needle+' なし');
-    if(js.length<1100||js.length>1800) problems.push('blog-comment.js容量が想定外: '+js.length);
+    if(js.length<1100||js.length>2100) problems.push('blog-comment.js容量が想定外: '+js.length);
   }
   const posts={
     'blog/jusho-henko-touki-gimuka/index.html':'jusho-henko-touki-gimuka',
@@ -3146,13 +3146,13 @@ section('110. ブログコメント共通スクリプトの外部化');
   };
   for(const [page,post] of Object.entries(posts)){
     const text=fs.readFileSync(path.join(ROOT,page),'utf8');
-    const ref='<script src="/assets/blog-comment.js?v=20261226a" defer data-post="'+post+'"></script>';
+    const ref='<script src="/assets/blog-comment.js?v=20261226b" defer data-post="'+post+'"></script>';
     const count=text.split(ref).length-1;
     if(count!==1) problems.push(page+' blog-comment.js参照が1件でない: '+count);
     if(text.includes("type:'comment',post:'")) problems.push(page+' インラインコメントスクリプト残存');
   }
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-cms.js'),'utf8');
-  if(!gen.includes('/assets/blog-comment.js?v=20261226a')) problems.push('build-cms.js未同期');
+  if(!gen.includes('/assets/blog-comment.js?v=20261226b')) problems.push('build-cms.js未同期');
   if(problems.length===0) pass('ブログコメント共通スクリプトの外部化 OK');
   else fail(`ブログコメント共通スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
 }
@@ -3378,7 +3378,7 @@ section('117. 管理相談・折り返し依頼スクリプトの外部化');
 {
   const problems=[];
   const specs=[
-    {js:'assets/kanri-form.js',ver:'20261226a',page:'akiya/kanri/index.html',needles:['management-form','management_inquiry','management_consult_submit'],min:2600,max:3300,inline:"getElementById('management-form')"},
+    {js:'assets/kanri-form.js',ver:'20261226b',page:'akiya/kanri/index.html',needles:['management-form','management_inquiry','management_consult_submit'],min:2600,max:3600,inline:"getElementById('management-form')"},
     {js:'assets/form-callback.js',ver:'20261226b',page:'form/index.html',needles:['cb-form-form','callback_submit','GAS_URL'],min:1600,max:2600,inline:"getElementById('cb-form-form')"},
   ];
   for(const sp of specs){
@@ -3400,7 +3400,7 @@ section('117. 管理相談・折り返し依頼スクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const a=(text.match(/\/assets\/kanri-form\.js\?v=20261226a/g)||[]).length;
+  const a=(text.match(/\/assets\/kanri-form\.js\?v=20261226b/g)||[]).length;
   const q=(text.match(/\/assets\/form-callback\.js\?v=20261226b/g)||[]).length;
   const ok=(p==='akiya/kanri/index.html'?a===1:a===0)&&(p==='form/index.html'?q===1:q===0);
   if(!ok) fail(`${p}: kanri-form.js/form-callback.js参照が想定外 (${a}/${q})`);
@@ -3712,7 +3712,7 @@ section('126. 同期外部スクリプト全廃（consent.jsのみ例外・LIFF 
     if(text.indexOf('sdk.js')>text.indexOf(consumer)) problems.push(page+' 消費側がSDKより前');
   }
   // 生成器がdefer形式を出力すること（再生成で戻らない）
-  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226a" defer'],['scripts/bake-data.js','data-mini.js?v=20261226a" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226a" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226a" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
+  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226a" defer'],['scripts/bake-data.js','data-mini.js?v=20261226a" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226a" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226b" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
   for(const [g,needle] of gens){
     const gen=fs.readFileSync(path.join(ROOT,g),'utf8');
     if(!gen.includes(needle)) problems.push(g+' がdefer形式を出力しない: '+needle);
@@ -4291,6 +4291,32 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/home.js?v=20261226b')||text.includes('/assets/form-callback.js?v=20261226a')) fail(`${p}: 折り返し依頼旧版数残存`);
   else pass(`${p}: 折り返し依頼旧版数なし OK`);
+}
+
+
+section('146. ブログコメント・管理相談送信のタイムアウト');
+{
+  const problems=[];
+  for(const [file,label] of [['assets/blog-comment.js','blog-comment.js'],['assets/kanri-form.js','kanri-form.js']]){
+    const js=fs.readFileSync(path.join(ROOT,file),'utf8');
+    const seg=js.slice(Math.max(0,js.indexOf('fetch(')-400), js.indexOf('fetch(')+900);
+    if(!seg.includes('AbortController')) problems.push(label+' AbortControllerなし');
+    if(!seg.includes('controller.abort()')) problems.push(label+' タイムアウト中断なし');
+    if(!seg.includes('clearTimeout(timer)')) problems.push(label+' タイマー解除なし');
+    if(!seg.includes('signal:')) problems.push(label+' signalなし');
+  }
+  const kh=fs.readFileSync(path.join(ROOT,'akiya/kanri/index.html'),'utf8');
+  if(!kh.includes('/assets/kanri-form.js?v=20261226b')) problems.push('kanri-form新版数なし');
+  if(kh.includes('/assets/kanri-form.js?v=20261226a')) problems.push('kanri-form旧版数残存');
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-cms.js'),'utf8');
+  if(!gen.includes('/assets/blog-comment.js?v=20261226b')) problems.push('build-cms blog-comment新版数なし');
+  if(problems.length===0) pass('ブログコメント・管理相談送信のタイムアウト OK');
+  else fail(`ブログコメント・管理相談送信タイムアウト: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/blog-comment.js?v=20261226a')||text.includes('/assets/kanri-form.js?v=20261226a')) fail(`${p}: コメント・管理相談旧版数残存`);
+  else pass(`${p}: コメント・管理相談旧版数なし OK`);
 }
 
 

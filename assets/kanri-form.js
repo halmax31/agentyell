@@ -18,17 +18,19 @@
     if(!email&&!tel)return showError('連絡先として、メールアドレスか電話番号のどちらかを入力してください。','m-email');
     document.getElementById('m-error').hidden=true;form.querySelectorAll('[aria-invalid]').forEach(function(x){x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby');});
     var btn=document.getElementById('m-submit');btn.disabled=true;btn.textContent='送信中…';
+    var controller=('AbortController' in window)?new AbortController():null;
+    var timer=controller?setTimeout(function(){controller.abort()},15000):null;
     fetch('https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec',{
-      method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      method:'POST',mode:'no-cors',signal:controller?controller.signal:undefined,headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify({type:'management_inquiry',location:location,condition:condition,services:services,
         name:document.getElementById('m-name').value.trim(),email:email,tel:tel,
         preferred:document.getElementById('m-preferred').value,note:document.getElementById('m-note').value.trim(),
         website:document.getElementById('m-website').value||'',elapsed:Date.now()-loaded})
-    }).then(function(){
+    }).then(function(){clearTimeout(timer);
       form.hidden=true;var done=document.getElementById('m-done');done.hidden=false;done.focus();
       if(typeof gtag==='function')gtag('event','management_consult_submit',{page:location.pathname});
       if(typeof window.clarity==='function')window.clarity('event','management-consult-submit');
-    }).catch(function(){
+    }).catch(function(){clearTimeout(timer);
       btn.disabled=false;btn.textContent='相談内容を送る（申込ではありません）';
       showError('送信できませんでした。お手数ですが、お電話（072-702-8043）またはLINEでご相談ください。','m-submit');
     });
