@@ -3099,19 +3099,19 @@ section('109. lp-ad共通スクリプトの外部化');
   const slugs=['akiya-hochi','akiya-kaitori','nimotsu-sonomama','sozoku-jikka','urenai-ie','zeikin-fuan'];
   for(const slug of slugs){
     const text=fs.readFileSync(path.join(ROOT,'lp-ad',slug,'index.html'),'utf8');
-    const ref='<script src="/assets/lp-ad.js?v=20261226a" defer data-lp-slug="'+slug+'"></script>';
+    const ref='<script src="/assets/lp-ad.js?v=20261226b" defer data-lp-slug="'+slug+'"></script>';
     const count=text.split(ref).length-1;
     if(count!==1) problems.push(slug+' lp-ad.js参照が1件でない: '+count);
     if(text.includes("document.querySelectorAll('[data-cta]')")) problems.push(slug+' インラインlp-adスクリプト残存');
   }
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
-  if(!gen.includes('/assets/lp-ad.js?v=20261226a')) problems.push('build-ad-lp.js未同期');
+  if(!gen.includes('/assets/lp-ad.js?v=20261226b')) problems.push('build-ad-lp.js未同期');
   if(problems.length===0) pass('lp-ad共通スクリプトの外部化 OK');
   else fail(`lp-ad共通スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const n=(text.match(/\/assets\/lp-ad\.js\?v=20261226a/g)||[]).length;
+  const n=(text.match(/\/assets\/lp-ad\.js\?v=20261226b/g)||[]).length;
   const ok = p.startsWith('lp-ad/') ? n===1 : n===0;
   if(!ok) fail(`${p}: lp-ad.js参照が想定外 (${n})`);
   else pass(`${p}: lp-ad.js参照 OK`);
@@ -3468,7 +3468,7 @@ section('119. LP地域取引事例データの外部化・遅延取得');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
   if(!gen.includes('assets/data/lp-area-cases.json')) problems.push('build-lp.js JSON書出未同期');
   if(gen.includes('lp-ac-data')) problems.push('build-lp.js インラインJSON残存');
-  if(!gen.includes('/assets/lp.js?v=20261226d')) problems.push('build-lp.js lp.js版数未同期');
+  if(!gen.includes('/assets/lp.js?v=20261226e')) problems.push('build-lp.js lp.js版数未同期');
   if(problems.length===0) pass('LP地域取引事例データの外部化・遅延取得 OK');
   else fail(`LP地域取引事例データの外部化・遅延取得: ${problems.slice(0,8).join(', ')}`);
 }
@@ -3476,7 +3476,7 @@ for(const p of PAGES){
   const text=readPage(p);
   const inline=(text.match(/lp-ac-data/g)||[]).length;
   const isLp=p.startsWith('lp/');
-  const v=(text.match(/\/assets\/lp\.js\?v=20261226d/g)||[]).length;
+  const v=(text.match(/\/assets\/lp\.js\?v=20261226e/g)||[]).length;
   const ok=inline===0&&(isLp?v===1:v===0);
   if(!ok) fail(`${p}: lp-ac-data/lp.js版数が想定外 (${inline}/${v})`);
   else pass(`${p}: lp-ac-data/lp.js版数 OK`);
@@ -3712,7 +3712,7 @@ section('126. 同期外部スクリプト全廃（consent.jsのみ例外・LIFF 
     if(text.indexOf('sdk.js')>text.indexOf(consumer)) problems.push(page+' 消費側がSDKより前');
   }
   // 生成器がdefer形式を出力すること（再生成で戻らない）
-  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226a" defer'],['scripts/bake-data.js','data-mini.js?v=20261226a" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226a" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226b" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
+  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226a" defer'],['scripts/bake-data.js','data-mini.js?v=20261226a" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226b" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226b" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
   for(const [g,needle] of gens){
     const gen=fs.readFileSync(path.join(ROOT,g),'utf8');
     if(!gen.includes(needle)) problems.push(g+' がdefer形式を出力しない: '+needle);
@@ -4012,7 +4012,7 @@ section('135. LP地区データ取得失敗時の再試行');
   let refs=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    refs+=(text.match(/\/assets\/lp\.js\?v=20261226d/g)||[]).length;
+    refs+=(text.match(/\/assets\/lp\.js\?v=20261226e/g)||[]).length;
     if(text.includes('/assets/lp.js?v=20261226b')) problems.push(f+' lp旧版数残存');
   }
   if(refs!==11) problems.push('lp新版参照が11でない: '+refs);
@@ -4218,14 +4218,14 @@ section('143. ランキング・LP地区データ取得のタイムアウト');
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
     rrefs+=(text.match(/\/assets\/revamp\.js\?v=20261226c/g)||[]).length;
-    lrefs+=(text.match(/\/assets\/lp\.js\?v=20261226d/g)||[]).length;
+    lrefs+=(text.match(/\/assets\/lp\.js\?v=20261226e/g)||[]).length;
     if(text.includes('/assets/revamp.js?v=20261226b')) problems.push(f+' revamp旧版数残存');
     if(text.includes('/assets/lp.js?v=20261226c')) problems.push(f+' lp旧版数残存');
   }
   if(rrefs!==14) problems.push('revamp新版参照が14でない: '+rrefs);
   if(lrefs!==11) problems.push('lp新版参照が11でない: '+lrefs);
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
-  if(!gen.includes('/assets/lp.js?v=20261226d')) problems.push('build-lp.js lp新版数なし');
+  if(!gen.includes('/assets/lp.js?v=20261226e')) problems.push('build-lp.js lp新版数なし');
   if(gen.includes('/assets/lp.js?v=20261226c')) problems.push('build-lp.js lp旧版数残存');
   if(problems.length===0) pass('ランキング・LP地区データ取得のタイムアウト OK');
   else fail(`ランキング・LP地区データタイムアウト: ${problems.slice(0,8).join(', ')}`);
@@ -4317,6 +4317,36 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/blog-comment.js?v=20261226a')||text.includes('/assets/kanri-form.js?v=20261226a')) fail(`${p}: コメント・管理相談旧版数残存`);
   else pass(`${p}: コメント・管理相談旧版数なし OK`);
+}
+
+
+
+section('147. LP送信のタイムアウト');
+{
+  const problems=[];
+  const lp=fs.readFileSync(path.join(ROOT,'assets/lp.js'),'utf8');
+  const lseg=lp.slice(lp.indexOf("fetch(GAS_URL")-400, lp.indexOf("fetch(GAS_URL")+900);
+  if(!lseg.includes('AbortController')) problems.push('lp.js AbortControllerなし');
+  if(!lseg.includes('controller.abort()')) problems.push('lp.js タイムアウト中断なし');
+  if(!lseg.includes('clearTimeout(timer)')) problems.push('lp.js タイマー解除なし');
+  if(!lseg.includes('signal:')) problems.push('lp.js signalなし');
+  const ad=fs.readFileSync(path.join(ROOT,'assets/lp-ad.js'),'utf8');
+  const aseg=ad.slice(Math.max(0,ad.indexOf('fetch(GAS_EP')-400), ad.indexOf('fetch(GAS_EP')+900);
+  if(!aseg.includes('AbortController')) problems.push('lp-ad.js AbortControllerなし');
+  if(!aseg.includes('controller.abort()')) problems.push('lp-ad.js タイムアウト中断なし');
+  if(!aseg.includes('clearTimeout(timer)')) problems.push('lp-ad.js タイマー解除なし');
+  if(!aseg.includes('signal:')) problems.push('lp-ad.js signalなし');
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
+  if(!gen.includes('/assets/lp.js?v=20261226e')) problems.push('build-lp lp新版数なし');
+  const gen2=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
+  if(!gen2.includes('/assets/lp-ad.js?v=20261226b')) problems.push('build-ad-lp lp-ad新版数なし');
+  if(problems.length===0) pass('LP送信のタイムアウト OK');
+  else fail(`LP送信タイムアウト: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/lp.js?v=20261226d')||text.includes('/assets/lp-ad.js?v=20261226a')) fail(`${p}: LP送信旧版数残存`);
+  else pass(`${p}: LP送信旧版数なし OK`);
 }
 
 

@@ -112,15 +112,19 @@
       if (tel.length < 10 || tel.length > 11) { telEl.focus(); telEl.setCustomValidity('電話番号を正しく入力してください。'); telEl.reportValidity(); telEl.setCustomValidity(''); return; }
       var btn = form.querySelector('button');
       btn.disabled = true; btn.textContent = '送信中...';
-      fetch(GAS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      var controller = ('AbortController' in window) ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+      fetch(GAS_URL, { method: 'POST', mode: 'no-cors', signal: controller ? controller.signal : undefined, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ type: 'callback', phone: tel, page: 'lp-' + LP, website: hp ? hp.value : '', elapsed: Date.now() - loaded }) })
         .then(function () {
+          clearTimeout(timer);
           form.style.display = 'none';
           var done = box && box.querySelector('.lp-cb-done'); if (done) { done.setAttribute('role', 'status'); done.hidden = false; done.setAttribute('tabindex', '-1'); done.focus({ preventScroll: true }); }
           if (typeof gtag === 'function') gtag('event', 'callback_submit', { page: location.pathname });
           if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: 'callback', content_category: 'lp-' + LP });
         })
         .catch(function () {
+          clearTimeout(timer);
           btn.disabled = false; btn.textContent = '折り返しを依頼する';
           var note = box && box.querySelector('.lp-cb-note');
           if (note) { note.setAttribute('role', 'alert'); note.textContent = '送信できませんでした。お手数ですが、お電話（072-702-8043）でご連絡ください。'; }
