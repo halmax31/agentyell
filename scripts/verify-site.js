@@ -2338,6 +2338,46 @@ for (const p of PAGES) {
   else pass(`${p}: data.css参照 OK`);
 }
 
+
+section('89. エリア共通CSSの外部化');
+{
+  // エリア11ページへ同じstyle（約15.3KB、違いはヒーロー背景URLと川西の写真帯のみ）が複製されていた。
+  // mobile.cssより前という同じ位置のlinkへ置き換え、カスケード順序と宣言を変えずに7日キャッシュを再利用する。
+  const problems = [];
+  const cssPath = path.join(ROOT, 'assets/area.css');
+  if (!fs.existsSync(cssPath)) problems.push('assets/area.cssなし');
+  else {
+    const css = fs.readFileSync(cssPath, 'utf8');
+    for (const needle of ['.hero{background:var(--navy-deep)', '.welcome{', '@media(max-width:768px)']) {
+      if (!css.includes(needle)) problems.push('area.cssに ' + needle + ' なし');
+    }
+    if (css.includes('area-bg-')) problems.push('area.cssに市別ヒーロー背景が残存');
+    if (css.length < 14500 || css.length > 15500) problems.push('area.css容量が想定外: ' + css.length);
+  }
+  let linked = 0;
+  for (const slug of AREA_PAGES) {
+    const text = readPage('area/' + slug + '/index.html');
+    const count = (text.match(/\/assets\/area\.css\?v=20261226a/g) || []).length;
+    if (count === 1) linked++; else problems.push(slug + ' area.css参照が1件でない: ' + count);
+    if (!/\.hero\{background-image:url\('\/assets\/img\/area-bg-[^']+\.webp'\)\}/.test(text)) problems.push(slug + ' ヒーロー背景の市別指定なし');
+    const areaAt = text.indexOf('/assets/area.css?v=20261226a');
+    const mobileAt = text.indexOf('/assets/mobile.css');
+    if (areaAt >= 0 && mobileAt >= 0 && areaAt > mobileAt) problems.push(slug + ' area.cssがmobile.cssより後');
+    const head = text.slice(0, text.indexOf('</head>'));
+    if (head.length > 12000) problems.push(slug + ' headが12KB超（共通style残存の疑い）: ' + head.length);
+  }
+  if (linked !== 11) problems.push('area.css参照が11ページでない: ' + linked);
+  if (problems.length === 0) pass('エリア共通CSSの外部化 OK');
+  else fail(`エリア共通CSSの外部化: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const count = (text.match(/\/assets\/area\.css\?v=20261226a/g) || []).length;
+  const expected = /^area\/(kawanishi|amagasaki|inagawa|itami|kobe|kyoto|neyagawa|nishinomiya|osaka|takarazuka|ikeda)\/index\.html$/.test(p) ? 1 : 0;
+  if (count !== expected) fail(`${p}: area.css参照が想定外 (${count})`);
+  else pass(`${p}: area.css参照 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
