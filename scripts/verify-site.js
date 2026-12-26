@@ -2378,6 +2378,43 @@ for (const p of PAGES) {
   else pass(`${p}: area.css参照 OK`);
 }
 
+section('90. エリアP0共通CSSの外部化');
+{
+  // エリア11ページのbody内P0 style（7,384B）が全ページ同一で複製されていた。
+  // 同じ位置のlinkへ置き換え、カスケード順序と宣言を変えずに7日キャッシュを再利用する。
+  const problems = [];
+  const cssPath = path.join(ROOT, 'assets/area-p0.css');
+  if (!fs.existsSync(cssPath)) problems.push('assets/area-p0.cssなし');
+  else {
+    const css = fs.readFileSync(cssPath, 'utf8');
+    for (const needle of ['.p0-sec{padding:44px 0}', '.p0-cta .a1{', '@keyframes p0bob']) {
+      if (!css.includes(needle)) problems.push('area-p0.cssに ' + needle + ' なし');
+    }
+    if (css.length < 7300 || css.length > 7500) problems.push('area-p0.css容量が想定外: ' + css.length);
+  }
+  let linked = 0;
+  for (const slug of AREA_PAGES) {
+    const text = readPage('area/' + slug + '/index.html');
+    const count = (text.match(/\/assets\/area-p0\.css\?v=20261226a/g) || []).length;
+    if (count === 1) linked++; else problems.push(slug + ' area-p0.css参照が1件でない: ' + count);
+    if (text.includes('<!--P0-FV--><style>')) problems.push(slug + ' P0共通style残存');
+    if (!text.includes('<!--P0-FV--><link rel="stylesheet" href="/assets/area-p0.css?v=20261226a">')) problems.push(slug + ' P0 link位置が想定外');
+  }
+  if (linked !== 11) problems.push('area-p0.css参照が11ページでない: ' + linked);
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/bake-area-p0.js'), 'utf8');
+  if (!gen.includes('/assets/area-p0.css?v=20261226a')) problems.push('生成器bake-area-p0にarea-p0.css参照なし');
+  if (gen.includes('.p0-sec{padding:44px 0}')) problems.push('生成器bake-area-p0にP0宣言残存');
+  if (problems.length === 0) pass('エリアP0共通CSSの外部化 OK');
+  else fail(`エリアP0共通CSSの外部化: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const count = (text.match(/\/assets\/area-p0\.css\?v=20261226a/g) || []).length;
+  const expected = /^area\/(kawanishi|amagasaki|inagawa|itami|kobe|kyoto|neyagawa|nishinomiya|osaka|takarazuka|ikeda)\/index\.html$/.test(p) ? 1 : 0;
+  if (count !== expected) fail(`${p}: area-p0.css参照が想定外 (${count})`);
+  else pass(`${p}: area-p0.css参照 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
