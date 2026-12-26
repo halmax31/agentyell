@@ -59,7 +59,12 @@ var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/m
     msg.textContent = 'LINEで送れなかったよ。メールで受け取ってね。';
     document.getElementById('mailbox').hidden = false;
   }
+  var mailSending = false;
   document.getElementById('mailbtn').onclick = function () {
+    if(mailSending)return;
+    mailSending=true;
+    var mailBtn = document.getElementById('mailbtn');
+    mailBtn.disabled = true;
     var email = document.getElementById('mailaddr').value;
     var q = params();
     var items = (q.get('items') || '').split('|').filter(Boolean).slice(0, 10);
@@ -67,9 +72,13 @@ var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/m
         count: parseInt(q.get('n'), 10) || items.length, items: items,
         tax_kind: q.get('tax_kind') || '', tax_date: q.get('tax_date') || '' })
     .then(function (r) { return r.json(); }).then(function (j) {
+      mailSending=false;
+      mailBtn.disabled = false;
       document.getElementById('mailmsg').textContent = (j && j.ok)
         ? '送ったよ！メールを見てね。' : '送れなかった…アドレスを確認してね。';
     }).catch(function () {
+      mailSending=false;
+      mailBtn.disabled = false;
       document.getElementById('mailmsg').textContent = '送れなかった…アドレスを確認してね。';
     });
   };

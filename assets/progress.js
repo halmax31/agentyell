@@ -54,7 +54,10 @@ if(j.taxKind)document.getElementById('taxkind').value=j.taxKind;
 if(j.taxDate)document.getElementById('taxdate').value=j.taxDate;}
 list.addEventListener('change',refresh);document.getElementById('taxdate').addEventListener('change',refresh);refresh();consultBtns();
 }).catch(function(){list.innerHTML='<p>読み込みに時間がかかっているよ。</p><button type="button" onclick="location.reload()">もう一度読み込む</button>';});
+var sending=false;
 function submit(viaLine){
+if(sending)return;
+sending=true;
 var lb=document.getElementById('linebtn');
 send.disabled=true;lb.disabled=true;msg.textContent='送っているよ…';
 var done=[].map.call(list.querySelectorAll('input:checked'),function(b){return parseInt(b.value,10);});
@@ -68,8 +71,8 @@ if(viaLine&&!j.linePushed){msg.textContent='記録したよ。LINEを開いて�
 msg.textContent=j.linePushed?'送信、成功したよ。LINEにも成功を伝えたよ。相談だけでもOKだよ。'
 :(j.hasEmail?'記録したよ。進捗メールも送ったよ。相談だけでもOKだよ。':'記録したよ。相談だけでもOKだよ。');
 }else msg.textContent='送れなかったよ。もう一度押してね。';
-refresh();})
-.catch(function(){msg.textContent='送れなかったよ。もう一度押してね。';refresh();});
+sending=false;refresh();})
+.catch(function(){msg.textContent='送れなかったよ。もう一度押してね。';sending=false;refresh();});
 }
 send.onclick=function(){submit(false);};
 document.getElementById('linebtn').onclick=function(){submit(true);};
