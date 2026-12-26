@@ -7,10 +7,10 @@
      2. [data-ranking-app]    地区別ランキング（坪単価）
      3. [data-tax-checker]    固定資産税リスクチェッカー
    データ:
-     /assets/data/district-stats.json を複数アプリで1回だけ fetch し共有する。
-     構造: { source, updated, unit,
-             cities: { slug: { city, districts:
-               [{ name, n, q10, q25, median, q75, q90, tsubo }] } } }
+     /assets/data/district/<slug>.json（市別分割）を表示中の市だけ fetch し、
+     市ごとにキャッシュする。全11市町258KBを初回に読まない。
+     構造: { city, source, updated, period,
+             districts: [{ name, n, q25, median, q75, tsubo }] }
    対象要素が無いページでは何もしない。各初期化は try/catch で分離する。
    ============================================================ */
 (function () {
@@ -20,22 +20,21 @@
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var DATA_URL = '/assets/data/district-stats.json';
-  var statsPromise = null;
+  var cityCache = {};
 
-  /* データ取得（1回だけ fetch し、Promise を共有する） */
-  function loadDistrictStats() {
-    if (statsPromise) return statsPromise;
-    statsPromise = fetch(DATA_URL)
+  /* 市別データ取得（表示中の市だけ。失敗時は次回リトライできるよう戻す） */
+  function loadCityStats(slug) {
+    if (cityCache[slug]) return cityCache[slug];
+    cityCache[slug] = fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json')
       .then(function (res) {
-        if (!res.ok) throw new Error('district-stats: HTTP ' + res.status);
+        if (!res.ok) throw new Error('district: HTTP ' + res.status);
         return res.json();
       })
       .catch(function (err) {
-        statsPromise = null; /* 失敗時は次回リトライできるよう戻す */
+        delete cityCache[slug];
         throw err;
       });
-    return statsPromise;
+    return cityCache[slug];
   }
 
   function formatNumber(value, decimals) {
@@ -132,9 +131,11 @@
        - 検索は選択中の市の全地区（件数条件なし）から部分一致。
          順位は同市の全地区を坪単価降順に並べたときの順位。
      ------------------------------------------------------------ */
-  var CITY_ORDER = [
-    'kawanishi', 'inagawa', 'takarazuka', 'itami', 'amagasaki',
-    'nishinomiya', 'kobe', 'osaka', 'neyagawa', 'kyoto', 'ikeda'
+  var CITIES = [
+    ['kawanishi', '川西市'], ['inagawa', '猪名川町'], ['takarazuka', '宝塚市'],
+    ['itami', '伊丹市'], ['amagasaki', '尼崎市'], ['nishinomiya', '西宮市'],
+    ['kobe', '神戸市'], ['osaka', '大阪市'], ['neyagawa', '寝屋川市'],
+    ['kyoto', '京都市'], ['ikeda', '池田市']
   ];
   var DEFAULT_CITY = 'kawanishi';
   var MIN_N = 5;
@@ -216,10 +217,11 @@
 
     var data = null;
     var currentSlug = DEFAULT_CITY;
+    var requestSeq = 0;
 
     function currentDistricts() {
-      if (!data || !data.cities || !data.cities[currentSlug]) return [];
-      return data.cities[currentSlug].districts || [];
+      if (!data) return [];
+      return data.districts || [];
     }
 
     function renderList() {
@@ -276,9 +278,38 @@
       renderSearch();
     }
 
+    function loadCity(slug) {
+      var request = ++requestSeq;
+      loadCityStats(slug)
+        .then(function (json) {
+          if (request !== requestSeq) return; /* 連打時は最後の選択だけ描画 */
+          data = json;
+          if (note) {
+            var source = data.source || '';
+            var updated = data.updated || '';
+            note.textContent =
+              (source ? '出典：' + source : '') +
+              (updated ? '（' + updated + '時点）' : '') +
+              '。坪単価は取引価格からの換算値で、個別の査定額とは異なります。' +
+              'ランキングは取引' + MIN_N + '件以上の地区を対象にしています。';
+          }
+          renderAll();
+        })
+        .catch(function () {
+          if (request !== requestSeq) return;
+          data = null;
+          list.textContent = '';
+          hit.textContent = '';
+          var status = document.createElement('li');
+          status.className = 'rank-status';
+          status.textContent = 'データを読み込めませんでした。時間をおいて再度お試しください。';
+          list.appendChild(status);
+        });
+    }
+
     select.addEventListener('change', function () {
       currentSlug = select.value;
-      renderAll();
+      loadCity(currentSlug);
     });
 
     if (search) {
@@ -289,44 +320,15 @@
       });
     }
 
-    loadDistrictStats()
-      .then(function (json) {
-        data = json;
-        var slugs = CITY_ORDER.filter(function (slug) {
-          return data.cities && data.cities[slug];
-        });
-        Object.keys(data.cities || {}).forEach(function (slug) {
-          if (slugs.indexOf(slug) < 0) slugs.push(slug);
-        });
-        select.textContent = '';
-        slugs.forEach(function (slug) {
-          var opt = document.createElement('option');
-          opt.value = slug;
-          opt.textContent = data.cities[slug].city || slug;
-          select.appendChild(opt);
-        });
-        if (slugs.indexOf(currentSlug) < 0 && slugs.length) {
-          currentSlug = slugs[0];
-        }
-        select.value = currentSlug;
-        if (note) {
-          var source = data.source || '';
-          var updated = data.updated || '';
-          note.textContent =
-            (source ? '出典：' + source : '') +
-            (updated ? '（' + updated + '時点）' : '') +
-            '。坪単価は取引価格からの換算値で、個別の査定額とは異なります。' +
-            'ランキングは取引' + MIN_N + '件以上の地区を対象にしています。';
-        }
-        renderAll();
-      })
-      .catch(function () {
-        list.textContent = '';
-        var status = document.createElement('li');
-        status.className = 'rank-status';
-        status.textContent = 'データを読み込めませんでした。時間をおいて再度お試しください。';
-        list.appendChild(status);
-      });
+    select.textContent = '';
+    CITIES.forEach(function (pair) {
+      var opt = document.createElement('option');
+      opt.value = pair[0];
+      opt.textContent = pair[1];
+      select.appendChild(opt);
+    });
+    select.value = currentSlug;
+    loadCity(currentSlug);
   }
 
   function initRanking() {

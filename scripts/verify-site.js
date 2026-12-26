@@ -2109,6 +2109,30 @@ for (const p of PAGES) {
   else pass(`${p}: district/geo-area版数 OK`);
 }
 
+section('83. ランキングの相場データ市別取得');
+{
+  // ランキングは表示中の1市だけなのに全11市町258KBを読んでいた。
+  // 市別分割JSON（川西4.5KB〜京都70KB）だけを読み、出典表示は変えない。
+  const revamp = fs.readFileSync(path.join(ROOT, 'assets/revamp.js'), 'utf8');
+  const problems = [];
+  if (revamp.includes("fetch('/assets/data/district-stats.json')")) problems.push('revampが全市町JSONを取得');
+  if (!revamp.includes("fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json')")) problems.push('revampの市別取得なし');
+  if (!revamp.includes('request !== requestSeq')) problems.push('連打時の競合防止なし');
+  if (!revamp.includes('delete cityCache[slug]')) problems.push('失敗キャッシュ解除なし');
+  for (const slug of ['kawanishi', 'inagawa', 'takarazuka', 'itami', 'amagasaki', 'nishinomiya', 'kobe', 'osaka', 'neyagawa', 'kyoto', 'ikeda']) {
+    if (!revamp.includes("['" + slug + "',")) problems.push(`revampの市一覧に${slug}なし`);
+    const split = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/district', slug + '.json'), 'utf8'));
+    if (!revamp.includes("'" + split.city + "'")) problems.push(`${slug}: 市名${split.city}がrevampにない`);
+  }
+  if (problems.length === 0) pass('ランキングの市別相場取得 OK');
+  else fail(`ランキングの市別相場取得: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('revamp.js?v=') && !text.includes('revamp.js?v=20261226b')) fail(`${p}: revamp版数が20261226bでない`);
+  else pass(`${p}: revamp版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
