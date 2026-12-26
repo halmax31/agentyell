@@ -2456,6 +2456,42 @@ for (const p of PAGES) {
   else pass(`${p}: lp-ad.css参照 OK`);
 }
 
+
+section('92. 悩み4ページ共通CSSの外部化');
+{
+  // 悩み4ページへ共通style 2件（6,769B＋902B）が複製されていた。
+  // 同じ位置のlinkへ置き換え、worry.cssより前の順序と宣言を変えない。
+  const problems = [];
+  const cssPath = path.join(ROOT, 'assets/worry-base.css');
+  if (!fs.existsSync(cssPath)) problems.push('assets/worry-base.cssなし');
+  else {
+    const css = fs.readFileSync(cssPath, 'utf8');
+    for (const needle of [':root{--navy:#1C3B8C', '.tbl-wrap{overflow-x:auto', '.cta-box{background:var(--warm)']) {
+      if (!css.includes(needle)) problems.push('worry-base.cssに ' + needle + ' なし');
+    }
+    if (css.length < 7500 || css.length > 7850) problems.push('worry-base.css容量が想定外: ' + css.length);
+  }
+  const WORRY = ['kyoyu-meigi','saikenchiku-fuka','sozoku-touki-miryo','zanchibutsu'];
+  let linked = 0;
+  for (const slug of WORRY) {
+    const text = readPage('akiya/' + slug + '/index.html');
+    const count = (text.match(/\/assets\/worry-base\.css\?v=20261226a/g) || []).length;
+    if (count === 1) linked++; else problems.push(slug + ' worry-base.css参照が1件でない: ' + count);
+    if (text.includes(':root{--navy:#1C3B8C')) problems.push(slug + ' 共通style残存');
+    if (!text.includes('/assets/worry-base.css?v=20261226a"><link rel="stylesheet" href="/assets/worry.css')) problems.push(slug + ' link位置が想定外');
+  }
+  if (linked !== 4) problems.push('worry-base.css参照が4ページでない: ' + linked);
+  if (problems.length === 0) pass('悩み4ページ共通CSSの外部化 OK');
+  else fail(`悩み4ページ共通CSSの外部化: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const count = (text.match(/\/assets\/worry-base\.css\?v=20261226a/g) || []).length;
+  const expected = /^akiya\/(kyoyu-meigi|saikenchiku-fuka|sozoku-touki-miryo|zanchibutsu)\/index\.html$/.test(p) ? 1 : 0;
+  if (count !== expected) fail(`${p}: worry-base.css参照が想定外 (${count})`);
+  else pass(`${p}: worry-base.css参照 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
