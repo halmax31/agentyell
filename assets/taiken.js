@@ -633,7 +633,7 @@ $("applyBack").addEventListener("click",closeApply);
 /* 補助リンク: 入力済みの個人情報があるときは、フォーム側が用意している
    フラグメント形式の引き継ぎ（サーバーへ送られず、読み込み前にURLから除去される）を使う */
 function updateAuxLink(){
-var email=$("inEmail").value.trim();
+var email=$("inEmail").value.trim().normalize("NFKC");
 var manual=$("inManualAddr").value.trim();
 var banchi=$("inBanchi").value.trim();
 var city=manual||addrCity;
@@ -764,7 +764,7 @@ var av=parseInt($("inAge").value,10);
 if(!av||av<1||av>150){ applyError("築年数を入力してください（おおよそで大丈夫です）。",$("inAge")); return; }
 ageYears=String(av);
 }
-var email=$("inEmail").value.trim();
+var email=$("inEmail").value.trim().normalize("NFKC");
 if(!email){ applyError("メールアドレスを入力してください。",$("inEmail")); return; }
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ applyError("正しいメールアドレスを入力してください。",$("inEmail")); return; }
 

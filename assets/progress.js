@@ -61,7 +61,7 @@ sending=true;
 var lb=document.getElementById('linebtn');
 send.disabled=true;lb.disabled=true;msg.textContent='送っているよ…';
 var done=[].map.call(list.querySelectorAll('input:checked'),function(b){return parseInt(b.value,10);});
-post({type:'progress_update',token:token,done:done,email:document.getElementById('email').value,tax_kind:(document.getElementById('taxkind')||{}).value||'',tax_date:(document.getElementById('taxdate')||{}).value||''})
+post({type:'progress_update',token:token,done:done,email:document.getElementById('email').value.trim().normalize('NFKC'),tax_kind:(document.getElementById('taxkind')||{}).value||'',tax_date:(document.getElementById('taxdate')||{}).value||''})
 .then(function(j){
 if(j&&j.ok){
 [].forEach.call(list.querySelectorAll('input:checked:not(:disabled)'),function(b){

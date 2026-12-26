@@ -455,9 +455,10 @@ function doAssess(){
   if(!city&&!addr){funnelEvent('form_submit_error',{reason:'address_missing'});assessError('住所が未入力です。郵便番号で検索するか、「住所を手入力」から市区町村を入力してください',document.getElementById('f-zip'));return;}
 
   // メール受取は必須ではない（emailModeがOFFでも査定可能）
+  var em='';
   if(emailMode){
     // お名前・電話番号は任意。メールアドレスだけが必須
-    var em=document.getElementById('f-email').value.trim();
+    var em=document.getElementById('f-email').value.trim().normalize('NFKC');
     if(!em){funnelEvent('form_submit_error',{reason:'email_missing'});assessError('メールアドレスを入力してください（メールで受け取らない場合は、「査定結果をメールで受け取る」のチェックを外してください）',document.getElementById('f-email'));return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){funnelEvent('form_submit_error',{reason:'email_invalid'});assessError('正しいメールアドレスを入力してください',document.getElementById('f-email'));return;}
   }
@@ -489,7 +490,7 @@ function doAssess(){
     precision_score:precScore,
     is_inquiry:emailMode,
     user_name:emailMode?(document.getElementById('f-name').value.trim()||null):null,
-    user_email:emailMode?document.getElementById('f-email').value.trim():null,
+    user_email:emailMode?em:null,
     user_phone:emailMode?(document.getElementById('f-tel').value.trim()||null):null,
     property_address:emailMode?((city+' '+addr).trim()):null
   };
@@ -509,7 +510,7 @@ function doAssess(){
   
   if(emailMode){
     params.name=document.getElementById('f-name').value.trim();
-    params.email=document.getElementById('f-email').value.trim();
+    params.email=em;
     params.tel=document.getElementById('f-tel').value.trim();
     params.addr=addr;
   }

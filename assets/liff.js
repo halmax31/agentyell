@@ -65,7 +65,7 @@ var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/m
     mailSending=true;
     var mailBtn = document.getElementById('mailbtn');
     mailBtn.disabled = true;
-    var email = document.getElementById('mailaddr').value;
+    var email = document.getElementById('mailaddr').value.trim().normalize('NFKC');
     var q = params();
     var items = (q.get('items') || '').split('|').filter(Boolean).slice(0, 10);
     post({ type: 'lp_mail', email: email, lp_slug: q.get('lp') || '',
