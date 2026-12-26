@@ -1186,3 +1186,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）で先行検証後に本番ツリーへ適用。verify-site第63節追加で4105/4105パス。commit 5576be60（13ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目不変（切り抜きなし） ②数字・図表○既存維持 ③感覚読み○表示不変、一覧の読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（area-kawanishi-640.webp 404、トップ200維持）。第71〜75弾まとめて再確認要。
+
+## 第76弾：buyerヒーロー・ブログカード写真のsrcset漏れ是正
+- 本番反映再確認（第71〜75弾）：未反映のまま。トップのロゴ参照に版数なし・logo.webp 40,814B、akiya-overgrown-780.webp／koji-rep-252.webp／area-kawanishi-640.webpとも404、area/kawanishi preloadは旧area-kawanishi.webpのまま。トップ200・Last-Modified 2026-12-26 00:00 UTC、research/ 404維持。デプロイ遅れ継続。
+- 診断：buyerヒーロー写真（1080px・188,608B、eager）は780px版が無くスマホでも原寸読込。ブログカードの鍵・電卓写真（1400px）は860px版があるのに、CMS画像として設定された場合は代替サムネイル用のsrcset配線（fallbackSrcset）を通らず原寸読込だった（カード7件＋トップ図1件）。buy-japan3言語の鍵写真も同型漏れ（verify追加直後に3件失敗で検出）。
+- 修正：buyer-house-bright-780.webp（100,710B、表示390px前後比較PSNR 38.7dB）を新設しpicture source＋imgへsrcset/sizes=100vw。カード・トップ図へ860w/1400w srcset、buy-japan3言語へ860w/1400w srcset。生成器build-cms（postCardのCMS画像にもfallbackSrcset、SITE接頭辞正規化）・build-lp（ix-figにsrcsetAttr）同期。
+- 検証：テスト空間（git worktree）で先行検証後に本番ツリーへ適用。verify-site第64節追加で4173/4173パス。commit 7671679f（16ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、初回表示が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で未反映（buyer-house-bright-780.webp 404・buyer 200維持）。第71〜76弾まとめて再確認要。
