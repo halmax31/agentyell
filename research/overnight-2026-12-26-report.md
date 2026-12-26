@@ -1218,3 +1218,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第67節追加で4377/4377パス。commit 0320d167（6ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、写真読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文は画像属性のみ。
 - 本番反映：push直後時点で未反映（sell-living-860.webp 404、/akiya/に860 srcset 0件、トップ200維持）。第71〜79弾まとめて再確認要。
+
+## 第80弾：エリア一覧カード写真のsrcset化
+- 本番反映再確認（第71〜79弾）：第71〜78弾は反映済みを実測（トップのロゴ版数付き参照、akiya-overgrown-780/koji-rep-252/area-kawanishi-640/buyer-house-bright-780とも200、area/kawanishi preloadはarea-bg-kawanishi.webp、kyoyu-meigi hero-imgは860px版、research/ 404維持）。第79弾のsell-living-860.webpのみ404でデプロイ遅れ継続。
+- 診断：エリア一覧カード写真11枚は表示が高さ110px・幅最大約296px（多くは141〜220px）なのに、第75弾の640px版（合計778,906B）を全端末で読込だった。
+- 修正：400px版11枚（合計333,112B、quality80）を新設しsrcset（400w/640w）＋sizes="(max-width: 480px) 50vw, 220px"配線。360px幅1列・高精細では従来どおり640px版が選ばれる。表示296×110pxの前後並列比較（コンタクトシート）で見た目同一を目視確認。
+- 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第68節追加で4445/4445パス。commit 73fd2399（13ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目同一（並列比較済み） ②数字・図表○既存維持 ③感覚読み○表示不変、一覧の読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push後約20秒時点で未反映（area-kobe-400.webp 404、/area/に400w 0件、トップ200維持）。第79・80弾まとめて再確認要。
