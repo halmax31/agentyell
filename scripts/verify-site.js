@@ -1311,7 +1311,9 @@ section('57. 体験査定の結果画面にLINE導線があるか');
   if (!taiken.includes('data-track="taiken-result-line"')) problems.push('結果LINEボタンなし');
   if (!taiken.includes('https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="taiken-result-line"')) problems.push('LINEリンク先/属性が既存と不一致');
   if ((taiken.match(/\+resultCtaHTML\(\)/g) || []).length !== 3) problems.push('3状態すべてにCTAが付いていない');
-  if (!taiken.includes('.apply-result .line-btn{')) problems.push('LINEボタンのスタイルなし');
+  const taikenCssPath=path.join(ROOT,'assets/taiken.css');
+  const taikenCss=fs.existsSync(taikenCssPath)?fs.readFileSync(taikenCssPath,'utf8'):'';
+  if (!taiken.includes('.apply-result .line-btn{') && !taikenCss.includes('.apply-result .line-btn{')) problems.push('LINEボタンのスタイルなし');
   if (problems.length === 0) pass('体験査定の結果3状態にLINE導線（電話併記） OK');
   else fail(`体験査定結果CTA: ${problems.join(', ')}`);
 }
@@ -2810,6 +2812,44 @@ for(const p of PAGES){
   const okAkiya = p==='akiya/index.html' ? akiya===1 : akiya===0;
   if(!okHome||!okAkiya) fail(`${p}: home/akiya CSS参照が想定外 (${home}/${akiya})`);
   else pass(`${p}: home/akiya CSS参照 OK`);
+}
+
+
+section('102. 体験査定・査定フォームCSSの外部化');
+{
+  const problems=[];
+  const targets=[
+    {page:'taiken/index.html',css:'assets/taiken.css',href:'/assets/taiken.css?v=20261226a',after:'/assets/site-polish.css',min:27000,max:31000,needles:[':root{','.hero{','.cart-lines']},
+    {page:'form/index.html',css:'assets/form.css',href:'/assets/form.css?v=20261226a',after:'/assets/mobile.css',min:17000,max:20500,needles:[':root{','.btn-submit','.assess-err']},
+  ];
+  for(const t of targets){
+    const cssPath=path.join(ROOT,t.css);
+    if(!fs.existsSync(cssPath)) problems.push(t.css+'なし');
+    else {
+      const css=fs.readFileSync(cssPath,'utf8');
+      for(const needle of t.needles) if(!css.includes(needle)) problems.push(t.css+'に '+needle+' なし');
+      if(css.length<t.min||css.length>t.max) problems.push(t.css+'容量が想定外: '+css.length);
+    }
+    const text=fs.readFileSync(path.join(ROOT,t.page),'utf8');
+    const count=text.split(t.href).length-1;
+    if(count!==1) problems.push(t.page+' 参照が1件でない: '+count);
+    const head=text.split('</head>')[0];
+    for(const m of head.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)){
+      if(m[1].length>1000) problems.push(t.page+' headに大容量インラインstyle残存: '+m[1].length);
+    }
+    if(count===1 && text.indexOf(t.href)>text.indexOf(t.after)) problems.push(t.page+' CSS順序が'+t.after+'より後');
+  }
+  if(problems.length===0) pass('体験査定・査定フォームCSSの外部化 OK');
+  else fail(`体験査定・査定フォームCSSの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const taiken=(text.match(/\/assets\/taiken\.css\?v=20261226a/g)||[]).length;
+  const form=(text.match(/\/assets\/form\.css\?v=20261226a/g)||[]).length;
+  const okTaiken = p==='taiken/index.html' ? taiken===1 : taiken===0;
+  const okForm = p==='form/index.html' ? form===1 : form===0;
+  if(!okTaiken||!okForm) fail(`${p}: taiken/form CSS参照が想定外 (${taiken}/${form})`);
+  else pass(`${p}: taiken/form CSS参照 OK`);
 }
 
 
