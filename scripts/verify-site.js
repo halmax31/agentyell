@@ -2537,17 +2537,17 @@ section('94. 地区検索スクリプトの外部化');
   else {
     const js=fs.readFileSync(jsPath,'utf8');
     for(const needle of ['district-search','district-tbody','district-search-count','見つかりませんでした']) if(!js.includes(needle)) problems.push('district-search.jsに '+needle+' なし');
-    if(js.length<500||js.length>650) problems.push('district-search.js容量が想定外: '+js.length);
+    if(js.length<500||js.length>850) problems.push('district-search.js容量が想定外: '+js.length);
   }
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8');
-  if(!gen.includes('/assets/district-search.js?v=20261226a')) problems.push('生成器が外部スクリプトを出さない');
+  if(!gen.includes('/assets/district-search.js?v=20261226b')) problems.push('生成器が外部スクリプトを出さない');
   const {execFileSync}=require('child_process');
   const files=execFileSync('git',['ls-files','data/*/index.html'],{cwd:ROOT,encoding:'utf8'}).trim().split('\n').filter(Boolean);
   let linked=0;
   for(const f of files){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
     const hasSearch=text.includes('id="district-search"');
-    const count=(text.match(/\/assets\/district-search\.js\?v=20261226a/g)||[]).length;
+    const count=(text.match(/\/assets\/district-search\.js\?v=20261226b/g)||[]).length;
     if(hasSearch&&count===1) linked++;
     if(hasSearch&&count!==1) problems.push(f+' 参照が1件でない: '+count);
     if(!hasSearch&&count!==0) problems.push(f+' 検索なしなのに参照あり');
@@ -2559,7 +2559,7 @@ section('94. 地区検索スクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const count=(text.match(/\/assets\/district-search\.js\?v=20261226a/g)||[]).length;
+  const count=(text.match(/\/assets\/district-search\.js\?v=20261226b/g)||[]).length;
   if(count!==0) fail(`${p}: district-search.js参照が想定外 (${count})`);
   else pass(`${p}: district-search.js参照 OK`);
 }
@@ -3712,7 +3712,7 @@ section('126. 同期外部スクリプト全廃（consent.jsのみ例外・LIFF 
     if(text.indexOf('sdk.js')>text.indexOf(consumer)) problems.push(page+' 消費側がSDKより前');
   }
   // 生成器がdefer形式を出力すること（再生成で戻らない）
-  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226a" defer'],['scripts/bake-data.js','data-mini.js?v=20261226b" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226c" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226c" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
+  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226b" defer'],['scripts/bake-data.js','data-mini.js?v=20261226b" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226c" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226c" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
   for(const [g,needle] of gens){
     const gen=fs.readFileSync(path.join(ROOT,g),'utf8');
     if(!gen.includes(needle)) problems.push(g+' がdefer形式を出力しない: '+needle);
@@ -4588,6 +4588,24 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/akiya.js?v=20261226c')) fail(`${p}: akiya旧版数残存`);
   else pass(`${p}: akiya旧版数なし OK`);
+}
+
+
+section('159. 地区検索のカタカナ・全半角ゆれ吸収');
+{
+  const problems=[];
+  const js=fs.readFileSync(path.join(ROOT,'assets/district-search.js'),'utf8');
+  if(!js.includes("normalize('NFKC')")) problems.push('NFKC正規化なし');
+  if(!js.includes('0x60')) problems.push('カタカナ→ひらがな変換なし');
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8');
+  if(!gen.includes('/assets/district-search.js?v=20261226b')) problems.push('bake-data.js新版数なし');
+  if(problems.length===0) pass('地区検索のカタカナ・全半角ゆれ吸収 OK');
+  else fail(`地区検索ゆれ吸収: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/district-search.js?v=20261226a')) fail(`${p}: district-search旧版数残存`);
+  else pass(`${p}: district-search旧版数なし OK`);
 }
 
 

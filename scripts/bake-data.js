@@ -769,7 +769,7 @@ function buildCityMain(data, slug, results) {
   out.push(sorted.map((d) => districtRow(d, slug, soldCountOf(d.name), bandScale)).join('\n'));
   out.push('</tbody></table></div>');
   if (showSearch) {
-    out.push('<script src="/assets/district-search.js?v=20261226a" defer></script>');
+    out.push('<script src="/assets/district-search.js?v=20261226b" defer></script>');
   }
   out.push('<p class="data-note">価格レンジは第1四分位〜第3四分位（地区内の取引㎡単価の真ん中50%が入る範囲）です。中央値の下の帯は価格レンジの位置、縦線は中央値で、目盛りの右端はこの市区町村の地区で最も大きい価格レンジの上限（または中央値）に合わせています。取引件数が5件未満の地区は「参考値」と表示し、帯は出していません。地区名がリンクになっている地区は、地区ごとの個別ページ（成約実績のある地区は実績も掲載）があります。</p>');
 
