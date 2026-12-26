@@ -6405,6 +6405,20 @@ for(const p of PAGES){
 }
 
 
+section('243. 第15回FAQ5件（お墓・LPガス・電柱支線・準確定申告・火災保険）');
+{
+  const html=fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8');
+  const problems=[];
+  for(const needle of ['faq-a-53','faq-a-54','faq-a-55','faq-a-56','faq-a-57','57件の質問を表示しています','遺産分割の対象ではなく','令和5年度案内書','市町村長の許可','当社は墓じまいの代行はしません','付帯設備表','消費者ホットライン188','電柱の番号札などで','WEB・返信ハガキ','精算するかどうか・精算の方法は、売買契約で','原則3月15日','特例を使う場合も申告が必要です','所有権が買主さまへ移るまでは、解約を急がないでください','日本損害保険協会の標準例','そのまま戻るとは限りません','地震保険は居住用建物が対象','空き家になる前に'])
+    if(!html.includes(needle))problems.push('akiya/index.html: '+needle+' なし');
+  const items=(html.match(/class="faq-item"/g)||[]).length;
+  if(items!==57)problems.push('FAQ件数 '+items+' != 57');
+  for(const bad of ['地上約3m','承継者になること','請求書で基本料金']) if(html.includes(bad))problems.push('旧文言残存: '+bad);
+  if(problems.length===0)pass('第15回FAQ5件 OK');
+  else fail(`第15回FAQ5件: ${problems.join(', ')}`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
