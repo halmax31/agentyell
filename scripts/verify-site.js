@@ -3444,6 +3444,44 @@ for(const p of PAGES){
   else pass(`${p}: results参照 OK`);
 }
 
+section('119. LP地域取引事例データの外部化・遅延取得');
+{
+  const problems=[];
+  const jp=path.join(ROOT,'assets/data/lp-area-cases.json');
+  if(!fs.existsSync(jp)) problems.push('lp-area-cases.jsonなし');
+  else {
+    try {
+      const data=JSON.parse(fs.readFileSync(jp,'utf8'));
+      const keys=Object.keys(data);
+      if(keys.length<10) problems.push('市町数が想定外: '+keys.length);
+      for(const k of keys) if(!data[k].city||!Array.isArray(data[k].items)||!data[k].items.length) problems.push(k+' の事例が空');
+    } catch(e){ problems.push('lp-area-cases.json解析失敗'); }
+  }
+  for(const p of ['lp/kaitori/index.html','lp/kawanishi/index.html']){
+    const text=fs.readFileSync(path.join(ROOT,p),'utf8');
+    if(text.includes('lp-ac-data')) problems.push(p+' インライン事例JSON残存');
+    if(!text.includes('data-lp-ac')) problems.push(p+' 事例ウィジェットなし');
+  }
+  const lpjs=fs.readFileSync(path.join(ROOT,'assets/lp.js'),'utf8');
+  if(!lpjs.includes("fetch('/assets/data/lp-area-cases.json?v=20261226a')")) problems.push('lp.js 遅延取得なし');
+  if(lpjs.includes('lp-ac-data')) problems.push('lp.js インライン参照残存');
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
+  if(!gen.includes('assets/data/lp-area-cases.json')) problems.push('build-lp.js JSON書出未同期');
+  if(gen.includes('lp-ac-data')) problems.push('build-lp.js インラインJSON残存');
+  if(!gen.includes('/assets/lp.js?v=20261226b')) problems.push('build-lp.js lp.js版数未同期');
+  if(problems.length===0) pass('LP地域取引事例データの外部化・遅延取得 OK');
+  else fail(`LP地域取引事例データの外部化・遅延取得: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const inline=(text.match(/lp-ac-data/g)||[]).length;
+  const isLp=p.startsWith('lp/');
+  const v=(text.match(/\/assets\/lp\.js\?v=20261226b/g)||[]).length;
+  const ok=inline===0&&(isLp?v===1:v===0);
+  if(!ok) fail(`${p}: lp-ac-data/lp.js版数が想定外 (${inline}/${v})`);
+  else pass(`${p}: lp-ac-data/lp.js版数 OK`);
+}
+
 
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);

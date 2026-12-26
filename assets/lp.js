@@ -302,25 +302,37 @@
     boxes.forEach(function (b) { b.addEventListener('change', update); });
   });
 
-  // ---------- 4. 地域の取引事例 ----------
+  // ---------- 4. 地域の取引事例（初期表示は焼き込み済み。市切替時だけ外部JSONを遅延取得） ----------
   Array.prototype.forEach.call(document.querySelectorAll('[data-lp-ac]'), function (root) {
     var sel = root.querySelector('.lp-ac-city');
-    var dataEl = root.querySelector('.lp-ac-data');
-    if (!sel || !dataEl) return;
-    var data; try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    if (!sel) return;
     var tbody = root.querySelector('tbody');
-    sel.addEventListener('change', function () {
-      var c = data[sel.value]; if (!c) return;
+    var data = null, loading = null, shown = sel.value;
+    function render() {
+      var c = data && data[sel.value]; if (!c) return;
       tbody.innerHTML = c.items.map(function (x) {
         return '<tr><td>' + esc(x.district) + '</td><td class="num">' + Number(x.priceMan).toLocaleString('ja-JP') + '万円</td><td class="num">' +
           (x.area ? Number(x.area).toLocaleString('ja-JP') + '㎡' : '—') + '</td><td>' + (x.builtYear ? x.builtYear + '年' : '—') + (x.structure ? '・' + esc(x.structure) : '') +
           '</td><td>' + esc((x.tags || []).join('・')) + '</td><td>' + esc(x.period || '') + '</td></tr>';
       }).join('');
-    });
+      shown = sel.value;
+    }
+    function ensure() {
+      if (data) return Promise.resolve();
+      if (!loading) {
+        loading = fetch('/assets/data/lp-area-cases.json?v=20261226a')
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (d) { data = d; })
+          .catch(function () { loading = null; sel.value = shown; });
+      }
+      return loading;
+    }
+    sel.addEventListener('focus', ensure);
+    sel.addEventListener('change', function () { ensure().then(render); });
     // ?area= 指定時は取引事例の市も初期選択する（許可リスト済みの AREA のみ）
     if (AREA && sel.querySelector('option[value="' + AREA + '"]') && sel.value !== AREA) {
       sel.value = AREA;
-      sel.dispatchEvent(new Event('change'));
+      ensure().then(render);
     }
   });
 })();
