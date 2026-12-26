@@ -2773,6 +2773,47 @@ for(const p of PAGES){
 }
 
 
+section('101. トップ・空き家ページ共通CSSの外部化');
+{
+  const problems=[];
+  const targets=[
+    {page:'index.html',css:'assets/home.css',href:'/assets/home.css?v=20261226a',min:28000,max:32000,needles:[':root{','.hero']},
+    {page:'akiya/index.html',css:'assets/akiya.css',href:'/assets/akiya.css?v=20261226a',min:25000,max:29000,needles:[':root{','.hero']},
+  ];
+  for(const t of targets){
+    const cssPath=path.join(ROOT,t.css);
+    if(!fs.existsSync(cssPath)) problems.push(t.css+'なし');
+    else {
+      const css=fs.readFileSync(cssPath,'utf8');
+      for(const needle of t.needles) if(!css.includes(needle)) problems.push(t.css+'に '+needle+' なし');
+      if(css.length<t.min||css.length>t.max) problems.push(t.css+'容量が想定外: '+css.length);
+    }
+    const text=fs.readFileSync(path.join(ROOT,t.page),'utf8');
+    const count=text.split(t.href).length-1;
+    if(count!==1) problems.push(t.page+' 参照が1件でない: '+count);
+    // 大容量インラインstyle残存なし（head内のstyleは全て小さいこと）
+    const head=text.split('</head>')[0];
+    for(const m of head.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)){
+      if(m[1].length>1000) problems.push(t.page+' headに大容量インラインstyle残存: '+m[1].length);
+    }
+    // カスケード順序: 外部化CSSはmobile.cssより前
+    if(text.indexOf(t.href)>text.indexOf('/assets/mobile.css')) problems.push(t.page+' CSS順序がmobile.cssより後');
+  }
+  if(problems.length===0) pass('トップ・空き家ページCSSの外部化 OK');
+  else fail(`トップ・空き家ページCSSの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const home=(text.match(/\/assets\/home\.css\?v=20261226a/g)||[]).length;
+  const akiya=(text.match(/\/assets\/akiya\.css\?v=20261226a/g)||[]).length;
+  const okHome = p==='index.html' ? home===1 : home===0;
+  const okAkiya = p==='akiya/index.html' ? akiya===1 : akiya===0;
+  if(!okHome||!okAkiya) fail(`${p}: home/akiya CSS参照が想定外 (${home}/${akiya})`);
+  else pass(`${p}: home/akiya CSS参照 OK`);
+}
+
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
