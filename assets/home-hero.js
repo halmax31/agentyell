@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded',function(){
           if(typeof window.clarity==='function')window.clarity('event','district-search-'+result);
         }
         var loadPromise=null;
-        function load(){if(data)return Promise.resolve(data);if(loadPromise)return loadPromise;loading=true;loadPromise=fetch('/assets/data/district-search.json').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){data=j;loading=false;render(input.value.trim());return j}).catch(function(e){loading=false;loadPromise=null;throw e});return loadPromise}
+        function load(){if(data)return Promise.resolve(data);if(loadPromise)return loadPromise;loading=true;var controller=('AbortController' in window)?new AbortController():null;var timer=controller?setTimeout(function(){controller.abort()},10000):null;loadPromise=fetch('/assets/data/district-search.json',controller?{signal:controller.signal}:undefined).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){clearTimeout(timer);data=j;loading=false;render(input.value.trim());return j}).catch(function(e){clearTimeout(timer);loading=false;loadPromise=null;throw e});return loadPromise}
         var hdFocused=false;
         input.addEventListener('focus',function(){load().catch(function(){});if(!hdFocused){hdFocused=true;trackSearch('focus','input')}});
         function matches(q){var out=[];if(!data||!q)return out;Object.keys(data.cities).forEach(function(slug){var c=data.cities[slug];c.districts.forEach(function(r){if(r[0].indexOf(q)>-1)out.push({slug:slug,city:c.city,d:{name:r[0],n:r[1],tsubo:r[2]}})})});out.sort(function(a,b){return (a.d.name===q?0:1)-(b.d.name===q?0:1)||b.d.n-a.d.n});return out.slice(0,6)}
