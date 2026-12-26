@@ -1290,3 +1290,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：verify-site第76節追加で4989/4989パス。commit 37248194（2ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目不変②数字・図表○既存維持③感覚読み○表示不変、デプロイ・配信容量だけ削減④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で要再確認（除外対象が404・使用中WebP/180px版200・thanks.png約147KB）。第87・88弾まとめて再確認要。
+
+### 第89弾（ブログ本文画像の720px版srcset）
+- 本番反映再確認（第87・88弾）：未反映のまま。line-stamps/thanks.pngは329,232B（第87弾は147,151B）、除外対象assets/img/akiya-old-wooden-house.jpg・taiken/eeru-loop.mp4とも200、トップ200・research/ 404維持。キャッシュ回避URLでも旧容量のためデプロイ遅れ継続。
+- 診断：ブログ本文figure画像は記事幅最大720px表示（.cms-article max-width:760px・padding20px）なのに、800〜1280px原寸10枚（計1,543,906B）を7記事（kanri-choice/fuzen/kihon/matome/souba/sozokumae/tsugi）で原寸読込していた。第77弾アイキャッチsrcset化の本文側の残り。
+- 実行：720px版10枚（quality80、計719,350B、約53%削減）を新設し本文figureへsrcset（720w/原寸w）＋sizes配線。表示350px幅の前後比較でPSNR 45.6〜54.3dB。生成器build-cms.jsのfixBodyHtmlにも本文画像srcset配線を追加し再生成で戻らない形にした。
+- 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第77節追加で5057/5057パス。commit 4aac588b（19ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目同一（PSNR 45.6dB以上）②数字・図表○既存維持③感覚読み○表示不変、記事本文の読込が軽くなる④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で未反映（720px版404・記事200維持）。第87〜89弾まとめて再確認要（720px版200・thanks.png約147KB・除外対象404・使用中素材200）。
