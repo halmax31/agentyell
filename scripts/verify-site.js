@@ -2852,6 +2852,42 @@ for(const p of PAGES){
   else pass(`${p}: taiken/form CSS参照 OK`);
 }
 
+section('103. 口コミ・パートナーCSSの外部化');
+{
+  const problems=[];
+  const targets=[
+    {page:'voice/index.html',css:'assets/voice.css',href:'/assets/voice.css?v=20261226a',after:'/assets/cms.css',min:16000,max:19000,needles:[':root{','.vc']},
+    {page:'partners/index.html',css:'assets/partners.css',href:'/assets/partners.css?v=20261226a',after:'/assets/mobile.css',min:15000,max:18000,needles:[':root{','.pn-flow','.pn-chart']},
+  ];
+  for(const t of targets){
+    const cssPath=path.join(ROOT,t.css);
+    if(!fs.existsSync(cssPath)) problems.push(t.css+'なし');
+    else {
+      const css=fs.readFileSync(cssPath,'utf8');
+      for(const needle of t.needles) if(!css.includes(needle)) problems.push(t.css+'に '+needle+' なし');
+      if(css.length<t.min||css.length>t.max) problems.push(t.css+'容量が想定外: '+css.length);
+    }
+    const text=fs.readFileSync(path.join(ROOT,t.page),'utf8');
+    const count=text.split(t.href).length-1;
+    if(count!==1) problems.push(t.page+' 参照が1件でない: '+count);
+    const head=text.split('</head>')[0];
+    for(const m of head.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)){
+      if(m[1].length>1000) problems.push(t.page+' headに大容量インラインstyle残存: '+m[1].length);
+    }
+    if(count===1 && text.indexOf(t.href)>text.indexOf(t.after)) problems.push(t.page+' CSS順序が'+t.after+'より後');
+  }
+  if(problems.length===0) pass('口コミ・パートナーCSSの外部化 OK');
+  else fail(`口コミ・パートナーCSSの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const voice=(text.match(/\/assets\/voice\.css\?v=20261226a/g)||[]).length;
+  const partners=(text.match(/\/assets\/partners\.css\?v=20261226a/g)||[]).length;
+  const okVoice = p==='voice/index.html' ? voice===1 : voice===0;
+  const okPartners = p==='partners/index.html' ? partners===1 : partners===0;
+  if(!okVoice||!okPartners) fail(`${p}: voice/partners CSS参照が想定外 (${voice}/${partners})`);
+  else pass(`${p}: voice/partners CSS参照 OK`);
+}
 
 
 // ---------- Summary ----------
