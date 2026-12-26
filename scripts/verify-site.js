@@ -642,7 +642,7 @@ section('24. 査定フォームのエラー読み上げ');
 section('25. 動的表示の読み上げ（管理相談・口コミ入力・体験査定ダイアログ）');
 {
   const kanri = readPage('akiya/kanri/index.html');
-  const voice = readPage('voice/index.html');
+  const voice = readPage('voice/index.html') + (fs.existsSync(path.join(ROOT,'assets/voice.js')) ? fs.readFileSync(path.join(ROOT,'assets/voice.js'),'utf8') : '');
   const taiken = readPage('taiken/index.html') + (fs.existsSync(path.join(ROOT,'assets/taiken.js')) ? fs.readFileSync(path.join(ROOT,'assets/taiken.js'),'utf8') : '');
   const problems = [];
   if (!kanri.includes('id="m-error" role="alert"')) problems.push('kanri m-errorにrole=alertなし');
@@ -788,8 +788,9 @@ section('33. 投稿フォームの結果・ステップフォーカス');
   if (!cms.includes("ta.setAttribute('aria-invalid','true')") && !blogCommentJs.includes("ta.setAttribute('aria-invalid','true')")) problems.push('ブログ空欄のaria-invalidなし');
   if (!cms.includes('done.focus()') && !blogCommentJs.includes('done.focus()')) problems.push('ブログ完了へのフォーカスなし');
   if (!voice.includes('id="r-err" role="alert"')) problems.push('口コミエラーのrole=alertなし');
-  if (!voice.includes("sb.focus({preventScroll:true})")) problems.push('口コミ完了へのフォーカスなし');
-  if (!voice.includes("if(fb)fb.focus({preventScroll:true})")) problems.push('口コミチャット次ステップへのフォーカスなし');
+  const voiceJs = fs.existsSync(path.join(ROOT,'assets/voice.js')) ? fs.readFileSync(path.join(ROOT,'assets/voice.js'),'utf8') : '';
+  if (!voice.includes("sb.focus({preventScroll:true})") && !voiceJs.includes("sb.focus({preventScroll:true})")) problems.push('口コミ完了へのフォーカスなし');
+  if (!voice.includes("if(fb)fb.focus({preventScroll:true})") && !voiceJs.includes("if(fb)fb.focus({preventScroll:true})")) problems.push('口コミチャット次ステップへのフォーカスなし');
   if (voice.includes("alert('ご感想を入力してください")) problems.push('口コミ空欄alertが残存');
   if (problems.length === 0) pass('投稿フォームの結果・ステップ配線 OK');
   else fail(`投稿フォーム: ${problems.join(', ')}`);
@@ -3240,6 +3241,32 @@ for(const p of PAGES){
   const ok=(p==='taiken/index.html'?t===1:t===0)&&(p==='form/index.html'?f===1:f===0);
   if(!ok) fail(`${p}: taiken.js/form.js参照が想定外 (${t}/${f})`);
   else pass(`${p}: taiken.js/form.js参照 OK`);
+}
+
+
+section('113. 口コミスクリプトの外部化');
+{
+  const problems=[];
+  const jsPath=path.join(ROOT,'assets/voice.js');
+  if(!fs.existsSync(jsPath)) problems.push('assets/voice.jsなし');
+  else {
+    const js=fs.readFileSync(jsPath,'utf8');
+    for(const needle of ['REVIEW_API','rvc-to-form','sb.focus({preventScroll:true})','float']) if(!js.includes(needle)) problems.push('assets/voice.jsに '+needle+' なし');
+    if(js.length<9000||js.length>12000) problems.push('assets/voice.js容量が想定外: '+js.length);
+  }
+  const text=fs.readFileSync(path.join(ROOT,'voice/index.html'),'utf8');
+  const n=text.split('<script src="/assets/voice.js?v=20261226a"></script>').length-1;
+  if(n!==1) problems.push('voice/index.html voice.js参照が1件でない: '+n);
+  if(text.includes('const REVIEW_API=')) problems.push('voice/index.html インラインスクリプト残存');
+  if(problems.length===0) pass('口コミスクリプトの外部化 OK');
+  else fail(`口コミスクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const n=(text.match(/\/assets\/voice\.js\?v=20261226a/g)||[]).length;
+  const ok=p==='voice/index.html'?n===1:n===0;
+  if(!ok) fail(`${p}: voice.js参照が想定外 (${n})`);
+  else pass(`${p}: voice.js参照 OK`);
 }
 
 // ---------- Summary ----------
