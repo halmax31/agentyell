@@ -111,8 +111,9 @@ if(e.isIntersecting){ var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){}); }
 }else{ var pr0=v.play(); if(pr0&&pr0.catch)pr0.catch(function(){}); }
 var nav=document.querySelector(".nav");
 if(nav){
-var onScroll=function(){ nav.classList.toggle("nav-stuck",window.scrollY>520); };
-window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+var ticking=false;
+var onScroll=function(){ ticking=false; nav.classList.toggle("nav-stuck",window.scrollY>520); };
+window.addEventListener("scroll",function(){ if(ticking)return; ticking=true; requestAnimationFrame(onScroll); },{passive:true}); onScroll();
 }
 })();
 

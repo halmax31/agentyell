@@ -104,9 +104,14 @@
     var bar = document.querySelector('.m-cta');
     if (!bar) return;
     document.documentElement.classList.add('cta-js');
-    function onScroll() { bar.classList.toggle('show', window.scrollY > 300); }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    var ticking = false;
+    function update() { ticking = false; bar.classList.toggle('show', window.scrollY > 300); }
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    }, { passive: true });
+    update();
   }
 
   if (document.readyState === 'loading') {
@@ -351,20 +356,9 @@
     }
   }
 
-  /* スマホ固定CTAバー：FVでは隠し、300pxスクロール後に表示 */
-  function initCta() {
-    var bar = document.querySelector('.m-cta');
-    if (!bar) return;
-    document.documentElement.classList.add('cta-js');
-    function onScroll() { bar.classList.toggle('show', window.scrollY > 300); }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { init(); initCta(); });
+    document.addEventListener('DOMContentLoaded', function () { init(); });
   } else {
     init();
-    initCta();
   }
 })();

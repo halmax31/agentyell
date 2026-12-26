@@ -139,6 +139,7 @@
       var shown = false, timer = null;
       function hide() { fabBubble.classList.remove('show'); if (timer) { clearTimeout(timer); timer = null; } }
       function check() {
+        ticking = false;
         var y = window.scrollY || 0;
         /* 最上部ではFABをコンパクトにしてリード文への重なりを減らす（2026-12-26 夜通し続き） */
         fabWrap.classList.toggle('compact', y < 240);
@@ -151,7 +152,12 @@
           hide();
         }
       }
-      window.addEventListener('scroll', check, { passive: true });
+      var ticking = false;
+      window.addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(check);
+      }, { passive: true });
       check();
     })();
     entryBtn = fab;

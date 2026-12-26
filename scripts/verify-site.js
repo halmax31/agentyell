@@ -1079,7 +1079,7 @@ section('47. 電話番号・メールのタップ可能化（track.js linkify）
   }
   if (track.includes("'070-702-8726'")) problems.push('track.jsがFAX番号までリンク化している');
   const results = fs.readFileSync(path.join(ROOT, 'results/index.html'), 'utf8');
-  if (!results.includes('track.js?v=20261226r')) problems.push('resultsがtrack.js旧版数のまま');
+  if (!results.includes('track.js?v=20261226s')) problems.push('resultsがtrack.js旧版数のまま');
   if (problems.length === 0) pass('電話・メールlinkify配線・FAX除外・results版数 OK');
   else fail(`linkify: ${problems.join(', ')}`);
 }
@@ -2092,7 +2092,7 @@ section('82. エリア相場・現在地相場の市別取得と池田市判定'
   if (!district.includes("fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json')")) problems.push('districtの市別取得なし');
   if (geo.includes("fetch('/assets/data/district-stats.json')")) problems.push('geoが全市町JSONを取得');
   if (!geo.includes("fetch('/assets/data/district/' + encodeURIComponent(info.key) + '.json')")) problems.push('geoの市別取得なし');
-  if (!bake.includes('district.js?v=20261226b')) problems.push('生成器のdistrict版数が旧い');
+  if (!bake.includes('district.js?v=20261226c')) problems.push('生成器のdistrict版数が旧い');
   // メイン11市・町の判定コード（政令市は先頭3桁）が全てあること
   const codes = ['28217', '28301', '28214', '28207', '28202', '28204', '27215', '27204'];
   for (const code of codes) if (!geo.includes("'" + code + "'")) problems.push(`geo判定コード${code}なし`);
@@ -2107,7 +2107,7 @@ section('82. エリア相場・現在地相場の市別取得と池田市判定'
 for (const p of PAGES) {
   const text = readPage(p);
   const bad = [];
-  if (text.includes('district.js?v=') && !text.includes('district.js?v=20261226b')) bad.push('district版数');
+  if (text.includes('district.js?v=') && !text.includes('district.js?v=20261226c')) bad.push('district版数');
   if (text.includes('geo-area.js?v=') && !text.includes('geo-area.js?v=20261226b')) bad.push('geo-area版数');
   if (bad.length) fail(`${p}: ${bad.join('・')}が20261226bでない`);
   else pass(`${p}: district/geo-area版数 OK`);
@@ -2571,7 +2571,7 @@ section('95. 診断シート遅延ローダーの外部化');
   if(!fs.existsSync(jsPath)) problems.push('assets/diag-loader.jsなし');
   else {
     const js=fs.readFileSync(jsPath,'utf8');
-    for(const needle of ['/assets/diag.css?v=20261226j','/assets/diag.js?v=20261226m','requestIdleCallback','pointerdown']) if(!js.includes(needle)) problems.push('diag-loader.jsに '+needle+' なし');
+    for(const needle of ['/assets/diag.css?v=20261226j','/assets/diag.js?v=20261226n','requestIdleCallback','pointerdown']) if(!js.includes(needle)) problems.push('diag-loader.jsに '+needle+' なし');
     if(js.length<750||js.length>1000) problems.push('diag-loader.js容量が想定外: '+js.length);
   }
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
@@ -2581,7 +2581,7 @@ section('95. 診断シート遅延ローダーの外部化');
   let linked=0;
   for(const f of files){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    const count=(text.match(/\/assets\/diag-loader\.js\?v=20261226a/g)||[]).length;
+    const count=(text.match(/\/assets\/diag-loader\.js\?v=20261226b/g)||[]).length;
     if(count===1) linked++;
     if(count>1) problems.push(f+' 参照が複数: '+count);
     if(text.includes('data-diag-loader')) problems.push(f+' インラインローダー残存');
@@ -2592,7 +2592,7 @@ section('95. 診断シート遅延ローダーの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const count=(text.match(/\/assets\/diag-loader\.js\?v=20261226a/g)||[]).length;
+  const count=(text.match(/\/assets\/diag-loader\.js\?v=20261226b/g)||[]).length;
   if(count>1||text.includes('data-diag-loader')) fail(`${p}: diag-loader参照が想定外 (${count})`);
   else pass(`${p}: diag-loader参照 OK`);
 }
@@ -3215,7 +3215,7 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
 {
   const problems=[];
   const specs=[
-    {page:'taiken/index.html',js:'assets/taiken.js',href:'/assets/taiken.js?v=20261226a',min:33000,max:40000,needles:['taiken-result-line','resultCtaHTML','aeScrollBehavior','stepQ'],inline:'resultCtaHTML'},
+    {page:'taiken/index.html',js:'assets/taiken.js',href:'/assets/taiken.js?v=20261226b',min:33000,max:40000,needles:['taiken-result-line','resultCtaHTML','aeScrollBehavior','stepQ'],inline:'resultCtaHTML'},
     {page:'form/index.html',js:'assets/form.js',href:'/assets/form.js?v=20261226a',min:33000,max:40000,needles:['aeScrollBehavior','assess-err','aria-invalid','prec-track'],inline:'function aeScrollBehavior'}
   ];
   for(const sp of specs){
@@ -3236,7 +3236,7 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const t=(text.match(/\/assets\/taiken\.js\?v=20261226a/g)||[]).length;
+  const t=(text.match(/\/assets\/taiken\.js\?v=20261226b/g)||[]).length;
   const f=(text.match(/\/assets\/form\.js\?v=20261226a/g)||[]).length;
   const ok=(p==='taiken/index.html'?t===1:t===0)&&(p==='form/index.html'?f===1:f===0);
   if(!ok) fail(`${p}: taiken.js/form.js参照が想定外 (${t}/${f})`);
@@ -3660,8 +3660,8 @@ section('125. head描画ブロック解消（diag-loader defer・体験査定フ
   let linked=0, deferred=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    const all=(text.match(/\/assets\/diag-loader\.js\?v=20261226a/g)||[]).length;
-    const def=(text.match(/<script src="\/assets\/diag-loader\.js\?v=20261226a" defer><\/script>/g)||[]).length;
+    const all=(text.match(/\/assets\/diag-loader\.js\?v=20261226b/g)||[]).length;
+    const def=(text.match(/<script src="\/assets\/diag-loader\.js\?v=20261226b" defer><\/script>/g)||[]).length;
     linked+=all; deferred+=def;
     if(all!==def) problems.push(f+' diag-loaderがdeferでない');
   }
@@ -3683,7 +3683,7 @@ section('125. head描画ブロック解消（diag-loader defer・体験査定フ
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const sync=(text.match(/<script src="\/assets\/diag-loader\.js\?v=20261226a"><\/script>/g)||[]).length;
+  const sync=(text.match(/<script src="\/assets\/diag-loader\.js\?v=20261226b"><\/script>/g)||[]).length;
   if(sync!==0) fail(`${p}: diag-loader同期版が残存`);
   else pass(`${p}: diag-loader同期版なし OK`);
 }
@@ -3801,6 +3801,55 @@ for(const p of PAGES){
   const old=['voice','home','buyer','akiya','partners','for-agent','area-p0'].filter(k=>text.includes('/assets/'+k+'.js?v=20261226a'));
   if(old.length) fail(`${p}: 旧版数残存 (${old.join(',')})`);
   else pass(`${p}: フロート・進捗JS旧版数なし OK`);
+}
+
+
+section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
+{
+  const problems=[];
+  const mega=fs.readFileSync(path.join(ROOT,'assets/megamenu.js'),'utf8');
+  if((mega.match(/function initCta/g)||[]).length!==1) problems.push('megamenu.js initCtaが1つでない');
+  if((mega.match(/querySelector\('\.m-cta'\)/g)||[]).length!==1) problems.push('megamenu.js .m-cta検索が1回でない');
+  if(!mega.includes('requestAnimationFrame(update)')) problems.push('megamenu.js rAF間引きなし');
+  if(!mega.includes('scrollY > 300')) problems.push('megamenu.js 閾値300が変わった');
+  const diag=fs.readFileSync(path.join(ROOT,'assets/diag.js'),'utf8');
+  if(!diag.includes('requestAnimationFrame(check)')) problems.push('diag.js rAF間引きなし');
+  if(diag.includes("addEventListener('scroll', check")) problems.push('diag.js スクロール毎にcheck実行');
+  const loader=fs.readFileSync(path.join(ROOT,'assets/diag-loader.js'),'utf8');
+  if(!loader.includes('diag.js?v=20261226n')) problems.push('diag-loader.jsがdiag新版数を出力しない');
+  const dist=fs.readFileSync(path.join(ROOT,'assets/district.js'),'utf8');
+  if(!dist.includes('requestAnimationFrame(updateFade)')) problems.push('district.js rAF間引きなし');
+  if(dist.includes("addEventListener('scroll', updateFade")) problems.push('district.js スクロール毎にupdateFade実行');
+  const taiken=fs.readFileSync(path.join(ROOT,'assets/taiken.js'),'utf8');
+  if(!taiken.includes('requestAnimationFrame(onScroll)')) problems.push('taiken.js rAF間引きなし');
+  if(!taiken.includes('scrollY>520')) problems.push('taiken.js 閾値520が変わった');
+  const track=fs.readFileSync(path.join(ROOT,'assets/track.js'),'utf8');
+  if(!track.includes('requestAnimationFrame(onScroll)')) problems.push('track.js scroll_depth rAF間引きなし');
+  if(track.includes("addEventListener('scroll', onScroll")) problems.push('track.js スクロール毎にonScroll実行');
+  const {execSync}=require('child_process');
+  const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
+  const refs={megamenu:0,track:0,district:0,'diag-loader':0,taiken:0};
+  const newV={megamenu:'20261226d',track:'20261226s',district:'20261226c','diag-loader':'20261226b',taiken:'20261226b'};
+  const oldV={megamenu:'20261226c',track:'20261226r',district:'20261226b','diag-loader':'20261226a',taiken:'20261226a'};
+  for(const f of htmlFiles){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    for(const k of Object.keys(refs)){
+      refs[k]+=(text.match(new RegExp('/assets/'+k+'\\.js\\?v='+newV[k],'g'))||[]).length;
+      if(text.includes('/assets/'+k+'.js?v='+oldV[k])) problems.push(f+' '+k+'.js旧版数残存');
+    }
+  }
+  const want={megamenu:255,track:268,district:11,'diag-loader':260,taiken:1};
+  for(const k of Object.keys(want)) if(refs[k]!==want[k]) problems.push(k+'.js新版参照が'+want[k]+'でない: '+refs[k]);
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
+  if(!gen.includes('district.js?v=20261226c')) problems.push('bake-area-p0.jsがdistrict新版数を出力しない');
+  if(problems.length===0) pass('共通スクロールのrAF間引き・CTA二重登録解消 OK');
+  else fail(`共通スクロール: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const old=[['megamenu','20261226c'],['track','20261226r'],['district','20261226b'],['diag-loader','20261226a'],['taiken','20261226a']].filter(([k,v])=>text.includes('/assets/'+k+'.js?v='+v)).map(([k])=>k);
+  if(old.length) fail(`${p}: 旧版数残存 (${old.join(',')})`);
+  else pass(`${p}: 共通JS旧版数なし OK`);
 }
 
 

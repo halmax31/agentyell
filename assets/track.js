@@ -246,8 +246,9 @@
   }
 
   // スクロール深度
-  var marks = [25, 50, 75, 100], hit = {};
+  var marks = [25, 50, 75, 100], hit = {}, depthTicking = false;
   function onScroll() {
+    depthTicking = false;
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
     if (max <= 0) return;
@@ -255,9 +256,14 @@
     marks.forEach(function (m) {
       if (pct >= m && !hit[m]) { hit[m] = true; ga('scroll_depth', { percent: m }); }
     });
-    if (hit[100]) window.removeEventListener('scroll', onScroll);
+    if (hit[100]) window.removeEventListener('scroll', queueDepth);
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
+  function queueDepth() {
+    if (depthTicking) return;
+    depthTicking = true;
+    requestAnimationFrame(onScroll);
+  }
+  window.addEventListener('scroll', queueDepth, { passive: true });
 
   // 動画再生（ファイル名のみ。クエリは付けない）
   document.addEventListener('play', function (e) {

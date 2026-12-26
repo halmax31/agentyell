@@ -111,15 +111,22 @@
       wrap.parentNode.insertBefore(frame, wrap);
       frame.appendChild(wrap);
     }
+    var fadeTicking = false;
     function updateFade() {
+      fadeTicking = false;
       if (!frame || !wrap) return;
       var canX = wrap.scrollWidth > wrap.clientWidth + 4 &&
         wrap.scrollLeft < wrap.scrollWidth - wrap.clientWidth - 4;
       frame.classList.toggle('can-scroll-x', canX);
     }
     if (wrap) {
-      wrap.addEventListener('scroll', updateFade, { passive: true });
-      window.addEventListener('resize', updateFade);
+      var queueFade = function () {
+        if (fadeTicking) return;
+        fadeTicking = true;
+        requestAnimationFrame(updateFade);
+      };
+      wrap.addEventListener('scroll', queueFade, { passive: true });
+      window.addEventListener('resize', queueFade);
     }
 
     // 展開ボタン（地区数が初期表示を超える場合のみ）
