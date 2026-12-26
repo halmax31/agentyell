@@ -3099,7 +3099,7 @@ section('109. lp-ad共通スクリプトの外部化');
   const slugs=['akiya-hochi','akiya-kaitori','nimotsu-sonomama','sozoku-jikka','urenai-ie','zeikin-fuan'];
   for(const slug of slugs){
     const text=fs.readFileSync(path.join(ROOT,'lp-ad',slug,'index.html'),'utf8');
-    const ref='<script src="/assets/lp-ad.js?v=20261226a" data-lp-slug="'+slug+'"></script>';
+    const ref='<script src="/assets/lp-ad.js?v=20261226a" defer data-lp-slug="'+slug+'"></script>';
     const count=text.split(ref).length-1;
     if(count!==1) problems.push(slug+' lp-ad.js参照が1件でない: '+count);
     if(text.includes("document.querySelectorAll('[data-cta]')")) problems.push(slug+' インラインlp-adスクリプト残存');
@@ -3146,7 +3146,7 @@ section('110. ブログコメント共通スクリプトの外部化');
   };
   for(const [page,post] of Object.entries(posts)){
     const text=fs.readFileSync(path.join(ROOT,page),'utf8');
-    const ref='<script src="/assets/blog-comment.js?v=20261226a" data-post="'+post+'"></script>';
+    const ref='<script src="/assets/blog-comment.js?v=20261226a" defer data-post="'+post+'"></script>';
     const count=text.split(ref).length-1;
     if(count!==1) problems.push(page+' blog-comment.js参照が1件でない: '+count);
     if(text.includes("type:'comment',post:'")) problems.push(page+' インラインコメントスクリプト残存');
@@ -3227,7 +3227,7 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
       if(js.length<sp.min||js.length>sp.max) problems.push(sp.js+'容量が想定外: '+js.length);
     }
     const text=fs.readFileSync(path.join(ROOT,sp.page),'utf8');
-    const n=text.split('<script src="'+sp.href+'"></script>').length-1;
+    const n=text.split('<script src="'+sp.href+'" defer></script>').length-1;
     if(n!==1) problems.push(sp.page+' '+sp.href+'参照が1件でない: '+n);
     if(text.includes(sp.inline)) problems.push(sp.page+' インラインスクリプト残存');
   }
@@ -3255,7 +3255,7 @@ section('113. 口コミスクリプトの外部化');
     if(js.length<9000||js.length>12000) problems.push('assets/voice.js容量が想定外: '+js.length);
   }
   const text=fs.readFileSync(path.join(ROOT,'voice/index.html'),'utf8');
-  const n=text.split('<script src="/assets/voice.js?v=20261226a"></script>').length-1;
+  const n=text.split('<script src="/assets/voice.js?v=20261226a" defer></script>').length-1;
   if(n!==1) problems.push('voice/index.html voice.js参照が1件でない: '+n);
   if(text.includes('const REVIEW_API=')) problems.push('voice/index.html インラインスクリプト残存');
   if(problems.length===0) pass('口コミスクリプトの外部化 OK');
@@ -3286,7 +3286,7 @@ section('114. トップスクリプトの外部化');
       if(js.length<sp.min||js.length>sp.max) problems.push(sp.js+'容量が想定外: '+js.length);
     }
     const text=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-    const n=text.split('<script src="'+sp.href+'"></script>').length-1;
+    const n=text.split('<script src="'+sp.href+'" defer></script>').length-1;
     if(n!==1) problems.push('index.html '+sp.href+'参照が1件でない: '+n);
   }
   const text=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
@@ -3322,7 +3322,7 @@ section('115. 売れないLP CSS・スクリプトの外部化');
   }
   const text=fs.readFileSync(path.join(ROOT,'lp/urenai/index.html'),'utf8');
   if(text.split('<link rel="stylesheet" href="/assets/lp-urenai.css?v=20261226a">').length-1!==1) problems.push('lp/urenai css参照が1件でない');
-  if(text.split('<script src="/assets/lp-urenai.js?v=20261226a"></script>').length-1!==1) problems.push('lp/urenai js参照が1件でない');
+  if(text.split('<script src="/assets/lp-urenai.js?v=20261226a" defer></script>').length-1!==1) problems.push('lp/urenai js参照が1件でない');
   if(text.includes('id="urenai-i2"')) problems.push('lp/urenai インラインCSS残存');
   if(text.includes("getElementById('ur-result')")) problems.push('lp/urenai インラインJS残存');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
@@ -3357,7 +3357,7 @@ section('116. 空き家・パートナースクリプトの外部化');
     }
     const text=fs.readFileSync(path.join(ROOT,sp.page),'utf8');
     const href='/'+sp.js+'?v=20261226a';
-    const n=text.split('<script src="'+href+'"></script>').length-1;
+    const n=text.split('<script src="'+href+'" defer></script>').length-1;
     if(n!==1) problems.push(sp.page+' '+href+'参照が1件でない: '+n);
     if(text.includes(sp.inline)) problems.push(sp.page+' インラインスクリプト残存');
   }
@@ -3391,7 +3391,7 @@ section('117. 管理相談・折り返し依頼スクリプトの外部化');
     }
     const text=fs.readFileSync(path.join(ROOT,sp.page),'utf8');
     const href='/'+sp.js+'?v=20261226a';
-    const n=text.split('<script src="'+href+'"></script>').length-1;
+    const n=text.split('<script src="'+href+'" defer></script>').length-1;
     if(n!==1) problems.push(sp.page+' '+href+'参照が1件でない: '+n);
     if(text.includes(sp.inline)) problems.push(sp.page+' インラインスクリプト残存');
   }
@@ -3426,7 +3426,7 @@ section('118. 成約実績CSS・スクリプトの外部化');
   }
   const text=fs.readFileSync(path.join(ROOT,'results/index.html'),'utf8');
   if(text.split('<link rel="stylesheet" href="/assets/results.css?v=20261226a">').length-1!==1) problems.push('results css参照が1件でない');
-  if(text.split('<script src="/assets/results.js?v=20261226a"></script>').length-1!==1) problems.push('results js参照が1件でない');
+  if(text.split('<script src="/assets/results.js?v=20261226a" defer></script>').length-1!==1) problems.push('results js参照が1件でない');
   if(text.includes('.rs-cond{margin')) problems.push('results インラインCSS残存');
   if(text.includes("getElementById('rs-city')")) problems.push('results インラインJS残存');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-cms.js'),'utf8');
@@ -3488,8 +3488,8 @@ section('120. 会社概要追加CSS・買主／業者向けスクリプトの外
   const problems=[];
   const specs=[
     {file:'assets/about-extra.css',page:'about/index.html',href:'/assets/about-extra.css?v=20261226a',tag:'<link rel="stylesheet" href="/assets/about-extra.css?v=20261226a">',needles:['.page-h1{word-break:keep-all','.breadcrumb{margin-top:61px}','.phil-sec{','.phil-card{'],min:1300,max:1600,inline:['r5a 2026-12-26 ちゃちさ再診断','.phil-sec{background:var(--navy-deep)']},
-    {file:'assets/buyer.js',page:'buyer/index.html',href:'/assets/buyer.js?v=20261226a',tag:'<script src="/assets/buyer.js?v=20261226a"></script>',needles:["getElementById('float-buttons')","querySelectorAll('.faq-item')"],min:450,max:700,inline:['Floating buttons show on scroll']},
-    {file:'assets/for-agent.js',page:'for-agent/index.html',href:'/assets/for-agent.js?v=20261226a',tag:'<script src="/assets/for-agent.js?v=20261226a"></script>',needles:["querySelectorAll('.rv')","getElementById('float')"],min:280,max:480,inline:["document.querySelectorAll('.rv').forEach(el=>io.observe(el))"]},
+    {file:'assets/buyer.js',page:'buyer/index.html',href:'/assets/buyer.js?v=20261226a',tag:'<script src="/assets/buyer.js?v=20261226a" defer></script>',needles:["getElementById('float-buttons')","querySelectorAll('.faq-item')"],min:450,max:700,inline:['Floating buttons show on scroll']},
+    {file:'assets/for-agent.js',page:'for-agent/index.html',href:'/assets/for-agent.js?v=20261226a',tag:'<script src="/assets/for-agent.js?v=20261226a" defer></script>',needles:["querySelectorAll('.rv')","getElementById('float')"],min:280,max:480,inline:["document.querySelectorAll('.rv').forEach(el=>io.observe(el))"]},
   ];
   for(const sp of specs){
     const fp=path.join(ROOT,sp.file);
@@ -3524,7 +3524,7 @@ section('121. 媒体ダッシュボードCSS・スクリプトの外部化');
   const problems=[];
   const specs=[
     {file:'assets/app-media.css',page:'app/media/index.html',tag:'<link rel="stylesheet" href="/assets/app-media.css?v=20261226a">',needles:['.kpis{','.bar i{','.err{'],min:2400,max:2700,inline:['.kpis{display:grid']},
-    {file:'assets/app-media.js',page:'app/media/index.html',tag:'<script src="/assets/app-media.js?v=20261226a"></script>',needles:['function esc(s)',"fetch('/app/media/data.json',{cache:'no-store'})"],min:2800,max:3100,inline:['function esc(s)']},
+    {file:'assets/app-media.js',page:'app/media/index.html',tag:'<script src="/assets/app-media.js?v=20261226a" defer></script>',needles:['function esc(s)',"fetch('/app/media/data.json',{cache:'no-store'})"],min:2800,max:3100,inline:['function esc(s)']},
   ];
   for(const sp of specs){
     const fp=path.join(ROOT,sp.file);
@@ -3557,7 +3557,7 @@ section('122. 進捗管理CSS・スクリプトの外部化');
   const problems=[];
   const specs=[
     {file:'assets/progress.css',page:'progress/index.html',tag:'<link rel="stylesheet" href="/assets/progress.css?v=20261226a">',needles:['max-width:680px','.qrbox{','label.done .txt'],min:2100,max:2400,inline:['.qrbox{display:none']},
-    {file:'assets/progress.js',page:'progress/index.html',tag:'<script src="/assets/progress.js?v=20261226a"></script>',needles:["progress_get","progress_token","AbortController"],min:5200,max:5500,inline:['function post(body']},
+    {file:'assets/progress.js',page:'progress/index.html',tag:'<script src="/assets/progress.js?v=20261226a" defer></script>',needles:["progress_get","progress_token","AbortController"],min:5200,max:5500,inline:['function post(body']},
   ];
   for(const sp of specs){
     const fp=path.join(ROOT,sp.file);
@@ -3589,7 +3589,7 @@ section('123. LINE管理CSS・スクリプトの外部化');
   const problems=[];
   const specs=[
     {file:'assets/line-admin.css',page:'line-admin/index.html',tag:'<link rel="stylesheet" href="/assets/line-admin.css?v=20261226a">',needles:['.wrap { max-width: 560px','.check-row input[type="checkbox"]','button.refresh {'],min:4100,max:4400,inline:['.wrap { max-width: 560px']},
-    {file:'assets/line-admin.js',page:'line-admin/index.html',tag:'<script src="/assets/line-admin.js?v=20261226a"></script>',needles:['LINE_ADMIN_LIFF_ID','GAS_ENDPOINT',"'use strict'"],min:16000,max:16800,inline:['var LINE_ADMIN_LIFF_ID']},
+    {file:'assets/line-admin.js',page:'line-admin/index.html',tag:'<script src="/assets/line-admin.js?v=20261226a" defer></script>',needles:['LINE_ADMIN_LIFF_ID','GAS_ENDPOINT',"'use strict'"],min:16000,max:16800,inline:['var LINE_ADMIN_LIFF_ID']},
   ];
   for(const sp of specs){
     const fp=path.join(ROOT,sp.file);
@@ -3622,7 +3622,7 @@ section('124. LIFF送信画面CSS・スクリプトの外部化');
   const problems=[];
   const specs=[
     {file:'assets/liff.css',page:'liff/index.html',tag:'<link rel="stylesheet" href="/assets/liff.css?v=20261226a">',needles:['background:#FBF7F0','color:#14204a','padding:48px 20px'],min:130,max:220,inline:['background:#FBF7F0']},
-    {file:'assets/liff.js',page:'liff/index.html',tag:'<script src="/assets/liff.js?v=20261226a"></script>',needles:['var LIFF_ID','progress_link','liff_check','lp_mail'],min:3900,max:4200,inline:['var LIFF_ID']},
+    {file:'assets/liff.js',page:'liff/index.html',tag:'<script src="/assets/liff.js?v=20261226a" defer></script>',needles:['var LIFF_ID','progress_link','liff_check','lp_mail'],min:3900,max:4200,inline:['var LIFF_ID']},
   ];
   for(const sp of specs){
     const fp=path.join(ROOT,sp.file);
@@ -3686,6 +3686,45 @@ for(const p of PAGES){
   const sync=(text.match(/<script src="\/assets\/diag-loader\.js\?v=20261226a"><\/script>/g)||[]).length;
   if(sync!==0) fail(`${p}: diag-loader同期版が残存`);
   else pass(`${p}: diag-loader同期版なし OK`);
+}
+
+
+section('126. 同期外部スクリプト全廃（consent.jsのみ例外・LIFF SDK含む）');
+{
+  const problems=[];
+  const {execSync}=require('child_process');
+  const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean).filter(f=>!f.startsWith('research/'));
+  let syncTotal=0, deferTotal=0;
+  for(const f of htmlFiles){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    for(const m of text.matchAll(/<script[^>]*\bsrc="([^"]+)"[^>]*>/g)){
+      const tag=m[0], src=m[1];
+      if(/\b(async|defer)\b/.test(tag)){ deferTotal++; continue; }
+      if(src.startsWith('/assets/consent.js')) continue; // 同意ゲートは計測・法務のため同期維持
+      syncTotal++; problems.push(f+' 同期外部スクリプト残存: '+src);
+    }
+  }
+  if(syncTotal!==0) problems.push('同期外部スクリプトが0でない: '+syncTotal);
+  // LIFF SDKと消費側は両方deferで文書順実行（SDK→liff.js/line-admin.js）を維持
+  for(const [page,consumer] of [['liff/index.html','/assets/liff.js'],['line-admin/index.html','/assets/line-admin.js']]){
+    const text=fs.readFileSync(path.join(ROOT,page),'utf8');
+    if(!text.includes('<script src="https://static.line-scdn.net/liff/edge/2/sdk.js" defer></script>')) problems.push(page+' LIFF SDKがdeferでない');
+    if(text.indexOf('sdk.js')>text.indexOf(consumer)) problems.push(page+' 消費側がSDKより前');
+  }
+  // 生成器がdefer形式を出力すること（再生成で戻らない）
+  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226a" defer'],['scripts/bake-data.js','district-search.js?v=20261226a" defer'],['scripts/bake-data.js','data-mini.js?v=20261226a" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226a" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226a" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226a" defer'],['sell/index.html','float-btn.js?v=20261226a" defer']];
+  for(const [g,needle] of gens){
+    const gen=fs.readFileSync(path.join(ROOT,g),'utf8');
+    if(!gen.includes(needle)) problems.push(g+' がdefer形式を出力しない: '+needle);
+  }
+  if(problems.length===0) pass('同期外部スクリプト全廃 OK');
+  else fail(`同期外部スクリプト全廃: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const sync=[...text.matchAll(/<script[^>]*\bsrc="([^"]+)"[^>]*>/g)].filter(m=>!/\b(async|defer)\b/.test(m[0])&&!m[1].startsWith('/assets/consent.js')).length;
+  if(sync!==0) fail(`${p}: 同期外部スクリプトが残存 (${sync})`);
+  else pass(`${p}: 同期外部スクリプトなし OK`);
 }
 
 

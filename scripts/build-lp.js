@@ -850,7 +850,7 @@ ${casesLedger(R.filter((r) => r.note || r.hitokoto).slice(0, 10))}`;
   Object.keys(D.casesMap || {}).forEach((s) => (D.casesMap[s] || []).forEach((x) => { if ((x.tags || []).some((t) => t === '接道難' || t === '狭小')) marketPick.push(Object.assign({ city: ((D.areas || []).find((a) => a.slug === s) || {}).city }, x)); }));
   // 2026-12-26 担当I2: 条件別横棒+診断連動結果パネル+FV CTA初回表示内（lp/urenai/index.htmlと同期）
   const urStyle = `<link rel="stylesheet" href="/assets/lp-urenai.css?v=20261226a">`;
-  const urScript = `<script src="/assets/lp-urenai.js?v=20261226a"></script>`;
+  const urScript = `<script src="/assets/lp-urenai.js?v=20261226a" defer></script>`;
   const checkSec = sec('check', 'lp-sec-warm', `<div class="lp2-guide"><video aria-hidden="true" tabindex="-1" src="/taiken/eeru-loop-180.mp4" poster="/taiken/eeru-loop-poster-180.webp" width="64" height="64" muted loop playsinline preload="metadata"></video><p>まず、当てはまるか見てみよう。</p></div>
 <h2 class="lp-h2">当てはまる？チェック</h2>
 <ul class="lp2-checks">${types.map((t) => { const n = R.filter((r) => tagsOf(r).some((x) => t[1].includes(x.id))).length; const anchor = t[1].find((id) => groups.some((g) => g.id === id)); return `<li><label class="lp2-check"><input type="checkbox" class="lp2-check-in" data-name="${esc(t[0])}" data-n="${n}" data-href="${anchor ? '#tag-' + anchor : '#ev'}"><span class="lp2-box" aria-hidden="true"></span><span>${esc(t[0])}</span></label></li>`; }).join('')}</ul>
@@ -1452,7 +1452,7 @@ function pageIntl(lang, L, main) {
     // 同意バナー圧縮（2026-12-26）反映のため consent.js の版を上げる（文言・同意ロジック不変）
     .replace('/assets/consent.js?v=20261217', '/assets/consent.js?v=20261226a');
   const hreflang = [['en', INTL_PATH_OF.en], ['zh-Hans', INTL_PATH_OF.zh], ['ko', INTL_PATH_OF.ko], ['x-default', INTL_PATH_OF.en]]
-    .map(([hl, hp]) => `<link rel="alternate" hreflang="${hl}" href="${SITE}${hp}">`).join('\n');
+    .map(([hl, hp]) => `<link rel=" deferalternate" hreflang="${hl}" href="${SITE}${hp}">`).join('\n');
   const meta = [
     `<title>${esc(L.title)}</title>`,
     // buy-japan 3言語はindex化（2026-12-25監査：日本語HPと競合せず機会損失が最大）

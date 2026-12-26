@@ -691,7 +691,7 @@ function commentsSection(p, comments) {
     <p class="cms-comment-done" id="cmtDone" role="status" tabindex="-1" hidden>ありがとうございます。コメントを受け付けました。確認後にこのページへ表示されます。</p>
     <p class="cms-comment-err" id="cmtErr" role="alert" tabindex="-1" hidden>送信できませんでした。少し時間をおいてもう一度お試しください。</p>
   </form>
-  <script src="/assets/blog-comment.js?v=20261226a" data-post="${p.id}"></scr` + `ipt>
+  <script src="/assets/blog-comment.js?v=20261226a" defer data-post="${p.id}"></scr` + `ipt>
 </section>`;
 }
 
@@ -1195,7 +1195,7 @@ function resultsPage(list, reviewsByCase, props) {
 ${list.length ? resultsStats(list) : ''}
 <div class="cms-wrap">
   <p class="cms-crumb"><a href="/">トップ</a> ＞ 成約実績</p>
-  ${list.length ? `${resultsPanel(list)}${resultsConditionCards()}\n  <div class="cms-grid" id="rs-grid">${list.map((r) => resultCard(r, reviewsByCase, 'h3')).join('\n')}</div><script src="/assets/results.js?v=20261226a"></script>` : '<div class="cms-empty">成約実績は準備中です。</div>'}
+  ${list.length ? `${resultsPanel(list)}${resultsConditionCards()}\n  <div class="cms-grid" id="rs-grid">${list.map((r) => resultCard(r, reviewsByCase, 'h3')).join('\n')}</div><script src="/assets/results.js?v=20261226a" defer></script>` : '<div class="cms-empty">成約実績は準備中です。</div>'}
   ${props && props.filter((x) => x.status !== '成約済').length ? `<h2 class="cms-h2">現在販売中の物件</h2><div class="cms-chips">${props.filter((x) => x.status !== '成約済').map((x) => `<a class="cms-chip" href="/sell/${encodeURIComponent(x.id)}/">${esc(x.name)}（${esc(x.priceText)}）</a>`).join('')}</div>` : ''}
   <div class="cms-cta">
     <p style="margin-bottom:8px;font-weight:700">あなたの家も、まずは無料で概算価格を</p>
