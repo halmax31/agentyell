@@ -1429,7 +1429,7 @@ function writeDistrictSplit(outDir, stats) {
   fs.mkdirSync(dir, { recursive: true });
   Object.keys(stats.cities).forEach((k) => {
     const c = stats.cities[k];
-    const slim = { city: c.city, source: stats.source, updated: stats.updated,
+    const slim = { city: c.city, source: stats.source, updated: stats.updated, period: stats.period,
       districts: c.districts.map((d) => ({ name: d.name, n: d.n, q25: d.q25, median: d.median, q75: d.q75, tsubo: d.tsubo })) };
     fs.writeFileSync(path.join(dir, k + '.json'), JSON.stringify(slim));
   });

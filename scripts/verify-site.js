@@ -2040,6 +2040,39 @@ for (const p of PAGES) {
   else pass(`${p}: lazy画像decoding OK`);
 }
 
+
+section('81. 診断シートの相場データ市別取得');
+{
+  // 市を1つ選ぶだけなのに全11市町258KBを読んでいた。既存の市別分割JSON
+  // （1〜70KB）だけを読み、出典・対象期間・更新日の表示は変えない。
+  const diag = fs.readFileSync(path.join(ROOT, 'assets/diag.js'), 'utf8');
+  const gen = fs.readFileSync(path.join(ROOT, 'scripts/build-lp.js'), 'utf8');
+  const full = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/district-stats.json'), 'utf8'));
+  const problems = [];
+  if (diag.includes("fetch('/assets/data/district-stats.json')")) problems.push('diagが全市町JSONを取得');
+  if (!diag.includes("fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json')")) problems.push('diagの市別取得なし');
+  if (!diag.includes('request !== statsRequest')) problems.push('連打時の競合防止なし');
+  if (!diag.includes('delete statsCache[slug]')) problems.push('失敗キャッシュ解除なし');
+  if (!gen.includes('period: stats.period')) problems.push('生成器がperiodを分割JSONへ書かない');
+  for (const [slug, city] of Object.entries(full.cities)) {
+    const splitPath = path.join(ROOT, 'assets/data/district', slug + '.json');
+    if (!fs.existsSync(splitPath)) { problems.push(`${slug}: 分割JSONなし`); continue; }
+    const split = JSON.parse(fs.readFileSync(splitPath, 'utf8'));
+    if (split.city !== city.city || split.source !== full.source || split.updated !== full.updated ||
+        JSON.stringify(split.period) !== JSON.stringify(full.period)) problems.push(`${slug}: 出典・期間・更新日が不一致`);
+    const expected = city.districts.map(d => ({ name: d.name, n: d.n, q25: d.q25, median: d.median, q75: d.q75, tsubo: d.tsubo }));
+    if (JSON.stringify(split.districts) !== JSON.stringify(expected)) problems.push(`${slug}: 地区データが不一致`);
+  }
+  if (problems.length === 0) pass('診断シートの市別相場取得・分割データ整合 OK');
+  else fail(`診断シートの市別相場取得: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (text.includes('diag.js?v=20261226l')) fail(`${p}: diag旧版数のまま`);
+  else if (text.includes('diag.js?v=') && !text.includes('diag.js?v=20261226m')) fail(`${p}: diag版数が20261226mでない`);
+  else pass(`${p}: diag版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

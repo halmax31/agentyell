@@ -561,7 +561,8 @@
   }
 
   /* ---------- B: シート内相場グラフ ---------- */
-  var statsCache = null;
+  var statsCache = {}; // 市ごとに分割JSONだけ読む（全11市町258KBを初回に読まない）
+  var statsRequest = 0; // 市を連打したとき、遅れて返った前市の結果で上書きしない
   function medianOf(a) {
     var s = a.slice().sort(function (x, y) { return x - y; });
     var m = s.length >> 1;
@@ -596,8 +597,10 @@
   function showCity(slug, cityName, out) {
     out.innerHTML = '';
     out.appendChild(el('p', 'diag-graph-hint', '読み込み中…'));
+    var request = ++statsRequest;
     var render = function (stats) {
-      var c = stats.cities[slug];
+      if (request !== statsRequest) return;
+      var c = stats;
       if (!c) { out.innerHTML = ''; out.appendChild(el('p', 'diag-graph-hint', 'データが見つからなかったよ。')); return; }
       var ds = c.districts;
       var total = ds.reduce(function (s, d) { return s + d.n; }, 0);
@@ -646,10 +649,13 @@
         'バーの幅は見やすさのため調整しています。過去の取引をもとにした目安で、個別物件の価格・査定額を保証するものではありません。'));
       scrollDown();
     };
-    if (statsCache) { render(statsCache); return; }
-    fetch('/assets/data/district-stats.json').then(function (r) { return r.json(); }).then(function (d) {
-      statsCache = d; render(d);
-    }).catch(function () {
+    if (!statsCache[slug]) {
+      statsCache[slug] = fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json')
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    }
+    statsCache[slug].then(render).catch(function () {
+      delete statsCache[slug]; // 失敗をキャッシュせず、もう一度押せば再取得できる
+      if (request !== statsRequest) return;
       out.innerHTML = '';
       out.appendChild(el('p', 'diag-graph-hint', '読み込めなかったよ。エリアページで見てみてね。'));
     });
