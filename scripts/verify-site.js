@@ -3275,7 +3275,7 @@ section('114. トップスクリプトの外部化');
   const problems=[];
   const specs=[
     {js:'assets/home-hero.js',needles:['hdInput','district_search','district-search.json'],min:3000,max:5500,href:'/assets/home-hero.js?v=20261226c',inline:'trackSearch'},
-    {js:'assets/home.js',needles:['cb-form-top','callback_submit','hero-nums b','float'],min:3200,max:5500,href:'/assets/home.js?v=20261226b',inline:'cb-form-top'},
+    {js:'assets/home.js',needles:['cb-form-top','callback_submit','hero-nums b','float'],min:3200,max:5500,href:'/assets/home.js?v=20261226c',inline:'cb-form-top'},
   ];
   for(const sp of specs){
     const jsPath=path.join(ROOT,sp.js);
@@ -3298,7 +3298,7 @@ section('114. トップスクリプトの外部化');
 for(const p of PAGES){
   const text=readPage(p);
   const h=(text.match(/\/assets\/home-hero\.js\?v=20261226c/g)||[]).length;
-  const m=(text.match(/\/assets\/home\.js\?v=20261226b/g)||[]).length;
+  const m=(text.match(/\/assets\/home\.js\?v=20261226c/g)||[]).length;
   const ok=p==='index.html'?(h===1&&m===1):(h===0&&m===0);
   if(!ok) fail(`${p}: home.js参照が想定外 (${h}/${m})`);
   else pass(`${p}: home.js参照 OK`);
@@ -3378,8 +3378,8 @@ section('117. 管理相談・折り返し依頼スクリプトの外部化');
 {
   const problems=[];
   const specs=[
-    {js:'assets/kanri-form.js',page:'akiya/kanri/index.html',needles:['management-form','management_inquiry','management_consult_submit'],min:2600,max:3300,inline:"getElementById('management-form')"},
-    {js:'assets/form-callback.js',page:'form/index.html',needles:['cb-form-form','callback_submit','GAS_URL'],min:1600,max:2200,inline:"getElementById('cb-form-form')"},
+    {js:'assets/kanri-form.js',ver:'20261226a',page:'akiya/kanri/index.html',needles:['management-form','management_inquiry','management_consult_submit'],min:2600,max:3300,inline:"getElementById('management-form')"},
+    {js:'assets/form-callback.js',ver:'20261226b',page:'form/index.html',needles:['cb-form-form','callback_submit','GAS_URL'],min:1600,max:2600,inline:"getElementById('cb-form-form')"},
   ];
   for(const sp of specs){
     const jsPath=path.join(ROOT,sp.js);
@@ -3390,7 +3390,7 @@ section('117. 管理相談・折り返し依頼スクリプトの外部化');
       if(js.length<sp.min||js.length>sp.max) problems.push(sp.js+'容量が想定外: '+js.length);
     }
     const text=fs.readFileSync(path.join(ROOT,sp.page),'utf8');
-    const href='/'+sp.js+'?v=20261226a';
+    const href='/'+sp.js+'?v='+sp.ver;
     const n=text.split('<script src="'+href+'" defer></script>').length-1;
     if(n!==1) problems.push(sp.page+' '+href+'参照が1件でない: '+n);
     if(text.includes(sp.inline)) problems.push(sp.page+' インラインスクリプト残存');
@@ -3401,7 +3401,7 @@ section('117. 管理相談・折り返し依頼スクリプトの外部化');
 for(const p of PAGES){
   const text=readPage(p);
   const a=(text.match(/\/assets\/kanri-form\.js\?v=20261226a/g)||[]).length;
-  const q=(text.match(/\/assets\/form-callback\.js\?v=20261226a/g)||[]).length;
+  const q=(text.match(/\/assets\/form-callback\.js\?v=20261226b/g)||[]).length;
   const ok=(p==='akiya/kanri/index.html'?a===1:a===0)&&(p==='form/index.html'?q===1:q===0);
   if(!ok) fail(`${p}: kanri-form.js/form-callback.js参照が想定外 (${a}/${q})`);
   else pass(`${p}: kanri-form.js/form-callback.js参照 OK`);
@@ -4264,6 +4264,33 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/form.js?v=20261226b')||text.includes('/assets/taiken.js?v=20261226d')) fail(`${p}: 郵便番号検索旧版数残存`);
   else pass(`${p}: 郵便番号検索旧版数なし OK`);
+}
+
+
+section('145. 折り返し依頼送信のタイムアウト');
+{
+  const problems=[];
+  for(const [file,label] of [['assets/home.js','home.js'],['assets/form-callback.js','form-callback.js']]){
+    const js=fs.readFileSync(path.join(ROOT,file),'utf8');
+    const seg=js.slice(js.indexOf('fetch(GAS_URL')-400, js.indexOf('fetch(GAS_URL')+900);
+    if(!seg.includes('AbortController')) problems.push(label+' AbortControllerなし');
+    if(!seg.includes('controller.abort()')) problems.push(label+' タイムアウト中断なし');
+    if(!seg.includes('clearTimeout(timer)')) problems.push(label+' タイマー解除なし');
+    if(!seg.includes('signal:')) problems.push(label+' signalなし');
+  }
+  const ih=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+  if(!ih.includes('/assets/home.js?v=20261226c')) problems.push('home新版数なし');
+  if(ih.includes('/assets/home.js?v=20261226b')) problems.push('home旧版数残存');
+  const fh=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
+  if(!fh.includes('/assets/form-callback.js?v=20261226b')) problems.push('form-callback新版数なし');
+  if(fh.includes('/assets/form-callback.js?v=20261226a')) problems.push('form-callback旧版数残存');
+  if(problems.length===0) pass('折り返し依頼送信のタイムアウト OK');
+  else fail(`折り返し依頼送信タイムアウト: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/home.js?v=20261226b')||text.includes('/assets/form-callback.js?v=20261226a')) fail(`${p}: 折り返し依頼旧版数残存`);
+  else pass(`${p}: 折り返し依頼旧版数なし OK`);
 }
 
 

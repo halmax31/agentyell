@@ -13,17 +13,19 @@
     errEl.hidden=true;telEl.removeAttribute('aria-invalid');telEl.removeAttribute('aria-describedby');
     var btn=form.querySelector('button');
     btn.disabled=true;btn.textContent='送信中...';
-    fetch(GAS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    var controller=('AbortController' in window)?new AbortController():null;
+    var timer=controller?setTimeout(function(){controller.abort()},15000):null;
+    fetch(GAS_URL,{method:'POST',mode:'no-cors',signal:controller?controller.signal:undefined,headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify({type:'callback',phone:tel,page:'form',
         website:(document.getElementById('cb-website-form')||{}).value||'',elapsed:Date.now()-loaded})})
-    .then(function(){
+    .then(function(){clearTimeout(timer);
       form.style.display='none';
       var doneEl=document.getElementById('cb-done-form');doneEl.hidden=false;doneEl.focus({preventScroll:true});
       if(typeof window.clarity==='function')window.clarity('event','callback-form');
       if(typeof gtag==='function')gtag('event','callback_submit',{page:location.pathname});
       if(typeof fbq==='function')fbq('track','Lead',{content_name:'callback',content_category:location.pathname});
     })
-    .catch(function(){
+    .catch(function(){clearTimeout(timer);
       errEl.textContent='送信できませんでした。お手数ですが、お電話（072-702-8043）でご連絡ください。';errEl.hidden=false;errEl.focus({preventScroll:true});
       btn.disabled=false;btn.textContent='折り返しを依頼する';
     });
