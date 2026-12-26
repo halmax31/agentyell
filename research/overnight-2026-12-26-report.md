@@ -1202,3 +1202,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第65節追加で4241/4241パス。commit 7e749784（10ファイル、他作業research除外）push済み。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示不変、記事冒頭の読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（720px版404・kanri-fuzenに720参照0件）。第71〜77弾まとめて再確認要。
+
+## 第78弾：悩みページヒーロー背景の表示サイズ適正化
+- 本番再確認：第71〜77弾とも未反映（トップのロゴ版数なし・logo.webp 40,814B、akiya-overgrown-780/koji-rep-252/area-kawanishi-640/buyer-780とも404、area/kawanishi preload旧値、トップ200・Last-Modified 2026-12-26 00:07 UTC、research/ 404維持）。デプロイ遅れ継続。
+- 診断：悩み3ページ（kyoyu-meigi/saikenchiku-fuka/zanchibutsu）のヒーロー背景はCSS変数--hero-imgで原寸1400/1080px・202〜237KBを直指定し、スマホでも原寸読込だった。860px版（78〜150KB）が既に存在。sozoku-touki-miryoのform-documents.webpは14.9KBのため対象外。
+- 修正：1024px以下は860px版、1025px以上は従来の原寸へメディアクエリで振り分け（PC見た目不変、スマホは52〜138KB/ページ削減）。背景は濃紺グラデーション下のため画質差は実質なし。
+- 検証：テスト空間（git worktree）先行→本番ツリー適用。verify-site第66節追加で4309/4309パス。commit c6fd372f（4ファイル、他作業research除外）push済み。
+- 作るたび診断：①ちゃちさ○見た目不変（PC原寸維持） ②数字・図表○既存維持 ③感覚読み○表示不変、ヒーロー表示が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変。
+- 本番反映：push直後時点で未反映（kyoyu-meigi hero-img旧値）。第71〜78弾まとめて再確認要。
