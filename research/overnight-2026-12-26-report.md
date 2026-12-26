@@ -1563,3 +1563,4 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第127節先行追加→26件失敗検出→修正後8457/8457、本番ツリーでも全パス。node --check通過。commit bb1703f8 push済み（他作業research除外）。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・フロートボタンの出方（閾値400px）不変、スクロール処理が軽くなり復元時も状態が合う ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文は版数行のみ。
 - 本番反映：push直後時点で未反映（float-btn.jsは旧内容、line-admin.css／liff.js 404、トップ200・research/ 404維持）。第135〜139弾まとめて再確認要。
+- **第140弾**: 残りフロート・進捗スクロールのrAF間引き・要素キャッシュ・初期状態反映（単独ページ6件voice/home/buyer/akiya/partners/for-agentのフロート表示とエリア11ページの進捗バーが、スクロール毎にgetElementById検索・rAFなし・復元位置で初期状態不一致だった。第139弾の同型を全範囲へ。要素を1回だけ取得しpassive+rAF間引き、初期判定追加、閾値500/600/400/500/400/400px・見た目・計測・文言不変、版数20261226bを17ページ＋bake-area-p0生成器へ、verify第128節で8525/8525、commit 9a661c3f push済み）。本番反映再確認：第135〜139弾は未反映のまま（line-admin.css/js・liff.css/js 404、float-btn.js旧内容、トップ200・research/ 404維持）。法務文言/title/meta不変。
