@@ -192,3 +192,34 @@ a.btn-line[href*="line.me"]::before,a.btn-line[href*="lin.ee"]::before,.ak-btn-l
 .cms-card,.guide-card{overflow:hidden}
 /* 帯: 全幅帯は角丸にせず、上下の境目と内側の光で地に馴染ませる */
 .strip,.photo-band,.lp-cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(15,38,96,.10)}
+
+/* 写真ストック感・数字カード 2026-12-26 ハルマ指示「全部直して」担当A
+   診断: hero数字は20px太字の文章壁(390pxで高さ148px)で数字が埋没、成約17は
+   13.5pxピルの中の17pxで主役になっていない、代表実写は84pxで小さく
+   ストック3枚帯(96px)の方が目立っていた。
+   対策: hero数字をカード化(183/6,361/52,824を大表示)、成約17を56px級の
+   見せ場に、代表実写を拡大。文言は既存+52,824件(実データ一致確認済み)のみ。 */
+.hero-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin-top:16px;line-height:1.5}
+.hn-card{display:flex;flex-direction:column;gap:2px;background:rgba(10,26,70,.58);border:1px solid rgba(255,255,255,.38);border-radius:16px;padding:12px 14px;backdrop-filter:blur(6px);min-width:0}
+.hn-wide{grid-column:1/-1}
+.hn-stats{display:flex;justify-content:space-between;gap:8px}
+.hn-stat{display:flex;flex-direction:column;min-width:0}
+.hn-stat>span{font-size:13.5px;font-weight:800;color:#fff;line-height:1.4}
+.hn-card:not(.hn-wide){flex-direction:row;align-items:baseline;gap:8px;padding:10px 14px}
+.hero-nums .hn-card>b{font-size:32px;line-height:1.1;white-space:nowrap;flex:none}
+.hn-wide b{font-size:clamp(28px,8vw,40px);line-height:1.1;white-space:nowrap}
+.hero-nums b small{font-size:.44em;font-weight:800;margin-left:2px;color:#fff}
+.hn-label{font-size:13.5px;font-weight:700;color:rgba(255,255,255,.94);line-height:1.55}
+.hn-wide .hn-label{margin-top:4px}
+/* 成約17件: ピル→見せ場カード。表記は「成約17件（当社ホームページ掲載分・2026年12月時点）」固定 */
+.trs-badge{display:block;background:linear-gradient(135deg,#0F2660,#1C3B8C);border-radius:16px;padding:16px 18px;font-size:15px;line-height:1.6;box-shadow:0 10px 24px rgba(15,38,96,.22)}
+.trs-badge b{font-size:56px;line-height:1.05;margin:0 2px;vertical-align:-6px}
+.trs-nums b{font-size:40px}
+.trs-item-price strong{font-size:24px}
+/* 代表実写を主役に(84x112→132x176、スマホ118x157) */
+.honest-rep img{width:132px;height:176px;border-radius:14px}
+@media(max-width:640px){.honest-rep img{width:118px;height:157px}.trs-badge b{font-size:50px}}
+/* /results/ 数字帯: 17件を最大に、期間は折れない大きさに留める */
+.rs-stats .rs-stat-num{font-size:clamp(30px,8vw,40px)}
+.rs-stats .rs-stat:first-child .rs-stat-num{font-size:clamp(44px,12vw,56px);color:#FFD166;line-height:1.1}
+.rs-stats .rs-stat:last-child .rs-stat-num{font-size:clamp(20px,5.4vw,26px);white-space:nowrap;line-height:1.5}

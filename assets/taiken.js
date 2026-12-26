@@ -5,6 +5,8 @@ function kanjiNum(s){var d='〇一二三四五六七八九',u={'十':10,'百':10
 var $=function(id){return document.getElementById(id)};
 /* 夜通し第62弾: 動きを減らす設定ではJSのなめらかスクロールも止める */
 var aeScrollBehavior=function(){return (window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth";};
+/* STEP遷移・結果表示はページ先頭ではなくウィザード／レシート位置へ戻す（スマホで質問・結果が画面外になるため） */
+var aeScrollToEl=function(el){if(!el)return;var y=el.getBoundingClientRect().top+window.scrollY-12;window.scrollTo({top:Math.max(0,y),behavior:aeScrollBehavior()});};
 
 /* ---------------- state ---------------- */
 var state={
@@ -357,10 +359,10 @@ return '<div class="row"><span class="k">'+r[0]+'</span><span class="v '+cls+'">
 
 /* ---------------- nav / result ---------------- */
 $("backBtn").addEventListener("click",function(){
-if(step>0){ step--; renderStep(); $("stepQ").focus({preventScroll:true});}
+if(step>0){ step--; renderStep(); aeScrollToEl($("wizardPanel")); $("stepQ").focus({preventScroll:true});}
 });
 $("nextBtn").addEventListener("click",function(){
-if(step<3){ step++; renderStep(); window.scrollTo({top:0,behavior:aeScrollBehavior()}); $("stepQ").focus({preventScroll:true});}
+if(step<3){ step++; renderStep(); aeScrollToEl($("wizardPanel")); $("stepQ").focus({preventScroll:true});}
 else analyze();
 });
 
@@ -546,7 +548,7 @@ $("stickySub").textContent=state.type==="oldhouse"
 $("stage").style.display="none";
 document.querySelector(".num-cards").style.display="none";
 $("result").classList.add("show");
-window.scrollTo({top:0,behavior:aeScrollBehavior()});
+aeScrollToEl($("receipt"));
 $("result").focus({preventScroll:true});
 if(tkTimer) clearTimeout(tkTimer);
 tkTimer=setTimeout(function(){
@@ -566,7 +568,7 @@ document.querySelector(".num-cards").style.display="";
 resetApplyResult();
 $("stage").style.display="";
 step=0; renderStep(); refresh(false);
-window.scrollTo({top:0,behavior:aeScrollBehavior()});
+aeScrollToEl($("wizardPanel"));
 $("stepQ").focus({preventScroll:true});
 });
 $("copyBtn").addEventListener("click",function(){
@@ -637,7 +639,7 @@ document.querySelector(".hero").style.display="";
 $("result").classList.add("show");
 $("stickyCta").classList.add("show");
 document.body.classList.add("has-sticky");
-window.scrollTo({top:0,behavior:aeScrollBehavior()});
+aeScrollToEl($("receipt"));
 }
 $("ctaBtn").addEventListener("click",openApply);
 $("stickyBtn").addEventListener("click",openApply);
@@ -741,10 +743,10 @@ btn.textContent="この"+applyReqCount+"つで、査定結果を見る →";
 function renderApplyResult(html){
 $("applyForm").style.display="none";
 var box=$("applyResult");
-box.innerHTML=html+'<p style="margin:18px 0 0"><button class="btn ghost" id="applyAgain" type="button">入力に戻る</button></p>';
+box.innerHTML=html+'<p style="margin:18px 0 0"><button class="btn ghost" id="applyAgain" type="button" data-track="taiken-apply-again">入力に戻る</button></p>';
 box.classList.add("show");
 $("applyAgain").addEventListener("click",resetApplyResult);
-window.scrollTo({top:0,behavior:aeScrollBehavior()});
+aeScrollToEl(box);
 }
 function resultNextHTML(data){
 if(data&&data.emailSent){
@@ -754,7 +756,7 @@ return '<div class="next">結果はこの画面でご確認ください。詳し
 }
 function resultCtaHTML(){
 return '<a class="line-btn" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="taiken-result-line">LINEで相談する<small>名前・電話番号は不要です</small></a>'
-+'<br><a class="tel" href="tel:0727028043">☎ 072-702-8043</a>';
++'<br><a class="tel" href="tel:0727028043" data-track="taiken-result-tel">☎ 072-702-8043</a>';
 }
 
 $("applyForm").addEventListener("submit",function(e){

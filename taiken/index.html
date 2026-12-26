@@ -52,7 +52,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/assets/taiken.css?v=20261226a">
-<link rel="stylesheet" href="/assets/site-polish.css?v=20261226n">
+<link rel="stylesheet" href="/assets/site-polish.css?v=20261226o">
 <style>/* site-polishのfooter白文字（紺地フッター用）は淡地のtaikenでは法務注記が消えるため戻す */footer{color:var(--muted)!important}</style>
 </head>
 <body>
@@ -74,9 +74,9 @@
 </div>
 
 <div class="stage" id="stage">
-<noscript><section class="panel" aria-label="JavaScriptが無効な場合のご案内"><h2 class="q">この体験査定は、JavaScriptを有効にすると使えます。</h2><p class="apply-aux">そのままご相談いただく場合は、<a href="https://agentyell.jp/form/">査定フォーム</a>からどうぞ。<br>お電話でも受け付けています：<a href="tel:0727028043">072-702-8043</a>（平日・土 10:00〜19:00）</p></section></noscript>
+<noscript><section class="panel" aria-label="JavaScriptが無効な場合のご案内"><h2 class="q">この体験査定は、JavaScriptを有効にすると使えます。</h2><p class="apply-aux">そのままご相談いただく場合は、<a href="https://agentyell.jp/form/" data-track="taiken-noscript-form">査定フォーム</a>からどうぞ。<br>お電話でも受け付けています：<a href="tel:0727028043" data-track="taiken-tel-noscript">072-702-8043</a>（平日・土 10:00〜19:00）</p></section></noscript>
 <!-- ===== wizard ===== -->
-<section class="panel" aria-label="査定の注文ステップ">
+<section class="panel" id="wizardPanel" aria-label="査定の注文ステップ">
 <div class="steps" id="steps" aria-hidden="true">
 <div class="seg"><i></i></div><div class="seg"><i></i></div>
 <div class="seg"><i></i></div><div class="seg"><i></i></div>
@@ -88,8 +88,8 @@
 <h2 class="q" id="stepQ" tabindex="-1">どんな空き家？ どこらへん？</h2>
 <div id="stepBody"></div>
 <div class="nav">
-<button class="btn ghost" id="backBtn" type="button">← もどる</button>
-<button class="btn primary" id="nextBtn" type="button">つぎへ →</button>
+<button class="btn ghost" id="backBtn" type="button" data-track="taiken-back">← もどる</button>
+<button class="btn primary" id="nextBtn" type="button" data-track="taiken-next">つぎへ →</button>
 </div>
 </section>
 
@@ -98,7 +98,7 @@
 <div class="scene" id="scene"></div>
 <div class="owl-row">
 <div class="owl guide" aria-hidden="true"><video id="eeruLoop" aria-hidden="true" tabindex="-1" muted loop playsinline preload="metadata" poster="/taiken/eeru-loop-poster-180.webp" width="180" height="320"><source src="/taiken/eeru-loop-180.mp4" type="video/mp4"></video></div>
-<div class="bubble" id="bubble">やっほー、エールくんだよ。左のメニューから選んでみてね。</div>
+<div class="bubble" id="bubble">やっほー、エールくんだよ。メニューから選んでみてね。</div>
 </div>
 <div class="price-box">
 <div class="price-label">いまの査定イメージ</div>
@@ -113,9 +113,9 @@
 <section class="result" id="result" aria-label="査定結果" tabindex="-1">
 <div class="receipt" id="receipt"></div>
 <div class="result-nav">
-<button class="btn amber" id="ctaBtn" type="button">あと2つを入れて、幅を縮める →</button>
-<button class="btn ghost" id="copyBtn" type="button">結果をコピー</button>
-<button class="btn ghost" id="retryBtn" type="button">もう一度ためす</button>
+<button class="btn amber" id="ctaBtn" type="button" data-track="taiken-result-cta">あと2つを入れて、幅を縮める →</button>
+<button class="btn ghost" id="copyBtn" type="button" data-track="taiken-copy">結果をコピー</button>
+<button class="btn ghost" id="retryBtn" type="button" data-track="taiken-retry">もう一度ためす</button>
 </div>
 <div class="advice" id="advice"></div>
 <div class="handoff" id="handoff"></div>
@@ -124,7 +124,7 @@
 
 <!-- ===== dedicated apply screen: required items only ===== -->
 <section class="apply" id="apply" aria-label="詳しい査定の申し込み">
-<button class="apply-back" id="applyBack" type="button">← レシートに戻る</button>
+<button class="apply-back" id="applyBack" type="button" data-track="taiken-apply-back">← レシートに戻る</button>
 <div class="owl-row" style="padding:4px 0 0">
 <div class="owl guide"><img class="stamp-img" src="/assets/img/diag/stamp-welcome.webp" width="180" height="180" alt="エールくん「相談だけでも大歓迎！」" loading="lazy" decoding="async"></div>
 <div class="bubble" id="applyBubble">診断は終わり！あとは必須だけ入れてね。</div>
@@ -145,7 +145,7 @@
 <div class="banchi"><span>番地（任意）</span><input id="inBanchi" type="text" aria-label="番地（任意）" autocomplete="address-line2" placeholder="例：1-2-3"></div>
 </div>
 <p class="sub-note" id="zipNote">郵便番号を入れると、住所が自動で出ます。番地は任意です。</p>
-<button class="manual-link" id="manualToggle" type="button">郵便番号がわからない場合は、住所を手入力する</button>
+<button class="manual-link" id="manualToggle" type="button" data-track="taiken-manual-address">郵便番号がわからない場合は、住所を手入力する</button>
 <div class="manual-field" id="manualField">
 <input id="inManualAddr" type="text" aria-label="物件の住所（手入力）" autocomplete="address-line1" placeholder="例：兵庫県川西市清和台西">
 <p class="sub-note">市区町村から入力してください。番地まで入れると精度が上がります。</p>
@@ -165,14 +165,14 @@
 </div>
 
 <div class="apply-err" id="applyErr" role="alert"></div>
-<button class="apply-submit" id="applySubmit" type="submit">この2つで、査定結果を見る →</button>
-<p class="consent">入力いただいた情報は、AI査定結果の作成・ご連絡、および個人を特定できない形での統計分析（サービス改善）のために利用します。住所は精度確認のため、位置確認の外部サービスへ送信する場合があります。「査定結果を見る」を押すと、<a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとして扱います。完全無料・売却義務なしです。</p>
+<button class="apply-submit" id="applySubmit" type="submit" data-track="taiken-apply-submit">この2つで、査定結果を見る →</button>
+<p class="consent">入力いただいた情報は、AI査定結果の作成・ご連絡、および個人を特定できない形での統計分析（サービス改善）のために利用します。住所は精度確認のため、位置確認の外部サービスへ送信する場合があります。「査定結果を見る」を押すと、<a href="/privacy/" target="_blank" rel="noopener" data-track="taiken-privacy">プライバシーポリシー</a>に同意したものとして扱います。完全無料・売却義務なしです。</p>
 </form>
 
 <div class="apply-result" id="applyResult" aria-live="polite"></div>
 
-<p class="apply-aux">この画面でうまく送信できない場合は、<a id="auxLink" href="https://agentyell.jp/form/" target="_blank" rel="noopener">入力内容を引き継いだ査定フォーム</a>からどうぞ（選んだ条件は入力済みです）。<br>
-お電話でも受け付けています：<a href="tel:0727028043">072-702-8043</a>（平日・土 10:00〜19:00）</p>
+<p class="apply-aux">この画面でうまく送信できない場合は、<a id="auxLink" href="https://agentyell.jp/form/" target="_blank" rel="noopener" data-track="taiken-aux-form">入力内容を引き継いだ査定フォーム</a>からどうぞ（選んだ条件は入力済みです）。<br>
+お電話でも受け付けています：<a href="tel:0727028043" data-track="taiken-tel-apply">072-702-8043</a>（平日・土 10:00〜19:00）</p>
 </section>
 
 <footer>
@@ -197,7 +197,7 @@
 
 <!-- full-screen handoff: appears automatically just after the receipt -->
 <div class="takeover" id="takeover" role="dialog" aria-modal="true" aria-labelledby="tkTitle" aria-hidden="true" inert>
-<button class="tk-close" id="tkClose" type="button" aria-label="閉じてレシートを見る">✕</button>
+<button class="tk-close" id="tkClose" type="button" aria-label="閉じてレシートを見る" data-track="taiken-takeover-close">✕</button>
 <div class="tk-inner">
 <div class="tk-owl-row"><div class="tk-owl" id="tkOwl" aria-hidden="true"></div>
 <div class="tk-bubble">診断は終わり！やり直しはなしだよ</div></div>
@@ -210,24 +210,24 @@
 <div class="tk-req" id="tkReq"></div>
 <p class="tk-done-label"><span class="done-badge">✓ 完了</span>診断で選んだ内容は入力済み。もう一度選ぶ必要はありません</p>
 <div class="tk-chips" id="tkChips"></div>
-<button class="tk-cta" id="tkCta" type="button">あと2つを入れて、幅を縮める →</button>
+<button class="tk-cta" id="tkCta" type="button" data-track="taiken-takeover-cta">あと2つを入れて、幅を縮める →</button>
 <p class="tk-sub" id="tkSub"></p>
-<button class="tk-dismiss" id="tkDismiss" type="button">まずはレシートを見る</button>
+<button class="tk-dismiss" id="tkDismiss" type="button" data-track="taiken-takeover-dismiss">まずはレシートを見る</button>
 </div>
 </div>
 
 <div class="sticky-cta" id="stickyCta">
 <div class="sticky-inner">
 <div class="sticky-txt"><b id="stickyRange"></b><span id="stickySub">詳しい査定は、あとは住所とメールだけ</span></div>
-<button class="sticky-btn" id="stickyBtn" type="button">進む →</button>
+<button class="sticky-btn" id="stickyBtn" type="button" data-track="taiken-sticky-cta">進む →</button>
 </div>
 </div>
 
-<script src="/assets/taiken.js?v=20261226z" defer></script>
+<script src="/assets/taiken.js?v=20261226za" defer></script>
 <footer style="max-width:1120px;margin:0 auto;padding:8px 16px 96px;font-size:13px;line-height:1.8;color:var(--muted)">
 <p>相談だけの方はこちら：<a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="taiken-line-side" style="font-weight:700">LINEで相談</a>　／　<a href="/" data-track="taiken-top">トップへ戻る</a></p>
-<p>合同会社エージェントエール　宅地建物取引業 兵庫県知事免許（1）第300618号　兵庫県川西市火打1-20-10-1105　TEL <a href="tel:0727028043">072-702-8043</a></p>
-<p>※業者さまからの営業・勧誘は <a href="tel:09081616489">090-8161-6489</a> へお願いします。査定フォームからの営業連絡には対応いたしかねます（営業用番号：<a href="tel:09081616489">090-8161-6489</a>）。</p>
+<p>合同会社エージェントエール　宅地建物取引業 兵庫県知事免許（1）第300618号　兵庫県川西市火打1-20-10-1105　TEL <a href="tel:0727028043" data-track="taiken-tel-footer">072-702-8043</a></p>
+<p>※業者さまからの営業・勧誘は <a href="tel:09081616489" data-track="taiken-tel-sales">090-8161-6489</a> へお願いします。査定フォームからの営業連絡には対応いたしかねます（営業用番号：<a href="tel:09081616489" data-track="taiken-tel-sales">090-8161-6489</a>）。</p>
 </footer>
 <script>if(typeof gtag==='function')gtag('event','taiken_view',{page:location.pathname});</script>
 </body>

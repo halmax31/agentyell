@@ -231,8 +231,8 @@ for (const slug of Object.keys(stats.cities)) {
   html = html.replace(/revamp\.css\?v=[0-9a-z]+/g, 'revamp.css?v=20261226f');
   // site-polish（2026-12-26 夜通し続き）: focus-visible・reduced-motion・AA色をareaへ波及。
   // 旧色は担当Yでinline直接AA化済みのため、ここは共通指定の波及が目的。冪等に1行だけ入れる。
-  if (/site-polish\.css/.test(html)) html = html.replace(/site-polish\.css\?v=[0-9a-z]+/g, 'site-polish.css?v=20261226n');
-  else html = html.replace(/(<link rel="stylesheet" href="\/assets\/megamenu\.css\?v=[0-9a-z]+">)/, '$1\n<link rel="stylesheet" href="/assets/site-polish.css?v=20261226n">');
+  if (/site-polish\.css/.test(html)) html = html.replace(/site-polish\.css\?v=[0-9a-z]+/g, 'site-polish.css?v=20261226o');
+  else html = html.replace(/(<link rel="stylesheet" href="\/assets\/megamenu\.css\?v=[0-9a-z]+">)/, '$1\n<link rel="stylesheet" href="/assets/site-polish.css?v=20261226o">');
   html = html.replace(/district\.js\?v=[0-9a-z]+/g, 'district.js?v=20261227l');
   // FV+悩み: heroセクション直後（strip/photo-bandの前ではなく calc-sec の前に入れ、視線を一直線に）
   const calcIdx = html.indexOf('<section class="calc-sec"');
@@ -257,8 +257,8 @@ for (const slug of Object.keys(stats.cities)) {
   const idx = path.join(ROOT, 'area', 'index.html');
   if (fs.existsSync(idx)) {
     let h = fs.readFileSync(idx, 'utf8');
-    if (/site-polish\.css/.test(h)) h = h.replace(/site-polish\.css\?v=[0-9a-z]+/g, 'site-polish.css?v=20261226n');
-    else h = h.replace(/(<link rel="stylesheet" href="\/assets\/megamenu\.css\?v=[0-9a-z]+">)/, '$1\n<link rel="stylesheet" href="/assets/site-polish.css?v=20261226n">');
+    if (/site-polish\.css/.test(h)) h = h.replace(/site-polish\.css\?v=[0-9a-z]+/g, 'site-polish.css?v=20261226o');
+    else h = h.replace(/(<link rel="stylesheet" href="\/assets\/megamenu\.css\?v=[0-9a-z]+">)/, '$1\n<link rel="stylesheet" href="/assets/site-polish.css?v=20261226o">');
     fs.writeFileSync(idx, h);
   }
 }

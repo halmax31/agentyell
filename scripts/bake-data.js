@@ -296,7 +296,7 @@ function frame(tpl, o) {
     `<meta name="twitter:image" content="${SITE}/assets/og.png">`,
     '<link rel="stylesheet" href="/assets/cms.css?v=20261226i">',
     // site-polish（2026-12-26 担当K）: AA色・focus-visible・小文字下限を地区/dataへ波及。版数は他ページ最新に合わせる
-    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226n">',
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226o">',
     PAGE_CSS_LINK,
     ...(o.ld || []).map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`),
   ].join('\n');

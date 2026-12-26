@@ -219,7 +219,7 @@ function page({ title, desc, path: p, image, ld, main, noindex, type, polish }) 
     `<meta name="twitter:description" content="${esc(desc)}">`,
     `<meta name="twitter:image" content="${esc(img)}">`,
     '<link rel="stylesheet" href="/assets/cms.css?v=20261226i">',
-    polish ? '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226n">' : '',
+    polish ? '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226o">' : '',
     (ld || []).map(jld).join('\n'),
   ].filter(Boolean).join('\n');
   return `${TPL.head}\n${meta}\n</head>\n${TPL.bodyTag}\n<a class="skip-link" href="#main">本文へスキップ</a>\n${TPL.header}\n<main id="main" tabindex="-1">\n${main}\n</main>\n${TPL.footer}\n${MCTA_HTML}\n${TPL.script}\n</body>\n</html>\n`;
@@ -1255,7 +1255,7 @@ function topResultsStrip(list, reviewsByCase, reviews) {
   <div class="trs-in">
     <div class="trs-stats">
       <p class="trs-eyebrow">成約実績</p>
-      <p class="trs-badge">成約実績 <b>${total}</b>件（掲載分）</p>
+      <p class="trs-badge">成約<b>${total}</b>件（当社ホームページ掲載分・2026年12月時点）</p>
       <p class="trs-nums"><span>うち<b>${wake}</b>件は訳あり・売りにくい条件でした</span></p>
       <a class="trs-more" href="/results/">成約実績を見る →</a>
       <a class="trs-more" href="/lp/urenai/">売れないと言われた家の相談 →</a>

@@ -292,7 +292,7 @@ function page({ lp, title, desc, crumb, main, variant, faqFirst }) {
     '<link rel="stylesheet" href="/assets/cms.css?v=20261226i">',
     `<link rel="stylesheet" href="/assets/lp.css?v=20261226h">`,
     v2 ? '<link rel="stylesheet" href="/assets/satei-switch.css?v=20261226g">' : '',
-    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226n">',
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226o">',
     heroM ? `<link rel="preload" as="image" href="${heroM[1]}"${srcsetAttr(heroM[1], true).replace(' srcset=', ' imagesrcset=').replace(' sizes=', ' imagesizes=')} fetchpriority="high">` : (v2 ? '<link rel="preload" as="image" href="/assets/img/ailekun.webp" fetchpriority="high">' : ''),
     jld(crumbLd([['AGEnt-YeLL', '/'], [crumb, p]])),
   ].filter(Boolean).join('\n');
@@ -593,7 +593,11 @@ ${sec('diff', '', `${kicker('違いを並べる')}
 </div>
 ${meikiBox}
 <p class="lp-note">※ 目安は、買取業者が実際に提示する金額ではありません。業者の提示額は現地確認などで変わり、当社が保証するものではありません。目安は一般的な傾向で、物件・地域・時期によって変わります。詳しい解説はコラム<a href="/blog/kaitori-chukai-1/">【前編】空き家売却は買取vs仲介どっちが得？</a>と<a href="/blog/kaitori-chukai-2/">【後編】空き家売却は「入口の整理」から！</a>で。</p>
-<p class="lp-body">ポイントは、<strong>価格だけを比べないこと</strong>。仲介で高く売れても、片付け費用や売れるまでの固定資産税・管理の手間がかかれば、手残りの差は縮みます。逆に、条件の良い家を買取に出すと、本来受け取れたはずの差額を手放すことになります。</p>
+<p class="lp-body">ポイントは、<strong>価格だけを比べないこと</strong>。</p>
+<ul class="lp-checks">
+<li>仲介で高く売れても、片付け費用や売れるまでの固定資産税・管理の手間がかかれば、手残りの差は縮みます。</li>
+<li>逆に、条件の良い家を買取に出すと、本来受け取れたはずの差額を手放すことになります。</li>
+</ul>
 ${next('では、買取が向くのはどんな家か', 'fit')}`)}
 
 ${sec('fit', 'lp-sec-warm', `${kicker('買取が向くケース')}
@@ -667,7 +671,8 @@ ${sec('fv', 'lp-fv lp-hero lp-hero-photo lp-hero-zeikin', `${kicker('空き家�
 <p class="lp-bignum" style="font-size:clamp(64px,20vw,110px)" aria-hidden="true">約4.2<em>倍</em></p>
 <h1 class="lp-h1">土地の固定資産税が<br>上がるのは、どんな家か</h1>
 ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: old.length, unit: '件', label: '1985年以前の家の成約' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
-<p class="lp-lead">空き家になった瞬間に上がるわけではありません。特定空家等・管理不全空家等として勧告を受けると、住宅用地の特例が外れ、土地の固定資産税が最大で約4.2倍、都市計画税が最大で約2.1倍になる場合があります（200㎡以下の部分）。上がる条件と時期、上がる前にできることを整理します。ご自宅の管理の状態は、5つの質問で振り返れます。</p>
+<p class="lp-lead">空き家になった瞬間に上がるわけではありません。特定空家等・管理不全空家等として勧告を受けると、住宅用地の特例が外れ、土地の固定資産税が最大で約4.2倍、都市計画税が最大で約2.1倍になる場合があります（200㎡以下の部分）。</p>
+<p class="lp-lead">上がる条件と時期、上がる前にできることを整理します。ご自宅の管理の状態は、5つの質問で振り返れます。</p>
 ${lpFig('/assets/img/akiya-overgrown.webp', '草木に覆われた空き家', true)}
 ${ctaBlock('fv', 'まず30秒で、空き家の状態を振り返ってみてください。', [ctaLink('checker', 'fv', { primary: true })])}
 ${next('土地の税額が上がる仕組みを見る', 'how')}`)}
@@ -708,7 +713,11 @@ ${next('ご自宅はどうか、チェックしてみる', 'check')}`)}
 
 ${sec('check', 'lp-sec-warm', `${kicker('体験する')}
 <h2 class="lp-h2">5つの質問で、<br>空き家の管理の状態を振り返る</h2>
-<p class="lp-body">建物の傷み・草木・郵便物・近所からの声・空き家になってからの期間。5つに答えると、管理で気をつけたい点の目安が出ます。市区町村の判断とは関係なく、特定空家等・管理不全空家等に当たるかどうかを判定するものではありません。名前や連絡先の入力はありません。結果の画面から、そのまま相場の確認や相談にも進めます。</p>
+<ul class="lp-checks">
+<li>建物の傷み・草木・郵便物・近所からの声・空き家になってからの期間。5つに答えると、管理で気をつけたい点の目安が出ます。</li>
+<li>市区町村の判断とは関係なく、特定空家等・管理不全空家等に当たるかどうかを判定するものではありません。</li>
+<li>名前や連絡先の入力はありません。結果の画面から、そのまま相場の確認や相談にも進めます。</li>
+</ul>
 ${ctaBlock('check', '', [ctaLink('checker', 'middle', { primary: true, label: '30秒で、空き家の状態を振り返る' }), ctaLink('line', 'check', { label: 'LINEで相談する', sub: 'チェックの結果を見てからで大丈夫です' })])}
 ${next('税金以外にかかる「持ち続けるコスト」', 'cost')}`)}
 
@@ -831,12 +840,11 @@ function lpUrenai(D) {
     const reps = pickCases(g.items, null, [], 2, used);
     if (reps.length) groups.push(Object.assign({ reps }, g));
   });
-  const groupHtml = groups.map((g) => {
+  // 2026-12-26 担当B: 事例グループはdetailsで要約表示（先頭のみ開。文字壁対策、lp/urenai/index.htmlと同期）
+  const groupHtml = groups.map((g, gi) => {
     const reps = g.reps;
-    return `<div class="lp-tag-group" id="tag-${g.id}">
-  <h3 class="lp-h3">${esc(g.label)}<span>当社の成約 ${g.count}件</span></h3>
-  <div class="lp-cases lp-cases-2">${reps.map((r) => caseCard(r)).join('\n')}</div>
-</div>`;
+    return `<div class="lp-tag-group lp-faq" id="tag-${g.id}"><details${gi === 0 ? ' open' : ''}><summary>${esc(g.label)} <span>当社の成約 ${g.count}件</span></summary>
+  <div class="lp-cases lp-cases-2">${reps.map((r) => caseCard(r)).join('\n')}</div></details></div>`;
   }).join('\n');
   // 売れた理由: 売出価格と成約価格が同額の事例（listPriceMan が API に入ったら自動表示）
   const same = R.filter((r) => Number(r.listPriceMan) > 0 && Number(r.listPriceMan) === Number(r.priceMan));
@@ -880,7 +888,11 @@ ${sec('why', '', `${kicker('売れない理由の類型')}
 <div class="lp-types">
 ${types.map((t) => { const n = R.filter((r) => tagsOf(r).some((x) => t[1].includes(x.id))).length; const anchor = t[1].find((id) => groups.some((g) => g.id === id)); return `<div class="lp-type"><p class="lp-type-h">${esc(t[0])}</p><p>${esc(t[2])}</p>${n && anchor ? `<a href="#tag-${anchor}">当社の成約例を見る（${n}件）</a>` : ''}</div>`; }).join('\n')}
 </div>
-${marketPick.length ? `<p class="lp-body">当社だけの話ではありません。国の取引データにも、接道が難しい土地や小さな土地の取引が記録されています（例：${marketPick.slice(0, 3).map((x) => `${esc(x.city)}${esc(x.district)} ${num(x.area)}㎡ ${esc(man(x.priceMan))}`).join('／')}）。<small>${CASES_SOURCE}</small></p>` : ''}
+${marketPick.length ? `<p class="lp-body">当社だけの話ではありません。国の取引データにも、接道が難しい土地や小さな土地の取引が記録されています。</p>
+<div class="lp-facts">
+${marketPick.slice(0, 3).map((x) => `<div><p class="lp-facts-h">${esc(x.city)}${esc(x.district)}</p><p>${num(x.area)}㎡　${esc(man(x.priceMan))}</p></div>`).join('\n')}
+</div>
+<p class="lp-note">${CASES_SOURCE}</p>` : ''}
 ${next('実際に成約した、訳あり条件の家', 'ev')}`)}
 
 ${sec('ev', 'lp-sec-warm', `${kicker('証拠')}
@@ -1198,7 +1210,8 @@ ${near.map((x) => `<tr><td>${esc(placeOf(x.r))}</td><td class="num">${man(x.r.ai
 ${sec('fv', 'lp-fv lp-hero lp-hero-photo', `${kicker('他社で販売中なのに売れない方へ')}
 <h1 class="lp-h1">その査定額、<br><em>“3ヶ月で売れる価格”</em><br>でしたか？</h1>
 ${statBand([{ n: R.length, unit: '件', label: '成約実績' }, { n: totalDistricts(D), unit: '地区', label: '相場データ' }])}
-<p class="lp-lead">不動産会社の査定価格は、本来「3ヶ月程度で買い手が付く価格」として算出されるものです。販売を始めて3ヶ月。売れない原因は、家ではなく<strong>価格と売り方</strong>にあるかもしれません。査定の根拠・レインズの登録状況・あなたの地区の実取引相場――3つの答え合わせで、原因が見えてきます。</p>
+<p class="lp-lead">不動産会社の査定価格は、本来「3ヶ月程度で買い手が付く価格」として算出されるものです。販売を始めて3ヶ月。売れない原因は、家ではなく<strong>価格と売り方</strong>にあるかもしれません。</p>
+<p class="lp-lead">査定の根拠・レインズの登録状況・あなたの地区の実取引相場――3つの答え合わせで、原因が見えてきます。</p>
 ${lpFig('/assets/img/hero-residential-street.webp', '住宅が並ぶ街並み', true)}
 ${ctaBlock('fv', 'まず、原因の診断だけでも。', [ctaLink('line', 'fv', { primary: true, label: 'LINEで売れない原因を診断する', sub: '今の担当者に知られずに相談できます' })])}
 ${next('当てはまるものがないか、チェックしてみる', 'quiz')}`)}
@@ -1245,7 +1258,11 @@ ${next('期限があって急ぐ方へ', 'hurry')}`)}
 
 ${sec('hurry', '', `${kicker('急ぐ人への選択肢')}
 <h2 class="lp-h2">早く手放したい事情があるなら、<br>買取という進め方もあります</h2>
-<p class="lp-body">仲介で価格を見直す以外に、不動産会社が直接買い取る「買取」なら、買主を探す期間を省けます。価格の目安は下がりますが、現金化までの早さと確実さが違います。どちらが向くかは、売却価格から手数料や待つ期間のコストを引いた「手残り」で比べられます。</p>
+<ul class="lp-checks">
+<li>仲介で価格を見直す以外に、不動産会社が直接買い取る「買取」なら、買主を探す期間を省けます。</li>
+<li>価格の目安は下がりますが、現金化までの早さと確実さが違います。</li>
+<li>どちらが向くかは、売却価格から手数料や待つ期間のコストを引いた「手残り」で比べられます。</li>
+</ul>
 <p class="lp-more"><a href="/lp/kaitori/">買取と仲介の違いを「手残り」で比べる →</a></p>
 ${next('まずは診断から', 'end')}`)}
 
@@ -1478,7 +1495,7 @@ function pageIntl(lang, L, main) {
     '<link rel="stylesheet" href="/assets/lp-intl.css?v=20261226b">',
     // site-polish は日本語LPの page() にだけ入っていて pageIntl に無く、英語版は手当て・
     // zh/koは未適用・再生成で英語版も消える状態だった（2026-12-26原因特定）。3言語共通で入れる
-    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226n">',
+    '<link rel="stylesheet" href="/assets/site-polish.css?v=20261226o">',
     jld(crumbLd([['AGEnt-YeLL', '/'], [L.crumb, p]])),
   ].filter(Boolean).join('\n');
   const langNav = [['en', 'English'], ['zh', '简体中文'], ['ko', '한국어']]
@@ -1581,7 +1598,7 @@ IX_COPY.en = (S) => ({
   imgNote: 'Representative image',
   kicker: 'FOR BUYERS OUTSIDE JAPAN — OSAKA · KOBE · KYOTO',
   h1: 'Japan’s “unsellable” houses are <em>the world’s opportunity</em>.',
-  lead: 'About <b>9 million homes</b> in Japan stand empty — 13.8% of all housing (Ministry of Internal Affairs and Communications, 2023 survey). In the suburbs of Osaka, Kobe and Kyoto, solid houses are passed over by local buyers because they are old, oddly shaped, or hard to finance. Selling exactly those houses is our specialty — and everything is disclosed up front, in English.',
+  lead: 'About <b>9 million homes</b> in Japan stand empty — 13.8% of all housing (Ministry of Internal Affairs and Communications, 2023 survey).</p><p class="ix-lead">In the suburbs of Osaka, Kobe and Kyoto, solid houses are passed over by local buyers because they are old, oddly shaped, or hard to finance. Selling exactly those houses is our specialty — and everything is disclosed up front, in English.',
   stats: [
     { n: '9,000,000', t: 'empty homes (akiya) across Japan — 13.8% of all housing (MIC, 2023)' },
     { n: String(S.total), t: 'properties sold by AGEnt-YeLL (listed on our website, as of Dec 2026) — houses and land' },
@@ -1792,7 +1809,7 @@ IX_COPY.ko = (S) => ({
 // buy-japan: 代表写真＋FAQ（可能な範囲。声は原文性を守るため翻訳掲載しない）
 const IX_TRUST = {
   en: { kicker: 'WHO YOU DEAL WITH', h2: 'A small, licensed agency — and the owner answers',
-    rep: 'Koji Taki, representative and licensed real-estate agent. Honestly: our knowledge leans on AI, our deal count cannot match the majors, and our history cannot match the old firms. What we promise is to never leave a question unexamined, and to walk with you at your pace.',
+    rep: 'Koji Taki, representative and licensed real-estate agent.</p><p>Honestly: our knowledge leans on AI, our deal count cannot match the majors, and our history cannot match the old firms.</p><p>What we promise is to never leave a question unexamined, and to walk with you at your pace.',
     faq: [['Will I get pushy sales calls?', 'We will not keep calling you. We contact you the way and at the times you prefer. Tell us to stop and we will.'],
       ['Can I ask before deciding to buy?', 'Yes. A frank first read on what your budget can buy here is free, with no obligation.'],
       ['How fast do you reply?', 'In principle, we reply to email within one business day (office hours 10:00–19:00 JST, closed Sundays and holidays). Messages received outside office hours or during year-end/New Year holidays are answered from the next business day.']] },
