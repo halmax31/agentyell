@@ -1,6 +1,6 @@
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function chip(label,v){var c='none';if(v.indexOf('公開')===0)c='ok';else if(v.indexOf('予約')===0)c='res';else if(v.indexOf('要確認')===0||v.indexOf('未公開')===0)c='warn';else if(v==='未'||v==='未投稿')c='todo';return '<span class="chip '+c+'">'+label+' '+esc(v)+'</span>'}
-fetch('/app/media/data.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+(function(){var c=('AbortController' in window)?new AbortController():null;var t=c?setTimeout(function(){c.abort()},10000):null;return fetch('/app/media/data.json',{cache:'no-store',signal:c?c.signal:undefined}).then(function(r){if(t)clearTimeout(t);return r},function(e){if(t)clearTimeout(t);throw e})})().then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
 document.getElementById('updated').textContent='更新 '+d.updated;
 var h='';
 // 1画面目: 大きな数字だけ

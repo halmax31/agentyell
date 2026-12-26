@@ -3524,7 +3524,7 @@ section('121. 媒体ダッシュボードCSS・スクリプトの外部化');
   const problems=[];
   const specs=[
     {file:'assets/app-media.css',page:'app/media/index.html',tag:'<link rel="stylesheet" href="/assets/app-media.css?v=20261226a">',needles:['.kpis{','.bar i{','.err{'],min:2400,max:2700,inline:['.kpis{display:grid']},
-    {file:'assets/app-media.js',page:'app/media/index.html',tag:'<script src="/assets/app-media.js?v=20261226a" defer></script>',needles:['function esc(s)',"fetch('/app/media/data.json',{cache:'no-store'})"],min:2800,max:3100,inline:['function esc(s)']},
+    {file:'assets/app-media.js',page:'app/media/index.html',tag:'<script src="/assets/app-media.js?v=20261226b" defer></script>',needles:['function esc(s)',"fetch('/app/media/data.json'"],min:2800,max:3400,inline:['function esc(s)']},
   ];
   for(const sp of specs){
     const fp=path.join(ROOT,sp.file);
@@ -3589,7 +3589,7 @@ section('123. LINE管理CSS・スクリプトの外部化');
   const problems=[];
   const specs=[
     {file:'assets/line-admin.css',page:'line-admin/index.html',tag:'<link rel="stylesheet" href="/assets/line-admin.css?v=20261226a">',needles:['.wrap { max-width: 560px','.check-row input[type="checkbox"]','button.refresh {'],min:4100,max:4400,inline:['.wrap { max-width: 560px']},
-    {file:'assets/line-admin.js',page:'line-admin/index.html',tag:'<script src="/assets/line-admin.js?v=20261226a" defer></script>',needles:['LINE_ADMIN_LIFF_ID','GAS_ENDPOINT',"'use strict'"],min:16000,max:16800,inline:['var LINE_ADMIN_LIFF_ID']},
+    {file:'assets/line-admin.js',page:'line-admin/index.html',tag:'<script src="/assets/line-admin.js?v=20261226b" defer></script>',needles:['LINE_ADMIN_LIFF_ID','GAS_ENDPOINT',"'use strict'"],min:16000,max:16800,inline:['var LINE_ADMIN_LIFF_ID']},
   ];
   for(const sp of specs){
     const fp=path.join(ROOT,sp.file);
@@ -3622,7 +3622,7 @@ section('124. LIFF送信画面CSS・スクリプトの外部化');
   const problems=[];
   const specs=[
     {file:'assets/liff.css',page:'liff/index.html',tag:'<link rel="stylesheet" href="/assets/liff.css?v=20261226a">',needles:['background:#FBF7F0','color:#14204a','padding:48px 20px'],min:130,max:220,inline:['background:#FBF7F0']},
-    {file:'assets/liff.js',page:'liff/index.html',tag:'<script src="/assets/liff.js?v=20261226a" defer></script>',needles:['var LIFF_ID','progress_link','liff_check','lp_mail'],min:3900,max:4200,inline:['var LIFF_ID']},
+    {file:'assets/liff.js',page:'liff/index.html',tag:'<script src="/assets/liff.js?v=20261226b" defer></script>',needles:['var LIFF_ID','progress_link','liff_check','lp_mail'],min:3900,max:4500,inline:['var LIFF_ID']},
   ];
   for(const sp of specs){
     const fp=path.join(ROOT,sp.file);
@@ -4376,6 +4376,28 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/diag-loader.js?v=20261226d')||text.includes('/assets/voice.js?v=20261226c')) fail(`${p}: 診断・口コミ旧版数残存`);
   else pass(`${p}: 診断・口コミ旧版数なし OK`);
+}
+
+
+section('149. LIFF・LINE管理・媒体ダッシュボード取得のタイムアウト');
+{
+  const problems=[];
+  for(const [f,ver,html] of [['assets/liff.js','20261226b','liff/index.html'],['assets/line-admin.js','20261226b','line-admin/index.html'],['assets/app-media.js','20261226b','app/media/index.html']]){
+    const js=fs.readFileSync(path.join(ROOT,f),'utf8');
+    if(!js.includes('AbortController')) problems.push(f+' AbortControllerなし');
+    if(!js.includes('.abort()')) problems.push(f+' タイムアウト中断なし');
+    if(!js.includes('clearTimeout')) problems.push(f+' タイマー解除なし');
+    if(!js.includes('signal')) problems.push(f+' signalなし');
+    const h=fs.readFileSync(path.join(ROOT,html),'utf8');
+    if(!h.includes('?v='+ver)) problems.push(html+' 新版数なし');
+  }
+  if(problems.length===0) pass('LIFF・LINE管理・媒体ダッシュボード取得のタイムアウト OK');
+  else fail(`LIFF等タイムアウト: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/liff.js?v=20261226a')||text.includes('/assets/line-admin.js?v=20261226a')||text.includes('/assets/app-media.js?v=20261226a')) fail(`${p}: LIFF等旧版数残存`);
+  else pass(`${p}: LIFF等旧版数なし OK`);
 }
 
 

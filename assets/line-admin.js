@@ -65,13 +65,17 @@
     if (extra) {
       Object.keys(extra).forEach(function (k) { body[k] = extra[k]; });
     }
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
     return fetch(GAS_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
+      signal: controller ? controller.signal : undefined,
       body: JSON.stringify(body)
     }).then(function (res) {
+      if (timer) clearTimeout(timer);
       return res.text();
-    }).then(function (text) {
+    }, function (e) { if (timer) clearTimeout(timer); throw e; }).then(function (text) {
       var data;
       try { data = JSON.parse(text); } catch (e) {
         throw new Error('サーバーの応答を読み取れませんでした。');

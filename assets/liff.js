@@ -3,6 +3,16 @@
 var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbznHcSClJjF6sqtZpcuzamX5Az1TSvjYMVKP4UPSVOqK7FEQK6VFmyNT2Z_EHiW8JG0/exec';
 (function () {
   var msg = document.getElementById('msg');
+  // 応答が止まっても画面が固まらないよう15秒で打ち切る（失敗時は既存の案内へ）
+  function post(payload) {
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+    return fetch(GAS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
+      signal: controller ? controller.signal : undefined,
+      body: JSON.stringify(payload) }).then(function (r) {
+        if (timer) clearTimeout(timer); return r;
+      }, function (e) { if (timer) clearTimeout(timer); throw e; });
+  }
   function params() { return new URLSearchParams(location.search); }
   function goProgress(token) { location.href = 'https://agentyell.jp/progress/?t='
     + encodeURIComponent(token) + '&via=line'; }
@@ -17,8 +27,7 @@ var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/m
       if (!liff.isLoggedIn()) { liff.login({ redirectUri: 'https://agentyell.jp/liff/?progress_token=' + encodeURIComponent(token) }); return null; }
       return liff.getProfile().then(function (profile) {
         // LINEと顧客行をひも付けてから進捗ページへ（失敗しても遷移は止めない）
-        return fetch(GAS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
-          body: JSON.stringify({ type: 'progress_link', token: token, userId: profile.userId }) })
+        return post({ type: 'progress_link', token: token, userId: profile.userId })
           .catch(function () {}).then(function () { goProgress(token); });
       }).catch(function () { goProgress(token); });
     }
@@ -28,10 +37,9 @@ var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/m
     if (!profile) return;
     var q = params();
     var items = (q.get('items') || '').split('|').filter(Boolean).slice(0, 10);
-    return fetch(GAS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ type: 'liff_check', userId: profile.userId,
+    return post({ type: 'liff_check', userId: profile.userId,
         lp_slug: q.get('lp') || '', count: parseInt(q.get('n'), 10) || 0, items: items,
-        tax_kind: q.get('tax_kind') || '', tax_date: q.get('tax_date') || '' }) });
+        tax_kind: q.get('tax_kind') || '', tax_date: q.get('tax_date') || '' });
   }).then(function (r) { return r && r.json(); }).then(function (j) {
     if (j && j.ok) { msg.textContent = '送ったよ！LINEのトークを見てね'; }
     else if (j && j.error==='rate') { msg.textContent='さっき送ったばかりだよ。5分ほど待って、もう一度開いてね。'; }
@@ -55,10 +63,9 @@ var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/m
     var email = document.getElementById('mailaddr').value;
     var q = params();
     var items = (q.get('items') || '').split('|').filter(Boolean).slice(0, 10);
-    fetch(GAS_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ type: 'lp_mail', email: email, lp_slug: q.get('lp') || '',
+    post({ type: 'lp_mail', email: email, lp_slug: q.get('lp') || '',
         count: parseInt(q.get('n'), 10) || items.length, items: items,
-        tax_kind: q.get('tax_kind') || '', tax_date: q.get('tax_date') || '' }) })
+        tax_kind: q.get('tax_kind') || '', tax_date: q.get('tax_date') || '' })
     .then(function (r) { return r.json(); }).then(function (j) {
       document.getElementById('mailmsg').textContent = (j && j.ok)
         ? '送ったよ！メールを見てね。' : '送れなかった…アドレスを確認してね。';
