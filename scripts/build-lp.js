@@ -1448,7 +1448,7 @@ function pageIntl(lang, L, main) {
     .replace(/<script[^>]*diag\.js[^>]*><\/script>\n?/g, '')
     // 2026-12-26 性能P2: 診断は遅延ローダー化したので、海外LPではローダーごと外す
     .replace(/<!-- 診断シートは初期表示に不要なため[^\n]*\n<script data-diag-loader>[\s\S]*?<\/script>\n?/g, '')
-    .replace(/<script src="\/assets\/diag-loader\.js[^"]*"><\/script>\n?/g, '')
+    .replace(/<script src="\/assets\/diag-loader\.js[^>]*><\/script>\n?/g, '')
     // 同意バナー圧縮（2026-12-26）反映のため consent.js の版を上げる（文言・同意ロジック不変）
     .replace('/assets/consent.js?v=20261217', '/assets/consent.js?v=20261226a');
   const hreflang = [['en', INTL_PATH_OF.en], ['zh-Hans', INTL_PATH_OF.zh], ['ko', INTL_PATH_OF.ko], ['x-default', INTL_PATH_OF.en]]

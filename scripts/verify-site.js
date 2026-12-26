@@ -3650,6 +3650,45 @@ for(const p of PAGES){
 }
 
 
+
+section('125. head描画ブロック解消（diag-loader defer・体験査定フォント非同期）');
+{
+  const problems=[];
+  // diag-loader: 260ページ全て defer 付き、同期版の残存なし
+  const {execSync}=require('child_process');
+  const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean).filter(f=>!f.startsWith('research/'));
+  let linked=0, deferred=0;
+  for(const f of htmlFiles){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    const all=(text.match(/\/assets\/diag-loader\.js\?v=20261226a/g)||[]).length;
+    const def=(text.match(/<script src="\/assets\/diag-loader\.js\?v=20261226a" defer><\/script>/g)||[]).length;
+    linked+=all; deferred+=def;
+    if(all!==def) problems.push(f+' diag-loaderがdeferでない');
+  }
+  if(linked!==260) problems.push('diag-loader参照が260ページでない: '+linked);
+  if(deferred!==260) problems.push('diag-loader deferが260ページでない: '+deferred);
+  // 生成器: 海外LPでdefer付きローダーを外せること
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
+  if(!gen.includes('diag-loader\\.js[^>]*')) problems.push('生成器のdiag-loader除去がdefer形式に未対応');
+  // 体験査定: Google Fontsはpreload非同期＋noscript、同期stylesheet残存なし
+  const taiken=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
+  if(!taiken.includes('<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic')) problems.push('taikenフォントpreloadなし');
+  if(!taiken.includes('<noscript><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic')) problems.push('taikenフォントnoscriptなし');
+  if(/<link href="https:\/\/fonts\.googleapis\.com[^>]*rel="stylesheet">/.test(taiken.replace(/<noscript>[\s\S]*?<\/noscript>/g,''))) problems.push('taikenフォント同期stylesheet残存');
+  // 同意ゲートは法務・計測のため同期維持（defer化禁止）
+  const top=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+  if(!top.includes('<script src="/assets/consent.js?v=20261226a"></script>')) problems.push('consent.js同期配置が変わった');
+  if(problems.length===0) pass('head描画ブロック解消 OK');
+  else fail(`head描画ブロック解消: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const sync=(text.match(/<script src="\/assets\/diag-loader\.js\?v=20261226a"><\/script>/g)||[]).length;
+  if(sync!==0) fail(`${p}: diag-loader同期版が残存`);
+  else pass(`${p}: diag-loader同期版なし OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
