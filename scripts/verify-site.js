@@ -3045,6 +3045,45 @@ for(const p of PAGES){
 }
 
 
+
+section('108. 利用規約・404 CSSの外部化');
+{
+  const problems=[];
+  const targets=[
+    {page:'terms/index.html',css:'assets/terms.css',href:'/assets/terms.css?v=20261226a',after:'/assets/mobile.css',min:2200,max:3200,needles:[':root{']},
+    {page:'404.html',css:'assets/notfound.css',href:'/assets/notfound.css?v=20261226a',after:'/assets/mobile.css',min:1400,max:2200,needles:[':root{']},
+  ];
+  for(const t of targets){
+    const cssPath=path.join(ROOT,t.css);
+    if(!fs.existsSync(cssPath)) problems.push(t.css+'なし');
+    else {
+      const css=fs.readFileSync(cssPath,'utf8');
+      for(const needle of t.needles) if(!css.includes(needle)) problems.push(t.css+'に '+needle+' なし');
+      if(css.length<t.min||css.length>t.max) problems.push(t.css+'容量が想定外: '+css.length);
+    }
+    const text=fs.readFileSync(path.join(ROOT,t.page),'utf8');
+    const count=text.split(t.href).length-1;
+    if(count!==1) problems.push(t.page+' 参照が1件でない: '+count);
+    const head=text.split('</head>')[0];
+    for(const m of head.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)){
+      if(m[1].length>1100) problems.push(t.page+' headに大容量インラインstyle残存: '+m[1].length);
+    }
+    if(count===1 && text.indexOf(t.href)>text.indexOf(t.after)) problems.push(t.page+' CSS順序が'+t.after+'より後');
+  }
+  if(problems.length===0) pass('利用規約・404 CSSの外部化 OK');
+  else fail(`利用規約・404 CSSの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const terms=(text.match(/\/assets\/terms\.css\?v=20261226a/g)||[]).length;
+  const notfound=(text.match(/\/assets\/notfound\.css\?v=20261226a/g)||[]).length;
+  const okTerms = p==='terms/index.html' ? terms===1 : terms===0;
+  const okNotfound = p==='404.html' ? notfound===1 : notfound===0;
+  if(!okTerms||!okNotfound) fail(`${p}: terms/notfound CSS参照が想定外 (${terms}/${notfound})`);
+  else pass(`${p}: terms/notfound CSS参照 OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
