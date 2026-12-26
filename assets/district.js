@@ -82,7 +82,7 @@
 
     function update() {
       var d = byName[sel.value];
-      var area = parseFloat(String(areaInput ? areaInput.value : '').normalize('NFKC').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''));
+      var rawArea = String(areaInput ? areaInput.value : '').normalize('NFKC'); var area = parseFloat(rawArea.replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,'')) * (/坪/.test(rawArea) ? 3.306 : 1); /*坪表記は選択単位より優先し㎡へ換算*/
       if (!d) {
         if (result) result.classList.remove('show');
         return;

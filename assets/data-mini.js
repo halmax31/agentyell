@@ -2,16 +2,16 @@
 var ds=document.currentScript.dataset;
 var inp=document.getElementById("mini-area"),unit="sqm",CONV=3.30579;
 var bs=document.getElementById("mini-unit-sqm"),bt=document.getElementById("mini-unit-tsubo");
-function num(v){return parseFloat(String(v||'').normalize('NFKC').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''));}function setUnit(u){if(u===unit)return;var v=num(inp.value);
-if(v>0)inp.value=Math.round((u==="tsubo"?v/CONV:v*CONV)*100)/100;
+function num(v){return parseFloat(String(v||'').normalize('NFKC').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''));}function sqmOf(){var raw=String(inp.value||'').normalize('NFKC'),v=num(raw);/*坪表記は選択単位より優先*/if(/坪/.test(raw))return v*CONV;if(/平方メートル|平米|m2/.test(raw))return v;return unit==="sqm"?v:v*CONV;}function setUnit(u){if(u===unit)return;var raw=String(inp.value||'').normalize('NFKC'),v=num(raw);var cur=/坪/.test(raw)?"tsubo":(/平方メートル|平米|m2/.test(raw)?"sqm":unit);
+if(v>0)inp.value=Math.round((cur===u?v:(u==="tsubo"?v/CONV:v*CONV))*100)/100;
 unit=u;inp.placeholder=u==="sqm"?"例：132":"例：40";inp.max=u==="sqm"?"33058":"10000";
 bs.classList.toggle("is-on",u==="sqm");bt.classList.toggle("is-on",u==="tsubo");
 bs.setAttribute("aria-pressed",u==="sqm"?"true":"false");bt.setAttribute("aria-pressed",u==="tsubo"?"true":"false");}
 bs.addEventListener("click",function(){setUnit("sqm");});
 bt.addEventListener("click",function(){setUnit("tsubo");});
 function calc(){var v=num(inp.value);var r=document.getElementById("mini-result");
-var sqm=unit==="sqm"?v:v*CONV;
-if(!v||v<=0||sqm>33058){document.getElementById("mini-next").hidden=true;r.textContent=unit==="sqm"?"土地の広さを㎡で入れてください（例：132）。":"土地の広さを坪で入れてください（例：40）。";return;}
+var sqm=sqmOf();
+if(!v||v<=0||!(sqm>0)||sqm>33058){document.getElementById("mini-next").hidden=true;r.textContent=unit==="sqm"?"土地の広さを㎡で入れてください（例：132）。":"土地の広さを坪で入れてください（例：40）。";return;}
 var med=+ds.med,lo=+ds.lo,hi=+ds.hi;
 var man=function(x){return Math.round(x/10000).toLocaleString("ja-JP");};
 r.innerHTML="土地だけなら <strong>約"+man(med*sqm)+"万円</strong> 前後"+(ds.showRange==="1"?"（幅の目安：約"+man(lo*sqm)+"万円〜約"+man(hi*sqm)+"万円）":"");

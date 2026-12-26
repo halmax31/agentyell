@@ -117,8 +117,9 @@ window.addEventListener('load',function(){
   // ◆ URLクエリパラメータを解析して自動入力
   var params = new URLSearchParams(window.__AE_REFILL_PARAMS || window.location.search);
   var numParam=function(v){return String(v||'').normalize('NFKC').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,'');}; // 引き継ぎURLの全角数字・カンマゆれ吸収
+  var areaParam=function(v){var s=String(v||'').normalize('NFKC');var n=parseFloat(s.replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''));if(isNaN(n))return numParam(v);return String(Math.round(n*(/坪/.test(s)?3.306:1)*100)/100);}; // 坪表記は選択単位より優先し㎡へ換算
   var district = params.get('district');    // 地区名
-  var area = numParam(params.get('area'));            // 土地面積
+  var area = areaParam(params.get('area'));            // 土地面積
   var estimate = numParam(params.get('estimate'));    // 参考査定額
   
   // 土地面積を自動入力
@@ -164,8 +165,8 @@ window.addEventListener('load',function(){
     setV('f-type', params.get('type'));
     setV('f-struct', params.get('struct'));
     setV('f-cond', params.get('cond'));
-    if(params.get('land')){ document.getElementById('f-land').value=numParam(params.get('land')); document.getElementById('f-land-unit').value='m2'; }
-    if(params.get('bldg')){ document.getElementById('f-bldg').value=numParam(params.get('bldg')); document.getElementById('f-bldg-unit').value='m2'; }
+    if(params.get('land')){ document.getElementById('f-land').value=areaParam(params.get('land')); document.getElementById('f-land-unit').value='m2'; }
+    if(params.get('bldg')){ document.getElementById('f-bldg').value=areaParam(params.get('bldg')); document.getElementById('f-bldg-unit').value='m2'; }
     var ageY=parseInt(numParam(params.get('age')),10);
     if(!isNaN(ageY)&&ageY>0){
       document.getElementById('f-age-era').value='w';
@@ -401,9 +402,12 @@ function buildAge(){
 // 単位を切り替えたら、入力中の数値を自動で換算する（㎡⇔坪）
 function convertUnit(inputId, sel){
   var inp=document.getElementById(inputId);
-  var v=parseFloat(String(inp.value).normalize('NFKC').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''));
+  var raw=String(inp.value).normalize('NFKC');
+  var v=parseFloat(raw.replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''));
+  // 坪表記は選択単位より優先（表記の単位を現在の単位として換算）
+  var cur=/坪/.test(raw)?'tsubo':(/(平方メートル|平米|m2)/.test(raw)?'m2':(sel.value==='tsubo'?'m2':'tsubo'));
   if(!isNaN(v)&&v>0){
-    var nv = sel.value==='tsubo' ? v/3.306 : v*3.306;
+    var nv = cur===sel.value ? v : (sel.value==='tsubo' ? v/3.306 : v*3.306);
     inp.value = Math.round(nv*10)/10;
   }
   updatePrec();
@@ -412,10 +416,12 @@ function convertUnit(inputId, sel){
 // 面積単位変換（m²に統一 → 数字のみで転送）
 function convertArea(val,unit){
   // 全角・カンマ・単位付き入力（約１００㎡等）は正規化してから判定する（正規化前のisNaNでは全部弾かれる）
-  var n=parseFloat(String(val||'').normalize('NFKC').replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''));
+  var raw=String(val||'').normalize('NFKC');
+  var n=parseFloat(raw.replace(/[,、\s]|約|平方メートル|平米|m2|築|年|歳/g,''));
   if(isNaN(n)) return '';
-  // 坪で入力された場合、m²に変換（1坪≈3.306m²）
-  if(unit==='tsubo') n=n*3.306;
+  // 坪表記は選択単位より優先。㎡表記も同様（1坪≈3.306m²）
+  var effUnit=/坪/.test(raw)?'tsubo':(/(平方メートル|平米|m2)/.test(raw)?'m2':unit);
+  if(effUnit==='tsubo') n=n*3.306;
   return String(Math.round(n)); // m²の数字のみ返す
 }
 

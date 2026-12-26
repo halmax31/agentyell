@@ -1816,3 +1816,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 診断：数値正規化（7JS：akiya/data-mini/district/lp/home-hero/form/taiken）は平方メートル・㎡は吸収するが「100平米」は文字列のまま残り引き継ぎURL等でisNaN判定に落ち、「築45年」は先頭の築でparseIntがNaNになり築年数が送れなかった。正規化に平米・築の除去を追加し統一。版数akiya i・data-mini e・district j・lp k・home-hero h・form n・taiken n、生成器build-lp/bake-data/bake-area-p0同期。
 - 検証：worktreeでverify第176節先行追加→55件失敗検出→修正後11789/11789、本番ツリー全パス、7JS node --check通過、正規化実測（約１００平米→100、築45年→45、築約３０年→30）。
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変、平米・築付きでも入る ④CTA○導線・計測不変。法務文言/title/meta不触、/akiya/本文は版数行のみ。
+
+## 第189弾：面積の坪表記ゆれ吸収
+- 本番反映再確認：トップ/form/taiken/akiya 200、home-hero g・home f・form l・taiken m・akiya h、research/ 404維持。第186弾までは反映、第187・188弾は未反映でデプロイ遅れ継続。
+- 診断：面積欄は㎡前提（または単位選択）なのに「40坪」と打つとparseFloatが40を拾い40㎡として計算・引き継ぎされ、約3.3倍小さく見積もられていた。逆に坪選択中に「132㎡」と打つと132坪換算で約3.3倍大きくなる穴もあった。akiya/home-hero/district/lp/data-mini/formの6JSで坪・㎡表記を選択単位より優先し㎡へ換算（formは引き継ぎURLのarea/land/bldgと単位切替convertUnitも同対応、data-miniは単位切替も表記優先）。版数akiya j・data-mini f・district k・lp l・home-hero i・form o、生成器build-lp/bake-data/bake-area-p0同期。
+- 検証：worktreeでverify第177節先行追加→38件失敗検出→修正後11857/11857、本番ツリー全パス、6JS node --check通過、換算実測（40坪→132㎡、132㎡を坪選択中→132㎡、約４０坪→132、100平米を坪選択中→100、表記なし40坪選択→132）。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持、坪表記でも正しい面積で計算 ③感覚読み○表示・文言不変 ④CTA○導線・計測不変。法務文言/title/meta不触、/akiya/本文は版数行のみ。
