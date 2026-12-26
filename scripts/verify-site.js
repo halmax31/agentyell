@@ -2167,6 +2167,34 @@ for (const p of PAGES) {
   else pass(`${p}: 全量相場JSONのブラウザ取得なし OK`);
 }
 
+section('85. 生成専用JSONのデプロイ除外');
+{
+  // 全量相場・関西相場・IG・種別統計は生成スクリプト専用で、ブラウザ参照は0件。
+  // 本番URLで200のまま公開せず、デプロイだけ除外する（マスターはリポジトリに残す）。
+  // build-cms.js（Vercel buildCommand）が読む results.json と、使用中の
+  // district-search.json・district/<市>.json は除外しない。
+  const ignore = fs.readFileSync(path.join(ROOT, '.vercelignore'), 'utf8').split(/\r?\n/);
+  const buildCms = fs.readFileSync(path.join(ROOT, 'scripts/build-cms.js'), 'utf8');
+  const problems = [];
+  for (const f of ['district-stats.json', 'kansai-district-stats.json', 'ig-posts.json', 'type-stats.json']) {
+    if (!ignore.includes('assets/data/' + f)) problems.push(f + 'が除外されていない');
+    if (buildCms.includes(f)) problems.push('build-cmsが' + f + 'を読む');
+    if (!fs.existsSync(path.join(ROOT, 'assets/data', f))) problems.push(f + 'マスターなし');
+  }
+  for (const keep of ['assets/data/district-search.json', 'assets/data/results.json', 'assets/data/district']) {
+    if (ignore.includes(keep) || ignore.includes(keep + '/**')) problems.push(keep + 'が誤って除外');
+  }
+  if (problems.length === 0) pass('生成専用JSONのデプロイ除外 OK');
+  else fail(`生成専用JSONのデプロイ除外: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = ['district-stats.json', 'kansai-district-stats.json', 'ig-posts.json', 'type-stats.json']
+    .filter(f => text.includes('/assets/data/' + f));
+  if (bad.length) fail(`${p}: 生成専用JSONを参照 ${bad.join(',')}`);
+  else pass(`${p}: 生成専用JSON参照なし OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

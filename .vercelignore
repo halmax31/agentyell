@@ -79,3 +79,11 @@ taiken/eeru-loop.webm
 taiken/eeru-loop-poster.webp
 /note-assets
 note-assets/**
+
+# 生成専用JSON（ブラウザ参照0・本番200を確認、計約990KB。生成スクリプト専用で
+# Vercel buildCommand の build-cms.js は読まない。使用中の district-search.json・
+# district/<市>.json・results.json は除外しない。マスターはリポジトリに残す）
+assets/data/district-stats.json
+assets/data/kansai-district-stats.json
+assets/data/ig-posts.json
+assets/data/type-stats.json
