@@ -97,7 +97,10 @@ const lpHtml = fs.readFileSync(__dirname + '/../lp-ad/sozoku-jikka/index.html', 
 assert.ok(lpHtml.includes('当てはまるものを確認する') && lpHtml.includes('id="final-line"') && lpHtml.includes('href="#check"'), '最後はチェックへジャンプとLINE両方');
 assert.ok(lpHtml.includes('qrbox') && lpHtml.includes('メールで受け取る'), 'PCはQR+メール+LINE全部');
 assert.ok(prog.includes("AY-CMD '+token+'"), 'progress consult cmd');
-const liff = fs.readFileSync(__dirname + '/../liff/index.html', 'utf8');
+const liff = fs.readFileSync(__dirname + '/../liff/index.html', 'utf8')
+  + fs.readFileSync(__dirname + '/../assets/liff.css', 'utf8')
+  + fs.readFileSync(__dirname + '/../assets/liff.js', 'utf8');
+new Function(fs.readFileSync(__dirname + '/../assets/liff.js', 'utf8')); // 構文エラーで送信画面固まり再発防止
 assert.ok(liff.includes('progress_token') && liff.includes('/progress/?t='), 'LIFF進捗遷移');
 assert.ok(liff.indexOf('liff.init') < liff.indexOf("q.get('progress_token')"), 'progress_tokenはliff.init後に読む');
 assert.ok(liff.includes('progress_link') && liff.includes('liff.state'), 'LINEひも付け+stateフォールバック');

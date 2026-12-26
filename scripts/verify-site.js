@@ -3617,6 +3617,39 @@ for(const p of PAGES){
 }
 
 
+section('124. LIFF送信画面CSS・スクリプトの外部化');
+{
+  const problems=[];
+  const specs=[
+    {file:'assets/liff.css',page:'liff/index.html',tag:'<link rel="stylesheet" href="/assets/liff.css?v=20261226a">',needles:['background:#FBF7F0','color:#14204a','padding:48px 20px'],min:130,max:220,inline:['background:#FBF7F0']},
+    {file:'assets/liff.js',page:'liff/index.html',tag:'<script src="/assets/liff.js?v=20261226a"></script>',needles:['var LIFF_ID','progress_link','liff_check','lp_mail'],min:3900,max:4200,inline:['var LIFF_ID']},
+  ];
+  for(const sp of specs){
+    const fp=path.join(ROOT,sp.file);
+    if(!fs.existsSync(fp)) problems.push(sp.file+'なし');
+    else {
+      const body=fs.readFileSync(fp,'utf8');
+      for(const needle of sp.needles) if(!body.includes(needle)) problems.push(sp.file+'に '+needle+' なし');
+      if(body.length<sp.min||body.length>sp.max) problems.push(sp.file+'容量が想定外: '+body.length);
+    }
+    const text=fs.readFileSync(path.join(ROOT,sp.page),'utf8');
+    if(text.split(sp.tag).length-1!==1) problems.push(sp.page+' '+sp.file+'参照が1件でない');
+    for(const needle of sp.inline) if(text.includes(needle)) problems.push(sp.page+' インライン残存: '+needle);
+  }
+  const page=fs.readFileSync(path.join(ROOT,'liff/index.html'),'utf8');
+  if(page.indexOf('liff/edge/2/sdk.js')>page.indexOf('/assets/liff.js')) problems.push('liff.jsがLIFF SDKより前');
+  if(problems.length===0) pass('LIFF送信画面CSS・スクリプトの外部化 OK');
+  else fail(`LIFF送信画面CSS・スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  const a=(text.match(/\/assets\/liff\.css\?v=20261226a/g)||[]).length;
+  const b=(text.match(/\/assets\/liff\.js\?v=20261226a/g)||[]).length;
+  if(a!==0||b!==0) fail(`${p}: liff参照が想定外 (${a}/${b})`);
+  else pass(`${p}: liff参照なし OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
