@@ -1460,6 +1460,40 @@ for (const p of PAGES) {
   else fail(`${p}: 未使用preload ${bad.join(', ')}`);
 }
 
+section('63. エリア一覧カード写真の表示サイズ適正化');
+{
+  // カード写真の表示は高さ110px・幅最大約296pxなのに、1080〜1400px原寸
+  // （11枚合計約1.77MB）を読み込んでいた。640px版（合計約0.78MB）へ差し替え。
+  // 切り抜きはせず幅だけ縮小するため、object-fitの見え方は従来どおり。
+  const text = readPage('area/index.html');
+  const cards = [...text.matchAll(/class="card-photo"><img src="([^"]+)"[^>]*>/g)];
+  const problems = [];
+  if (cards.length !== 11) problems.push(`カード写真${cards.length}件（11件のはず）`);
+  let total = 0;
+  for (const m of cards) {
+    if (!/-640\.webp$/.test(m[1])) problems.push(`640px版でない: ${m[1]}`);
+    if (!/width="640"/.test(m[0])) problems.push(`width属性が640でない: ${m[1]}`);
+    const f = path.join(ROOT, m[1].replace(/^\//, ''));
+    if (!fs.existsSync(f)) problems.push(`実体なし: ${m[1]}`);
+    else total += fs.statSync(f).size;
+  }
+  if (total >= 1000000) problems.push(`合計${total}Bが1MB以上`);
+  if (problems.length === 0) pass(`エリアカード写真11枚640px版・合計${total}B OK`);
+  else fail(`エリアカード写真: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = [];
+  if (p === 'area/index.html') {
+    for (const m of text.matchAll(/class="card-photo"><img src="([^"]+)"[^>]*>/g)) {
+      if (!/-640\.webp$/.test(m[1])) bad.push(m[1]);
+    }
+  }
+  if (bad.length === 0) pass(`${p}: エリアカード写真 OK`);
+  else fail(`${p}: 原寸カード写真 ${bad.join(', ')}`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
