@@ -19,6 +19,7 @@
     }
     if (typeof window.clarity === 'function') window.clarity('event', 'district-' + action);
   }
+  var norm = function (s) { return String(s || '').normalize('NFKC').replace(/[\s\u3000]/g, '').replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }).toLowerCase(); };
   var fmt = function (n) { return Math.round(n).toLocaleString('ja-JP'); };
   var man = function (yen) {
     var v = Math.round((yen / 10000) * 10) / 10;
@@ -220,9 +221,9 @@
     if (search) {
       var searched = false;
       search.addEventListener('input', function () {
-        var q = search.value.trim();
+        var q = norm(search.value);
         searching = !!q;
-        var list = q ? sorted.filter(function (d) { return d.name.indexOf(q) >= 0; }) : sorted;
+        var list = q ? sorted.filter(function (d) { return norm(d.name).indexOf(q) >= 0; }) : sorted;
         if (q && !searched) { searched = true; trackDist('table_search'); }
         render(list);
       });

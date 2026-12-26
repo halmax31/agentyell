@@ -2092,7 +2092,7 @@ section('82. エリア相場・現在地相場の市別取得と池田市判定'
   if (!district.includes("fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json',")) problems.push('districtの市別取得なし');
   if (geo.includes("fetch('/assets/data/district-stats.json')")) problems.push('geoが全市町JSONを取得');
   if (!geo.includes("fetch('/assets/data/district/' + encodeURIComponent(info.key) + '.json', fetchOpt)")) problems.push('geoの市別取得なし');
-  if (!bake.includes('district.js?v=20261226e')) problems.push('生成器のdistrict版数が旧い');
+  if (!bake.includes('district.js?v=20261226f')) problems.push('生成器のdistrict版数が旧い');
   // メイン11市・町の判定コード（政令市は先頭3桁）が全てあること
   const codes = ['28217', '28301', '28214', '28207', '28202', '28204', '27215', '27204'];
   for (const code of codes) if (!geo.includes("'" + code + "'")) problems.push(`geo判定コード${code}なし`);
@@ -2107,7 +2107,7 @@ section('82. エリア相場・現在地相場の市別取得と池田市判定'
 for (const p of PAGES) {
   const text = readPage(p);
   const bad = [];
-  if (text.includes('district.js?v=') && !text.includes('district.js?v=20261226e')) bad.push('district版数');
+  if (text.includes('district.js?v=') && !text.includes('district.js?v=20261226f')) bad.push('district版数');
   if (text.includes('geo-area.js?v=') && !text.includes('geo-area.js?v=20261226c')) bad.push('geo-area版数');
   if (bad.length) fail(`${p}: ${bad.join('・')}が20261226bでない`);
   else pass(`${p}: district/geo-area版数 OK`);
@@ -2133,7 +2133,7 @@ section('83. ランキングの相場データ市別取得');
 }
 for (const p of PAGES) {
   const text = readPage(p);
-  if (text.includes('revamp.js?v=') && !text.includes('revamp.js?v=20261226c')) fail(`${p}: revamp版数が20261226bでない`);
+  if (text.includes('revamp.js?v=') && !text.includes('revamp.js?v=20261226d')) fail(`${p}: revamp版数が20261226dでない`);
   else pass(`${p}: revamp版数 OK`);
 }
 
@@ -3829,7 +3829,7 @@ section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={megamenu:0,track:0,district:0,'diag-loader':0,taiken:0};
-  const newV={megamenu:'20261226d',track:'20261226u',district:'20261226e','diag-loader':'20261226e',taiken:'20261226g'};
+  const newV={megamenu:'20261226d',track:'20261226u',district:'20261226f','diag-loader':'20261226e',taiken:'20261226g'};
   const oldV={megamenu:'20261226c',track:'20261226r',district:'20261226b','diag-loader':'20261226b',taiken:'20261226c'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
@@ -3841,7 +3841,7 @@ section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
   const want={megamenu:255,track:268,district:11,'diag-loader':260,taiken:1};
   for(const k of Object.keys(want)) if(refs[k]!==want[k]) problems.push(k+'.js新版参照が'+want[k]+'でない: '+refs[k]);
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen.includes('district.js?v=20261226e')) problems.push('bake-area-p0.jsがdistrict新版数を出力しない');
+  if(!gen.includes('district.js?v=20261226f')) problems.push('bake-area-p0.jsがdistrict新版数を出力しない');
   if(problems.length===0) pass('共通スクロールのrAF間引き・CTA二重登録解消 OK');
   else fail(`共通スクロール: ${problems.slice(0,8).join(', ')}`);
 }
@@ -4039,12 +4039,12 @@ section('136. 地区データ取得失敗時の再試行');
   let refs=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    refs+=(text.match(/\/assets\/district\.js\?v=20261226e/g)||[]).length;
+    refs+=(text.match(/\/assets\/district\.js\?v=20261226f/g)||[]).length;
     if(text.includes('/assets/district.js?v=20261226c')) problems.push(f+' district旧版数残存');
   }
   if(refs!==11) problems.push('district新版参照が11でない: '+refs);
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen.includes('district.js?v=20261226e')) problems.push('bake-area-p0.js district新版数なし');
+  if(!gen.includes('district.js?v=20261226f')) problems.push('bake-area-p0.js district新版数なし');
   if(problems.length===0) pass('地区データ取得失敗時の再試行 OK');
   else fail(`地区データ再試行: ${problems.slice(0,8).join(', ')}`);
 }
@@ -4150,12 +4150,12 @@ section('141. 地区データ取得のタイムアウト');
   let refs=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    refs+=(text.match(/\/assets\/district\.js\?v=20261226e/g)||[]).length;
+    refs+=(text.match(/\/assets\/district\.js\?v=20261226f/g)||[]).length;
     if(text.includes('/assets/district.js?v=20261226d')) problems.push(f+' district旧版数残存');
   }
   if(refs!==11) problems.push('district新版参照が11でない: '+refs);
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen.includes('district.js?v=20261226e')) problems.push('bake-area-p0.js district新版数なし');
+  if(!gen.includes('district.js?v=20261226f')) problems.push('bake-area-p0.js district新版数なし');
   if(problems.length===0) pass('地区データ取得のタイムアウト OK');
   else fail(`地区データタイムアウト: ${problems.slice(0,8).join(', ')}`);
 }
@@ -4217,7 +4217,7 @@ section('143. ランキング・LP地区データ取得のタイムアウト');
   let rrefs=0,lrefs=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    rrefs+=(text.match(/\/assets\/revamp\.js\?v=20261226c/g)||[]).length;
+    rrefs+=(text.match(/\/assets\/revamp\.js\?v=20261226d/g)||[]).length;
     lrefs+=(text.match(/\/assets\/lp\.js\?v=20261226f/g)||[]).length;
     if(text.includes('/assets/revamp.js?v=20261226b')) problems.push(f+' revamp旧版数残存');
     if(text.includes('/assets/lp.js?v=20261226c')) problems.push(f+' lp旧版数残存');
@@ -4642,6 +4642,27 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/akiya.js?v=20261226d')) fail(`${p}: akiya旧版数残存`);
   else pass(`${p}: akiya旧版数なし OK`);
+}
+
+
+section('162. エリア地区検索のカタカナ・全半角ゆれ吸収');
+{
+  const problems=[];
+  const djs=fs.readFileSync(path.join(ROOT,'assets/district.js'),'utf8');
+  const rjs=fs.readFileSync(path.join(ROOT,'assets/revamp.js'),'utf8');
+  if(!djs.includes("normalize('NFKC')")||!djs.includes('0x60')) problems.push('district正規化なし');
+  if(!djs.includes('norm(d.name)')) problems.push('district地区名側の正規化なし');
+  if(!rjs.includes("normalize('NFKC')")||!rjs.includes('0x60')) problems.push('revamp正規化なし');
+  if(!rjs.includes('norm(district.name)')) problems.push('revamp地区名側の正規化なし');
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
+  if(!gen.includes('district.js?v=20261226f')) problems.push('bake-area-p0.js新版数なし');
+  if(problems.length===0) pass('エリア地区検索のカタカナ・全半角ゆれ吸収 OK');
+  else fail(`エリア地区検索ゆれ吸収: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/district.js?v=20261226e')||text.includes('/assets/revamp.js?v=20261226c')) fail(`${p}: district/revamp旧版数残存`);
+  else pass(`${p}: district/revamp旧版数なし OK`);
 }
 
 

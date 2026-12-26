@@ -22,6 +22,12 @@
 
   var cityCache = {};
 
+  function norm(s) {
+    return String(s || '').normalize('NFKC').replace(/[\s\u3000]/g, '').replace(/[ァ-ヶ]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0x60);
+    }).toLowerCase();
+  }
+
   /* 市別データ取得（表示中の市だけ。失敗時は次回リトライできるよう戻す） */
   function loadCityStats(slug) {
     if (cityCache[slug]) return cityCache[slug];
@@ -243,7 +249,7 @@
     function renderSearch() {
       hit.textContent = '';
       if (!search) return;
-      var query = search.value.trim();
+      var query = norm(search.value);
       if (!query) return;
       var all = sortedByTsubo(currentDistricts());
       var topTsubo = all.length ? (all[0].tsubo || 0) : 0;
@@ -255,7 +261,7 @@
       })).forEach(function (d, i) { rankOf[d.name] = i + 1; });
       var matched = [];
       all.forEach(function (district) {
-        if (district.name.indexOf(query) >= 0) {
+        if (norm(district.name).indexOf(query) >= 0) {
           matched.push({ rank: rankOf[district.name] || '対象外', district: district });
         }
       });
