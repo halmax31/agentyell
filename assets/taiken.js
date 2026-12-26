@@ -399,7 +399,7 @@ return out.slice(0,3);
    コピー文に含めて備考欄へ貼れる形にする。 */
 function tsuboToM2(tsubo){ return Math.round(tsubo*3.30578*10)/10; }
 function ageYearsFrom(v){ // 元号表記は選択より優先。「昭和63年築」「1985年築」も築年数へ換算
-var raw=String(v||"").normalize("NFKC");
+var raw=String(v||"").normalize("NFKC").replace(/年\s*[0-9〇一二三四五六七八九十]{1,3}月.*$/,'年'); // 年月ゆれ（「昭和63年4月」「1985年4月」は月以降を落とす）
 if(/新築/.test(raw)||/^\s*(築)?0(年|歳)?\s*$/.test(raw))return 0; // 新築・築0年ゆれは築0年として拾う
 var era=/大正|大(?=[\d〇一二三四五六七八九十元])|T(?=[\d元])/i.test(raw)?1911:(/明治|明(?=[\d〇一二三四五六七八九十元])|M(?=[\d元])/i.test(raw)?1867:(/昭和|昭(?=[\d〇一二三四五六七八九十元])|S(?=[\d元])/i.test(raw)?1925:(/平成|平(?=[\d〇一二三四五六七八九十元])|H(?=[\d元])/i.test(raw)?1988:(/令和|令(?=[\d〇一二三四五六七八九十元])|R(?=[\d元])/i.test(raw)?2018:0)))); // 元号略記ゆれ（S63・H15・R5・昭63・平15・令5）・大正・明治ゆれ（大正10・明治40・大10・明40・T10・M40）も拾う
 var cleaned=raw.replace(/元年/g,"1").replace(/大正|明治|昭和|平成|令和|西暦|大|明|昭|平|令|[TMSHR]/gi,"").replace(/元/g,"1");
