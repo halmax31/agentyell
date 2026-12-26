@@ -1729,6 +1729,27 @@ for (const p of PAGES) {
   else pass(`${p}: 原寸ループ動画なし OK`);
 }
 
+section('72. 悩み30秒動画のWeb版');
+{
+  // 表示は最大約774px幅（スマホ390px）・width/height属性も854x480なのに、
+  // 1280x720原寸（531KB〜1.34MB）を配信していた。854x480・CRF28版
+  // （表示390pxでPSNR 45.9dB以上）へ差し替え。音声トラックなしは従来どおり。
+  const problems = [];
+  for (const n of ['kyoyu-meigi','saikenchiku-fuka','sozoku-touki-miryo','zanchibutsu']) {
+    const fp = path.join(ROOT, 'assets/video', `worry-${n}-30s-web.mp4`);
+    if (!fs.existsSync(fp)) problems.push(`${n} Web版実体なし`);
+    else if (fs.statSync(fp).size > 750000) problems.push(`${n} Web版が750KB超`);
+  }
+  if (problems.length === 0) pass('悩み30秒動画Web版 OK');
+  else fail(`悩み30秒動画Web版: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  if (/worry-[a-z-]+-30s\.mp4/.test(text)) fail(`${p}: 悩み30秒原寸動画が残存`);
+  else pass(`${p}: 悩み30秒原寸動画なし OK`);
+}
+
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {
