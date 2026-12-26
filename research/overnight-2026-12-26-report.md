@@ -1658,3 +1658,6 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 第161弾: LIFF・LINE管理・媒体ダッシュボード取得のタイムアウト（liff.jsの進捗ひも付け・チェックリスト送信・メール送信、line-admin.jsのAPI、app-media.jsのdata.json取得にタイムアウトがなく、応答が止まると画面が固まったままだった。AbortControllerで15秒／20秒／10秒打ち切り、成功・失敗ともタイマー解除、失敗時は既存案内へ。見た目・計測・文言不変、版数liff b・line-admin b・app-media b）。本番反映再確認ではトップ200・diag-loader c・home b・home-hero b、research/ 404維持で、第157〜160弾が未反映のデプロイ遅れ継続。Vercel容量のためpushは1弾1回。
 - 検証: テスト空間（git worktree）でverify第149節先行→1件失敗検出→修正後9953/9953、本番ツリーでも全パス。node --check通過。
 - 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・文言不変、止まったら既存案内に戻る ④CTA○導線・計測不変。法務文言/title/meta不触。
+- 第162弾: 査定フォームJSONPの競合防止（form.jsの査定API応答コールバックが固定名showResultで、時間切れ後に別の物件を査定すると前回の遅延応答が今回の結果として表示され得た。査定ごとの通し番号assessSeq＋固有コールバック__aeFormCb、遅延応答は破棄、スクリプト要素・タイマー後片付け。あわせて2件目の査定でも完了・結果表示計測が送れるよう送信ごとに計測フラグ再初期化。見た目・文言不変、版数form d）。本番反映再確認では第157〜160弾は反映済み（home c・home-hero c・diag-loader e・voice d・lp e・form c、トップ200、research/ 404維持）、第161弾のみ未反映（liff/line-admin/app-media a）。Vercel容量のためpushは1弾1回。
+- 検証: テスト空間（git worktree）でverify第150節先行→2件失敗検出→修正後10021/10021、本番ツリーでも全パス。node --check通過。
+- 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○査定結果表示既存維持 ③感覚読み○表示・文言不変 ④CTA○導線不変、計測は2件目も正確に。法務文言/title/meta不触、/akiya/不触。

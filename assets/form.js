@@ -419,6 +419,7 @@ function convertArea(val,unit){
 
 // 査定の状態管理（二重送信の防止）
 var assessPhase='idle'; // idle | loading | fallback | done
+var assessSeq=0; // 査定ごとの通し番号。遅れて届いた前回応答が次の査定を上書きしない
 
 // 査定の入力エラー表示（alertではなく、該当欄をピンク枠＋その場にメッセージ＋スクロールで示す）
 function assessError(msg,el){
@@ -514,31 +515,44 @@ function doAssess(){
   }
   
   assessPhase='loading';
+  var seq=++assessSeq;
+  // 2件目の査定でも完了・結果表示を計測できるよう、送信ごとに計測フラグを戻す
+  window.__assessTracked=false;
+  window.__assessResultViewed=false;
   var submitBtn=document.getElementById('assess-submit-btn');
   if(submitBtn){submitBtn.disabled=true;submitBtn.textContent='査定中…';}
   document.getElementById('form-section').style.display='none';
   document.getElementById('loading').className='loading show';
 
   var qs=Object.keys(params).map(k=>k+'='+encodeURIComponent(params[k])).join('&');
+  // 査定ごとに固有のコールバックを使う。固定名だと、時間切れ後に別の物件を
+  // 査定したとき、前回の遅延応答が今回の結果として表示されてしまう。
+  var cbName='__aeFormCb'+seq+'_'+Date.now();
   var s=document.createElement('script');
+  var timer=setTimeout(()=>{
+    if(seq!==assessSeq||assessPhase!=='loading') return;
+    assessPhase='fallback';
+    showResult({success:false,error:'timeout',fallback:true,cityDistrict:params.cityDistrict});
+    // 査定ログはGAS側でスプレッドシートに記録される（応答が遅れても記録は残る）
+  },30000);
+  window[cbName]=function(data){
+    clearTimeout(timer);
+    try{delete window[cbName];}catch(e){window[cbName]=null;}
+    if(s.parentNode) s.parentNode.removeChild(s);
+    if(seq!==assessSeq) return; // 前回の遅延応答は捨てる
+    showResult(data);
+  };
   s.onerror=function(){
-    if(assessPhase==='loading'){
+    clearTimeout(timer);
+    try{delete window[cbName];}catch(e){window[cbName]=null;}
+    if(s.parentNode) s.parentNode.removeChild(s);
+    if(seq===assessSeq&&assessPhase==='loading'){
       funnelEvent('form_submit_error',{reason:'network'});
       showResult({success:false,error:'network',fallback:true,cityDistrict:params.cityDistrict});
     }
   };
-  s.src=GAS_URL+'?'+qs+'&callback=showResult';
+  s.src=GAS_URL+'?'+qs+'&callback='+cbName;
   document.head.appendChild(s);
-
-  // 査定APIは応答に時間がかかることがあるため、制限時間は30秒に設定。
-  // 時間切れの表示を出しても、本物の応答が遅れて届いたらそちらを正とする。
-  setTimeout(()=>{
-    if(assessPhase==='loading'){
-      assessPhase='fallback';
-      showResult({success:false,error:'timeout',fallback:true,cityDistrict:params.cityDistrict});
-      // 査定ログはGAS側でスプレッドシートに記録される（応答が遅れても記録は残る）
-    }
-  },30000);
 }
 
 // 結果表示

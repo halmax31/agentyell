@@ -3216,7 +3216,7 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
   const problems=[];
   const specs=[
     {page:'taiken/index.html',js:'assets/taiken.js',href:'/assets/taiken.js?v=20261226e',min:33000,max:40000,needles:['taiken-result-line','resultCtaHTML','aeScrollBehavior','stepQ'],inline:'resultCtaHTML'},
-    {page:'form/index.html',js:'assets/form.js',href:'/assets/form.js?v=20261226c',min:33000,max:40000,needles:['aeScrollBehavior','assess-err','aria-invalid','prec-track'],inline:'function aeScrollBehavior'}
+    {page:'form/index.html',js:'assets/form.js',href:'/assets/form.js?v=20261226d',min:33000,max:40000,needles:['aeScrollBehavior','assess-err','aria-invalid','prec-track'],inline:'function aeScrollBehavior'}
   ];
   for(const sp of specs){
     const jsPath=path.join(ROOT,sp.js);
@@ -3237,7 +3237,7 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
 for(const p of PAGES){
   const text=readPage(p);
   const t=(text.match(/\/assets\/taiken\.js\?v=20261226e/g)||[]).length;
-  const f=(text.match(/\/assets\/form\.js\?v=20261226c/g)||[]).length;
+  const f=(text.match(/\/assets\/form\.js\?v=20261226d/g)||[]).length;
   const ok=(p==='taiken/index.html'?t===1:t===0)&&(p==='form/index.html'?f===1:f===0);
   if(!ok) fail(`${p}: taiken.js/form.js参照が想定外 (${t}/${f})`);
   else pass(`${p}: taiken.js/form.js参照 OK`);
@@ -4087,7 +4087,7 @@ section('138. 郵便番号検索の競合是正');
   if(!taiken.includes('lastZip="";')) problems.push('taiken.js 削除時のlastZip初期化なし');
   if(!taiken.includes('if(!r.ok)throw new Error("HTTP "+r.status)')) problems.push('taiken.js HTTP判定なし');
   const fh=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
-  if(!fh.includes('/assets/form.js?v=20261226c')) problems.push('form/index.html form新版数なし');
+  if(!fh.includes('/assets/form.js?v=20261226d')) problems.push('form/index.html form新版数なし');
   const th=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
   if(!th.includes('/assets/taiken.js?v=20261226e')) problems.push('taiken/index.html taiken新版数なし');
   if(problems.length===0) pass('郵便番号検索の競合是正 OK');
@@ -4252,7 +4252,7 @@ section('144. 郵便番号検索の取得タイムアウト');
   if(!tseg.includes('controller.abort()')) problems.push('taiken.js タイムアウト中断なし');
   if(!tseg.includes('clearTimeout(timer)')) problems.push('taiken.js タイマー解除なし');
   const fh=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
-  if(!fh.includes('/assets/form.js?v=20261226c')) problems.push('form新版数なし');
+  if(!fh.includes('/assets/form.js?v=20261226d')) problems.push('form新版数なし');
   if(fh.includes('/assets/form.js?v=20261226b')) problems.push('form旧版数残存');
   const th=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
   if(!th.includes('/assets/taiken.js?v=20261226e')) problems.push('taiken新版数なし');
@@ -4398,6 +4398,28 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/liff.js?v=20261226a')||text.includes('/assets/line-admin.js?v=20261226a')||text.includes('/assets/app-media.js?v=20261226a')) fail(`${p}: LIFF等旧版数残存`);
   else pass(`${p}: LIFF等旧版数なし OK`);
+}
+
+
+section('150. 査定フォームJSONPの競合防止');
+{
+  const problems=[];
+  const js=fs.readFileSync(path.join(ROOT,'assets/form.js'),'utf8');
+  if(!js.includes('assessSeq')) problems.push('form.js assessSeqなし');
+  if(!js.includes('__aeFormCb')) problems.push('form.js 固有コールバックなし');
+  if(js.includes("'&callback=showResult'")) problems.push('form.js 固定コールバック残存');
+  if(!js.includes('seq!==assessSeq')) problems.push('form.js 遅延応答ガードなし');
+  if(!js.includes('window.__assessTracked=false')) problems.push('form.js 完了計測フラグ再初期化なし');
+  if(!js.includes('window.__assessResultViewed=false')) problems.push('form.js 結果表示計測フラグ再初期化なし');
+  const h=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
+  if(!h.includes('/assets/form.js?v=20261226d')) problems.push('form新版数なし');
+  if(problems.length===0) pass('査定フォームJSONPの競合防止 OK');
+  else fail(`査定フォームJSONP競合: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/form.js?v=20261226c')) fail(`${p}: 査定フォーム旧版数残存`);
+  else pass(`${p}: 査定フォーム旧版数なし OK`);
 }
 
 
