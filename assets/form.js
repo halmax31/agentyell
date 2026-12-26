@@ -116,9 +116,10 @@ window.addEventListener('load',function(){
   
   // ◆ URLクエリパラメータを解析して自動入力
   var params = new URLSearchParams(window.__AE_REFILL_PARAMS || window.location.search);
+  var numParam=function(v){return String(v||'').normalize('NFKC').replace(/[,、\s]/g,'');}; // 引き継ぎURLの全角数字・カンマゆれ吸収
   var district = params.get('district');    // 地区名
-  var area = params.get('area');            // 土地面積
-  var estimate = params.get('estimate');    // 参考査定額
+  var area = numParam(params.get('area'));            // 土地面積
+  var estimate = numParam(params.get('estimate'));    // 参考査定額
   
   // 土地面積を自動入力
   if(area && !isNaN(area)){
@@ -163,9 +164,9 @@ window.addEventListener('load',function(){
     setV('f-type', params.get('type'));
     setV('f-struct', params.get('struct'));
     setV('f-cond', params.get('cond'));
-    if(params.get('land')){ document.getElementById('f-land').value=params.get('land'); document.getElementById('f-land-unit').value='m2'; }
-    if(params.get('bldg')){ document.getElementById('f-bldg').value=params.get('bldg'); document.getElementById('f-bldg-unit').value='m2'; }
-    var ageY=parseInt(params.get('age')||'',10);
+    if(params.get('land')){ document.getElementById('f-land').value=numParam(params.get('land')); document.getElementById('f-land-unit').value='m2'; }
+    if(params.get('bldg')){ document.getElementById('f-bldg').value=numParam(params.get('bldg')); document.getElementById('f-bldg-unit').value='m2'; }
+    var ageY=parseInt(numParam(params.get('age')),10);
     if(!isNaN(ageY)&&ageY>0){
       document.getElementById('f-age-era').value='w';
       var yIn=document.getElementById('f-age-year');
@@ -210,7 +211,7 @@ window.addEventListener('load',function(){
   // ◆ 固定資産税チェッカーからの引き継ぎ（リスク判定＋回答を備考へ、物件状態へ反映）
   if(params.get('taxcheck')==='1'){
     var tcRisk=params.get('risk');
-    var tcAns=(params.get('tc')||'').split('-').map(function(v){return parseInt(v,10);});
+    var tcAns=(params.get('tc')||'').normalize('NFKC').split('-').map(function(v){return parseInt(numParam(v),10);});
     var tcLabels=[
       {q:'建物の状態',a:{2:'倒壊や大きな破損のおそれがある箇所がある',1:'傷みはあるが、倒壊のおそれはない',0:'目立つ傷みはない'}},
       {q:'管理の頻度',a:{2:'1年以上、ほとんど行けていない',1:'年に数回は様子を見に行っている',0:'月に1回以上、管理できている'}},

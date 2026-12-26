@@ -3216,7 +3216,7 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
   const problems=[];
   const specs=[
     {page:'taiken/index.html',js:'assets/taiken.js',href:'/assets/taiken.js?v=20261226k',min:33000,max:40000,needles:['taiken-result-line','resultCtaHTML','aeScrollBehavior','stepQ'],inline:'resultCtaHTML'},
-    {page:'form/index.html',js:'assets/form.js',href:'/assets/form.js?v=20261226h',min:33000,max:40000,needles:['aeScrollBehavior','assess-err','aria-invalid','prec-track'],inline:'function aeScrollBehavior'}
+    {page:'form/index.html',js:'assets/form.js',href:'/assets/form.js?v=20261226i',min:33000,max:40000,needles:['aeScrollBehavior','assess-err','aria-invalid','prec-track'],inline:'function aeScrollBehavior'}
   ];
   for(const sp of specs){
     const jsPath=path.join(ROOT,sp.js);
@@ -3237,7 +3237,7 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
 for(const p of PAGES){
   const text=readPage(p);
   const t=(text.match(/\/assets\/taiken\.js\?v=20261226k/g)||[]).length;
-  const f=(text.match(/\/assets\/form\.js\?v=20261226h/g)||[]).length;
+  const f=(text.match(/\/assets\/form\.js\?v=20261226i/g)||[]).length;
   const ok=(p==='taiken/index.html'?t===1:t===0)&&(p==='form/index.html'?f===1:f===0);
   if(!ok) fail(`${p}: taiken.js/form.js参照が想定外 (${t}/${f})`);
   else pass(`${p}: taiken.js/form.js参照 OK`);
@@ -4087,7 +4087,7 @@ section('138. 郵便番号検索の競合是正');
   if(!taiken.includes('lastZip="";')) problems.push('taiken.js 削除時のlastZip初期化なし');
   if(!taiken.includes('if(!r.ok)throw new Error("HTTP "+r.status)')) problems.push('taiken.js HTTP判定なし');
   const fh=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
-  if(!fh.includes('/assets/form.js?v=20261226h')) problems.push('form/index.html form新版数なし');
+  if(!fh.includes('/assets/form.js?v=20261226i')) problems.push('form/index.html form新版数なし');
   const th=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
   if(!th.includes('/assets/taiken.js?v=20261226k')) problems.push('taiken/index.html taiken新版数なし');
   if(problems.length===0) pass('郵便番号検索の競合是正 OK');
@@ -4252,7 +4252,7 @@ section('144. 郵便番号検索の取得タイムアウト');
   if(!tseg.includes('controller.abort()')) problems.push('taiken.js タイムアウト中断なし');
   if(!tseg.includes('clearTimeout(timer)')) problems.push('taiken.js タイマー解除なし');
   const fh=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
-  if(!fh.includes('/assets/form.js?v=20261226h')) problems.push('form新版数なし');
+  if(!fh.includes('/assets/form.js?v=20261226i')) problems.push('form新版数なし');
   if(fh.includes('/assets/form.js?v=20261226b')) problems.push('form旧版数残存');
   const th=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
   if(!th.includes('/assets/taiken.js?v=20261226k')) problems.push('taiken新版数なし');
@@ -4412,7 +4412,7 @@ section('150. 査定フォームJSONPの競合防止');
   if(!js.includes('window.__assessTracked=false')) problems.push('form.js 完了計測フラグ再初期化なし');
   if(!js.includes('window.__assessResultViewed=false')) problems.push('form.js 結果表示計測フラグ再初期化なし');
   const h=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
-  if(!h.includes('/assets/form.js?v=20261226h')) problems.push('form新版数なし');
+  if(!h.includes('/assets/form.js?v=20261226i')) problems.push('form新版数なし');
   if(problems.length===0) pass('査定フォームJSONPの競合防止 OK');
   else fail(`査定フォームJSONP競合: ${problems.join(', ')}`);
 }
@@ -4775,6 +4775,25 @@ for(const p of PAGES){
   const text=readPage(p);
   if(/\/assets\/(home-hero\.js\?v=20261226e|akiya\.js\?v=20261226f|form\.js\?v=20261226g|taiken\.js\?v=20261226j|district\.js\?v=20261226g|lp\.js\?v=20261226g|data-mini\.js\?v=20261226b)/.test(text))fail(`${p}: 数値ゆれ吸収対象JS旧版数残存`);
   else pass(`${p}: 数値ゆれ吸収対象JS旧版数なし OK`);
+}
+
+
+
+section('168. 引き継ぎURL数値の全角・カンマゆれ吸収');
+{
+  const problems=[];
+  const js=fs.readFileSync(path.join(ROOT,'assets/form.js'),'utf8');
+  if(!js.includes("var numParam=function(v){return String(v||'').normalize('NFKC').replace(/[,、\\s]/g,'');};"))problems.push('numParamなし');
+  for(const n of ["var area = numParam(params.get('area'));","var estimate = numParam(params.get('estimate'));","document.getElementById('f-land').value=numParam(params.get('land'));","document.getElementById('f-bldg').value=numParam(params.get('bldg'));","var ageY=parseInt(numParam(params.get('age')),10);",".split('-').map(function(v){return parseInt(numParam(v),10);})"]) if(!js.includes(n))problems.push(n+'なし');
+  const fh=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
+  if(!fh.includes('/assets/form.js?v=20261226i'))problems.push('form新版数なし');
+  if(problems.length===0)pass('引き継ぎURL数値の全角・カンマゆれ吸収 OK');
+  else fail(`引き継ぎURL数値ゆれ吸収: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/form.js?v=20261226h'))fail(`${p}: 引き継ぎURL数値ゆれ対象JS旧版数残存`);
+  else pass(`${p}: 引き継ぎURL数値ゆれ対象JS旧版数なし OK`);
 }
 
 

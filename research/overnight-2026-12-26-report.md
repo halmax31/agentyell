@@ -1761,3 +1761,9 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間でverify第167節先行追加→39件失敗検出→修正後11177/11177、本番ツリーでも全パス、node --check通過。
 - 作るたび診断：ちゃちさ○見た目不変／数字・図表○既存維持／感覚読み○数字キーボード維持・全角でも入る／CTA○導線・計測不変。法務文言/title/meta不触。
 - 本番反映：トップ200・diag-loader e・home d・track u・home-hero c・revamp c、research/ 404。第169〜178弾未反映でデプロイ遅れ継続、第179弾も要再確認。
+
+## 第180弾：引き継ぎURL数値の全角・カンマゆれ吸収
+- 本番反映再確認：トップ/akiya/form/taiken 200・diag-loader e・home d・track u・home-hero c・revamp c・akiya d・form d・taiken g、research/ 404維持。第171〜179弾は未反映でデプロイ遅れ継続。
+- 診断：査定フォームへの引き継ぎURL数値（area・estimate・land・bldg・age・tc）は全角数字・カンマ付きだとisNaN/parseIntで弾かれ、面積・参考額・築年数が引き継がれなかった。numParam（NFKC＋カンマ・空白除去）で統一。版数form i。
+- 検証：worktreeでverify第168節先行追加→5件失敗検出→修正後11245/11245、本番ツリー全パス、node --check通過、正規化実測（１，０００→1000、３５→35）。
+- 作るたび診断：ちゃちさ○見た目不変／数字・図表○既存維持／感覚読み○表示・文言不変、引き継ぎが落ちる事故だけ防止／CTA○導線・計測不変。法務文言/title/meta不触。
