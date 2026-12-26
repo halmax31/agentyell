@@ -643,7 +643,7 @@ $("applyBack").addEventListener("click",closeApply);
 /* 補助リンク: 入力済みの個人情報があるときは、フォーム側が用意している
    フラグメント形式の引き継ぎ（サーバーへ送られず、読み込み前にURLから除去される）を使う */
 function updateAuxLink(){
-var email=$("inEmail").value.trim().normalize("NFKC").replace(/\s/g,"");
+var email=$("inEmail").value.trim().normalize("NFKC").replace(/\s/g,"").replace(/[。、]/g,"."); // 句読点ゆれ（「agentyell。jp」等）はドットへ
 var manual=$("inManualAddr").value.trim().normalize("NFKC");
 var banchi=$("inBanchi").value.trim().normalize("NFKC"); // 番地の全角数字・全角ハイフンを半角へ。地区キー照合が外れないように
 var city=manual||addrCity;
@@ -775,7 +775,7 @@ var av=ageYearsFrom($("inAge").value);
 if(!av||av<1||av>150){ applyError("築年数を入力してください（おおよそで大丈夫です）。",$("inAge")); return; }
 ageYears=String(av);
 }
-var email=$("inEmail").value.trim().normalize("NFKC").replace(/\s/g,"");
+var email=$("inEmail").value.trim().normalize("NFKC").replace(/\s/g,"").replace(/[。、]/g,"."); // 句読点ゆれ（「agentyell。jp」等）はドットへ
 if(!email){ applyError("メールアドレスを入力してください。",$("inEmail")); return; }
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ applyError("正しいメールアドレスを入力してください。",$("inEmail")); return; }
 

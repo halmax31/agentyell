@@ -9,7 +9,7 @@
     var location=document.getElementById('m-location').value.trim().normalize('NFKC');
     var condition=document.getElementById('m-condition').value;
     var services=Array.prototype.map.call(form.querySelectorAll('input[name="services"]:checked'),function(x){return x.value;});
-    var email=document.getElementById('m-email').value.trim().normalize('NFKC').replace(/\s/g,'');
+    var email=document.getElementById('m-email').value.trim().normalize('NFKC').replace(/\s/g,'').replace(/[。、]/g,'.'); // 句読点ゆれ（「agentyell。jp」等）はドットへ
     var tel=document.getElementById('m-tel').value.trim().normalize('NFKC').replace(/[^0-9]/g,'').replace(/^81(?=\d{9,10}$)/,'0');
     if(!location)return showError('物件所在地を入力してください。市区町村・町名だけでも大丈夫です。','m-location');
     if(!condition)return showError('現在の状態を選択してください。分からない場合は「その他・分からない」で大丈夫です。','m-condition');

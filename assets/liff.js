@@ -63,7 +63,7 @@ var LIFF_ID = '2013154328-0TpJdzv3', GAS_ENDPOINT = 'https://script.google.com/m
   document.getElementById('mailaddr').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();document.getElementById('mailbtn').click();}});
   document.getElementById('mailbtn').onclick = function () {
     if(mailSending)return;
-    var email = document.getElementById('mailaddr').value.trim().normalize('NFKC').replace(/\s/g,'');
+    var email = document.getElementById('mailaddr').value.trim().normalize('NFKC').replace(/\s/g,'').replace(/[。、]/g,'.'); // 句読点ゆれ（「agentyell。jp」等）はドットへ
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('mailmsg').textContent='送れなかった…アドレスを確認してね。';document.getElementById('mailaddr').focus();return;}
     mailSending=true;
     var mailBtn = document.getElementById('mailbtn');

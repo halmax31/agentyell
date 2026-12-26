@@ -472,7 +472,7 @@ function doAssess(){
   var em='';
   if(emailMode){
     // お名前・電話番号は任意。メールアドレスだけが必須
-    var em=document.getElementById('f-email').value.trim().normalize('NFKC').replace(/\s/g,'');
+    var em=document.getElementById('f-email').value.trim().normalize('NFKC').replace(/\s/g,'').replace(/[。、]/g,'.'); // 句読点ゆれ（「agentyell。jp」等）はドットへ
     if(!em){funnelEvent('form_submit_error',{reason:'email_missing'});assessError('メールアドレスを入力してください（メールで受け取らない場合は、「査定結果をメールで受け取る」のチェックを外してください）',document.getElementById('f-email'));return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){funnelEvent('form_submit_error',{reason:'email_invalid'});assessError('正しいメールアドレスを入力してください',document.getElementById('f-email'));return;}
   }
