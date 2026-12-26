@@ -1507,3 +1507,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 検証：テスト空間（git worktree）でverify第120節先行追加→4件失敗検出→修正後7981/7981、本番ツリーでも全パス。node --check両JS通過。commit 0658b5dd push済み。
 - 作るたび診断：①ちゃちさ○見た目不変（宣言・上書き順序同一） ②数字・図表○既存維持 ③感覚読み○表示・FAQ・出現アニメーション・フロート表示不変、再訪時のHTML読込が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
 - 本番反映：push直後時点で未反映（about-extra.css／buyer.js／for-agent.js 404、トップ・/about/・/buyer/・/for-agent/ 200、research/ 404維持）。第124〜132弾まとめて再確認要。
+
+## 第133弾：媒体ダッシュボードCSS・スクリプトの外部化
+- 本番反映再確認：第124〜132弾は未反映のまま（taiken.js／form.js／voice.js／home.js／home-hero.js／lp-urenai.css・js／akiya.js／partners.js／kanri-form.js／form-callback.js／results.css・js／lp-area-cases.json／about-extra.css／buyer.js／for-agent.jsとも404、トップ200、research/ 404維持）。
+- 診断：公開ページのインラインは計測前必須分（内部除外ガード・gtag・個人情報URL防御）だけになったため、毎日見る内部ページへ対象を広げた。媒体ダッシュボード（/app/media/）のstyle 2,524字＋script 2,933字が再訪のたびHTML内で再転送・再パースされていた。PWA入口（/app/）はオフラインシェルとしてキャッシュされるためインライン維持が正と判断し対象外。
+- 実行：宣言・処理そのままassets/app-media.css・assets/app-media.jsへ移し、同じ位置の版数付き参照（?v=20261226a）へ置換。HTML 5,948字→579字（約5.4KB削減）、2回目以降は7日キャッシュ再利用。data.json取得（cache:'no-store'）は不変。
+- 検証：テスト空間（git worktree）でverify第121節先行追加→1件失敗検出→修正後8049/8049、本番ツリーでも全パス。node --check通過。commit 8b575c04 push済み。
+- 作るたび診断：①ちゃちさ○見た目不変（宣言同一） ②数字・図表○KPI・バー既存維持 ③感覚読み○表示・取得挙動不変、再訪時のHTML読込が軽くなる ④CTA○内部ページのため導線・計測・文言不変。法務文言/title/meta不変、/akiya/不触。
+- 本番反映：push直後時点で未反映（app-media.css／app-media.js 404、トップ・/app/media/ 200、research/ 404維持）。第124〜133弾まとめて再確認要。
