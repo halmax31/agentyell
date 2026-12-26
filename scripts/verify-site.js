@@ -2073,6 +2073,42 @@ for (const p of PAGES) {
   else pass(`${p}: diag版数 OK`);
 }
 
+
+section('82. エリア相場・現在地相場の市別取得と池田市判定');
+{
+  // エリア11ページ（district.js）は表示中の1市だけ、現在地相場（geo-area.js）は
+  // 判定した1市だけなのに全11市町258KBを読んでいた。市別分割JSON（1〜70KB）へ。
+  // あわせて現在地判定の市区町村コード表から池田市（27204）が漏れ、
+  // メイン11エリア内なのに「エリア外」と表示されていた穴を是正。
+  const district = fs.readFileSync(path.join(ROOT, 'assets/district.js'), 'utf8');
+  const geo = fs.readFileSync(path.join(ROOT, 'assets/geo-area.js'), 'utf8');
+  const bake = fs.readFileSync(path.join(ROOT, 'scripts/bake-area-p0.js'), 'utf8');
+  const problems = [];
+  if (district.includes("fetch('/assets/data/district-stats.json')")) problems.push('districtが全市町JSONを取得');
+  if (!district.includes("fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json')")) problems.push('districtの市別取得なし');
+  if (geo.includes("fetch('/assets/data/district-stats.json')")) problems.push('geoが全市町JSONを取得');
+  if (!geo.includes("fetch('/assets/data/district/' + encodeURIComponent(info.key) + '.json')")) problems.push('geoの市別取得なし');
+  if (!bake.includes('district.js?v=20261226b')) problems.push('生成器のdistrict版数が旧い');
+  // メイン11市・町の判定コード（政令市は先頭3桁）が全てあること
+  const codes = ['28217', '28301', '28214', '28207', '28202', '28204', '27215', '27204'];
+  for (const code of codes) if (!geo.includes("'" + code + "'")) problems.push(`geo判定コード${code}なし`);
+  for (const ward of ['281', '271', '261']) if (!geo.includes("'" + ward + "'")) problems.push(`geo政令市コード${ward}なし`);
+  for (const slug of ['kawanishi', 'inagawa', 'takarazuka', 'itami', 'amagasaki', 'nishinomiya', 'kobe', 'osaka', 'neyagawa', 'kyoto', 'ikeda']) {
+    if (!geo.includes("key: '" + slug + "'")) problems.push(`geoに${slug}なし`);
+    if (!fs.existsSync(path.join(ROOT, 'assets/data/district', slug + '.json'))) problems.push(`${slug}: 分割JSONなし`);
+  }
+  if (problems.length === 0) pass('エリア相場・現在地相場の市別取得と池田市判定 OK');
+  else fail(`エリア相場・現在地相場の市別取得: ${problems.join(', ')}`);
+}
+for (const p of PAGES) {
+  const text = readPage(p);
+  const bad = [];
+  if (text.includes('district.js?v=') && !text.includes('district.js?v=20261226b')) bad.push('district版数');
+  if (text.includes('geo-area.js?v=') && !text.includes('geo-area.js?v=20261226b')) bad.push('geo-area版数');
+  if (bad.length) fail(`${p}: ${bad.join('・')}が20261226bでない`);
+  else pass(`${p}: district/geo-area版数 OK`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

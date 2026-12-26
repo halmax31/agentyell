@@ -1,5 +1,5 @@
 /* 地区別相場（簡易計算＋地区別単価一覧）
- * データ: /assets/data/district-stats.json（国土交通省「不動産情報ライブラリ」の取引価格情報を集計した統計キャッシュの焼き込み）
+ * データ: /assets/data/district/<slug>.json（市別分割。国土交通省「不動産情報ライブラリ」の取引価格情報を集計した統計キャッシュの焼き込み）
  * 使い方: 計算カードに data-district-calc data-city="<slug>"、一覧の section に data-district-table data-city="<slug>" を付ける。
  */
 (function () {
@@ -25,11 +25,10 @@
     return v.toLocaleString('ja-JP', { minimumFractionDigits: (v % 1 === 0 ? 0 : 1), maximumFractionDigits: 1 }) + '万円';
   };
 
-  fetch('/assets/data/district-stats.json')
-    .then(function (r) { if (!r.ok) throw new Error('district-stats: HTTP ' + r.status); return r.json(); })
-    .then(function (data) {
-      var city = data && data.cities ? data.cities[slug] : null;
-      if (!city) return;
+  fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json')
+    .then(function (r) { if (!r.ok) throw new Error('district: HTTP ' + r.status); return r.json(); })
+    .then(function (city) {
+      if (!city || !city.districts) return;
       if (calcRoot) { try { initCalc(calcRoot, city.districts, fmt, man, city.city); } catch (e) { /* 他の機能を止めない */ } }
       if (tableRoot) { try { initTable(tableRoot, city.districts, fmt); } catch (e) { /* 同上 */ } }
     })

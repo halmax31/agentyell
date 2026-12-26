@@ -14,7 +14,8 @@
     '28207': { city: '伊丹市', key: 'itami' },
     '28202': { city: '尼崎市', key: 'amagasaki' },
     '28204': { city: '西宮市', key: 'nishinomiya' },
-    '27215': { city: '寝屋川市', key: 'neyagawa' }
+    '27215': { city: '寝屋川市', key: 'neyagawa' },
+    '27204': { city: '池田市', key: 'ikeda' }
   };
   // 政令市は区ごとに市区町村コードが振られるため先頭3桁で判定
   var WARD3 = {
@@ -136,10 +137,9 @@
               btn.textContent = '現在地の相場を見る';
               return;
             }
-            return fetch('/assets/data/district-stats.json')
-              .then(function (r) { return r.json(); })
-              .then(function (data) {
-                var cityData = data.cities[info.key];
+            return fetch('/assets/data/district/' + encodeURIComponent(info.key) + '.json')
+              .then(function (r) { if (!r.ok) throw new Error('district: HTTP ' + r.status); return r.json(); })
+              .then(function (cityData) {
                 var districts = (cityData && cityData.districts) || [];
                 // 京都市は地区データが学区単位のため地区照合をしない
                 var d = info.key === 'kyoto' ? null : findDistrict(districts, res.lv01Nm);
