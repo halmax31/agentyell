@@ -132,9 +132,12 @@
   var cache = {};
   function loadCity(slug) {
     if (cache[slug]) return cache[slug];
-    cache[slug] = fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json').then(function (r) {
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+    cache[slug] = fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json', controller ? { signal: controller.signal } : undefined).then(function (r) {
+      clearTimeout(timer);
       if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
-    }).catch(function (err) { delete cache[slug]; throw err; }); // 失敗をキャッシュせず、選び直せば再取得できる
+    }).catch(function (err) { clearTimeout(timer); delete cache[slug]; throw err; }); // 失敗をキャッシュせず、選び直せば再取得できる
     return cache[slug];
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-lp-dist]'), function (root) {
@@ -320,10 +323,12 @@
     function ensure() {
       if (data) return Promise.resolve();
       if (!loading) {
-        loading = fetch('/assets/data/lp-area-cases.json?v=20261226a')
-          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        var controller = ('AbortController' in window) ? new AbortController() : null;
+        var timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+        loading = fetch('/assets/data/lp-area-cases.json?v=20261226a', controller ? { signal: controller.signal } : undefined)
+          .then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error(r.status); return r.json(); })
           .then(function (d) { data = d; })
-          .catch(function () { loading = null; sel.value = shown; });
+          .catch(function () { clearTimeout(timer); loading = null; sel.value = shown; });
       }
       return loading;
     }

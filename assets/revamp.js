@@ -25,12 +25,16 @@
   /* 市別データ取得（表示中の市だけ。失敗時は次回リトライできるよう戻す） */
   function loadCityStats(slug) {
     if (cityCache[slug]) return cityCache[slug];
-    cityCache[slug] = fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json')
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 10000) : null;
+    cityCache[slug] = fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json', controller ? { signal: controller.signal } : undefined)
       .then(function (res) {
+        clearTimeout(timer);
         if (!res.ok) throw new Error('district: HTTP ' + res.status);
         return res.json();
       })
       .catch(function (err) {
+        clearTimeout(timer);
         delete cityCache[slug];
         throw err;
       });

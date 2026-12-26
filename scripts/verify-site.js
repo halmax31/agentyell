@@ -2120,7 +2120,7 @@ section('83. ランキングの相場データ市別取得');
   const revamp = fs.readFileSync(path.join(ROOT, 'assets/revamp.js'), 'utf8');
   const problems = [];
   if (revamp.includes("fetch('/assets/data/district-stats.json')")) problems.push('revampが全市町JSONを取得');
-  if (!revamp.includes("fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json')")) problems.push('revampの市別取得なし');
+  if (!revamp.includes("fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json',")) problems.push('revampの市別取得なし');
   if (!revamp.includes('request !== requestSeq')) problems.push('連打時の競合防止なし');
   if (!revamp.includes('delete cityCache[slug]')) problems.push('失敗キャッシュ解除なし');
   for (const slug of ['kawanishi', 'inagawa', 'takarazuka', 'itami', 'amagasaki', 'nishinomiya', 'kobe', 'osaka', 'neyagawa', 'kyoto', 'ikeda']) {
@@ -2133,7 +2133,7 @@ section('83. ランキングの相場データ市別取得');
 }
 for (const p of PAGES) {
   const text = readPage(p);
-  if (text.includes('revamp.js?v=') && !text.includes('revamp.js?v=20261226b')) fail(`${p}: revamp版数が20261226bでない`);
+  if (text.includes('revamp.js?v=') && !text.includes('revamp.js?v=20261226c')) fail(`${p}: revamp版数が20261226bでない`);
   else pass(`${p}: revamp版数 OK`);
 }
 
@@ -3463,12 +3463,12 @@ section('119. LP地域取引事例データの外部化・遅延取得');
     if(!text.includes('data-lp-ac')) problems.push(p+' 事例ウィジェットなし');
   }
   const lpjs=fs.readFileSync(path.join(ROOT,'assets/lp.js'),'utf8');
-  if(!lpjs.includes("fetch('/assets/data/lp-area-cases.json?v=20261226a')")) problems.push('lp.js 遅延取得なし');
+  if(!lpjs.includes("fetch('/assets/data/lp-area-cases.json?v=20261226a',")) problems.push('lp.js 遅延取得なし');
   if(lpjs.includes('lp-ac-data')) problems.push('lp.js インライン参照残存');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
   if(!gen.includes('assets/data/lp-area-cases.json')) problems.push('build-lp.js JSON書出未同期');
   if(gen.includes('lp-ac-data')) problems.push('build-lp.js インラインJSON残存');
-  if(!gen.includes('/assets/lp.js?v=20261226c')) problems.push('build-lp.js lp.js版数未同期');
+  if(!gen.includes('/assets/lp.js?v=20261226d')) problems.push('build-lp.js lp.js版数未同期');
   if(problems.length===0) pass('LP地域取引事例データの外部化・遅延取得 OK');
   else fail(`LP地域取引事例データの外部化・遅延取得: ${problems.slice(0,8).join(', ')}`);
 }
@@ -3476,7 +3476,7 @@ for(const p of PAGES){
   const text=readPage(p);
   const inline=(text.match(/lp-ac-data/g)||[]).length;
   const isLp=p.startsWith('lp/');
-  const v=(text.match(/\/assets\/lp\.js\?v=20261226c/g)||[]).length;
+  const v=(text.match(/\/assets\/lp\.js\?v=20261226d/g)||[]).length;
   const ok=inline===0&&(isLp?v===1:v===0);
   if(!ok) fail(`${p}: lp-ac-data/lp.js版数が想定外 (${inline}/${v})`);
   else pass(`${p}: lp-ac-data/lp.js版数 OK`);
@@ -4012,7 +4012,7 @@ section('135. LP地区データ取得失敗時の再試行');
   let refs=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    refs+=(text.match(/\/assets\/lp\.js\?v=20261226c/g)||[]).length;
+    refs+=(text.match(/\/assets\/lp\.js\?v=20261226d/g)||[]).length;
     if(text.includes('/assets/lp.js?v=20261226b')) problems.push(f+' lp旧版数残存');
   }
   if(refs!==11) problems.push('lp新版参照が11でない: '+refs);
@@ -4192,6 +4192,48 @@ for(const p of PAGES){
   const text=readPage(p);
   if(text.includes('/assets/diag-loader.js?v=20261226c')) fail(`${p}: diag-loader旧版数残存`);
   else pass(`${p}: diag-loader旧版数なし OK`);
+}
+
+
+section('143. ランキング・LP地区データ取得のタイムアウト');
+{
+  const problems=[];
+  const revamp=fs.readFileSync(path.join(ROOT,'assets/revamp.js'),'utf8');
+  const rseg=revamp.slice(revamp.indexOf('function loadCityStats'),revamp.indexOf('function formatNumber'));
+  if(!rseg.includes('AbortController')) problems.push('revamp.js AbortControllerなし');
+  if(!rseg.includes('controller.abort()')) problems.push('revamp.js タイムアウト中断なし');
+  if(!rseg.includes('clearTimeout(timer)')) problems.push('revamp.js タイマー解除なし');
+  const lp=fs.readFileSync(path.join(ROOT,'assets/lp.js'),'utf8');
+  const lseg=lp.slice(lp.indexOf('function loadCity(slug)'),lp.indexOf("document.querySelectorAll('[data-lp-dist]')"));
+  if(!lseg.includes('AbortController')) problems.push('lp.js loadCity AbortControllerなし');
+  if(!lseg.includes('controller.abort()')) problems.push('lp.js loadCity タイムアウト中断なし');
+  if(!lseg.includes('clearTimeout(timer)')) problems.push('lp.js loadCity タイマー解除なし');
+  const aseg=lp.slice(lp.indexOf('function ensure()'));
+  if(!aseg.includes('AbortController')) problems.push('lp.js ensure AbortControllerなし');
+  if(!aseg.includes('controller.abort()')) problems.push('lp.js ensure タイムアウト中断なし');
+  if(!aseg.includes('clearTimeout(timer)')) problems.push('lp.js ensure タイマー解除なし');
+  const {execSync}=require('child_process');
+  const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
+  let rrefs=0,lrefs=0;
+  for(const f of htmlFiles){
+    const text=fs.readFileSync(path.join(ROOT,f),'utf8');
+    rrefs+=(text.match(/\/assets\/revamp\.js\?v=20261226c/g)||[]).length;
+    lrefs+=(text.match(/\/assets\/lp\.js\?v=20261226d/g)||[]).length;
+    if(text.includes('/assets/revamp.js?v=20261226b')) problems.push(f+' revamp旧版数残存');
+    if(text.includes('/assets/lp.js?v=20261226c')) problems.push(f+' lp旧版数残存');
+  }
+  if(rrefs!==14) problems.push('revamp新版参照が14でない: '+rrefs);
+  if(lrefs!==11) problems.push('lp新版参照が11でない: '+lrefs);
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
+  if(!gen.includes('/assets/lp.js?v=20261226d')) problems.push('build-lp.js lp新版数なし');
+  if(gen.includes('/assets/lp.js?v=20261226c')) problems.push('build-lp.js lp旧版数残存');
+  if(problems.length===0) pass('ランキング・LP地区データ取得のタイムアウト OK');
+  else fail(`ランキング・LP地区データタイムアウト: ${problems.slice(0,8).join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/revamp.js?v=20261226b')||text.includes('/assets/lp.js?v=20261226c')) fail(`${p}: ランキング・LP旧版数残存`);
+  else pass(`${p}: ランキング・LP旧版数なし OK`);
 }
 
 
