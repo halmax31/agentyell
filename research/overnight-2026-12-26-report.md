@@ -1564,3 +1564,11 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・フロートボタンの出方（閾値400px）不変、スクロール処理が軽くなり復元時も状態が合う ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文は版数行のみ。
 - 本番反映：push直後時点で未反映（float-btn.jsは旧内容、line-admin.css／liff.js 404、トップ200・research/ 404維持）。第135〜139弾まとめて再確認要。
 - **第140弾**: 残りフロート・進捗スクロールのrAF間引き・要素キャッシュ・初期状態反映（単独ページ6件voice/home/buyer/akiya/partners/for-agentのフロート表示とエリア11ページの進捗バーが、スクロール毎にgetElementById検索・rAFなし・復元位置で初期状態不一致だった。第139弾の同型を全範囲へ。要素を1回だけ取得しpassive+rAF間引き、初期判定追加、閾値500/600/400/500/400/400px・見た目・計測・文言不変、版数20261226bを17ページ＋bake-area-p0生成器へ、verify第128節で8525/8525、commit 9a661c3f push済み）。本番反映再確認：第135〜139弾は未反映のまま（line-admin.css/js・liff.css/js 404、float-btn.js旧内容、トップ200・research/ 404維持）。法務文言/title/meta不変。
+
+## 第141弾 共通スクロールのrAF間引き・CTA二重登録解消
+- 本番反映再確認：第135〜140弾は未反映のまま（line-admin.css／line-admin.js／liff.css／liff.js 404、トップdiag-loader deferなし・体験査定フォント同期stylesheetのまま・float-btn.js旧内容、トップ200・research/ 404維持）。デプロイ遅れ継続。
+- 診断：第139・140弾でフロート系は間引き済みだが、共通JSのスクロール処理が残っていた。megamenu.jsはスマホ固定CTA表示（initCta）が2つのIIFEに複製され、255ページで同じバーの表示判定リスナーが二重登録されていた。diag.jsのFAB吹き出し判定（260ページ）、district.jsの表フェード判定（scrollWidth/clientWidthのレイアウト読み付き、エリア11ページ）、taiken.jsのナビ固定判定、track.jsのスクロール深度計測（scrollHeight読み付き、268ページ）もスクロールイベント毎に実行されていた。離脱アンケートのスクロール判定は回数カウントが仕様のため対象外とした。
+- 実行：megamenuの重複initCtaを1つに統合し、残り4件と合わせて全てpassive＋requestAnimationFrame間引き（1フレーム1回判定）へ。閾値（CTA300px・FAB240/560px・ナビ520px）・計測イベント・見た目・文言は不変。版数更新：megamenu 20261226d（255ページ）、track 20261226s（268ページ）、diag-loader 20261226b（260ページ、diag.js自体は20261226n）、district 20261226c（11ページ、生成器bake-area-p0同期）、taiken 20261226b。
+- 検証：テスト空間（git worktree）でverify第129節先行追加→61件失敗検出→修正後8593/8593、本番ツリーでも全パス。対象JS6本ともnode --check通過。commit 71720eb6 push済み（他作業research除外）。
+- 作るたび診断：①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○表示・CTA・吹き出し・ナビの出方不変、スクロール処理が軽くなる ④CTA○導線・計測・文言不変。法務文言/title/meta不変、/akiya/本文は版数行のみ。
+- 本番反映：push直後時点で未反映（トップmegamenu版数cのまま、line-admin.css／liff.js 404、トップ200・research/ 404維持）。第135〜141弾まとめて再確認要。
