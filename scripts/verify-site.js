@@ -2092,7 +2092,7 @@ section('82. エリア相場・現在地相場の市別取得と池田市判定'
   if (!district.includes("fetch('/assets/data/district/' + encodeURIComponent(slug) + '.json',")) problems.push('districtの市別取得なし');
   if (geo.includes("fetch('/assets/data/district-stats.json')")) problems.push('geoが全市町JSONを取得');
   if (!geo.includes("fetch('/assets/data/district/' + encodeURIComponent(info.key) + '.json', fetchOpt)")) problems.push('geoの市別取得なし');
-  if (!bake.includes('district.js?v=20261226g')) problems.push('生成器のdistrict版数が旧い');
+  if (!bake.includes('district.js?v=20261226h')) problems.push('生成器のdistrict版数が旧い');
   // メイン11市・町の判定コード（政令市は先頭3桁）が全てあること
   const codes = ['28217', '28301', '28214', '28207', '28202', '28204', '27215', '27204'];
   for (const code of codes) if (!geo.includes("'" + code + "'")) problems.push(`geo判定コード${code}なし`);
@@ -2107,7 +2107,7 @@ section('82. エリア相場・現在地相場の市別取得と池田市判定'
 for (const p of PAGES) {
   const text = readPage(p);
   const bad = [];
-  if (text.includes('district.js?v=') && !text.includes('district.js?v=20261226g')) bad.push('district版数');
+  if (text.includes('district.js?v=') && !text.includes('district.js?v=20261226h')) bad.push('district版数');
   if (text.includes('geo-area.js?v=') && !text.includes('geo-area.js?v=20261226c')) bad.push('geo-area版数');
   if (bad.length) fail(`${p}: ${bad.join('・')}が20261226bでない`);
   else pass(`${p}: district/geo-area版数 OK`);
@@ -3190,19 +3190,19 @@ section('111. 地区ミニ査定共通スクリプトの外部化');
   ];
   for(const page of miniPages){
     const text=fs.readFileSync(path.join(ROOT,page),'utf8');
-    const n=(text.match(/\/assets\/data-mini\.js\?v=20261226b/g)||[]).length;
+    const n=(text.match(/\/assets\/data-mini\.js\?v=20261226c/g)||[]).length;
     if(n!==1) problems.push(page+' data-mini.js参照が1件でない: '+n);
     if(text.includes('var med=')) problems.push(page+' インラインミニ査定スクリプト残存');
     for(const attr of ['data-med=','data-lo=','data-hi=','data-show-range=','data-form=','data-district=']) if(!text.includes(attr)) problems.push(page+' '+attr+'なし');
   }
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8');
-  if(!gen.includes('/assets/data-mini.js?v=20261226b')) problems.push('bake-data.js未同期');
+  if(!gen.includes('/assets/data-mini.js?v=20261226c')) problems.push('bake-data.js未同期');
   if(problems.length===0) pass('地区ミニ査定共通スクリプトの外部化 OK');
   else fail(`地区ミニ査定共通スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const n=(text.match(/\/assets\/data-mini\.js\?v=20261226b/g)||[]).length;
+  const n=(text.match(/\/assets\/data-mini\.js\?v=20261226c/g)||[]).length;
   const mini=['data/amagasaki/osho-nishimachi/index.html','data/kawanishi/higashi-tada/index.html','data/kawanishi/hiuchi/index.html','data/kawanishi/kamo/index.html','data/kawanishi/kushiro/index.html','data/kawanishi/minami-hanayashiki/index.html','data/kawanishi/nishitada/index.html','data/kawanishi/seiwadai-higashi/index.html','data/kawanishi/seiwadai-nishi/index.html','data/kawanishi/tadain/index.html','data/kyoto/higashiyama-fukuine-kakinomotocho/index.html','data/osaka/ikuno-tsuruhashi/index.html'];
   const ok = mini.includes(p) ? n===1 : n===0;
   if(!ok) fail(`${p}: data-mini.js参照が想定外 (${n})`);
@@ -3215,8 +3215,8 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
 {
   const problems=[];
   const specs=[
-    {page:'taiken/index.html',js:'assets/taiken.js',href:'/assets/taiken.js?v=20261226j',min:33000,max:40000,needles:['taiken-result-line','resultCtaHTML','aeScrollBehavior','stepQ'],inline:'resultCtaHTML'},
-    {page:'form/index.html',js:'assets/form.js',href:'/assets/form.js?v=20261226g',min:33000,max:40000,needles:['aeScrollBehavior','assess-err','aria-invalid','prec-track'],inline:'function aeScrollBehavior'}
+    {page:'taiken/index.html',js:'assets/taiken.js',href:'/assets/taiken.js?v=20261226k',min:33000,max:40000,needles:['taiken-result-line','resultCtaHTML','aeScrollBehavior','stepQ'],inline:'resultCtaHTML'},
+    {page:'form/index.html',js:'assets/form.js',href:'/assets/form.js?v=20261226h',min:33000,max:40000,needles:['aeScrollBehavior','assess-err','aria-invalid','prec-track'],inline:'function aeScrollBehavior'}
   ];
   for(const sp of specs){
     const jsPath=path.join(ROOT,sp.js);
@@ -3236,8 +3236,8 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const t=(text.match(/\/assets\/taiken\.js\?v=20261226j/g)||[]).length;
-  const f=(text.match(/\/assets\/form\.js\?v=20261226g/g)||[]).length;
+  const t=(text.match(/\/assets\/taiken\.js\?v=20261226k/g)||[]).length;
+  const f=(text.match(/\/assets\/form\.js\?v=20261226h/g)||[]).length;
   const ok=(p==='taiken/index.html'?t===1:t===0)&&(p==='form/index.html'?f===1:f===0);
   if(!ok) fail(`${p}: taiken.js/form.js参照が想定外 (${t}/${f})`);
   else pass(`${p}: taiken.js/form.js参照 OK`);
@@ -3274,7 +3274,7 @@ section('114. トップスクリプトの外部化');
 {
   const problems=[];
   const specs=[
-    {js:'assets/home-hero.js',needles:['hdInput','district_search','district-search.json'],min:3000,max:5500,href:'/assets/home-hero.js?v=20261226e',inline:'trackSearch'},
+    {js:'assets/home-hero.js',needles:['hdInput','district_search','district-search.json'],min:3000,max:5500,href:'/assets/home-hero.js?v=20261226f',inline:'trackSearch'},
     {js:'assets/home.js',needles:['cb-form-top','callback_submit','hero-nums b','float'],min:3200,max:5500,href:'/assets/home.js?v=20261226e',inline:'cb-form-top'},
   ];
   for(const sp of specs){
@@ -3297,7 +3297,7 @@ section('114. トップスクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const h=(text.match(/\/assets\/home-hero\.js\?v=20261226e/g)||[]).length;
+  const h=(text.match(/\/assets\/home-hero\.js\?v=20261226f/g)||[]).length;
   const m=(text.match(/\/assets\/home\.js\?v=20261226e/g)||[]).length;
   const ok=p==='index.html'?(h===1&&m===1):(h===0&&m===0);
   if(!ok) fail(`${p}: home.js参照が想定外 (${h}/${m})`);
@@ -3356,7 +3356,7 @@ section('116. 空き家・パートナースクリプトの外部化');
       if(js.length<sp.min||js.length>sp.max) problems.push(sp.js+'容量が想定外: '+js.length);
     }
     const text=fs.readFileSync(path.join(ROOT,sp.page),'utf8');
-    const href='/'+sp.js+'?v='+(sp.js.includes('partners')?'20261226d':'20261226f');
+    const href='/'+sp.js+'?v='+(sp.js.includes('partners')?'20261226d':'20261226g');
     const n=text.split('<script src="'+href+'" defer></script>').length-1;
     if(n!==1) problems.push(sp.page+' '+href+'参照が1件でない: '+n);
     if(text.includes(sp.inline)) problems.push(sp.page+' インラインスクリプト残存');
@@ -3366,7 +3366,7 @@ section('116. 空き家・パートナースクリプトの外部化');
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const a=(text.match(/\/assets\/akiya\.js\?v=20261226f/g)||[]).length;
+  const a=(text.match(/\/assets\/akiya\.js\?v=20261226g/g)||[]).length;
   const q=(text.match(/\/assets\/partners\.js\?v=20261226d/g)||[]).length;
   const ok=(p==='akiya/index.html'?a===1:a===0)&&(p==='partners/index.html'?q===1:q===0);
   if(!ok) fail(`${p}: akiya.js/partners.js参照が想定外 (${a}/${q})`);
@@ -3468,7 +3468,7 @@ section('119. LP地域取引事例データの外部化・遅延取得');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
   if(!gen.includes('assets/data/lp-area-cases.json')) problems.push('build-lp.js JSON書出未同期');
   if(gen.includes('lp-ac-data')) problems.push('build-lp.js インラインJSON残存');
-  if(!gen.includes('/assets/lp.js?v=20261226g')) problems.push('build-lp.js lp.js版数未同期');
+  if(!gen.includes('/assets/lp.js?v=20261226h')) problems.push('build-lp.js lp.js版数未同期');
   if(problems.length===0) pass('LP地域取引事例データの外部化・遅延取得 OK');
   else fail(`LP地域取引事例データの外部化・遅延取得: ${problems.slice(0,8).join(', ')}`);
 }
@@ -3476,7 +3476,7 @@ for(const p of PAGES){
   const text=readPage(p);
   const inline=(text.match(/lp-ac-data/g)||[]).length;
   const isLp=p.startsWith('lp/');
-  const v=(text.match(/\/assets\/lp\.js\?v=20261226g/g)||[]).length;
+  const v=(text.match(/\/assets\/lp\.js\?v=20261226h/g)||[]).length;
   const ok=inline===0&&(isLp?v===1:v===0);
   if(!ok) fail(`${p}: lp-ac-data/lp.js版数が想定外 (${inline}/${v})`);
   else pass(`${p}: lp-ac-data/lp.js版数 OK`);
@@ -3712,7 +3712,7 @@ section('126. 同期外部スクリプト全廃（consent.jsのみ例外・LIFF 
     if(text.indexOf('sdk.js')>text.indexOf(consumer)) problems.push(page+' 消費側がSDKより前');
   }
   // 生成器がdefer形式を出力すること（再生成で戻らない）
-  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226c" defer'],['scripts/bake-data.js','data-mini.js?v=20261226b" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226d" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226c" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
+  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226c" defer'],['scripts/bake-data.js','data-mini.js?v=20261226c" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226d" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226c" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
   for(const [g,needle] of gens){
     const gen=fs.readFileSync(path.join(ROOT,g),'utf8');
     if(!gen.includes(needle)) problems.push(g+' がdefer形式を出力しない: '+needle);
@@ -3785,7 +3785,7 @@ section('128. 残りフロート・進捗スクロールのrAF間引き・要素
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
     for(const k of Object.keys(refs)){
-      refs[k]+=(text.match(new RegExp('/assets/'+k+'\\.js\\?v=20261226[bcdef]','g'))||[]).length;
+      refs[k]+=(text.match(new RegExp('/assets/'+k+'\\.js\\?v=20261226[bcdefg]','g'))||[]).length;
       if(text.includes('/assets/'+k+'.js?v=20261226a')) problems.push(f+' '+k+'.js旧版数残存');
     }
   }
@@ -3829,7 +3829,7 @@ section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={megamenu:0,track:0,district:0,'diag-loader':0,taiken:0};
-  const newV={megamenu:'20261226d',track:'20261226u',district:'20261226g','diag-loader':'20261226e',taiken:'20261226j'};
+  const newV={megamenu:'20261226d',track:'20261226u',district:'20261226h','diag-loader':'20261226e',taiken:'20261226k'};
   const oldV={megamenu:'20261226c',track:'20261226r',district:'20261226b','diag-loader':'20261226b',taiken:'20261226c'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
@@ -3841,7 +3841,7 @@ section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
   const want={megamenu:255,track:268,district:11,'diag-loader':260,taiken:1};
   for(const k of Object.keys(want)) if(refs[k]!==want[k]) problems.push(k+'.js新版参照が'+want[k]+'でない: '+refs[k]);
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen.includes('district.js?v=20261226g')) problems.push('bake-area-p0.jsがdistrict新版数を出力しない');
+  if(!gen.includes('district.js?v=20261226h')) problems.push('bake-area-p0.jsがdistrict新版数を出力しない');
   if(problems.length===0) pass('共通スクロールのrAF間引き・CTA二重登録解消 OK');
   else fail(`共通スクロール: ${problems.slice(0,8).join(', ')}`);
 }
@@ -3864,7 +3864,7 @@ section('130. 出現アニメーションの監視解除・非対応フォール
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={'area-reveal':0,akiya:0,voice:0,partners:0,'for-agent':0};
-  const newV={'area-reveal':'20261226b',akiya:'20261226f',voice:'20261226e',partners:'20261226d','for-agent':'20261226c'};
+  const newV={'area-reveal':'20261226b',akiya:'20261226g',voice:'20261226e',partners:'20261226d','for-agent':'20261226c'};
   const oldV={'area-reveal':'20261226a',akiya:'20261226b',voice:'20261226b',partners:'20261226c','for-agent':'20261226b'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
@@ -3959,7 +3959,7 @@ section('133. 自動再生ループのタブ非表示停止');
     if(!js.includes('document.hidden')) problems.push(f+' document.hidden判定なし');
   }
   const tk=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
-  if(!tk.includes('/assets/taiken.js?v=20261226j')) problems.push('taiken.js新版参照なし');
+  if(!tk.includes('/assets/taiken.js?v=20261226k')) problems.push('taiken.js新版参照なし');
   if(tk.includes('/assets/taiken.js?v=20261226b')) problems.push('taiken.js旧版数残存');
   const ur=fs.readFileSync(path.join(ROOT,'lp/urenai/index.html'),'utf8');
   if(!ur.includes('/assets/lp-urenai.js?v=20261226b')) problems.push('lp-urenai.js新版参照なし');
@@ -4012,7 +4012,7 @@ section('135. LP地区データ取得失敗時の再試行');
   let refs=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    refs+=(text.match(/\/assets\/lp\.js\?v=20261226g/g)||[]).length;
+    refs+=(text.match(/\/assets\/lp\.js\?v=20261226h/g)||[]).length;
     if(text.includes('/assets/lp.js?v=20261226b')) problems.push(f+' lp旧版数残存');
   }
   if(refs!==11) problems.push('lp新版参照が11でない: '+refs);
@@ -4039,12 +4039,12 @@ section('136. 地区データ取得失敗時の再試行');
   let refs=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    refs+=(text.match(/\/assets\/district\.js\?v=20261226g/g)||[]).length;
+    refs+=(text.match(/\/assets\/district\.js\?v=20261226h/g)||[]).length;
     if(text.includes('/assets/district.js?v=20261226c')) problems.push(f+' district旧版数残存');
   }
   if(refs!==11) problems.push('district新版参照が11でない: '+refs);
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen.includes('district.js?v=20261226g')) problems.push('bake-area-p0.js district新版数なし');
+  if(!gen.includes('district.js?v=20261226h')) problems.push('bake-area-p0.js district新版数なし');
   if(problems.length===0) pass('地区データ取得失敗時の再試行 OK');
   else fail(`地区データ再試行: ${problems.slice(0,8).join(', ')}`);
 }
@@ -4064,7 +4064,7 @@ section('137. トップ地区検索の読込前送信');
   if(!js.includes('load().then(judge)')) problems.push('home-hero.js 読込後判定なし');
   if(!js.includes('地区データを読み込めませんでした')) problems.push('home-hero.js 失敗案内なし');
   const idx=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-  if(!idx.includes('/assets/home-hero.js?v=20261226e')) problems.push('index.html home-hero新版数なし');
+  if(!idx.includes('/assets/home-hero.js?v=20261226f')) problems.push('index.html home-hero新版数なし');
   if(idx.includes('/assets/home-hero.js?v=20261226a')) problems.push('index.html home-hero旧版数残存');
   if(problems.length===0) pass('トップ地区検索の読込前送信 OK');
   else fail(`トップ地区検索読込前送信: ${problems.join(', ')}`);
@@ -4087,9 +4087,9 @@ section('138. 郵便番号検索の競合是正');
   if(!taiken.includes('lastZip="";')) problems.push('taiken.js 削除時のlastZip初期化なし');
   if(!taiken.includes('if(!r.ok)throw new Error("HTTP "+r.status)')) problems.push('taiken.js HTTP判定なし');
   const fh=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
-  if(!fh.includes('/assets/form.js?v=20261226g')) problems.push('form/index.html form新版数なし');
+  if(!fh.includes('/assets/form.js?v=20261226h')) problems.push('form/index.html form新版数なし');
   const th=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
-  if(!th.includes('/assets/taiken.js?v=20261226j')) problems.push('taiken/index.html taiken新版数なし');
+  if(!th.includes('/assets/taiken.js?v=20261226k')) problems.push('taiken/index.html taiken新版数なし');
   if(problems.length===0) pass('郵便番号検索の競合是正 OK');
   else fail(`郵便番号検索競合: ${problems.join(', ')}`);
 }
@@ -4127,7 +4127,7 @@ section('140. トップ地区検索の取得タイムアウト');
   if(!js.includes('controller.abort()')) problems.push('home-hero.js タイムアウト中断なし');
   if(!js.includes('clearTimeout(timer)')) problems.push('home-hero.js タイマー解除なし');
   const idx=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-  if(!idx.includes('/assets/home-hero.js?v=20261226e')) problems.push('index.html home-hero新版数なし');
+  if(!idx.includes('/assets/home-hero.js?v=20261226f')) problems.push('index.html home-hero新版数なし');
   if(problems.length===0) pass('トップ地区検索の取得タイムアウト OK');
   else fail(`トップ地区検索タイムアウト: ${problems.join(', ')}`);
 }
@@ -4150,12 +4150,12 @@ section('141. 地区データ取得のタイムアウト');
   let refs=0;
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
-    refs+=(text.match(/\/assets\/district\.js\?v=20261226g/g)||[]).length;
+    refs+=(text.match(/\/assets\/district\.js\?v=20261226h/g)||[]).length;
     if(text.includes('/assets/district.js?v=20261226d')) problems.push(f+' district旧版数残存');
   }
   if(refs!==11) problems.push('district新版参照が11でない: '+refs);
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen.includes('district.js?v=20261226g')) problems.push('bake-area-p0.js district新版数なし');
+  if(!gen.includes('district.js?v=20261226h')) problems.push('bake-area-p0.js district新版数なし');
   if(problems.length===0) pass('地区データ取得のタイムアウト OK');
   else fail(`地区データタイムアウト: ${problems.slice(0,8).join(', ')}`);
 }
@@ -4218,14 +4218,14 @@ section('143. ランキング・LP地区データ取得のタイムアウト');
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
     rrefs+=(text.match(/\/assets\/revamp\.js\?v=20261226e/g)||[]).length;
-    lrefs+=(text.match(/\/assets\/lp\.js\?v=20261226g/g)||[]).length;
+    lrefs+=(text.match(/\/assets\/lp\.js\?v=20261226h/g)||[]).length;
     if(text.includes('/assets/revamp.js?v=20261226b')) problems.push(f+' revamp旧版数残存');
     if(text.includes('/assets/lp.js?v=20261226c')) problems.push(f+' lp旧版数残存');
   }
   if(rrefs!==14) problems.push('revamp新版参照が14でない: '+rrefs);
   if(lrefs!==11) problems.push('lp新版参照が11でない: '+lrefs);
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
-  if(!gen.includes('/assets/lp.js?v=20261226g')) problems.push('build-lp.js lp新版数なし');
+  if(!gen.includes('/assets/lp.js?v=20261226h')) problems.push('build-lp.js lp新版数なし');
   if(gen.includes('/assets/lp.js?v=20261226c')) problems.push('build-lp.js lp旧版数残存');
   if(problems.length===0) pass('ランキング・LP地区データ取得のタイムアウト OK');
   else fail(`ランキング・LP地区データタイムアウト: ${problems.slice(0,8).join(', ')}`);
@@ -4252,10 +4252,10 @@ section('144. 郵便番号検索の取得タイムアウト');
   if(!tseg.includes('controller.abort()')) problems.push('taiken.js タイムアウト中断なし');
   if(!tseg.includes('clearTimeout(timer)')) problems.push('taiken.js タイマー解除なし');
   const fh=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
-  if(!fh.includes('/assets/form.js?v=20261226g')) problems.push('form新版数なし');
+  if(!fh.includes('/assets/form.js?v=20261226h')) problems.push('form新版数なし');
   if(fh.includes('/assets/form.js?v=20261226b')) problems.push('form旧版数残存');
   const th=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
-  if(!th.includes('/assets/taiken.js?v=20261226j')) problems.push('taiken新版数なし');
+  if(!th.includes('/assets/taiken.js?v=20261226k')) problems.push('taiken新版数なし');
   if(th.includes('/assets/taiken.js?v=20261226d')) problems.push('taiken旧版数残存');
   if(problems.length===0) pass('郵便番号検索の取得タイムアウト OK');
   else fail(`郵便番号検索タイムアウト: ${problems.slice(0,8).join(', ')}`);
@@ -4337,7 +4337,7 @@ section('147. LP送信のタイムアウト');
   if(!aseg.includes('clearTimeout(timer)')) problems.push('lp-ad.js タイマー解除なし');
   if(!aseg.includes('signal:')) problems.push('lp-ad.js signalなし');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
-  if(!gen.includes('/assets/lp.js?v=20261226g')) problems.push('build-lp lp新版数なし');
+  if(!gen.includes('/assets/lp.js?v=20261226h')) problems.push('build-lp lp新版数なし');
   const gen2=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
   if(!gen2.includes('/assets/lp-ad.js?v=20261226d')) problems.push('build-ad-lp lp-ad新版数なし');
   if(problems.length===0) pass('LP送信のタイムアウト OK');
@@ -4412,7 +4412,7 @@ section('150. 査定フォームJSONPの競合防止');
   if(!js.includes('window.__assessTracked=false')) problems.push('form.js 完了計測フラグ再初期化なし');
   if(!js.includes('window.__assessResultViewed=false')) problems.push('form.js 結果表示計測フラグ再初期化なし');
   const h=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
-  if(!h.includes('/assets/form.js?v=20261226g')) problems.push('form新版数なし');
+  if(!h.includes('/assets/form.js?v=20261226h')) problems.push('form新版数なし');
   if(problems.length===0) pass('査定フォームJSONPの競合防止 OK');
   else fail(`査定フォームJSONP競合: ${problems.join(', ')}`);
 }
@@ -4431,7 +4431,7 @@ section('151. 体験査定JSONPの競合防止・後片付け');
   if(js.includes('__aeTaikenCb"+Date.now()')) problems.push('taiken時刻のみコールバック残存');
   if(!js.includes('cleanupApplyJsonp')) problems.push('taiken後片付けなし');
   const h=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
-  if(!h.includes('/assets/taiken.js?v=20261226j')) problems.push('taiken新版数なし');
+  if(!h.includes('/assets/taiken.js?v=20261226k')) problems.push('taiken新版数なし');
   if(problems.length===0) pass('体験査定JSONPの競合防止・後片付け OK');
   else fail(`体験査定JSONP競合: ${problems.join(', ')}`);
 }
@@ -4477,11 +4477,11 @@ section('153. 折り返し・管理相談・口コミの二重送信防止');
     if(!js.includes('sending=true')) problems.push(f+' 送信中フラグなし');
     if(!js.includes('sending=false')) problems.push(f+' 失敗時解除なし');
   }
-  for(const [h,v] of [['index.html','/assets/home.js?v=20261226e'],['form/index.html','/assets/form-callback.js?v=20261226d'],['akiya/kanri/index.html','/assets/kanri-form.js?v=20261226f'],['voice/index.html','/assets/voice.js?v=20261226e'],['lp/kaitori/index.html','/assets/lp.js?v=20261226g']]){
+  for(const [h,v] of [['index.html','/assets/home.js?v=20261226e'],['form/index.html','/assets/form-callback.js?v=20261226d'],['akiya/kanri/index.html','/assets/kanri-form.js?v=20261226f'],['voice/index.html','/assets/voice.js?v=20261226e'],['lp/kaitori/index.html','/assets/lp.js?v=20261226h']]){
     if(!fs.readFileSync(path.join(ROOT,h),'utf8').includes(v)) problems.push(h+' 新版数なし');
   }
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
-  if(!gen.includes('/assets/lp.js?v=20261226g')) problems.push('build-lp lp新版数なし');
+  if(!gen.includes('/assets/lp.js?v=20261226h')) problems.push('build-lp lp新版数なし');
   if(problems.length===0) pass('折り返し・管理相談・口コミの二重送信防止 OK');
   else fail(`二重送信防止2: ${problems.join(', ')}`);
 }
@@ -4518,7 +4518,7 @@ section('155. 体験査定JSONP後片付けの無限再帰是正');
   if(!js.includes('delete window[cbName]')) problems.push('コールバック削除なし');
   if(!js.includes('s.parentNode.removeChild(s)')) problems.push('スクリプト要素除去なし');
   const h=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
-  if(!h.includes('/assets/taiken.js?v=20261226j')) problems.push('taiken新版数なし');
+  if(!h.includes('/assets/taiken.js?v=20261226k')) problems.push('taiken新版数なし');
   if(problems.length===0) pass('体験査定JSONP後片付け OK');
   else fail(`体験査定JSONP後片付け: ${problems.join(', ')}`);
 }
@@ -4561,7 +4561,7 @@ section('157. 地区ミニ査定の古い目安リンク防止・Enter計算');
   if(!js.includes('e.key==="Enter"')) problems.push('Enter計算なし');
   if((js.match(/mini-next/g)||[]).length<3) problems.push('mini-next制御不足');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8');
-  if(!gen.includes('/assets/data-mini.js?v=20261226b')) problems.push('bake-data.js新版数なし');
+  if(!gen.includes('/assets/data-mini.js?v=20261226c')) problems.push('bake-data.js新版数なし');
   if(problems.length===0) pass('地区ミニ査定の古い目安リンク防止・Enter計算 OK');
   else fail(`地区ミニ査定是正: ${problems.join(', ')}`);
 }
@@ -4580,7 +4580,7 @@ section('158. 空き家インラインフォームの入力チェック');
   if(!js.includes('if(!city)')) problems.push('市区町村空チェックなし');
   if(!js.includes('Number(area)>0')) problems.push('土地面積チェックなし');
   if(!js.includes('encodeURIComponent(area)')) problems.push('areaエンコードなし');
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226f')) problems.push('akiya新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226g')) problems.push('akiya新版数なし');
   if(problems.length===0) pass('空き家インラインフォームの入力チェック OK');
   else fail(`空き家インラインフォーム是正: ${problems.join(', ')}`);
 }
@@ -4616,7 +4616,7 @@ section('160. トップ地区検索のカタカナ・全半角ゆれ吸収');
   if(!js.includes("normalize('NFKC')")) problems.push('NFKC正規化なし');
   if(!js.includes('0x60')) problems.push('カタカナ→ひらがな変換なし');
   if(!js.includes('norm(r[0])')) problems.push('地区名側の正規化なし');
-  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226e')) problems.push('index.html新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes('/assets/home-hero.js?v=20261226f')) problems.push('index.html新版数なし');
   if(problems.length===0) pass('トップ地区検索のカタカナ・全半角ゆれ吸収 OK');
   else fail(`トップ地区検索ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -4634,7 +4634,7 @@ section('161. FAQ検索のカタカナ・全半角ゆれ吸収');
   if(!js.includes("normalize('NFKC')")) problems.push('NFKC正規化なし');
   if(!js.includes('0x60')) problems.push('カタカナ→ひらがな変換なし');
   if(!js.includes('norm(it.textContent)')) problems.push('FAQ本文側の正規化なし');
-  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226f')) problems.push('akiya新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8').includes('/assets/akiya.js?v=20261226g')) problems.push('akiya新版数なし');
   if(problems.length===0) pass('FAQ検索のカタカナ・全半角ゆれ吸収 OK');
   else fail(`FAQ検索ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -4655,7 +4655,7 @@ section('162. エリア地区検索のカタカナ・全半角ゆれ吸収');
   if(!rjs.includes("normalize('NFKC')")||!rjs.includes('0x60')) problems.push('revamp正規化なし');
   if(!rjs.includes('norm(district.name)')) problems.push('revamp地区名側の正規化なし');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen.includes('district.js?v=20261226g')) problems.push('bake-area-p0.js新版数なし');
+  if(!gen.includes('district.js?v=20261226h')) problems.push('bake-area-p0.js新版数なし');
   if(problems.length===0) pass('エリア地区検索のカタカナ・全半角ゆれ吸収 OK');
   else fail(`エリア地区検索ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -4678,7 +4678,7 @@ section('163. 郵便番号・電話番号の全角数字ゆれ吸収');
   const formHtml=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
   if(!formHtml.includes("normalize('NFKC')"))problems.push('form郵便番号欄インラインNFKCなし');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
-  if(!gen.includes('lp.js?v=20261226g'))problems.push('build-lp.js新版数なし');
+  if(!gen.includes('lp.js?v=20261226h'))problems.push('build-lp.js新版数なし');
   if(problems.length===0)pass('郵便番号・電話番号の全角数字ゆれ吸収 OK');
   else fail(`郵便番号・電話番号全角吸収: ${problems.join(', ')}`);
 }
@@ -4748,7 +4748,7 @@ section('166. 地区・FAQ検索のヶ・小書き・濁点ゆれ吸収');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8');
   if(!gen.includes('district-search.js?v=20261226c'))problems.push('bake-data.js新版数なし');
   const gen2=fs.readFileSync(path.join(ROOT,'scripts/bake-area-p0.js'),'utf8');
-  if(!gen2.includes('district.js?v=20261226g'))problems.push('bake-area-p0.js新版数なし');
+  if(!gen2.includes('district.js?v=20261226h'))problems.push('bake-area-p0.js新版数なし');
   if(problems.length===0)pass('地区・FAQ検索のヶ・小書き・濁点ゆれ吸収 OK');
   else fail(`検索ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -4757,6 +4757,26 @@ for(const p of PAGES){
   if(/\/assets\/(home-hero\.js\?v=20261226d|revamp\.js\?v=20261226d|district\.js\?v=20261226f|district-search\.js\?v=20261226b|akiya\.js\?v=20261226e)/.test(text))fail(`${p}: 検索ゆれ吸収対象JS旧版数残存`);
   else pass(`${p}: 検索ゆれ吸収対象JS旧版数なし OK`);
 }
+
+section('167. 面積・築年数の全角数字・カンマゆれ吸収');
+{
+  const problems=[];
+  const chk=(f,needle,label)=>{const js=fs.readFileSync(path.join(ROOT,f),'utf8');if(!js.includes(needle))problems.push(label);};
+  for(const f of ['assets/akiya.js','assets/data-mini.js','assets/district.js','assets/lp.js','assets/home-hero.js','assets/form.js','assets/taiken.js']) chk(f,"normalize('NFKC').replace(/[,、\\s]/g,'')",f+'数値NFKCなし');
+  for(const f of ['index.html','akiya/index.html','form/index.html','taiken/index.html']) if(fs.readFileSync(path.join(ROOT,f),'utf8').includes('type="number"'))problems.push(f+' type=number残存');
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
+  if(gen.includes('type="number" class="lp-dist-area"'))problems.push('build-lp.js type=number残存');
+  const gen2=fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8');
+  if(gen2.includes('id="mini-area" type="number"'))problems.push('bake-data.js type=number残存');
+  if(problems.length===0)pass('面積・築年数の全角数字・カンマゆれ吸収 OK');
+  else fail(`数値ゆれ吸収: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(/\/assets\/(home-hero\.js\?v=20261226e|akiya\.js\?v=20261226f|form\.js\?v=20261226g|taiken\.js\?v=20261226j|district\.js\?v=20261226g|lp\.js\?v=20261226g|data-mini\.js\?v=20261226b)/.test(text))fail(`${p}: 数値ゆれ吸収対象JS旧版数残存`);
+  else pass(`${p}: 数値ゆれ吸収対象JS旧版数なし OK`);
+}
+
 
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);

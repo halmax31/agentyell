@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded',function(){
         input.addEventListener('focus',function(){load().catch(function(){});if(!hdFocused){hdFocused=true;trackSearch('focus','input')}});
         function norm(s){return String(s||'').normalize('NFKC').replace(/[\s\u3000]/g,'').replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60)}).replace(/[ゖゕ]/g,'か').replace(/け/g,'か').replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){return 'あいうえおつやゆよわ'['ぁぃぅぇぉっゃゅょゎ'.indexOf(c)]}).replace(/ー/g,'').normalize('NFD').replace(/[\u3099\u309a]/g,'').toLowerCase()}
         function matches(q){var out=[],nq=norm(q);if(!data||!nq)return out;Object.keys(data.cities).forEach(function(slug){var c=data.cities[slug];c.districts.forEach(function(r){if(norm(r[0]).indexOf(nq)>-1)out.push({slug:slug,city:c.city,d:{name:r[0],n:r[1],tsubo:r[2]}})})});out.sort(function(a,b){return (norm(a.d.name)===nq?0:1)-(norm(b.d.name)===nq?0:1)||b.d.n-a.d.n});return out.slice(0,6)}
-        function extra(){var t=document.getElementById('hdType'),l=document.getElementById('hdLand'),e='';if(t&&t.value)e+='&type='+encodeURIComponent(t.value);if(l&&l.value&&+l.value>0)e+='&land='+encodeURIComponent(l.value);return e}
+        function extra(){var t=document.getElementById('hdType'),l=document.getElementById('hdLand'),e='';if(t&&t.value)e+='&type='+encodeURIComponent(t.value);var lv=l?l.value.normalize('NFKC').replace(/[,、\s]/g,''):'';if(lv&&+lv>0)e+='&land='+encodeURIComponent(lv);return e}
         function show(m){sug.hidden=true;res.hidden=false;
           res.innerHTML='<p class="hd-place">'+m.city+' '+m.d.name+'</p>'
           +'<p class="hd-price">取引価格の中央値 <b>'+Math.round(m.d.tsubo/10000)+'万円</b>／坪（取引'+m.d.n+'件）</p>'

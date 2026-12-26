@@ -82,7 +82,7 @@
 
     function update() {
       var d = byName[sel.value];
-      var area = parseFloat(areaInput ? areaInput.value : '');
+      var area = parseFloat(String(areaInput ? areaInput.value : '').normalize('NFKC').replace(/[,、\s]/g,''));
       if (!d) {
         if (result) result.classList.remove('show');
         return;

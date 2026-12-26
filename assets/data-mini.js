@@ -2,14 +2,14 @@
 var ds=document.currentScript.dataset;
 var inp=document.getElementById("mini-area"),unit="sqm",CONV=3.30579;
 var bs=document.getElementById("mini-unit-sqm"),bt=document.getElementById("mini-unit-tsubo");
-function setUnit(u){if(u===unit)return;var v=parseFloat(inp.value);
+function num(v){return parseFloat(String(v||'').normalize('NFKC').replace(/[,、\s]/g,''));}function setUnit(u){if(u===unit)return;var v=num(inp.value);
 if(v>0)inp.value=Math.round((u==="tsubo"?v/CONV:v*CONV)*100)/100;
 unit=u;inp.placeholder=u==="sqm"?"例：132":"例：40";inp.max=u==="sqm"?"33058":"10000";
 bs.classList.toggle("is-on",u==="sqm");bt.classList.toggle("is-on",u==="tsubo");
 bs.setAttribute("aria-pressed",u==="sqm"?"true":"false");bt.setAttribute("aria-pressed",u==="tsubo"?"true":"false");}
 bs.addEventListener("click",function(){setUnit("sqm");});
 bt.addEventListener("click",function(){setUnit("tsubo");});
-function calc(){var v=parseFloat(inp.value);var r=document.getElementById("mini-result");
+function calc(){var v=num(inp.value);var r=document.getElementById("mini-result");
 var sqm=unit==="sqm"?v:v*CONV;
 if(!v||v<=0||sqm>33058){document.getElementById("mini-next").hidden=true;r.textContent=unit==="sqm"?"土地の広さを㎡で入れてください（例：132）。":"土地の広さを坪で入れてください（例：40）。";return;}
 var med=+ds.med,lo=+ds.lo,hi=+ds.hi;
