@@ -1586,3 +1586,10 @@ LP4本・data全202件h3階層補完、朝サマリー最終化、verify322/322�
 - 実行: 両方にIO非対応時は即表示（in/on付与）へフォールバック追加。閾値・見た目・計測・法務文言/title/meta不変。版数area-p0 c（11ページ＋生成器bake-area-p0同期）／partners d。
 - 検証: テスト空間（git worktree）でverify第131節先行→13件失敗検出→修正後8729/8729、本番ツリーでも全パス。対象JS2本node --check通過。commit a8bd2e1d（他作業research除外）。
 - 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持、非対応でも表示 ③感覚読み○出方不変 ④CTA○導線・計測・文言不変。
+
+### 第144弾（diag-loader読込後の監視解除）
+- 本番反映再確認（第135〜143弾）: 第135〜142弾は反映済みを実測（line-admin.css/js・liff.css/js 200、トップdiag-loader defer・megamenu d、体験査定フォントpreload、about area-reveal参照、トップ200、research/ 404維持）。第143弾のみ未反映（area-p0版数b・partners版数cのまま）。Vercel Deployment Storage 10GB 100%通知あり、pushは1弾1回に抑える。
+- 診断: diag-loader.js（260ページ）は診断シート読込後もスクロール監視が残り、スクロール毎にload()を呼んでいた。idle/タイマー予約も読込後に取消されなかった。
+- 実行: 読込時にスクロール監視を解除し、idle予約（cancelIdleCallback）とタイマー（clearTimeout）を取り消す形へ。閾値240px・読込順（CSS→JS）・見た目・計測・法務文言/title/meta不変、/akiya/本文は版数行のみ。版数diag-loader c（260ページ）。
+- 検証: テスト空間（git worktree）でverify第132節先行→53件失敗検出→修正後8797/8797、本番ツリーでも全パス。node --check通過。commit b2deac2c。
+- 作るたび診断: ①ちゃちさ○見た目不変 ②数字・図表○既存維持 ③感覚読み○診断シートの出方不変、読込後のスクロール処理が無くなる ④CTA○導線・計測・文言不変。
