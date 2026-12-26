@@ -3099,19 +3099,19 @@ section('109. lp-ad共通スクリプトの外部化');
   const slugs=['akiya-hochi','akiya-kaitori','nimotsu-sonomama','sozoku-jikka','urenai-ie','zeikin-fuan'];
   for(const slug of slugs){
     const text=fs.readFileSync(path.join(ROOT,'lp-ad',slug,'index.html'),'utf8');
-    const ref='<script src="/assets/lp-ad.js?v=20261226d" defer data-lp-slug="'+slug+'"></script>';
+    const ref='<script src="/assets/lp-ad.js?v=20261226e" defer data-lp-slug="'+slug+'"></script>';
     const count=text.split(ref).length-1;
     if(count!==1) problems.push(slug+' lp-ad.js参照が1件でない: '+count);
     if(text.includes("document.querySelectorAll('[data-cta]')")) problems.push(slug+' インラインlp-adスクリプト残存');
   }
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
-  if(!gen.includes('/assets/lp-ad.js?v=20261226d')) problems.push('build-ad-lp.js未同期');
+  if(!gen.includes('/assets/lp-ad.js?v=20261226e')) problems.push('build-ad-lp.js未同期');
   if(problems.length===0) pass('lp-ad共通スクリプトの外部化 OK');
   else fail(`lp-ad共通スクリプトの外部化: ${problems.slice(0,8).join(', ')}`);
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const n=(text.match(/\/assets\/lp-ad\.js\?v=20261226d/g)||[]).length;
+  const n=(text.match(/\/assets\/lp-ad\.js\?v=20261226e/g)||[]).length;
   const ok = p.startsWith('lp-ad/') ? n===1 : n===0;
   if(!ok) fail(`${p}: lp-ad.js参照が想定外 (${n})`);
   else pass(`${p}: lp-ad.js参照 OK`);
@@ -3712,7 +3712,7 @@ section('126. 同期外部スクリプト全廃（consent.jsのみ例外・LIFF 
     if(text.indexOf('sdk.js')>text.indexOf(consumer)) problems.push(page+' 消費側がSDKより前');
   }
   // 生成器がdefer形式を出力すること（再生成で戻らない）
-  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226c" defer'],['scripts/bake-data.js','data-mini.js?v=20261226d" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226d" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226c" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
+  const gens=[['scripts/bake-area-p0.js','area-p0.js?v=20261226c" defer'],['scripts/bake-data.js','district-search.js?v=20261226c" defer'],['scripts/bake-data.js','data-mini.js?v=20261226d" defer'],['scripts/build-ad-lp.js','lp-ad.js?v=20261226e" defer'],['scripts/build-cms.js','blog-comment.js?v=20261226c" defer'],['scripts/build-cms.js','results.js?v=20261226a" defer'],['scripts/build-lp.js','lp-urenai.js?v=20261226b" defer'],['sell/index.html','float-btn.js?v=20261226b" defer']];
   for(const [g,needle] of gens){
     const gen=fs.readFileSync(path.join(ROOT,g),'utf8');
     if(!gen.includes(needle)) problems.push(g+' がdefer形式を出力しない: '+needle);
@@ -4339,7 +4339,7 @@ section('147. LP送信のタイムアウト');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
   if(!gen.includes('/assets/lp.js?v=20261226i')) problems.push('build-lp lp新版数なし');
   const gen2=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
-  if(!gen2.includes('/assets/lp-ad.js?v=20261226d')) problems.push('build-ad-lp lp-ad新版数なし');
+  if(!gen2.includes('/assets/lp-ad.js?v=20261226e')) problems.push('build-ad-lp lp-ad新版数なし');
   if(problems.length===0) pass('LP送信のタイムアウト OK');
   else fail(`LP送信タイムアウト: ${problems.slice(0,8).join(', ')}`);
 }
@@ -4457,7 +4457,7 @@ section('152. ブログコメント・lp-adメールの二重送信防止');
   const g1=fs.readFileSync(path.join(ROOT,'scripts/build-cms.js'),'utf8');
   if(!g1.includes('/assets/blog-comment.js?v=20261226c')) problems.push('build-cms blog-comment新版数なし');
   const g2=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
-  if(!g2.includes('/assets/lp-ad.js?v=20261226d')) problems.push('build-ad-lp lp-ad新版数なし');
+  if(!g2.includes('/assets/lp-ad.js?v=20261226e')) problems.push('build-ad-lp lp-ad新版数なし');
   if(problems.length===0) pass('ブログコメント・lp-adメールの二重送信防止 OK');
   else fail(`二重送信防止: ${problems.join(', ')}`);
 }
@@ -4697,11 +4697,11 @@ section('164. メールアドレスの全角ゆれ吸収');
   chk('assets/form.js','params.email=em','form送信メール正規化値なし');
   chk('assets/taiken.js','var email=$("inEmail").value.trim().normalize("NFKC")','taikenメールNFKCなし');
   chk('assets/kanri-form.js',"var email=document.getElementById('m-email').value.trim().normalize('NFKC')",'kanriメールNFKCなし');
-  chk('assets/lp-ad.js',"email:document.getElementById('mailaddr').value.trim().normalize('NFKC')",'lp-adメールNFKCなし');
+  chk('assets/lp-ad.js',"var mail=document.getElementById('mailaddr').value.trim().normalize('NFKC');",'lp-adメールNFKCなし');
   chk('assets/liff.js',"var email = document.getElementById('mailaddr').value.trim().normalize('NFKC')",'liffメールNFKCなし');
   chk('assets/progress.js',"email:document.getElementById('email').value.trim().normalize('NFKC')",'progressメールNFKCなし');
   const gen=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
-  if(!gen.includes('lp-ad.js?v=20261226d'))problems.push('build-ad-lp.js新版数なし');
+  if(!gen.includes('lp-ad.js?v=20261226e'))problems.push('build-ad-lp.js新版数なし');
   if(problems.length===0)pass('メールアドレスの全角ゆれ吸収 OK');
   else fail(`メールアドレス全角吸収: ${problems.join(', ')}`);
 }
@@ -4813,6 +4813,30 @@ for(const p of PAGES){
   else pass(`${p}: 単位ゆれ吸収対象JS旧版数なし OK`);
 }
 
+
+
+section('170. lp-adメール全角入力の標準検証回避');
+{
+  const problems=[];
+  const js=fs.readFileSync(path.join(ROOT,'assets/lp-ad.js'),'utf8');
+  if(!js.includes("var mail=document.getElementById('mailaddr').value.trim().normalize('NFKC');"))problems.push('lp-ad.js正規化値なし');
+  if(!js.includes("if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(mail)){document.getElementById('mailmsg').textContent='送れなかった…アドレスを確認してね。';return;}"))problems.push('lp-ad.js形式チェックなし');
+  for(const d of ['akiya-hochi','akiya-kaitori','nimotsu-sonomama','sozoku-jikka','urenai-ie','zeikin-fuan']){
+    const h=fs.readFileSync(path.join(ROOT,'lp-ad',d,'index.html'),'utf8');
+    if(!h.includes('<form id="mailform" novalidate>'))problems.push(d+' novalidateなし');
+    if(!h.includes('/assets/lp-ad.js?v=20261226e'))problems.push(d+'新版数なし');
+  }
+  const gen=fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8');
+  if(!gen.includes('<form id="mailform" novalidate>'))problems.push('build-ad-lp.js novalidateなし');
+  if(!gen.includes('/assets/lp-ad.js?v=20261226e'))problems.push('build-ad-lp.js新版数なし');
+  if(problems.length===0)pass('lp-adメール全角入力の標準検証回避 OK');
+  else fail(`lp-adメール全角: ${problems.join(', ')}`);
+}
+for(const p of PAGES){
+  const text=readPage(p);
+  if(text.includes('/assets/lp-ad.js?v=20261226d'))fail(`${p}: lp-ad旧版数残存`);
+  else pass(`${p}: lp-ad旧版数なし OK`);
+}
 
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
