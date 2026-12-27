@@ -3213,7 +3213,7 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
 {
   const problems=[];
   const specs=[
-    {page:'taiken/index.html',js:'assets/taiken.js',href:'/assets/taiken.js?v=20261226za',min:33000,max:40000,needles:['taiken-result-line','resultCtaHTML','aeScrollBehavior','stepQ'],inline:'resultCtaHTML'},
+    {page:'taiken/index.html',js:'assets/taiken.js',href:'/assets/taiken.js?v=20261228a',min:33000,max:40000,needles:['taiken-result-line','resultCtaHTML','aeScrollBehavior','stepQ'],inline:'resultCtaHTML'},
     {page:'form/index.html',js:'assets/form.js',href:'/assets/form.js?v=20261226aa',min:33000,max:46000,needles:['aeScrollBehavior','assess-err','aria-invalid','prec-track'],inline:'function aeScrollBehavior'}
   ];
   for(const sp of specs){
@@ -3234,7 +3234,7 @@ section('112. 体験査定・査定フォーム共通スクリプトの外部化
 }
 for(const p of PAGES){
   const text=readPage(p);
-  const t=(text.match(/\/assets\/taiken\.js\?v=20261226z/g)||[]).length;
+  const t=(text.match(/\/assets\/taiken\.js\?v=20261228a/g)||[]).length;
   const f=(text.match(/\/assets\/form\.js\?v=20261226aa/g)||[]).length;
   const ok=(p==='taiken/index.html'?t===1:t===0)&&(p==='form/index.html'?f===1:f===0);
   if(!ok) fail(`${p}: taiken.js/form.js参照が想定外 (${t}/${f})`);
@@ -3827,7 +3827,7 @@ section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={megamenu:0,track:0,district:0,'diag-loader':0,taiken:0};
-  const newV={megamenu:'20261226d',track:'20261226u',district:'20261227l','diag-loader':'20261226e',taiken:'20261226za'};
+  const newV={megamenu:'20261226d',track:'20261226u',district:'20261227l','diag-loader':'20261226e',taiken:'20261228a'};
   const oldV={megamenu:'20261226c',track:'20261226r',district:'20261226b','diag-loader':'20261226b',taiken:'20261226c'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
@@ -3957,7 +3957,7 @@ section('133. 自動再生ループのタブ非表示停止');
     if(!js.includes('document.hidden')) problems.push(f+' document.hidden判定なし');
   }
   const tk=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
-  if(!tk.includes('/assets/taiken.js?v=20261226za')) problems.push('taiken.js新版参照なし');
+  if(!tk.includes('/assets/taiken.js?v=20261228a')) problems.push('taiken.js新版参照なし');
   if(tk.includes('/assets/taiken.js?v=20261226b')) problems.push('taiken.js旧版数残存');
   const ur=fs.readFileSync(path.join(ROOT,'lp/urenai/index.html'),'utf8');
   if(!ur.includes('/assets/lp-urenai.js?v=20261226b')) problems.push('lp-urenai.js新版参照なし');
@@ -4087,7 +4087,7 @@ section('138. 郵便番号検索の競合是正');
   const fh=fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8');
   if(!fh.includes('/assets/form.js?v=20261226aa')) problems.push('form/index.html form新版数なし');
   const th=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
-  if(!th.includes('/assets/taiken.js?v=20261226za')) problems.push('taiken/index.html taiken新版数なし');
+  if(!th.includes('/assets/taiken.js?v=20261228a')) problems.push('taiken/index.html taiken新版数なし');
   if(problems.length===0) pass('郵便番号検索の競合是正 OK');
   else fail(`郵便番号検索競合: ${problems.join(', ')}`);
 }
@@ -4253,7 +4253,7 @@ section('144. 郵便番号検索の取得タイムアウト');
   if(!fh.includes('/assets/form.js?v=20261226aa')) problems.push('form新版数なし');
   if(fh.includes('/assets/form.js?v=20261226b')) problems.push('form旧版数残存');
   const th=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
-  if(!th.includes('/assets/taiken.js?v=20261226za')) problems.push('taiken新版数なし');
+  if(!th.includes('/assets/taiken.js?v=20261228a')) problems.push('taiken新版数なし');
   if(th.includes('/assets/taiken.js?v=20261226d')) problems.push('taiken旧版数残存');
   if(problems.length===0) pass('郵便番号検索の取得タイムアウト OK');
   else fail(`郵便番号検索タイムアウト: ${problems.slice(0,8).join(', ')}`);
@@ -4429,7 +4429,7 @@ section('151. 体験査定JSONPの競合防止・後片付け');
   if(js.includes('__aeTaikenCb"+Date.now()')) problems.push('taiken時刻のみコールバック残存');
   if(!js.includes('cleanupApplyJsonp')) problems.push('taiken後片付けなし');
   const h=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
-  if(!h.includes('/assets/taiken.js?v=20261226za')) problems.push('taiken新版数なし');
+  if(!h.includes('/assets/taiken.js?v=20261228a')) problems.push('taiken新版数なし');
   if(problems.length===0) pass('体験査定JSONPの競合防止・後片付け OK');
   else fail(`体験査定JSONP競合: ${problems.join(', ')}`);
 }
@@ -4516,7 +4516,7 @@ section('155. 体験査定JSONP後片付けの無限再帰是正');
   if(!js.includes('delete window[cbName]')) problems.push('コールバック削除なし');
   if(!js.includes('s.parentNode.removeChild(s)')) problems.push('スクリプト要素除去なし');
   const h=fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8');
-  if(!h.includes('/assets/taiken.js?v=20261226za')) problems.push('taiken新版数なし');
+  if(!h.includes('/assets/taiken.js?v=20261228a')) problems.push('taiken新版数なし');
   if(problems.length===0) pass('体験査定JSONP後片付け OK');
   else fail(`体験査定JSONP後片付け: ${problems.join(', ')}`);
 }
@@ -4914,7 +4914,7 @@ section('174. メールアドレスの空白ゆれ吸収');
   }
   const tk=fs.readFileSync(path.join(ROOT,'assets/taiken.js'),'utf8');
   if((tk.match(/inEmail"\)\.value\.trim\(\)\.normalize\("NFKC"\)\.replace\(\/\\s\/g,""\)\.replace\(\/\[。、\]\/g,"\."\)/g)||[]).length!==2)problems.push('taiken 空白除去2か所なし');
-  for(const [p,v] of [['form/index.html','/assets/form.js?v=20261226aa'],['taiken/index.html','/assets/taiken.js?v=20261226za'],['akiya/kanri/index.html','/assets/kanri-form.js?v=20261226j'],['liff/index.html','/assets/liff.js?v=20261226g'],['progress/index.html','/assets/progress.js?v=20261226f']]){
+  for(const [p,v] of [['form/index.html','/assets/form.js?v=20261226aa'],['taiken/index.html','/assets/taiken.js?v=20261228a'],['akiya/kanri/index.html','/assets/kanri-form.js?v=20261226j'],['liff/index.html','/assets/liff.js?v=20261226g'],['progress/index.html','/assets/progress.js?v=20261226f']]){
     if(!fs.readFileSync(path.join(ROOT,p),'utf8').includes(v))problems.push(p+' 新版数なし');
   }
   if(!fs.readFileSync(path.join(ROOT,'scripts/build-ad-lp.js'),'utf8').includes('/assets/lp-ad.js?v=20261226g'))problems.push('build-ad-lp lp-ad新版数なし');
@@ -4953,7 +4953,7 @@ section('176. 面積・築年数の平米・築ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes("replace(/[,、\\s]|約|平方メートル|平米|m2|築|年|歳/g,''"))problems.push(f+'平米・築ゆれ吸収なし');
   }
-  for(const [p2,v] of [['akiya/index.html','/assets/akiya.js?v=20261227l'],['index.html','/assets/home-hero.js?v=20261227j'],['form/index.html','/assets/form.js?v=20261226aa'],['taiken/index.html','/assets/taiken.js?v=20261226za']]){
+  for(const [p2,v] of [['akiya/index.html','/assets/akiya.js?v=20261227l'],['index.html','/assets/home-hero.js?v=20261227j'],['form/index.html','/assets/form.js?v=20261226aa'],['taiken/index.html','/assets/taiken.js?v=20261228a']]){
     if(!fs.readFileSync(path.join(ROOT,p2),'utf8').includes(v))problems.push(p2+' 新版数なし');
   }
   if(!fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8').includes('/assets/lp.js?v=20261226o'))problems.push('build-lp lp新版数なし');
@@ -5000,7 +5000,7 @@ section('178. 築年数の元号・西暦ゆれ吸収');
     if(!js.includes('元号表記は選択より優先'))problems.push(f+'元号ゆれ吸収なし');
   }
   if(!fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8').includes('/assets/form.js?v=20261226aa'))problems.push('form/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261226za'))problems.push('taiken/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261228a'))problems.push('taiken/index.html 新版数なし');
   if(problems.length===0)pass('築年数の元号・西暦ゆれ吸収 OK');
   else fail(`元号ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5019,7 +5019,7 @@ section('179. 地区キーの丁目・番地ゆれ吸収');
     if(!js.includes('丁目・番地表記は地区名でない'))problems.push(f+'丁目・番地ゆれ吸収なし');
   }
   if(!fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8').includes('/assets/form.js?v=20261226aa'))problems.push('form/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261226za'))problems.push('taiken/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261228a'))problems.push('taiken/index.html 新版数なし');
   if(problems.length===0)pass('地区キーの丁目・番地ゆれ吸収 OK');
   else fail(`丁目・番地ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5037,7 +5037,7 @@ section('180. メールアドレスの句読点ゆれ吸収');
     if(!js.includes('句読点ゆれ'))problems.push(f+'句読点ゆれ吸収なし');
   }
   if(!fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8').includes('/assets/form.js?v=20261226aa'))problems.push('form/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261226za'))problems.push('taiken/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261228a'))problems.push('taiken/index.html 新版数なし');
   if(!fs.readFileSync(path.join(ROOT,'akiya/kanri/index.html'),'utf8').includes('/assets/kanri-form.js?v=20261226j'))problems.push('akiya/kanri/index.html 新版数なし');
   if(!fs.readFileSync(path.join(ROOT,'liff/index.html'),'utf8').includes('/assets/liff.js?v=20261226g'))problems.push('liff/index.html 新版数なし');
   if(!fs.readFileSync(path.join(ROOT,'progress/index.html'),'utf8').includes('/assets/progress.js?v=20261226f'))problems.push('progress/index.html 新版数なし');
@@ -5059,7 +5059,7 @@ section('181. 面積・築年数の漢数字ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('漢数字ゆれ'))problems.push(f+'漢数字ゆれ吸収なし');
   }
-  const vers=[['akiya/index.html','akiya.js?v=20261227l'],['index.html','home-hero.js?v=20261227j'],['form/index.html','form.js?v=20261226aa'],['taiken/index.html','taiken.js?v=20261226z']];
+  const vers=[['akiya/index.html','akiya.js?v=20261227l'],['index.html','home-hero.js?v=20261227j'],['form/index.html','form.js?v=20261226aa'],['taiken/index.html','taiken.js?v=20261228a']];
   for(const [page,v] of vers){ if(!fs.readFileSync(path.join(ROOT,page),'utf8').includes('/assets/'+v))problems.push(page+' 新版数なし'); }
   if(problems.length===0)pass('面積・築年数の漢数字ゆれ吸収 OK');
   else fail(`漢数字ゆれ吸収: ${problems.join(', ')}`);
@@ -5078,7 +5078,7 @@ section('182. 電話・郵便番号の漢数字ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('電話・郵便番号の漢数字ゆれ'))problems.push(f+'漢数字ゆれ吸収なし');
   }
-  const vers=[['form/index.html','form.js?v=20261226aa'],['taiken/index.html','taiken.js?v=20261226z'],['index.html','home.js?v=20261226g'],['form/index.html','form-callback.js?v=20261226f'],['lp/kaitori/index.html','lp.js?v=20261226o'],['akiya/kanri/index.html','kanri-form.js?v=20261226j']];
+  const vers=[['form/index.html','form.js?v=20261226aa'],['taiken/index.html','taiken.js?v=20261228a'],['index.html','home.js?v=20261226g'],['form/index.html','form-callback.js?v=20261226f'],['lp/kaitori/index.html','lp.js?v=20261226o'],['akiya/kanri/index.html','kanri-form.js?v=20261226j']];
   for(const [page,v] of vers){ if(!fs.readFileSync(path.join(ROOT,page),'utf8').includes('/assets/'+v))problems.push(page+' 新版数なし'); }
   if(!fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8').includes('/assets/lp.js?v=20261226o'))problems.push('build-lp.js未同期');
   if(problems.length===0)pass('電話・郵便番号の漢数字ゆれ吸収 OK');
@@ -5099,7 +5099,7 @@ section('183. 地区キーの漢数字番地ゆれ吸収');
     if(!js.includes('漢数字番地ゆれ'))problems.push(f+'漢数字番地ゆれ吸収なし');
   }
   if(!fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8').includes('/assets/form.js?v=20261226aa'))problems.push('form/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261226za'))problems.push('taiken/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261228a'))problems.push('taiken/index.html 新版数なし');
   if(problems.length===0)pass('地区キーの漢数字番地ゆれ吸収 OK');
   else fail(`漢数字番地ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5117,7 +5117,7 @@ section('184. 面積・築年数の万表記ゆれ吸収');
     const js=fs.readFileSync(path.join(ROOT,f),'utf8');
     if(!js.includes('万表記ゆれ'))problems.push(f+'万表記ゆれ吸収なし');
   }
-  const vers=[['akiya/index.html','akiya.js?v=20261227l'],['index.html','home-hero.js?v=20261227j'],['form/index.html','form.js?v=20261226aa'],['taiken/index.html','taiken.js?v=20261226z'],['lp/kaitori/index.html','lp.js?v=20261226o']];
+  const vers=[['akiya/index.html','akiya.js?v=20261227l'],['index.html','home-hero.js?v=20261227j'],['form/index.html','form.js?v=20261226aa'],['taiken/index.html','taiken.js?v=20261228a'],['lp/kaitori/index.html','lp.js?v=20261226o']];
   for(const [page,v] of vers){ if(!fs.readFileSync(path.join(ROOT,page),'utf8').includes('/assets/'+v))problems.push(page+' 新版数なし'); }
   if(!fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8').includes('/assets/lp.js?v=20261226o'))problems.push('build-lp.js未同期');
   if(!fs.readFileSync(path.join(ROOT,'scripts/bake-data.js'),'utf8').includes('data-mini.js?v=20261226h'))problems.push('bake-data.js未同期');
@@ -5140,7 +5140,7 @@ section('185. 築年数の新築・築0年ゆれ吸収');
     if(!js.includes('新築・築0年ゆれ'))problems.push(f+'新築・築0年ゆれ吸収なし');
   }
   if(!fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8').includes('/assets/form.js?v=20261226aa'))problems.push('form/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261226za'))problems.push('taiken/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261228a'))problems.push('taiken/index.html 新版数なし');
   if(problems.length===0)pass('築年数の新築・築0年ゆれ吸収 OK');
   else fail(`新築・築0年ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5159,7 +5159,7 @@ section('186. 築年数の元号略記ゆれ吸収');
     if(!js.includes('元号略記ゆれ'))problems.push(f+'元号略記ゆれ吸収なし');
   }
   if(!fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8').includes('/assets/form.js?v=20261226aa'))problems.push('form/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261226za'))problems.push('taiken/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261228a'))problems.push('taiken/index.html 新版数なし');
   if(problems.length===0)pass('築年数の元号略記ゆれ吸収 OK');
   else fail(`元号略記ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5178,7 +5178,7 @@ section('187. 築年数の大正・明治ゆれ吸収');
     if(!js.includes('大正・明治ゆれ'))problems.push(f+'大正・明治ゆれ吸収なし');
   }
   if(!fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8').includes('/assets/form.js?v=20261226aa'))problems.push('form/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261226za'))problems.push('taiken/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261228a'))problems.push('taiken/index.html 新版数なし');
   if(problems.length===0)pass('築年数の大正・明治ゆれ吸収 OK');
   else fail(`大正・明治ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5197,7 +5197,7 @@ section('188. 築年数の年月ゆれ吸収');
     if(!js.includes('年月ゆれ'))problems.push(f+'年月ゆれ吸収なし');
   }
   if(!fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8').includes('/assets/form.js?v=20261226aa'))problems.push('form/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261226za'))problems.push('taiken/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261228a'))problems.push('taiken/index.html 新版数なし');
   if(problems.length===0)pass('築年数の年月ゆれ吸収 OK');
   else fail(`年月ゆれ吸収: ${problems.join(', ')}`);
 }
@@ -5219,7 +5219,7 @@ section('189. 築年数の西暦併記ゆれ吸収');
     if(!js.includes('西暦併記ゆれ'))problems.push(f+'西暦併記ゆれ吸収なし');
   }
   if(!fs.readFileSync(path.join(ROOT,'form/index.html'),'utf8').includes('/assets/form.js?v=20261226aa'))problems.push('form/index.html 新版数なし');
-  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261226za'))problems.push('taiken/index.html 新版数なし');
+  if(!fs.readFileSync(path.join(ROOT,'taiken/index.html'),'utf8').includes('/assets/taiken.js?v=20261228a'))problems.push('taiken/index.html 新版数なし');
   if(problems.length===0)pass('築年数の西暦併記ゆれ吸収 OK');
   else fail(`西暦併記ゆれ吸収: ${problems.join(', ')}`);
 }

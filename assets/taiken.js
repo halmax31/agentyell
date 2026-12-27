@@ -574,7 +574,8 @@ $("stepQ").focus({preventScroll:true});
 $("copyBtn").addEventListener("click",function(){
 var c=calc(), btn=$("copyBtn");
 var lines=[
-"【空き家査定 体験サイトの入力内容】",
+"【家族への共有用】空き家査定の体験結果",
+"売るかどうかは未定で、まずは価格の幅を確認した段階です。",
 "種類："+TYPES[state.type].t+"／エリアの感じ："+AREAS[state.area].t,
 "土地："+state.land+"坪（約"+tsuboToM2(state.land)+"㎡）"
 +(state.type!=="land"?"／建物："+state.building+"坪（約"+tsuboToM2(state.building)+"㎡）":"")
@@ -583,8 +584,9 @@ if(state.type==="house") lines.push("築年数："+AGES[state.age].t+"／状態�
 if(c.lines.length) lines.push("条件："+c.lines.map(function(tp){return tp.t;}).join("、"));
 lines.push("査定イメージ："+fmtShort(c.low)+"〜"+fmtShort(c.high)+"（真ん中 "+fmt(c.total)+"前後）");
 lines.push("※体験サイトのサンプル計算です");
+lines.push("体験サイト：https://agentyell.jp/taiken/");
 var text=lines.join("\n");
-function done(){ btn.textContent="コピーしました ✓"; setTimeout(function(){btn.textContent="結果をコピー"},2000);}
+function done(){ btn.textContent="コピーしました ✓"; setTimeout(function(){btn.textContent="家族へコピー"},2000);}
 if(navigator.clipboard&&navigator.clipboard.writeText){
 navigator.clipboard.writeText(text).then(done,function(){fallback()});
 }else fallback();
