@@ -757,7 +757,7 @@ return '<div class="next">受け付けました。査定結果はメールにも
 return '<div class="next">結果はこの画面でご確認ください。詳しく知りたい場合や、メールが届かない場合はお電話でご相談ください。</div>';
 }
 function resultCtaHTML(){
-return '<a class="line-btn" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="taiken-result-line">LINEで相談する<small>名前・電話番号は不要です</small></a>'
+return '<a class="line-btn" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="taiken-result-line">LINEで相談する<small>電話番号は不要です</small></a>'
 +'<br><a class="tel" href="tel:0727028043" data-track="taiken-result-tel">☎ 072-702-8043</a>';
 }
 

@@ -153,8 +153,8 @@ function lpSateiSwitch(short) {
 </section>
 <section class="ssw-panel" aria-label="LINEで相談">
 ${short
-  ? '<p><b>LINEで、そのままご相談ください。</b></p><p>外観写真と住所を送っていただけると、査定の目安も出しやすくなります。名前・電話番号は不要です。</p>'
-  : '<p><b>LINEで、そのままご相談ください。</b></p><p>外観写真と住所を送っていただけると、査定の目安も出しやすくなります。名前・電話番号は不要です。</p><p>概算の目安は原則として翌営業日までに代表からお返しします（現地確認後に確定します）。</p>'}
+  ? '<p><b>LINEで、そのままご相談ください。</b></p><p>外観写真と住所を送っていただけると、査定の目安も出しやすくなります。電話番号は不要です。</p>'
+  : '<p><b>LINEで、そのままご相談ください。</b></p><p>外観写真と住所を送っていただけると、査定の目安も出しやすくなります。電話番号は不要です。</p><p>概算の目安は原則として翌営業日までに代表からお返しします（現地確認後に確定します）。</p>'}
 <a href="${LINE_URL}" class="ssw-btn ssw-btn-line" target="_blank" rel="noopener" data-lp-cta="fv" data-kind="photo-line">LINEで写真を送る<small>相談だけでも大歓迎です</small></a>
 </section>
 </div>
