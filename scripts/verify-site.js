@@ -3827,7 +3827,7 @@ section('129. 共通スクロールのrAF間引き・CTA二重登録解消');
   const {execSync}=require('child_process');
   const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
   const refs={megamenu:0,track:0,district:0,'diag-loader':0,taiken:0};
-  const newV={megamenu:'20261226d',track:'20261226u',district:'20261227l','diag-loader':'20261226e',taiken:'20261228a'};
+  const newV={megamenu:'20261228e',track:'20261226u',district:'20261227l','diag-loader':'20261226e',taiken:'20261228a'};
   const oldV={megamenu:'20261226c',track:'20261226r',district:'20261226b','diag-loader':'20261226b',taiken:'20261226c'};
   for(const f of htmlFiles){
     const text=fs.readFileSync(path.join(ROOT,f),'utf8');
@@ -6414,6 +6414,43 @@ section('243. 第15回FAQ5件（お墓・LPガス・電柱支線・準確定申�
   for(const bad of ['地上約3m','承継者になること','請求書で基本料金']) if(html.includes(bad))problems.push('旧文言残存: '+bad);
   if(problems.length===0)pass('第15回FAQ5件 OK');
   else fail(`第15回FAQ5件: ${problems.join(', ')}`);
+}
+
+
+// ---------- 244. 体験査定到達導線（2026-12-28） ----------
+// 到達ゼロ継続のため、スマホ固定バーの主ボタンを「案内図」から
+// 「体験査定」へ（売主向けページのみ。buyer/for-agent/sellは案内図維持）、
+// メガメニュー「売る・相談する」先頭とドロワーCTA、/links/主役も体験査定へ。
+// 文面は既存公開文の再利用のみ（新規主張なし）。生成器3本と同期。
+section('244. 体験査定到達導線');
+{
+  const problems=[];
+  for(const g of ['scripts/build-cms.js','scripts/bake-data.js','scripts/build-lp.js']){
+    const s=fs.readFileSync(path.join(ROOT,g),'utf8');
+    if(!s.includes('href="/taiken/" class="primary" data-track="bar-taiken"'))problems.push(g+' bar-taikenなし');
+    if(s.includes('data-track="bar-guide"'))problems.push(g+' bar-guide残存');
+  }
+  const mega=fs.readFileSync(path.join(ROOT,'assets/megamenu.js'),'utf8');
+  if(!mega.includes("link('/taiken/', 'dw-satei', '体験査定')"))problems.push('megamenu.js ドロワーCTAが体験査定でない');
+  if(!mega.includes('drawer-taiken'))problems.push('megamenu.js drawer-taiken計測なし');
+  const links=fs.readFileSync(path.join(ROOT,'links/index.html'),'utf8');
+  if(!links.includes('data-track="links-taiken">体験査定をはじめる'))problems.push('links主役が体験査定でない');
+  if(!links.includes('data-track="links-form"'))problems.push('linksにフォーム導線なし');
+  const {execSync}=require('child_process');
+  const htmlFiles=execSync('git ls-files "*.html"',{cwd:ROOT,encoding:'utf8'}).split('\n').filter(Boolean);
+  let bar=0,menu=0;
+  for(const f of htmlFiles){
+    if(f.startsWith('hidden_files/')||f.startsWith('research/'))continue;
+    const s=fs.readFileSync(path.join(ROOT,f),'utf8');
+    if(s.includes('data-track="bar-taiken"'))bar++;
+    if(s.includes('data-track="menu-taiken"'))menu++;
+    if(s.includes('data-track="bar-guide"') && !['buyer/index.html','for-agent/index.html','sell/index.html','sell/K-001/index.html'].includes(f))
+      problems.push(f+' bar-guide残存');
+  }
+  if(bar<250)problems.push('bar-taikenページ数 '+bar+' < 250');
+  if(menu<240)problems.push('menu-taikenページ数 '+menu+' < 240');
+  if(problems.length===0)pass('体験査定到達導線 OK（bar '+bar+'・menu '+menu+'）');
+  else fail(`体験査定到達導線: ${problems.slice(0,8).join(', ')}`);
 }
 
 

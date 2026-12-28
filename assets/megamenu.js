@@ -137,6 +137,7 @@
   /* .mm-nav が無いページ用の標準リンク構成（メガメニューと同一の中身） */
   var FALLBACK = [
     { title: '売る・相談する', items: [
+      { href: '/taiken/', label: '体験査定' },
       { href: '/form/', label: 'AI査定' },
       { href: '/akiya/', label: '空き家・相続の売却' },
       { href: '/tools/tax-check/', label: '固定資産税チェッカー' },
@@ -223,7 +224,7 @@
 
     var body = el('div', 'dw-body');
 
-    /* 連絡CTA（電話／LINE／AI査定） */
+    /* 連絡CTA（電話／LINE／体験査定） */
     var cta = el('div', 'dw-cta');
     var telA = link('tel:0727028043', 'dw-tel', '電話する');
     telA.setAttribute('data-track', 'drawer-tel');
@@ -233,8 +234,8 @@
     lineA.setAttribute('rel', 'noopener');
     lineA.setAttribute('data-track', 'drawer-line');
     cta.appendChild(lineA);
-    var formA = link('/form/', 'dw-satei', 'AI査定');
-    formA.setAttribute('data-track', 'drawer-form');
+    var formA = link('/taiken/', 'dw-satei', '体験査定');
+    formA.setAttribute('data-track', 'drawer-taiken');
     cta.appendChild(formA);
     body.appendChild(cta);
 
