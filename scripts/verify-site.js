@@ -6403,6 +6403,20 @@ for(const p of PAGES){
 }
 
 
+section('242b. /results/ 口コミ導線は生成テンプレート側にもある（静的HTMLだけ直すとビルドで消える）');
+{
+  const problems=[];
+  const tpl=fs.readFileSync(path.join(ROOT,'scripts/build-cms.js'),'utf8');
+  const stat=fs.readFileSync(path.join(ROOT,'results/index.html'),'utf8');
+  for(const needle of ['results-review-jump','id="review-request"','max-width:420px']){
+    if(!tpl.includes(needle))problems.push('build-cms.js: '+needle+' なし');
+    if(!stat.includes(needle))problems.push('results/index.html: '+needle+' なし');
+  }
+  if(problems.length===0)pass('/results/ 口コミ導線テンプレート同期 OK');
+  else fail(`/results/ 口コミ導線テンプレート未同期: ${problems.join(', ')}`);
+}
+
+
 section('243. 第15回FAQ5件（お墓・LPガス・電柱支線・準確定申告・火災保険）');
 {
   const html=fs.readFileSync(path.join(ROOT,'akiya/index.html'),'utf8');

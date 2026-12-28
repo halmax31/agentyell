@@ -1193,6 +1193,7 @@ function resultsPage(list, reviewsByCase, props) {
   </div>
 </section>
 ${list.length ? resultsStats(list) : ''}
+<p style="text-align:center;margin:14px 16px 0;font-size:14px"><a href="#review-request" data-track="results-review-jump" style="color:var(--navy,#1c3b8c);font-weight:700;text-underline-offset:3px">売却・購入された方へ：率直なご感想をお聞かせください →</a></p>
 <div class="cms-wrap">
   <p class="cms-crumb"><a href="/">トップ</a> ＞ 成約実績</p>
   ${list.length ? `${resultsPanel(list)}${resultsConditionCards()}\n  <div class="cms-grid" id="rs-grid">${list.map((r) => resultCard(r, reviewsByCase, 'h3')).join('\n')}</div><script src="/assets/results.js?v=20261226a" defer></script>` : '<div class="cms-empty">成約実績は準備中です。</div>'}
@@ -1203,12 +1204,12 @@ ${list.length ? resultsStats(list) : ''}
     <a class="alt" href="/taiken/" data-track="results-end-taiken">体験査定をはじめる</a>
     <a class="alt" href="tel:0727028043" data-track="results-end-tel">072-702-8043</a>
   </div>
-  <div style="margin-top:28px;background:#f4f7fc;border:1.5px solid var(--border,#d9e1ef);border-radius:14px;padding:22px;text-align:center">
+  <div id="review-request" style="scroll-margin-top:96px;margin-top:28px;background:#f4f7fc;border:1.5px solid var(--border,#d9e1ef);border-radius:14px;padding:22px;text-align:center">
     <p style="font-weight:700;margin-bottom:8px">AGEnt-YeLLで売却・購入された方へ</p>
     <p style="font-size:14px;line-height:1.9;margin-bottom:14px">よろしければ、率直なご感想をお聞かせください。いただいた声は、掲載の許可を確認したうえで「お客様の声」に載せます。相談だけされた方のご感想も歓迎です。特典・謝礼はありません。星の数や内容の指定もありません。良かった点も気になった点も、自由にお書きください。</p>
-    <a href="/voice/#review-form" data-track="results-voice-request" style="display:inline-block;background:#fff;border:2px solid var(--navy,#1c3b8c);color:var(--navy,#1c3b8c);font-weight:700;padding:11px 24px;border-radius:999px;text-decoration:none">お客様の声を投稿する →</a>
-    <p style="font-size:13px;line-height:1.8;margin:14px 0 0;color:#555">Googleの口コミはGoogleマップ上にそのまま公開され、当社が内容を選んだり消したりすることはありません。</p>
-    <a href="https://g.page/r/CRshGtYBdqaQECE/review" target="_blank" rel="noopener" data-track="results-google-review" style="display:inline-block;background:#fff;border:2px solid var(--navy,#1c3b8c);color:var(--navy,#1c3b8c);font-weight:700;padding:11px 24px;border-radius:999px;text-decoration:none;margin:6px 0 0">Google口コミを投稿する →</a>
+    <p style="font-size:13px;line-height:1.8;margin:0;color:#555">Googleの口コミはGoogleマップ上にそのまま公開され、当社が内容を選んだり消したりすることはありません。</p>
+    <a href="https://g.page/r/CRshGtYBdqaQECE/review" target="_blank" rel="noopener" data-track="results-google-review" style="display:block;box-sizing:border-box;max-width:420px;margin:12px auto 0;background:var(--navy,#1c3b8c);color:#fff;font-weight:700;font-size:17px;line-height:1.4;padding:16px 24px;min-height:56px;border-radius:999px;text-decoration:none">Google口コミを投稿する →</a>
+    <a href="/voice/#review-form" data-track="results-voice-request" style="display:inline-block;background:#fff;border:2px solid var(--navy,#1c3b8c);color:var(--navy,#1c3b8c);font-weight:700;font-size:14px;padding:9px 20px;border-radius:999px;text-decoration:none;margin:14px 0 0">お客様の声を投稿する →</a>
   </div>
 </div>`;
   return page({
