@@ -2,7 +2,7 @@
 /* ============================================================
    関西全域の地区別相場データ更新 — scripts/update-kansai-district-stats.js
 
-   本番スプレッドシート「統計キャッシュ」（関西2府4県・6,361地区）を読み、
+   本番スプレッドシート「統計キャッシュ」（関西2府4県・6,360地区）を読み、
    assets/data/kansai-district-stats.json を作る。/data/ ページ生成
    （scripts/bake-data.js）はこのJSONを使う。
 

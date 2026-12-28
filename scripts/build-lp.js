@@ -404,7 +404,7 @@ function statBand(items) {
   if (!list.length) return '';
   return `<div class="lp-stats">${list.map((x) => `<div class="lp-stat"><b class="lp-stat-n"><span data-countup="${Number(x.n)}">${num(Number(x.n), 0)}</span><small>${esc(x.unit || '')}</small></b><span class="lp-stat-l">${esc(x.label)}</span></div>`).join('')}</div>`;
 }
-// 地区相場データの総地区数（全LP共通の実データ）。関西全域版（183市区町村・6,361地区）が正。
+// 地区相場データの総地区数（全LP共通の実データ）。関西全域版（183市区町村・6,360地区）が正。
 // D.stats（district-stats.json）は旧11市町・2,144地区のため使わない（2026-12-25法務・陳腐化修正）
 let _kansaiDistricts = null;
 const totalDistricts = () => {
@@ -1047,7 +1047,7 @@ main});
 // =====================================================================
 function lpSatei(D) {
   const st = D.stats;
-  // 表記は関西全域の現状（183市区町村・6,361地区）に合わせる（2026-12-25修正。旧11市町・2,144地区は陳腐化）
+  // 表記は関西全域の現状（183市区町村・6,360地区）に合わせる（2026-12-25修正。旧11市町・2,144地区は陳腐化）
   const kansai = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/kansai-district-stats.json'), 'utf8'));
   const cityKeys = Object.keys(kansai.cities);
   const totalDist = cityKeys.reduce((n, k) => n + kansai.cities[k].districts.length, 0);
