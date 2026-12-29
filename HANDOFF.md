@@ -10,6 +10,8 @@ Claude Code と BERGER（Muse）の共有ボード。作業したら必ずここ
 
 ## 進行中
 
+- 2026-12-30: 生成器ドリフト修正（BERGER、commit 21d5c576 push済）。再生成差分236件を分類し、破損4種を生成元で修正：float-btn消失231件（旧版数固定regex→版数/defer非依存＋フォールバック、build-cms/bake-data/build-lp）、hreflang rel=" deferalternate"破損3件、神崎郡市川町の地名分割破損（fixPlaceSplit）、site-polish二重読み（data/lp）＋sell詳細の欠落、CMS_OUT=_preview内包コピー不能。verify-site 245節に再発防止チェック追加、テストworktreeで再生成＋verify 16281/16281。生成HTMLは本番上書きせず（Vercelビルドで再生成される）。残差分は意図的/要判断：未コミット公開ブログ2件（nini-baikyaku・sozoku-fudosan-zeikin＋blog/c/sell、API公開済み・repo未収録）、data202件のinline→class化、blog証拠カードdata属性追加、voice口コミdealラベル、sozoku-tokurei本文のシート/静的乖離、sitemap lastmod更新。未コミットのbuild-cms案内図hunkは他者作業として未変更（verify失敗1件はそのhunkが原因）。
+
 - 2026-12-29: 相場データ四半期検知2026Q2差分を反映（BERGER）。GAS再集計（集計2026-12-28）で京都市 深草キトロ町消滅・西陣学区n10→9、関西183市区町村・6,360地区・52,819件へ。district/kansai/type JSON＋area/data/LP/トップ等の数字・時点を外科的に更新（build-cms再生成はfloat-btn消失・hreflang/地名破損等の生成器ドリフトがあるため生成HTMLは不採用）。verify-site 16280/16280。残: 生成器ドリフト修正は別途。
 
 - 2026-12-26: 強化提案1「信頼」（BERGER）。父台帳の口コミ依頼5件を次便1番目・最優先に確定しコピペ文面・記録返信・リマインド条件を明記（送信は定期便経由、未送信）。成約17件の期間監査：公開API実測で相談日・引渡日・売出開始日とも無く、期間表示は追加0件（捏造回避）。同じ5件の記録確認を父項目に束ねた。/results/末尾にGoogle口コミ導線ボタンを追加し本番反映・実測済み（commit 6bf5c45、verify 312/312、生成元build-cms同期）。法務パック research/trust-legal-pack-2026-12-26.md（Claude確認は親側）。残: 父の送信・返信、記録が取れた事例の期間表示。
