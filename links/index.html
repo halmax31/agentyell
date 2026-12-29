@@ -38,6 +38,7 @@
 <meta name="twitter:image" content="https://agentyell.jp/assets/og.png">
 <link rel="preload" as="style" href="/assets/fonts/fonts.css?v=20261226" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="/assets/fonts/fonts.css?v=20261226" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="/assets/satei-switch.css?v=20261226g">
 <link rel="stylesheet" href="/assets/site-polish.css?v=20261226o">
 <style>/* r5a 2026-12-26 ちゃちさ再診断 */
 .head img.owl{mix-blend-mode:multiply}
@@ -45,6 +46,8 @@
 .card .de{font-size:13.5px}
 .note,.foot{font-size:13.5px}
 .ssw-track{align-items:flex-start}
+/* 2026-12-29 ボタン副文の改行を語の途中で切らない（<wbr>位置でのみ折る） */
+.ssw-btn small{word-break:keep-all;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -67,11 +70,11 @@
     <div class="ssw-track">
       <section class="ssw-panel" aria-label="体験査定">
         <p><b>約1分、タップだけで価格の幅</b>が見えます。</p>
-        <a href="/taiken/?utm_source=instagram&amp;utm_medium=profile&amp;utm_campaign=links" class="ssw-btn ssw-btn-ai" data-track="links-taiken">体験査定をはじめる<small>約1分・無料／売却の義務はありません</small></a>
+        <a href="/taiken/?utm_source=instagram&amp;utm_medium=profile&amp;utm_campaign=links" class="ssw-btn ssw-btn-ai" data-track="links-taiken">体験査定をはじめる<small>約1分・無料／<wbr>売却の義務はありません</small></a>
       </section>
       <section class="ssw-panel" aria-label="LINEで相談">
         <p><b>LINEで一言だけ相談。</b>写真なし・電話番号不要です。写真と住所があれば、査定の目安も出しやすくなります。概算の目安は原則として翌営業日までにお返しします（現地確認後に確定します）。</p>
-        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="ssw-btn ssw-btn-line" target="_blank" rel="noopener" data-track="links-line-photo">LINEで一言だけ相談<small>写真なし・電話番号不要／しつこい営業はしません</small></a>
+        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" class="ssw-btn ssw-btn-line" target="_blank" rel="noopener" data-track="links-line-photo">LINEで一言だけ相談<small>写真なし・電話番号不要／<wbr>しつこい営業はしません</small></a>
       </section>
     </div>
     <p class="ssw-hint">← スワイプで切り替え →</p>
@@ -135,7 +138,6 @@
     <p><a href="/privacy/">プライバシーポリシー</a></p>
   </footer>
 </main>
-<link rel="stylesheet" href="/assets/satei-switch.css?v=20261226g">
 <script src="/assets/satei-switch.js?v=20261226b" defer></script>
 <script src="/assets/track.js?v=20261226u" defer></script>
 <script src="/assets/diag-loader.js?v=20261226e" defer></script>
