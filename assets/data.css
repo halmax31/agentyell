@@ -85,3 +85,10 @@
 .data-compare td:first-child{position:static}
 .data-ref,.data-sold{font-size:13px}
 }
+
+/* 2026-12-29 デッドクリック対策: 地区行は押せない表。カード風の浮き・影を消し平らに */
+.data-table tbody tr{cursor:default;box-shadow:none}
+.data-table tbody tr:hover{background:transparent}
+@media (max-width:640px){
+  .data-table tr{border-radius:4px;background:#FFFCF8;box-shadow:none}
+}
