@@ -2,7 +2,7 @@
  "alerts": [
   {
    "level": "warn",
-   "text": "導線判定12/29: 実到達0継続でエスカレーション。12/28 /taiken/2表示は全てリピーター（内部疑い）、bar/menu/drawerクリック0、LINE/電話タップ・実反響3日連続0。母数側（GBP口コミ・広告・IGプロフィール導線）の判断待ち"
+   "text": "導線: 12/29 /taiken/表示5・IG流入9と到達は初記録も、taiken_submit/complete・LINE/電話タップ・実反響は3日連続0。母数施策（GBP口コミ・広告・IG導線）の実行待ち"
   },
   {
    "level": "warn",
@@ -10,19 +10,19 @@
   },
   {
    "level": "info",
-   "text": "文言テストD0〜D10公開済み（保存全0）。D8 Views12・D9 Views5・D10 Views7、D11は12/29 18:30"
+   "text": "文言テストD0〜D11公開済み（保存全0）。D11 Views4、D12は12/30 18:30"
   },
   {
    "level": "warn",
-   "text": "FBリンクコメント未追加4件（12/25・E1・12/27・E2）。承認時に追加"
+   "text": "FBリンクコメント未追加5件（12/25・E1・12/27・E2・E3）＋04予約承認待ち。FB本文なし投稿1件（12/30 07:47）要確認"
   },
   {
    "level": "info",
-   "text": "SNS強化3: YouTube主軸化・TikTok検索語特化。YouTube28日視聴6,026（ログイン回復）、TikTok7日19・For You0%。#18は2027-01-20 YouTube12:00先行"
+   "text": "SNS強化3: YouTube28日視聴6,031、TikTok7日6・検索100%。TT01相続登記は12/30 19:00（検索棚測定開始）"
   },
   {
    "level": "warn",
-   "text": "note #3公開済12/28（スキ1）。noteダッシュボード・Bingはログイン切れ未取得"
+   "text": "note #4は12/30 12:00予定。noteダッシュボード・Bing・Clarity録画はログイン切れ未取得"
   }
  ],
  "crossMedia": [
@@ -238,7 +238,7 @@
    ]
   }
  ],
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "wordingTest": {
   "done": 10,
   "label": "文言テスト D0〜D30（12/18〜1/17、毎日18:30）",
