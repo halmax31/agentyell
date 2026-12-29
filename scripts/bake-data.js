@@ -256,13 +256,18 @@ function loadTemplate(root) {
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
     // sell/index.html のヒーロー画像preloadは生成ページでは未使用（2026-12-26第11弾A実測:
     // blog/data/results等223ページが未表示画像94KBを高優先度で取得していた）ため枠から除去。
-    .replace(/<link rel="preload" as="image"[^>]*sell-house-exterior[^>]*>\n?/, '');
+    .replace(/<link rel="preload" as="image"[^>]*sell-house-exterior[^>]*>\n?/, '')
+    // テンプレ元sellのsite-polishは除去（frameが自前で1本入れる。二重読み防止 2026-12-30）
+    .replace(/<link rel="stylesheet" href="\/assets\/site-polish\.css[^>]*>\n?/, '');
   const header = (src.match(/<header>[\s\S]*?<\/header>/) || [''])[0];
   // フッターロゴ（非ヒーロー）は遅延読込。ヘッダーロゴはeager維持（2026-12-26速度P1、build-cms.jsと同形）
   const footer = ((src.match(/<!-- Float Button Container -->[\s\S]*?<\/footer>/) || [''])[0])
     .replace('<img src="/assets/img/logo-400.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55">',
       '<img src="/assets/img/logo-400.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" loading="lazy" decoding="async">');
-  const script = (src.match(/<script src=\"\/assets\/float-btn\.js\?v=20261226a\"><\/script>/) || [''])[0];
+  // 版数・defer有無に依存しない切り出し（2026-12-30ドリフト修正: 版数が20261226b+deferに
+  // 変わったのに旧版数固定の正規表現が外れ、生成ページ231件からfloat-btnが消えていた）。
+  // 見つからなくても空にせず現行タグを出す（黙って消えるのが一番悪い）。
+  const script = (src.match(/<script src="\/assets\/float-btn\.js[^"]*"[^>]*><\/script>/) || ['<script src="/assets/float-btn.js?v=20261226b" defer></script>'])[0];
   return { head, header, footer, script };
 }
 

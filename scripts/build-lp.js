@@ -80,13 +80,18 @@ function loadTemplate() {
     .replace(/<meta property="og:[^>]*>/g, '')
     .replace(/<meta name="twitter:[^>]*>/g, '')
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
-    .replace(/<link rel="preload" as="image"[^>]*>/g, ''); // テンプレ元のヒーローpreloadを持ち込まない（LCP二重読み防止 2026-12-26）
+    .replace(/<link rel="preload" as="image"[^>]*>/g, '') // テンプレ元のヒーローpreloadを持ち込まない（LCP二重読み防止 2026-12-26）
+    // テンプレ元sellのsite-polishは除去（page/pageIntlが自前で1本入れる。二重読み防止 2026-12-30）
+    .replace(/<link rel="stylesheet" href="\/assets\/site-polish\.css[^>]*>\n?/, '');
   const header = (src.match(/<header>[\s\S]*?<\/header>/) || [''])[0];
   // フッターロゴ（非ヒーロー）は遅延読込。ヘッダーロゴはeager維持（2026-12-26速度P1、build-cms.jsと同形）
   const footer = ((src.match(/<!-- Float Button Container -->[\s\S]*?<\/footer>/) || [''])[0])
     .replace('<img src="/assets/img/logo-400.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55">',
       '<img src="/assets/img/logo-400.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" loading="lazy" decoding="async">');
-  const script = (src.match(/<script src=\"\/assets\/float-btn\.js\?v=20261226a\"><\/script>/) || [''])[0];
+  // 版数・defer有無に依存しない切り出し（2026-12-30ドリフト修正: 版数が20261226b+deferに
+  // 変わったのに旧版数固定の正規表現が外れ、生成ページ231件からfloat-btnが消えていた）。
+  // 見つからなくても空にせず現行タグを出す（黙って消えるのが一番悪い）。
+  const script = (src.match(/<script src="\/assets\/float-btn\.js[^"]*"[^>]*><\/script>/) || ['<script src="/assets/float-btn.js?v=20261226b" defer></script>'])[0];
   TPL = { head, header, footer, script };
 }
 
@@ -1469,7 +1474,7 @@ function pageIntl(lang, L, main) {
     // 同意バナー圧縮（2026-12-26）反映のため consent.js の版を上げる（文言・同意ロジック不変）
     .replace('/assets/consent.js?v=20261217', '/assets/consent.js?v=20261226a');
   const hreflang = [['en', INTL_PATH_OF.en], ['zh-Hans', INTL_PATH_OF.zh], ['ko', INTL_PATH_OF.ko], ['x-default', INTL_PATH_OF.en]]
-    .map(([hl, hp]) => `<link rel=" deferalternate" hreflang="${hl}" href="${SITE}${hp}">`).join('\n');
+    .map(([hl, hp]) => `<link rel="alternate" hreflang="${hl}" href="${SITE}${hp}">`).join('\n');
   const meta = [
     `<title>${esc(L.title)}</title>`,
     // buy-japan 3言語はindex化（2026-12-25監査：日本語HPと競合せず機会損失が最大）
@@ -1921,10 +1926,21 @@ function normalizeCityName(city) {
   return CITY_NAME_ALIASES[c] || c;
 }
 module.exports.normalizeCityName = normalizeCityName;
+// 地名分割の是正（2026-12-30ドリフト修正）: APIが「神崎郡市川町」を city=神崎郡市 /
+// town=川町… と市で割って返すため、joinすると「神崎郡市 川町…」と地名が壊れていた。
+// 郡+市川町のように町名に「市」を含むケースを、表示前に元の地名へ戻す。
+function fixPlaceSplit(r) {
+  if (r && r.city === '神崎郡市' && String(r.town || '').startsWith('川町')) {
+    r.city = '神崎郡市川町';
+    r.town = String(r.town).slice(2);
+  }
+  return r;
+}
+module.exports.fixPlaceSplit = fixPlaceSplit;
 
 // build-cms.js の /results/ 一覧と同じ形（API分＋手動シード、重複はAPI優先）
 function normalizeResults(resultsApi, seedMap, areas) {
-  resultsApi = (resultsApi || []).map((r) => Object.assign({}, r, { city: normalizeCityName(r.city) }));
+  resultsApi = (resultsApi || []).map((r) => fixPlaceSplit(Object.assign({}, r, { city: normalizeCityName(r.city) })));
   const slugOf = {}, cityOfSlug = {};
   areas.forEach((a) => { slugOf[a.city] = a.slug; cityOfSlug[a.slug] = a.city; });
   const typeDisp = (r) => String(r.type || '').replace(/[（(]土地と建物[）)]/, '');

@@ -6468,6 +6468,31 @@ section('244. 体験査定到達導線');
 }
 
 
+// ---------- 245. 生成器ドリフト再発防止（2026-12-30） ----------
+// 再生成で float-btn消失・hreflang破損・地名破損・site-polish二重読みが起きた件の固定。
+// 静的HTMLではなく生成器のソース側を検査する（静的が正しくても生成で壊れるため）。
+section('245. 生成器ドリフト再発防止');
+{
+  const problems=[];
+  for(const g of ['scripts/build-cms.js','scripts/bake-data.js','scripts/build-lp.js']){
+    const s=fs.readFileSync(path.join(ROOT,g),'utf8');
+    if(s.includes('float-btn\\.js\\?v=20261226a'))problems.push(g+' float-btn旧版数固定の切り出しが残存');
+    if(!s.includes('float-btn\\.js[^"]*"'))problems.push(g+' float-btn版数非依存の切り出しがない');
+    if(s.includes('deferalternate'))problems.push(g+' hreflang rel破損(deferalternate)');
+  }
+  const lp=fs.readFileSync(path.join(ROOT,'scripts/build-lp.js'),'utf8');
+  if(!lp.includes('rel="alternate" hreflang='))problems.push('build-lp.js hreflang alternateなし');
+  if(!lp.includes('fixPlaceSplit'))problems.push('build-lp.js 神崎郡市川町の地名分割是正なし');
+  const cms=fs.readFileSync(path.join(ROOT,'scripts/build-cms.js'),'utf8');
+  if(!cms.includes('fixPlaceSplit'))problems.push('build-cms.js 神崎郡市川町の地名分割是正なし');
+  for(const f of ['lp/buy-japan/index.html','lp/buy-japan/zh/index.html','lp/buy-japan/ko/index.html']){
+    const s=readPage(f);
+    if((s.match(/rel="alternate" hreflang=/g)||[]).length!==4)problems.push(f+' hreflang alternateが4件でない');
+  }
+  if(problems.length===0)pass('生成器ドリフト再発防止 OK');
+  else fail(`生成器ドリフト再発防止: ${problems.slice(0,8).join(', ')}`);
+}
+
 // ---------- Summary ----------
 console.log(`\n\x1b[1m結果: ${checks - failures}/${checks} 件パス\x1b[0m`);
 if (failures > 0) {

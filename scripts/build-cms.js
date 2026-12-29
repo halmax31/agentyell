@@ -103,10 +103,17 @@ async function getJson(api, extra) {
 function prepareOut() {
   if (OUT === ROOT) return;
   fs.rmSync(OUT, { recursive: true, force: true });
-  fs.cpSync(ROOT, OUT, { recursive: true, filter: (src) => {
-    const rel = path.relative(ROOT, src);
-    return !(rel.startsWith('.git') || rel.startsWith('node_modules') || rel.startsWith('_preview') || (OUT.startsWith(ROOT) && src === OUT));
-  } });
+  fs.mkdirSync(OUT, { recursive: true });
+  // 項目ごとにコピーする（2026-12-30ドリフト修正: cpSync(ROOT, OUT) は OUT が ROOT 配下
+  // (_preview等)だと filter 前に ERR_FS_CP_EINVAL で落ち、文書化された試し方が使えなかった。
+  // また rel.startsWith('.git') が .gitignore/.gitattributes まで落としていた）。
+  for (const name of fs.readdirSync(ROOT)) {
+    if (name === '.git' || name === 'node_modules') continue;
+    const src = path.join(ROOT, name);
+    if (src === OUT) continue;
+    fs.cpSync(src, path.join(OUT, name), { recursive: true,
+      filter: (s) => s !== OUT && !s.startsWith(OUT + path.sep) });
+  }
 }
 const rd = (p) => fs.readFileSync(path.join(OUT, p), 'utf8');
 const wr = (p, s) => { const f = path.join(OUT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
@@ -141,7 +148,10 @@ function loadTemplate() {
   const footer = ((src.match(/<!-- Float Button Container -->[\s\S]*?<\/footer>/) || [''])[0])
     .replace('<img src="/assets/img/logo-400.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55">',
       '<img src="/assets/img/logo-400.png" alt="AGEnt-YeLL（エージェントエール）" width="190" height="55" loading="lazy" decoding="async">');
-  const script = (src.match(/<script src=\"\/assets\/float-btn\.js\?v=20261226a\"><\/script>/) || [''])[0];
+  // 版数・defer有無に依存しない切り出し（2026-12-30ドリフト修正: 版数が20261226b+deferに
+  // 変わったのに旧版数固定の正規表現が外れ、生成ページ231件からfloat-btnが消えていた）。
+  // 見つからなくても空にせず現行タグを出す（黙って消えるのが一番悪い）。
+  const script = (src.match(/<script src="\/assets\/float-btn\.js[^"]*"[^>]*><\/script>/) || ['<script src="/assets/float-btn.js?v=20261226b" defer></script>'])[0];
   const bodyTag = '<body>';
   TPL = { head, header, footer, script, bodyTag };
 }
@@ -362,7 +372,7 @@ function propDetail(p, areas) {
     desc: `${p.address}の${p.type}。${p.priceText}。${p.access ? p.access + '。' : ''}${(p.description || '').replace(/\s+/g, ' ').slice(0, 60)}`,
     path: `/sell/${encodeURIComponent(p.id)}/`, image: first,
     ld: [crumbLd([['AGEnt-YeLL', '/'], ['売物件一覧', '/sell/'], [p.name, `/sell/${encodeURIComponent(p.id)}/`]])].concat(offerLd ? [offerLd] : []),
-    main,
+    main, polish: true,
   });
 }
 
@@ -1110,7 +1120,7 @@ function resultCard(r, reviewsByCase, h) {
   const tags = resultTags(r);
   const tagsHtml = tags.length ? `<div class="rs-tags">${tags.map((t) => `<span class="rs-tag">${esc(t)}</span>`).join('')}</div>` : '';
   const hitokoto = r.hitokoto ? `<p class="rs-hitokoto">「${esc(r.hitokoto)}」</p>` : '';
-  return `<article class="cms-card rs-card" data-city="${esc((r.city || '').replace('神崎郡市','神崎郡市川町'))}" data-type="${esc(r.type || '')}" data-tags="${esc(tagLabels(r).join('|'))}">
+  return `<article class="cms-card rs-card" data-city="${esc(r.city || '')}" data-type="${esc(r.type || '')}" data-tags="${esc(tagLabels(r).join('|'))}">
   ${r.photo ? `<div class="cms-card-img"><img src="${esc(r.photo)}" alt="${esc(place)}の成約事例の写真" loading="lazy" decoding="async"></div>` : ''}
   <div class="cms-card-body">
     <div class="rs-badges"><span class="cms-badge sold">成約済</span>${r.type ? `<span class="rs-badge">${esc(r.type)}</span>` : ''}${ymText ? `<span class="rs-badge">${ymText}成約</span>` : ''}</div>
@@ -1188,7 +1198,7 @@ function resultsPage(list, reviewsByCase, props) {
     <p class="rs-hero-label">Track Record</p>
     <h1>売れないと言われた家にも、<br>理由がある。</h1>
     <p class="rs-hero-sub">理由が分かれば、売り方は変えられます。<br>AGEnt-YeLLがお手伝いした成約実績の一部をご紹介します。</p>
-    <p class="rs-hero-rep"><img src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="代表 瀧幸治" width="504" height="672"><span>代表　瀧幸治（宅地建物取引士）</span></p>
+    <p class="rs-hero-rep"><img fetchpriority="high" src="/assets/img/koji-rep.jpg" srcset="/assets/img/koji-rep-252.webp 252w, /assets/img/koji-rep-336.webp 336w, /assets/img/koji-rep.jpg 504w" sizes="(max-width: 640px) 132px, 240px" alt="代表 瀧幸治" width="504" height="672"><span>代表　瀧幸治（宅地建物取引士）</span></p>
     <p class="rs-hero-note">※掲載は売主様・買主様の同意をいただいたもののみ。所在地は町名までとし、番地は掲載していません。</p>
   </div>
 </section>
@@ -1369,7 +1379,7 @@ function updateSitemap(props, posts, cats, areas, hasResults) {
   try { resultsApi = (await getJson('results')).items; } catch (e) { log.push('成約実績の取得に失敗: ' + e.message); }
   // 市名の表記ゆれを正規化する（APIの「川辺郡猪名川町」をエリア側の「猪名川町」に合わせる。
   // 実績一覧・トップ・エリアページ・LP のすべてに効くよう、取得直後に一括で直す）
-  if (resultsApi) { const { normalizeCityName } = require('./build-lp'); resultsApi.forEach((r) => { r.city = normalizeCityName(r.city); }); }
+  if (resultsApi) { const { normalizeCityName, fixPlaceSplit } = require('./build-lp'); resultsApi.forEach((r) => { r.city = normalizeCityName(r.city); fixPlaceSplit(r); }); }
   try { reviews = (await getJson('reviews')).items; } catch (e) { log.push('口コミの取得に失敗(今のページを使用): ' + e.message); }
 
   // 成約実績×お客様の声のリンク(案件番号でひも付け)。ブログ記事の証拠ブロックでも使うため、記事生成より前に構築する
