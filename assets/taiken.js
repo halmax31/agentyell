@@ -319,7 +319,10 @@ el.addEventListener("input",function(){ state[key]=+el.value; show(); priceTouch
 }
 
 /* ---------------- live tray ---------------- */
-var shownTotal=0, tweenId=null, priceTouched=false;
+/* 初期選択（一戸建て・郊外）が入っている以上、価格欄も最初からその条件で出す。
+   選び直さず進んでもSTEP4まで「選ぶと出ます」のまま固まらない（2026-12-31）。
+   ラベルは「サンプル価格」明記で、初期金額のアンカー誤認を避ける。 */
+var shownTotal=0, tweenId=null, priceTouched=true;
 function tweenPrice(to){
 var el=$("priceNow"), from=shownTotal, start=null;
 if(tweenId) cancelAnimationFrame(tweenId);
@@ -417,10 +420,24 @@ if(n>=1900)return new Date().getFullYear()-n; // 西暦併記ゆれ（「2003年
 if(era)return new Date().getFullYear()-(era+n);
 return n;
 }
+/* 予備フォームへのUTM引き継ぎ（2026-12-31）: 広告等から来た人は流入UTMを
+   そのまま渡し、Meta経由の査定依頼がCRMで数えられるようにする。
+   流入UTMが無い人だけ従来の taiken-satei を付ける。 */
+function setUtm(p,mediumFallback){
+var a=aeAttr();
+if(a.attr_source&&a.attr_source!=="none"){
+p.set("utm_source",a.attr_source);
+p.set("utm_medium",(a.attr_medium&&a.attr_medium!=="none")?a.attr_medium:mediumFallback);
+if(a.attr_campaign&&a.attr_campaign!=="none") p.set("utm_campaign",a.attr_campaign);
+if(a.attr_post&&a.attr_post!=="none") p.set("utm_content",a.attr_post);
+}else{
+p.set("utm_source","taiken-satei");
+p.set("utm_medium",mediumFallback);
+}
+}
 function handoffURL(){
 var p=new URLSearchParams();
-p.set("utm_source","taiken-satei");
-p.set("utm_medium","cta");
+setUtm(p,"cta");
 if(state.type==="land"){
 p.set("quiz","1");
 p.set("type",TYPES.land.form);
@@ -576,7 +593,7 @@ document.querySelector(".hero").style.display="";
 document.querySelector(".num-cards").style.display="";
 resetApplyResult();
 $("stage").style.display="";
-step=0; priceTouched=false; shownTotal=0; renderStep(); refresh(false);
+step=0; priceTouched=true; shownTotal=calc().total; renderStep(); refresh(false);
 aeScrollToEl($("wizardPanel"));
 $("stepQ").focus({preventScroll:true});
 });
@@ -675,7 +692,9 @@ if(state.type==="oldhouse"&&$("inAge").value){var ay=ageYearsFrom($("inAge").val
 if(city) p.set("city",city);
 if(addr) p.set("addr",addr);
 if(email) p.set("email",email);
-$("auxLink").href="https://agentyell.jp/form/?utm_source=taiken-satei&utm_medium=aux#"+p.toString();
+var q=new URLSearchParams();
+setUtm(q,"aux");
+$("auxLink").href="https://agentyell.jp/form/?"+q.toString()+"#"+p.toString();
 }
 
 /* 郵便番号 -> 住所（既存フォームと同じ住所検索サービス） */
@@ -899,6 +918,6 @@ document.head.appendChild(s);
 
 /* init */
 renderStep();
-shownTotal=0;
+shownTotal=calc().total;
 refresh(false);
 })();

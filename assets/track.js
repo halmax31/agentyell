@@ -392,11 +392,13 @@
 })();
 
 /* 離脱時アンケート（2026-12-14）: エールくんが一言だけ聞く。30日に1回まで、閉じたら出さない。
-* 広告LP・LIFF・進捗・フォームでは出さない（流れを邪魔しない）。LINE/電話タップ済みも出さない。
+* 広告LP・LIFF・進捗・フォーム・体験査定では出さない（流れを邪魔しない）。
+* /taiken/ は査定導線そのもの。結果→入力画面へのスクロール戻しで発火し
+* 入力画面を覆ったため除外（2026-12-31）。LINE/電話タップ済みも出さない。
 * 回答はコメント受付（記事ID=exit-survey:パス）へ。個人情報は聞かない。 */
 (function () {
 var path = location.pathname;
-if (/^\/(lp-ad|liff|progress|form)\//.test(path)) return;
+if (/^\/(lp-ad|liff|progress|form|taiken)\//.test(path)) return;
 var KEY = 'ae_exit_survey_at';
 try {
 var last = parseInt(localStorage.getItem(KEY) || '0', 10);
