@@ -292,7 +292,7 @@ var btns=$("stepBody").querySelectorAll("[data-group]");
 btns.forEach(function(b){
 b.addEventListener("click",function(){
 state[b.dataset.group]=b.dataset.key;
-renderStep(); refresh(true);
+priceTouched=true; renderStep(); refresh(true);
 /* 再描画で押したボタンが消えるため、同じ選択肢へフォーカスを戻す */
 var again=$("stepBody").querySelector('[data-group="'+b.dataset.group+'"][data-key="'+b.dataset.key+'"]');
 if(again) again.focus({preventScroll:true});
@@ -304,7 +304,7 @@ b.addEventListener("click",function(){
 var id=b.dataset.top;
 state.tops[id]=!state.tops[id];
 b.setAttribute("aria-pressed",!!state.tops[id]);
-refresh(true);
+priceTouched=true; refresh(true);
 });
 });
 }
@@ -315,11 +315,11 @@ var tsubo=+el.value, sqm=Math.round(tsubo*3.30578);
 $(valId).innerHTML=tsubo+"坪 <small>（約"+sqm+"㎡）</small>";
 }
 show();
-el.addEventListener("input",function(){ state[key]=+el.value; show(); refresh(false);});
+el.addEventListener("input",function(){ state[key]=+el.value; show(); priceTouched=true; refresh(false);});
 }
 
 /* ---------------- live tray ---------------- */
-var shownTotal=0, tweenId=null;
+var shownTotal=0, tweenId=null, priceTouched=false;
 function tweenPrice(to){
 var el=$("priceNow"), from=shownTotal, start=null;
 if(tweenId) cancelAnimationFrame(tweenId);
@@ -335,6 +335,12 @@ tweenId=requestAnimationFrame(frame);
 function refresh(pop){
 var c=calc();
 $("scene").innerHTML=sceneSVG();
+if(!priceTouched){
+$("priceNow").textContent="選ぶと出ます";
+$("priceRange").textContent="家を選ぶとサンプル価格が出ます";
+$("cartLines").innerHTML="";
+return;
+}
 tweenPrice(c.total);
 if(pop){
 var el=$("priceNow");
@@ -511,10 +517,10 @@ c.lines.forEach(function(tp){ rows.push([tp.t,(tp.pct>0?"+":"")+tp.pct+"%"]);});
 
 $("receipt").innerHTML=
 '<div class="stamp">体験<br>査定</div>'
-+'<h3>空き家査定レシート</h3>'
++'<h3>ためし査定レシート</h3>'
 +'<div class="sub">AGENT YELL 体験サイト ／ サンプル計算</div>'
 +rows.map(function(r){return '<div class="r-row"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")
-+'<div class="r-total"><div class="lab">査定イメージ（幅）</div>'
++'<div class="r-total"><div class="lab">サンプル価格（幅）</div>'
 +'<div class="amt">'+fmtShort(c.low)+' 〜 '+fmtShort(c.high)+'</div>'
 +'<div class="note">真ん中あたりで '+fmt(c.total)+' 前後</div></div>'
 +'<div class="barcode" aria-hidden="true"></div>'
@@ -570,22 +576,22 @@ document.querySelector(".hero").style.display="";
 document.querySelector(".num-cards").style.display="";
 resetApplyResult();
 $("stage").style.display="";
-step=0; renderStep(); refresh(false);
+step=0; priceTouched=false; shownTotal=0; renderStep(); refresh(false);
 aeScrollToEl($("wizardPanel"));
 $("stepQ").focus({preventScroll:true});
 });
 $("copyBtn").addEventListener("click",function(){
 var c=calc(), btn=$("copyBtn");
 var lines=[
-"【家族への共有用】空き家査定の体験結果",
-"売るかどうかは未定で、まずは価格の幅を確認した段階です。",
+"【家族への共有用】古い実家のためし査定結果",
+"売るかどうかは未定で、まずはためし査定のサンプル価格を確認した段階です。",
 "種類："+TYPES[state.type].t+"／エリアの感じ："+AREAS[state.area].t,
 "土地："+state.land+"坪（約"+tsuboToM2(state.land)+"㎡）"
 +(state.type!=="land"?"／建物："+state.building+"坪（約"+tsuboToM2(state.building)+"㎡）":"")
 ];
 if(state.type==="house") lines.push("築年数："+AGES[state.age].t+"／状態："+CONDS[state.condition].t);
 if(c.lines.length) lines.push("条件："+c.lines.map(function(tp){return tp.t;}).join("、"));
-lines.push("査定イメージ："+fmtShort(c.low)+"〜"+fmtShort(c.high)+"（真ん中 "+fmt(c.total)+"前後）");
+lines.push("サンプル価格："+fmtShort(c.low)+"〜"+fmtShort(c.high)+"（真ん中 "+fmt(c.total)+"前後）");
 lines.push("※体験サイトのサンプル計算です");
 lines.push("体験サイト：https://agentyell.jp/taiken/");
 var text=lines.join("\n");
