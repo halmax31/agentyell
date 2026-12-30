@@ -656,7 +656,7 @@ document.querySelector(".hero").style.display="none";
 $("stage").style.display="none";
 $("result").classList.remove("show");
 $("apply").classList.add("show");
-window.scrollTo({top:0,behavior:aeScrollBehavior()});
+aeScrollToEl($("apply"));
 if(applyPhase!=="done"){
 setTimeout(function(){try{$("inZip").focus({preventScroll:true});}catch(e){}},350);
 }
