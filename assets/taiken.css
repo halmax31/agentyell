@@ -59,10 +59,11 @@ box-shadow:var(--shadow);white-space:nowrap;
 .num-card .cap{display:block;margin-top:3px;color:var(--muted);font-size:13px;font-weight:700;line-height:1.45}
 .num-card .big.long{font-size:clamp(16px,4.6vw,22px);white-space:nowrap;padding-top:3px}
 @media (max-width:560px){
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 76px;grid-template-areas:"title guide" "text text";column-gap:10px;row-gap:6px;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 76px;grid-template-areas:"title guide" "text text" "text2 text2";column-gap:10px;row-gap:6px;align-items:center}
 .hero-main{display:contents}
 .hero h1{grid-area:title;font-size:clamp(23px,6.4vw,27px)}
-.hero p{grid-area:text;margin-top:2px}
+.hero-main p:nth-of-type(1){grid-area:text;margin-top:2px}
+.hero-main p:nth-of-type(2){grid-area:text2;margin-top:2px}
 .hero-guide{grid-area:guide;width:76px}
 .hero-guide img{width:76px;height:76px}
 .num-cards{gap:8px}

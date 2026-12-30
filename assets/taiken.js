@@ -205,7 +205,7 @@ return s;
 
 /* ---------------- steps ---------------- */
 var STEPS=[
-{q:"どんな空き家？ どこらへん？",hint:"まずはメインを選んでね",
+{q:"どんな家？ どこらへん？",hint:"まずはメインを選んでね",
 bubble:"家とエリアで、値段の大枠が決まるよ。"},
 {q:"広さはどれくらい？",hint:"スライダーを動かしてみて",
 bubble:"土地が広いほど、もちろん金額も大きくなるよ。"},
@@ -492,8 +492,11 @@ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.foc
 }
 });
 
+function aeAttr(){try{return (typeof window.__aeAttr==="function")?window.__aeAttr():{};}catch(e){return {};}}
+function aeEvent(name){if(typeof gtag==="function")gtag("event",name,aeAttr());}
 function showResult(){
 var c=calc();
+aeEvent("taiken_result");
 var rows=[
 ["メイン",TYPES[state.type].t],
 ["エリア",AREAS[state.area].t],
@@ -798,6 +801,7 @@ var c=calc();
 var noteLines=["【体験サイトから】種類："+TYPES[state.type].t+"／エリアの感じ："+AREAS[state.area].t];
 if(c.lines.length) noteLines.push("条件："+c.lines.map(function(tp){return tp.t;}).join("、"));
 noteLines.push("体験イメージ："+fmtShort(c.low)+"〜"+fmtShort(c.high)+"（サンプル計算）");
+var aeA=aeAttr(); if(aeA.attr_source) noteLines.push("流入：utm_source="+aeA.attr_source+"／utm_medium="+(aeA.attr_medium||"")+"／utm_campaign="+(aeA.attr_campaign||""));
 var prec=25+25+(state.type!=="land"?25:0)+(ageYears?25:0);
 var params={
 action:"assess",
@@ -813,10 +817,13 @@ precScore:String(prec),
 name:"",
 email:email,
 tel:"",
-addr:addr
+addr:addr,
+utm_source:(aeA.attr_source||""),
+utm_medium:(aeA.attr_medium||""),
+utm_campaign:(aeA.attr_campaign||"")
 };
 applyPhase="loading";
-if(typeof gtag==='function')gtag('event','taiken_submit');
+aeEvent('taiken_submit');
 var btn=$("applySubmit");
 btn.disabled=true;
 btn.textContent="査定しています…（少し時間がかかる場合があります）";
@@ -844,7 +851,7 @@ clearTimeout(timer);
 applyPhase="done";
 cleanupApplyJsonp();
 if(data&&data.success&&data.aiAmount>0){
-if(typeof gtag==='function')gtag('event','taiken_complete');
+aeEvent('taiken_complete');
 var meta="地区："+esc(data.district||"市区町村平均")+"　／　参照事例："+esc(data.samples)+"件";
 if(data.samples&&data.samples<10) meta+="<br>※参照事例が少ないため、この金額は参考値としてご覧ください。";
 meta+="<br>※国土交通省「不動産情報ライブラリ」の実取引データをもとにした机上査定の概算です。不動産鑑定士による鑑定評価ではなく、実際の成約価格を保証するものではありません。正式な査定は現地確認のうえでお知らせします。";
