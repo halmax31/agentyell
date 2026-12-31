@@ -51,7 +51,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/assets/taiken.css?v=20261231c">
+<link rel="stylesheet" href="/assets/taiken.css?v=20261231e">
 <link rel="stylesheet" href="/assets/site-polish.css?v=20261226o">
 <style>/* site-polishのfooter白文字（紺地フッター用）は淡地のtaikenでは法務注記が消えるため戻す */footer{color:var(--muted)!important}</style>
 </head>
@@ -128,7 +128,7 @@
 <section class="result" id="result" aria-label="査定結果" tabindex="-1">
 <div class="receipt" id="receipt"></div>
 <div class="result-nav">
-<button class="btn amber" id="ctaBtn" type="button" data-track="taiken-result-cta">あと2つを入れて、幅を縮める →</button>
+<button class="btn amber" id="ctaBtn" type="button" data-track="taiken-result-cta">住所とメールで、詳しい査定へ →</button>
 <button class="btn ghost" id="copyBtn" type="button" data-track="taiken-copy">家族へコピー</button>
 <button class="btn ghost" id="retryBtn" type="button" data-track="taiken-retry">もう一度ためす</button>
 </div>
@@ -167,11 +167,6 @@
 </div>
 </div>
 
-<div class="req-field" id="ageField" style="display:none">
-<label for="inAge"><span class="num">2</span>築年数<span class="must">必須</span></label>
-<input class="big" id="inAge" type="text" inputmode="numeric" placeholder="例：45（年）">
-<p class="sub-note">古家付き土地は、築年数がわかると計算できます。おおよそで大丈夫です。</p>
-</div>
 
 <div class="req-field">
 <label for="inEmail"><span class="num" id="emailNum">2</span>メールアドレス<span class="must">必須</span></label>
@@ -180,8 +175,8 @@
 </div>
 
 <div class="apply-err" id="applyErr" role="alert"></div>
-<button class="apply-submit" id="applySubmit" type="submit" data-track="taiken-apply-submit">この2つで、査定結果を見る →</button>
-<p class="consent">入力いただいた情報は、AI査定結果の作成・ご連絡、および個人を特定できない形での統計分析（サービス改善）のために利用します。住所は精度確認のため、位置確認の外部サービスへ送信する場合があります。「査定結果を見る」を押すと、<a href="/privacy/" target="_blank" rel="noopener" data-track="taiken-privacy">プライバシーポリシー</a>に同意したものとして扱います。完全無料・売却義務なしです。</p>
+<button class="apply-submit" id="applySubmit" type="submit" data-track="taiken-apply-submit">無料で詳しい査定を依頼する →</button>
+<p class="consent">入力いただいた情報は、AI査定結果の作成・ご連絡、および個人を特定できない形での統計分析（サービス改善）のために利用します。住所は精度確認のため、位置確認の外部サービスへ送信する場合があります。「無料で詳しい査定を依頼する」を押すと、<a href="/privacy/" target="_blank" rel="noopener" data-track="taiken-privacy">プライバシーポリシー</a>に同意したものとして扱います。完全無料・売却義務なしです。</p>
 </form>
 
 <div class="apply-result" id="applyResult" aria-live="polite"></div>
@@ -210,35 +205,14 @@
 </div>
 </div>
 
-<!-- full-screen handoff: appears automatically just after the receipt -->
-<div class="takeover" id="takeover" role="dialog" aria-modal="true" aria-labelledby="tkTitle" aria-hidden="true" inert>
-<button class="tk-close" id="tkClose" type="button" aria-label="閉じてレシートを見る" data-track="taiken-takeover-close">✕</button>
-<div class="tk-inner">
-<div class="tk-owl-row"><div class="tk-owl" id="tkOwl" aria-hidden="true"></div>
-<div class="tk-bubble">診断は終わり！やり直しはなしだよ</div></div>
-<h2 id="tkTitle">あと2つだけで、<br><span class="hl">この幅が縮まる。</span></h2>
-<div class="tk-range" id="tkRange"></div>
-<div class="tk-bar" aria-hidden="true"><span class="tk-pin">?</span></div>
-<div class="tk-ends"><span>低めに見ると</span><span>高めに見ると</span></div>
-<p class="tk-diff" id="tkDiff"></p>
-<div class="tk-req-label" id="tkReqLabel">残りはこの2つだけ<span class="must">必須</span></div>
-<div class="tk-req" id="tkReq"></div>
-<p class="tk-done-label"><span class="done-badge">✓ 完了</span>診断で選んだ内容は入力済み。もう一度選ぶ必要はありません</p>
-<div class="tk-chips" id="tkChips"></div>
-<button class="tk-cta" id="tkCta" type="button" data-track="taiken-takeover-cta">あと2つを入れて、幅を縮める →</button>
-<p class="tk-sub" id="tkSub"></p>
-<button class="tk-dismiss" id="tkDismiss" type="button" data-track="taiken-takeover-dismiss">まずはレシートを見る</button>
-</div>
-</div>
-
 <div class="sticky-cta" id="stickyCta">
 <div class="sticky-inner">
 <div class="sticky-txt"><b id="stickyRange"></b><span id="stickySub">詳しい査定は、あとは住所とメールだけ</span></div>
-<button class="sticky-btn" id="stickyBtn" type="button" data-track="taiken-sticky-cta">進む →</button>
+<button class="sticky-btn" id="stickyBtn" type="button" data-track="taiken-sticky-cta">詳しい査定へ →</button>
 </div>
 </div>
 
-<script src="/assets/taiken.js?v=20261231d" defer></script>
+<script src="/assets/taiken.js?v=20261231e" defer></script>
 <footer style="max-width:1120px;margin:0 auto;padding:8px 16px 96px;font-size:13px;line-height:1.8;color:var(--muted)">
 <p>相談だけの方はこちら：<a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="taiken-line-side" style="font-weight:700">LINEで相談</a>　／　<a href="/" data-track="taiken-top">トップへ戻る</a></p>
 <p>合同会社エージェントエール　宅地建物取引業 兵庫県知事免許（1）第300618号　兵庫県川西市火打1-20-10-1105　TEL <a href="tel:0727028043" data-track="taiken-tel-footer">072-702-8043</a></p>

@@ -281,57 +281,7 @@ text-align:center;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;
 font-size:clamp(19px,4.6vw,24px);margin:26px 0 0;color:var(--green2);
 }
 
-/* ---------- full-screen handoff takeover ---------- */
-.takeover{position:fixed;inset:0;z-index:60;overflow-y:auto;color:#fff;
-background:radial-gradient(720px 460px at 85% -10%,#1d6a52,transparent 62%),linear-gradient(180deg,#0f4a3a,#0a3529);
-transform:translateY(100%);visibility:hidden;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s}
-.takeover.show{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.7,0,.2,1)}
-.tk-inner{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;
-padding:50px 22px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.tk-close{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:14px;width:48px;height:48px;border-radius:50%;
-border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-size:20px;line-height:1}
-.tk-owl-row{display:flex;gap:12px;align-items:center;margin-bottom:18px}
-.tk-owl{width:64px;height:64px;flex:none;animation:bob 1.6s ease-in-out infinite}
-.tk-bubble{background:#fff;color:#17352c;border-radius:16px;border-top-left-radius:4px;padding:11px 15px;font-weight:900;font-size:16px;line-height:1.5}
-.tk-inner h2{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(34px,9vw,52px);line-height:1.22;margin:0 0 16px}
-.tk-inner h2 .hl{color:var(--amber2)}
-.tk-range{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:clamp(23px,6.6vw,36px);white-space:nowrap;letter-spacing:-.02em}
-.tk-bar{position:relative;height:14px;border-radius:99px;margin:30px 2px 10px;background:linear-gradient(90deg,var(--amber2),var(--amber),var(--coral))}
-.tk-pin{position:absolute;left:50%;top:50%;width:44px;height:44px;border-radius:50%;
-background:#fff;color:var(--coral);display:grid;place-items:center;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:24px;
-box-shadow:0 8px 22px rgba(0,0,0,.35);animation:pinPulse 1.6s ease-in-out infinite}
-@keyframes pinPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.14)}}
-.tk-ends{display:flex;justify-content:space-between;color:#cfe5da;font-size:13.5px;font-weight:700}
-.tk-diff{margin:16px 0 0;font-size:16.5px;font-weight:700;line-height:1.7}
-.tk-diff b{color:var(--amber2);font-size:19px}
-.tk-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
-.tk-chips .chip{border:1.5px solid rgba(255,255,255,.4);color:#cfe5da;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
-.tk-req-label{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:19px}
-.tk-req-label .must{background:var(--coral);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px;letter-spacing:.08em}
-.tk-req{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
-.tk-req .req{background:#fff;color:#17352c;border:3px solid var(--amber);border-radius:18px;padding:14px 14px 12px;position:relative;
-box-shadow:0 12px 28px rgba(0,0,0,.28)}
-.tk-req .req .num{position:absolute;top:-13px;left:12px;width:27px;height:27px;border-radius:50%;background:var(--coral);color:#fff;
-display:grid;place-items:center;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px;border:2.5px solid #0f4a3a}
-.tk-req .req .ico{font-size:26px;line-height:1;display:block;margin:4px 0 6px}
-.tk-req .req b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:17.5px;line-height:1.35}
-.tk-req .req span{display:block;color:#4d6357;font-size:13px;font-weight:700;margin-top:2px;line-height:1.45}
-.tk-req.req3{grid-template-columns:repeat(3,1fr)}
-.tk-req.req3 .req{padding:12px 9px 10px}
-.tk-req.req3 .req .ico{font-size:22px}
-.tk-req.req3 .req b{font-size:15px}
-.tk-req.req3 .req span{font-size:12px}
-.tk-done-label{margin:18px 0 0;color:#cfe5da;font-size:13px;font-weight:900}
-.tk-done-label .done-badge{background:#2a7a5f;color:#fff;border-radius:999px;padding:2px 9px;font-size:11.5px;margin-right:7px}
-.tk-cta{animation:ctaPulse 2.2s ease-in-out infinite;margin-top:22px;width:100%;border:none;cursor:pointer;border-radius:999px;background:var(--amber);color:#3a2400;
-font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(18px,5vw,21px);padding:20px 18px;text-decoration:none;
-display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 16px 34px rgba(242,169,59,.45);
-}
-@keyframes ctaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
-.tk-sub{text-align:center;color:#d8eadf;font-size:14.5px;font-weight:700;margin:12px 0 0;line-height:1.6}
-.tk-dismiss{margin:14px auto 0;background:none;border:none;color:#fff;font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:4px;padding:10px 16px}
-
-/* ---------- sticky CTA (after takeover is dismissed) ---------- */
+/* ---------- sticky CTA (result) ---------- */
 .sticky-cta{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);
 border-top:1px solid var(--line);
 padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
