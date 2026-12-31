@@ -101,18 +101,18 @@
     // ボタンは44px（タップ下限）維持、本文14px/行高1.55、余白を詰めて占有率を下げる
     banner.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#fff;color:#222;' +
       'border-top:2px solid #2b6cb0;box-shadow:0 -4px 20px rgba(0,0,0,.18);' +
-      'padding:12px 16px calc(12px + env(safe-area-inset-bottom));' +
-      'font-size:14px;line-height:1.55;box-sizing:border-box';
+      'padding:9px 12px calc(9px + env(safe-area-inset-bottom));' +
+      'font-size:13px;line-height:1.45;box-sizing:border-box';
     banner.innerHTML =
       '<div style="max-width:760px;margin:0 auto">' +
-      '<p id="ae-consent-text" style="margin:0 0 8px">サイトの使いやすさの改善と広告の効果測定のため、閲覧したページや操作の情報を、' +
+      '<p id="ae-consent-text" style="margin:0 0 6px">サイトの使いやすさの改善と広告の効果測定のため、閲覧したページや操作の情報を、' +
       'Microsoft（Clarity）とMeta（Facebook・Instagramの運営会社）へ送ってもよろしいですか。送信先は米国です。' +
       'お名前・住所・電話番号などは送りません。同意しなくても、査定や相談などすべての機能をご利用いただけます。' +
       '詳しくは<a href="/privacy/#s7" style="color:#2b6cb0;text-decoration:underline">プライバシーポリシー</a>をご覧ください。</p>' +
-      '<div style="display:flex;gap:10px">' +
-      '<button type="button" id="ae-consent-yes" style="flex:1;min-height:44px;font-size:16px;font-weight:700;' +
+      '<div style="display:flex;gap:8px">' +
+      '<button type="button" id="ae-consent-yes" style="flex:1;min-height:44px;font-size:15px;font-weight:700;' +
       'border-radius:10px;border:2px solid #2b6cb0;background:#2b6cb0;color:#fff;cursor:pointer">同意する</button>' +
-      '<button type="button" id="ae-consent-no" style="flex:1;min-height:44px;font-size:16px;font-weight:700;' +
+      '<button type="button" id="ae-consent-no" style="flex:1;min-height:44px;font-size:15px;font-weight:700;' +
       'border-radius:10px;border:2px solid #2b6cb0;background:#fff;color:#2b6cb0;cursor:pointer">同意しない</button>' +
       '</div></div>';
     document.body.appendChild(banner);

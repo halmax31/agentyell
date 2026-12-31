@@ -19,6 +19,26 @@ condition:"normal", // good normal worn damaged
 tops:{}
 };
 var step=0;
+/* 途中離脱計測（2026-12-31 Claude指摘）: STEP到達・戻る・入力開始まで数える。
+   送るのは固定ラベルとSTEP番号だけ。住所・郵便番号・メール・入力値・金額は送らない。 */
+var aeStage="step1", aeMaxStep=1, aeInputStarted={}, aeSliderUsed={};
+function aeTrack(name,params){
+if(typeof gtag!=="function")return;
+var p={},a={}; try{a=aeAttr();}catch(e){}
+for(var k in a)p[k]=a[k];
+if(params)for(var k2 in params)p[k2]=params[k2];
+gtag("event",name,p);
+}
+function aeStepView(){
+aeStage="step"+(step+1); if(step+1>aeMaxStep)aeMaxStep=step+1;
+aeTrack("taiken_step_view",{step:step+1});
+}
+window.addEventListener("pagehide",function(){
+if(typeof gtag!=="function")return;
+var p={stage:aeStage,max_step:aeMaxStep,transport_type:"beacon"},a={};
+try{a=aeAttr();}catch(e){} for(var k in a)p[k]=a[k];
+gtag("event","taiken_exit",p);
+});
 
 var TYPES={
 house:{ico:"🏠",t:"一戸建て",d:"まだ住める家。建物にも値段がつきます",form:"一戸建"},
@@ -290,6 +310,7 @@ var btns=$("stepBody").querySelectorAll("[data-group]");
 btns.forEach(function(b){
 b.addEventListener("click",function(){
 state[b.dataset.group]=b.dataset.key;
+aeTrack("taiken_select",{step:step+1,group:b.dataset.group});
 priceTouched=true; renderStep(); refresh(true);
 /* 再描画で押したボタンが消えるため、同じ選択肢へフォーカスを戻す */
 var again=$("stepBody").querySelector('[data-group="'+b.dataset.group+'"][data-key="'+b.dataset.key+'"]');
@@ -301,6 +322,7 @@ tops.forEach(function(b){
 b.addEventListener("click",function(){
 var id=b.dataset.top;
 state.tops[id]=!state.tops[id];
+aeTrack("taiken_select",{step:step+1,group:"tops"});
 b.setAttribute("aria-pressed",!!state.tops[id]);
 priceTouched=true; refresh(true);
 });
@@ -313,7 +335,7 @@ var tsubo=+el.value, sqm=Math.round(tsubo*3.30578);
 $(valId).innerHTML=tsubo+"坪 <small>（約"+sqm+"㎡）</small>";
 }
 show();
-el.addEventListener("input",function(){ state[key]=+el.value; show(); priceTouched=true; refresh(false);});
+el.addEventListener("input",function(){ if(!aeSliderUsed[key]){aeSliderUsed[key]=1;aeTrack("taiken_slider",{step:2,field:key});} state[key]=+el.value; show(); priceTouched=true; refresh(false);});
 }
 
 /* ---------------- live tray ---------------- */
@@ -366,10 +388,10 @@ return '<div class="row"><span class="k">'+r[0]+'</span><span class="v '+cls+'">
 
 /* ---------------- nav / result ---------------- */
 $("backBtn").addEventListener("click",function(){
-if(step>0){ step--; renderStep(); aeScrollToEl($("wizardPanel")); $("stepQ").focus({preventScroll:true});}
+if(step>0){ aeTrack("taiken_step_back",{from_step:step+1,to_step:step}); step--; renderStep(); aeStepView(); aeScrollToEl($("wizardPanel")); $("stepQ").focus({preventScroll:true});}
 });
 $("nextBtn").addEventListener("click",function(){
-if(step<3){ step++; renderStep(); aeScrollToEl($("wizardPanel")); $("stepQ").focus({preventScroll:true});}
+if(step<3){ aeTrack("taiken_step_next",{from_step:step+1,to_step:step+2}); step++; renderStep(); aeStepView(); aeScrollToEl($("wizardPanel")); $("stepQ").focus({preventScroll:true});}
 else analyze();
 });
 
@@ -477,7 +499,7 @@ function aeAttr(){try{return (typeof window.__aeAttr==="function")?window.__aeAt
 function aeEvent(name){if(typeof gtag==="function")gtag("event",name,aeAttr());}
 function showResult(){
 var c=calc();
-aeEvent("taiken_result");
+aeStage="result"; aeEvent("taiken_result");
 var rows=[
 ["メイン",TYPES[state.type].t],
 ["エリア",AREAS[state.area].t],
@@ -530,7 +552,20 @@ document.querySelector(".hero").style.display="";
 document.querySelector(".num-cards").style.display="";
 resetApplyResult();
 $("stage").style.display="";
-step=0; priceTouched=true; shownTotal=calc().total; renderStep(); refresh(false);
+step=0; aeTrack("taiken_retry",{}); priceTouched=true; shownTotal=calc().total; renderStep(); refresh(false); aeStepView();
+aeScrollToEl($("wizardPanel"));
+$("stepQ").focus({preventScroll:true});
+});
+$("resultBackBtn").addEventListener("click",function(){
+aeTrack("taiken_result_back",{to_step:4});
+$("stickyCta").classList.remove("show");
+document.body.classList.remove("has-sticky");
+$("result").classList.remove("show");
+$("apply").classList.remove("show");
+document.querySelector(".hero").style.display="";
+document.querySelector(".num-cards").style.display="";
+$("stage").style.display="";
+step=3; renderStep(); refresh(false); aeStepView();
 aeScrollToEl($("wizardPanel"));
 $("stepQ").focus({preventScroll:true});
 });
@@ -584,7 +619,8 @@ $("emailNum").textContent="2";
 $("applySubmit").textContent="無料で詳しい査定を依頼する →";
 updateAuxLink();
 }
-function openApply(){
+function openApply(source){
+aeStage="apply"; aeTrack("taiken_apply_open",{source:source||"result"});
 $("stickyCta").classList.remove("show");
 document.body.classList.remove("has-sticky");
 document.querySelector(".hero").style.display="none";
@@ -597,6 +633,7 @@ setTimeout(function(){try{$("inZip").focus({preventScroll:true});}catch(e){}},35
 }
 }
 function closeApply(){
+aeStage="result"; aeTrack("taiken_apply_back",{});
 $("apply").classList.remove("show");
 document.querySelector(".hero").style.display="";
 $("result").classList.add("show");
@@ -604,8 +641,8 @@ $("stickyCta").classList.add("show");
 document.body.classList.add("has-sticky");
 aeScrollToEl($("receipt"));
 }
-$("ctaBtn").addEventListener("click",openApply);
-$("stickyBtn").addEventListener("click",openApply);
+$("ctaBtn").addEventListener("click",function(){openApply("result");});
+$("stickyBtn").addEventListener("click",function(){openApply("sticky");});
 $("applyBack").addEventListener("click",closeApply);
 
 /* 補助リンク: 入力済みの個人情報があるときは、フォーム側が用意している
@@ -634,6 +671,7 @@ $("auxLink").href="https://agentyell.jp/form/?"+q.toString()+"#"+p.toString();
 
 /* 郵便番号 -> 住所（既存フォームと同じ住所検索サービス） */
 $("inZip").addEventListener("input",function(){
+if(!aeInputStarted.zip){aeInputStarted.zip=1;aeTrack("taiken_apply_input_start",{field:"zip"});}
 var zip=kanjiDigits(this.value.normalize("NFKC")).replace(/[^0-9]/g,"");
 if(zip.length!==7){
 lastZip="";
@@ -652,6 +690,7 @@ fetch("https://zipcloud.ibsnet.co.jp/api/search?zipcode="+zip,controller?{signal
 .then(function(d){
 if(lastZip!==zip) return;
 if(!d.results||!d.results[0]){
+aeTrack("taiken_zip_not_found",{});
 addrCity=""; addrTown="";
 $("addrFound").classList.remove("show");
 $("manualField").classList.add("show");
@@ -660,6 +699,7 @@ updateAuxLink();
 return;
 }
 var r=d.results[0];
+aeTrack("taiken_zip_found",{});
 addrCity=r.address1+r.address2;
 addrTown=r.address3||"";
 $("addrFoundText").textContent="✓ "+addrCity+" "+addrTown;
@@ -681,7 +721,10 @@ f.classList.toggle("show");
 if(f.classList.contains("show")) $("inManualAddr").focus();
 });
 ["inEmail","inBanchi","inManualAddr"].forEach(function(id){
-$(id).addEventListener("input",function(){ this.classList.remove("miss"); updateAuxLink(); });
+$(id).addEventListener("input",function(){
+var f=id==="inEmail"?"email":(id==="inBanchi"?"banchi":"manual_address");
+if(!aeInputStarted[f]){aeInputStarted[f]=1;aeTrack("taiken_apply_input_start",{field:f});}
+this.classList.remove("miss"); updateAuxLink(); });
 });
 
 function applyError(msg,el){
@@ -734,14 +777,15 @@ var useManual=$("manualField").classList.contains("show")&&manual;
 var city=useManual?manual:addrCity;
 var addr=useManual?"":(addrTown+banchi);
 if(!city){
+aeTrack("taiken_apply_validation",{reason:"address_missing"});
 applyError("物件の住所が未入力です。郵便番号7桁を入れるか、「住所を手入力」から市区町村を入力してください。",
 $("manualField").classList.contains("show")?$("inManualAddr"):$("inZip"));
 return;
 }
 var ageYears=state.type!=="land"?String(AGES[state.age].y):"";
 var email=$("inEmail").value.trim().normalize("NFKC").replace(/\s/g,"").replace(/[。、]/g,"."); // 句読点ゆれ（「agentyell。jp」等）はドットへ
-if(!email){ applyError("メールアドレスを入力してください。",$("inEmail")); return; }
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ applyError("正しいメールアドレスを入力してください。",$("inEmail")); return; }
+if(!email){ aeTrack("taiken_apply_validation",{reason:"email_missing"}); applyError("メールアドレスを入力してください。",$("inEmail")); return; }
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ aeTrack("taiken_apply_validation",{reason:"email_invalid"}); applyError("正しいメールアドレスを入力してください。",$("inEmail")); return; }
 
 /* 市区町村と地区の分割は、既存フォームと同じ方式 */
 var cityNoPref=city.replace(/^(北海道|東京都|京都府|大阪府|.{2,3}県)/,"");
@@ -846,7 +890,7 @@ document.head.appendChild(s);
 
 
 /* init */
-renderStep();
+renderStep(); aeStepView();
 shownTotal=calc().total;
 refresh(false);
 })();
