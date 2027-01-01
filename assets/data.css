@@ -92,3 +92,6 @@
 @media (max-width:640px){
   .data-table tr{border-radius:4px;background:#FFFCF8;box-shadow:none}
 }
+/* 地区検索ヒット行（2027-01-01 Clarity: 検索入力後に次へ進まない離脱対策） */
+.data-table tr.data-hit{background:#FFF7E6;outline:2px solid #E8A33D;outline-offset:-2px}
+.data-search-count{font-weight:700}
