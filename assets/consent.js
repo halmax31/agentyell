@@ -79,6 +79,7 @@
   function closeBanner() {
     if (!banner) return;
     banner.remove(); banner = null;
+    document.documentElement.style.removeProperty('--ae-consent-h');
     if (returnFocus && returnFocus.focus) returnFocus.focus();
     returnFocus = null;
   }
@@ -97,15 +98,16 @@
     banner.setAttribute('aria-label', '広告の計測への同意のお願い');
     banner.setAttribute('aria-describedby', 'ae-consent-text');
     banner.tabIndex = -1;
-    // 見た目だけ圧縮（2026-12-26: 初回表示の下37〜42%を占有していた）。文言・同意ロジックは不変。
-    // ボタンは44px（タップ下限）維持、本文14px/行高1.55、余白を詰めて占有率を下げる
+    // 見た目だけ圧縮（2026-12-26、2027-01-01再圧縮: 広告着地でSTEP1と次へボタンが隠れた）。文言・同意ロジックは不変。
+    // ボタンは44px（タップ下限）維持。本文13pxのまま余白だけ詰め、高さをCSS変数で公開して
+    // 体験査定の「つぎへ」固定バーがバナーの上に乗れるようにする。
     banner.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#fff;color:#222;' +
       'border-top:2px solid #2b6cb0;box-shadow:0 -4px 20px rgba(0,0,0,.18);' +
-      'padding:9px 12px calc(9px + env(safe-area-inset-bottom));' +
-      'font-size:13px;line-height:1.45;box-sizing:border-box';
+      'padding:7px 10px calc(7px + env(safe-area-inset-bottom));' +
+      'font-size:13px;line-height:1.4;box-sizing:border-box';
     banner.innerHTML =
       '<div style="max-width:760px;margin:0 auto">' +
-      '<p id="ae-consent-text" style="margin:0 0 6px">サイトの使いやすさの改善と広告の効果測定のため、閲覧したページや操作の情報を、' +
+      '<p id="ae-consent-text" style="margin:0 0 5px">サイトの使いやすさの改善と広告の効果測定のため、閲覧したページや操作の情報を、' +
       'Microsoft（Clarity）とMeta（Facebook・Instagramの運営会社）へ送ってもよろしいですか。送信先は米国です。' +
       'お名前・住所・電話番号などは送りません。同意しなくても、査定や相談などすべての機能をご利用いただけます。' +
       '詳しくは<a href="/privacy/#s7" style="color:#2b6cb0;text-decoration:underline">プライバシーポリシー</a>をご覧ください。</p>' +
@@ -116,6 +118,12 @@
       'border-radius:10px;border:2px solid #2b6cb0;background:#fff;color:#2b6cb0;cursor:pointer">同意しない</button>' +
       '</div></div>';
     document.body.appendChild(banner);
+    var syncH = function () {
+      if (banner) document.documentElement.style.setProperty('--ae-consent-h', banner.offsetHeight + 'px');
+    };
+    syncH();
+    if (window.ResizeObserver) new ResizeObserver(syncH).observe(banner);
+    window.addEventListener('resize', syncH);
     document.getElementById('ae-consent-yes').addEventListener('click', function () { choose(true); });
     document.getElementById('ae-consent-no').addEventListener('click', function () { choose(false); });
     // 初回表示ではフォーカスを奪わない。フッターから開き直したときだけバナーへ移す
