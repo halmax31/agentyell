@@ -803,3 +803,35 @@ function __aeWatch(fn, selector, textPattern) {
   else linkify();
   __aeWatch(linkify, '', new RegExp(PATTERN.source));
 })();
+
+/* 相談CTA固定バー（2027-01-01 Clarity365日419件: 会社概要・担当者・悩みページを見て
+   戻る/離脱する動きが複数。信頼確認の後に相談へ戻る導線を常時出す）。
+   対象は信頼確認・悩み・購入希望ページのみ。体験査定・フォームでは出さない。
+   同意バナー表示中はその上に乗る（--ae-consent-h）。 */
+(function () {
+  var p = location.pathname;
+  var TARGETS = ['/about/', '/staff/koji/', '/akiya/', '/buyer/'];
+  var hit = TARGETS.some(function (t) { return p === t || p.indexOf(t) === 0; });
+  if (!hit || document.getElementById('ae-cta-bar')) return;
+  function build() {
+    if (!document.body || document.getElementById('ae-cta-bar')) return;
+    var style = document.createElement('style');
+    style.textContent =
+      '#ae-cta-bar{position:fixed;left:0;right:0;bottom:var(--ae-consent-h,0px);z-index:1200;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #E0DDD5;box-shadow:0 -6px 20px rgba(15,38,96,.14);box-sizing:border-box}' +
+      '#ae-cta-bar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:900;font-size:15.5px;text-decoration:none;font-family:"Zen Maru Gothic",sans-serif}' +
+      '#ae-cta-bar .ae-cta-line{background:#06C755;color:#fff}' +
+      '#ae-cta-bar .ae-cta-taiken{background:#0F4A3A;color:#fff}' +
+      'body{padding-bottom:84px}' +
+      '@media print{#ae-cta-bar{display:none!important}}';
+    document.head.appendChild(style);
+    var bar = document.createElement('div');
+    bar.id = 'ae-cta-bar';
+    bar.setAttribute('aria-label', '相談の入口');
+    bar.innerHTML =
+      '<a class="ae-cta-line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=181zlaqz" target="_blank" rel="noopener" data-track="cta-bar-line">LINEで一言だけ相談</a>' +
+      '<a class="ae-cta-taiken" href="/taiken/" data-track="cta-bar-taiken">1分でためし査定</a>';
+    document.body.appendChild(bar);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
