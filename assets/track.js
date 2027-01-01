@@ -343,8 +343,28 @@
     if (cur.source || cur.post) {
       attr = cur;
       try { sessionStorage.setItem('ae_attr', JSON.stringify(attr)); } catch (e) {}
-    } else {
+    } else if (stored && (stored.source || stored.post)) {
       attr = stored;
+    } else {
+      // UTMなし着地（noteプロフィール・IG bio等の素リンク）は参照元ホストで補う。
+      // これが無いと /links/ の固定値 utm_source=instagram に全媒体が化ける（2027-01-01連携点検）。
+      var refMap = [
+        [/(^|\.)note\.com$/, 'note', 'referral'],
+        [/(^|\.)instagram\.com$/, 'instagram', 'profile'],
+        [/(^|\.)tiktok\.com$/, 'tiktok', 'profile'],
+        [/(^|\.)youtube\.com$/, 'youtube', 'referral'],
+        [/(^|\.)facebook\.com$/, 'facebook', 'referral'],
+        [/(^|\.)google\.[a-z.]+$/, 'google', 'referral']
+      ];
+      var host = '';
+      try { host = new URL(document.referrer).hostname.toLowerCase(); } catch (e) {}
+      for (var i = 0; i < refMap.length; i++) {
+        if (refMap[i][0].test(host)) {
+          attr = { source: refMap[i][1], medium: refMap[i][2], campaign: 'links', post: '' };
+          try { sessionStorage.setItem('ae_attr', JSON.stringify(attr)); } catch (e) {}
+          break;
+        }
+      }
     }
   } catch (e) {}
   window.__aeAttr = function () {
