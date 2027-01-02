@@ -907,6 +907,17 @@ document.head.appendChild(s);
 
 
 /* init */
+/* LINE入口: q1パラメータで1問目回答済みとして2問目から開始（2027-01-02） */
+try{
+var q1=new URLSearchParams(location.search).get("q1");
+if(q1&&["house","oldhouse","land","unknown"].indexOf(q1)>=0){
+aeUnknown.type=(q1==="unknown");
+state.type=(q1==="unknown"?"oldhouse":q1);
+aePicked.type=true;
+step=1;
+aeTrack("taiken_select",{step:1,group:"type",unknown:aeUnknown.type?1:0,from:"line_q1"});
+}
+}catch(e){}
 renderStep(); aeStepView();
 shownTotal=calc().total;
 refresh(false);

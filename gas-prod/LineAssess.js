@@ -559,15 +559,20 @@ function lineReply_(replyToken, text, buttons) {
 var token = PropertiesService.getScriptProperties().getProperty('LINE_ACCESS_TOKEN');
 if (!token ||!replyToken) return;
 var msg = { type: 'text', text: text};
+var messages = [msg];
 if (buttons && buttons.length) {
-msg.quickReply = { items: buttons.slice(0, 13).map(function (b) {
-return { type: 'action', action: { type: 'message', label: String(b).slice(0, 20), text: String(b)}};
-})};
+messages.push({ type: 'flex', altText: '選んでください',
+contents: { type: 'bubble', size: 'mega',
+body: { type: 'box', layout: 'vertical', spacing: 'md', paddingAll: '16px',
+contents: buttons.slice(0, 13).map(function (b) {
+return { type: 'button', style: 'primary', color: '#1C3B8C', height: 'md',
+action: { type: 'message', label: String(b).slice(0, 20), text: String(b) } };
+}) } } });
 }
 UrlFetchApp.fetch('https://api.line.me/v2/bot/message/reply', {
 method: 'post', contentType: 'application/json',
 headers: { Authorization: 'Bearer ' + token},
-payload: JSON.stringify({ replyToken: replyToken, messages: [msg]}),
+payload: JSON.stringify({ replyToken: replyToken, messages: messages}),
 muteHttpExceptions: true
 });
 }
@@ -582,6 +587,26 @@ headers: { Authorization: 'Bearer ' + token},
 payload: JSON.stringify({ replyToken: replyToken, messages: messages.slice(0, 5)}),
 muteHttpExceptions: true
 });
+}
+
+
+function lineQ1Messages_() {
+var opts = [
+['🏠 まだ住める', 'house'],
+['🏚️ 古くて傷んでる', 'oldhouse'],
+['🌱 もう建物はない', 'land'],
+['🤔 わからない', 'unknown']
+];
+return [
+{ type: 'text', text: '売りたいのは、どれですか？近いものを指でさわってください。\n金額を見るだけなら、お名前も電話番号もいりません。' },
+{ type: 'flex', altText: '建物は、いまどんな感じ？',
+contents: { type: 'bubble', size: 'mega',
+body: { type: 'box', layout: 'vertical', spacing: 'md', paddingAll: '16px',
+contents: opts.map(function (o) {
+return { type: 'button', style: 'primary', color: '#1C3B8C', height: 'md',
+action: { type: 'uri', label: o[0], uri: 'https://agentyell.jp/taiken/?q1=' + o[1] } };
+}) } } }
+];
 }
 
 // ---------- webhook入口(Api.js doPost から呼ぶ) ----------
@@ -607,6 +632,12 @@ category: '未分類', source: ev.type === 'follow'
 ? (ev.follow && ev.follow.isUnblocked ? 'LINEブロック解除' : 'LINE友だち追加') : 'LINEブロック',
 lineStatus: ev.type === 'follow' ? '友だち' : 'ブロック', activity: true,
 fetchProfile: ev.type === 'follow' });
+}
+if (ev.type === 'follow' && ev.replyToken && fuid) {
+var ffirst = lineNextStep_({}, 0);
+var fs0 = lineSteps_()[ffirst];
+cache.put('line_state_' + fuid, JSON.stringify({ idx: ffirst, answers: {} }), LINE_STATE_TTL_);
+lineReplyMessages_(ev.replyToken, lineQ1Messages_());
 }
 return;
 }
@@ -788,6 +819,8 @@ else lineReply_(ev.replyToken, lineResultText_(out.answers, o, saved.isDup), [])
 Logger.log('line result flex: ' + e7.message);
 lineReply_(ev.replyToken, lineResultText_(out.answers, o, saved.isDup), []);
 }
+} else if (out.started) {
+lineReplyMessages_(ev.replyToken, lineQ1Messages_());
 } else if (out.reply) {
 lineReply_(ev.replyToken,
 (diagSwitchNote? diagSwitchNote + '\n\n': '') + out.reply.text, out.reply.buttons);
@@ -822,4 +855,21 @@ return (v < 16? '0': '') + v.toString(16);
 }).join('').slice(0, 16);
 sh.appendRow([new Date(), event, hash, note || '']);
 } catch (e) { Logger.log('line funnel log: ' + e.message); }
+}
+
+function sendFollowSampleToInternalGroup() {
+var gid = internalGroupAdoptedId_();
+var token = PropertiesService.getScriptProperties().getProperty('LINE_ACCESS_TOKEN');
+var msg = { type: 'text',
+text: '【実物テスト】広告からLINE追加した人に出る画面です。\n\n金額の目安をすぐ見たい方は「査定したい」をタップしてください。ボタンで選ぶだけです。\n話を聞いてほしい方は「相談したいです」からどうぞ。',
+quickReply: { items: [
+{ type: 'action', action: { type: 'message', label: '査定したい', text: '査定したい' } },
+{ type: 'action', action: { type: 'message', label: '相談したいです', text: '相談したいです' } }
+] } };
+var res = UrlFetchApp.fetch('https://api.line.me/v2/bot/message/push', {
+method: 'post', contentType: 'application/json',
+headers: { Authorization: 'Bearer ' + token },
+payload: JSON.stringify({ to: gid, messages: [msg] }),
+muteHttpExceptions: true });
+return res.getResponseCode() + ' ' + res.getContentText();
 }
