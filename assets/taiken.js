@@ -19,7 +19,9 @@ condition:"normal", // good normal worn damaged
 tops:{}
 };
 var step=0;
-var aePicked={type:false,area:false}; /* STEP1は初期選択なし。2タップで自動進行（2027-01-02） */
+var aePicked={type:false,area:false};
+var aeUnknown={}; /* 「わからない」は仮置きとして結果・家族コピーにも残す（パネルv3 2027-01-02専門家条件） */
+function kari(g,label){return aeUnknown[g]?label+"（わからないため仮）":label;} /* STEP1は初期選択なし。2タップで自動進行（2027-01-02） */
 /* 途中離脱計測（2026-12-31 Claude指摘）: STEP到達・戻る・入力開始まで数える。
    送るのは固定ラベルとSTEP番号だけ。住所・郵便番号・メール・入力値・金額は送らない。 */
 var aeStage="step1", aeMaxStep=1, aeInputStarted={}, aeSliderUsed={};
@@ -287,7 +289,8 @@ var btns=$("stepBody").querySelectorAll("[data-group]");
 btns.forEach(function(b){
 b.addEventListener("click",function(){
 var g=b.dataset.group,k=b.dataset.key;
-aeTrack("taiken_select",{step:step+1,group:g});
+aeUnknown[g]=(k==="unknown");
+aeTrack("taiken_select",{step:step+1,group:g,unknown:aeUnknown[g]?1:0});
 if(g==="type"){state.type=(k==="unknown"?"oldhouse":k);aePicked.type=true;}
 else if(g==="area"){state.area=(k==="unknown"?"suburb":k);aePicked.area=true;}
 else if(g==="size"){
@@ -450,9 +453,9 @@ if(state.type==="house") p.set("cond",CONDS[state.condition].form);
 return "https://agentyell.jp/form/?"+p.toString();
 }
 function carryChips(){
-if(state.type==="house") return ["種類：一戸建","土地 "+state.land+"坪","建物 "+state.building+"坪",AGES[state.age].t,"状態："+CONDS[state.condition].t];
-if(state.type==="oldhouse") return ["種類：一戸建（古家付き）","土地 "+state.land+"坪","建物 "+state.building+"坪",AGES[state.age].t];
-return ["種類：土地","土地 "+state.land+"坪"];
+if(state.type==="house") return ["種類：一戸建",kari("size","土地 "+state.land+"坪"),kari("size","建物 "+state.building+"坪"),kari("age",AGES[state.age].t),"状態："+CONDS[state.condition].t];
+if(state.type==="oldhouse") return ["種類：一戸建（古家付き）",kari("size","土地 "+state.land+"坪"),kari("size","建物 "+state.building+"坪"),kari("age",AGES[state.age].t)];
+return ["種類：土地",kari("size","土地 "+state.land+"坪")];
 }
 function handoffHTML(c){
 var chips=carryChips(), rest="";
@@ -478,14 +481,14 @@ function showResult(){
 var c=calc();
 aeStage="result"; aeEvent("taiken_result");
 var rows=[
-["メイン",TYPES[state.type].t],
-["エリア",AREAS[state.area].t],
-["土地 "+state.land+"坪",fmtShort(c.landVal)]
+["メイン",kari("type",TYPES[state.type].t)],
+["エリア",kari("area",AREAS[state.area].t)],
+[kari("size","土地 "+state.land+"坪"),fmtShort(c.landVal)]
 ];
 if(state.type==="house"){
-rows.push(["建物 "+state.building+"坪（"+AGES[state.age].t+"・"+CONDS[state.condition].t+"）",fmtShort(c.buildVal)]);
+rows.push([kari("size","建物 "+state.building+"坪")+"（"+kari("age",AGES[state.age].t)+"・"+CONDS[state.condition].t+"）",fmtShort(c.buildVal)]);
 }else if(state.type==="oldhouse"){
-rows.push(["古家（"+AGES[state.age].t+"・解体費イメージ）","−"+fmtShort(-c.buildVal)]);
+rows.push(["古家（"+kari("age",AGES[state.age].t)+"・解体費イメージ）","−"+fmtShort(-c.buildVal)]);
 }
 c.lines.forEach(function(tp){ rows.push([tp.t,(tp.pct>0?"+":"")+tp.pct+"%"]);});
 
@@ -529,7 +532,7 @@ document.querySelector(".hero").style.display="";
 document.querySelector(".num-cards").style.display="";
 resetApplyResult();
 $("stage").style.display="";
-step=0; aeTrack("taiken_retry",{}); priceTouched=true; shownTotal=calc().total; renderStep(); refresh(false); aeStepView();
+step=0; aeUnknown={}; aeTrack("taiken_retry",{}); priceTouched=true; shownTotal=calc().total; renderStep(); refresh(false); aeStepView();
 aeScrollToEl($("wizardPanel"));
 $("stepQ").focus({preventScroll:true});
 });
@@ -551,12 +554,12 @@ var c=calc(), btn=$("copyBtn");
 var lines=[
 "【家族への共有用】古い実家のためし査定結果",
 "売るかどうかは未定で、まずはためし査定のサンプル価格を確認した段階です。",
-"種類："+TYPES[state.type].t+"／エリアの感じ："+AREAS[state.area].t,
-"土地："+state.land+"坪（約"+tsuboToM2(state.land)+"㎡）"
-+(state.type!=="land"?"／建物："+state.building+"坪（約"+tsuboToM2(state.building)+"㎡）":"")
+"種類："+kari("type",TYPES[state.type].t)+"／エリアの感じ："+kari("area",AREAS[state.area].t),
+"土地："+kari("size",state.land+"坪（約"+tsuboToM2(state.land)+"㎡）")
++(state.type!=="land"?"／建物："+kari("size",state.building+"坪（約"+tsuboToM2(state.building)+"㎡）"):"")
 ];
-if(state.type==="house") lines.push("築年数："+AGES[state.age].t+"／状態："+CONDS[state.condition].t);
-if(state.type==="oldhouse") lines.push("築年数："+AGES[state.age].t);
+if(state.type==="house") lines.push("築年数："+kari("age",AGES[state.age].t)+"／状態："+CONDS[state.condition].t);
+if(state.type==="oldhouse") lines.push("築年数："+kari("age",AGES[state.age].t));
 if(c.lines.length) lines.push("条件："+c.lines.map(function(tp){return tp.t;}).join("、"));
 lines.push("サンプル価格："+fmtShort(c.low)+"〜"+fmtShort(c.high)+"（真ん中 "+fmt(c.total)+"前後）");
 lines.push("※体験サイトのサンプル計算です");
