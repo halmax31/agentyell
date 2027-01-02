@@ -42,14 +42,14 @@ gtag("event","taiken_exit",p);
 });
 
 var TYPES={
-house:{ico:"🏠",t:"一戸建て",d:"まだ住める家。建物にも値段がつきます",form:"一戸建"},
-oldhouse:{ico:"🏚️",t:"古家付き土地",d:"家は古く、土地として売るイメージ",form:"一戸建"},
-land:{ico:"🌱",t:"空き地",d:"建物なし。土地だけの査定です",form:"土地"}
+house:{ico:"🏠",t:"まだ住める",d:"建物に値段がつくことがあります",form:"一戸建"},
+oldhouse:{ico:"🏚️",t:"古くて傷んでる",d:"土地として売るイメージです",form:"一戸建"},
+land:{ico:"🌱",t:"もう建物はない",d:"土地だけの査定です",form:"土地"}
 };
 var AREAS={
-city:{ico:"🏙️",t:"都市部・駅近",d:"需要が高く、坪単価が高いエリア",base:85},
-suburb:{ico:"🏘️",t:"郊外の住宅地",d:"いちばん多い、ふつうの住宅地",base:45},
-rural:{ico:"⛰️",t:"地方・山間部",d:"買い手は少なめ。価格は控えめ",base:12}
+city:{ico:"🚉",t:"駅まで歩ける",d:"需要が高いエリアです",base:85},
+suburb:{ico:"🏘️",t:"バスや車が便利な住宅地",d:"ふつうの住宅地です",base:45},
+rural:{ico:"⛰️",t:"山や田畑が近い",d:"買い手は少なめです",base:12}
 };
 var AGES={
 y10:{t:"築10年以内",f:.70,y:5}, y20:{t:"築11〜20年",f:.50,y:15},
@@ -225,14 +225,10 @@ return s;
 
 /* ---------------- steps ---------------- */
 var STEPS=[
-{q:"どんな家？ どこらへん？",hint:"まずはメインを選んでね",
-bubble:"家とエリアで、値段の大枠が決まるよ。"},
-{q:"広さはどれくらい？",hint:"スライダーを動かしてみて",
-bubble:"土地が広いほど、もちろん金額も大きくなるよ。"},
-{q:"築年数と、今の状態は？",hint:"建物の値段はここで決まる",
-bubble:"建物は年数がたつほど価値が下がる。でも土地は残るよ。"},
-{q:"条件をトッピングしよう",hint:"当てはまるものを全部タップ",
-bubble:"プラスもマイナスも、正直に選ぶほど本物に近づくよ。"}
+{q:"建物は、いまどんな感じ？",hint:"4つ選ぶだけ。金額を見るのに入力なし",bubble:"近いものを1つタップしてね。"},
+{q:"場所はどんな感じ？",hint:"近いものを1つ",bubble:"場所で値段の大枠が決まるよ。"},
+{q:"広さはどれくらい？",hint:"ざっくりで大丈夫",bubble:"分からなければ「わからない」でOK。"},
+{q:"建ててから何年くらい？",hint:"最後の質問",bubble:"答えたら金額が出るよ。"}
 ];
 
 function optBtn(group,key,data){
@@ -243,67 +239,46 @@ return '<button type="button" class="opt" data-group="'+group+'" data-key="'+key
 }
 function renderStep(){
 var body=$("stepBody");
-$("stepNo").textContent="STEP "+(step+1)+" / 4";
+$("stepNo").textContent=(step+1)+" / 4";
 $("stepHint").textContent=STEPS[step].hint;
 $("stepQ").textContent=STEPS[step].q;
 $("bubble").textContent=STEPS[step].bubble;
 var segs=$("steps").children;
 for(var i=0;i<segs.length;i++) segs[i].classList.toggle("done",i<=step);
 $("backBtn").style.display=step===0?"none":"";
-$("nextBtn").textContent=step===3?"この内容で査定する 🧾":"つぎへ →";
-$("nextBtn").className="btn "+(step===3?"amber":"primary");
-if(step===0&&!(aePicked.type&&aePicked.area)){$("nextBtn").textContent="家とエリアを選んでね";$("nextBtn").disabled=true;}else{$("nextBtn").disabled=false;}
-
+$("nextBtn").style.display="none";
+function qBtn(group,key,ico,t){
+return '<button type="button" class="opt" data-group="'+group+'" data-key="'+key+'" aria-pressed="false">'
++'<span class="ico" aria-hidden="true">'+ico+'</span><span class="t">'+t+'</span></button>';
+}
 if(step===0){
-body.innerHTML='<div class="opts">'
-+Object.keys(TYPES).map(function(k){return optBtn("type",k,TYPES[k])}).join("")
-+'</div><p class="group-label">エリアの感じは？</p><div class="opts">'
-+Object.keys(AREAS).map(function(k){return optBtn("area",k,AREAS[k])}).join("")
-+'</div>';
+body.innerHTML='<div class="opts two">'
++qBtn("type","house","🏠","まだ住める")
++qBtn("type","oldhouse","🏚️","古くて傷んでる")
++qBtn("type","land","🌱","もう建物はない")
++qBtn("type","unknown","🤔","わからない")
++'</div><p style="font-size:14px;color:var(--muted);margin:12px 0 0">売る義務なし・無料。マンションの方はLINEへどうぞ。</p>';
 }else if(step===1){
-var showBuilding=state.type!=="land";
-body.innerHTML=
-'<div class="slider-block"><div class="slider-head"><label for="landRange">土地の広さ</label>'
-+'<span class="val" id="landVal"></span></div>'
-+'<input type="range" id="landRange" min="10" max="200" step="1" value="'+state.land+'" aria-label="土地の広さ（坪）">'
-+'<div class="scale"><span>10坪</span><span>ふつうの住宅地は30〜50坪</span><span>200坪</span></div></div>'
-+(showBuilding
-?'<div class="slider-block"><div class="slider-head"><label for="buildRange">建物の広さ</label>'
-+'<span class="val" id="buildVal"></span></div>'
-+'<input type="range" id="buildRange" min="10" max="80" step="1" value="'+state.building+'" aria-label="建物の広さ（坪）">'
-+'<div class="scale"><span>10坪</span><span>2階建てなら25〜40坪くらい</span><span>80坪</span></div></div>'
-:'<p style="color:var(--muted);font-weight:700;line-height:1.7">空き地なので、土地の広さだけで計算します。</p>');
-bindSlider("landRange","land","landVal");
-if(showBuilding) bindSlider("buildRange","building","buildVal");
+body.innerHTML='<div class="opts two">'
++qBtn("area","city","🚉","駅まで歩ける")
++qBtn("area","suburb","🏘️","バスや車が便利な住宅地")
++qBtn("area","rural","⛰️","山や田畑が近い")
++qBtn("area","unknown","🤔","わからない")
++'</div>';
 }else if(step===2){
-if(state.type==="land"){
-body.innerHTML='<p style="color:var(--muted);font-weight:700;line-height:1.8;margin:0">建物がないので、築年数・状態は関係ありません。土地の条件だけで値段が決まります。</p>';
+body.innerHTML='<div class="opts two">'
++qBtn("size","s1","🏡","30坪まで")
++qBtn("size","s2","🏠","30〜50坪")
++qBtn("size","s3","🌳","50坪より広い")
++qBtn("size","unknown","🤔","わからない")
++'</div>';
 }else{
-body.innerHTML='<p class="group-label">築年数</p><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(104px,1fr))">'
-+Object.keys(AGES).map(function(k){
-var pressed=state.age===k;
-return '<button type="button" class="opt" data-group="age" data-key="'+k+'" aria-pressed="'+pressed+'" style="align-items:center;text-align:center">'
-+'<span class="t" style="font-size:15px">'+AGES[k].t+'</span></button>';
-}).join("")
-+'</div>'
-+(state.type==="house"
-?'<p class="group-label">今の状態</p><div class="opts two">'
-+Object.keys(CONDS).map(function(k){return optBtn("condition",k,CONDS[k])}).join("")
-+'</div>'
-:'<p style="color:var(--muted);font-weight:700;line-height:1.8;margin:14px 0 0">古家付き土地は、建物に値段がつかず「解体費ぶん」が差し引かれるイメージです。築年数はサンプル価格にはほぼ影響しませんが、詳しい査定で使うので選んでください。</p>');
-}
-}else{
-var plus=TOPS.filter(function(t){return t.plus}), minus=TOPS.filter(function(t){return!t.plus});
-function topBtn(tp){
-return '<button type="button" class="top '+(tp.plus?"plus":"minus")+'" data-top="'+tp.id+'" aria-pressed="'+!!state.tops[tp.id]+'">'
-+'<span class="ico" aria-hidden="true">'+tp.ico+'</span>'
-+'<span class="tt"><b>'+tp.t+'</b><span>'+tp.d+'</span></span>'
-+'<span class="pct">'+(tp.pct>0?"+":"")+tp.pct+'%</span></button>';
-}
-body.innerHTML='<p class="group-label">値段が上がる条件</p><div class="toppings">'
-+plus.map(topBtn).join("")+'</div>'
-+'<p class="group-label">値段が下がる条件（正直にどうぞ）</p><div class="toppings">'
-+minus.map(topBtn).join("")+'</div>';
+body.innerHTML='<div class="opts two">'
++qBtn("age","y20","✨","20年以内")
++qBtn("age","y31","🏠","21〜40年")
++qBtn("age","y41","🏚️","41年以上")
++qBtn("age","unknown","🤔","わからない")
++'</div>';
 }
 bindOpts();
 }
@@ -311,32 +286,22 @@ function bindOpts(){
 var btns=$("stepBody").querySelectorAll("[data-group]");
 btns.forEach(function(b){
 b.addEventListener("click",function(){
-state[b.dataset.group]=b.dataset.key;
-if(b.dataset.group==="type"||b.dataset.group==="area")aePicked[b.dataset.group]=true;
-aeTrack("taiken_select",{step:step+1,group:b.dataset.group});
-priceTouched=true; renderStep(); refresh(true);
-if(step===0&&aePicked.type&&aePicked.area){
-aeTrack("taiken_step_next",{from_step:1,to_step:2,auto:1});
-step=1; renderStep(); aeStepView(); aeScrollToEl($("wizardPanel")); $("stepQ").focus({preventScroll:true});
-return;
+var g=b.dataset.group,k=b.dataset.key;
+aeTrack("taiken_select",{step:step+1,group:g});
+if(g==="type"){state.type=(k==="unknown"?"oldhouse":k);aePicked.type=true;}
+else if(g==="area"){state.area=(k==="unknown"?"suburb":k);aePicked.area=true;}
+else if(g==="size"){
+if(k==="s1"){state.land=25;state.building=20;}
+else if(k==="s3"){state.land=65;state.building=35;}
+else{state.land=40;state.building=28;}
 }
-if(step===0&&b.dataset.group==="type"&&!aePicked.area){
-var lbl=$("stepBody").querySelector(".group-label");
-if(lbl)aeScrollToEl(lbl);
-}
-/* 再描画で押したボタンが消えるため、同じ選択肢へフォーカスを戻す */
-var again=$("stepBody").querySelector('[data-group="'+b.dataset.group+'"][data-key="'+b.dataset.key+'"]');
-if(again) again.focus({preventScroll:true});
-});
-});
-var tops=$("stepBody").querySelectorAll("[data-top]");
-tops.forEach(function(b){
-b.addEventListener("click",function(){
-var id=b.dataset.top;
-state.tops[id]=!state.tops[id];
-aeTrack("taiken_select",{step:step+1,group:"tops"});
-b.setAttribute("aria-pressed",!!state.tops[id]);
+else if(g==="age"){state.age=(k==="unknown"?"y31":k);}
+b.setAttribute("aria-pressed","true");
 priceTouched=true; refresh(true);
+setTimeout(function(){
+if(step<3){aeTrack("taiken_step_next",{from_step:step+1,to_step:step+2,auto:1});step++;renderStep();aeStepView();aeScrollToEl($("wizardPanel"));$("stepQ").focus({preventScroll:true});}
+else{analyze();}
+},300);
 });
 });
 }
@@ -370,9 +335,9 @@ tweenId=requestAnimationFrame(frame);
 function refresh(pop){
 var c=calc();
 $("scene").innerHTML=sceneSVG();
-if(!priceTouched){
-$("priceNow").textContent="選ぶと出ます";
-$("priceRange").textContent="家を選ぶとサンプル価格が出ます";
+if(!(aePicked.type&&aePicked.area)){
+$("priceNow").textContent="？万円";
+$("priceRange").textContent="2つ答えると仮の金額が出ます（サンプル価格）";
 $("cartLines").innerHTML="";
 return;
 }
