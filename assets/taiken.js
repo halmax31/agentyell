@@ -577,6 +577,43 @@ document.body.removeChild(ta);
 }
 });
 
+/* 家族へ画像で送る: レシートをPNG化して共有シート/保存（2027-01-02） */
+$("shareImgBtn").addEventListener("click",function(){
+var c=calc(), btn=$("shareImgBtn");
+var cv=document.createElement("canvas"); cv.width=900; cv.height=1200;
+var x=cv.getContext("2d");
+x.fillStyle="#fffdf7"; x.fillRect(0,0,900,1200);
+x.fillStyle="#17352c"; x.font="900 54px sans-serif"; x.fillText("古い実家のためし査定",60,110);
+x.font="700 34px sans-serif"; x.fillStyle="#5d7268";
+x.fillText("売るかどうかは未定。まずは価格の目安です。",60,170);
+x.fillStyle="#17352c"; x.font="900 88px sans-serif";
+x.fillText(fmt(c.total)+"前後",60,320);
+x.font="700 40px sans-serif"; x.fillStyle="#5d7268";
+x.fillText("幅："+fmtShort(c.low)+"〜"+fmtShort(c.high),60,400);
+x.fillStyle="#17352c"; x.font="700 42px sans-serif";
+var rows=[
+"建物："+kari("type",TYPES[state.type].t),
+"場所："+kari("area",AREAS[state.area].t),
+"土地："+kari("size",state.land+"坪")
+];
+if(state.type!=="land")rows.push("築年数："+kari("age",AGES[state.age].t));
+rows.forEach(function(r,i){x.fillText(r,60,540+i*80);});
+x.font="700 34px sans-serif"; x.fillStyle="#5d7268";
+x.fillText("※体験サイトのサンプル価格です",60,980);
+x.fillText("合同会社エージェントエール",60,1050);
+x.fillText("agentyell.jp/taiken/",60,1110);
+cv.toBlob(function(blob){
+if(!blob){btn.textContent="画像を作れませんでした";return;}
+var file=new File([blob],"tameshi-satei.png",{type:"image/png"});
+if(navigator.canShare&&navigator.canShare({files:[file]})){
+navigator.share({files:[file],title:"古い実家のためし査定"}).catch(function(){});
+}else{
+var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="tameshi-satei.png"; a.click();
+btn.textContent="保存しました ✓"; setTimeout(function(){btn.textContent="家族へ画像で送る"},2000);
+}
+},"image/png");
+});
+
 /* ---------------- dedicated apply screen ----------------
    必須（住所=郵便番号・メール。築年数は診断で選択済み）だけを大きく入力し、
    既存の査定フォームと同じ受け口（GAS即時査定API）へそのまま送信する。
