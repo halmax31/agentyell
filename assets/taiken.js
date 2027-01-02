@@ -19,6 +19,7 @@ condition:"normal", // good normal worn damaged
 tops:{}
 };
 var step=0;
+var aePicked={type:false,area:false}; /* STEP1は初期選択なし。2タップで自動進行（2027-01-02） */
 /* 途中離脱計測（2026-12-31 Claude指摘）: STEP到達・戻る・入力開始まで数える。
    送るのは固定ラベルとSTEP番号だけ。住所・郵便番号・メール・入力値・金額は送らない。 */
 var aeStage="step1", aeMaxStep=1, aeInputStarted={}, aeSliderUsed={};
@@ -235,7 +236,7 @@ bubble:"プラスもマイナスも、正直に選ぶほど本物に近づくよ
 ];
 
 function optBtn(group,key,data){
-var pressed=state[group]===key;
+var pressed=(group==="type"||group==="area")?(aePicked[group]&&state[group]===key):state[group]===key;
 return '<button type="button" class="opt" data-group="'+group+'" data-key="'+key+'" aria-pressed="'+pressed+'">'
 +'<span class="ico" aria-hidden="true">'+data.ico+'</span>'
 +'<span class="t">'+data.t+'</span><span class="d">'+data.d+'</span></button>';
@@ -251,6 +252,7 @@ for(var i=0;i<segs.length;i++) segs[i].classList.toggle("done",i<=step);
 $("backBtn").style.display=step===0?"none":"";
 $("nextBtn").textContent=step===3?"この内容で査定する 🧾":"つぎへ →";
 $("nextBtn").className="btn "+(step===3?"amber":"primary");
+if(step===0&&!(aePicked.type&&aePicked.area)){$("nextBtn").textContent="家とエリアを選んでね";$("nextBtn").disabled=true;}else{$("nextBtn").disabled=false;}
 
 if(step===0){
 body.innerHTML='<div class="opts">'
@@ -310,8 +312,18 @@ var btns=$("stepBody").querySelectorAll("[data-group]");
 btns.forEach(function(b){
 b.addEventListener("click",function(){
 state[b.dataset.group]=b.dataset.key;
+if(b.dataset.group==="type"||b.dataset.group==="area")aePicked[b.dataset.group]=true;
 aeTrack("taiken_select",{step:step+1,group:b.dataset.group});
 priceTouched=true; renderStep(); refresh(true);
+if(step===0&&aePicked.type&&aePicked.area){
+aeTrack("taiken_step_next",{from_step:1,to_step:2,auto:1});
+step=1; renderStep(); aeStepView(); aeScrollToEl($("wizardPanel")); $("stepQ").focus({preventScroll:true});
+return;
+}
+if(step===0&&b.dataset.group==="type"&&!aePicked.area){
+var lbl=$("stepBody").querySelector(".group-label");
+if(lbl)aeScrollToEl(lbl);
+}
 /* 再描画で押したボタンが消えるため、同じ選択肢へフォーカスを戻す */
 var again=$("stepBody").querySelector('[data-group="'+b.dataset.group+'"][data-key="'+b.dataset.key+'"]');
 if(again) again.focus({preventScroll:true});
