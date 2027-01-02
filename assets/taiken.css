@@ -88,18 +88,18 @@ box-shadow:var(--shadow);white-space:nowrap;
 h2.q{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(21px,4.4vw,28px);margin:0 0 16px;line-height:1.35}
 
 /* option cards */
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .opts.two{grid-template-columns:repeat(2,1fr)}
-@media (max-width:560px){.opts{grid-template-columns:1fr}.opts.two{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.opts{grid-template-columns:1fr}.opts.two{grid-template-columns:1fr}}
 .opt{
 text-align:left;background:var(--card2);border:2px solid var(--line);border-radius:18px;
-padding:16px 14px;color:var(--ink);transition:transform.15s,border-color.15s,background.15s;
-display:flex;flex-direction:column;gap:6px;min-height:44px;
+padding:10px 18px;color:var(--ink);transition:transform.15s,border-color.15s,background.15s;
+display:flex;flex-direction:row;align-items:center;gap:16px;min-height:76px;
 }
 .opt:hover{transform:translateY(-2px)}
 .opt:active{transform:scale(.98)}
-.opt .ico{font-size:30px;line-height:1}
-.opt .t{font-weight:900;font-size:17.5px;font-family:"Zen Maru Gothic",sans-serif}
+.opt .ico{font-size:44px;line-height:1;flex:none}
+.opt .t{font-weight:900;font-size:26px;line-height:1.3;font-family:"Zen Maru Gothic",sans-serif}
 .opt .d{color:var(--muted);font-size:14px;line-height:1.6;font-weight:500}
 .opt[aria-pressed="true"]{border-color:var(--green2);background:color-mix(in srgb,var(--amber2) 22%,var(--card));box-shadow:0 8px 20px rgba(15,60,45,.14)}
 .opt[aria-pressed="true"] .t::after{content:" ✓";color:var(--green2)}
@@ -140,7 +140,7 @@ transition:transform.15s,border-color.15s,background.15s;
    同意バナー表示中はその高さぶん上に乗る（--ae-consent-h は consent.js が設定）。 */
 .nav{display:flex;gap:12px;margin-top:24px;position:sticky;bottom:calc(var(--ae-consent-h,0px) + max(10px,env(safe-area-inset-bottom,0px)));z-index:30;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(6px);padding:8px;border:1px solid var(--line);border-radius:999px;box-shadow:0 14px 32px rgba(15,60,45,.22)}
 .btn{
-border:none;border-radius:999px;padding:14px 26px;font-weight:900;font-size:16px;
+border:none;border-radius:999px;padding:18px 28px;font-weight:900;font-size:18px;min-height:64px;
 font-family:"Zen Maru Gothic",sans-serif;transition:transform.15s,filter.15s;
 display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
 }
@@ -360,4 +360,11 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.8;text-al
 @media (prefers-reduced-motion: reduce){
 *,*::before,*::after{animation:none!important;transition:none!important}
 html{scroll-behavior:auto}
+}
+
+/* 2027-01-02: 1列特大ボタンでも4つ全部が初画面に入るよう上部を圧縮 */
+@media (max-width:560px){
+.hero{padding:8px 4px 10px}
+.hero p{font-size:15px;line-height:1.55}
+h2.q{margin:0 0 10px}
 }
